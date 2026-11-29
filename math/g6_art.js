@@ -9,6 +9,9 @@
      Unit 2: numLine6   (lnA … lnF)               q.pic = { min: -10, max: 10, pts: [{ v: -3, l: 'A', show: true }], arcs: [{ a: 0, b: -2, t: '2' }], vertical: true, lab: 2 }
                                                   pt.t = the letter drawn (Arabic أ ب ج د هـ), the tap id stays 'ln' + pt.l
              setsCircles (stRat | stInt | stNat | stCnt)   rational ⊃ integers ⊃ natural ⊃ counting numbers, q.pic = { samples: true }
+     Unit 3: table6     (picture only)            q.pic = { head: ['x', '3(2x + 1)'], rows: [['1', '?']], w: [90, 120] }  a table; a cell '?' is drawn as a coral box to fill
+             scale6     (picture only)            q.pic = { l: '3(2x + 1)', r: '6x + 3', tilt: 0 | -1 | 1 | null }  a balance; null = level, no answer shown (pans drawn level with '?')
+             m6Photo    (picture only)            q.pic = { img: 'm6_hen', label: 'A hen on her nest' }  a generated picture from math/assets/<img>.webp
    Numbers stay left to right, also for an Arabic player. Names read by screen readers describe what is drawn, never the answer. */
 (function () {
   'use strict';
@@ -165,5 +168,42 @@
   }
 
   window.G6MATH = { primeFactors, vennParts, fmt };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles });
+
+  /* ================= Unit 3: a table, a balance scale, a photo ================= */
+  function table6(q) {
+    const p = (q && q.pic) || { head: [], rows: [] }, head = p.head || [], rows = p.rows || [], nc = Math.max(head.length, ...rows.map(r => r.length));
+    const w = p.w || Array(nc).fill(Math.min(150, Math.floor(320 / nc))), W = w.reduce((a, b) => a + b, 0) + 20, rh = 30, H = 20 + rh * (rows.length + (head.length ? 1 : 0));
+    const name = T('A table with ' + rows.length + ' rows', 'جدول فيه ' + rows.length + ' صفوف');
+    let s = open_(q, W, H, name), y = 10;
+    const row = (cells, hd) => {
+      let x = 10;
+      cells.forEach((c, i) => {
+        const ask = c === '?';
+        s += `<rect x="${x}" y="${y}" width="${w[i]}" height="${rh}" fill="${hd ? COL.purple : ask ? '#fde3da' : '#fff'}" stroke="${COL.line}" stroke-width="1.5"/>`;
+        s += num(x + w[i] / 2, y + rh / 2 + 5, esc(c), { fs: hd ? 12 : 13, fill: ask ? COL.coral : COL.ink, fw: hd ? 900 : 800 });
+        x += w[i];
+      });
+      y += rh;
+    };
+    if (head.length) row(head, true);
+    rows.forEach(r => row(r, false));
+    return s + close_(q);
+  }
+  function scale6(q) {
+    const p = (q && q.pic) || {}, t = p.tilt == null ? 0 : p.tilt, a = t * 9, W = 340, H = 222;
+    const name = T('A balance scale with an expression on each pan', 'ميزان ذو كفتين على كل كفة مقدار');
+    const cx = 170, cy = 40, rad = a * Math.PI / 180, L = 100, lx = cx - L * Math.cos(rad), ly = cy - L * Math.sin(rad), rx = cx + L * Math.cos(rad), ry = cy + L * Math.sin(rad);
+    const pan = (x, y, txt) => `<path d="M${f1(x)} ${f1(y)}L${f1(x - 44)} ${f1(y + 62)}M${f1(x)} ${f1(y)}L${f1(x + 44)} ${f1(y + 62)}" stroke="${COL.line}" stroke-width="2"/><path d="M${f1(x - 56)} ${f1(y + 62)}H${f1(x + 56)}Q${f1(x)} ${f1(y + 92)} ${f1(x - 56)} ${f1(y + 62)}Z" fill="${COL.yellow}" stroke="${COL.yellowD}" stroke-width="2.5"/>` + `<rect x="${f1(x - 66)}" y="${f1(y + 98)}" width="132" height="30" rx="9" fill="#fff" stroke="${COL.ink}" stroke-width="2"/>` + num(x, y + 119, esc(txt), { fs: 14 });
+    let s = open_(q, W, H, name);
+    s += `<path d="M${cx} ${cy}V150M126 152H214" stroke="${COL.ink}" stroke-width="6" stroke-linecap="round"/><path d="M${f1(lx)} ${f1(ly)}L${f1(rx)} ${f1(ry)}" stroke="${COL.ink}" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="${COL.yellowD}"/>`;
+    s += pan(lx, ly, p.l || '') + pan(rx, ry, p.r || '');
+    if (p.tilt === null) s += num(cx, 24, '?', { fs: 20, fill: COL.coral });
+    return s + close_(q);
+  }
+  function m6Photo(q) {
+    const p = (q && q.pic) || {}, label = p.label || T('A picture', 'صورة');
+    const img = `<defs><clipPath id="m6c_${esc(p.img)}"><rect x="10" y="10" width="300" height="300" rx="18"/></clipPath></defs><image href="math/assets/${esc(p.img)}.webp" x="10" y="10" width="300" height="300" clip-path="url(#m6c_${esc(p.img)})" preserveAspectRatio="xMidYMid slice"/>`;
+    return open_(q, 320, 320, label) + img + close_(q);
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo });
 })();
