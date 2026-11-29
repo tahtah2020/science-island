@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-11-29', title: 'علوم الصف السادس: الفصلان ٩ و١٠ للمسار العربي',
+    items: [
+      { text: 'أسئلة عربية للفصل ٩ «خصائص المحاليل» (١٤ فكرة، ٧٣ صيغة) من الكتاب العربي' },
+      { text: 'أسئلة عربية للفصل ١٠ «تفاعل المحاليل مع الفلزات» (١٦ فكرة، ٧٥ صيغة)' },
+      { text: 'لعبتا معمل ورقة عباد الشمس ومعمل الفلزات بالعربية، ورسومات الأنابيب والأطباق بحروف أ ب ج', links: [{ label: 'الفصل ٩', href: 'quiz.html#quest', ch: 'g6c9' }, { label: 'الفصل ١٠', href: 'quiz.html#quest', ch: 'g6c10' }] }
+    ] },
   { date: '2026-11-27', title: 'Hints on every question of Social Studies G5 unit 1',
     items: [
       { text: 'sg5u1: a hint on all 318 questions' }

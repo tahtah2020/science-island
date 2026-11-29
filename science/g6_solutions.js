@@ -93,18 +93,22 @@
   const frame = (h, fill) => `<rect width="340" height="${h}" rx="14" fill="${fill}"/>`;
   const ringRect = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>`;
   const MEAN = { acid: 'a red mark on both strips', neutral: 'the red strip stays red and the blue strip stays blue', alkaline: 'a blue mark on both strips' };
+  const MEAN_AR = { acid: 'بقعة حمراء على الشريطين', neutral: 'الشريط الأحمر بقي أحمر والأزرق بقي أزرق', alkaline: 'بقعة زرقاء على الشريطين' };
+  /* Arabic: the letters أ ب ج run from the right, as an Arabic reader reads (the tap ids stay by position) */
+  const isAr = () => !!(window.SI && window.SI.isAr && window.SI.isAr());
+  const NM = (i, n) => isAr() ? ['أ', 'ب', 'ج'][n - 1 - i] : ['A', 'B', 'C'][i];
 
   /* litmus strips of one to three solutions. Tap: a column (lmA, lmB, lmC) */
   function litmus(q) {
     const isTap = !!(q && q.type === 'tap'), cols = (q && q.pic && q.pic.cols) || ['acid', 'neutral', 'alkaline'], n = cols.length;
     const names = ['A', 'B', 'C'], step = 340 / n;
-    let s = `${svgOpen(150, 'Litmus paper after one drop of ' + (n > 1 ? 'each solution' : 'a solution') + ': ' + cols.map((c, i) => (n > 1 ? names[i] + ': ' : '') + MEAN[c]).join('; '))}${frame(150, '#eef6fb')}`;
+    let s = `${svgOpen(150, T('Litmus paper after one drop of ' + (n > 1 ? 'each solution' : 'a solution') + ': ' + cols.map((c, i) => (n > 1 ? names[i] + ': ' : '') + MEAN[c]).join('; '), 'ورقتا عباد الشمس بعد قطرة من ' + (n > 1 ? 'كل محلول' : 'محلول') + ': ' + cols.map((c, i) => (n > 1 ? NM(i, n) + ': ' : '') + MEAN_AR[c]).join('؛ ')))}${frame(150, '#eef6fb')}`;
     cols.forEach((c, i) => {
       const cx = step * (i + .5);
       s += `<rect x="${cx - 44}" y="14" width="88" height="122" rx="10" fill="#fff" stroke="#cfe0ec" stroke-width="2"/>`;
       s += at(cx, 80, 1, strips(c));
-      if (n > 1) s += text(cx, 32, 'Solution ' + names[i], 13, '#1f3d57');
-      if (isTap) s += hot(TAPID_L[i], 'Solution ' + names[i], ringRect(cx - 48, 10, 96, 130));
+      if (n > 1) s += text(cx, 32, T('Solution ' + names[i], 'المحلول ' + NM(i, n)), 13, '#1f3d57');
+      if (isTap) s += hot(TAPID_L[i], T('Solution ' + names[i], 'المحلول ' + NM(i, n)), ringRect(cx - 48, 10, 96, 130));
     });
     return s + '</svg>';
   }
@@ -118,12 +122,12 @@
   /* two dishes after evaporating. Tap: a dish (dsA, dsB) */
   function dishes(q) {
     const isTap = !!(q && q.type === 'tap'), cols = (q && q.pic && q.pic.cols) || ['solid', 'none'], names = ['A', 'B'];
-    let s = `${svgOpen(150, 'Two evaporating dishes after the heating: ' + cols.map((c, i) => 'dish ' + names[i] + (c === 'solid' ? ' has a white solid left' : ' is empty')).join('; '))}${frame(150, '#eef6fb')}`;
+    let s = `${svgOpen(150, T('Two evaporating dishes after the heating: ' + cols.map((c, i) => 'dish ' + names[i] + (c === 'solid' ? ' has a white solid left' : ' is empty')).join('; '), 'طبقا تبخير بعد التسخين: ' + cols.map((c, i) => 'الطبق ' + NM(i, 2) + (c === 'solid' ? ' فيه مادة صلبة بيضاء' : ' فارغ')).join('؛ ')))}${frame(150, '#eef6fb')}`;
     cols.forEach((c, i) => {
       const cx = 85 + i * 170;
       s += `<rect x="${cx - 70}" y="14" width="140" height="122" rx="10" fill="#fff" stroke="#cfe0ec" stroke-width="2"/>`;
-      s += at(cx, 78, 1.25, dish(c)) + text(cx, 36, 'Dish ' + names[i], 13, '#1f3d57');
-      if (isTap) s += hot(TAPID_D[i], 'Dish ' + names[i], ringRect(cx - 74, 10, 148, 130));
+      s += at(cx, 78, 1.25, dish(c)) + text(cx, 36, T('Dish ' + names[i], 'الطبق ' + NM(i, 2)), 13, '#1f3d57');
+      if (isTap) s += hot(TAPID_D[i], T('Dish ' + names[i], 'الطبق ' + NM(i, 2)), ringRect(cx - 74, 10, 148, 130));
     });
     return s + '</svg>';
   }
@@ -154,33 +158,36 @@
     return s;
   }
   const LIQ = { acid: ['Dilute', 'hydrochloric acid'], water: ['Water', ''], none: ['', ''] };
+  const LIQ_AR = { acid: ['حمض هيدروكلوريك', 'مخفف'], water: ['ماء', ''], none: ['', ''] };
   const MET = { al: 'pieces of aluminum', fe: 'a ball of steel wool (iron)', powder: 'the white powder left after evaporating' };
+  const MET_AR = { al: 'قطع ألومنيوم', fe: 'كرة من سلك تنظيف الأواني (حديد)', powder: 'المسحوق الأبيض المتبقي بعد التبخير' };
+  const sayAr = c => MET_AR[c.m] + (c.l === 'none' ? ' في أنبوبة فارغة' : ' في ' + (c.l === 'acid' ? 'حمض هيدروكلوريك مخفف' : 'ماء')) + (c.drop ? '، وفوقها ماصة' : '') + (c.b ? '، مع فقاعات' : '، بلا فقاعات');
   /* one to three test tubes in a rack. q.pic.cols = [{ m, l, b, drop }]. Tap: a tube (tbA, tbB, tbC). The label says what is inside, never what happens */
   function tubes(q) {
     const isTap = !!(q && q.type === 'tap'), cols = (q && q.pic && q.pic.cols) || [{ m: 'al', l: 'acid', b: true }], n = cols.length;
     const names = ['A', 'B', 'C'], step = 340 / n, H = 226;
     const say = c => MET[c.m] + (c.l === 'none' ? ' in an empty tube' : ' in ' + (c.l === 'acid' ? 'dilute hydrochloric acid' : 'water')) + (c.drop ? ', a pipette above it' : '') + (c.b ? ', with bubbles' : ', no bubbles');
-    let s = `${svgOpen(H, 'Test tubes: ' + cols.map((c, i) => (n > 1 ? 'tube ' + names[i] + ': ' : '') + say(c)).join('; '))}${frame(H, '#eef6fb')}`;
+    let s = `${svgOpen(H, T('Test tubes: ' + cols.map((c, i) => (n > 1 ? 'tube ' + names[i] + ': ' : '') + say(c)).join('; '), 'أنابيب اختبار: ' + cols.map((c, i) => (n > 1 ? 'الأنبوبة ' + NM(i, n) + ': ' : '') + sayAr(c)).join('؛ ')))}${frame(H, '#eef6fb')}`;
     s += `<rect x="10" y="150" width="320" height="12" rx="4" fill="#c99a62" stroke="#9c7442" stroke-width="2"/><rect x="18" y="162" width="8" height="26" fill="#b88a55"/><rect x="314" y="162" width="8" height="26" fill="#b88a55"/>`;
     cols.forEach((c, i) => {
       const cx = step * (i + .5);
       s += at(cx, 172, 1, tube(c));
-      if (n > 1) s += text(cx, 24, 'Tube ' + names[i], 13, '#1f3d57');
-      const [l1, l2] = LIQ[c.l || 'none'];
+      if (n > 1) s += text(cx, 24, T('Tube ' + names[i], 'الأنبوبة ' + NM(i, n)), 13, '#1f3d57');
+      const [l1, l2] = (isAr() ? LIQ_AR : LIQ)[c.l || 'none'];
       s += text(cx, 200, l1, 11, '#3a5c75') + (l2 ? text(cx, 212, l2, 10, '#3a5c75') : '');
-      if (isTap) s += hot(['tbA', 'tbB', 'tbC'][i], 'Tube ' + names[i], ringRect(cx - step / 2 + 6, 8, step - 12, H - 14));
+      if (isTap) s += hot(['tbA', 'tbB', 'tbC'][i], T('Tube ' + names[i], 'الأنبوبة ' + NM(i, n)), ringRect(cx - step / 2 + 6, 8, step - 12, H - 14));
     });
     return s + '</svg>';
   }
   /* the original metal beside the white powder. pic.cols = ['metal', 'powder'] (any order). Tap: mpA | mpB */
   function metalPowder(q) {
     const isTap = !!(q && q.type === 'tap'), cols = (q && q.pic && q.pic.cols) || ['metal', 'powder'], names = ['A', 'B'];
-    let s = `${svgOpen(150, 'Two samples: ' + cols.map((c, i) => 'sample ' + names[i] + (c === 'metal' ? ' is a few shiny pieces of aluminum' : ' is a dull white powder in a dish')).join('; '))}${frame(150, '#eef6fb')}`;
+    let s = `${svgOpen(150, T('Two samples: ' + cols.map((c, i) => 'sample ' + names[i] + (c === 'metal' ? ' is a few shiny pieces of aluminum' : ' is a dull white powder in a dish')).join('; '), 'عينتان: ' + cols.map((c, i) => 'العينة ' + NM(i, 2) + (c === 'metal' ? ' قطع ألومنيوم لامعة' : ' مسحوق أبيض باهت في طبق')).join('؛ ')))}${frame(150, '#eef6fb')}`;
     cols.forEach((c, i) => {
       const cx = 85 + i * 170;
-      s += `<rect x="${cx - 70}" y="14" width="140" height="122" rx="10" fill="#fff" stroke="#cfe0ec" stroke-width="2"/>` + text(cx, 36, 'Sample ' + names[i], 13, '#1f3d57');
+      s += `<rect x="${cx - 70}" y="14" width="140" height="122" rx="10" fill="#fff" stroke="#cfe0ec" stroke-width="2"/>` + text(cx, 36, T('Sample ' + names[i], 'العينة ' + NM(i, 2)), 13, '#1f3d57');
       s += c === 'metal' ? at(cx, 96, 2.4, metalBit('al')) + `<path d="M${cx + 24} 58l4 -8l4 8l8 4l-8 4l-4 8l-4 -8l-8 -4z" fill="#fff6c8" stroke="#e2c14d" stroke-width="1.4"/>` : at(cx, 78, 1.25, dish('solid'));
-      if (isTap) s += hot(['mpA', 'mpB'][i], 'Sample ' + names[i], ringRect(cx - 74, 10, 148, 130));
+      if (isTap) s += hot(['mpA', 'mpB'][i], T('Sample ' + names[i], 'العينة ' + NM(i, 2)), ringRect(cx - 74, 10, 148, 130));
     });
     return s + '</svg>';
   }

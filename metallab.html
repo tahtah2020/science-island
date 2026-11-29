@@ -7,15 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261127t142732">
+<link rel="stylesheet" href="game_kit.css?v=20261129t205815">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Metal Lab.</noscript>
-<script src="firebase-config.js?v=20261127t142732"></script>
-<script src="chapters.js?v=20261127t142732"></script>
-<script src="common.js?v=20261127t142732"></script>
-<script src="science/g6_solutions.js?v=20261127t142732"></script>
-<script src="game_kit.js?v=20261127t142732"></script>
+<script src="firebase-config.js?v=20261129t205815"></script>
+<script src="chapters.js?v=20261129t205815"></script>
+<script src="common.js?v=20261129t205815"></script>
+<script src="science/g6_solutions.js?v=20261129t205815"></script>
+<script src="game_kit.js?v=20261129t205815"></script>
 <script>
 (() => {
 'use strict';
@@ -29,6 +30,7 @@
    Picture rule: the scene is set before EVERY question and never shows its answer (a tube is shown BEFORE the drop, the bubbles come with the reveal). */
 const A = window.G6SOL, at = A.at;
 const T = (en, ar) => SI.T(en, ar || en);
+const P = (m, f) => SI.G(m, f || m);   // Arabic for a boy / for a girl
 
 /* ---------- the scene: everything is drawn from this one state ---------- */
 const sc = { mode: 'item', item: 'aluminum', item2: null, tubes: [], dish: 'liquid', heat: false, fumes: false };
@@ -72,112 +74,113 @@ const AL = (o = {}) => ({ m: 'al', l: 'acid', ...o }), FE = (o = {}) => ({ m: 'f
 /* ---------- Stage 1 · Warm Up: meet the metals ---------- */
 async function stage1() {
   show({ mode: 'item', item: 'aluminum' });
-  g.say(T('Welcome to the Metal Lab! Look at these small pieces of aluminum. They are shiny, with a luster. What kind of material are they?', ''), 'point');
-  await g.choice({ options: [T('A metal', ''), T('A powder', ''), T('A liquid', '')], correct: T('A metal', ''),
-    hint: T('Shiny, solid, and we use it every day.', ''), ok: T(`${kw('Metals')} are shiny materials with a luster, and most of them are solid. We use them a lot: iron, aluminum and gold.`, '') });
+  g.say(T('Welcome to the Metal Lab! Look at these small pieces of aluminum. They are shiny, with a luster. What kind of material are they?', P('أهلاً بك في معمل الفلزات! انظر إلى قطع الألومنيوم الصغيرة هذه. إنها لامعة ولها بريق. ما نوع هذه المادة؟', 'أهلاً بكِ في معمل الفلزات! انظري إلى قطع الألومنيوم الصغيرة هذه. إنها لامعة ولها بريق. ما نوع هذه المادة؟')), 'point');
+  await g.choice({ options: [T('A metal', 'فلز'), T('A powder', 'مسحوق'), T('A liquid', 'سائل')], correct: T('A metal', 'فلز'),
+    hint: T('Shiny, solid, and we use it every day.', 'لامع وصلب، ونستخدمه كل يوم.'), ok: T(`${kw('Metals')} are shiny materials with a luster, and most of them are solid. We use them a lot: iron, aluminum and gold.`, `${kw('الفلزات')} مواد لامعة لها بريق، ومعظمها صلب. ونستخدمها كثيراً: الحديد والألومنيوم والذهب.`) });
   show({ mode: 'item', item: 'steelwool' });
-  g.say(T('This is steel wool. Which metal is it in our experiment?', ''), 'think');
-  await g.choice({ options: [T('Iron', ''), T('Gold', ''), T('Aluminum', '')], correct: T('Iron', ''),
-    hint: T('The book writes: Iron (Steel wool).', ''), ok: T('The steel wool is our iron.', '') });
+  g.say(T('This is steel wool. Which metal is it in our experiment?', 'هذا سلك تنظيف الأواني. من أي فلز هو في تجربتنا؟'), 'think');
+  await g.choice({ options: [T('Iron', 'الحديد'), T('Gold', 'الذهب'), T('Aluminum', 'الألومنيوم')], correct: T('Iron', 'الحديد'),
+    hint: T('The book writes: Iron (Steel wool).', 'يكتب الكتاب اسم الفلز ثم بين قوسين: (سلك تنظيف الأواني).'), ok: T('The steel wool is our iron.', 'سلك تنظيف الأواني هو الحديد في تجربتنا.') });
   show({ mode: 'item', item: 'acid' });
-  g.say(T('Today we work with dilute hydrochloric acid. What do we put on to protect our eyes?', ''), 'think');
-  await g.choice({ options: [T('Safety goggles', ''), T('Sunglasses', ''), T('Nothing', '')], correct: T('Safety goggles', ''),
-    hint: T('They are clear and fit around your eyes.', ''), ok: T(`Always wear ${kw('safety goggles')} when you work with an acid.`, ''), reveal: set({ item: 'goggles' }) });
+  g.say(T('Today we work with dilute hydrochloric acid. What do we put on to protect our eyes?', 'نعمل اليوم بحمض الهيدروكلوريك المخفف. ماذا نرتدي لنحمي أعيننا؟'), 'think');
+  await g.choice({ options: [T('Safety goggles', 'نظارات السلامة'), T('Sunglasses', 'نظارة شمس'), T('Nothing', 'لا شيء')], correct: T('Safety goggles', 'نظارات السلامة'),
+    hint: T('They are clear and fit around your eyes.', 'شفافة وتحيط بالعينين.'), ok: T(`Always wear ${kw('safety goggles')} when you work with an acid.`, `احرص دائماً على ارتداء ${kw('نظارات السلامة')} عند العمل بحمض.`), reveal: set({ item: 'goggles' }) });
 }
 
 /* ---------- Stage 2 · Missions ---------- */
 async function mission1() {
-  await g.banner(T('Mission 1', 'المهمة ١'), T('Aluminum and the acid', ''));
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Aluminum and the acid', 'الألومنيوم والحمض'));
   show({ mode: 'tubes', item: 'aluminum', tubes: [AL({ drop: true })] });
-  g.say(T('The aluminum pieces are in the test tube. We add dilute hydrochloric acid. What will happen?', ''), 'think');
-  await g.choice({ options: [T('The aluminum reacts and produces bubbles', ''), T('Nothing happens', ''), T('The aluminum turns blue', '')], correct: T('The aluminum reacts and produces bubbles', ''),
-    hint: T('Hydrochloric acid has properties that enable it to react with some metals.', ''), ok: T(`Dilute ${kw('hydrochloric acid')} reacts with aluminum and produces ${kw('bubbles')}.`, ''), reveal: set({ tubes: [AL({ b: true })] }) });
+  g.say(T('The aluminum pieces are in the test tube. We add dilute hydrochloric acid. What will happen?', 'قطع الألومنيوم في أنبوبة الاختبار. نضيف حمض الهيدروكلوريك المخفف. ماذا سيحدث؟'), 'think');
+  await g.choice({ options: [T('The aluminum reacts and produces bubbles', 'يذوب الألومنيوم وتنتج فقاعات غازية'), T('Nothing happens', 'لا يحدث شيء'), T('The aluminum turns blue', 'يتحول لون الألومنيوم إلى الأزرق')], correct: T('The aluminum reacts and produces bubbles', 'يذوب الألومنيوم وتنتج فقاعات غازية'),
+    hint: T('Hydrochloric acid has properties that enable it to react with some metals.', 'تمتلك بعض المحاليل المائية خصائص تمكّنها من إذابة بعض الفلزات.'), ok: T(`Dilute ${kw('hydrochloric acid')} reacts with aluminum and produces ${kw('bubbles')}.`, `${kw('حمض الهيدروكلوريك')} المخفف يذيب الألومنيوم وتنتج ${kw('فقاعات')} غازية.`), reveal: set({ tubes: [AL({ b: true })] }) });
   show({ mode: 'tubes', item: 'acid', tubes: [AL({ l: 'none' })] });
-  g.say(T('Which tool do we use to add a little dilute hydrochloric acid to the test tube?', ''), 'think');
-  await g.choice({ options: [T('A pipette', ''), T('A rag', ''), T('A wire gauze', '')], correct: T('A pipette', ''),
-    hint: T('It takes up a little liquid and drops it.', ''), ok: T(`We use a ${kw('pipette')} to add the dilute hydrochloric acid.`, ''), reveal: set({ item: 'pipette' }) });
+  g.say(T('Which tool do we use to add a little dilute hydrochloric acid to the test tube?', 'ما الأداة التي نضيف بها قليلاً من حمض الهيدروكلوريك المخفف إلى أنبوبة الاختبار؟'), 'think');
+  await g.choice({ options: [T('A pipette', 'الماصة'), T('A rag', 'قطعة قماش'), T('A wire gauze', 'شبكة التسخين')], correct: T('A pipette', 'الماصة'),
+    hint: T('It takes up a little liquid and drops it.', 'تسحب قليلاً من السائل وتنقطه.'), ok: T(`We use a ${kw('pipette')} to add the dilute hydrochloric acid.`, `نستخدم ${kw('الماصة')} لإضافة حمض الهيدروكلوريك المخفف.`), reveal: set({ item: 'pipette' }) });
 }
 async function mission2() {
-  await g.banner(T('Mission 2', 'المهمة ٢'), T('Iron and the acid', ''));
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('Iron and the acid', 'الحديد والحمض'));
   show({ mode: 'tubes', item: 'steelwool', tubes: [FE({ drop: true })] });
-  g.say(T('Now a ball of steel wool (iron). We add dilute hydrochloric acid. What do we see?', ''), 'think');
-  await g.choice({ options: [T('Bubbles', ''), T('A blue colour', ''), T('Ice', '')], correct: T('Bubbles', ''),
-    hint: T('It is the same as with aluminum.', ''), ok: T('Iron reacts with dilute hydrochloric acid and produces bubbles too.', ''), reveal: set({ tubes: [FE({ b: true })] }) });
+  g.say(T('Now a ball of steel wool (iron). We add dilute hydrochloric acid. What do we see?', 'الآن كرة من سلك تنظيف الأواني (حديد). نضيف حمض الهيدروكلوريك المخفف. ماذا نرى؟'), 'think');
+  await g.choice({ options: [T('Bubbles', 'فقاعات'), T('A blue colour', 'لوناً أزرق'), T('Ice', 'ثلجاً')], correct: T('Bubbles', 'فقاعات'),
+    hint: T('It is the same as with aluminum.', 'مثل ما حدث مع الألومنيوم.'), ok: T('Iron reacts with dilute hydrochloric acid and produces bubbles too.', 'الحديد أيضاً يذوب في حمض الهيدروكلوريك المخفف وتنتج فقاعات غازية.'), reveal: set({ tubes: [FE({ b: true })] }) });
   show({ mode: 'tubes', item: 'acid', tubes: [AL({ drop: true }), FE({ drop: true })] });
-  g.say(T('Which sentence is correct?', ''), 'think');
-  await g.choice({ options: [T('Hydrochloric acid can react with aluminum and iron', ''), T('Hydrochloric acid reacts with iron only', ''), T('Hydrochloric acid reacts with no metal', '')], correct: T('Hydrochloric acid can react with aluminum and iron', ''),
-    hint: T('Think of Mission 1 and Mission 2.', ''), ok: T('Some aqueous solutions can react with metals: hydrochloric acid reacts with aluminum AND iron.', ''), reveal: set({ tubes: [AL({ b: true }), FE({ b: true })] }) });
+  g.say(T('Which sentence is correct?', 'أي عبارة صحيحة؟'), 'think');
+  await g.choice({ options: [T('Hydrochloric acid can react with aluminum and iron', 'حمض الهيدروكلوريك يذيب الألومنيوم والحديد'), T('Hydrochloric acid reacts with iron only', 'حمض الهيدروكلوريك يذيب الحديد فقط'), T('Hydrochloric acid reacts with no metal', 'حمض الهيدروكلوريك لا يذيب أي فلز')], correct: T('Hydrochloric acid can react with aluminum and iron', 'حمض الهيدروكلوريك يذيب الألومنيوم والحديد'),
+    hint: T('Think of Mission 1 and Mission 2.', P('تذكّر المهمة ١ والمهمة ٢.', 'تذكّري المهمة ١ والمهمة ٢.')), ok: T('Some aqueous solutions can react with metals: hydrochloric acid reacts with aluminum AND iron.', 'بعض المحاليل المائية تذيب بعض الفلزات: حمض الهيدروكلوريك يذيب الألومنيوم والحديد كليهما.'), reveal: set({ tubes: [AL({ b: true }), FE({ b: true })] }) });
   show({ mode: 'item', item: 'aluminum', item2: 'steelwool' });
-  g.say(T('In the experiment we also prepared a second set of these tubes. What did we add to the second set?', ''), 'think');
-  await g.choice({ options: [T('Water', ''), T('More acid', ''), T('Salt', '')], correct: T('Water', ''),
-    hint: T('The first set got the acid. The second set got something else.', ''), ok: T('A pipette adds dilute hydrochloric acid to the first set, and another pipette adds water to the second set.', '') });
+  g.say(T('In the experiment we also prepared a second set of these tubes. What did we add to the second set?', 'في التجربة جهّزنا أيضاً مجموعة ثانية من هذه الأنابيب. ماذا أضفنا إلى المجموعة الثانية؟'), 'think');
+  await g.choice({ options: [T('Water', 'الماء'), T('More acid', 'مزيداً من الحمض'), T('Salt', 'الملح')], correct: T('Water', 'الماء'),
+    hint: T('The first set got the acid. The second set got something else.', 'المجموعة الأولى أخذت الحمض، والثانية أخذت شيئاً آخر.'), ok: T('A pipette adds dilute hydrochloric acid to the first set, and another pipette adds water to the second set.', 'نضيف حمض الهيدروكلوريك المخفف بالماصة إلى المجموعة الأولى، ثم نضيف الماء بماصة أخرى إلى المجموعة الثانية.') });
 }
 async function mission3() {
-  await g.banner(T('Mission 3', 'المهمة ٣'), T('Safety first', ''));
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('Safety first', 'السلامة أولاً'));
   show({ mode: 'item', item: 'acid' });
-  g.say(T('Oops! A little of the acid touches your skin. What do you do?', ''), 'think');
-  await g.choice({ options: [T('Wash it off right away with running water', ''), T('Leave it to dry', ''), T('Rub it in', '')], correct: T('Wash it off right away with running water', ''),
-    hint: T('Do it at once, with plenty of water.', ''), ok: T('Be careful not to let the liquid touch your skin. If it does, wash it off right away with running water.', '') });
+  g.say(T('Oops! A little of the acid touches your skin. What do you do?', P('انتبه! لمس قليل من الحمض جلدك. ماذا تفعل؟', 'انتبهي! لمس قليل من الحمض جلدك. ماذا تفعلين؟')), 'think');
+  await g.choice({ options: [T('Wash it off right away with running water', P('أغسله فوراً بالماء الجاري', 'أغسله فوراً بالماء الجاري')), T('Leave it to dry', 'أتركه حتى يجف'), T('Rub it in', 'أفركه في الجلد')], correct: T('Wash it off right away with running water', P('أغسله فوراً بالماء الجاري', 'أغسله فوراً بالماء الجاري')),
+    hint: T('Do it at once, with plenty of water.', 'في الحال، وبماء كثير.'), ok: T('Be careful not to let the liquid touch your skin. If it does, wash it off right away with running water.', 'احذر تماماً من ملامسة السائل لبشرتك أو جلدك، وإذا حدث ذلك فاغسله فوراً بالماء الجاري.') });
   show({ mode: 'item', item: 'acid', item2: 'pipette' });
-  g.say(T('What must we do to the room during the experiment?', ''), 'think');
-  await g.choice({ options: [T('Ventilate it', ''), T('Close every window', ''), T('Turn off the lights', '')], correct: T('Ventilate it', ''),
-    hint: T('Fresh air must come in.', ''), ok: T(`Make sure to ${kw('ventilate')} the room, and wear safety goggles.`, '') });
+  g.say(T('What must we do to the room during the experiment?', 'ماذا يجب أن نفعل في الغرفة أثناء التجربة؟'), 'think');
+  await g.choice({ options: [T('Ventilate it', 'نتأكد من تهويتها'), T('Close every window', 'نغلق كل النوافذ'), T('Turn off the lights', 'نطفئ الأنوار')], correct: T('Ventilate it', 'نتأكد من تهويتها'),
+    hint: T('Fresh air must come in.', 'يجب أن يدخل هواء نقي.'), ok: T(`Make sure to ${kw('ventilate')} the room, and wear safety goggles.`, `تأكد من ${kw('تهوية')} الغرفة جيداً، واحرص على ارتداء نظارات السلامة.`) });
 }
 async function mission4() {
-  await g.banner(T('Mission 4', 'المهمة ٤'), T('Evaporate the liquid', ''));
+  await g.banner(T('Mission 4', 'المهمة ٤'), T('Evaporate the liquid', 'تبخير السائل'));
   show({ mode: 'heat', dish: 'liquid', heat: false, item: 'stove' });
-  g.say(T('We put the liquid in which the aluminum reacted into an evaporating dish. How do we heat it?', ''), 'think');
-  await g.choice({ options: [T('Gently, on low heat', ''), T('On very high heat', ''), T('We do not heat it', '')], correct: T('Gently, on low heat', ''),
-    hint: T('Step 2 says gently.', ''), ok: T('We heat it gently on low heat with a portable gas stove.', ''), reveal: set({ heat: true }) });
+  g.say(T('We put the liquid in which the aluminum reacted into an evaporating dish. How do we heat it?', 'وضعنا السائل الذي ذاب فيه الألومنيوم في طبق التبخير. كيف نسخّنه؟'), 'think');
+  await g.choice({ options: [T('Gently, on low heat', 'برفق على نار هادئة'), T('On very high heat', 'على نار شديدة جداً'), T('We do not heat it', 'لا نسخّنه')], correct: T('Gently, on low heat', 'برفق على نار هادئة'),
+    hint: T('Step 2 says gently.', 'الخطوة الثانية تقول: برفق.'), ok: T('We heat it gently on low heat with a portable gas stove.', 'نسخّنه برفق على نار هادئة باستخدام موقد الغاز.'), reveal: set({ heat: true }) });
   show({ mode: 'heat', dish: 'little', heat: true });
-  g.say(T('Only a little liquid is left in the dish. What do we do now?', ''), 'think');
-  await g.choice({ options: [T('Turn off the heat and let the remaining heat dry it', ''), T('Turn the flame up high', ''), T('Add more acid', '')], correct: T('Turn off the heat and let the remaining heat dry it', ''),
-    hint: T('The dish is still hot.', ''), ok: T('Turn off the heat while there is still a little liquid left, and let the remaining heat dry it.', ''), reveal: set({ heat: false }) });
+  g.say(T('Only a little liquid is left in the dish. What do we do now?', 'تبقى قليل من السائل في الطبق. ماذا نفعل الآن؟'), 'think');
+  await g.choice({ options: [T('Turn off the heat and let the remaining heat dry it', 'نطفئ الموقد ونترك الحرارة المتبقية تجففه'), T('Turn the flame up high', 'نرفع اللهب'), T('Add more acid', 'نضيف مزيداً من الحمض')], correct: T('Turn off the heat and let the remaining heat dry it', 'نطفئ الموقد ونترك الحرارة المتبقية تجففه'),
+    hint: T('The dish is still hot.', 'الطبق ما زال ساخناً.'), ok: T('Turn off the heat while there is still a little liquid left, and let the remaining heat dry it.', 'أطفئ الموقد عندما يتبقى مقدار قليل جداً من السائل، واترك الحرارة المتبقية لتجفف ما تبقى.'), reveal: set({ heat: false }) });
   show({ mode: 'heat', dish: 'little', heat: false, fumes: true });
-  g.say(T('Fumes rise from the dish. Where should your face be?', ''), 'think');
-  await g.choice({ options: [T('Away from the dish', ''), T('Close to the dish, to smell it', ''), T('Right above the dish', '')], correct: T('Away from the dish', ''),
-    hint: T('Do not breathe in the fumes directly.', ''), ok: T('Do not bring your face close to the evaporating dish, so you do not breathe in the fumes.', '') });
+  g.say(T('Fumes rise from the dish. Where should your face be?', 'تتصاعد أبخرة من الطبق. أين يجب أن يكون وجهك؟'), 'think');
+  await g.choice({ options: [T('Away from the dish', 'بعيداً عن الطبق'), T('Close to the dish, to smell it', 'قريباً من الطبق لأشمّه'), T('Right above the dish', 'فوق الطبق مباشرة')], correct: T('Away from the dish', 'بعيداً عن الطبق'),
+    hint: T('Do not breathe in the fumes directly.', 'لا تستنشق الأبخرة مباشرة.'), ok: T('Do not bring your face close to the evaporating dish, so you do not breathe in the fumes.', 'لا تقرّب وجهك من طبق التبخير، حتى لا تستنشق الأبخرة المتصاعدة مباشرة.') });
   show({ mode: 'heat', dish: 'little', heat: false });
-  g.say(T('We wait while the remaining heat dries the last of the liquid. What will appear in the dish?', ''), 'think');
-  await g.choice({ options: [T('A white solid', ''), T('Shiny aluminum again', ''), T('Nothing at all', '')], correct: T('A white solid', ''),
-    hint: T('It is a dry powder.', ''), ok: T(`A ${kw('white solid')} appears. It is not shiny metal, but a dry powder.`, ''), reveal: set({ dish: 'powder' }) });
+  g.say(T('We wait while the remaining heat dries the last of the liquid. What will appear in the dish?', 'ننتظر حتى تجفف الحرارة المتبقية آخر السائل. ماذا سيظهر في الطبق؟'), 'think');
+  await g.choice({ options: [T('A white solid', 'مادة صلبة بيضاء'), T('Shiny aluminum again', 'ألومنيوم لامع من جديد'), T('Nothing at all', 'لا شيء أبداً')], correct: T('A white solid', 'مادة صلبة بيضاء'),
+    hint: T('It is a dry powder.', 'هو مسحوق جاف.'), ok: T(`A ${kw('white solid')} appears. It is not shiny metal, but a dry powder.`, `تظهر ${kw('مادة صلبة بيضاء')}. ليست فلزاً لامعاً، بل مسحوقاً جافاً.`), reveal: set({ dish: 'powder' }) });
 }
 async function mission5() {
-  await g.banner(T('Mission 5', 'المهمة ٥'), T('A new substance', ''));
+  await g.banner(T('Mission 5', 'المهمة ٥'), T('A new substance', 'مادة جديدة'));
   show({ mode: 'heat', dish: 'powder', heat: false });
-  g.say(T('The dish has cooled down. How do we take out the white solid?', ''), 'think');
-  await g.choice({ options: [T('With a laboratory spoon', ''), T('With our fingers', ''), T('By blowing on it', '')], correct: T('With a laboratory spoon', ''),
-    hint: T('Do not touch it directly with your hands.', ''), ok: T('Do not touch the remaining solid with your hands: use a laboratory spoon or a suitable tool.', ''), reveal: set({ item: 'spoon' }) });
+  g.say(T('The dish has cooled down. How do we take out the white solid?', 'برد الطبق. كيف نأخذ المادة الصلبة البيضاء؟'), 'think');
+  await g.choice({ options: [T('With a laboratory spoon', 'بملعقة المختبر'), T('With our fingers', 'بأصابعنا'), T('By blowing on it', 'بالنفخ عليها')], correct: T('With a laboratory spoon', 'بملعقة المختبر'),
+    hint: T('Do not touch it directly with your hands.', 'لا تلمسها بيدك مباشرة.'), ok: T('Do not touch the remaining solid with your hands: use a laboratory spoon or a suitable tool.', 'لا تلمس المادة الصلبة المتبقية بيدك مباشرة: استخدم ملعقة المختبر أو أداة مناسبة.'), reveal: set({ item: 'spoon' }) });
   show({ mode: 'tubes', item: 'powder', tubes: [PW({ drop: true })] });
-  g.say(T('We put the white solid in a test tube and add dilute hydrochloric acid. What happens?', ''), 'think');
-  await g.choice({ options: [T('No bubbles are produced', ''), T('It reacts with bubbles like the metal', ''), T('It explodes', '')], correct: T('No bubbles are produced', ''),
-    hint: T('Is it still the same metal?', ''), ok: T('The white solid does not react or produce bubbles like the original metal.', ''), reveal: set({ tubes: [PW()] }) });
+  g.say(T('We put the white solid in a test tube and add dilute hydrochloric acid. What happens?', 'وضعنا المادة الصلبة البيضاء في أنبوبة اختبار وأضفنا حمض الهيدروكلوريك المخفف. ماذا يحدث؟'), 'think');
+  await g.choice({ options: [T('No bubbles are produced', 'لا تتكون فقاعات'), T('It reacts with bubbles like the metal', 'تذوب وتنتج فقاعات كالفلز'), T('It explodes', 'تنفجر')], correct: T('No bubbles are produced', 'لا تتكون فقاعات'),
+    hint: T('Is it still the same metal?', 'هل ما زالت هي الفلز نفسه؟'), ok: T('The white solid does not react or produce bubbles like the original metal.', 'المادة الصلبة البيضاء لا تذوب ولا تتكون فقاعات غازية كما حدث مع الفلز الأصلي.'), reveal: set({ tubes: [PW()] }) });
   show({ mode: 'item', item: 'aluminum', item2: 'powder' });
-  g.say(T('Compare the shiny aluminum with the white solid. What happened to the metal?', ''), 'think');
-  await g.choice({ options: [T('It changed into a new substance with different properties', ''), T('It is hiding and is still aluminum', ''), T('It turned into water', '')], correct: T('It changed into a new substance with different properties', ''),
-    hint: T('Look at the shine, and think of the bubbles.', ''), ok: T(`By reacting with the aqueous solution, the metal changed into a ${kw('substance with completely different properties')}.`, '') });
+  g.say(T('Compare the shiny aluminum with the white solid. What happened to the metal?', P('قارن الألومنيوم اللامع بالمادة الصلبة البيضاء. ماذا حدث للفلز؟', 'قارني الألومنيوم اللامع بالمادة الصلبة البيضاء. ماذا حدث للفلز؟')), 'think');
+  await g.choice({ options: [T('It changed into a new substance with different properties', 'تحول إلى مادة جديدة ذات خصائص مختلفة'), T('It is hiding and is still aluminum', 'مختبئ وما زال ألومنيوم'), T('It turned into water', 'تحول إلى ماء')], correct: T('It changed into a new substance with different properties', 'تحول إلى مادة جديدة ذات خصائص مختلفة'),
+    hint: T('Look at the shine, and think of the bubbles.', P('انظر إلى اللمعان، وفكّر في الفقاعات.', 'انظري إلى اللمعان، وفكّري في الفقاعات.')), ok: T(`By reacting with the aqueous solution, the metal changed into a ${kw('substance with completely different properties')}.`, `نستنتج أن الفلز تحول إلى ${kw('مادة جديدة ذات خصائص مختلفة تماماً')} نتيجة ذوبانه في المحلول المائي.`) });
 }
 async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); await mission5(); }
 
 /* ---------- Stage 3 · Speed Round: bubbles or no bubbles in dilute hydrochloric acid? ---------- */
 const SPEED = [['aluminum', 'Aluminum pieces', 'yes'], ['steelwool', 'Steel wool (iron)', 'yes'], ['powder', 'The white solid left after evaporating', 'no'], ['gold', 'Gold', 'no'],
   ['aluminum', 'Aluminum foil', 'yes'], ['steelwool', 'Iron', 'yes'], ['powder', 'The dry powder from the dish', 'no'], ['gold', 'Gold, like the mask of Tutankhamun', 'no']];
+const SAR = {'Aluminum pieces': 'قطع ألومنيوم', 'Steel wool (iron)': 'سلك تنظيف الأواني (حديد)', 'The white solid left after evaporating': 'المادة الصلبة البيضاء المتبقية بعد التبخير', 'Gold': 'الذهب', 'Aluminum foil': 'ورق ألومنيوم', 'Iron': 'الحديد', 'The dry powder from the dish': 'المسحوق الجاف من الطبق', 'Gold, like the mask of Tutankhamun': 'الذهب، مثل قناع توت عنخ آمون'};
 const spic = nm => `<image href="science/assets/g6_i_${nm}.webp" width="100" height="100"/>`;
 async function stage3() {
   show({ mode: 'tubes', item: 'acid', tubes: [{ m: null, l: 'acid', drop: true }] });
   await g.speedRound({
-    items: g.shuffle(SPEED).map(([nm, label, ans]) => ({ t: T(label, ''), ans, pic: spic(nm), box: '0 0 100 100' })), rounds: 8,
-    buttons: [{ label: T('Bubbles', ''), value: 'yes', c: 0 }, { label: T('No bubbles', ''), value: 'no', c: 1 }],
-    ask: T('In dilute hydrochloric acid?', ''),
-    intro: T('Speed Round! I will show you a material. We pour dilute hydrochloric acid on it: does it react with <b>bubbles</b>, or are there <b>no bubbles</b>? (Gold is in the Enrichment Corner: it is a highly stable metal.) 8 rounds!', ''),
-    think: T('Bubbles or no bubbles?', '') });
+    items: g.shuffle(SPEED).map(([nm, label, ans]) => ({ t: T(label, SAR[label]), ans, pic: spic(nm), box: '0 0 100 100' })), rounds: 8,
+    buttons: [{ label: T('Bubbles', 'فقاعات'), value: 'yes', c: 0 }, { label: T('No bubbles', 'لا فقاعات'), value: 'no', c: 1 }],
+    ask: T('In dilute hydrochloric acid?', 'في حمض الهيدروكلوريك المخفف؟'),
+    intro: T('Speed Round! I will show you a material. We pour dilute hydrochloric acid on it: does it react with <b>bubbles</b>, or are there <b>no bubbles</b>? (Gold is in the Enrichment Corner: it is a highly stable metal.) 8 rounds!', 'جولة السرعة! سأعرض عليك مادة، ونسكب عليها حمض الهيدروكلوريك المخفف: هل تخرج <b>فقاعات</b> أم <b>لا فقاعات</b>؟ (الذهب في العمود الإثرائي: فلز شديد الثبات.) ٨ جولات!'),
+    think: T('Bubbles or no bubbles?', 'فقاعات أم لا فقاعات؟') });
 }
 
 g.run({
-  intro: T(`Hi, <b>${g.name()}</b>! Today we work in the <b>Metal Lab</b>: we pour dilute hydrochloric acid on metals and find out what is left after evaporating.`, ''),
+  intro: T(`Hi, <b>${g.name()}</b>! Today we work in the <b>Metal Lab</b>: we pour dilute hydrochloric acid on metals and find out what is left after evaporating.`, `أهلاً يا <b>${g.name()}</b>! نعمل اليوم في <b>معمل الفلزات</b>: نسكب حمض الهيدروكلوريك المخفف على الفلزات ونكتشف ماذا يتبقى بعد التبخير.`),
   stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
-  done: { title: T('Metal Lab expert!', ''),
-    text: T('Dilute <b>hydrochloric acid</b> reacts with <b>aluminum</b> and <b>iron</b> and produces <b>bubbles</b>. When the liquid is evaporated, a <b>white solid</b> is left: it is not shiny and makes no bubbles, so the metal changed into a <b>new substance with different properties</b>.', '') }
+  done: { title: T('Metal Lab expert!', P('خبير معمل الفلزات!', 'خبيرة معمل الفلزات!')),
+    text: T('Dilute <b>hydrochloric acid</b> reacts with <b>aluminum</b> and <b>iron</b> and produces <b>bubbles</b>. When the liquid is evaporated, a <b>white solid</b> is left: it is not shiny and makes no bubbles, so the metal changed into a <b>new substance with different properties</b>.', '<b>حمض الهيدروكلوريك</b> المخفف يذيب <b>الألومنيوم</b> و<b>الحديد</b> وتنتج <b>فقاعات</b> غازية. وعند تبخير السائل تتبقى <b>مادة صلبة بيضاء</b> ليست لامعة ولا تنتج فقاعات، فالفلز تحول إلى <b>مادة جديدة ذات خصائص مختلفة</b>.') }
 }).catch(err => console.error(err));
 window.__metallab = { sc, render };
 })();

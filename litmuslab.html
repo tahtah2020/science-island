@@ -7,15 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261127t142732">
+<link rel="stylesheet" href="game_kit.css?v=20261129t205815">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Litmus Lab.</noscript>
-<script src="firebase-config.js?v=20261127t142732"></script>
-<script src="chapters.js?v=20261127t142732"></script>
-<script src="common.js?v=20261127t142732"></script>
-<script src="science/g6_solutions.js?v=20261127t142732"></script>
-<script src="game_kit.js?v=20261127t142732"></script>
+<script src="firebase-config.js?v=20261129t205815"></script>
+<script src="chapters.js?v=20261129t205815"></script>
+<script src="common.js?v=20261129t205815"></script>
+<script src="science/g6_solutions.js?v=20261129t205815"></script>
+<script src="game_kit.js?v=20261129t205815"></script>
 <script>
 (() => {
 'use strict';
@@ -25,9 +26,10 @@
    Stage 1 (Warm Up): test lemon juice with one drop on a blue and a red strip.
    Stage 2 (Missions): 1) acidic; 2) alkaline; 3) neutral; 4) a solid stays in the dish; 5) a gas escapes.
    Stage 3 (Speed Round): acidic, neutral or alkaline? (a picture of each solution)
-   English first (Languages track); the Arabic book is added after the owner's review. The household items are the pictures science/assets/g6_i_*.webp; the strips and the dish are drawn here. */
+   English and Arabic (Arabic text from the Arabic book, 29 Nov 2026). The household items are the pictures science/assets/g6_i_*.webp; the strips and the dish are drawn here. */
 const A = window.G6SOL, at = A.at;
 const T = (en, ar) => SI.T(en, ar || en);
+const P = (m, f) => SI.G(m, f || m);   // Arabic for a boy / for a girl
 
 /* ---------- the scene: everything is drawn from this one state ---------- */
 const sc = { mode: 'test', item: 'lemon', res: null, dish: 'liquid', heat: false };
@@ -65,93 +67,94 @@ const set = o => () => { Object.assign(sc, o); g.paint(); };
 /* ---------- Stage 1 · Warm Up: test lemon juice ---------- */
 async function stage1() {
   show({ mode: 'test', item: 'lemon', res: null });
-  g.say(T('Welcome to the lab! Many solutions look clear and alike. What do we use to group them by how they change colour?', ''), 'point');
-  await g.choice({ options: [T('Litmus paper', ''), T('A ruler', ''), T('A filter only', '')], correct: T('Litmus paper', ''),
-    hint: T('It comes in two colours: blue and red.', ''), ok: T(`Solutions are divided into 3 groups by how they change the colour of ${kw('litmus paper')}.`, '') });
-  g.say(T('We put a blue strip and a red strip on the filter paper. How many drops of lemon juice do we add to both strips?', ''), 'think');
-  await g.choice({ options: [T('One drop', ''), T('A whole glass', ''), T('Ten drops', '')], correct: T('One drop', ''),
-    hint: T('We use a glass rod, and a little is enough.', ''), ok: T('We use a glass rod to add one drop of the solution to both litmus strips.', '') });
-  g.say(T('Look at the strips after the drop of lemon juice. What happened to the blue strip?', ''), 'think');
-  await g.choice({ options: [T('It turned red', ''), T('It stayed blue', ''), T('It turned green', '')], correct: T('It turned red', ''),
-    hint: T('Look at the end of the blue strip.', ''), ok: T('Lemon juice turned blue litmus paper red. It is an acidic solution.', ''), reveal: set({ res: 'acid' }) });
+  g.say(T('Welcome to the lab! Many solutions look clear and alike. What do we use to group them by how they change colour?', 'أهلاً بك في المعمل! محاليل كثيرة تبدو شفافة ومتشابهة. بماذا نصنّفها حسب تغيّر اللون؟'), 'point');
+  await g.choice({ options: [T('Litmus paper', 'ورقة عباد الشمس'), T('A ruler', 'مسطرة'), T('A filter only', 'ورق ترشيح فقط')], correct: T('Litmus paper', 'ورقة عباد الشمس'),
+    hint: T('It comes in two colours: blue and red.', 'لها لونان: أزرق وأحمر.'), ok: T(`Solutions are divided into 3 groups by how they change the colour of ${kw('litmus paper')}.`, `تُصنَّف المحاليل إلى ثلاث مجموعات حسب تأثيرها في لون ${kw('ورقة عباد الشمس')}.`) });
+  g.say(T('We put a blue strip and a red strip on the filter paper. How many drops of lemon juice do we add to both strips?', 'وضعنا شريطاً أزرق وشريطاً أحمر على ورق الترشيح. كم قطرة من عصير الليمون نضيف على الشريطين؟'), 'think');
+  await g.choice({ options: [T('One drop', 'قطرة واحدة'), T('A whole glass', 'كوباً كاملاً'), T('Ten drops', 'عشر قطرات')], correct: T('One drop', 'قطرة واحدة'),
+    hint: T('We use a glass rod, and a little is enough.', 'نستخدم الساق الزجاجية، والقليل يكفي.'), ok: T('We use a glass rod to add one drop of the solution to both litmus strips.', 'نستخدم الساق الزجاجية لإضافة قطرة واحدة من المحلول على كلا الشريطين.') });
+  g.say(T('Look at the strips after the drop of lemon juice. What happened to the blue strip?', P('انظر إلى الشريطين بعد قطرة عصير الليمون. ماذا حدث للشريط الأزرق؟', 'انظري إلى الشريطين بعد قطرة عصير الليمون. ماذا حدث للشريط الأزرق؟')), 'think');
+  await g.choice({ options: [T('It turned red', 'تحوّل إلى الأحمر'), T('It stayed blue', 'بقي أزرق'), T('It turned green', 'تحوّل إلى الأخضر')], correct: T('It turned red', 'تحوّل إلى الأحمر'),
+    hint: T('Look at the end of the blue strip.', P('انظر إلى طرف الشريط الأزرق.', 'انظري إلى طرف الشريط الأزرق.')), ok: T('Lemon juice turned blue litmus paper red. It is an acidic solution.', 'حوّل عصير الليمون ورقة عباد الشمس الزرقاء إلى الأحمر. إنه محلول حمضي.'), reveal: set({ res: 'acid' }) });
 }
 
 /* ---------- Stage 2 · Missions ---------- */
 async function mission1() {
-  await g.banner(T('Mission 1', 'المهمة ١'), T('Acidic solutions', ''));
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Acidic solutions', 'المحاليل الحمضية'));
   show({ mode: 'test', item: 'vinegar', res: null });
-  g.say(T('Now we test vinegar. It turns blue litmus paper red. What kind of solution is it?', ''), 'think');
-  await g.choice({ options: [T('Acidic', ''), T('Neutral', ''), T('Alkaline', '')], correct: T('Acidic', ''),
-    hint: T('An acidic solution turns blue litmus paper red.', ''), ok: T(`An ${kw('acidic')} solution turns blue litmus paper red. Examples: lemon juice, vinegar, hydrochloric acid.`, ''), reveal: set({ res: 'acid' }) });
-  g.say(T('Which of these solutions is also acidic?', ''), 'think');
-  await g.choice({ options: [T('Lemon juice', ''), T('Sugar water', ''), T('Soapy water', '')], correct: T('Lemon juice', ''),
-    hint: T('It is sour.', ''), ok: T('Lemon juice is acidic.', ''), reveal: set({ item: 'lemon', res: 'acid' }) });
+  g.say(T('Now we test vinegar. It turns blue litmus paper red. What kind of solution is it?', 'الآن نختبر الخل. إنه يحوّل ورقة عباد الشمس الزرقاء إلى الأحمر. ما نوع هذا المحلول؟'), 'think');
+  await g.choice({ options: [T('Acidic', 'حمضي'), T('Neutral', 'متعادل'), T('Alkaline', 'قلوي')], correct: T('Acidic', 'حمضي'),
+    hint: T('An acidic solution turns blue litmus paper red.', 'المحلول الحمضي يحوّل ورقة عباد الشمس الزرقاء إلى الأحمر.'), ok: T(`An ${kw('acidic')} solution turns blue litmus paper red. Examples: lemon juice, vinegar, hydrochloric acid.`, `المحلول ${kw('الحمضي')} يحوّل ورقة عباد الشمس الزرقاء إلى الأحمر. مثل: عصير الليمون، والخل، وحمض الهيدروكلوريك.`), reveal: set({ res: 'acid' }) });
+  g.say(T('Which of these solutions is also acidic?', 'أي هذه المحاليل حمضي أيضاً؟'), 'think');
+  await g.choice({ options: [T('Lemon juice', 'عصير الليمون'), T('Sugar water', 'الماء السكري'), T('Soapy water', 'محلول الصابون')], correct: T('Lemon juice', 'عصير الليمون'),
+    hint: T('It is sour.', 'طعمه لاذع.'), ok: T('Lemon juice is acidic.', 'عصير الليمون حمضي.'), reveal: set({ item: 'lemon', res: 'acid' }) });
 }
 async function mission2() {
-  await g.banner(T('Mission 2', 'المهمة ٢'), T('Alkaline solutions', ''));
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('Alkaline solutions', 'المحاليل القلوية'));
   show({ mode: 'test', item: 'soapwater', res: null });
-  g.say(T('Soapy water turned the red strip blue. What kind of solution is it?', ''), 'think');
-  await g.choice({ options: [T('Alkaline', ''), T('Acidic', ''), T('Neutral', '')], correct: T('Alkaline', ''),
-    hint: T('An alkaline solution turns red litmus paper blue.', ''), ok: T(`An ${kw('alkaline')} solution turns red litmus paper blue. Examples: soapy solution, limewater, ammonia solution.`, ''), reveal: set({ res: 'alkaline' }) });
-  g.say(T('What does an alkaline solution do to red litmus paper?', ''), 'think');
-  await g.choice({ options: [T('Turns it blue', ''), T('Turns it red', ''), T('Does not change it', '')], correct: T('Turns it blue', ''),
-    hint: T('It is the opposite of an acidic solution.', ''), ok: T('An alkaline solution turns red litmus paper blue.', '') });
+  g.say(T('Soapy water turned the red strip blue. What kind of solution is it?', 'حوّل محلول الصابون الشريط الأحمر إلى الأزرق. ما نوع هذا المحلول؟'), 'think');
+  await g.choice({ options: [T('Alkaline', 'قلوي'), T('Acidic', 'حمضي'), T('Neutral', 'متعادل')], correct: T('Alkaline', 'قلوي'),
+    hint: T('An alkaline solution turns red litmus paper blue.', 'المحلول القلوي يحوّل ورقة عباد الشمس الحمراء إلى الأزرق.'), ok: T(`An ${kw('alkaline')} solution turns red litmus paper blue. Examples: soapy solution, limewater, ammonia solution.`, `المحلول ${kw('القلوي')} يحوّل ورقة عباد الشمس الحمراء إلى الأزرق. مثل: محلول الصابون، وماء الجير، ومحلول الأمونيا.`), reveal: set({ res: 'alkaline' }) });
+  g.say(T('What does an alkaline solution do to red litmus paper?', 'ماذا يفعل المحلول القلوي بورقة عباد الشمس الحمراء؟'), 'think');
+  await g.choice({ options: [T('Turns it blue', 'يحوّلها إلى الأزرق'), T('Turns it red', 'يحوّلها إلى الأحمر'), T('Does not change it', 'لا يغيّر لونها')], correct: T('Turns it blue', 'يحوّلها إلى الأزرق'),
+    hint: T('It is the opposite of an acidic solution.', 'هو عكس المحلول الحمضي.'), ok: T('An alkaline solution turns red litmus paper blue.', 'المحلول القلوي يحوّل ورقة عباد الشمس الحمراء إلى الأزرق.') });
 }
 async function mission3() {
-  await g.banner(T('Mission 3', 'المهمة ٣'), T('Neutral solutions', ''));
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('Neutral solutions', 'المحاليل المتعادلة'));
   show({ mode: 'test', item: 'saltwater', res: null });
-  g.say(T('We add a drop of salt water. Nothing changes: the red strip stays red and the blue strip stays blue. What kind of solution is it?', ''), 'think');
-  await g.choice({ options: [T('Neutral', ''), T('Acidic', ''), T('Alkaline', '')], correct: T('Neutral', ''),
-    hint: T('It does not change the colour of either paper.', ''), ok: T(`A ${kw('neutral')} solution does not change the colour of either litmus paper. Examples: salt water, sugar water, distilled water.`, '') });
+  g.say(T('We add a drop of salt water. Nothing changes: the red strip stays red and the blue strip stays blue. What kind of solution is it?', 'نضيف قطرة من الماء المالح. لا يتغير شيء: الشريط الأحمر يبقى أحمر والأزرق يبقى أزرق. ما نوع هذا المحلول؟'), 'think');
+  await g.choice({ options: [T('Neutral', 'متعادل'), T('Acidic', 'حمضي'), T('Alkaline', 'قلوي')], correct: T('Neutral', 'متعادل'),
+    hint: T('It does not change the colour of either paper.', 'لا يغيّر لون أي من الورقتين.'), ok: T(`A ${kw('neutral')} solution does not change the colour of either litmus paper. Examples: salt water, sugar water, distilled water.`, `المحلول ${kw('المتعادل')} لا يغيّر لون أي من ورقتي عباد الشمس. مثل: الماء المالح، والماء السكري، والماء المقطر.`) });
   show({ item: 'sugarwater' });
-  g.say(T('Which of these solutions is neutral, just like salt water?', ''), 'think');
-  await g.choice({ options: [T('Sugar water', ''), T('Vinegar', ''), T('Soapy water', '')], correct: T('Sugar water', ''),
-    hint: T('It does not change either paper.', ''), ok: T('Sugar water is neutral.', '') });
+  g.say(T('Which of these solutions is neutral, just like salt water?', 'أي هذه المحاليل متعادل مثل الماء المالح؟'), 'think');
+  await g.choice({ options: [T('Sugar water', 'الماء السكري'), T('Vinegar', 'الخل'), T('Soapy water', 'محلول الصابون')], correct: T('Sugar water', 'الماء السكري'),
+    hint: T('It does not change either paper.', 'لا يغيّر أياً من الورقتين.'), ok: T('Sugar water is neutral.', 'الماء السكري متعادل.') });
 }
 async function mission4() {
-  await g.banner(T('Mission 4', 'المهمة ٤'), T('What is dissolved?', ''));
+  await g.banner(T('Mission 4', 'المهمة ٤'), T('What is dissolved?', 'ما الذي يذوب؟'));
   show({ mode: 'dish', item: 'saltwater', dish: 'liquid', heat: true });
-  g.say(T('We heat salt water gently in the evaporating dish, until the water evaporates. What is left at the bottom of the dish?', ''), 'think');
-  await g.choice({ options: [T('A white solid, the salt', ''), T('Nothing', ''), T('A gas', '')], correct: T('A white solid, the salt', ''),
-    hint: T('The water goes away, but the salt was dissolved in it.', ''), ok: T('When you evaporate the water, the dissolved solids, such as salt or baking soda, remain at the bottom of the dish.', ''), reveal: set({ dish: 'solid', heat: false }) });
-  g.say(T('Which tool do we use to transfer the solution into the evaporating dish?', ''), 'think');
-  await g.choice({ options: [T('A pipette', ''), T('A ruler', ''), T('Tweezers', '')], correct: T('A pipette', ''),
-    hint: T('It takes a little liquid and drops it.', ''), ok: T('We use a pipette to transfer the solution from the test tube into the evaporating dish.', '') });
+  g.say(T('We heat salt water gently in the evaporating dish, until the water evaporates. What is left at the bottom of the dish?', 'نسخّن الماء المالح برفق في طبق التبخير حتى يتبخر الماء. ماذا يتبقى في قاع الطبق؟'), 'think');
+  await g.choice({ options: [T('A white solid, the salt', 'مادة صلبة بيضاء هي الملح'), T('Nothing', 'لا شيء'), T('A gas', 'غاز')], correct: T('A white solid, the salt', 'مادة صلبة بيضاء هي الملح'),
+    hint: T('The water goes away, but the salt was dissolved in it.', 'الماء يتبخر، لكن الملح كان ذائباً فيه.'), ok: T('When you evaporate the water, the dissolved solids, such as salt or baking soda, remain at the bottom of the dish.', 'عند تبخير الماء تتبقى المواد الصلبة الذائبة، مثل الملح أو صودا الخبز، في قاع طبق التبخير.'), reveal: set({ dish: 'solid', heat: false }) });
+  g.say(T('Which tool do we use to transfer the solution into the evaporating dish?', 'ما الأداة التي ننقل بها المحلول إلى طبق التبخير؟'), 'think');
+  await g.choice({ options: [T('A pipette', 'الماصة'), T('A ruler', 'مسطرة'), T('Tweezers', 'الملقط')], correct: T('A pipette', 'الماصة'),
+    hint: T('It takes a little liquid and drops it.', 'تسحب قليلاً من السائل وتنقطه.'), ok: T('We use a pipette to transfer the solution from the test tube into the evaporating dish.', 'نستخدم الماصة لنقل المحلول من أنبوبة الاختبار إلى طبق التبخير.') });
 }
 async function mission5() {
-  await g.banner(T('Mission 5', 'المهمة ٥'), T('A gas that escapes', ''));
+  await g.banner(T('Mission 5', 'المهمة ٥'), T('A gas that escapes', 'غاز يتطاير'));
   show({ mode: 'dish', item: 'sparkling', dish: 'liquid', heat: true });
-  g.say(T('Now we evaporate sparkling water. What is dissolved in it?', ''), 'think');
-  await g.choice({ options: [T('Carbon dioxide gas', ''), T('Salt', ''), T('Sugar', '')], correct: T('Carbon dioxide gas', ''),
-    hint: T('It makes the bubbles.', ''), ok: T(`Sparkling water has ${kw('carbon dioxide')} gas dissolved in it.`, '') });
-  g.say(T('After the water evaporates, what is left in the dish?', ''), 'think');
-  await g.choice({ options: [T('Nothing', ''), T('A white solid', ''), T('Salt crystals', '')], correct: T('Nothing', ''),
-    hint: T('A dissolved gas escapes into the air.', ''), ok: T('Even if you evaporate the water, nothing will remain, because the dissolved substance escapes into the air.', ''), reveal: set({ dish: 'gas', heat: false }) });
-  g.say(T('One safety rule: when should you turn off the heat?', ''), 'think');
-  await g.choice({ options: [T('When only a little solution is left', ''), T('Never, keep heating on high heat', ''), T('Before you start', '')], correct: T('When only a little solution is left', ''),
-    hint: T('The remaining heat dries it completely.', ''), ok: T('Turn off the heat while a little liquid is still left, and let the remaining heat dry it. Do not touch heated objects until they cool down.', '') });
+  g.say(T('Now we evaporate sparkling water. What is dissolved in it?', 'الآن نبخّر المياه الفوارة. ما الذائب فيها؟'), 'think');
+  await g.choice({ options: [T('Carbon dioxide gas', 'غاز ثاني أكسيد الكربون'), T('Salt', 'الملح'), T('Sugar', 'السكر')], correct: T('Carbon dioxide gas', 'غاز ثاني أكسيد الكربون'),
+    hint: T('It makes the bubbles.', 'هو الذي يصنع الفقاعات.'), ok: T(`Sparkling water has ${kw('carbon dioxide')} gas dissolved in it.`, `تحتوي المياه الفوارة على غاز ${kw('ثاني أكسيد الكربون')} ذائباً فيها.`) });
+  g.say(T('After the water evaporates, what is left in the dish?', 'بعد أن يتبخر الماء، ماذا يتبقى في الطبق؟'), 'think');
+  await g.choice({ options: [T('Nothing', 'لا شيء'), T('A white solid', 'مادة صلبة بيضاء'), T('Salt crystals', 'بلورات ملح')], correct: T('Nothing', 'لا شيء'),
+    hint: T('A dissolved gas escapes into the air.', 'الغاز الذائب يتطاير في الهواء.'), ok: T('Even if you evaporate the water, nothing will remain, because the dissolved substance escapes into the air.', 'حتى إن بخّرنا الماء فلن يتبقى أي شيء؛ لأن المادة الغازية الذائبة تتصاعد وتتطاير في الهواء.'), reveal: set({ dish: 'gas', heat: false }) });
+  g.say(T('One safety rule: when should you turn off the heat?', 'قاعدة سلامة: متى نطفئ الموقد؟'), 'think');
+  await g.choice({ options: [T('When only a little solution is left', 'عندما يتبقى قليل من المحلول فقط'), T('Never, keep heating on high heat', 'لا نطفئه أبداً، نستمر على نار شديدة'), T('Before you start', 'قبل أن نبدأ')], correct: T('When only a little solution is left', 'عندما يتبقى قليل من المحلول فقط'),
+    hint: T('The remaining heat dries it completely.', 'الحرارة المتبقية تبخّر الباقي تماماً.'), ok: T('Turn off the heat while a little liquid is still left, and let the remaining heat dry it. Do not touch heated objects until they cool down.', 'أطفئ الموقد عندما يتبقى مقدار قليل جداً من السائل، واترك الحرارة المتبقية لتبخّر ما تبقى. ولا تلمس الأدوات الساخنة حتى تبرد تماماً.') });
 }
 async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); await mission5(); }
 
 /* ---------- Stage 3 · Speed Round: acidic, neutral or alkaline? ---------- */
 const SPEED = [['lemon', 'Lemon juice', 'acid'], ['saltwater', 'Salt water', 'neutral'], ['soapwater', 'Soapy water', 'alkaline'], ['vinegar', 'Vinegar', 'acid'], ['sugarwater', 'Sugar water', 'neutral'],
   ['beaker', 'Limewater', 'alkaline'], ['beaker', 'Hydrochloric acid', 'acid'], ['beaker', 'Distilled water', 'neutral'], ['beaker', 'Ammonia solution', 'alkaline']];
+const SAR = {'Lemon juice': 'عصير الليمون', 'Salt water': 'الماء المالح', 'Soapy water': 'محلول الصابون', 'Vinegar': 'الخل', 'Sugar water': 'الماء السكري', 'Limewater': 'ماء الجير', 'Hydrochloric acid': 'حمض الهيدروكلوريك', 'Distilled water': 'الماء المقطر', 'Ammonia solution': 'محلول الأمونيا'};
 const spic = nm => `<image href="science/assets/g6_i_${nm}.webp" width="100" height="100"/>`;
 async function stage3() {
   show({ mode: 'test', item: 'beaker', res: null });
   await g.speedRound({
-    items: g.shuffle(SPEED).slice(0, 8).map(([nm, label, ans]) => ({ t: T(label, ''), ans, pic: spic(nm), box: '0 0 100 100' })), rounds: 8,
-    buttons: [{ label: T('Acidic', ''), value: 'acid', c: 0 }, { label: T('Neutral', ''), value: 'neutral', c: 1 }, { label: T('Alkaline', ''), value: 'alkaline', c: 2 }],
-    ask: T('How does it change litmus paper?', ''),
-    intro: T('Speed Round! I will name a solution. Is it <b>acidic</b> (blue turns red), <b>neutral</b> (no change) or <b>alkaline</b> (red turns blue)? 8 rounds!', ''),
-    think: T('Acidic, neutral or alkaline?', '') });
+    items: g.shuffle(SPEED).slice(0, 8).map(([nm, label, ans]) => ({ t: T(label, SAR[label]), ans, pic: spic(nm), box: '0 0 100 100' })), rounds: 8,
+    buttons: [{ label: T('Acidic', 'حمضي'), value: 'acid', c: 0 }, { label: T('Neutral', 'متعادل'), value: 'neutral', c: 1 }, { label: T('Alkaline', 'قلوي'), value: 'alkaline', c: 2 }],
+    ask: T('How does it change litmus paper?', 'كيف يغيّر ورقة عباد الشمس؟'),
+    intro: T('Speed Round! I will name a solution. Is it <b>acidic</b> (blue turns red), <b>neutral</b> (no change) or <b>alkaline</b> (red turns blue)? 8 rounds!', 'جولة السرعة! سأذكر محلولاً. هل هو <b>حمضي</b> (الأزرق يصير أحمر)، أم <b>متعادل</b> (لا تغيير)، أم <b>قلوي</b> (الأحمر يصير أزرق)؟ ٨ جولات!'),
+    think: T('Acidic, neutral or alkaline?', 'حمضي أم متعادل أم قلوي؟') });
 }
 
 g.run({
-  intro: T(`Hi, <b>${g.name()}</b>! Today we work in the <b>Litmus Lab</b>: we group solutions with litmus paper and find out what is dissolved in them.`, ''),
+  intro: T(`Hi, <b>${g.name()}</b>! Today we work in the <b>Litmus Lab</b>: we group solutions with litmus paper and find out what is dissolved in them.`, `أهلاً يا <b>${g.name()}</b>! نعمل اليوم في <b>معمل ورقة عباد الشمس</b>: نصنّف المحاليل بورقة عباد الشمس ونكتشف ما يذوب فيها.`),
   stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
-  done: { title: T('Litmus Lab expert!', ''),
-    text: T('<b>Acidic</b> solutions turn blue litmus paper red, <b>alkaline</b> solutions turn red litmus paper blue, and <b>neutral</b> solutions change neither. By evaporating a solution we find what was dissolved: a <b>solid</b> stays in the dish, a <b>gas</b> escapes and nothing remains.', '') }
+  done: { title: T('Litmus Lab expert!', P('خبير معمل ورقة عباد الشمس!', 'خبيرة معمل ورقة عباد الشمس!')),
+    text: T('<b>Acidic</b> solutions turn blue litmus paper red, <b>alkaline</b> solutions turn red litmus paper blue, and <b>neutral</b> solutions change neither. By evaporating a solution we find what was dissolved: a <b>solid</b> stays in the dish, a <b>gas</b> escapes and nothing remains.', 'المحاليل <b>الحمضية</b> تحوّل ورقة عباد الشمس الزرقاء إلى الأحمر، و<b>القلوية</b> تحوّل الحمراء إلى الأزرق، و<b>المتعادلة</b> لا تغيّر أياً منهما. وبتبخير المحلول نعرف ما كان ذائباً فيه: <b>المادة الصلبة</b> تبقى في الطبق، و<b>الغاز</b> يتطاير ولا يتبقى شيء.') }
 }).catch(err => console.error(err));
 window.__litmuslab = { sc, render };
 })();
