@@ -1,0 +1,46 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple friendly shapes, square picture. Absolutely no text, no letters, no numbers, no symbols, no writing on any sign anywhere.",
+ "images": [
+  {
+   "file": "m6_road",
+   "prompt": "A straight desert highway in Egypt with tall electricity pylons beside it, sandy ground, a clear blue sky, one small car far away. No road signs.",
+   "seed": 4000,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_rack",
+   "prompt": "A clothes shop with a long round rack of shirts and dresses on hangers in many colours, shelves behind. No people, no signs, no price tags.",
+   "seed": 4010,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_coaster",
+   "prompt": "A colourful roller coaster in an amusement park with a red track making a big loop and a small train of empty cars on the track, blue sky. No people.",
+   "seed": 4020,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_ramp",
+   "prompt": "A wide steel ramp going up into a big ferry ship at a harbour, two lorries and a car driving up the ramp onto the ship, sea water around. Nobody visible.",
+   "seed": 4030,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_panbal",
+   "prompt": "An old-fashioned kitchen pan balance with two round metal pans on a light blue painted metal base, standing on a wooden table, pans level. Plain wall behind.",
+   "seed": 4040,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
