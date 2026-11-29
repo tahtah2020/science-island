@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Sign Patrol · Equations and Inequalities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261129t214225">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Sign Patrol.</noscript>
+<script src="firebase-config.js?v=20261129t214225"></script>
+<script src="chapters.js?v=20261129t214225"></script>
+<script src="common.js?v=20261129t214225"></script>
+<script src="math/g6_art.js?v=20261129t214225"></script>
+<script src="game_kit.js?v=20261129t214225"></script>
+<script>
+(() => {
+'use strict';
+/* Sign Patrol · the game of Unit 4, Equations and Inequalities (Math, Grade 6, Languages track). Built on the shared game kit (game_kit.js).
+   Scenes: the pan balance (pan6), the signs (sign6), inequalities on a number line (ineq6) and generated pictures (m6Photo) of math/g6_art.js, plain mode.
+   Stage 1 (Warm Up): solve the pan balances (lesson 1, book pages 59-60).
+   Stage 2 (Missions): 1 the road sign · 2 the sale sign · 3 the weight sign (lesson 2) · 4 read the number line (lesson 3).
+   Stage 3 (Speed Round): is it a solution of x < 9? (lesson 3).
+   Every T('English', 'عربي') has both languages. Numbers stay left to right. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const INK = '#1f3d57';
+const D = () => window.CH_DIAGRAMS;
+const sc = { pic: null, sub: '', dx: 0, dy: 0, k: 1 };
+const VW = 420, VH = 280;
+const txt = (x, y, s, fs = 22, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" unicode-bidi="embed" font-size="${fs}" font-weight="900" fill="${fill}">${s}</text>`;
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.pic) s += `<g transform="translate(${sc.dx} ${sc.dy}) scale(${sc.k})">${D()[sc.pic.name]({ pic: Object.assign({ plain: true }, sc.pic.pic) })}</g>`;
+  if (sc.sub) s += txt(210, 262, sc.sub, 18, '#3a5c75');
+  return s;
+}
+const g = G4Game({ ch: 'mg6u4', logo: '🚦', title: ['Sign Patrol', 'دورية الإشارات'], sub: ['Unit 4 · Equations and Inequalities', 'الوحدة 4 · المعادلات والمتباينات'],
+  bg: 'math/assets/bg_mg6u4.svg', bgc: '#fde6cf', label: ['A pan balance, a sign or a number line for each question', 'ميزان أو إشارة أو خط أعداد لكل سؤال'], render });
+const pan = (lx, lo, rx, ro, sub) => Object.assign(sc, { pic: { name: 'pan6', pic: { l: { x: lx, ones: lo }, r: { x: rx, ones: ro } } }, sub: sub || '', dx: 40, dy: 10, k: 1.0 });
+const sign = (pic, sub) => Object.assign(sc, { pic: { name: 'sign6', pic }, sub: sub || '', dx: pic.kind === 'weight' ? 18 : pic.kind === 'sale' ? 100 : 110, dy: 14, k: pic.kind === 'weight' ? 1.12 : 1.1 });
+const line = (v, dir, closed) => Object.assign(sc, { pic: { name: 'ineq6', pic: { min: -8, max: 5, v, dir, closed, dots: true } }, sub: '', dx: 10, dy: 60, k: 1.18 });
+
+/* ---------- Stage 1 · Warm Up: pan balances ---------- */
+async function stage1() {
+  const R = [[1, 0, 0, 3, 'x = ?', '3', ['3', '1', '4', '0']], [1, 8, 0, 17, 'x + 8 = 17', '9', ['9', '25', '8', '17']], [3, 0, 0, 9, '3x = 9', '3', ['3', '6', '27', '9']], [4, 0, 0, 16, '4x = 16', '4', ['4', '12', '20', '64']]];
+  for (let i = 0; i < R.length; i++) {
+    const [lx, lo, rx, ro, eq, ans, opts] = R[i];
+    pan(lx, lo, rx, ro, eq); g.paint();
+    g.say(i ? T('The pans are level. What is x?', 'الكفتين متزنين. x بكام؟') : T('Welcome to Sign Patrol! First, the pan balance: it is level, so both sides are equal. What is x?', 'أهلًا في دورية الإشارات! الأول الميزان: الكفتين متزنين، يعني الناحيتين متساويين. x بكام؟'), i ? 'think' : 'wave');
+    await g.choice({ options: opts, correct: ans, hint: lo ? T('Take the same number of 1 blocks from both sides.', 'شيل نفس عدد قطع الواحد من الناحيتين.') : T('Share the 1 blocks equally among the x blocks.', 'وزّع قطع الواحد بالتساوي على قطع x.'), ok: T(`x = ${ans}: the pans stay level.`, `${L('x = ' + ans)}: الكفتين يفضلوا متزنين.`) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {                 // the road sign
+  sign({ kind: 'speed', n: 40 }); g.paint();
+  g.say(T('Mission 1: the road sign. The speed limit is 40 km/hr. A car drives at 43 km/hr. Is that acceptable?', 'المهمة ١: إشارة الطريق. حد السرعة 40 كم/س. عربية ماشية 43 كم/س. ده مسموح؟'), 'point');
+  await g.choice({ options: [T('No, too fast', 'لأ، أسرع من المسموح'), T('Yes, it is fine', 'أيوه، مسموح')], correct: T('No, too fast', 'لأ، أسرع من المسموح'), hint: T('Not more than 40.', 'مش أكتر من 40.'), ok: T('43 > 40, so it is too fast.', `${L('43 > 40')}، يعني أسرع من المسموح.`) });
+  sign({ kind: 'speed', n: 40 }); g.paint();
+  g.say(T('Which inequality shows the acceptable speeds s?', 'أي متباينة توضح السرعات المسموحة s؟'), 'think');
+  await g.choice({ options: ['s ≤ 40', 's ≥ 40', 's < 40', 's = 40'], correct: 's ≤ 40', hint: T('40 itself is allowed.', '40 نفسها مسموحة.'), ok: T('40 or less: s ≤ 40.', `40 أو أقل: ${L('s ≤ 40')}.`) });
+}
+async function mission2() {                 // the sale sign
+  sign({ kind: 'sale', price: '150.99' }); g.paint();
+  g.say(T('Mission 2: the sale rack. "Starting at 150.99 LE". Which price could you pay?', 'المهمة ٢: رف التخفيضات. «تبدأ من 150.99 جنيه». أي سعر ممكن تدفعه؟'), 'point');
+  await g.choice({ options: ['180.99 LE', '140.99 LE', '150.49 LE', '120.99 LE'], correct: '180.99 LE', hint: T('The starting price is the lowest.', 'سعر البداية هو أقل سعر.'), ok: T('180.99 ≥ 150.99.', L('180.99 ≥ 150.99') + '.') });
+  sign({ kind: 'sale', price: '150.99' }); g.paint();
+  g.say(T('Which inequality shows the prices p?', 'أي متباينة توضح الأسعار p؟'), 'think');
+  await g.choice({ options: ['p ≥ 150.99', 'p ≤ 150.99', 'p < 150.99'], correct: 'p ≥ 150.99', hint: T('150.99 and more.', '150.99 وأكتر.'), ok: T('The prices start at 150.99 and go up.', 'الأسعار بتبدأ من 150.99 وتطلع.') });
+}
+async function mission3() {                 // the weight sign
+  sign({ kind: 'weight' }); g.paint();
+  g.say(T('Mission 3: the ramp. 3 vehicles are stowed on it. Which weights are allowed?', 'المهمة ٣: الرصيف. 3 عربيات واقفين عليه. أي أوزان مسموحة؟'), 'point');
+  await g.choice({ options: ['15,000 + 16,000 + 14,000 kg', '20,000 + 18,000 + 12,000 kg', '30,000 + 10,000 + 9,000 kg'], correct: '15,000 + 16,000 + 14,000 kg', hint: T('Add them: 47,000 kg or less?', 'اجمعهم: 47,000 كجم أو أقل؟'), ok: T('45,000 ≤ 47,000.', L('45,000 ≤ 47,000') + '.') });
+  sign({ kind: 'weight' }); g.paint();
+  g.say(T('A lorry of 26,000 kg wants to cross the ramp. Can it?', 'لوري وزنه 26,000 كجم عايز يعدي على الرصيف. ينفع؟'), 'think');
+  await g.choice({ options: [T('No', 'لأ'), T('Yes', 'أيوه')], correct: T('No', 'لأ'), hint: T('Compare with 24,500 kg.', 'قارن بـ 24,500 كجم.'), ok: T('26,000 > 24,500: too heavy.', `${L('26,000 > 24,500')}: تقيل زيادة.`) });
+}
+async function mission4() {                 // lesson 3: read the number line
+  const R = [[-1, 1, false, 'x > −1'], [-6, -1, true, 'x ≤ −6'], [2, 1, true, 'x ≥ 2']];
+  const all = ['x > ', 'x < ', 'x ≥ ', 'x ≤ '];
+  for (let i = 0; i < R.length; i++) {
+    const [v, dir, closed, ans] = R[i], vs = String(v).replace('-', '−');
+    line(v, dir, closed); g.paint();
+    g.say(i ? T('Which inequality is this?', 'دي أي متباينة؟') : T('Mission 4: read the number line. Which inequality does it show?', 'المهمة ٤: اقرا خط الأعداد. بيوضح أي متباينة؟'), i ? 'think' : 'point');
+    await g.choice({ options: all.map(a => a + vs), correct: ans, hint: T('Open circle: < or >. Closed circle: ≤ or ≥. Look where the ray goes.', 'دايرة فاضية: < أو >. دايرة مليانة: ≤ أو ≥. وبص السهم رايح فين.'), ok: T(`It is ${ans}.`, `هي ${L(ans)}.`) });
+  }
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: a solution of x < 9? ---------- */
+const BT = [{ label: T('Solution', 'حل'), value: 'y', c: 0 }, { label: T('Not a solution', 'مش حل'), value: 'n', c: 1 }];
+const ITEMS = [['−9', 'y'], ['10', 'n'], ['0', 'y'], ['2.4', 'y'], ['9.1', 'n'], ['−0.9', 'y'], ['8.9', 'y'], ['−6', 'y'], ['15', 'n'], ['9', 'n']];
+const WHY = { y: T('It is less than 9.', 'أقل من 9.'), n: T('It is not less than 9.', 'مش أقل من 9.') };
+async function stage3() {
+  Object.assign(sc, { pic: null, sub: '' }); g.paint();
+  await g.speedRound({ items: ITEMS.map(([t, r]) => ({ t: L('x = ' + t), ans: r, why: WHY[r] })), rounds: 8, ms: 10000, buttons: BT,
+    ask: T('A solution of x < 9?', 'حل للمتباينة x < 9؟'), intro: T('Speed Round! A value comes in. Is it a solution of x < 9?', 'جولة السرعة! هتظهرلك قيمة. هل هي حل للمتباينة x < 9؟'),
+    think: T('Less than 9?', 'أقل من 9؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Join Reesho's Sign Patrol: balance the pans to solve equations, read the speed, sale and weight signs, and catch the solutions of inequalities. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! انضم لدورية إشارات ريشو: وازن الكفتين وحل المعادلات، واقرا إشارات السرعة والتخفيضات والوزن، والقط حلول المتباينات. تلات مراحل: التسخين، والمهمات، وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can solve equations with a pan balance, read limits as inequalities and show them on a number line. Next, try the questions of this unit.', 'بقيت تحل المعادلات بالميزان، وتقرا الحدود كمتباينات وترسمها على خط الأعداد. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

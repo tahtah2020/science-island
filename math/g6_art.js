@@ -12,6 +12,9 @@
      Unit 3: table6     (picture only)            q.pic = { head: ['x', '3(2x + 1)'], rows: [['1', '?']], w: [90, 120] }  a table; a cell '?' is drawn as a coral box to fill
              scale6     (picture only)            q.pic = { l: '3(2x + 1)', r: '6x + 3', tilt: 0 | -1 | 1 | null }  a balance; null = level, no answer shown (pans drawn level with '?')
              m6Photo    (picture only)            q.pic = { img: 'm6_hen', label: 'A hen on her nest' }  a generated picture from math/assets/<img>.webp
+     Unit 4: pan6       (picture only)            q.pic = { l: { x: 4, ones: 0 }, r: { x: 0, ones: 16 } }  the book's pan balance with x blocks and 1 blocks
+             ineq6      (picture only)            q.pic = { min: -8, max: 5, v: -1, dir: 1 | -1, closed: true, dots: true, eq: '' }  an inequality on a number line (ray, open/closed circle, integer dots)
+             sign6      (picture only)            q.pic = { kind: 'speed', n: 40 } | { kind: 'sale', price: '150.99' } | { kind: 'weight' }  the book's signs, drawn again
    Numbers stay left to right, also for an Arabic player. Names read by screen readers describe what is drawn, never the answer. */
 (function () {
   'use strict';
@@ -205,5 +208,51 @@
     const img = `<defs><clipPath id="m6c_${esc(p.img)}"><rect x="10" y="10" width="300" height="300" rx="18"/></clipPath></defs><image href="math/assets/${esc(p.img)}.webp" x="10" y="10" width="300" height="300" clip-path="url(#m6c_${esc(p.img)})" preserveAspectRatio="xMidYMid slice"/>`;
     return open_(q, 320, 320, label) + img + close_(q);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo });
+
+  /* ================= Unit 4: pan balance, inequality on a number line, signs ================= */
+  function pan6(q) {
+    const p = (q && q.pic) || {}, W = 340, H = 210, name = T('A pan balance with x blocks and 1 blocks', 'ميزان ذو كفتين عليه قطع x وقطع 1');
+    const side = (cx, o) => {
+      o = o || {}; let s = '', y = 118;
+      for (let i = 0; i < (o.x || 0); i++) { s += `<rect x="${cx - 46}" y="${y - 16}" width="92" height="16" rx="3" fill="#f6a54b" stroke="#c46f1c" stroke-width="1.5"/>` + lab(cx, y - 4, 'x', { fs: 11, fill: '#fff' }); y -= 17; }
+      const n = o.ones || 0, per = 5, rows = Math.ceil(n / per);
+      for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per, w = Math.min(per, n - r * per), x0 = cx - w * 9; s += `<rect x="${x0 + c * 18}" y="${y - 17 - r * 17}" width="16" height="16" rx="2" fill="#7a5cc4" stroke="#4f3896" stroke-width="1"/>` + lab(x0 + c * 18 + 8, y - 5 - r * 17, '1', { fs: 9, fill: '#fff' }); }
+      return s;
+    };
+    let s = open_(q, W, H, name);
+    s += `<rect x="40" y="170" width="260" height="22" rx="6" fill="#cfd8df" stroke="${COL.ink}" stroke-width="2"/><rect x="160" y="130" width="20" height="42" fill="#cfd8df" stroke="${COL.ink}" stroke-width="2"/><circle cx="170" cy="138" r="12" fill="#e9eef2" stroke="${COL.ink}" stroke-width="2"/>`;
+    s += `<rect x="30" y="120" width="120" height="10" rx="4" fill="#b9c4cc" stroke="${COL.ink}" stroke-width="2"/><rect x="190" y="120" width="120" height="10" rx="4" fill="#b9c4cc" stroke="${COL.ink}" stroke-width="2"/>`;
+    s += side(90, p.l) + side(250, p.r);
+    return s + close_(q);
+  }
+  function ineq6(q) {
+    const p = (q && q.pic) || {}, min = p.min == null ? -8 : p.min, max = p.max == null ? 5 : p.max, span = max - min, X0 = 24, W = 292, Y = 74, X = v => X0 + (v - min) / span * W;
+    const name = T('An inequality drawn on a number line', 'متباينة مرسومة على خط الأعداد');
+    let s = open_(q, 340, 110, name);
+    s += `<path d="M10 ${Y}H330" stroke="${COL.ink}" stroke-width="2.5"/><path d="M18 ${Y - 6}L8 ${Y}L18 ${Y + 6}M322 ${Y - 6}L332 ${Y}L322 ${Y + 6}" fill="none" stroke="${COL.ink}" stroke-width="2.5"/>`;
+    for (let v = min; v <= max; v++) s += `<path d="M${f1(X(v))} ${Y - 6}V${Y + 6}" stroke="${COL.ink}" stroke-width="2"/>` + num(X(v), Y + 24, fmt(v), { fs: 11 });
+    if (p.v != null) {
+      const xv = X(p.v), end = p.dir > 0 ? 326 : 14;
+      s += `<path d="M${f1(xv)} ${Y - 10}V${Y - 26}H${f1(end)}" fill="none" stroke="${COL.ink}" stroke-width="2.5"/><path d="M${f1(end - 8 * p.dir)} ${Y - 32}L${f1(end)} ${Y - 26}L${f1(end - 8 * p.dir)} ${Y - 20}" fill="none" stroke="${COL.ink}" stroke-width="2.5"/>`;
+      if (p.dots) for (let v = Math.ceil(min); v <= max; v++) if ((p.dir > 0 ? v > p.v : v < p.v)) s += `<circle cx="${f1(X(v))}" cy="${Y}" r="6" fill="${COL.purpleD}"/>`;
+      s += `<circle cx="${f1(xv)}" cy="${Y}" r="7" fill="${p.closed ? COL.purpleD : '#fff'}" stroke="${COL.purpleD}" stroke-width="3"/>`;
+      if (p.eq) s += num(170, 18, p.eq, { fs: 15 });
+    }
+    return s + close_(q);
+  }
+  function sign6(q) {
+    const p = (q && q.pic) || {}, kind = p.kind || 'speed';
+    if (kind === 'speed') {
+      const name = T('A round speed-limit sign', 'علامة دائرية لحد السرعة');
+      return open_(q, 200, 200, name) + `<rect x="94" y="150" width="12" height="46" fill="#8a96a0"/><circle cx="100" cy="86" r="70" fill="#fff" stroke="#d8342c" stroke-width="16"/>` + num(100, 108, esc(p.n || 40), { fs: 56 }) + close_(q);
+    }
+    if (kind === 'sale') {
+      const name = T('A yellow sale sign', 'لافتة تخفيضات صفراء');
+      return open_(q, 220, 200, name) + `<rect x="30" y="18" width="160" height="164" rx="10" fill="#fbe14b" stroke="#c9a40e" stroke-width="4"/>` + num(110, 66, 'SALE', { fs: 34 }) + num(110, 108, 'Starting at', { fs: 18, fw: 800 }) + num(110, 148, esc(p.price || '150.99') + ' LE', { fs: 24 }) + close_(q);
+    }
+    const name = T('A caution sign with weight limits', 'لافتة تحذير بحدود الوزن');
+    return open_(q, 340, 190, name) + `<rect x="12" y="12" width="316" height="166" rx="10" fill="#fff" stroke="#d8342c" stroke-width="3"/><rect x="12" y="12" width="316" height="34" rx="10" fill="#d8342c"/>` + num(170, 36, 'CAUTION', { fs: 18, fill: '#fff' }) + num(170, 72, 'Weight Restrictions', { fs: 15 })
+      + num(170, 104, 'Vehicles stowed on the ramp (total):', { fs: 12, fw: 800 }) + num(170, 122, 'not more than 47,000 kg', { fs: 13 }) + num(170, 150, 'Vehicles crossing the ramp:', { fs: 12, fw: 800 }) + num(170, 168, 'not more than 24,500 kg', { fs: 13 }) + close_(q);
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo, pan6, ineq6, sign6 });
 })();
