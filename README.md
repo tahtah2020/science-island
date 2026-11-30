@@ -627,3 +627,7 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 ## Grade 6 Math Unit 3, Arabic track (1 Dec 2026)
 - `math/questions_mg6u3_ar.js` from the Arabic ministry book (pages 34-57, owner's PDF): the Arabic book is a translation of the English one (same numbers, situations, Latin variable letters), so the file mirrors the English file idea by idea (ids K1-Q5, 180 phrasings, same types/answers; EN/AR parity passes). Names follow the Arabic book (أمنية، منة، هديل، وردة، رضا، عمار، تامر، باهر، محمد، علي، كمال، حازم، فارس، العمة فرح، مرام). Expressions inside Arabic sentences and options are wrapped in LRI/PDI (`L()`).
 - To free K-R for the Arabic files of units 3-4, the Arabic November bank `mg6b` ids were renamed K1-R2 → S1-W6 (note in its header).
+
+### Math G6 unit 4 · Arabic track (1 Dec 2026)
+- `math/questions_mg6u4_ar.js`: mirror of `questions_mg6u4.js` from the Arabic book (pp 58–66): same ids R/X/Y, 16 ideas, 68 phrasings; the Arabic book says «الكتلة» for the ramp sign.
+- `sign6` in `math/g6_art.js` now draws Arabic text («الخصم / أسعار تبدأ من … جنيهًا», «تحذير / القيود المرتبطة بالكتلة») when the quiz is in Arabic.

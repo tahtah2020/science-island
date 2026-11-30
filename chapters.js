@@ -526,7 +526,7 @@ window.CHAPTERS = [
     lessonsAr: ['تكوين تعبيرات رياضية', 'تحليل التعبيرات الرياضية', 'كتابة مقادير جبرية', 'ترتيب العمليات والأسس', 'إيجاد قيمة المقدار الجبري', 'تطبيقات على المقادير الجبرية', 'تحديد المقادير الجبرية المتكافئة'] },
   { id: 'mg6u4', subject: 'math', grade: 'g6', n: 4, title: 'Equations and Inequalities', titleAr: 'المعادلات والمتباينات', icon: '⚖️', tint: '#ffe6cc', ready: true,
     lessons: ['Solving Algebraic Equations', 'Exploring Inequalities', 'Solving Inequalities'],
-    questions: 'math/questions_mg6u4.js', art: 'math/g6_art.js', questMax: 20, bookOrder: true,
+    questions: 'math/questions_mg6u4.js', questionsAr: 'math/questions_mg6u4_ar.js', art: 'math/g6_art.js', questMax: 20, bookOrder: true,
     game: { href: 'math-signs.html', name: "Sign Patrol", nameAr: "دورية الإشارات", icon: '🚦', hint: 'Balance the pans to solve equations, read the speed, sale and weight signs, and catch the solutions of inequalities', hintAr: 'وازن الكفتين لحل المعادلات، واقرأ إشارات السرعة والتخفيضات والوزن، والقط حلول المتباينات' },
     map: { img: 'math/assets/map_mg6u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'math/assets/map_mg6u4.svg', quizBg: 'math/assets/bg_mg6u4.svg',

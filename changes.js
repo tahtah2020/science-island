@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-11-30', title: 'الرياضيات للصف السادس: الوحدة الرابعة بالعربي',
+    items: [
+      { text: 'أسئلة الوحدة الرابعة «المعادلات والمتباينات» للمسار العربي', links: [{ label: 'الوحدة الرابعة', href: 'chapters.html', ch: 'mg6u4' }] }
+    ] },
   { date: '2026-11-30', title: 'رياضيات الصف السادس: الوحدة الثالثة للمسار العربي',
     items: [
       { text: 'الوحدة الثالثة «المقادير الجبرية» صارت متاحة لطلاب المسار العربي: ١٨٠ سؤالًا بالعربي بنفس صور ولعبة «خلّي الميزان متزن»', links: [{ label: 'الوحدة الثالثة', href: 'map.html', ch: 'mg6u3' }] }

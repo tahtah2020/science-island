@@ -252,11 +252,11 @@
     }
     if (kind === 'sale') {
       const name = T('A yellow sale sign', 'لافتة تخفيضات صفراء');
-      return open_(q, 220, 200, name) + `<rect x="30" y="18" width="160" height="164" rx="10" fill="#fbe14b" stroke="#c9a40e" stroke-width="4"/>` + num(110, 66, 'SALE', { fs: 34 }) + num(110, 108, 'Starting at', { fs: 18, fw: 800 }) + num(110, 148, esc(p.price || '150.99') + ' LE', { fs: 24 }) + close_(q);
+      return open_(q, 220, 200, name) + `<rect x="30" y="18" width="160" height="164" rx="10" fill="#fbe14b" stroke="#c9a40e" stroke-width="4"/>` + num(110, 66, T('SALE', '\u2067الخصم\u2069'), { fs: 34 }) + num(110, 108, T('Starting at', '\u2067أسعار تبدأ من\u2069'), { fs: 18, fw: 800 }) + num(110, 148, T((p.price || '150.99') + ' LE', '\u2067' + (p.price || '150.99') + ' جنيهًا\u2069'), { fs: 24 }) + close_(q);
     }
     const name = T('A caution sign with weight limits', 'لافتة تحذير بحدود الوزن');
-    return open_(q, 340, 190, name) + `<rect x="12" y="12" width="316" height="166" rx="10" fill="#fff" stroke="#d8342c" stroke-width="3"/><rect x="12" y="12" width="316" height="34" rx="10" fill="#d8342c"/>` + num(170, 36, 'CAUTION', { fs: 18, fill: '#fff' }) + num(170, 72, 'Weight Restrictions', { fs: 15 })
-      + num(170, 104, 'Vehicles stowed on the ramp (total):', { fs: 12, fw: 800 }) + num(170, 122, 'not more than 47,000 kg', { fs: 13 }) + num(170, 150, 'Vehicles crossing the ramp:', { fs: 12, fw: 800 }) + num(170, 168, 'not more than 24,500 kg', { fs: 13 }) + close_(q);
+    return open_(q, 340, 190, name) + `<rect x="12" y="12" width="316" height="166" rx="10" fill="#fff" stroke="#d8342c" stroke-width="3"/><rect x="12" y="12" width="316" height="34" rx="10" fill="#d8342c"/>` + num(170, 36, T('CAUTION', '\u2067تحذير\u2069'), { fs: 18, fill: '#fff' }) + num(170, 72, T('Weight Restrictions', '\u2067القيود المرتبطة بالكتلة\u2069'), { fs: 15 })
+      + num(170, 104, T('Vehicles stowed on the ramp (total):', '\u2067كتلة المركبات التي تقف على المنحدر:\u2069'), { fs: 12, fw: 800 }) + num(170, 122, T('not more than 47,000 kg', '\u2067لا تتجاوز 47,000 كجم\u2069'), { fs: 13 }) + num(170, 150, T('Vehicles crossing the ramp:', '\u2067كتلة المركبات التي تنتقل عبر المنحدر:\u2069'), { fs: 12, fw: 800 }) + num(170, 168, T('not more than 24,500 kg', '\u2067لا تتجاوز 24,500 كجم\u2069'), { fs: 13 }) + close_(q);
   }
 
   /* ================= Unit 5: a relationship on the coordinate plane ================= */
