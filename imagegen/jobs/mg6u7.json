@@ -1,0 +1,67 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple friendly shapes, square picture. Absolutely no text, no letters, no numbers, no symbols, no writing anywhere.",
+ "images": [
+  {
+   "file": "m6_seesaw",
+   "prompt": "A long wooden plank balanced on a white triangle like a seesaw, on a plain pink background. Nothing else.",
+   "seed": 7000,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_cards",
+   "prompt": "A school table covered with colourful handmade greeting cards, scissors, glue, coloured paper and crayons. No people.",
+   "seed": 7010,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_pencils",
+   "prompt": "A heap of yellow sharpened pencils and a pencil sharpener with curly shavings on a wooden desk.",
+   "seed": 7020,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_thermo",
+   "prompt": "A big outdoor thermometer with red liquid hanging on a wall under a bright hot sun and a blue sky. The scale has only plain lines, no numbers.",
+   "seed": 7030,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_band",
+   "prompt": "Musical instruments of a school band resting on chairs in a music room: a drum, a trumpet, a violin and a flute. No people.",
+   "seed": 7040,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_running",
+   "prompt": "A running track around a green field in a park with sports shoes and a water bottle at the start line. No people.",
+   "seed": 7050,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_hiking",
+   "prompt": "A mountain hiking trail in South Sinai with red granite rocks, a backpack and a walking stick resting on a rock. No people.",
+   "seed": 7060,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_giraffe",
+   "prompt": "Two giraffes of different heights standing in a savanna with acacia trees, blue sky.",
+   "seed": 7070,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
