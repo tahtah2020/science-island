@@ -631,3 +631,6 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 ### Math G6 unit 4 · Arabic track (1 Dec 2026)
 - `math/questions_mg6u4_ar.js`: mirror of `questions_mg6u4.js` from the Arabic book (pp 58–66): same ids R/X/Y, 16 ideas, 68 phrasings; the Arabic book says «الكتلة» for the ramp sign.
 - `sign6` in `math/g6_art.js` now draws Arabic text («الخصم / أسعار تبدأ من … جنيهًا», «تحذير / القيود المرتبطة بالكتلة») when the quiz is in Arabic.
+
+### Math G6 unit 5 · Arabic track (1 Dec 2026)
+- `math/questions_mg6u5_ar.js`: mirror of `questions_mg6u5.js` from the Arabic book (pp 68–78): same ids Z1–Z21, 21 ideas, 88 phrasings; Arabic names of rides, food and games; tables read from the right (x/y label in the right column), mixed cells wrapped in RLI.

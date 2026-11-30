@@ -533,7 +533,7 @@ window.CHAPTERS = [
     lessonsAr: ['حل المعادلات الجبرية', 'استكشاف المتباينات', 'حل المتباينات'] },
   { id: 'mg6u5', subject: 'math', grade: 'g6', n: 5, title: 'Dependent and Independent Variables', titleAr: 'المتغيرات التابعة والمستقلة', icon: '📈', tint: '#ffe6cc', ready: true,
     lessons: ['The Relationship between Dependent and Independent Variables', 'Applications on Dependent and Independent Variables', 'Analyzing the Relationship between Dependent and Independent Variables', 'Graph Representation for Dependent and Independent Variables'],
-    questions: 'math/questions_mg6u5.js', art: 'math/g6_art.js', questMax: 24, bookOrder: true,
+    questions: 'math/questions_mg6u5.js', questionsAr: 'math/questions_mg6u5_ar.js', art: 'math/g6_art.js', questMax: 24, bookOrder: true,
     game: { href: 'math-park.html', name: "A Day at the Park", nameAr: "يوم في الملاهي", icon: '🎡', hint: 'Independent and dependent variables at the amusement park: rides, food, rules, tables and graphs', hintAr: 'المتغير المستقل والتابع في الملاهي: الألعاب والأكل والقواعد والجداول والتمثيل البياني' },
     map: { img: 'math/assets/map_mg6u5.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'math/assets/map_mg6u5.svg', quizBg: 'math/assets/bg_mg6u5.svg',
