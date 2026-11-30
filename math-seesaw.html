@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Balance the Seesaw · Measures of Central Tendency and Spread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261130t205611">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Balance the Seesaw.</noscript>
+<script src="firebase-config.js?v=20261130t205611"></script>
+<script src="chapters.js?v=20261130t205611"></script>
+<script src="common.js?v=20261130t205611"></script>
+<script src="math/g6_art.js?v=20261130t205611"></script>
+<script src="game_kit.js?v=20261130t205611"></script>
+<script>
+(() => {
+'use strict';
+/* Balance the Seesaw · the game of Unit 7, Measures of Central Tendency and Spread (Math, Grade 6, Languages track). Built on the shared game kit (game_kit.js).
+   Scenes: dot6, table6, box6 and m6Photo of math/g6_art.js, plain mode, with the book's data (see the header of math/questions_mg6u7.js).
+   Stage 1 (Warm Up): the mean as a fair share (lesson 2, book pages 102-104).
+   Stage 2 (Missions): 1 the balance point (1) · 2 two strategies (2) · 3 outliers, mean or median (3) · 4 the range (4).
+   Stage 3 (Speed Round): mean, median, mode or range? (lessons 1-4).
+   Every T('English', 'عربي') has both languages. Numbers stay left to right. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const INK = '#1f3d57';
+const D = () => window.CH_DIAGRAMS;
+const sc = { pic: null, sub: '', big: '', dx: 0, dy: 0, k: 1 };
+const VW = 420, VH = 280;
+const txt = (x, y, s, fs = 22, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" unicode-bidi="embed" font-size="${fs}" font-weight="900" fill="${fill}">${s}</text>`;
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.pic) s += `<g transform="translate(${sc.dx} ${sc.dy}) scale(${sc.k})">${D()[sc.pic.name]({ pic: Object.assign({ plain: true }, sc.pic.pic) })}</g>`;
+  if (sc.big) {
+    const words = String(sc.big).split(' '), lines = [''];
+    words.forEach(w => { if ((lines[lines.length - 1] + ' ' + w).length > 34) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim(); });
+    s += `<rect x="20" y="86" width="380" height="${40 + lines.length * 26}" rx="18" fill="#fff" stroke="#9db3c4" stroke-width="3"/>` + lines.map((l, i) => txt(210, 120 + i * 26, l, 18)).join('');
+  }
+  if (sc.sub) s += txt(210, 268, sc.sub, 15, '#3a5c75');
+  return s;
+}
+const g = G4Game({ ch: 'mg6u7', logo: '⚖️', title: ['Balance the Seesaw', 'وازن الأرجوحة'], sub: ['Unit 7 · Measures of Central Tendency and Spread', 'الوحدة 7 · مقاييس النزعة المركزية والانتشار'],
+  bg: 'math/assets/bg_mg6u7.svg', bgc: '#e2f2dd', label: ['A graph or a picture of the data for each question', 'تمثيل بياني أو صورة للبيانات لكل سؤال'], render });
+const fig = (name, pic, dx, dy, k) => Object.assign(sc, { pic: { name, pic }, big: '', sub: '', dx, dy, k });
+const card = big => Object.assign(sc, { pic: null, big, sub: '' });
+const G1 = [['Group 1', 'Pencils'], [['Student A', '3'], ['Student B', '12'], ['Student C', '6'], ['Student D', '8'], ['Student E', '2'], ['Student F', '5']], [150, 110]];
+const G4 = [['Group 4', 'Pencils'], [['Student M', '9'], ['Student N', '3'], ['Student O', '12'], ['Student P', '8'], ['Student Q', '8']], [150, 110]];
+const tbl = t => fig('table6', { head: t[0], rows: t[1], w: t[2] }, 40, 4, 1.3);
+const SA = { min: 0, max: 15, n: { 3: 1, 4: 1, 5: 2, 6: 4, 7: 2, 8: 1, 9: 1 }, title: "Student A's Graph" };
+const SB = { min: 0, max: 15, n: { 3: 2, 4: 1, 5: 2, 6: 3, 7: 1, 9: 3 }, title: "Student B's Graph" };
+const SIB = { min: 0, max: 9, n: { 0: 3, 1: 7, 2: 4, 3: 2, 4: 1, 5: 1, 9: 1 }, title: 'Number of Siblings' };
+const PTS = { min: 10, max: 30, lab: 2, n: { 11: 1, 14: 2, 18: 3, 21: 2, 22: 2, 24: 2, 25: 2, 28: 2 }, title: 'Points Scored per Game' };
+const HIK = { min: 10, max: 60, lab: 5, n: { 10: 2, 12: 1, 14: 1, 15: 3, 17: 2, 20: 3, 21: 4, 23: 1, 27: 1, 30: 2, 32: 1, 33: 1, 60: 1 }, title: 'Hiking Club Members by Age' };
+
+/* ---------- Stage 1 · Warm Up: the fair share ---------- */
+async function stage1() {
+  tbl(G1); g.paint();
+  g.say(T(`Welcome! Group 1 brought pencils for the test. They want a ${kw('fair share')}: everyone gets the same. How many pencils is that altogether?`, `أهلًا! المجموعة ١ جابت أقلام للامتحان، وعايزين ${kw('نصيب عادل')}: كل واحد ياخد زي التاني. الأقلام كلها كام؟`), 'wave');
+  await g.choice({ options: ['36', '12', '30', '6'], correct: '36', hint: T('Add the column.', 'اجمع العمود.'), ok: T('3 + 12 + 6 + 8 + 2 + 5 = 36.', L('3 + 12 + 6 + 8 + 2 + 5 = 36') + '.') });
+  tbl(G1); g.paint();
+  g.say(T('Share the 36 pencils among the 6 students. How many does each get?', 'وزّع الـ 36 قلم على الـ 6 طلاب. كل واحد ياخد كام؟'), 'think');
+  await g.choice({ options: ['6', '5', '7', '36'], correct: '6', hint: T('36 ÷ 6.', L('36 ÷ 6') + '.'), ok: T('6 each: that is the mean.', 'كل واحد 6: ده الوسط الحسابي.') });
+  card(T('42 pencils, 6 students', '42 قلم، 6 طلاب')); g.paint();
+  g.say(T('Group 3 had 42 pencils for 6 students. How many should each get?', 'المجموعة ٣ معاها 42 قلم لـ 6 طلاب. كل واحد ياخد كام؟'), 'think');
+  await g.choice({ options: ['7', '6', '4', '42'], correct: '7', hint: T('42 ÷ 6.', L('42 ÷ 6') + '.'), ok: T('7 pencils each.', '7 أقلام لكل واحد.') });
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  card(T('The mean is the balance point', 'الوسط الحسابي هو نقطة الاتزان')); g.paint();
+  g.say(T('Mission 1: the balance point. The mean is where the data balance, like this seesaw. Ready?', 'المهمة ١: نقطة الاتزان. الوسط الحسابي هو المكان اللي البيانات بتتوازن عنده، زي الأرجوحة دي. جاهز؟'), 'point');
+  await g.next();
+  fig('dot6', SA, 30, 20, 1.06); g.paint();
+  g.say(T('Student A\'s graph is symmetric. Where is its balance point?', 'رسم الطالب A متماثل. نقطة اتزانه فين؟'), 'think');
+  await g.choice({ options: ['6', '3', '9', '4'], correct: '6', hint: T('The middle of the mirror shape.', 'نص الشكل المتماثل.'), ok: T('Both sides mirror each other around 6.', 'الناحيتين متماثلين حوالين 6.') });
+  fig('dot6', SB, 30, 20, 1.06); g.paint();
+  g.say(T('Student B\'s graph is not symmetric. Its 12 values add up to 72. What is the mean?', 'رسم الطالب B مش متماثل. مجموع قيمه الـ 12 هو 72. الوسط كام؟'), 'think');
+  await g.choice({ options: ['6', '7', '5', '12'], correct: '6', hint: T('72 ÷ 12.', L('72 ÷ 12') + '.'), ok: T('72 ÷ 12 = 6: the same balance point.', `${L('72 ÷ 12 = 6')}: نفس نقطة الاتزان.`) });
+}
+async function mission2() {
+  tbl(G4); g.paint();
+  g.say(T('Mission 2: Student P adds all the pencils and divides by the number of students. Which expression is his method for Group 4?', 'المهمة ٢: الطالب P بيجمع كل الأقلام ويقسم على عدد الطلاب. أي تعبير بيمثل طريقته للمجموعة ٤؟'), 'point');
+  await g.choice({ options: ['(9 + 3 + 12 + 8 + 8) ÷ 5', '9 + 3 + 12 + 8 + 8 ÷ 5', '12 − 3'], correct: '(9 + 3 + 12 + 8 + 8) ÷ 5', hint: T('Brackets for the sum.', 'أقواس للمجموع.'), ok: T('Add first, then divide.', 'نجمع الأول، وبعدين نقسم.') });
+  tbl(G4); g.paint();
+  g.say(T('So what is the mean of Group 4?', 'يبقى وسط المجموعة ٤ كام؟'), 'think');
+  await g.choice({ options: ['8', '9', '12', '40'], correct: '8', hint: T('40 ÷ 5.', L('40 ÷ 5') + '.'), ok: T('40 ÷ 5 = 8 pencils each.', `${L('40 ÷ 5 = 8')} أقلام لكل واحد.`) });
+}
+async function mission3() {
+  fig('dot6', SIB, 30, 20, 1.06); g.paint();
+  g.say(T('Mission 3: outliers. One student has 9 siblings! What does this outlier do to the mean?', 'المهمة ٣: القيم المتطرفة. طالب عنده 9 إخوات! القيمة المتطرفة دي بتعمل إيه في الوسط؟'), 'point');
+  await g.choice({ options: [T('Makes it much higher', 'بتعليه كتير'), T('No effect', 'ملهاش تأثير'), T('Makes it lower', 'بتقلله')], correct: T('Makes it much higher', 'بتعليه كتير'), hint: T('A big value pulls the balance point.', 'القيمة الكبيرة بتشد نقطة الاتزان.'), ok: T('The mean moves toward the outlier.', 'الوسط بيتحرك ناحية القيمة المتطرفة.') });
+  fig('dot6', SIB, 30, 20, 1.06); g.paint();
+  g.say(T('Which measure of center is better here?', 'أي مقياس للنزعة المركزية أحسن هنا؟'), 'think');
+  await g.choice({ options: [T('Median', 'الوسيط'), T('Mean', 'الوسط الحسابي')], correct: T('Median', 'الوسيط'), hint: T('Which one ignores how far the outlier is?', 'مين اللي مش بيتأثر ببُعد القيمة المتطرفة؟'), ok: T('The median stays in the middle.', 'الوسيط بيفضل في النص.') });
+  card('0, 0, 0, 1, 4, 7, 9, 11, 12, 12, 13, 15, 17, 18'); g.paint();
+  g.say(T('What is the mode of this data set?', 'المنوال للبيانات دي كام؟'), 'think');
+  await g.choice({ options: ['0', '12', '10', '18'], correct: '0', hint: T('The value that appears most often.', 'القيمة الأكتر تكرارًا.'), ok: T('0 appears three times.', '0 بتتكرر تلات مرات.') });
+}
+async function mission4() {
+  fig('dot6', PTS, 30, 20, 1.06); g.paint();
+  g.say(T('Mission 4: the range. Omar says the range of his points is 20. What is the correct range?', 'المهمة ٤: المدى. عمر بيقول إن مدى نقطه 20. المدى الصحيح كام؟'), 'point');
+  await g.choice({ options: ['17', '20', '28', '11'], correct: '17', hint: T('The last dot − the first dot.', 'آخر نقطة − أول نقطة.'), ok: T('28 − 11 = 17. Omar used the ends of the line.', `${L('28 − 11 = 17')}. عمر استخدم أطراف الخط.`) });
+  fig('dot6', HIK, 30, 20, 1.06); g.paint();
+  g.say(T('The hiking club\'s range is 50. Why does it give a poor picture of most ages?', 'مدى نادي المشي 50. ليه مش بيوضح أعمار أغلب الأعضاء كويس؟'), 'think');
+  await g.choice({ options: [T('One 60-year-old is an outlier', 'عضو عمره 60 قيمة متطرفة'), T('Everyone is 60', 'الكل عمره 60'), T('There are no members', 'مفيش أعضاء')], correct: T('One 60-year-old is an outlier', 'عضو عمره 60 قيمة متطرفة'), hint: T('Look far to the right.', 'بص في أقصى اليمين.'), ok: T('Most members are 10 to 33.', 'أغلب الأعضاء من 10 لـ 33.') });
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: which measure? ---------- */
+const BT = [{ label: T('Mean', 'الوسط'), value: 'a', c: 0 }, { label: T('Median', 'الوسيط'), value: 'm', c: 1 }, { label: T('Mode', 'المنوال'), value: 'o', c: 2 }, { label: T('Range', 'المدى'), value: 'r', c: 3 }];
+const ITEMS = [
+  [T('Sum of the values ÷ how many values', 'مجموع القيم ÷ عددها'), 'a'], [T('The middle of the ordered data', 'القيمة اللي في نص البيانات المرتبة'), 'm'], [T('The value that appears most often', 'القيمة الأكتر تكرارًا'), 'o'], [T('Greatest value − least value', 'أكبر قيمة − أصغر قيمة'), 'r'],
+  [T('The balance point of the data', 'نقطة اتزان البيانات'), 'a'], [T('The fair share', 'النصيب العادل'), 'a'], [T('Best typical value when there is an outlier', 'أحسن قيمة نموذجية لما يكون فيه قيمة متطرفة'), 'm'], [T('Tells how spread out the data are', 'بيوضح البيانات منتشرة قد إيه'), 'r'],
+  [T('The tallest stack on a dot plot', 'أطول عمود نقط'), 'o']];
+const WHY = { a: T('The mean: add, then divide.', 'الوسط: نجمع وبعدين نقسم.'), m: T('The median: the middle value.', 'الوسيط: القيمة اللي في النص.'), o: T('The mode: the most common value.', 'المنوال: القيمة الأكتر تكرارًا.'), r: T('The range: the spread.', 'المدى: مقدار الانتشار.') };
+async function stage3() {
+  Object.assign(sc, { pic: null, sub: '', big: '' }); g.paint();
+  await g.speedRound({ items: ITEMS.map(([t, r]) => ({ t, ans: r, why: WHY[r] })), rounds: 8, ms: 12000, buttons: BT,
+    ask: T('Which measure?', 'أي مقياس؟'), intro: T('Speed Round! A description comes in. Is it the mean, the median, the mode or the range?', 'جولة السرعة! هيظهرلك وصف. ده الوسط ولا الوسيط ولا المنوال ولا المدى؟'),
+    think: T('Center or spread?', 'مركز ولا انتشار؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Balance the seesaw with Reesho: the mean as a balance point and a fair share, the median, the mode, outliers and the range. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! وازن الأرجوحة مع ريشو: الوسط الحسابي كنقطة اتزان ونصيب عادل، والوسيط، والمنوال، والقيم المتطرفة، والمدى. تلات مراحل: التسخين، والمهمات، وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can find the mean, median, mode and range, and tell when an outlier changes the picture. Next, try the questions of this unit.', 'بقيت تحسب الوسط والوسيط والمنوال والمدى، وتعرف إمتى القيمة المتطرفة بتغيّر الصورة. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

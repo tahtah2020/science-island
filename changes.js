@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-11-30', title: 'رياضيات الصف السادس لغات: الوحدة السابعة',
+    items: [
+      { text: 'الوحدة السابعة «مقاييس النزعة المركزية والانتشار»: ٧٧ سؤالًا في ٤ دروس بتمثيلات مرسومة وتلميحات، ولعبة «وازن الأرجوحة»', links: [{ label: 'Unit 7', href: 'map.html', ch: 'mg6u7' }] }
+    ] },
   { date: '2026-11-30', title: 'رياضيات الصف السادس لغات: الوحدة السادسة',
     items: [
       { text: 'الوحدة السادسة «توزيع البيانات» (Data Distributions): ١٠٧ أسئلة في ٥ دروس بتمثيلات بيانية مرسومة وتلميحات، ولعبة «كبسولة الزمن»', links: [{ label: 'Unit 6', href: 'map.html', ch: 'mg6u6' }] }

@@ -16,7 +16,7 @@
              ineq6      (picture only)            q.pic = { min: -8, max: 5, v: -1, dir: 1 | -1, closed: true, dots: true, eq: '' }  an inequality on a number line (ray, open/closed circle, integer dots)
              sign6      (picture only)            q.pic = { kind: 'speed', n: 40 } | { kind: 'sale', price: '150.99' } | { kind: 'weight' }  the book's signs, drawn again
      Unit 5: graph6     (picture only)            q.pic = { pts: [[1, 1.5], [2, 3]], xmax: 6, ymax: 9, ystep: 1.5, xl: 'x', yl: 'y', line: true }  points of a relationship on a coordinate plane
-     Unit 6: dot6       (picture only)            q.pic = { min: 0, max: 11, n: { 0: 4, 1: 6 }, title: '', xl: '' }  a dot plot (one dot per data value)
+     Unit 6: dot6       (picture only)            q.pic = { min: 0, max: 11, n: { 0: 4, 1: 6 }, title: '', xl: '', lab: 1 }  (lab: label every lab-th tick; dots shrink for long lines)  a dot plot (one dot per data value)
              bars6      (picture only)            q.pic = { cats: ['0', '1'], vals: [3, 6], ymax: 8, step: 1, hist: false, title: '', xl: '', yl: '' }  a bar graph (gaps) or histogram (hist: bars touch)
              box6       (picture only)            q.pic = { five: [0, 2.5, 11, 14, 18], min: 0, max: 20, step: 2, show: true | false, tags: ['A','B','C','D','E'] }  a box plot over a number line
    Numbers stay left to right, also for an Arabic player. Names read by screen readers describe what is drawn, never the answer. */
@@ -282,8 +282,9 @@
     let s = open_(q, 340, 226, name);
     if (p.title) s += num(170, 18, p.title, { fs: 13 });
     s += `<path d="M14 ${Y}H328" stroke="${COL.ink}" stroke-width="2"/>`;
-    for (let v = min; v <= max; v++) s += `<path d="M${f1(X(v))} ${Y - 5}V${Y + 5}" stroke="${COL.ink}" stroke-width="1.5"/>` + num(X(v), Y + 19, fmt(v), { fs: 11 });
-    Object.keys(n).forEach(k => { for (let i = 0; i < n[k]; i++) s += `<circle cx="${f1(X(+k))}" cy="${Y - 13 - i * 15}" r="6" fill="${COL.purpleD}"/>`; });
+    const lab = p.lab || 1, r = Math.max(3.2, Math.min(6, 200 / (max - min)));
+    for (let v = min; v <= max; v++) s += `<path d="M${f1(X(v))} ${Y - (v % lab ? 3 : 5)}V${Y + (v % lab ? 3 : 5)}" stroke="${COL.ink}" stroke-width="1.5"/>` + (v % lab ? '' : num(X(v), Y + 19, fmt(v), { fs: 11 }));
+    Object.keys(n).forEach(k => { for (let i = 0; i < n[k]; i++) s += `<circle cx="${f1(X(+k))}" cy="${f1(Y - 8 - r - i * (2 * r + 2.5))}" r="${f1(r)}" fill="${COL.purpleD}"/>`; });
     if (p.xl) s += num(170, Y + 40, p.xl, { fs: 12 });
     return s + close_(q);
   }
