@@ -1,0 +1,53 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple friendly shapes, square picture. Absolutely no text, no letters, no numbers, no symbols, no writing anywhere.",
+ "images": [
+  {
+   "file": "m6_capsule",
+   "prompt": "An old metal time capsule box opened on the ground of an Egyptian schoolyard, with old photos, a notebook and folded papers inside, a small shovel beside it. No people.",
+   "seed": 6000,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_cinema",
+   "prompt": "Inside a movie theater: rows of empty red velvet seats facing a big glowing blank screen with blue light rays. No people.",
+   "seed": 6010,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_tree",
+   "prompt": "A big tree trunk in a green park with a yellow measuring tape wrapped around the trunk. No people.",
+   "seed": 6020,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_dice",
+   "prompt": "Two white number cubes with dots on a green table, a pencil and a sheet of squared paper beside them. The paper is empty.",
+   "seed": 6030,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_music",
+   "prompt": "A smartphone with big headphones and a few musical notes floating above them, on a desk. The phone screen shows only colourful shapes.",
+   "seed": 6040,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_hoop",
+   "prompt": "An outdoor basketball court with one hoop and an orange ball under it, sunny day. No people.",
+   "seed": 6050,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
