@@ -1,0 +1,81 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple friendly shapes, square picture. Absolutely no text, no letters, no numbers, no symbols, no writing on any sign anywhere.",
+ "images": [
+  {
+   "file": "m6_ferris",
+   "prompt": "A big colourful Ferris wheel with red cabins in an amusement park, green trees around it, blue sky. No people.",
+   "seed": 5000,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_swing",
+   "prompt": "A chair swing ride in an amusement park: a tall pole with a round colourful top and empty swing seats hanging on chains, flying outwards. No people.",
+   "seed": 5010,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_viking",
+   "prompt": "A pirate-ship swing ride in an amusement park: a big wooden boat hanging from a frame, swinging high, empty, blue sky. No people.",
+   "seed": 5020,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_scrambler",
+   "prompt": "A scrambler ride in an amusement park under a red and white striped circus tent roof, small round red cars on spinning arms, empty. No people.",
+   "seed": 5030,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_food",
+   "prompt": "A cheerful amusement-park food stand with a striped awning, a box of popcorn, a falafel sandwich, a hawawshi bread, a plate of kofta skewers and a bottle of water on the counter. No people, no signs.",
+   "seed": 5040,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_ringtoss",
+   "prompt": "An amusement-park ring toss game: rows of glass bottles on a wooden stand and a few colourful plastic rings beside them. No people, no signs.",
+   "seed": 5050,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_balloons",
+   "prompt": "An amusement-park balloon pop game: a wall full of colourful balloons pinned to a board and three small darts on the counter. No people, no signs.",
+   "seed": 5060,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_hoops",
+   "prompt": "An amusement-park basketball game booth with three basketball hoops in a row and orange basketballs on the counter. No people, no signs.",
+   "seed": 5070,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_trailmix",
+   "prompt": "A clear plastic bag of trail mix with peanuts and raisins inside, on a dark table.",
+   "seed": 5080,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "m6_tickets",
+   "prompt": "A ticket booth at the entrance of an amusement park with a small window, a strip of red paper tickets on the counter, a Ferris wheel behind. No people, no writing.",
+   "seed": 5090,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
