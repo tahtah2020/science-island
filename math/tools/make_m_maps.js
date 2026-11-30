@@ -106,6 +106,7 @@ g4Island('mg6u1', '#fbe3b8', [[540, 1180, 1, '2'], [590, 1190, .9, '3'], [640, 1
 g4Island('mg6u2', '#e9e3f6', [[540, 1180, 1, '−'], [590, 1190, .9, '0'], [640, 1182, .8, '+']]);
 g4Island('mg6u3', '#d8ecdf', [[540, 1180, 1, 'x'], [590, 1190, .9, '+'], [640, 1182, .8, '²']]);
 g4Island('mg6u4', '#fde6cf', [[540, 1180, 1, '='], [590, 1190, .9, '<'], [640, 1182, .8, '≥']]);
+g4Island('mg6u5', '#dbe9fb', [[540, 1180, 1, 'x'], [590, 1190, .9, '→'], [640, 1182, .8, 'y']]);
 
 /* ---------- Grade 5 · Unit 2 · Sinai Number Trail: a desert island with red mountains, sand dunes, the gulf, a factor tree and a Venn board ---------- */
 (function () {

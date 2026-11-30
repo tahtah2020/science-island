@@ -15,6 +15,7 @@
      Unit 4: pan6       (picture only)            q.pic = { l: { x: 4, ones: 0 }, r: { x: 0, ones: 16 } }  the book's pan balance with x blocks and 1 blocks
              ineq6      (picture only)            q.pic = { min: -8, max: 5, v: -1, dir: 1 | -1, closed: true, dots: true, eq: '' }  an inequality on a number line (ray, open/closed circle, integer dots)
              sign6      (picture only)            q.pic = { kind: 'speed', n: 40 } | { kind: 'sale', price: '150.99' } | { kind: 'weight' }  the book's signs, drawn again
+     Unit 5: graph6     (picture only)            q.pic = { pts: [[1, 1.5], [2, 3]], xmax: 6, ymax: 9, ystep: 1.5, xl: 'x', yl: 'y', line: true }  points of a relationship on a coordinate plane
    Numbers stay left to right, also for an Arabic player. Names read by screen readers describe what is drawn, never the answer. */
 (function () {
   'use strict';
@@ -254,5 +255,21 @@
     return open_(q, 340, 190, name) + `<rect x="12" y="12" width="316" height="166" rx="10" fill="#fff" stroke="#d8342c" stroke-width="3"/><rect x="12" y="12" width="316" height="34" rx="10" fill="#d8342c"/>` + num(170, 36, 'CAUTION', { fs: 18, fill: '#fff' }) + num(170, 72, 'Weight Restrictions', { fs: 15 })
       + num(170, 104, 'Vehicles stowed on the ramp (total):', { fs: 12, fw: 800 }) + num(170, 122, 'not more than 47,000 kg', { fs: 13 }) + num(170, 150, 'Vehicles crossing the ramp:', { fs: 12, fw: 800 }) + num(170, 168, 'not more than 24,500 kg', { fs: 13 }) + close_(q);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo, pan6, ineq6, sign6 });
+
+  /* ================= Unit 5: a relationship on the coordinate plane ================= */
+  function graph6(q) {
+    const p = (q && q.pic) || {}, xmax = p.xmax || 6, ymax = p.ymax || 10, ys = p.ystep || 1, X0 = 46, Y0 = 196, GW = 260, GH = 170;
+    const X = v => X0 + v / xmax * GW, Y = v => Y0 - v / ymax * GH;
+    const name = T('A graph of points on a coordinate plane', 'تمثيل بياني لنقاط على المستوى الإحداثي');
+    let s = open_(q, 330, 240, name);
+    for (let v = 0; v <= xmax; v++) s += `<path d="M${f1(X(v))} ${Y0}V${f1(Y(ymax))}" stroke="#dfe7ee" stroke-width="1"/>` + num(X(v), Y0 + 16, fmt(v), { fs: 11 });
+    for (let v = 0; v <= ymax + 1e-9; v += ys) s += `<path d="M${X0} ${f1(Y(v))}H${f1(X(xmax))}" stroke="#dfe7ee" stroke-width="1"/>` + num(X0 - 6, Y(v) + 4, fmt(Math.round(v * 100) / 100), { fs: 10, anchor: 'end' });
+    s += `<path d="M${X0} ${Y0}H${f1(X(xmax) + 10)}M${X0} ${Y0}V${f1(Y(ymax) - 10)}" stroke="${COL.ink}" stroke-width="2.5"/>`;
+    s += num(X(xmax) + 14, Y0 + 4, esc(p.xl || 'x'), { fs: 13, anchor: 'start' }) + num(X0, Y(ymax) - 16, esc(p.yl || 'y'), { fs: 13 });
+    const pts = p.pts || [];
+    if (p.line && pts.length > 1) s += `<path d="M${pts.map(([a, b]) => f1(X(a)) + ' ' + f1(Y(b))).join('L')}" fill="none" stroke="${COL.purple}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    pts.forEach(([a, b]) => { s += `<circle cx="${f1(X(a))}" cy="${f1(Y(b))}" r="5.5" fill="${COL.coral}" stroke="#fff" stroke-width="1.5"/>`; });
+    return s + close_(q);
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo, pan6, ineq6, sign6, graph6 });
 })();

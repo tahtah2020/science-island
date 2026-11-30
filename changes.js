@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-11-30', title: 'رياضيات الصف السادس لغات: الوحدة الخامسة',
+    items: [
+      { text: 'الوحدة الخامسة «المتغيرات التابعة والمستقلة» (Dependent and Independent Variables): ٨٨ سؤالًا في ٤ دروس بتلميحات وصور، ولعبة «يوم في الملاهي»', links: [{ label: 'Unit 5', href: 'map.html', ch: 'mg6u5' }] }
+    ] },
   { date: '2026-11-29', title: 'رياضيات الصف السادس لغات: الوحدة الرابعة',
     items: [
       { text: 'الوحدة الرابعة «المعادلات والمتباينات» (Equations and Inequalities): ٦٨ سؤالًا في ٣ دروس بتلميحات وصور، ولعبة «دورية الإشارات»', links: [{ label: 'Unit 4', href: 'map.html', ch: 'mg6u4' }] }

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>A Day at the Park · Dependent and Independent Variables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261130t072202">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play A Day at the Park.</noscript>
+<script src="firebase-config.js?v=20261130t072202"></script>
+<script src="chapters.js?v=20261130t072202"></script>
+<script src="common.js?v=20261130t072202"></script>
+<script src="math/g6_art.js?v=20261130t072202"></script>
+<script src="game_kit.js?v=20261130t072202"></script>
+<script>
+(() => {
+'use strict';
+/* A Day at the Park · the game of Unit 5, Dependent and Independent Variables (Math, Grade 6, Languages track). Built on the shared game kit (game_kit.js).
+   Scenes: the generated park pictures (m6Photo), the price boards and x/y tables (table6) and the graphs (graph6) of math/g6_art.js, plain mode.
+   Stage 1 (Warm Up): what depends on what (lesson 1, book pages 69-71).
+   Stage 2 (Missions): 1 ride equations (2) · 2 the food stand (2) · 3 rules and tables (3) · 4 games and graphs (4).
+   Stage 3 (Speed Round): independent or dependent? (lessons 1-4).
+   Every T('English', 'عربي') has both languages. Equations stay left to right. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const INK = '#1f3d57';
+const D = () => window.CH_DIAGRAMS;
+const sc = { pic: null, sub: '', dx: 0, dy: 0, k: 1 };
+const VW = 420, VH = 280;
+const txt = (x, y, s, fs = 22, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" unicode-bidi="embed" font-size="${fs}" font-weight="900" fill="${fill}">${s}</text>`;
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.pic) s += `<g transform="translate(${sc.dx} ${sc.dy}) scale(${sc.k})">${D()[sc.pic.name]({ pic: Object.assign({ plain: true }, sc.pic.pic) })}</g>`;
+  if (sc.big) s += `<rect x="30" y="100" width="360" height="80" rx="18" fill="#fff" stroke="#9db3c4" stroke-width="3"/>` + txt(210, 150, sc.big, 26);
+  if (sc.sub) s += txt(210, 268, sc.sub, 17, '#3a5c75');
+  return s;
+}
+const g = G4Game({ ch: 'mg6u5', logo: '🎡', title: ['A Day at the Park', 'يوم في الملاهي'], sub: ['Unit 5 · Dependent and Independent Variables', 'الوحدة 5 · المتغيرات التابعة والمستقلة'],
+  bg: 'math/assets/bg_mg6u5.svg', bgc: '#dbe9fb', label: ['A park picture, a price board, a table or a graph for each question', 'صورة من الملاهي أو لوحة أسعار أو جدول أو تمثيل بياني لكل سؤال'], render });
+const photo = (img, sub) => Object.assign(sc, { big: '', pic: { name: 'm6Photo', pic: { img } }, sub: sub || '', dx: 82, dy: 2, k: .8 });
+const tbl = (head, rows, w, sub) => Object.assign(sc, { big: '', pic: { name: 'table6', pic: { head, rows, w } }, sub: sub || '', dx: 30, dy: 30, k: 1.1 });
+const xy = (xs, ys, sub) => Object.assign(tbl([], [['x'].concat(xs), ['y'].concat(ys)], [50].concat(xs.map(() => 60)), sub), { dx: 12, dy: 90, k: 1.28 });
+const graph = (pts, xmax, ymax, ystep) => Object.assign(sc, { big: '', pic: { name: 'graph6', pic: { pts, xmax, ymax, ystep, line: true } }, sub: '', dx: 22, dy: 8, k: 1.12 });
+
+/* ---------- Stage 1 · Warm Up: what depends on what ---------- */
+async function stage1() {
+  photo('m6_coaster', 't = ? ,  r = ?'); g.paint();
+  g.say(T(`Welcome to the park! t is the number of tickets you need and r is the number of rides on the roller coaster. Which is the ${kw('independent')} variable?`, `أهلًا في الملاهي! t عدد التذاكر اللي محتاجها و r عدد مرات ركوب الأفعوانية. مين ${kw('المتغير المستقل')}؟`), 'wave');
+  await g.choice({ options: ['r', 't'], correct: 'r', hint: T('Which one do you choose freely?', 'مين اللي انت بتختاره بحرية؟'), ok: T('You choose the rides; the tickets depend on them.', 'انت بتختار عدد المرات، والتذاكر بتعتمد عليها.') });
+  photo('m6_food'); g.paint();
+  g.say(T('What you order at a food stand depends on…', 'اللي بتطلبه من كشك الأكل بيعتمد على…'), 'think');
+  await g.choice({ options: [T('what is on the menu', 'اللي في المنيو'), T('how funny a joke is', 'النكتة مضحكة قد إيه'), T('the rides you like', 'الألعاب اللي بتحبها')], correct: T('what is on the menu', 'اللي في المنيو'), hint: T('You can only order what they sell.', 'مش هتطلب غير اللي بيبيعوه.'), ok: T('The menu decides what you can order.', 'المنيو هو اللي بيحدد تطلب إيه.') });
+  Object.assign(sc, { pic: null, sub: '', big: T('How hard do you laugh?', 'بتضحك قد إيه؟') }); g.paint();
+  g.say(T('How hard you laugh depends on…', 'ضحكك قد إيه بيعتمد على…'), 'think');
+  await g.choice({ options: [T('how funny a joke is', 'النكتة مضحكة قد إيه'), T('what is on the menu', 'اللي في المنيو')], correct: T('how funny a joke is', 'النكتة مضحكة قد إيه'), hint: T('What makes you laugh?', 'إيه اللي بيضحكك؟'), ok: T('A funnier joke, a harder laugh.', 'كل ما النكتة تضحك أكتر، تضحك أكتر.') });
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+const RIDES = [['Ride', 'Tickets'], [['Ferris Wheel', '3'], ['Rock N Roller', '6'], ['Scrambler', '8'], ['Swing', '4'], ['Viking', '5']], [160, 110]];
+async function mission1() {
+  tbl(...RIDES); g.paint();
+  g.say(T('Mission 1: the rides. A girl wrote t = 5r for her ride. Which ride did she choose?', 'المهمة ١: الألعاب. بنت كتبت t = 5r للعبتها. اختارت أي لعبة؟'), 'point');
+  await g.choice({ options: ['Viking', 'Swing', 'Scrambler', 'Ferris Wheel'], correct: 'Viking', hint: T('5 tickets a ride.', '5 تذاكر للمرة.'), ok: T('The Viking costs 5 tickets a ride.', 'الفايكنج بـ 5 تذاكر للمرة.') });
+  photo('m6_viking', 't = 5r'); g.paint();
+  g.say(T('How many tickets does she need to go on the Viking 15 times?', 'محتاجة كام تذكرة عشان تركب الفايكنج 15 مرة؟'), 'think');
+  await g.choice({ options: ['75', '20', '50', '65'], correct: '75', hint: T('Put 15 in place of r.', 'حط 15 مكان r.'), ok: T('t = 5 × 15 = 75.', L('t = 5 × 15 = 75') + '.') });
+  photo('m6_viking', 't = 5r'); g.paint();
+  g.say(T('She says: "In t = 5r, r depends on t." Is she right?', 'بتقول: «في t = 5r، الـ r بتعتمد على t». كلامها صح؟'), 'think');
+  await g.choice({ options: [T('No, t depends on r', 'لأ، t هي اللي بتعتمد على r'), T('Yes, she is right', 'أيوه، صح')], correct: T('No, t depends on r', 'لأ، t هي اللي بتعتمد على r'), hint: T('Which one do you choose first?', 'بتختار مين الأول؟'), ok: T('The rides decide the tickets.', 'عدد المرات هو اللي بيحدد التذاكر.') });
+}
+async function mission2() {
+  tbl(['Food', 'Tokens'], [['Popcorn', '2'], ['Kofta', '3'], ['Water', '1'], ['Falafel', '2.50'], ['Hawawshi', '3.50']], [150, 110]); g.paint();
+  g.say(T('Mission 2: the food stand. You buy popcorn for a friend and spend f tokens on food for yourself. Which equation gives the total T?', 'المهمة ٢: كشك الأكل. هتشتري فشار لصاحبك وتصرف f فيشة على أكلك. أي معادلة تدي المجموع T؟'), 'point');
+  await g.choice({ options: ['T = 2 + f', 'T = 2f', 'T = f − 2'], correct: 'T = 2 + f', hint: T('The popcorn is 2 tokens, once.', 'الفشار بـ 2 فيشة، مرة واحدة.'), ok: T('2 tokens for the popcorn plus your food.', '2 فيشة للفشار زائد أكلك.') });
+  photo('m6_food', 'T = 2 + f'); g.paint();
+  g.say(T('You choose hawawshi (3.50 tokens). What is T?', 'اخترت حواوشي (3.50 فيشة). T بكام؟'), 'think');
+  await g.choice({ options: ['5.50', '3.50', '7', '1.50'], correct: '5.50', hint: T('f = 3.50.', 'f = 3.50.'), ok: T('2 + 3.50 = 5.50 tokens.', L('2 + 3.50 = 5.50') + ' فيشة.') });
+}
+async function mission3() {
+  xy(['0', '4', '8', '12'], ['4', '8', '12', '16']); g.paint();
+  g.say(T('Mission 3: find the rule. Which equation fits this table?', 'المهمة ٣: اكتشف القاعدة. أي معادلة مناسبة للجدول ده؟'), 'point');
+  await g.choice({ options: ['y = x + 4', 'y = 4x', 'y = 2x'], correct: 'y = x + 4', hint: T('0 becomes 4.', '0 بقت 4.'), ok: T('Every y is x + 4.', `كل y = ${L('x + 4')}.`) });
+  xy(['12', '20', '8', '4'], ['7', '11', '5', '3']); g.paint();
+  g.say(T('And this table?', 'وده؟'), 'think');
+  await g.choice({ options: ['y = x ÷ 2 + 1', 'y = x − 5', 'y = x ÷ 2'], correct: 'y = x ÷ 2 + 1', hint: T('Halve 12: 6. Then?', 'نص الـ 12 = 6. وبعدين؟'), ok: T('12 ÷ 2 + 1 = 7, 20 ÷ 2 + 1 = 11.', `${L('12 ÷ 2 + 1 = 7')}، ${L('20 ÷ 2 + 1 = 11')}.`) });
+  Object.assign(sc, { pic: null, sub: '', big: T('multiply by 3 and add 4', 'اضرب في 3 وزوّد 4') }); g.paint();
+  g.say(T('x is the independent variable. Write "multiply by 3 and add 4".', 'x هو المتغير المستقل. اكتب «اضرب في 3 وزوّد 4».'), 'think');
+  await g.choice({ options: ['y = 3x + 4', 'x = 3y + 4', 'y = −3 + 4x'], correct: 'y = 3x + 4', hint: T('y alone on one side.', 'y لوحدها في ناحية.'), ok: T('The output y = 3x + 4.', `المخرج ${L('y = 3x + 4')}.`) });
+}
+async function mission4() {
+  photo('m6_hoops', T('2 balls for 5.00 tokens', 'كورتين بـ 5.00 فيشة')); g.paint();
+  g.say(T('Mission 4: the games. Basketball is 2 balls for 5.00 tokens. Which equation gives the cost y of x balls?', 'المهمة ٤: الألعاب. كرة السلة كورتين بـ 5.00 فيشة. أي معادلة تدي التكلفة y لـ x كورة؟'), 'point');
+  await g.choice({ options: ['y = 2.5x', 'y = 5x', 'y = 2x'], correct: 'y = 2.5x', hint: T('One ball = 5 ÷ 2.', 'الكورة الواحدة = 5 ÷ 2.'), ok: T('One ball costs 2.50 tokens.', 'الكورة بـ 2.50 فيشة.') });
+  graph([[1, 2.5], [2, 5], [3, 7.5], [4, 10]], 5, 12.5, 2.5); g.paint();
+  g.say(T('Here is its graph. On which axis is the independent variable (the balls)?', 'ده التمثيل البياني. المتغير المستقل (عدد الكور) على أي محور؟'), 'think');
+  await g.choice({ options: [T('The x-axis (horizontal)', 'محور x (الأفقي)'), T('The y-axis (vertical)', 'محور y (الرأسي)')], correct: T('The x-axis (horizontal)', 'محور x (الأفقي)'), hint: T('The input goes along the bottom.', 'المدخل بيمشي على الخط اللي تحت.'), ok: T('Independent on x, dependent on y.', 'المستقل على x، والتابع على y.') });
+  graph([[4, 1], [5, 2], [6, 3], [8, 5]], 9, 6, 1); g.paint();
+  g.say(T('You go on three fewer rides than your friend (x = your friend\'s rides). Which equation fits the graph?', 'انت ركبت ألعاب أقل من صاحبك بـ 3 (x = ألعاب صاحبك). أي معادلة مناسبة للتمثيل؟'), 'think');
+  await g.choice({ options: ['y = x − 3', 'y = x + 3', 'y = 3x'], correct: 'y = x − 3', hint: T('Read a point: (5, 2).', 'اقرا نقطة: (5, 2).'), ok: T('Each y is 3 less than x.', 'كل y أقل من x بـ 3.') });
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: independent or dependent? ---------- */
+const BT = [{ label: T('Independent', 'مستقل'), value: 'i', c: 0 }, { label: T('Dependent', 'تابع'), value: 'd', c: 1 }];
+const ITEMS = [
+  [T('r in t = 6r (the rides)', 'r في t = 6r (عدد المرات)'), 'i'], [T('t in t = 6r (the tickets)', 't في t = 6r (التذاكر)'), 'd'], [T('y in y = 3x', 'y في y = 3x'), 'd'], [T('x in y = 3x', 'x في y = 3x'), 'i'],
+  [T('the cost of the balls', 'تمن الكور'), 'd'], [T('the number of balls you buy', 'عدد الكور اللي بتشتريها'), 'i'], [T('how hard you laugh', 'ضحكك قد إيه'), 'd'], [T('how funny a joke is', 'النكتة مضحكة قد إيه'), 'i'],
+  [T('the output number', 'رقم المخرج'), 'd'], [T('the input number', 'رقم المدخل'), 'i']];
+const WHY = { i: T('You choose it; nothing decides it.', 'انت بتختاره، محدش بيحدده.'), d: T('It changes because of the other variable.', 'بيتغير بسبب المتغير التاني.') };
+async function stage3() {
+  Object.assign(sc, { pic: null, sub: '', big: '' }); g.paint();
+  await g.speedRound({ items: ITEMS.map(([t, r]) => ({ t, ans: r, why: WHY[r] })), rounds: 8, ms: 10000, buttons: BT,
+    ask: T('Independent or dependent?', 'مستقل ولا تابع؟'), intro: T('Speed Round! A variable comes in. Is it independent or dependent?', 'جولة السرعة! هيظهرلك متغير. مستقل ولا تابع؟'),
+    think: T('Does it depend on the other?', 'بيعتمد على التاني؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Spend a day at the amusement park with Reesho: rides, food, rules, tables and graphs, all with independent and dependent variables. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! اقضي يوم في الملاهي مع ريشو: ألعاب وأكل وقواعد وجداول وتمثيل بياني، كلها بالمتغير المستقل والتابع. تلات مراحل: التسخين، والمهمات، وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can tell independent from dependent variables and connect tables, equations and graphs. Next, try the questions of this unit.', 'بقيت تفرّق بين المتغير المستقل والتابع وتربط الجداول والمعادلات والتمثيل البياني. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
