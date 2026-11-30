@@ -16,6 +16,9 @@
              ineq6      (picture only)            q.pic = { min: -8, max: 5, v: -1, dir: 1 | -1, closed: true, dots: true, eq: '' }  an inequality on a number line (ray, open/closed circle, integer dots)
              sign6      (picture only)            q.pic = { kind: 'speed', n: 40 } | { kind: 'sale', price: '150.99' } | { kind: 'weight' }  the book's signs, drawn again
      Unit 5: graph6     (picture only)            q.pic = { pts: [[1, 1.5], [2, 3]], xmax: 6, ymax: 9, ystep: 1.5, xl: 'x', yl: 'y', line: true }  points of a relationship on a coordinate plane
+     Unit 6: dot6       (picture only)            q.pic = { min: 0, max: 11, n: { 0: 4, 1: 6 }, title: '', xl: '' }  a dot plot (one dot per data value)
+             bars6      (picture only)            q.pic = { cats: ['0', '1'], vals: [3, 6], ymax: 8, step: 1, hist: false, title: '', xl: '', yl: '' }  a bar graph (gaps) or histogram (hist: bars touch)
+             box6       (picture only)            q.pic = { five: [0, 2.5, 11, 14, 18], min: 0, max: 20, step: 2, show: true | false, tags: ['A','B','C','D','E'] }  a box plot over a number line
    Numbers stay left to right, also for an Arabic player. Names read by screen readers describe what is drawn, never the answer. */
 (function () {
   'use strict';
@@ -271,5 +274,49 @@
     pts.forEach(([a, b]) => { s += `<circle cx="${f1(X(a))}" cy="${f1(Y(b))}" r="5.5" fill="${COL.coral}" stroke="#fff" stroke-width="1.5"/>`; });
     return s + close_(q);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo, pan6, ineq6, sign6, graph6 });
+
+  /* ================= Unit 6: dot plot, bar graph / histogram, box plot ================= */
+  function dot6(q) {
+    const p = (q && q.pic) || {}, min = p.min || 0, max = p.max == null ? 10 : p.max, n = p.n || {}, X0 = 26, W = 290, Y = 176, X = v => X0 + (v - min) / (max - min) * W;
+    const name = T('A dot plot', 'تمثيل بالنقاط');
+    let s = open_(q, 340, 226, name);
+    if (p.title) s += num(170, 18, p.title, { fs: 13 });
+    s += `<path d="M14 ${Y}H328" stroke="${COL.ink}" stroke-width="2"/>`;
+    for (let v = min; v <= max; v++) s += `<path d="M${f1(X(v))} ${Y - 5}V${Y + 5}" stroke="${COL.ink}" stroke-width="1.5"/>` + num(X(v), Y + 19, fmt(v), { fs: 11 });
+    Object.keys(n).forEach(k => { for (let i = 0; i < n[k]; i++) s += `<circle cx="${f1(X(+k))}" cy="${Y - 13 - i * 15}" r="6" fill="${COL.purpleD}"/>`; });
+    if (p.xl) s += num(170, Y + 40, p.xl, { fs: 12 });
+    return s + close_(q);
+  }
+  function bars6(q) {
+    const p = (q && q.pic) || {}, cats = p.cats || [], vals = p.vals || [], ymax = p.ymax || 10, step = p.step || 1, X0 = 50, Y0 = 186, GW = 270, GH = 150;
+    const bw = GW / cats.length, Y = v => Y0 - v / ymax * GH, pal = ['#f0a33a', '#3aa0c8', '#2e9e6b', '#e2603f', '#8a6cc7', '#f2b134', '#5fb7a6', '#c86f9a'];
+    const name = T(p.hist ? 'A histogram' : 'A bar graph', p.hist ? 'مدرج تكراري' : 'تمثيل بالأعمدة');
+    let s = open_(q, 340, 246, name);
+    if (p.title) s += num(190, 18, p.title, { fs: 13 });
+    for (let v = 0; v <= ymax + 1e-9; v += step) s += `<path d="M${X0} ${f1(Y(v))}H${X0 + GW}" stroke="#dfe7ee" stroke-width="1"/>` + num(X0 - 6, Y(v) + 4, fmt(v), { fs: 10, anchor: 'end' });
+    cats.forEach((c, i) => {
+      const gap = p.hist ? 0 : bw * .22, x = X0 + i * bw + gap / 2, w = bw - gap, v = vals[i] || 0;
+      if (v) s += `<rect x="${f1(x)}" y="${f1(Y(v))}" width="${f1(w)}" height="${f1(Y0 - Y(v))}" fill="${p.hist ? '#3aa0c8' : pal[i % pal.length]}" stroke="${COL.ink}" stroke-width="1.5"/>`;
+      s += num(X0 + i * bw + bw / 2, Y0 + 15, c, { fs: cats.length > 6 ? 7.5 : 10 });
+    });
+    s += `<path d="M${X0} ${Y0 - GH - 6}V${Y0}H${X0 + GW + 6}" fill="none" stroke="${COL.ink}" stroke-width="2"/>`;
+    if (p.xl) s += num(X0 + GW / 2, Y0 + 34, p.xl, { fs: 11 });
+    if (p.yl) s += `<text x="14" y="${Y0 - GH / 2}" transform="rotate(-90 14 ${Y0 - GH / 2})" text-anchor="middle" font-size="10" font-weight="900" fill="${COL.ink}">${esc(p.yl)}</text>`;
+    return s + close_(q);
+  }
+  function box6(q) {
+    const p = (q && q.pic) || {}, f = p.five || [0, 2, 5, 8, 10], min = p.min == null ? 0 : p.min, max = p.max == null ? 20 : p.max, step = p.step || 2;
+    const X0 = 22, W = 296, X = v => X0 + (v - min) / (max - min) * W, Yb = 70, Yl = 150;
+    const name = T('A box plot over a number line', 'مخطط صندوقي فوق خط أعداد');
+    let s = open_(q, 340, 186, name);
+    s += `<path d="M${f1(X(f[0]))} ${Yb}H${f1(X(f[1]))}M${f1(X(f[3]))} ${Yb}H${f1(X(f[4]))}" stroke="${COL.purpleD}" stroke-width="2.5"/>`;
+    s += `<rect x="${f1(X(f[1]))}" y="${Yb - 22}" width="${f1(X(f[3]) - X(f[1]))}" height="44" fill="#efe9fb" stroke="${COL.purpleD}" stroke-width="2.5"/><path d="M${f1(X(f[2]))} ${Yb - 22}V${Yb + 22}" stroke="${COL.purpleD}" stroke-width="2.5"/>`;
+    s += `<circle cx="${f1(X(f[0]))}" cy="${Yb}" r="4.5" fill="${COL.purpleD}"/><circle cx="${f1(X(f[4]))}" cy="${Yb}" r="4.5" fill="${COL.purpleD}"/>`;
+    if (p.show) [0, 1, 2, 3, 4].forEach(i => { s += num(X(f[i]), i === 0 || i === 4 ? Yb - 12 : Yb - 30, fmt(f[i]), { fs: 11 }); });
+    if (p.tags) p.tags.forEach((t, i) => { const dx = (p.tagdx || [])[i] || 0; if (t) s += `<rect x="${f1(X(f[i]) + dx - 10)}" y="${i % 2 ? 2 : 14}" width="20" height="20" rx="4" fill="#fff" stroke="${COL.ink}" stroke-width="1.5"/>` + num(X(f[i]) + dx, (i % 2 ? 2 : 14) + 15, t, { fs: 12 }) + `<path d="M${f1(X(f[i]) + dx)} ${(i % 2 ? 22 : 34)}L${f1(X(f[i]))} ${Yb - (i === 0 || i === 4 ? 6 : 24)}" stroke="${COL.ink}" stroke-width="1.2"/>`; });
+    s += `<path d="M10 ${Yl}H330" stroke="${COL.ink}" stroke-width="2"/>`;
+    for (let v = min; v <= max + 1e-9; v += step) s += `<path d="M${f1(X(v))} ${Yl - 5}V${Yl + 5}" stroke="${COL.ink}" stroke-width="1.5"/>` + num(X(v), Yl + 19, fmt(v), { fs: 10 });
+    return s + close_(q);
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { numLine6, vennGCF, factorTree, boxPack, bagFrac, setsCircles, table6, scale6, m6Photo, pan6, ineq6, sign6, graph6, dot6, bars6, box6 });
 })();

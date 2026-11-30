@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>The Time Capsule · Data Distributions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261130t075723">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Time Capsule.</noscript>
+<script src="firebase-config.js?v=20261130t075723"></script>
+<script src="chapters.js?v=20261130t075723"></script>
+<script src="common.js?v=20261130t075723"></script>
+<script src="math/g6_art.js?v=20261130t075723"></script>
+<script src="game_kit.js?v=20261130t075723"></script>
+<script>
+(() => {
+'use strict';
+/* The Time Capsule · the game of Unit 6, Data Distributions (Math, Grade 6, Languages track). Built on the shared game kit (game_kit.js).
+   Scenes: dot6, bars6, box6, table6 and m6Photo of math/g6_art.js, plain mode, with the book's data (see the header of math/questions_mg6u6.js).
+   Stage 1 (Warm Up): statistical or not? (lesson 1, book pages 81-84).
+   Stage 2 (Missions): 1 the time capsule graphs (1) · 2 dot plots, bar graphs and histograms (2) · 3 the arm spans (3) · 4 the median and the box plot (4).
+   Stage 3 (Speed Round): which graph answers it best? (lesson 5).
+   Every T('English', 'عربي') has both languages. Numbers stay left to right. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const INK = '#1f3d57';
+const D = () => window.CH_DIAGRAMS;
+const sc = { pic: null, sub: '', big: '', dx: 0, dy: 0, k: 1 };
+const VW = 420, VH = 280;
+const txt = (x, y, s, fs = 22, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" unicode-bidi="embed" font-size="${fs}" font-weight="900" fill="${fill}">${s}</text>`;
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.pic) s += `<g transform="translate(${sc.dx} ${sc.dy}) scale(${sc.k})">${D()[sc.pic.name]({ pic: Object.assign({ plain: true }, sc.pic.pic) })}</g>`;
+  if (sc.big) {
+    const words = String(sc.big).split(' '), lines = [''];
+    words.forEach(w => { if ((lines[lines.length - 1] + ' ' + w).length > 34) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim(); });
+    s += `<rect x="20" y="86" width="380" height="${40 + lines.length * 26}" rx="18" fill="#fff" stroke="#9db3c4" stroke-width="3"/>` + lines.map((l, i) => txt(210, 120 + i * 26, l, 18)).join('');
+  }
+  if (sc.sub) s += txt(210, 268, sc.sub, 15, '#3a5c75');
+  return s;
+}
+const g = G4Game({ ch: 'mg6u6', logo: '📦', title: ['The Time Capsule', 'كبسولة الزمن'], sub: ['Unit 6 · Data Distributions', 'الوحدة 6 · توزيع البيانات'],
+  bg: 'math/assets/bg_mg6u6.svg', bgc: '#f6e3f0', label: ['A graph or a picture of the data for each question', 'تمثيل بياني أو صورة للبيانات لكل سؤال'], render });
+const fig = (name, pic, dx, dy, k) => Object.assign(sc, { pic: { name, pic }, big: '', sub: '', dx, dy, k });
+const card = big => Object.assign(sc, { pic: null, big, sub: '' });
+const SIB = { min: 0, max: 11, n: { 0: 4, 1: 6, 2: 4, 3: 2, 4: 1, 10: 1 }, title: 'Number of Siblings per Student', xl: 'Number of Siblings' };
+const LUN = { cats: ['0', '1', '2', '3', '4', '5'], vals: [3, 6, 4, 2, 2, 1], ymax: 8, step: 1, title: 'Lunches Bought per Week', xl: 'Number of Lunches', yl: 'Students' };
+const CIN = { cats: ['West', 'Central', 'East'], vals: [8, 15, 4], ymax: 25, step: 5, title: 'Favorite Cinema', xl: 'Cinema', yl: 'Students' };
+const HRS = { hist: true, cats: ['0-1', '2-3', '4-5', '6-7', '8-9', '10-11'], vals: [75, 100, 50, 125, 150, 25], ymax: 200, step: 50, title: 'Hours Watching Movies', xl: 'Hours', yl: 'People' };
+const ARMH = { hist: true, cats: ['125-134', '135-144', '145-154', '155-164', '165-174'], vals: [5, 8, 9, 6, 1], ymax: 10, step: 2, title: 'Arm Spans', xl: 'Arm Span (cm)', yl: 'Students' };
+
+/* ---------- Stage 1 · Warm Up: statistical or not? ---------- */
+async function stage1() {
+  const R = [['What are the students\' favorite colors?', 'ما هي الألوان المفضلة للطلاب؟', true], ['What is the name of your school?', 'ما اسم مدرستك؟', false], ['How many books do the students in the class read per year?', 'كام كتاب بيقراه طلاب الفصل في السنة؟', true], ['Do you like the color red?', 'بتحب اللون الأحمر؟', false]];
+  for (let i = 0; i < R.length; i++) {
+    const [en, ar, yes] = R[i];
+    card(T(en, ar)); g.paint();
+    g.say(i ? T('And this one?', 'وده؟') : T(`Diaa found a time capsule in the schoolyard! To add your class's data, you may only ask ${kw('statistical questions')}. Is this one statistical?`, `ضياء لقى كبسولة زمن في حوش المدرسة! عشان تضيف بيانات فصلك، مسموح بس بـ ${kw('الأسئلة الإحصائية')}. السؤال ده إحصائي؟`), i ? 'think' : 'wave');
+    const ok = T('Statistical', 'إحصائي'), no = T('Not statistical', 'مش إحصائي');
+    await g.choice({ options: [ok, no], correct: yes ? ok : no, hint: T('Will different students give different answers?', 'هل الطلاب هيدّوا إجابات مختلفة؟'), ok: yes ? T('Many different answers: statistical.', 'إجابات كتير مختلفة: إحصائي.') : T('Only one answer: not statistical.', 'إجابة واحدة بس: مش إحصائي.') });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  fig('dot6', SIB, 30, 8, 1.06); g.paint();
+  g.say(T('Mission 1: the time capsule. What is the most common number of siblings?', 'المهمة ١: كبسولة الزمن. أكتر عدد إخوات متكرر كام؟'), 'point');
+  await g.choice({ options: ['1', '0', '2', '10'], correct: '1', hint: T('The tallest column of dots.', 'أطول عمود نقط.'), ok: T('6 students have 1 sibling.', '6 طلاب عندهم أخ واحد.') });
+  fig('bars6', LUN, 30, 2, 1.06); g.paint();
+  g.say(T('How many students are shown in the lunches graph?', 'كام طالب في تمثيل الوجبات؟'), 'think');
+  await g.choice({ options: ['18', '6', '15', '21'], correct: '18', hint: T('Add the heights of all the bars.', 'اجمع أطوال كل الأعمدة.'), ok: T('3 + 6 + 4 + 2 + 2 + 1 = 18.', L('3 + 6 + 4 + 2 + 2 + 1 = 18') + '.') });
+}
+async function mission2() {
+  fig('bars6', CIN, 30, 2, 1.06); g.paint();
+  g.say(T('Mission 2: graphs. This graph shows favorite cinemas. Is it a bar graph or a histogram?', 'المهمة ٢: التمثيلات. ده تمثيل السينمات المفضلة. ده تمثيل بالأعمدة ولا مدرج تكراري؟'), 'point');
+  await g.choice({ options: [T('Bar graph', 'تمثيل بالأعمدة'), T('Histogram', 'مدرج تكراري')], correct: T('Bar graph', 'تمثيل بالأعمدة'), hint: T('Are the bars categories with gaps?', 'الأعمدة أسماء وبينها مسافات؟'), ok: T('Categories with gaps: a bar graph.', 'أسماء وبينها مسافات: تمثيل بالأعمدة.') });
+  fig('bars6', HRS, 30, 2, 1.06); g.paint();
+  g.say(T('And this one, hours watching movies, with bars that touch?', 'وده، ساعات مشاهدة الأفلام، والأعمدة لازقة في بعض؟'), 'think');
+  await g.choice({ options: [T('Histogram', 'مدرج تكراري'), T('Bar graph', 'تمثيل بالأعمدة')], correct: T('Histogram', 'مدرج تكراري'), hint: T('Intervals of numbers, no gaps.', 'فترات أرقام من غير مسافات.'), ok: T('Intervals that touch: a histogram.', 'فترات لازقة في بعض: مدرج تكراري.') });
+  fig('bars6', HRS, 30, 2, 1.06); g.paint();
+  g.say(T('Which interval has the most people?', 'أي فترة فيها أكبر عدد من الناس؟'), 'think');
+  await g.choice({ options: ['8-9', '6-7', '2-3', '10-11'], correct: '8-9', hint: T('The tallest bar.', 'أطول عمود.'), ok: T('150 people watched 8 to 9 hours.', '150 شخص اتفرجوا من 8 لـ 9 ساعات.') });
+}
+async function mission3() {
+  fig('bars6', ARMH, 30, 2, 1.06); g.paint();
+  g.say(T('Mission 3: the class measured their arm spans to hug trees. How many students have an arm span from 145 to 154 cm?', 'المهمة ٣: الفصل قاس طول الذراعين عشان يحضنوا الشجر. كام طالب طول ذراعيه من 145 لـ 154 سم؟'), 'point');
+  await g.choice({ options: ['9', '8', '6', '5'], correct: '9', hint: T('Read the bar 145-154.', 'اقرا عمود 145-154.'), ok: T('9 students.', '9 طلاب.') });
+  fig('m6Photo', { img: 'm6_tree' }, 82, 2, .8); g.paint();
+  g.say(T('The longest arm span is 166 cm. Which tree is too big for every student? Maple 127 cm, oak 182.9 cm, ash 148.6 cm.', 'أطول ذراعين 166 سم. أي شجرة أكبر من كل الطلاب؟ القيقب 127 سم، البلوط 182.9 سم، الدردار 148.6 سم.'), 'think');
+  await g.choice({ options: [T('Oak', 'البلوط'), T('Maple', 'القيقب'), T('Ash', 'الدردار')], correct: T('Oak', 'البلوط'), hint: T('Which is more than 166 cm?', 'مين أكبر من 166 سم؟'), ok: T('182.9 > 166: the oak is too big.', `${L('182.9 > 166')}: البلوط كبير قوي.`) });
+}
+async function mission4() {
+  card('0, 1, 2, 2, 5, 6, 6, 7, 10, 12'); g.paint();
+  g.say(T('Mission 4: Ayman ordered his team\'s points. What is the median?', 'المهمة ٤: أيمن رتّب نقط فريقه. الوسيط كام؟'), 'point');
+  await g.choice({ options: ['5.5', '3.5', '5', '6'], correct: '5.5', hint: T('10 numbers: halfway between the 5th and the 6th.', '10 أرقام: النص بين الخامس والسادس.'), ok: T('(5 + 6) ÷ 2 = 5.5.', L('(5 + 6) ÷ 2 = 5.5') + '.') });
+  fig('box6', { five: [0, 2.5, 11, 14, 18], min: 0, max: 20, step: 2, show: true }, 30, 40, 1.06); g.paint();
+  g.say(T('Here is a box plot. What is its median?', 'ده مخطط صندوقي. الوسيط كام؟'), 'think');
+  await g.choice({ options: ['11', '2.5', '14', '18'], correct: '11', hint: T('The line inside the box.', 'الخط اللي جوه الصندوق.'), ok: T('The median is 11.', 'الوسيط 11.') });
+  fig('box6', { five: [0, 2.5, 11, 14, 18], min: 0, max: 20, step: 2, show: true }, 30, 40, 1.06); g.paint();
+  g.say(T('What does the box show?', 'الصندوق بيوضح إيه؟'), 'think');
+  await g.choice({ options: [T('The middle half of the data', 'نص البيانات اللي في النص'), T('All the data', 'كل البيانات'), T('Only the median', 'الوسيط بس')], correct: T('The middle half of the data', 'نص البيانات اللي في النص'), hint: T('From Q1 to Q3.', 'من الربيع الأدنى للربيع الأعلى.'), ok: T('Half of the data lies in the box.', 'نص البيانات جوه الصندوق.') });
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: which graph? ---------- */
+const BT = [{ label: T('Dot plot', 'تمثيل بالنقاط'), value: 'd', c: 0 }, { label: T('Histogram', 'مدرج تكراري'), value: 'h', c: 1 }, { label: T('Box plot', 'مخطط صندوقي'), value: 'b', c: 2 }];
+const ITEMS = [
+  [T('How many students have exactly 150 songs?', 'كام طالب عنده 150 أغنية بالظبط؟'), 'd'], [T('What is the median number of songs?', 'الوسيط لعدد الأغاني كام؟'), 'b'], [T('How many students had from 90 to 119 songs?', 'كام طالب عنده من 90 لـ 119 أغنية؟'), 'h'],
+  [T('Show every individual data value.', 'وضّح كل قيمة لوحدها.'), 'd'], [T('Show hundreds of observations in intervals.', 'وضّح مئات القيم في فترات.'), 'h'], [T('Show the lower and upper quartiles.', 'وضّح الربيع الأدنى والأعلى.'), 'b'],
+  [T('Show clusters and gaps of single values.', 'وضّح التجمعات والفجوات للقيم.'), 'd'], [T('What is the most common interval?', 'أكتر فترة متكررة إيه؟'), 'h'], [T('A typical value of the data.', 'قيمة نموذجية للبيانات.'), 'b']];
+const WHY = { d: T('A dot plot shows every value.', 'التمثيل بالنقاط بيوضح كل قيمة.'), h: T('A histogram groups values into intervals.', 'المدرج التكراري بيجمع القيم في فترات.'), b: T('A box plot shows the median and the quartiles.', 'المخطط الصندوقي بيوضح الوسيط والربيعين.') };
+async function stage3() {
+  Object.assign(sc, { pic: null, sub: '', big: '' }); g.paint();
+  await g.speedRound({ items: ITEMS.map(([t, r]) => ({ t, ans: r, why: WHY[r] })), rounds: 8, ms: 12000, buttons: BT,
+    ask: T('Which graph?', 'أي تمثيل؟'), intro: T('Speed Round! A question comes in. Which graph answers it best?', 'جولة السرعة! هيظهرلك سؤال. أي تمثيل بيجاوبه أحسن؟'),
+    think: T('Single values, intervals, or the median?', 'قيم لوحدها، فترات، ولا الوسيط؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Open the time capsule with Reesho: statistical questions, dot plots, bar graphs, histograms, the median and box plots. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! افتح كبسولة الزمن مع ريشو: الأسئلة الإحصائية، والتمثيل بالنقاط والأعمدة، والمدرج التكراري، والوسيط، والمخطط الصندوقي. تلات مراحل: التسخين، والمهمات، وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can ask statistical questions, read dot plots, bar graphs, histograms and box plots, and choose the best display. Next, try the questions of this unit.', 'بقيت تسأل أسئلة إحصائية، وتقرا التمثيل بالنقاط والأعمدة والمدرج والمخطط الصندوقي، وتختار أنسب تمثيل. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
