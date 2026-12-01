@@ -540,7 +540,7 @@ window.CHAPTERS = [
     lessonsAr: ['العلاقة بين المتغير التابع والمتغير المستقل', 'تطبيقات على المتغيرات التابعة والمستقلة', 'تحليل العلاقة بين المتغير التابع والمستقل', 'التمثيل البياني للمتغيرات التابعة والمستقلة'] },
   { id: 'mg6u6', subject: 'math', grade: 'g6', n: 6, title: 'Data Distributions', titleAr: 'توزيع البيانات', icon: '📊', tint: '#ffe6cc', ready: true,
     lessons: ['Data and Statistical Questions', 'Exploring the Histogram', 'Representing Data Using Histograms', 'Exploring Box Plot', 'Applications on Data Representations'],
-    questions: 'math/questions_mg6u6.js', art: 'math/g6_art.js', questMax: 26, bookOrder: true,
+    questions: 'math/questions_mg6u6.js', questionsAr: 'math/questions_mg6u6_ar.js', art: 'math/g6_art.js', questMax: 26, bookOrder: true,
     game: { href: 'math-capsule.html', name: "The Time Capsule", nameAr: "كبسولة الزمن", icon: '📦', hint: 'Statistical questions, dot plots, bar graphs, histograms, the median and box plots', hintAr: 'الأسئلة الإحصائية، والتمثيل بالنقاط والأعمدة، والمدرج التكراري، والوسيط، والمخطط الصندوقي' },
     map: { img: 'math/assets/map_mg6u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'math/assets/map_mg6u6.svg', quizBg: 'math/assets/bg_mg6u6.svg',

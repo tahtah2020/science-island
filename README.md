@@ -634,3 +634,6 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 
 ### Math G6 unit 5 · Arabic track (1 Dec 2026)
 - `math/questions_mg6u5_ar.js`: mirror of `questions_mg6u5.js` from the Arabic book (pp 68–78): same ids Z1–Z21, 21 ideas, 88 phrasings; Arabic names of rides, food and games; tables read from the right (x/y label in the right column), mixed cells wrapped in RLI.
+
+### Math G6 unit 6 · Arabic track (1 Dec 2026)
+- `math/questions_mg6u6_ar.js`: mirror of `questions_mg6u6.js` from the Arabic book (pp 80–96): same ids Z22–Z47, 26 ideas, 107 phrasings; graph titles, axes and categories in Arabic, the arm-span table read from the right, box-plot letters أ ب ج د هـ.

@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'الرياضيات للصف السادس: الوحدة السادسة بالعربي',
+    items: [
+      { text: 'أسئلة الوحدة السادسة «توزيع البيانات» للمسار العربي', links: [{ label: 'الوحدة السادسة', href: 'chapters.html', ch: 'mg6u6' }] }
+    ] },
   { date: '2026-11-30', title: 'الرياضيات للصف السادس: الوحدة الخامسة بالعربي',
     items: [
       { text: 'أسئلة الوحدة الخامسة «المتغيرات التابعة والمستقلة» للمسار العربي', links: [{ label: 'الوحدة الخامسة', href: 'chapters.html', ch: 'mg6u5' }] }
