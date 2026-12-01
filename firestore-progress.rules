@@ -136,9 +136,10 @@ service cloud.firestore {
       allow get: if code.matches('^[A-Z2-9]{6}$');
       allow list, delete: if false;
       allow create: if code.matches('^[A-Z2-9]{6}$')
-        && request.resource.data.keys().hasOnly(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'nx', 'at'])
-        && request.resource.data.keys().hasAll(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'nx', 'at'])
-        && request.resource.data.v == 2
+        && request.resource.data.keys().hasOnly(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'st', 'nx', 'at'])
+        && request.resource.data.keys().hasAll(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'st', 'nx', 'at'])
+        && request.resource.data.v == 3
+        && request.resource.data.st == null
         && request.resource.data.ch is string && request.resource.data.ch.size() <= 100
         && request.resource.data.ls is string && request.resource.data.ls.size() <= 40
         && request.resource.data.lang in ['ar', 'en']
@@ -149,8 +150,9 @@ service cloud.firestore {
         && request.resource.data.go == false && request.resource.data.nx == ''
         && request.resource.data.at == request.time;
       allow update: if code.matches('^[A-Z2-9]{6}$')
-        && request.resource.data.keys().hasOnly(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'nx', 'at'])
+        && request.resource.data.keys().hasOnly(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'an', 'bn', 'go', 'st', 'nx', 'at'])
         && request.resource.data.v == resource.data.v
+        && (request.resource.data.st == resource.data.st || (resource.data.st == null && request.resource.data.st == request.time))
         && request.resource.data.ch == resource.data.ch
         && request.resource.data.ls == resource.data.ls
         && request.resource.data.lang == resource.data.lang
@@ -168,7 +170,8 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['n', 's', 'd', 'at'])
           && request.resource.data.keys().hasAll(['n', 's', 'd', 'at'])
           && request.resource.data.n is string && request.resource.data.n.size() <= 14
-          && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s <= 3000
+          && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s <= 1500
+          && (resource == null ? request.resource.data.s <= 60 : request.resource.data.s <= resource.data.s + 60)
           && request.resource.data.d is bool
           && request.resource.data.at == request.time;
       }

@@ -196,7 +196,7 @@ window.IDEAS = [
     variants: [
       match('n', 'm', 'Match each number to its best subset.', [n('4'), n('0'), n('−455'), n('6 2/3')], SETS, [0, 1, 2, 3]),
       mc('n', 'm', 'What is the best subset for ' + n('−11') + '?', [SETS[2], SETS[1], SETS[0], SETS[3]]),
-      mc('n', 'm', 'What is the best subset for ' + n('12,892') + '?', [SETS[0], SETS[1], SETS[2], SETS[3]]),
+      mc('n', 'm', 'What is the best subset (the SMALLEST set it belongs to) for ' + n('12,892') + '?', [SETS[0], SETS[1], SETS[2], SETS[3]]),
       mc('n', 'm', 'What is the best subset for ' + n('0') + '?', [SETS[1], SETS[0], SETS[2], SETS[3]]),
       mc('n', 'm', 'What is the best subset for ' + n('0.585757') + '?', [SETS[3], SETS[2], SETS[1], SETS[0]]),
       table('n', 'm', 'Sort the numbers.', ['Integers', 'Not integers'], [n('−28,765'), n('4.9'), n('0'), n('1/2'), n('−11'), n('12,892')], [0, 1, 0, 1, 0, 0]),

@@ -3,6 +3,14 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Challenge a friend v3',
+    items: [
+      { text: 'Same start time on both phones; a closed or new tab keeps its place' },
+      { text: 'Wrong answer −5; number questions; generated practice items so small units do not repeat' },
+      { text: 'No questions that need a missing picture or table' },
+      { text: 'XP only when both finish (5 duels a day); a friend who leaves is shown as «left»' },
+      { text: 'Unit 2: «best subset» says «the smallest set it belongs to»' }
+    ] },
   { date: '2026-12-01', title: 'Challenge a friend v2',
     items: [
       { text: 'Fixed: each phone now sees the friend\'s real points (both used to see «you won» against 0)' },
