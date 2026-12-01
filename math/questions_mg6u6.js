@@ -63,9 +63,9 @@ window.IDEAS = [
     explain: 'A statistical question produces lots of different possible answers (data that vary): "What are the students\' favorite colors?" A question with one answer is not statistical: "What is the name of your school?"',
     variants: [
       mc('n', 'e', 'Which description most completely defines a statistical question?', ['A question that produces lots of different possible answers', 'A question with exactly three possible answers', 'A question that produces a single non-numerical answer', 'A question that can be answered with "yes" or "no"'], 'Statistics needs data that vary.'),
-      mc(15, 'e', 'Which is a statistical question?', ['What are the students\' favorite colors?', 'Do you like the color red?', 'What is the name of your school?', 'How many students are in the class?'], 'Will different students give different answers?'),
+      mc(15, 'e', 'Which is a statistical question?', ['What are the students\' favorite colors?', 'Asking one friend: "Do you like the color red?"', 'What is the name of your school?', 'How many students are in the class?'], 'Will different students give different answers?'),
       mc(15, 'e', 'Which is NOT a statistical question?', ['How many books did you read this past year?', 'How many books do the students in the class read per year?', 'How many emails do the students in the class write per week?', 'How many people do each of the students have in their families?'], 'Only one answer: yours.'),
-      table('n', 'm', 'Sort the questions.', ['Statistical', 'Not statistical'], ['What are the students\' favorite colors?', 'Do you like the color red?', 'How many emails do the students in the class write per week?', 'What is the name of your school?'], [0, 1, 0, 1], 'Many different answers, or one?'),
+      table('n', 'm', 'Sort the questions.', ['Statistical', 'Not statistical'], ['What are the students\' favorite colors?', 'Asking one friend: "Do you like the color red?"', 'How many emails do the students in the class write per week?', 'What is the name of your school?'], [0, 1, 0, 1], 'Many different answers, or one?'),
       tf(12, 'e', '"How many students are in the class?" is a statistical question.', false, 'It has one answer.')
     ] },
   { id: 'Z24', lesson: 1, concept: 'Numerical and categorical data',
@@ -161,11 +161,11 @@ window.IDEAS = [
       mc('n', 'm', 'Which interval has the most students?', ['145-154', '135-144', '125-134', '155-164'], 'The tallest bar.', ARMH)
     ] },
   { id: 'Z35', lesson: 3, concept: 'Measuring trees',
-    explain: 'The students\' arm spans go from 127 cm to 166 cm, so they can measure the maple (127 cm), the sassafras (137.2 cm) and the ash (148.6 cm); the oak (182.9 cm) is too big for any student.',
+    explain: 'The students\' arm spans go from 127 cm to 166 cm, so they can measure the maple (127 cm), the sassafras (137.2 cm) and the ash (148.6 cm), and the dogwood (91.4 cm) is smaller than every arm span; the oak (182.9 cm) is too big for any student.',
     variants: [
       mc('n', 'm', 'Tree circumferences: maple 127 cm, oak 182.9 cm, dogwood 91.4 cm, sassafras 137.2 cm, ash 148.6 cm. Which tree is too big for every student\'s arm span?', ['Oak', 'Maple', 'Ash', 'Sassafras'], 'The longest arm span is 166 cm.', ph('m6_tree', 'A tree trunk with a measuring tape')),
       tf('n', 'm', 'A student with a 152 cm arm span can reach around the ash tree (148.6 cm).', true, 'Compare 152 and 148.6.'),
-      num('n', 'm', 'How many students have an arm span of 150 cm or more?', 14, '3+2+2+3+1+1+2', 'Add the frequencies from 152 up.', ARM)
+      num('n', 'm', 'How many students have an arm span of 150 cm or more?', 12, '3+2+2+3+1+1', 'Add the frequencies from 152 up.', ARM)
     ] },
   { id: 'Z36', lesson: 3, boss: true, concept: 'Reading the histogram you made',
     explain: 'Each bar of the histogram is the total of the frequencies in its interval.',
