@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Challenge a friend + share the site',
+    items: [
+      { text: 'New: «⚔️ تحدّي صاحبك» on every unit map: a 60-second live duel, same questions, both scores on screen, the higher score wins, rematch' },
+      { text: 'New: «📤 شارك» button on the home page and «شارك متفوّق مع صحابك» on the units page', links: [{ label: 'Challenge', href: 'duel.html' }] }
+    ] },
   { date: '2026-12-01', title: 'Math G6: tester\'s final notes',
     items: [
       { text: 'Explanation: when the idea\'s example uses other numbers, the rule and THIS question\'s own sum are shown' },

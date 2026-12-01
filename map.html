@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261201t102300">
+<link rel="stylesheet" href="common.css?v=20261201t105034">
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 .mapWrap{position:relative;width:100%;max-width:min(680px, calc((100vh - 120px) * 1224 / 1285));margin:0 auto;aspect-ratio:1224/1285;border-radius:26px;
@@ -127,9 +127,9 @@
     </aside>
   </main>
 </div>
-<script src="firebase-config.js?v=20261201t102300"></script>
-<script src="chapters.js?v=20261201t102300"></script>
-<script src="common.js?v=20261201t102300"></script>
+<script src="firebase-config.js?v=20261201t105034"></script>
+<script src="chapters.js?v=20261201t105034"></script>
+<script src="common.js?v=20261201t105034"></script>
 <script>
 (async () => {
   'use strict';
@@ -147,6 +147,13 @@
       a.onclick = () => SI.sfx.tick();
       document.getElementById('advs').appendChild(a);
     }
+  }
+  /* «تحدّي صاحبك» (1 Dec 2026): a 60-second live duel on this unit's questions (duel.html) */
+  {
+    const a = document.createElement('a'); a.className = 'advStrip'; a.href = 'duel.html#new'; a.style.background = 'linear-gradient(135deg,#7a2e1d,#c4502f 70%,#f2b134)';
+    a.innerHTML = `<img src="assets/parrot_point.png" alt="" aria-hidden="true"><span class="t"><b>${T('⚔️ Challenge a friend', '⚔️ تحدّي صاحبك')}</b><small>${T('60 seconds, same questions, live points', 'دقيقة واحدة، نفس الأسئلة، والنقط قدام بعض')}</small></span>`;
+    a.onclick = () => SI.sfx.tick();
+    document.getElementById('advs').appendChild(a);
   }
   const arm = P.game || {}, quest = P.quest || {}, daily = SI.dailyState();   // "arm" = this chapter's own game
   document.title = `${TITLE} · ${T('Motafawek', 'متفوّق')}`;

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261201t102300">
+<link rel="stylesheet" href="common.css?v=20261201t105034">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -144,7 +144,7 @@ details.about[open] summary::after{content:"－"}
 details.about[open]{padding-bottom:16px}
 details.about>*:not(summary){margin-inline:18px}
 @media (max-width:400px){
-  .parents{flex-wrap:wrap}.parents .pBtns{width:100%}.parents .pBtns a{flex:1;justify-content:center}
+  .parents{flex-wrap:wrap}.parents .pBtns{width:100%}.parents .pBtns a{flex:1;justify-content:center;min-width:0;padding-left:5px;padding-right:5px;white-space:nowrap;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){.tStars .topAv{animation:none}}
 
@@ -188,8 +188,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261201t102300">
-      <img src="assets/banner.jpg?v=20261201t102300" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261201t105034">
+      <img src="assets/banner.jpg?v=20261201t105034" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -201,6 +201,7 @@ details.about>*:not(summary){margin-inline:18px}
     <span class="pBtns">
       <a class="pMsg" href="parent.html" data-ga="parents_follow">📊 تابع ابنك</a>
       <a class="pMsg" href="contact.html" data-ga="parents_contact">✉️ راسلنا</a>
+      <a class="pMsg" href="#" role="button" id="shareSite" data-ga="parents_share">📤 شارك</a>
       <a class="pTg" href="https://t.me/motafawek" target="_blank" rel="noopener" data-tg="home" aria-label="قناة متفوّق على تليجرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span>تليجرام</span></a>
     </span>
   </section>
@@ -340,9 +341,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261201t102300"></script>
-<script src="common.js?v=20261201t102300"></script>
-<script src="chapters.js?v=20261201t102300"></script>
+<script src="firebase-config.js?v=20261201t105034"></script>
+<script src="common.js?v=20261201t105034"></script>
+<script src="chapters.js?v=20261201t105034"></script>
 <script>
 (() => {
   'use strict';
@@ -444,6 +445,7 @@ details.about>*:not(summary){margin-inline:18px}
     $('#nameInput').style.borderColor = bad ? '#e2603f' : '';
     $('#nameErr').textContent = bad ? SI.checkName(v).msg : '';
   });
+  { const b = document.getElementById('shareSite'); if (b) b.onclick = e => { e.preventDefault(); SI.shareSite('home'); }; }
   $('#nameForm').addEventListener('submit', e => {
     e.preventDefault();
     if (!choice.g) { $('#nameErr').textContent = 'Tap boy or girl first · اختر بطل أو بطلة'; SI.sfx.bad(); return; }

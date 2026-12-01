@@ -132,6 +132,38 @@ service cloud.firestore {
         && request.resource.data.at == request.time
       );
     }
+    match /duels/{code} {
+      allow get: if code.matches('^[A-Z2-9]{6}$');
+      allow list, delete: if false;
+      allow create: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['v', 'ch', 'lang', 'seed', 'secs', 'an', 'as', 'ad', 'bn', 'bs', 'bd', 'go', 'nx', 'at'])
+        && request.resource.data.keys().hasAll(['v', 'ch', 'lang', 'seed', 'secs', 'an', 'as', 'ad', 'bn', 'bs', 'bd', 'go', 'nx', 'at'])
+        && request.resource.data.v == 1
+        && request.resource.data.ch is string && request.resource.data.ch.size() <= 12
+        && request.resource.data.lang in ['ar', 'en']
+        && request.resource.data.seed is int
+        && request.resource.data.secs == 60
+        && request.resource.data.an is string && request.resource.data.an.size() <= 14
+        && request.resource.data.bn is string && request.resource.data.bn.size() <= 14
+        && request.resource.data.as == 0 && request.resource.data.bs == 0
+        && request.resource.data.ad == false && request.resource.data.bd == false
+        && request.resource.data.go == false && request.resource.data.nx == ''
+        && request.resource.data.at == request.time;
+      allow update: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['v', 'ch', 'lang', 'seed', 'secs', 'an', 'as', 'ad', 'bn', 'bs', 'bd', 'go', 'nx', 'at'])
+        && request.resource.data.v == resource.data.v
+        && request.resource.data.ch == resource.data.ch
+        && request.resource.data.lang == resource.data.lang
+        && request.resource.data.seed == resource.data.seed
+        && request.resource.data.secs == resource.data.secs
+        && request.resource.data.an == resource.data.an
+        && request.resource.data.bn is string && request.resource.data.bn.size() <= 14
+        && request.resource.data.as is int && request.resource.data.as >= 0 && request.resource.data.as <= 3000
+        && request.resource.data.bs is int && request.resource.data.bs >= 0 && request.resource.data.bs <= 3000
+        && request.resource.data.ad is bool && request.resource.data.bd is bool && request.resource.data.go is bool
+        && request.resource.data.nx is string && request.resource.data.nx.size() <= 6
+        && request.resource.data.at == request.time;
+    }
     match /progress/{id} {
       allow get: if id.matches('^[0-9a-f]{32}$');
       allow list: if isOwner();
