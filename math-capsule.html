@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261201t095638">
+<link rel="stylesheet" href="game_kit.css?v=20261201t100754">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play The Time Capsule.</noscript>
-<script src="firebase-config.js?v=20261201t095638"></script>
-<script src="chapters.js?v=20261201t095638"></script>
-<script src="common.js?v=20261201t095638"></script>
-<script src="math/g6_art.js?v=20261201t095638"></script>
-<script src="game_kit.js?v=20261201t095638"></script>
+<script src="firebase-config.js?v=20261201t100754"></script>
+<script src="chapters.js?v=20261201t100754"></script>
+<script src="common.js?v=20261201t100754"></script>
+<script src="math/g6_art.js?v=20261201t100754"></script>
+<script src="game_kit.js?v=20261201t100754"></script>
 <script>
 (() => {
 'use strict';
@@ -61,7 +61,7 @@ const ARMH = { hist: true, cats: ['125-134', '135-144', '145-154', '155-164', '1
 
 /* ---------- Stage 1 · Warm Up: statistical or not? ---------- */
 async function stage1() {
-  const R = [['What are the students\' favorite colors?', 'ما هي الألوان المفضلة للطلاب؟', true], ['What is the name of your school?', 'ما اسم مدرستك؟', false], ['How many books do the students in the class read per year?', 'كام كتاب بيقراه طلاب الفصل في السنة؟', true], ['Do you like the color red?', 'بتحب اللون الأحمر؟', false]];
+  const R = [['What are the students\' favorite colors?', 'ما هي الألوان المفضلة للطلاب؟', true], ['What is the name of your school?', 'ما اسم مدرستك؟', false], ['How many books do the students in the class read per year?', 'كام كتاب بيقراه طلاب الفصل في السنة؟', true], ['Asking one friend: "Do you like the color red?"', 'بتسأل صاحب واحد: «بتحب اللون الأحمر؟»', false]];
   for (let i = 0; i < R.length; i++) {
     const [en, ar, yes] = R[i];
     card(T(en, ar)); g.paint();

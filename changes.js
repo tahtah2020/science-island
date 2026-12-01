@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Time Capsule game: «Asking one friend»',
+    items: [
+      { text: 'The game\'s «Do you like the color red?» now says it is asked to ONE friend, like the questions bank' }
+    ] },
   { date: '2026-12-01', title: 'Math G6 unit 5: second review',
     items: [
       { text: 'Z2: the joke options replaced by park options' },
