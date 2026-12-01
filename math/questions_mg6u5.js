@@ -9,7 +9,7 @@
    Basketball 2 balls for 5.00 (all also sold one by one).
    Worked answers (the book prints none; `num` carries `calc`):
    - Lesson 1: 8 rides on the Rock N Roller = 48 tickets; phrases: what you spend your tickets on ← the kinds of rides you like; what you order ← what is on the menu;
-     how hard you laugh ← how funny a joke is; the tickets t depend on the rides r (r independent, t dependent).
+     (the joke pair is no longer asked, 1 Dec 2026); the tickets t depend on the rides r (r independent, t dependent).
    - Lesson 2: t = 6r: r rides, t total tickets, 6 tickets per ride; t = 5r is the Viking; 15 rides → 75 tickets; the student who says r depends on t is NOT correct.
      Popcorn for a friend (2 tokens) and f tokens of food for yourself: T = 2 + f.
    - Lesson 3: y = 3x: x input and independent, y output and dependent; "multiply by 2" y = 2x, x = 2.3 → 4.6; "add 6" y = x + 6, x = 1/4 → 6 1/4 (6.25);
@@ -52,8 +52,8 @@ window.IDEAS = [
   { id: 'Z2', lesson: 1, concept: 'What depends on what?',
     explain: 'What you spend your tickets on depends on the kinds of rides you like. What you order depends on what is on the menu. The tickets you spend on a ride depend on how many times you ride it, and the money you pay at a food stand depends on how many sandwiches you buy.',
     variants: [
-      mc('n', 'e', '___ depends on the kinds of rides you like.', ['What you spend your tickets on', 'What is on the menu', 'How funny a joke is', 'How hard you laugh'], 'Rides are paid with tickets.', ph('m6_tickets', 'A ticket booth at an amusement park')),
-      mc('n', 'e', 'What you order at a food stand depends on ___.', ['what is on the menu', 'how hard you laugh', 'how funny a joke is', 'what you spend your tickets on'], 'You can only order what they sell.', ph('m6_food', 'An amusement-park food stand')),
+      mc('n', 'e', '___ depends on the kinds of rides you like.', ['What you spend your tickets on', 'What is on the menu', 'The price of popcorn', 'How many food stands there are'], 'Rides are paid with tickets.', ph('m6_tickets', 'A ticket booth at an amusement park')),
+      mc('n', 'e', 'What you order at a food stand depends on ___.', ['what is on the menu', 'the kinds of rides you like', 'the height of the Ferris Wheel', 'what you spend your tickets on'], 'You can only order what they sell.', ph('m6_food', 'An amusement-park food stand')),
       tf(12, 'e', 'The number of tickets you spend on the Ferris Wheel depends on how many times you ride it.', true, 'Each ride costs tickets.'),
       mc('n', 'e', 'At the food stand, the money you pay depends on ___.', ['how many sandwiches you buy', 'how many rides you take', 'how many tickets your friend has', 'the name of the stand'], 'What do you pay for at a food stand?')
     ] },
@@ -162,9 +162,9 @@ window.IDEAS = [
       num('n', 'm', 'The table follows y = 3x + 4. What is y when x = 5?', 19, '3*5+4', '3 × 5 first.', xy(['0', '1', '2', '5'], ['4', '7', '10', '?']))
     ] },
   { id: 'Z15', lesson: 3, concept: 'One pair is not enough',
-    explain: 'One input and output can fit many rules: x = 2, y = 4 fits y = 2x AND y = x + 2. More pairs show the right rule.',
+    explain: 'One input and output can fit many rules: x = 2, y = 4 fits y = 2x AND y = x + 2 (and even y = x × x). More pairs show the right rule.',
     variants: [
-      mc('n', 'm', 'x = 2 gives y = 4. Which rules could it be?', ['Both y = 2x and y = x + 2', 'Only y = 2x', 'Only y = x + 2', 'Neither'], 'Try 2 in each rule.'),
+      mc('n', 'm', 'x = 2 gives y = 4. Which of these rules could it be?', ['Both y = 2x and y = x + 2', 'Only y = 2x', 'Only y = x + 2', 'Neither'], 'Try 2 in each rule.'),
       mc('n', 'm', 'x = 2 gives y = 4 and x = 5 gives y = 10. Which rule is it?', ['y = 2x', 'y = x + 2', 'y = x + 5', 'y = 4x'], 'Test both pairs.'),
       tf('n', 'm', 'You can always find the correct rule from just one input and output number.', false, 'Think of x = 2, y = 4.')
     ] },
