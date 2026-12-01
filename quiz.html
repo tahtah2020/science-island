@@ -98,6 +98,8 @@ body{
 .explain{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:700;font-size:17px;line-height:1.4}
 .explain.ok{background:var(--ok-bg)}
 .explain.no{background:var(--bad-bg)}
+.ex-more{margin-top:8px;font-weight:600;font-size:15px}
+.ex-more summary{cursor:pointer;font-weight:800;color:#23799f}
 .why-btn{margin-top:10px;width:100%;font-weight:800;font-size:16px;padding:10px 14px;border-radius:14px;background:#fff6df;border:2px solid var(--gold,#f2b134);color:#1f3d57;cursor:pointer}
 .why-btn:disabled{opacity:.7;cursor:default}
 #hintSlot:empty{display:none}
@@ -416,9 +418,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261201t081842"></script>
-<script src="chapters.js?v=20261201t081842"></script>
-<script src="common.js?v=20261201t081842"></script>
+<script src="firebase-config.js?v=20261201t092622"></script>
+<script src="chapters.js?v=20261201t092622"></script>
+<script src="common.js?v=20261201t092622"></script>
 <script>
 (() => {
 'use strict';
@@ -436,6 +438,10 @@ const CH = SI.chapter() || {};                             // the chapter being 
 /* Arabic content shown to a player of the English-interface track (Studies: one Arabic book for both tracks): read right to left */
 if (CH.id && SI.contentAr(CH) && !AR) ['qtext', 'area', 'explain'].forEach(id => { const e = document.getElementById(id); if (e) { e.setAttribute('dir', 'rtl'); e.setAttribute('lang', 'ar'); } });
 const armSkin = (SI.chProf('ch1').game || {}).skin || 0;   // arm colour chosen in Arm Mechanic, used by the arm diagrams
+/* 1 Dec 2026 (owner's tester): a Languages-track child reads Maths/Science in English, often not his first language, so 12-14 s was too short.
+   Timed questions in English content of a non-English subject get at least 18 s (the English subject and Arabic content keep their times). */
+const READ_EN = !!CH.id && !SI.contentAr(CH) && SI.chSubject(CH) !== 'english';
+const secs = q => READ_EN ? Math.max(18, q.seconds || 0) : q.seconds;
 const DAY = 864e5, INTERVALS = [0, 1, 3, 7, 14];
 function recordCard(id, firstTry, chId) {
   SI.updateChProf(p => {
@@ -623,7 +629,7 @@ if (SI.chSubject(CH) === 'english') {
 function header(q, idx, total, results) {
   const b = $('#badges'); b.innerHTML = '';
   b.appendChild(mk('span', 'badge', TYPE_LABEL[q.style] || TYPE_LABEL[q.type]));
-  if (q.mode === 'timed') b.appendChild(mk('span', 'badge timed', `⏱ ${q.seconds}${T('s', ' ث')}`));
+  if (q.mode === 'timed') b.appendChild(mk('span', 'badge timed', `⏱ ${secs(q)}${T('s', ' ث')}`));
   if (q.mode === 'boss') b.appendChild(mk('span', 'badge boss', T('★ Boss', '★ التحدي الكبير')));
   if (q.src === 'bonus') b.appendChild(mk('span', 'badge bonus', T('Bonus', 'إضافي')));
   /* where the question comes from: the lesson of the book (units only), so the owner and the child know which lesson it covers */
@@ -697,7 +703,7 @@ function ask(q) {
       const left = stopTimer ? stopTimer() : 0;
       resolve({ correct, firstTry, timeout, left });
     };
-    if (timed) stopTimer = startTimer(q.seconds, () => { if (!finished) { reveal(); finished = true; $('#hintSlot').innerHTML = ''; resolve({ correct: false, firstTry: false, timeout: true, left: 0 }); } });
+    if (timed) stopTimer = startTimer(secs(q), () => { if (!finished) { reveal(); finished = true; $('#hintSlot').innerHTML = ''; resolve({ correct: false, firstTry: false, timeout: true, left: 0 }); } });
     else hideTimer();
 
     let reveal = () => {};
@@ -1144,11 +1150,30 @@ function variantOf(idea, fixed) {
   let pool = idea.variants.map((_, i) => i);
   if (pool.length > 1) pool = pool.filter(i => i !== last);
   const vi = fixed != null && idea.variants[fixed] ? fixed : pool[Math.floor(Math.random() * pool.length)], v = idea.variants[vi];
-  return Object.assign({ id: idea.id, lesson: idea.lesson, concept: idea.concept, explain: idea.explain, vi }, idea.bonus ? { src: 'bonus' } : {}, idea.guide ? { guide: true } : {}, v, v.explain ? { explain: v.explain } : {});
+  return Object.assign({ id: idea.id, lesson: idea.lesson, concept: idea.concept, explain: idea.explain, vi }, idea.bonus ? { src: 'bonus' } : {}, idea.guide ? { guide: true } : {}, v, v.explain ? { explain: v.explain, _ownEx: true } : {});
 }
 function rememberVariants(list) { SI.updateChProf(p => { p.lastVar = p.lastVar || {}; list.forEach(q => { p.lastVar[q.id] = q.vi; }); }); }
 const ideaById = id => window.IDEAS.find(I => I.id === id);
 
+/* ---------- the explanation after an answer (owner's tester, 1 Dec 2026): an idea's explanation covers ALL its phrasings, so a long one
+   showed a whole lesson paragraph (e.g. the dates story under «1 1/12 − 5/9»). Short ones (≤ 170 letters) or a phrasing's own explain show whole;
+   otherwise only the sentence that shares the most numbers/words with THIS question and its answer, the rest behind «📖 الشرح كامل». */
+const EX_MAX = 170;
+function exHTML(q) {
+  const full = String(q.explain || ''); if (!full) return '';
+  if (q._ownEx || full.length <= EX_MAX) return esc(full);
+  const clean = t => String(t).replace(/[‎‏⁦-⁩]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/−/g, '-');
+  const toks = t => clean(t).toLowerCase().match(/\d+(?:[.\/]\d+)?|[\p{L}]{3,}/gu) || [];
+  const STOP = new Set(['the', 'and', 'what', 'which', 'how', 'many', 'for', 'are', 'that', 'this', 'with', 'from', 'its', 'has', 'have', 'each', 'into', 'ما', 'هو', 'هي', 'من', 'في', 'على', 'إلى', 'التي', 'الذي', 'كم', 'أي']);
+  let ans = ''; try { ans = answerText(q); } catch (e) {}
+  const want = new Map(); toks(ans).forEach(w => { if (!STOP.has(w)) want.set(w, /\d/.test(w) ? 2 : 1); }); toks(q.q).forEach(w => { if (!STOP.has(w)) want.set(w, /\d/.test(w) ? 3 : 1); });
+  const sents = full.split(/(?<=[.!?؟])\s+(?=\S)/).filter(Boolean);
+  if (sents.length < 2) return esc(full);
+  let best = 0, bestS = -1;
+  sents.forEach((t, k) => { const seen = new Set(); let sc = 0; toks(t).forEach(w => { if (want.has(w) && !seen.has(w)) { seen.add(w); sc += want.get(w); } }); if (/=/.test(t)) sc += 0.5; if (sc > bestS) { bestS = sc; best = k; } });
+  const pick = bestS >= 1 ? sents[best] : sents[0];
+  return `${esc(pick)}<details class="ex-more"><summary>${T('📖 The whole explanation', '📖 الشرح كامل')}</summary>${esc(full)}</details>`;
+}
 /* ---------- "Why was I wrong?": Reesho explains a wrong answer (Claude, through the reesho-api worker) ---------- */
 const REESHO_API = 'https://reesho-api.ahmadtahoon2020.workers.dev/';
 /* Switch: false hides the "Why is my answer wrong?" button, Reesho's written explanation and its spoken voice
@@ -1245,11 +1270,11 @@ async function playList(list, label, resume) {
       addScore(pts); sfx.ok(); SI.voice(streak >= 3 && streak % 3 === 0 ? 'streak' : 'ok');
       confetti(q.mode === 'boss' ? 40 : 14);
       say(`${PRAISE[Math.floor(Math.random() * PRAISE.length)]}${extra}`, q.mode === 'boss' ? 'celebrate' : 'thumbs');
-      ex.className = 'explain ok'; ex.innerHTML = `✓ ${esc(q.explain)}`; ex.hidden = false;
+      ex.className = 'explain ok'; ex.innerHTML = `✓ ${exHTML(q)}`; ex.hidden = false;
     } else {
       streak = 0; sfx.bad(); SI.voice('bad'); if (q.src !== 'bonus' || label !== 'quest') missed.push(q);
       say(r.timeout ? T('Time’s up! Here is the answer.', 'الوقت خلص! دي الإجابة.') : T('Good try! Look at the right answer.', G('محاولة حلوة! بص على الإجابة الصح.', 'محاولة حلوة! بصّي على الإجابة الصح.')), 'sad');
-      ex.className = 'explain no'; ex.innerHTML = `${r.timeout ? T('⏱ Time’s up. ', '⏱ الوقت خلص. ') : ''}${esc(q.explain)}`; ex.hidden = false;
+      ex.className = 'explain no'; ex.innerHTML = `${r.timeout ? T('⏱ Time’s up. ', '⏱ الوقت خلص. ') : ''}${exHTML(q)}`; ex.hidden = false;
       if (q._wrong != null && !r.timeout) addWhyBtn(q, ex);
       const card = $('#qcard'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
     }
@@ -1473,7 +1498,7 @@ function notice(title, text, buttons) {
 async function preview(set) {
   set(T('Preview', 'معاينة'), T('All questions · nothing is saved', 'كل الأسئلة · مفيش حاجة بتتسجل'));
   const all = [];
-  window.IDEAS.forEach(I => I.variants.forEach((v, vi) => all.push(Object.assign({ id: I.id, lesson: I.lesson, concept: I.concept, explain: I.explain, vi }, I.bonus ? { src: 'bonus' } : {}, I.boss ? { boss: true } : {}, v, v.explain ? { explain: v.explain } : {}))));
+  window.IDEAS.forEach(I => I.variants.forEach((v, vi) => all.push(Object.assign({ id: I.id, lesson: I.lesson, concept: I.concept, explain: I.explain, vi }, I.bonus ? { src: 'bonus' } : {}, I.boss ? { boss: true } : {}, v, v.explain ? { explain: v.explain, _ownEx: true } : {}))));
   const bar = mk('div', 'pvbar');
   const prev = mk('button', 'btn', T('‹', '›')), next = mk('button', 'btn', T('›', '‹')), sel = mk('select');
   prev.type = next.type = 'button'; sel.setAttribute('aria-label', T('Question', 'السؤال'));
@@ -1492,7 +1517,7 @@ async function preview(set) {
     const r = await ask(q);
     if (run !== token) return;
     hideTimer();
-    const ex = $('#explain'); ex.className = 'explain ' + (r.correct ? 'ok' : 'no'); ex.innerHTML = (r.correct ? '✓ ' : '') + esc(q.explain); ex.hidden = false;
+    const ex = $('#explain'); ex.className = 'explain ' + (r.correct ? 'ok' : 'no'); ex.innerHTML = (r.correct ? '✓ ' : '') + exHTML(q); ex.hidden = false;
     say(r.correct ? T('Right!', 'صح!') : T('Wrong answer shown.', 'دي الإجابة الصح.'), r.correct ? 'thumbs' : 'sad');
   }
   prev.onclick = () => show(k - 1); next.onclick = () => show(k + 1); sel.onchange = () => show(+sel.value);
@@ -1626,7 +1651,7 @@ function buildPaper(pool, caps, last, layout) {
     const c = list[0]; used.add(c.I.id); perCh[c.I.ch] = (perCh[c.I.ch] || 0) + 1; return c;
   };
   const kinds = shuffle(['tf', 'mc', 'fill', 'term', 'multi', 'order', 'num']), fams = shuffle(['say', 'why', 'whatif', 'compare', 'figure', 'story']);
-  const make = (c, n, part, marks) => c && Object.assign({ id: c.I.id, ch: c.I.ch, lesson: c.I.lesson, concept: c.I.concept, explain: c.I.explain, vi: c.vi }, c.v, c.v.explain ? { explain: c.v.explain } : {},
+  const make = (c, n, part, marks) => c && Object.assign({ id: c.I.id, ch: c.I.ch, lesson: c.I.lesson, concept: c.I.concept, explain: c.I.explain, vi: c.vi }, c.v, c.v.explain ? { explain: c.v.explain, _ownEx: true } : {},
     { mode: 'normal', oneTry: true, exam: { q: n, part, marks } });
   const paper = [];
   if (PAPER_LAYOUTS[layout]) {
@@ -1694,7 +1719,7 @@ function buildSecPaper(pool, EX, last) {
           let text = body; c.v.left.forEach((l2, j) => { text = text.split(l2).join(j === k ? '___' : l2 + ' ……'); });
           items.push(Object.assign(base(c), { type: 'fill', level: c.v.level, q: box + '\n' + text, options: words.slice(), answer: c.v.answer[k], hint: c.v.hint }));
         });
-      } else items.push(Object.assign(base(c), c.v, c.v.explain ? { explain: c.v.explain } : {}));
+      } else items.push(Object.assign(base(c), c.v, c.v.explain ? { explain: c.v.explain, _ownEx: true } : {}));
     });
     items.forEach((q, k) => Object.assign(q, { mode: 'normal', oneTry: true, exam: { q: si + 1, part: T(head[0], head[1]), marks: 1, first: k === 0, sec: s.sec, of: items.length } }));
     paper.push(items);
@@ -1727,11 +1752,11 @@ async function playExam(paper) {
     if (got === full) {
       addScore(got); sfx.ok(); SI.voice('ok'); confetti(12);
       say(T(full > 1 ? 'Full marks!' : 'Correct! One mark.', full > 1 ? 'الدرجة كاملة!' : 'صح! درجة واحدة.'), 'thumbs');
-      ex.className = 'explain ok'; ex.innerHTML = `✓ ${esc(q.explain)}`;
+      ex.className = 'explain ok'; ex.innerHTML = `✓ ${exHTML(q)}`;
     } else {
       addScore(got); sfx.bad(); wrong.push(q);
       say(got ? (full === 2 ? T('Right on the second try: 1 mark out of 2.', 'صح في المحاولة التانية: درجة من درجتين.') : T(`Right on the second try: 1 mark out of ${full}.`, `صح في المحاولة التانية: درجة من ${arMarks(full)}.`)) : T('No mark this time. Look at the right answer.', G('مفيش درجة المرة دي. بص على الإجابة الصح.', 'مفيش درجة المرة دي. بصّي على الإجابة الصح.')), got ? 'think' : 'sad');
-      ex.className = 'explain no'; ex.innerHTML = esc(q.explain);
+      ex.className = 'explain no'; ex.innerHTML = exHTML(q);
     }
     ex.hidden = false;
     header(q, i, flat.length, dots);
@@ -1945,7 +1970,7 @@ async function mistakesMain() {
       const I = ideas.find(x => x.id === m.id); if (!I || !I.variants.length) return;
       let vis = I.variants.map((_, i) => i); if (vis.length > 1) vis = vis.filter(i => i !== m.vi);
       const vi = vis[Math.floor(Math.random() * vis.length)], v = I.variants[vi];
-      list.push(Object.assign({ id: I.id, ch: id, lesson: I.lesson, concept: I.concept, explain: I.explain, vi }, v, v.explain ? { explain: v.explain } : {}, { mode: 'normal', at: m.at }));
+      list.push(Object.assign({ id: I.id, ch: id, lesson: I.lesson, concept: I.concept, explain: I.explain, vi }, v, v.explain ? { explain: v.explain, _ownEx: true } : {}, { mode: 'normal', at: m.at }));
     });
   }
   list.sort((a, b) => b.at - a.at);

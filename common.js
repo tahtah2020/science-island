@@ -204,6 +204,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const n = String(raw || '').replace(/\s+/g, ' ').trim();
     if (n.length < 2) return { ok: false, msg: 'Write at least 2 letters.\nاكتب حرفين على الأقل' };
     if (n.length > 14) return { ok: false, msg: 'Use 14 letters or fewer.\nاستخدم 14 حرفًا أو أقل' };
+    if (/[\p{N}]/u.test(n)) return { ok: false, digit: true, msg: 'No numbers in the name, letters only (e.g. Omar, not Omar2).\nمن غير أرقام في الاسم، حروف بس (مثلًا عمر مش عمر2)' };
     if (!/^[\p{L}\p{M} ]+$/u.test(n)) return { ok: false, msg: 'Use letters only.\nاستخدم الحروف فقط' };
     const low = n.toLowerCase();
     if (BLOCK.some(w => low.includes(w))) return { ok: false, msg: 'Please choose a kind name.\nاختر اسمًا لطيفًا' };

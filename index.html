@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261201t081842">
+<link rel="stylesheet" href="common.css?v=20261201t092622">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -188,8 +188,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261201t081842">
-      <img src="assets/banner.jpg?v=20261201t081842" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261201t092622">
+      <img src="assets/banner.jpg?v=20261201t092622" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -340,9 +340,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261201t081842"></script>
-<script src="common.js?v=20261201t081842"></script>
-<script src="chapters.js?v=20261201t081842"></script>
+<script src="firebase-config.js?v=20261201t092622"></script>
+<script src="common.js?v=20261201t092622"></script>
+<script src="chapters.js?v=20261201t092622"></script>
 <script>
 (() => {
   'use strict';
@@ -438,11 +438,17 @@ details.about>*:not(summary){margin-inline:18px}
     $('#nameInput').focus({ preventScroll: true });
   });
   document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => show(b.dataset.back));
+  /* 1 Dec 2026 (owner's tester): a name with a digit was refused and the child did not notice why: say it while typing, mark the box */
+  $('#nameInput').addEventListener('input', () => {
+    const v = $('#nameInput').value, bad = /[\p{N}]/u.test(v);
+    $('#nameInput').style.borderColor = bad ? '#e2603f' : '';
+    $('#nameErr').textContent = bad ? SI.checkName(v).msg : '';
+  });
   $('#nameForm').addEventListener('submit', e => {
     e.preventDefault();
     if (!choice.g) { $('#nameErr').textContent = 'Tap boy or girl first · اختر بطل أو بطلة'; SI.sfx.bad(); return; }
     const r = SI.checkName($('#nameInput').value);
-    if (!r.ok) { $('#nameErr').textContent = r.msg; SI.sfx.bad(); return; }
+    if (!r.ok) { $('#nameErr').textContent = r.msg; $('#nameInput').style.borderColor = '#e2603f'; $('#nameErr').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); SI.sfx.bad(); return; }
     SI.addPlayer({ name: r.name, grade: choice.grade, track: choice.track, g: choice.g });
     ga('onboarding_done', { grade: choice.grade, track: choice.track });
     SI.sfx.ok(); enter();   // Reesho introduces himself

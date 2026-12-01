@@ -641,3 +641,11 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 ### Math G6 unit 7 · Arabic track (1 Dec 2026)
 - `math/questions_mg6u7_ar.js`: mirror of `questions_mg6u7.js` from the Arabic book (pp 98–111): same ids Z48–Z69, 22 ideas, 77 phrasings; students named by Arabic letters as in the book (Student M/P → (م)/(ع)); pencil and quiz tables read from the right. G6 math units 3–7 now have both tracks.
 - Unit 7 pictures (1 Dec 2026, job `mg6u7` re-run on branch `images`): `m6_seesaw` (Z49 v1), `m6_cards` (Z54 v1), `m6_pencils` (Z56 v2), `m6_thermo` (Z69 v2), in both tracks. Not used: band, running and hiking (the running/hiking pictures would point to an answer of Z68), giraffes (question not asked).
+
+## Review notes, Math G6 units 1-2 (1 Dec 2026)
+- quiz.html `exHTML(q)`: an idea's `explain` longer than 170 letters shows only the sentence that best matches the question (numbers weigh most), the rest under «📖 الشرح كامل». A phrasing's own `explain` always shows whole: give word problems their own `explain`.
+- quiz.html `secs(q)`: timed questions in English content of a non-English subject run at least 18 s.
+- `SI.checkName` gives a clear message for digits; index.html shows it while typing.
+- mg6u1 D5.9 is now a real LCM word problem (cans and cups); math-boxes stage 1 uses 114 (120 made «ends in 0» a correct rule too).
+- mg6u2: G1 explains that some books outside Egypt start natural numbers at 1; I1 distractor «The tour guide» → «The number of fish»; J4 explains that the amount owed is the absolute value. E3 (Mohamed ate 8 of his 5) is kept as the book prints it.
+- `setsCircles`: labels inside their bands, above the tap rings; Arabic «أعداد العدّ» order fixed.

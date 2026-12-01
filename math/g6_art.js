@@ -161,16 +161,19 @@
 
   /* ================= the sets of numbers: rational ⊃ integers ⊃ natural ⊃ counting ================= */
   function setsCircles(q) {
-    const p = (q && q.pic) || {}, tap = isTap(q), cx = 170, cy = 116, R = [108, 80, 54, 28];
+    const p = (q && q.pic) || {}, tap = isTap(q), cx = 170, cy = 116, R = [110, 84, 60, 30];
     const ring = (id, name, ro, ri) => {
       const d = `M${cx + ro} ${cy}A${ro} ${ro} 0 1 0 ${cx - ro} ${cy}A${ro} ${ro} 0 1 0 ${cx + ro} ${cy}Z` + (ri ? `M${cx + ri} ${cy}A${ri} ${ri} 0 1 1 ${cx - ri} ${cy}A${ri} ${ri} 0 1 1 ${cx + ri} ${cy}Z` : '');
       return hot(id, name, `<path class="ring" fill-rule="evenodd" d="${d}"/>`);
     };
     let s = open_(q, 340, 232, T('Circles inside circles: rational numbers, integers, natural numbers and counting numbers', 'دوائر داخل دوائر: الأعداد النسبية والصحيحة والطبيعية والعدّية'));
     [[R[0], COL.purple, COL.purpleD], [R[1], COL.green, COL.greenD], [R[2], COL.yellow, COL.yellowD], [R[3], COL.blue, COL.blueD]].forEach(([r, f, st]) => { s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}" stroke="${st}" stroke-width="3"/>`; });
-    s += lab(cx, cy - R[0] + 15, T('Rational Numbers', 'الأعداد النسبية'), { fs: 10.5 }) + lab(cx, cy - R[1] + 15, T('Integers', 'الأعداد الصحيحة'), { fs: 10 }) + lab(cx, cy - R[2] + 14, T('Natural Numbers', 'الأعداد الطبيعية'), { fs: 8.8 }) + lab(cx, cy - 6, T('Counting', 'العدّ'), { fs: 8.6 }) + lab(cx, cy + 6, T('Numbers', 'أعداد'), { fs: 8.6 });
-    if (p.samples) s += num(cx, cy + 22, '1  2  3', { fs: 10 }) + num(cx, cy - R[2] + 30, '0', { fs: 10 }) + num(cx - 62, cy + 6, '−3', { fs: 11 }) + num(cx + 62, cy + 6, '−7', { fs: 11 }) + num(cx - 88, cy + 30, '0.02', { fs: 11 }) + num(cx + 88, cy + 30, '10.5', { fs: 11 });
+    /* 1 Dec 2026: labels sit inside their own band, drawn after the tap rings so the dashed outlines never cross them; «Natural Numbers» on two lines (it was cut at the band's edge) */
+    let L = lab(cx, cy - R[0] + 16, T('Rational Numbers', 'الأعداد النسبية'), { fs: 10.5 }) + lab(cx, cy - R[1] + 15, T('Integers', 'الأعداد الصحيحة'), { fs: 10 })
+      + lab(cx, cy - R[2] + 11, T('Natural', 'الأعداد'), { fs: 9 }) + lab(cx, cy - R[2] + 21, T('Numbers', 'الطبيعية'), { fs: 9 }) + lab(cx, cy - 6, T('Counting', 'أعداد'), { fs: 8.6 }) + lab(cx, cy + 6, T('Numbers', 'العدّ'), { fs: 8.6 });
+    if (p.samples) L += num(cx, cy + 22, '1  2  3', { fs: 10 }) + num(cx, cy - R[2] + 32, '0', { fs: 10 }) + num(cx - 66, cy + 6, '−3', { fs: 11 }) + num(cx + 66, cy + 6, '−7', { fs: 11 }) + num(cx - 92, cy + 30, '0.02', { fs: 11 }) + num(cx + 92, cy + 30, '10.5', { fs: 11 });
     if (tap) s += ring('stRat', T('Rational numbers ring', 'حلقة الأعداد النسبية'), R[0], R[1]) + ring('stInt', T('Integers ring', 'حلقة الأعداد الصحيحة'), R[1], R[2]) + ring('stNat', T('Natural numbers ring', 'حلقة الأعداد الطبيعية'), R[2], R[3]) + ring('stCnt', T('Counting numbers circle', 'دائرة أعداد العدّ'), R[3], 0);
+    s += `<g pointer-events="none">${L}</g>`;
     return s + close_(q);
   }
 

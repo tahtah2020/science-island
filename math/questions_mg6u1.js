@@ -332,7 +332,8 @@ window.IDEAS = [
       tf(12, 'e', 'The LCM of 5 and 8 is 40.', true),
       mc('n', 'm', 'Which is a common multiple of 6 and 9?', [n('18'), n('12'), n('27'), n('3')]),
       fill(14, 'e', 'The smallest common multiple of two numbers is called the least common ___.', ['multiple', 'factor', 'denominator']),
-      num('n', 'm', 'A pack of 32 grapes is shared evenly among 8 friends. How many grapes does each friend get?', 4, '32/8')
+      num('n', 'm', 'Juice cans come in packs of 6 and paper cups in packs of 4. What is the smallest number of cans you can buy so that you have the same number of cups?', 12, '2*2*3',
+        { explain: 'Multiples of 6: 6, 12, 18 … Multiples of 4: 4, 8, 12 … The first common one is 12, the LCM of 6 and 4: 2 packs of cans and 3 packs of cups.' })
     ] },
   { id: 'D6', lesson: 4, concept: 'The LCM as a common denominator',
     explain: 'To add fractions with different denominators, use the LCM of the denominators as the common denominator. ' + n('3/4 + 7/12') + ': the LCM of 4 and 12 is 12, so ' + n('3/4 = 9/12') + ' and ' + n('9/12 + 7/12 = 16/12 = 1 1/3') + '.',

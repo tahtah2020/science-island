@@ -3,6 +3,13 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Math G6 units 1-2: review notes',
+    items: [
+      { text: 'Shorter explanation after each answer: the sentence that fits the question, the whole explanation behind a button' },
+      { text: 'Unit 1: LCM word problem replaces a plain division one; game first question uses 114 (ending in 0 no longer a correct rule)' },
+      { text: 'Unit 2: natural numbers note, fish question option, money owed wording; sets circles labels' },
+      { text: 'Name box: clear message for numbers; timed questions at least 18 s in English Maths/Science' }
+    ] },
   { date: '2026-12-01', title: 'صور الوحدة السابعة للصف السادس',
     items: [
       { text: 'صور جديدة لأسئلة الوسط الحسابي ونقطة التوازن والمدى (عربي وإنجليزي)', links: [{ label: 'الوحدة السابعة', href: 'chapters.html', ch: 'mg6u7' }] }

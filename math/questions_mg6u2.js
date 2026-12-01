@@ -180,7 +180,7 @@ window.IDEAS = [
 
   /* ---------- Lesson 3 · Analyzing Rational Numbers by Using Models (pages 23-25) ---------- */
   { id: 'G1', lesson: 3, concept: 'Counting numbers, natural numbers and integers',
-    explain: 'Counting numbers are 1, 2, 3, … Natural numbers are 0, 1, 2, 3, … (they include 0). Integers are …, −3, −2, −1, 0, 1, 2, 3, … (negative whole numbers, zero and positive whole numbers).',
+    explain: 'Counting numbers are 1, 2, 3, … Natural numbers are 0, 1, 2, 3, … (they include 0). Some books outside Egypt start the natural numbers at 1, but our book starts them at 0. Integers are …, −3, −2, −1, 0, 1, 2, 3, … (negative whole numbers, zero and positive whole numbers).',
     variants: [
       mc(14, 'e', 'Which set starts with 1, 2, 3, …?', [SETS[0], SETS[1], SETS[2], SETS[3]]),
       mc(14, 'e', 'Which set starts with 0, 1, 2, 3, …?', [SETS[1], SETS[0], SETS[2], SETS[3]]),
@@ -311,7 +311,7 @@ window.IDEAS = [
   { id: 'I1', lesson: 5, concept: 'Distance and direction: dives and jumps',
     explain: 'A fish dives 3, 2 and 4 meters below the water and jumps 3, 2 and 4 meters above it. The water level is 0. If dives are written as negative integers (−3, −2, −4) and jumps as positive (3, 2, 4), a dive and a jump of the same size are the same distance from 0, on opposite sides.',
     variants: [
-      mc(14, 'e', 'In the fish table, what does the water level 0 stand for?', ['The surface of the water', 'The deepest dive', 'The highest jump', 'The tour guide']),
+      mc(14, 'e', 'In the fish table, what does the water level 0 stand for?', ['The surface of the water', 'The deepest dive', 'The highest jump', 'The number of fish']),
       mc('n', 'm', 'A dive of 3 meters and a jump of 3 meters are…', ['the same distance from the water level, in opposite directions', 'different distances from the water level', 'both below the water level', 'both above the water level']),
       mc('n', 'm', 'With the water level at 0, a dive of 3 meters can be written as…', [n('−3'), n('3'), n('0'), n('−0.3')]),
       mc('n', 'm', 'With the water level at 0, a jump of 4 meters can be written as…', [n('4'), n('−4'), n('0'), n('1/4')]),
@@ -398,9 +398,9 @@ window.IDEAS = [
       fill(14, 'e', 'The smaller the absolute value, the ___ the number is to zero.', ['closer', 'farther', 'equal'])
     ] },
   { id: 'J4', lesson: 6, concept: 'Comparing money you owe',
-    explain: 'You borrowed 6.50 LE from Naglaa and 3.25 LE from Rawan. The money owed is compared by its absolute value: 6.50 > 3.25, so you owe Naglaa more. Rawan\'s claim "−3.25 > 6.50" is false, because −3.25 is less than 6.50.',
+    explain: 'You borrowed 6.50 LE from Naglaa and 3.25 LE from Rawan. A debt can be written with a minus sign, but HOW MUCH you owe is the amount without the sign (its absolute value): 6.50 LE > 3.25 LE, so you owe Naglaa more. Rawan\'s sentence "−3.25 > 6.50" is also false as a comparison of numbers: a negative number is always less than a positive one.',
     variants: [
-      mc('n', 'h', 'You borrowed 6.50 LE from Naglaa and 3.25 LE from Rawan. Rawan says "−3.25 > 6.50, so you owe me more". Is she correct?', ['No, you owe Naglaa more because 6.50 is greater than 3.25', 'Yes, because −3.25 is greater', 'Yes, because it is negative', 'No, you owe both the same']),
+      mc('n', 'h', 'You borrowed 6.50 LE from Naglaa and 3.25 LE from Rawan. Rawan says "−3.25 > 6.50, so you owe me more". Is she correct?', ['No: you owe Naglaa more, because the amount 6.50 LE is greater than 3.25 LE', 'Yes, because −3.25 is greater', 'Yes, because it is negative', 'No, you owe both the same']),
       mc('n', 'm', 'Which comparison is true?', [n('−3.25 < 6.50'), n('−3.25 > 6.50'), n('−3.25 = 6.50'), n('|−3.25| > 6.50')]),
       mc('n', 'm', 'To compare how much money you owe, we compare…', ['the absolute values (the amounts)', 'only the signs', 'the numbers with their signs', 'the number of friends']),
       num('n', 'm', 'How many LE did you borrow in all? (6.50 LE and 3.25 LE)', 9.75, '6.5+3.25')

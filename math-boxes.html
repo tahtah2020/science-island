@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261201t081842">
+<link rel="stylesheet" href="game_kit.css?v=20261201t092622">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Food Bank Packers.</noscript>
-<script src="firebase-config.js?v=20261201t081842"></script>
-<script src="chapters.js?v=20261201t081842"></script>
-<script src="common.js?v=20261201t081842"></script>
-<script src="math/g6_art.js?v=20261201t081842"></script>
-<script src="game_kit.js?v=20261201t081842"></script>
+<script src="firebase-config.js?v=20261201t092622"></script>
+<script src="chapters.js?v=20261201t092622"></script>
+<script src="common.js?v=20261201t092622"></script>
+<script src="math/g6_art.js?v=20261201t092622"></script>
+<script src="game_kit.js?v=20261201t092622"></script>
 <script>
 (() => {
 'use strict';
@@ -56,10 +56,10 @@ const pic = (name, p, o) => Object.assign(sc, { mode: 'pic', pic: { name, pic: p
 
 /* ---------- Stage 1 · Warm Up: can it be shared equally? ---------- */
 async function stage1() {
-  Object.assign(sc, { mode: 'box', n: '120', cap: '' }); g.paint();
-  g.say(T(`Welcome to the Food Bank! ${kw('120')} volunteers want to be put in teams of 6. Which rule tells you that 120 is divisible by 6?`, `أهلًا في بنك الطعام! عندنا ${kw(L('120'))} متطوع عايزين يتقسّموا فرق، كل فريق ٦. أي قاعدة بتقولك إن ${L('120')} بتتقسم على ٦؟`), 'point');
+  Object.assign(sc, { mode: 'box', n: '114', cap: '' }); g.paint();
+  g.say(T(`Welcome to the Food Bank! ${kw('114')} volunteers want to be put in teams of 6. Which rule tells you that 114 is divisible by 6?`, `أهلًا في بنك الطعام! عندنا ${kw(L('114'))} متطوع عايزين يتقسّموا فرق، كل فريق ٦. أي قاعدة بتقولك إن ${L('114')} بتتقسم على ٦؟`), 'point');
   await g.choice({ options: [T('It is divisible by both 2 and 3', 'بتتقسم على ٢ وعلى ٣ مع بعض'), T('It ends in 0', 'آخرها صفر'), T('Its digits add up to 3 only', 'مجموع أرقامها ٣ بس'), T('It has three digits', 'ليها ٣ أرقام')],
-    correct: T('It is divisible by both 2 and 3', 'بتتقسم على ٢ وعلى ٣ مع بعض'), hint: T('6 = 2 × 3.', L('6 = 2 × 3') + '.'), ok: T('120 is even and 1 + 2 + 0 = 3, so it is divisible by 2 and by 3, so by 6.', `${L('120')} زوجي و${L('1 + 2 + 0 = 3')}، يعني بتتقسم على ٢ وعلى ٣، يعني على ٦.`) });
+    correct: T('It is divisible by both 2 and 3', 'بتتقسم على ٢ وعلى ٣ مع بعض'), hint: T('6 = 2 × 3.', L('6 = 2 × 3') + '.'), ok: T('114 is even and 1 + 1 + 4 = 6, so it is divisible by 2 and by 3, so by 6: 19 teams.', `${L('114')} زوجي و${L('1 + 1 + 4 = 6')}، يعني بتتقسم على ٢ وعلى ٣، يعني على ٦: ${L('19')} فريق.`) });
   Object.assign(sc, { n: '254', cap: '254 → 5 buses' }); g.paint();
   g.say(T(`A school brings ${kw('254')} students to the campaign. Can they sit equally in 5 buses?`, `مدرسة جابت ${kw(L('254'))} طالب للحملة. ينفع يتوزعوا بالتساوي على ٥ أتوبيسات؟`), 'think');
   await g.choice({ options: [T('No: 254 does not end in 0 or 5', 'لأ: ٢٥٤ مش بتنتهي بـ٠ ولا ٥'), T('Yes: 254 is even', 'أيوه: ٢٥٤ زوجي'), T('Yes: 2 + 5 + 4 = 11', 'أيوه: ' + L('2 + 5 + 4 = 11'))], correct: T('No: 254 does not end in 0 or 5', 'لأ: ٢٥٤ مش بتنتهي بـ٠ ولا ٥'),
