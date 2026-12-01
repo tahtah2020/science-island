@@ -45,6 +45,7 @@ const sc = (l, r) => ({ fig: 'scale6', pic: { l, r, tilt: null } });
 const SPACE = h => tb(['Height on Earth (m)', 'Height in Space (m)'], [[h, '?']], [150, 150]);
 const MOON = w => tb(['Weight on Earth (N)', 'Weight on the Moon (N)'], [[w, '?']], [150, 160]);
 const ARC = 'You have the same number x of 10-tokens and 20-tokens, and then you get 250 tickets worth 1 each: 10x + 20x + 250.';
+const ARS = 'Arcade: 10x + 20x + 250 (x tokens of 10, x tokens of 20, 250 tickets of 1).';   // short form for the questions (1 Dec 2026: the long story was heavy to read)
 const WORK = tb(['Omnia', 'Menna', 'Hadeel'], [['8 + 2(6 − 2) ÷ 2³', '8 + 2(6 − 2) ÷ 2³', '8 + 2(6 − 2) ÷ 2³'], ['10(6 − 2) ÷ 2³', '8 + 2(4) ÷ 2³', '8 + 2(4) ÷ 2³'], ['10(4) ÷ 2³', '8 + 8 ÷ 8', '8 + 8 ÷ 2³'], ['40 ÷ 2³ = 20³', '8 + 1', '8 + 4³ = 12³'], ['8,000', '9', '1,728']], [110, 110, 110]);
 
 window.IDEAS = [
@@ -139,25 +140,25 @@ window.IDEAS = [
     explain: '4a has a coefficient (4) but no constant. 3 has a constant (3) but no coefficient.',
     variants: [
       mc(15, 'e', 'What is the constant in the expression 4a?', ['None', '4', 'a', '1'], 'Is there a term that is only a number?'),
-      mc(15, 'e', 'What is the coefficient in the expression 3?', ['None', '3', '1', '0'], 'There is no variable.'),
+      tf(12, 'e', 'The expression 3 is a constant: it has no variable.', true, 'Is there a letter in it?'),
       tf(12, 'e', 'In 2a + 7 + 4a, the constant is 7.', true, 'The number alone.'),
       tf(12, 'm', 'In 2a + 7 + 4a, the coefficients are 2, 7 and 4.', false, 'Is 7 multiplied by a variable?')
     ] },
   { id: 'L5', lesson: 2, concept: 'The parts of a real-world expression',
     explain: ARC + ' The terms are 10x, 20x and 250; the like terms 10x and 20x; the constant 250; the coefficients 10 and 20. 10x is the value of the 10-tokens, 20x of the 20-tokens, 250 of the tickets.',
     variants: [
-      mc('n', 'm', ARC + ' What are the like terms?', ['10x and 20x', '20x and 250', '10x and 250', 'None'], 'Terms with the same variable.', ph('m6_arcade', 'Arcade tokens and paper tickets')),
-      mc('n', 'm', ARC + ' What is the constant?', ['250', '10', '20', 'x'], 'The number without a variable.', ph('m6_arcade', 'Arcade tokens and paper tickets')),
-      mc('n', 'm', ARC + ' What are the coefficients?', ['10 and 20', '250', '10, 20 and 250', 'x'], 'Numbers multiplied by x.'),
-      mc('n', 'm', ARC + ' What does 20x mean?', ['The value of the 20-tokens', 'The number of tickets', 'The value of the tickets', 'The number of 10-tokens'], 'x tokens, each worth 20.'),
-      mc('n', 'm', ARC + ' What does 250 mean?', ['The value of the 250 tickets', 'The number of tokens', 'The value of one token', 'The value of the 10-tokens'], '250 tickets, each worth 1.'),
+      mc('n', 'm', ARS + ' What are the like terms?', ['10x and 20x', '20x and 250', '10x and 250', 'None'], 'Terms with the same variable.', ph('m6_arcade', 'Arcade tokens and paper tickets')),
+      mc('n', 'm', ARS + ' What is the constant?', ['250', '10', '20', 'x'], 'The number without a variable.', ph('m6_arcade', 'Arcade tokens and paper tickets')),
+      mc('n', 'm', ARS + ' What are the coefficients?', ['10 and 20', '250', '10, 20 and 250', 'x'], 'Numbers multiplied by x.'),
+      mc('n', 'm', ARS + ' What does 20x mean?', ['The value of the 20-tokens', 'The number of tickets', 'The value of the tickets', 'The number of 10-tokens'], 'x tokens, each worth 20.'),
+      mc('n', 'm', ARS + ' What does 250 mean?', ['The value of the 250 tickets', 'The number of tokens', 'The value of one token', 'The value of the 10-tokens'], '250 tickets, each worth 1.'),
       num('n', 'm', ARC + ' How many terms does the expression have?', 3, '1+1+1', 'Count the parts joined by +.')
     ] },
   { id: 'L6', lesson: 2, boss: true, concept: 'Analyzing an expression completely',
     explain: 'Find all four parts: terms, like terms, constants and coefficients. In 2a + 7 + 4a: terms 2a, 7, 4a; like terms 2a and 4a; constant 7; coefficients 2 and 4.',
     variants: [
       mc('b', 'h', 'For 5 + 3x + x + 2, which list is completely correct?', ['Terms: 4; like terms: 3x and x, 5 and 2; constants: 5, 2; coefficients: 3, 1', 'Terms: 4; like terms: 3x and x; constants: 5; coefficients: 3', 'Terms: 2; like terms: none; constants: 7; coefficients: 3', 'Terms: 4; like terms: 5 and 2; constants: 5, 2; coefficients: 3'], 'Do not forget the hidden coefficient of x.'),
-      num('b', 'h', 'In 6 + 3x + 3, how many like terms are there altogether?', 2, '1+1', 'Which terms are both numbers?'),
+      mc('b', 'h', 'In 6 + 3x + 3, which two terms are like terms?', ['6 and 3', '3x and 3', '6 and 3x', 'There are no like terms'], 'Which terms are both numbers?'),
       mc('b', 'h', 'Which expression has 3 terms, the constant 9 and the coefficients 8 and 3?', ['8z + 3z + 9', '8z + 3 + 9', '9z + 8z + 3', '8 + 3 + 9z'], 'Check each part one at a time.'),
       mc('b', 'h', 'You have the same number x of 5-tokens and 10-tokens and 100 tickets worth 1 each. Which expression models the total value?', ['5x + 10x + 100', '5 + 10 + 100x', '15 + 100x', '5x + 10 + 100'], 'Each kind of token: value × number of tokens.')
     ] },
@@ -173,13 +174,13 @@ window.IDEAS = [
       mc(15, 'e', 'Which word suggests ADDITION?', ['sum', 'quotient', 'less', 'product'], 'The answer of an addition.')
     ] },
   { id: 'M2', lesson: 3, concept: 'Algebraic expression → words (one operation)',
-    explain: 'x + 2: a number plus 2, or 2 more than a number. x − 5: a number minus 5. 12/x: 12 divided by a number. 12x: 12 times a number. xx (x times x): a number times itself.',
+    explain: 'x + 2: a number plus 2, or 2 more than a number. x − 5: a number minus 5. 12/x: 12 divided by a number. 12x: 12 times a number. x × x: a number times itself.',
     variants: [
       mc('n', 'e', 'Which words describe x + 2?', ['a number increased by 2', 'a number decreased by 2', '2 times a number', 'a number divided by 2'], '"+" = increased by.'),
       mc('n', 'e', 'Which words describe x − 5?', ['5 less than a number', 'a number less than 5', '5 more than a number', '5 times a number'], 'less than switches the order: x − 5.'),
       mc('n', 'e', 'Which words describe 12x?', ['the product of 12 and a number', 'the sum of 12 and a number', '12 divided by a number', '12 less than a number'], 'A number next to a letter means multiply.'),
       mc('n', 'e', 'Which words describe 12 ÷ x?', ['the quotient of 12 and a number', 'the product of 12 and a number', 'a number minus 12', 'a number divided by 12'], '12 is divided BY the number.'),
-      mc('n', 'm', 'Which words describe xx (x times x)?', ['a number multiplied by itself', 'a number added to itself', 'a number doubled', 'two numbers'], 'x × x.')
+      mc('n', 'm', 'Which words describe x × x?', ['a number multiplied by itself', 'a number added to itself', 'a number doubled', 'two numbers'], 'x × x.')
     ] },
   { id: 'M3', lesson: 3, concept: 'Two operations in words',
     explain: '5 + 2x is "the sum of 5 and the quantity 2 times x" or "the sum of 2 times x and 5". "The product of 7 and x" is 7x, not 5 + 2x.',
@@ -342,7 +343,7 @@ window.IDEAS = [
   { id: 'P4', lesson: 6, concept: 'Stairs of steps',
     explain: 'Each step of the evaluation is one stair: write the expression again after every operation until one number is left.',
     variants: [
-      mc('n', 'm', 'Which line comes right after 12 − 8 ÷ 4 + 2² × 3?', ['12 − 8 ÷ 4 + 4 × 3', '4 ÷ 4 + 2² × 3', '12 − 2 + 2² × 3', '12 − 8 ÷ 4 + 6²'], 'Exponents before multiply and divide.', ph('m6_stairs', 'Wide stone stairs')),
+      mc('n', 'm', 'In 12 − 8 ÷ 4 + 2² × 3, what is the FIRST step by the order of operations?', ['Work out the exponent: 2² = 4', 'Work out 12 − 8 = 4', 'Work out 4 + 2 = 6', 'Work out 2 × 3 = 6'], 'Exponents before multiply and divide.', ph('m6_stairs', 'Wide stone stairs')),
       num('n', 'm', 'Simplify 12 − 8 ÷ 4 + 2² × 3', 22, '12-8/4+4*3', '2² = 4; then 8 ÷ 4 and 4 × 3.'),
       mc('n', 'm', 'A student wrote 8 − 2² = 6². What is wrong?', ['2² must be found first: 8 − 4 = 4', 'Nothing', '8 − 2 = 6 is right first', 'She should add'], 'Exponents come before subtracting.')
     ] },

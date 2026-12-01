@@ -102,7 +102,7 @@ window.IDEAS = [
   { id: 'X4', lesson: 2, concept: 'Inequalities and equations',
     explain: 'An equation has one value that makes it true (x + 5 = 11 → x = 6). A limit or restriction allows many values, so it is an inequality (speed ≤ 40). Symbols: < less than, > greater than, ≤ less than or equal to, ≥ greater than or equal to.',
     variants: [
-      mc('n', 'm', 'Why are the road, sale and weight signs modeled by inequalities and not equations?', ['They allow many values, not just one', 'They have only one right value', 'They have no numbers', 'Equations cannot have numbers'], 'How many speeds are allowed?'),
+      mc('n', 'm', 'Why are the road, sale and weight signs modeled by inequalities and not equations?', ['They allow many values, not just one', 'They have only one right value', 'They are always about money', 'The numbers on the signs are too big for an equation'], 'How many speeds are allowed?'),
       mc(15, 'e', 'Which symbol means "less than or equal to"?', ['≤', '≥', '<', '>'], 'The line under it means "or equal".'),
       mc(15, 'e', 'Which symbol means "greater than"?', ['>', '<', '≥', '='], 'The wide side faces the bigger number.'),
       mc(15, 'e', 'Which of these is an inequality?', ['x ≥ 7', 'x + 2 = 9', '3x', '4 + 5'], 'Look for <, >, ≤ or ≥.'),

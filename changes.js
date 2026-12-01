@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Math G6 units 3-4: review notes',
+    items: [
+      { text: 'Unit 3: P4 asks the FIRST step by the order of operations; x × x instead of xx; L4 and L6 made unambiguous; shorter arcade story in L5' },
+      { text: 'Unit 4: X4 distractors made serious' }
+    ] },
   { date: '2026-12-01', title: 'Math G6 units 1-2: review notes',
     items: [
       { text: 'Shorter explanation after each answer: the sentence that fits the question, the whole explanation behind a button' },
