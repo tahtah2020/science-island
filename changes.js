@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Math G6 unit 7: review notes',
+    items: [
+      { text: 'Outlier and mean question: the «only a tiny bit» option removed (it was arguable)' }
+    ] },
   { date: '2026-12-01', title: 'Math G6 unit 6: review notes',
     items: [
       { text: 'Fixed key: 12 students (not 14) have an arm span of 150 cm or more' },

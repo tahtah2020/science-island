@@ -156,7 +156,7 @@ window.IDEAS = [
     explain: 'An outlier is a value far away from the rest of the data, like the student with 9 siblings when most have 0 to 2.',
     variants: [
       mc(15, 'e', 'Which value is the outlier?', ['9', '1', '0', '5'], 'The dot far from the others.', SIB),
-      mc('n', 'm', 'How does the outlier affect the mean of the siblings data?', ['It makes the mean much higher', 'It has no effect on the mean', 'It makes the mean lower', 'It makes the mean higher, but only a tiny bit'], 'A big value pulls the balance point toward it.', SIB),
+      mc('n', 'm', 'How does the outlier affect the mean of the siblings data?', ['It makes the mean much higher', 'It has no effect on the mean', 'It makes the mean lower', 'It makes the mean exactly 9'], 'A big value pulls the balance point toward it.', SIB),
       mc('n', 'm', 'Does the outlier change the median much?', ['No: the middle value stays almost the same', 'Yes: the median becomes 9', 'Yes: the median doubles', 'The median disappears'], 'The middle of the ordered data hardly moves.', SIB),
       mc('n', 'm', 'Which measure of center is better for data with an outlier?', ['The median', 'The mean', 'The outlier', 'The range'], 'Which one is not pulled by the outlier?')
     ] },
