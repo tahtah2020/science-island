@@ -50,12 +50,12 @@ window.IDEAS = [
       mc('n', 'm', 'Which quantity depends on the other?', ['The tickets you need depend on the number of rides', 'The number of rides depends on the tickets', 'Neither depends on the other', 'Both stay the same'], 'You choose how many times to ride.')
     ] },
   { id: 'Z2', lesson: 1, concept: 'What depends on what?',
-    explain: 'What you spend your tickets on depends on the kinds of rides you like. What you order depends on what is on the menu. How hard you laugh depends on how funny a joke is.',
+    explain: 'What you spend your tickets on depends on the kinds of rides you like. What you order depends on what is on the menu. The tickets you spend on a ride depend on how many times you ride it, and the money you pay at a food stand depends on how many sandwiches you buy.',
     variants: [
       mc('n', 'e', '___ depends on the kinds of rides you like.', ['What you spend your tickets on', 'What is on the menu', 'How funny a joke is', 'How hard you laugh'], 'Rides are paid with tickets.', ph('m6_tickets', 'A ticket booth at an amusement park')),
       mc('n', 'e', 'What you order at a food stand depends on ___.', ['what is on the menu', 'how hard you laugh', 'how funny a joke is', 'what you spend your tickets on'], 'You can only order what they sell.', ph('m6_food', 'An amusement-park food stand')),
-      mc('n', 'e', 'How hard you laugh depends on ___.', ['how funny a joke is', 'what is on the menu', 'the kinds of rides you like', 'what you spend your tickets on'], 'What makes you laugh?'),
-      tf(12, 'e', 'How funny a joke is depends on how hard you laugh.', false, 'Which one comes first?')
+      tf(12, 'e', 'The number of tickets you spend on the Ferris Wheel depends on how many times you ride it.', true, 'Each ride costs tickets.'),
+      mc('n', 'e', 'At the food stand, the money you pay depends on ___.', ['how many sandwiches you buy', 'how many rides you take', 'how many tickets your friend has', 'the name of the stand'], 'What do you pay for at a food stand?')
     ] },
   { id: 'Z3', lesson: 1, concept: 'Definitions',
     explain: 'An independent variable is not determined by any other value, so it can be given any value. The dependent variable changes depending on the value of the independent variable.',
@@ -104,7 +104,7 @@ window.IDEAS = [
       mc('n', 'e', 'A student wrote t = 5r for her ride. Which ride did she choose?', ['Viking', 'Swing', 'Ferris Wheel', 'Scrambler'], 'Find 5 tickets in the table.', RIDES),
       num('n', 'e', 'Use t = 5r to find how many tickets she needs to go on the Viking 15 times.', 75, '5*15', 'Put 15 in place of r.', ph('m6_viking', 'A pirate-ship swing ride')),
       mc('n', 'e', 'Which equation is for the Scrambler?', ['t = 8r', 't = 4r', 't = 6r', 't = r + 8'], 'How many tickets is one Scrambler ride?', RIDES),
-      mc('n', 'e', 'Which equation is for the Swing?', ['t = 4r', 't = 5r', 't = 3r', 't = r + 4'], 'Look up the Swing in the table.', ph('m6_swing', 'A chair swing ride')),
+      mc('n', 'e', 'Which equation is for the Swing?', ['t = 4r', 't = 5r', 't = 3r', 't = r + 4'], 'Look up the Swing in the table.', RIDES),
       mc('n', 'e', 'Which ride has the equation t = 3r?', ['Ferris Wheel', 'Rock N Roller', 'Viking', 'Swing'], '3 tickets a ride.', RIDES)
     ] },
   { id: 'Z9', lesson: 2, concept: 'Using the equation',
@@ -112,7 +112,7 @@ window.IDEAS = [
     variants: [
       num('n', 'm', 'How many tickets do you need to go on the Ferris Wheel 12 times? (t = 3r)', 36, '3*12', 'r = 12.', RIDES),
       num('n', 'm', 'How many tickets do you need to go on the Swing 12 times?', 48, '4*12', 'Write t = 4r first.', RIDES),
-      num('n', 'm', 'How many tickets do you need to go on the Scrambler 12 times?', 96, '8*12', 'Write t = 8r first.', ph('m6_scrambler', 'A scrambler ride under a striped tent')),
+      num('n', 'm', 'How many tickets do you need to go on the Scrambler 12 times?', 96, '8*12', 'Write t = 8r first.', RIDES),
       num('n', 'm', 'You have 40 tickets. How many times can you go on the Viking (t = 5r)?', 8, '40/5', 'Which r makes 5r = 40?')
     ] },
   { id: 'Z10', lesson: 2, concept: 'Who depends on whom in t = 5r?',
@@ -128,7 +128,7 @@ window.IDEAS = [
     explain: 'Write the equation from the price, then substitute. Two different rides: add the two parts.',
     variants: [
       num('b', 'h', 'You ride the Ferris Wheel 4 times and the Viking 2 times. How many tickets do you need?', 22, '3*4+5*2', '3 × 4 for one ride, 5 × 2 for the other.', RIDES),
-      num('b', 'h', 'You buy popcorn for a friend and kofta for yourself (T = 2 + f). What is T?', 5, '2+3', 'Kofta = 3 tokens.', FOOD),
+      num('b', 'h', 'Popcorn costs 2 tokens and kofta costs 3 tokens. You buy popcorn for a friend and kofta for yourself: T = 2 + f, where f is the price of your food. What is T?', 5, '2+3', 'Put f = 3 (the price of kofta).', FOOD),
       mc('b', 'h', 'Hawawshi costs 3.50 tokens. Which equation gives the cost c of h hawawshi?', ['c = 3.5h', 'h = 3.5c', 'c = h + 3.5', 'c = 3.5'], 'The price of one times the number.', FOOD),
       num('b', 'h', 'You have 50 tickets and ride the Scrambler 5 times. How many tickets are left?', 10, '50-8*5', '8 tickets a ride.', RIDES)
     ] },
@@ -141,7 +141,7 @@ window.IDEAS = [
       mc(15, 'e', 'In y = 3x, which variable represents the output number?', ['y', 'x', '3', 'None'], 'The result.'),
       mc(15, 'e', 'In y = 3x, which is the dependent variable?', ['y', 'x', '3', 'Both'], 'The output depends on the input.'),
       mc(15, 'e', 'In y = 3x, which is the independent variable?', ['x', 'y', '3', 'Both'], 'The input.'),
-      mc('n', 'm', 'You take snacks from a bag of trail mix one by one. What happens to the options in the bag after each choice?', ['They change: fewer snacks are left', 'They never change', 'There are more snacks', 'Only the raisins change'], 'Each choice changes what is left.', ph('m6_trailmix', 'A bag of trail mix'))
+      num('n', 'm', 'In y = 3x, the input is x = 4. What is the output y?', 12, '3*4', 'Put 4 in place of x: 3 × 4.')
     ] },
   { id: 'Z13', lesson: 3, concept: 'From a rule to an equation',
     explain: '"Multiply by 2" → y = 2x; if x = 2.3, y = 4.6. "Add 6" → y = x + 6; if x = 1/4, y = 6 1/4.',
