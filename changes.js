@@ -3,6 +3,14 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Math G6: tester\'s final notes',
+    items: [
+      { text: 'Explanation: when the idea\'s example uses other numbers, the rule and THIS question\'s own sum are shown' },
+      { text: 'Exam intro: a question worth more than 1 mark gets a second try for 1 mark' },
+      { text: 'The «1 / 12» counter is hidden until the first question' },
+      { text: 'Unit 2 E3: Mohamed ate his 5 packs and 3 of Hoda\'s' },
+      { text: 'Unit 6: new time-capsule picture (no treasure chest)' }
+    ] },
   { date: '2026-12-01', title: 'Time Capsule game: «Asking one friend»',
     items: [
       { text: 'The game\'s «Do you like the color red?» now says it is asked to ONE friend, like the questions bank' }

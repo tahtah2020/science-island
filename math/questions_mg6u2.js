@@ -66,11 +66,11 @@ window.IDEAS = [
       mc('n', 'm', 'Which place is lower?', ['The Western Desert (−145 m)', 'The Sinai Peninsula (2,875 m)', 'They are at the same height', 'We cannot tell'])
     ] },
   { id: 'E3', lesson: 1, concept: 'Reading points on a number line',
-    explain: 'Mohamed and Hoda share 10 packs of biscuits equally, so Mohamed\'s share is 5 packs; he ate 8 packs. On a number line, numbers to the right of 0 are positive and numbers to the left of 0 are negative, and the numbers grow as we move to the right.',
+    explain: 'Mohamed and Hoda share 10 packs of biscuits equally, so Mohamed\'s share is 5 packs; he ate 8 packs (his 5 and 3 of Hoda\'s). On a number line, numbers to the right of 0 are positive and numbers to the left of 0 are negative, and the numbers grow as we move to the right.',
     variants: [
       num(14, 'e', 'Mohamed and Hoda share 10 packs of biscuits equally. How many packs is Mohamed\'s share?', 5, '10/2'),
       tap('n', 'm', 'Mohamed\'s share is 5 packs. Tap the point that shows his share.', 'numLine6', { min: 0, max: 20, pts: [{ v: 5, l: 'A' }, { v: 8, l: 'B' }, { v: 13, l: 'C' }] }, 'lnA'),
-      tap('n', 'm', 'Mohamed ate 8 packs. Tap the point that shows the number of packs he ate.', 'numLine6', { min: 0, max: 20, pts: [{ v: 5, l: 'A' }, { v: 8, l: 'B' }, { v: 13, l: 'C' }] }, 'lnB'),
+      tap('n', 'm', 'Mohamed ate 8 packs (his 5 and 3 of Hoda\'s). Tap the point that shows the number of packs he ate.', 'numLine6', { min: 0, max: 20, pts: [{ v: 5, l: 'A' }, { v: 8, l: 'B' }, { v: 13, l: 'C' }] }, 'lnB'),
       mc(14, 'e', 'On a number line, the numbers to the right of 0 are…', ['positive', 'negative', 'zero', 'fractions only']),
       mc(14, 'e', 'On a number line, the numbers to the left of 0 are…', ['negative', 'positive', 'zero', 'integers only']),
       tf(10, 'e', 'On a horizontal number line, the numbers get greater as we move to the right.', true)
