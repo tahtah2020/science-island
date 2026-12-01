@@ -418,9 +418,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261201t094431"></script>
-<script src="chapters.js?v=20261201t094431"></script>
-<script src="common.js?v=20261201t094431"></script>
+<script src="firebase-config.js?v=20261201t095451"></script>
+<script src="chapters.js?v=20261201t095451"></script>
+<script src="common.js?v=20261201t095451"></script>
 <script>
 (() => {
 'use strict';
@@ -1161,7 +1161,8 @@ const ideaById = id => window.IDEAS.find(I => I.id === id);
 const EX_MAX = 170;
 function exHTML(q) {
   const full = String(q.explain || ''); if (!full) return '';
-  if (q._ownEx || full.length <= EX_MAX) return esc(full);
+  if (q._ownEx) return esc(full);
+  if (full.length <= EX_MAX && full.split(/(?<=[.!?؟])\s+(?=\S)/).filter(t => /=/.test(t)).length < 2) return esc(full);   // short, or several worked examples (keep only this question's)
   const clean = t => String(t).replace(/[‎‏⁦-⁩]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/−/g, '-');
   const toks = t => clean(t).toLowerCase().match(/\d+(?:[.\/]\d+)?|[\p{L}]{3,}/gu) || [];
   const STOP = new Set(['the', 'and', 'what', 'which', 'how', 'many', 'for', 'are', 'that', 'this', 'with', 'from', 'its', 'has', 'have', 'each', 'into', 'ما', 'هو', 'هي', 'من', 'في', 'على', 'إلى', 'التي', 'الذي', 'كم', 'أي']);
@@ -1171,7 +1172,14 @@ function exHTML(q) {
   if (sents.length < 2) return esc(full);
   let best = 0, bestS = -1;
   sents.forEach((t, k) => { const seen = new Set(); let sc = 0; toks(t).forEach(w => { if (want.has(w) && !seen.has(w)) { seen.add(w); sc += want.get(w); } }); if (/=/.test(t)) sc += 0.5; if (sc > bestS) { bestS = sc; best = k; } });
-  const pick = bestS >= 1 ? sents[best] : sents[0];
+  let pick = bestS >= 1 ? sents[best] : sents[0];
+  /* a sentence holding several worked examples («Also 5/6 − 3/8 = … and 1 1/12 − 5/9 = …»): keep only the example of THIS question */
+  const parts = pick.split(/\s+and\s+|\.\s+|\s+و(?=\u2066)/);
+  if (parts.length > 1 && bestS >= 1 && /^(Also\s+|كذلك\s+)?[\u2066\u200e]?[\d٠-٩]/.test(pick) && parts.filter(t => /=/.test(t)).length > 1) {
+    let pb = -1, pk = -1;
+    parts.forEach((t, k) => { if (!/=/.test(t)) return; const seen = new Set(); let sc = 0; toks(t).forEach(w => { if (want.has(w) && !seen.has(w)) { seen.add(w); sc += want.get(w); } }); if (sc > pb) { pb = sc; pk = k; } });
+    if (pk >= 0 && pb >= 3) pick = parts[pk].replace(/^(Also|كذلك|وأيضًا)\s+/, '').replace(/[.]?$/, '.');
+  }
   return `${esc(pick)}<details class="ex-more"><summary>${T('📖 The whole explanation', '📖 الشرح كامل')}</summary>${esc(full)}</details>`;
 }
 /* ---------- "Why was I wrong?": Reesho explains a wrong answer (Claude, through the reesho-api worker) ---------- */

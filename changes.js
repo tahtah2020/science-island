@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Shorter explanation: only this question\'s worked example',
+    items: [
+      { text: 'When an explanation lists several worked examples, only the one of the question shown appears; the rest stays behind «📖 الشرح كامل»' }
+    ] },
   { date: '2026-12-01', title: 'Math G6 unit 7: review notes',
     items: [
       { text: 'Outlier and mean question: the «only a tiny bit» option removed (it was arguable)' }
