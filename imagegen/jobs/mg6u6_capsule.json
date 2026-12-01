@@ -1,0 +1,10 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [768, 768],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple friendly shapes, square picture. Absolutely no text, no letters, no numbers, no symbols, no writing anywhere.",
+ "images": [
+  { "file": "m6_capsule2", "prompt": "A shiny silver metal time capsule: a sealed steel cylinder like a big thermos with a round screw-on lid, the lid taken off and lying beside it. Out of the open cylinder come rolled-up papers tied with ribbon, a small notebook and old photographs. It stands on a school table in a sunny classroom corner, a calendar with blank pages on the wall. No treasure chest, no gold, no coins, no jewels, no people.", "seed": 6101, "n": 2, "ref": null },
+  { "file": "m6_capsule3", "prompt": "Children's time capsule: a closed silver metal cylinder with a screw lid standing next to a freshly dug small hole in a schoolyard garden, a little shovel and a clipboard of blank paper beside it, an hourglass-shaped sticker on the cylinder. No treasure chest, no gold, no people.", "seed": 6111, "n": 2, "ref": null }
+ ]
+}
