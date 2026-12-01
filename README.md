@@ -640,3 +640,4 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 
 ### Math G6 unit 7 · Arabic track (1 Dec 2026)
 - `math/questions_mg6u7_ar.js`: mirror of `questions_mg6u7.js` from the Arabic book (pp 98–111): same ids Z48–Z69, 22 ideas, 77 phrasings; students named by Arabic letters as in the book (Student M/P → (م)/(ع)); pencil and quiz tables read from the right. G6 math units 3–7 now have both tracks.
+- Unit 7 pictures (1 Dec 2026, job `mg6u7` re-run on branch `images`): `m6_seesaw` (Z49 v1), `m6_cards` (Z54 v1), `m6_pencils` (Z56 v2), `m6_thermo` (Z69 v2), in both tracks. Not used: band, running and hiking (the running/hiking pictures would point to an answer of Z68), giraffes (question not asked).

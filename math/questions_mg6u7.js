@@ -65,7 +65,7 @@ window.IDEAS = [
     explain: 'The mean is the balance point of the data on a dot plot: the data on each side balance, like a seesaw on a triangle.',
     variants: [
       mc('n', 'e', 'One way to find the mean is to find the…', ['balance point', 'tallest stack', 'smallest value', 'title'], 'Like a seesaw.'),
-      mc('n', 'm', 'What does the balance point tell you about a data set?', ['The value that balances all the data: the mean', 'The largest value', 'How many data there are', 'The most common value'], 'The data on both sides balance.'),
+      mc('n', 'm', 'What does the balance point tell you about a data set?', ['The value that balances all the data: the mean', 'The largest value', 'How many data there are', 'The most common value'], 'The data on both sides balance.', ph('m6_seesaw', 'A plank balanced on a triangle')),
       tf(12, 'e', 'The balance point of a data set is its mean.', true, 'Think of the seesaw.')
     ] },
   { id: 'Z50', lesson: 1, concept: 'Symmetric dot plots',
@@ -102,7 +102,7 @@ window.IDEAS = [
     explain: 'Mean = the sum of the values ÷ the number of values. Jersey numbers 4, 11, 16, 20: 51 ÷ 4 = 12 3/4.',
     variants: [
       mc('n', 'e', 'Jersey numbers 4, 11, 16 and 20. What is the mean?', ['12 3/4', '12', '13', '51'], '4 + 11 + 16 + 20 = 51, then ÷ 4.'),
-      num('n', 'e', 'Five groups made 32, 34, 36, 38 and 40 greeting cards. What is the mean?', 36, '(32+34+36+38+40)/5', 'Add, then divide by 5.'),
+      num('n', 'e', 'Five groups made 32, 34, 36, 38 and 40 greeting cards. What is the mean?', 36, '(32+34+36+38+40)/5', 'Add, then divide by 5.', ph('m6_cards', 'Handmade greeting cards on a table')),
       num(15, 'e', 'What is the mean of 39 and 51?', 45, '(39+51)/2', 'Halfway between them.'),
       mc('n', 'm', 'How did Saeed find the mean without a dot plot?', ['He added all the values and divided by the number of values', 'He chose the largest value', 'He subtracted the smallest from the largest', 'He counted the values'], 'The shortcut.')
     ] },
@@ -118,7 +118,7 @@ window.IDEAS = [
     variants: [
       mc('n', 'm', 'Can Group 2 share all their pencils so every student gets the same whole number?', ['No: 27 ÷ 6 = 4.5', 'Yes: 5 each', 'Yes: 4 each', 'Yes: 6 each'], 'Add the pencils first.', G2),
       mc('n', 'm', 'What is the mean number of pencils in Group 2?', ['4.5', '4', '5', '27'], '27 ÷ 6.', G2),
-      mc('n', 'e', 'Group 3 had 42 pencils for 6 students. How many should each student get?', ['7 pencils', '4 pencils', '6 pencils', '42 pencils'], '42 ÷ 6.')
+      mc('n', 'e', 'Group 3 had 42 pencils for 6 students. How many should each student get?', ['7 pencils', '4 pencils', '6 pencils', '42 pencils'], '42 ÷ 6.', ph('m6_pencils', 'Sharpened pencils and a sharpener'))
     ] },
   { id: 'Z57', lesson: 2, concept: 'Two strategies',
     explain: 'Student M passed the pencils out one by one; Student P added them and divided by the number of students. Both give a fair share: (9 + 3 + 12 + 8 + 8) ÷ 5 = 8.',
@@ -221,7 +221,7 @@ window.IDEAS = [
     variants: [
       mc('b', 'h', 'Set A: 5, 10, 15. Set B: 9, 10, 11. Which statement is true?', ['Same mean, but A has a larger range', 'Same range, different means', 'Both have range 10', 'B has a larger range'], 'Find both means and both ranges.'),
       num('b', 'h', 'The range of a data set is 12 and its least value is 7. What is its greatest value?', 19, '7+12', 'Greatest = least + range.'),
-      mc('b', 'h', 'Two weeks of temperatures have the same median. Can you conclude the weather was the same?', ['No: the ranges can be different', 'Yes, always', 'Yes, if the median is 20', 'Only in summer'], 'Center is not spread.'),
+      mc('b', 'h', 'Two weeks of temperatures have the same median. Can you conclude the weather was the same?', ['No: the ranges can be different', 'Yes, always', 'Yes, if the median is 20', 'Only in summer'], 'Center is not spread.', ph('m6_thermo', 'An outdoor thermometer')),
       num('b', 'h', 'Omar scores 30 points in his next game. What is the new range of his points? (11 to 28 before)', 19, '30-11', 'The greatest value changes.', PTS)
     ] }
 ];
