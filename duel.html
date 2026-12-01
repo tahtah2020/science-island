@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,follow">
 <title>اتحدى صاحبك · متفوّق</title>
-<meta property="og:title" content="تحدّاك صاحبك في متفوّق! ⚔️">
+<meta property="og:title" content="صاحبك بيتحدّاك في متفوّق! ⚔️">
 <meta property="og:description" content="دقيقة واحدة، نفس الأسئلة، واللي يجيب نقط أكتر يكسب. العب مجانًا مع ريشو.">
 <meta property="og:image" content="https://motafawek.com/assets/parrot_celebrate.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261201t115354">
+<link rel="stylesheet" href="common.css?v=20261201t122148">
 <style>
-/* «اتحدى صاحبك» (1 Dec 2026, owner): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
-   v2 (same day): the inviter chooses the subject, one or more units and, for one unit, the lessons. Each player writes ONLY his own score document
-   (v1 kept both scores in the room document; on the live site the two results did not reach each other).
-   Firestore duels/{CODE}: v (2), ch (unit ids, comma list), ls (lessons, comma list or ''), lang, seed, secs, an, bn, go, nx, at.
-   duels/{CODE}/p/{a|b}: n (name), s (score), d (done), at.
-   v3 (same day, tester's report): roles in localStorage, one server start time st, −5 for a wrong answer, number questions, no picture-dependent ideas,
-   XP only when both finished (max 5 duels a day), a friend who leaves is shown as «left». */
+/* «اتحدى صاحبك» (owner, 1 Dec 2026): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
+   v4 (same day, the owner asked to go through every case): pick the part in three taps (my unit / all units / choose), play against Reesho when no
+   friend is there, a friend with an account on the device picks his name (no typing), both players show online/offline (a heartbeat every 8 s),
+   start only when the friend is online, a friend who drops is shown at once, a late link shows the final result, the offline banner keeps points.
+   Firestore duels/{CODE}: v (3), ch (unit ids, comma list), ls (lessons or ''), lang, seed, secs, an, bn, go, st (server start), nx (rematch room), at.
+   duels/{CODE}/p/{a|b}: n (name), s (score), d (done), at (also the heartbeat). Roles: localStorage si.duels. */
 body{font-family:Cairo,Nunito,sans-serif}
 .dw{max-width:560px;margin:0 auto;padding:14px 14px 40px}
 .dtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -28,19 +27,21 @@ body{font-family:Cairo,Nunito,sans-serif}
 .card{background:rgba(255,250,240,.96);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(31,61,87,.18);margin-bottom:12px}
 .hero{display:flex;gap:12px;align-items:center}
 .hero img{width:86px;height:auto;flex:none}
-.hero p{margin:0;font-size:16.5px;line-height:1.6;font-weight:700;color:var(--ink)}
+.hero p{margin:0;font-size:17px;line-height:1.6;font-weight:800;color:var(--ink)}
 .code{font:900 34px Nunito,sans-serif;letter-spacing:6px;text-align:center;direction:ltr;color:#23799f;background:#eaf6fb;border-radius:16px;padding:8px;margin:10px 0}
 .btn.big{width:100%;font-size:19px;padding:14px;margin-top:8px}
 .btn.wa{background:#25d366;color:#fff;box-shadow:0 4px 0 #1a9e4b}
+.btn.bot{background:#fff6df;color:#1f3d57;border:3px solid #f2b134;box-shadow:0 4px 0 #d9962a}
 .muted{color:#5d7488;font-size:14.5px;text-align:center;margin:8px 0 0}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.pl{background:#fff;border-radius:18px;padding:10px 6px;border:3px solid #bfe8d6}
-.pl.me{border-color:#23799f}
+.pl{background:#fff;border-radius:18px;padding:10px 6px;border:3px solid #23799f;position:relative}
 .pl b{display:block;font-size:17px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl .sc{font:900 30px Nunito,sans-serif;color:#2e9e6b;direction:ltr}
+.pl.them{border-color:#f2b134}.pl.them .sc{color:#e2603f}
 .pl.wait b{color:#9aa9b6}
-.pl.them{border-color:#f2b134}
-.pl.them .sc{color:#e2603f}
+.dot{position:absolute;top:6px;inset-inline-start:8px;width:11px;height:11px;border-radius:50%;background:#2e9e6b;box-shadow:0 0 0 2px #fff}
+.dot.off{background:#b9c4cc}
+.pl small{display:block;font-size:11.5px;color:#7a8b99;font-weight:700;min-height:1em}
 .vsx{font:900 22px Nunito,sans-serif;color:#e2603f}
 .bar{height:14px;border-radius:9px;background:#ffd9cc;overflow:hidden;margin-top:10px;direction:ltr}
 .bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#23799f,#3aa0c8);transition:width .4s}
@@ -53,20 +54,37 @@ body{font-family:Cairo,Nunito,sans-serif}
 .opt.no{background:#ffe1d9;border-color:#e2603f}
 .big3{font:900 96px Nunito,sans-serif;text-align:center;color:#23799f;margin:20px 0}
 .res h2{text-align:center;margin:6px 0;font-size:26px;color:var(--navy)}
-.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:900 34px Nunito,sans-serif;color:#2e9e6b;pointer-events:none;animation:up .7s ease-out forwards}
+.pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:900 34px Nunito,sans-serif;color:#2e9e6b;pointer-events:none;animation:up .7s ease-out forwards;z-index:50}
 @keyframes up{from{opacity:1;transform:translate(-50%,-30%)}to{opacity:0;transform:translate(-50%,-120%)}}
 input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14px;border:3px solid #cfe3ee;box-sizing:border-box}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{font:800 15.5px Cairo,Nunito,sans-serif;padding:8px 12px;border-radius:14px;border:3px solid #cfe3ee;background:#fff;color:var(--navy);cursor:pointer}
-.chip[aria-pressed="true"]{border-color:#23799f;background:#e3f3fa}
-.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#fff;border:2px solid #e2edf3;margin:6px 0;font-weight:800;color:var(--navy);cursor:pointer}
-.row span{flex:1;text-align:start}
-.row{justify-content:flex-start}
-.row input{width:22px;height:22px;flex:none;accent-color:#23799f}
-.row small{display:block;color:#5d7488;font-weight:700}
-.lbl{font-weight:900;color:var(--navy);margin:12px 0 4px}
-.warn{background:#fff1e6;border:2px solid #f2b134;border-radius:14px;padding:8px 10px;font-weight:800;color:#8a4b12;margin-top:8px}
 .err{color:#c2410c;font-weight:800;min-height:1.3em;white-space:pre-line}
+.warn{background:#fff1e6;border:2px solid #f2b134;border-radius:14px;padding:8px 10px;font-weight:800;color:#8a4b12;margin-top:8px;text-align:center}
+.net{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;background:#1f3d57;color:#fff;border:3px solid #f2b134;border-radius:16px;padding:8px 14px;font-weight:800;max-width:92vw;text-align:center}
+/* the chooser: big tiles a child can read */
+.subs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.sub{flex:none;font:900 16px Cairo,Nunito,sans-serif;padding:9px 14px;border-radius:16px;border:3px solid #cfe3ee;background:#fff;color:var(--navy);cursor:pointer}
+.sub[aria-pressed="true"]{border-color:#23799f;background:#e3f3fa}
+.ways{display:grid;gap:10px}
+.way{display:flex;align-items:center;gap:12px;text-align:start;padding:12px;border-radius:20px;border:3px solid #cfe3ee;background:#fff;cursor:pointer;font-family:inherit;color:var(--navy)}
+.way .ic{font-size:34px;flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#eaf6fb}
+.way b{display:block;font-size:18px}.way small{display:block;font-size:13.5px;color:#5d7488;font-weight:700}
+.way[aria-pressed="true"]{border-color:#2e9e6b;background:#effaf4}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tile{position:relative;border:3px solid #cfe3ee;border-radius:18px;background:#fff;padding:0 0 8px;cursor:pointer;overflow:hidden;text-align:center;font-family:inherit;color:var(--navy)}
+.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#dff1f8}
+.tile b{display:block;font-size:17px;margin-top:6px}
+.tile small{display:block;font-size:12.5px;color:#5d7488;font-weight:700;padding:0 6px;line-height:1.35;height:2.7em;overflow:hidden}
+.tile .ck{position:absolute;top:6px;inset-inline-end:6px;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #cfe3ee;display:grid;place-items:center;font-weight:900;color:#fff}
+.tile[aria-pressed="true"]{border-color:#2e9e6b}
+.tile[aria-pressed="true"] .ck{background:#2e9e6b;border-color:#2e9e6b}
+.les{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.le{font:800 15px Cairo,Nunito,sans-serif;padding:8px 12px;border-radius:14px;border:3px solid #cfe3ee;background:#fff;color:var(--navy);cursor:pointer;max-width:100%;text-align:start}
+.le small{display:block;font-size:11.5px;color:#5d7488}
+.le[aria-pressed="true"]{border-color:#2e9e6b;background:#effaf4}
+.lbl{font-weight:900;color:var(--navy);margin:12px 0 4px;font-size:16px}
+.link{background:none;border:0;color:#23799f;font:800 15px Cairo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
+.foot{position:sticky;bottom:0;background:rgba(255,250,240,.98);border-radius:22px 22px 0 0;padding:10px 16px 14px;box-shadow:0 -6px 18px rgba(31,61,87,.12);margin:0 -14px}
+.who{display:grid;gap:8px;margin-top:8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -75,32 +93,43 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   <div class="dtop"><a href="chapters.html" id="back">‹ رجوع</a><h1 id="ttl">⚔️ اتحدى صاحبك</h1></div>
   <main id="view"><div class="card"><p class="muted">جاري التحميل…</p></div></main>
 </div>
-<script src="firebase-config.js?v=20261201t115354"></script>
-<script src="chapters.js?v=20261201t115354"></script>
-<script src="common.js?v=20261201t115354"></script>
+<div class="net" id="net" hidden></div>
+<script src="firebase-config.js?v=20261201t122148"></script>
+<script src="chapters.js?v=20261201t122148"></script>
+<script src="common.js?v=20261201t122148"></script>
 <script>
 (async () => {
   'use strict';
   const $ = s => document.querySelector(s), view = $('#view'), esc = SI.esc;
-  /* roles live in localStorage (1 Dec 2026, tester: a closed tab lost its place): { CODE: 'a'|'b' }, last 30 rooms */
-  const RK = 'si.duels', roles = () => { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch (e) { return {}; } };
-  const getRole = code => roles()[code] || sessionStorage.getItem('duel_' + code) || '';
-  const setRole = (code, r) => { try { const m = roles(); m[code] = r; const k = Object.keys(m); if (k.length > 30) delete m[k[0]]; localStorage.setItem(RK, JSON.stringify(m)); } catch (e) {} sessionStorage.setItem('duel_' + code, r); };
-  const nameKey = 'si.duelName', savedName = () => { try { return localStorage.getItem(nameKey) || sessionStorage.getItem('duelName') || ''; } catch (e) { return ''; } };
-  const SECS = 60, CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const SECS = 60, CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', HB = 8000, OFFLINE = 22000;
   let AR = true;
   const T = (e, a) => AR ? a : e;
   const setLang = ar => { AR = ar; document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
     $('#ttl').textContent = T('⚔️ Challenge a friend', '⚔️ اتحدى صاحبك'); $('#back').textContent = T('‹ Back', '‹ رجوع'); };
   const show = html => { view.innerHTML = html; };
-  const fail = (en, ar) => show(`<div class="card"><div class="hero"><img src="assets/parrot_sad.png" alt=""><p>${T(en, ar)}</p></div><a class="btn big primary" href="chapters.html">${T('Back to my units', 'ارجع لوحداتي')}</a></div>`);
+  const home = () => SI.player() ? 'chapters.html' : 'index.html';
+  const fail = (en, ar, extra) => show(`<div class="card"><div class="hero"><img src="assets/parrot_sad.png" alt=""><p>${T(en, ar)}</p></div>${extra || ''}<a class="btn big primary" href="${home()}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Go to Motafawek', 'ادخل متفوّق')}</a></div>`);
   const ga = (n, p) => { try { SI.ga(n, p || {}); } catch (e) {} };
+  const G = (m, f) => { const p = SI.player(); return p && p.g === 'f' ? f : m; };
+
+  /* roles live in localStorage: a closed or new tab returns to its place; a second tab on the same device is never the opponent */
+  const RK = 'si.duels', roles = () => { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch (e) { return {}; } };
+  const getRole = code => roles()[code] || '';
+  const setRole = (code, r) => { try { const m = roles(); m[code] = r; const k = Object.keys(m); if (k.length > 30) delete m[k[0]]; localStorage.setItem(RK, JSON.stringify(m)); } catch (e) {} };
+  const NK = 'si.duelName', savedName = () => { try { return localStorage.getItem(NK) || ''; } catch (e) { return ''; } };
+  const setName = n => { try { localStorage.setItem(NK, n); } catch (e) {} };
+  const myName = () => ((SI.player() || {}).name || savedName() || '').slice(0, 14);
+
+  /* the internet banner: points stay on the phone and go out when the internet is back */
+  const net = $('#net');
+  const netShow = () => { net.hidden = navigator.onLine; net.textContent = T('No internet… your points are kept and will be sent when it is back.', 'النت فصل… نقطك محفوظة وهتتبعت أول ما يرجع.'); };
+  addEventListener('online', netShow); addEventListener('offline', netShow);
 
   /* the same questions in the same order on both phones: a seeded shuffle */
   const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=' + (Date.now() / 36e5 | 0); s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  const CTX = /\b(table|graph|diagram|picture|plot|chart|shown|histogram|number line|the (?:brothers?|climbers?|fish|freezers?|ponds?|tokens?))\b|جدول|الصورة|الشكل|الرسم|المخطط|التمثيل|خط الأعداد|المدرج/i;
+
   /* ---------- generated items for Grade 6 Math (seeded, the same on both phones) ---------- */
   const RI = (r, a, b) => a + Math.floor(r() * (b - a + 1));
   const gcd = (a, b) => b ? gcd(b, a % b) : a, lcm = (a, b) => a / gcd(a, b) * b;
@@ -140,6 +169,8 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       return N(r, ar ? `ما المنوال للبيانات ${L(ar, arr.join(', '))}؟` : `What is the mode of ${arr.join(', ')}?`, mo); }
   };
 
+  /* ---------- the question pool of a room ---------- */
+  const CTX = /\b(table|graph|diagram|picture|plot|chart|shown|histogram|number line|the (?:brothers?|climbers?|fish|freezers?|ponds?|tokens?))\b|جدول|الصورة|الشكل|الرسم|المخطط|التمثيل|خط الأعداد|المدرج/i;
   async function questions(room) {
     const ids = String(room.ch).split(',').filter(Boolean), ls = String(room.ls || '').split(',').filter(Boolean).map(Number), pool = [], seen = new Set();
     for (const id of ids) {
@@ -147,43 +178,36 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       const file = room.lang === 'ar' ? (c.questionsAr || c.questions) : (c.questions || c.questionsAr); if (!file) continue;
       window.IDEAS = undefined; await loadScript(file);
       (window.IDEAS || []).forEach(I => { if (I.bonus) return; if (ls.length && ids.length === 1 && !ls.includes(I.lesson)) return;
-        /* 1 Dec 2026 (tester): a duel has no pictures, so skip every idea that has a picture/table/tap phrasing (its other phrasings lean on it too:
-           «which two brothers…», «which climber…») and any phrasing that names a table, graph, picture or diagram */
         const picIdea = I.variants.some(v => v.fig || v.pic || v.diagram || v.type === 'tap');
         I.variants.forEach(v => {
           const q = String(v.q);
           if (v.fig || v.pic || v.diagram || !['mc', 'tf', 'fill', 'num'].includes(v.type) || v.style === 'story' || q.length > 170 || CTX.test(q)) return;
           if (picIdea && (!/\d/.test(q) || (/^(which|who|what|how|أي|من|ما|كيف)/i.test(q) && !/\d.*\d/.test(q)))) return;   // its context may be in the idea's picture
           if (v.type === 'num' && !/^-?\d+(\.\d+)?$/.test(String(v.answer))) return;
-          if (seen.has(q)) return; seen.add(q);   // the same text twice in a unit: once
-          pool.push({ id: id + ':' + I.id, type: v.type, q, options: v.type === 'tf' ? [T('True ✓', 'صح ✓'), T('False ✗', 'خطأ ✗')] : v.type === 'num' ? [] : v.options.slice(), answer: v.answer });
+          if (seen.has(q)) return; seen.add(q);
+          pool.push({ type: v.type, q, options: v.type === 'tf' ? [T('True ✓', 'صح ✓'), T('False ✗', 'خطأ ✗')] : v.type === 'num' ? [] : v.options.slice(), answer: v.answer });
         }); });
     }
     const r = rng(room.seed);
-    /* made-up practice items with fresh numbers (Grade 6 Math), so a small unit still gives a full minute without repeats */
     const want = Math.max(0, 120 - pool.length), gens = ids.map(id => GEN[id]).filter(Boolean);
-    for (let k = 0; gens.length && k < want; k++) { const g = gens[k % gens.length](r, room.lang === 'ar'); if (g && !seen.has(g.q)) { seen.add(g.q); pool.push(Object.assign({ id: 'gen', options: g.options || [] }, g)); } }
+    for (let k = 0; gens.length && k < want; k++) { const g = gens[k % gens.length](r, room.lang === 'ar'); if (g && !seen.has(g.q)) { seen.add(g.q); pool.push(Object.assign({ options: [] }, g)); } }
     return shuf(pool, r).slice(0, 120).map(q => Object.assign(q, { order: q.type === 'tf' ? [0, 1] : q.type === 'num' ? [] : shuf(q.options.map((_, i) => i), r) }));
   }
-  /* how many quick questions a choice gives (the chooser shows it, a duel needs some) */
-  async function countFor(ids, ls, lang) { try { return (await questions({ ch: ids.join(','), ls: ls.join(','), lang, seed: 1 })).length; } catch (e) { return 0; } }
   const partName = room => { const ids = String(room.ch).split(',').filter(Boolean), cs = ids.map(id => SI.chapterById(id)).filter(Boolean);
     if (!cs.length) return '';
-    if (cs.length > 1) return cs.map(c => `${SI.chWord(c)} ${c.n}`).join(T(', ', '، '));
+    const sub = (window.SUBJECTS || []).find(s => s.id === SI.chSubject(cs[0])), sn = sub ? (AR ? sub.titleAr || sub.title : sub.title) : '';
+    if (cs.length > 1) return `${sn}: ${cs.map(c => `${SI.chWord(c)} ${c.n}`).join(T(', ', '، '))}`;
     const c = cs[0], ls = String(room.ls || '').split(',').filter(Boolean).map(Number), names = (AR ? c.lessonsAr : c.lessons) || c.lessons || [];
-    return SI.chTitle(c) + (ls.length && ls.length < names.length ? ' · ' + ls.map(n => T('Lesson ', 'الدرس ') + n).join('، ') : ''); };
+    return `${sn}: ${SI.chTitle(c)}` + (ls.length && ls.length < names.length ? ' · ' + ls.map(n => T('Lesson ', 'الدرس ') + n).join('، ') : ''); };
 
+  /* ---------- Firebase ---------- */
   const db = await SI.LB.ready(), fs = SI.LB._fs;
-  const hash = new URLSearchParams(location.hash.slice(1));
-  if (!db) { setLang(SI.isAr()); return fail('The challenge needs the internet. Check the connection and try again.', 'التحدي محتاج إنترنت. اتأكد من الاتصال وجرّب تاني.'); }
-  const ref = code => fs.doc(db, 'duels', code);
+  const ref = code => fs.doc(db, 'duels', code), pref = (code, who) => fs.doc(db, 'duels', code, 'p', who);
   const newCode = () => Array.from({ length: 6 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
-  const link = code => `https://motafawek.com/duel.html#d=${code}`;
-
-  /* ---------- 1. the inviter makes a room for the unit they are in ---------- */
-  const pref = (code, who) => fs.doc(db, 'duels', code, 'p', who);
+  const SITE = /^https:\/\/(www\.)?motafawek\.com$/.test(location.origin) ? location.origin : 'https://motafawek.com';   // the friend opens the same address (www or not) as the inviter
+  const link = code => `${SITE}/duel.html#d=${code}`;
   async function create(ch, ls, lang, bn) {
-    const me = SI.player(); const nm = ((me && me.name) || savedName()).slice(0, 14);
+    const nm = myName();
     for (let k = 0; k < 4; k++) {
       const code = newCode();
       try {
@@ -199,90 +223,202 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     throw new Error('no code');
   }
 
-  /* ---------- 2. the friend opens the link: a name, then join ---------- */
-  function askName(done) {
-    show(`<div class="card"><div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${T('Your friend challenged you! Write your name to join.', 'صاحبك بيتحدّاك! اكتب اسمك عشان تدخل.')}</p></div>
-      <input class="nm" id="nm" maxlength="14" autocomplete="given-name" placeholder="${T('Your first name', 'اسمك الأول')}"><p class="err" id="err"></p>
-      <button class="btn big primary" id="ok" type="button">${T('Join ▸', 'ادخل ◂')}</button></div>`);
-    const go = () => { const r = SI.checkName($('#nm').value); if (!r.ok) { $('#err').textContent = r.msg; return; } try { localStorage.setItem(nameKey, r.name); } catch (e) {} sessionStorage.setItem('duelName', r.name); done(r.name); };
-    $('#ok').onclick = go; $('#nm').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#nm').focus();
-  }
-  async function join(code) {
-    const me = SI.player(), nm = (me && me.name) || savedName();
-    if (!nm) return askName(() => join(code));
-    let role = getRole(code);   // this device is already in the room (a new tab, a reopened page): back to the same place, never a second player
-    if (!role) {
-      try {
-        role = await fs.runTransaction(db, async tx => {
-          const s = await tx.get(ref(code)); if (!s.exists()) return 'none';
-          const d = s.data();
-          if (d.v !== 3) return 'none';
-          if (!d.bn) { tx.update(ref(code), { bn: nm.slice(0, 14), at: fs.serverTimestamp() }); return 'b'; }
-          return 'full';
-        });
-      } catch (e) { role = 'none'; }
-      if (role === 'none') return fail('This challenge was not found. Ask your friend for a new link.', 'مش لاقيين التحدي ده. اطلب من صاحبك لينك جديد.');
-      if (role === 'full') return fail('Two players are already in this challenge.', 'التحدي ده فيه لاعبين خلاص.');
-      try { await fs.setDoc(pref(code, 'b'), { n: nm.slice(0, 14), s: 0, d: false, at: fs.serverTimestamp() }); } catch (e) { console.warn(e); }
-      setRole(code, role); ga('duel_join', {});
-    }
-    room(code, role);
+  /* ---------- 1. choose the part: three big choices, then (if wanted) unit tiles and lesson chips ---------- */
+  function chooser() {
+    const me = SI.player(), g = me.grade, cur = SI.chapter();
+    setLang(SI.isAr());
+    const units = SI.allChapters().filter(c => !c.examOnly && SI.chGrade(c) === g && SI.chReady(c)).sort((x, y) => (x.n || 0) - (y.n || 0));
+    const subs = (window.SUBJECTS || []).filter(sb => units.some(c => SI.chSubject(c) === sb.id));
+    if (!subs.length) return fail('Your grade has no units ready yet.', 'صفّك لسه مفيهوش وحدات جاهزة.');
+    const curOk = !!cur && units.includes(cur);
+    let sub = curOk ? SI.chSubject(cur) : subs[0].id, way = curOk ? 'cur' : 'all', sel = new Set(), les = null, showLes = false;
+    const subName = s => { const x = subs.find(y => y.id === s); return x ? `${x.icon || ''} ${AR ? x.titleAr || x.title : x.title}` : ''; };
+    const draw = async () => {
+      const list = units.filter(c => SI.chSubject(c) === sub), curHere = curOk && SI.chSubject(cur) === sub;
+      if (way === 'cur' && !curHere) way = 'all';
+      const ids = way === 'cur' ? [cur.id] : way === 'all' ? list.map(c => c.id) : [...sel].filter(id => list.some(c => c.id === id));
+      const one = ids.length === 1 ? SI.chapterById(ids[0]) : null, ln = one ? ((AR ? one.lessonsAr : one.lessons) || one.lessons || []) : [];
+      if (one && (!les || les.unit !== one.id)) les = { unit: one.id, set: new Set(ln.map((_, k) => k + 1)) };
+      show(`<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('What do you want to play on?', G('هتلعب على إيه؟', 'هتلعبي على إيه؟'))}</p></div>
+        ${subs.length > 1 ? `<div class="subs">${subs.map(x => `<button class="sub" type="button" data-sub="${x.id}" aria-pressed="${x.id === sub}">${subName(x.id)}</button>`).join('')}</div>` : ''}
+        <div class="ways">
+          ${curHere ? `<button class="way" type="button" data-way="cur" aria-pressed="${way === 'cur'}"><span class="ic">📍</span><span><b>${T('The unit I am in', 'الوحدة اللي أنا فيها')}</b><small>${esc(SI.chWord(cur))} ${cur.n || ''} · ${esc(SI.chTitle(cur))}</small></span></button>` : ''}
+          <button class="way" type="button" data-way="all" aria-pressed="${way === 'all'}"><span class="ic">📚</span><span><b>${T('Everything so far', 'كل اللي خدناه')}</b><small>${T(`All ${list.length} units of`, `كل الوحدات (${list.length}) في`)} ${subName(sub)}</small></span></button>
+          <button class="way" type="button" data-way="pick" aria-pressed="${way === 'pick'}"><span class="ic">✋</span><span><b>${T('I choose the units', 'أختار الوحدات بنفسي')}</b><small>${T('One unit or more', 'وحدة واحدة أو أكتر')}</small></span></button>
+        </div>
+        ${way === 'pick' ? `<div class="tiles">${list.map(c => `<button class="tile" type="button" data-u="${c.id}" aria-pressed="${sel.has(c.id)}">${c.cover ? `<img src="${c.cover}" alt="" loading="lazy">` : ''}<span class="ck">✓</span><b>${esc(SI.chWord(c))} ${c.n || ''}</b><small>${esc(SI.chTitle(c))}</small></button>`).join('')}</div>` : ''}
+        ${one && ln.length > 1 ? (showLes ? `<div class="lbl">${T('Which lessons?', 'أنهي دروس؟')}</div><div class="les">${ln.map((nm, k) => `<button class="le" type="button" data-l="${k + 1}" aria-pressed="${les.set.has(k + 1)}">${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></button>`).join('')}</div>`
+          : `<button class="link" type="button" id="moreLes">${T('Only some lessons? (optional)', 'عايز دروس معينة بس؟ (اختياري)')}</button>`) : ''}
+      </div>
+      <div class="foot"><p class="muted" id="cnt">…</p>
+        <button class="btn big primary" id="mk" type="button" disabled>⚔️ ${T('Challenge a friend', 'اتحدى صاحبك')}</button>
+        <button class="btn big bot" id="bot" type="button" disabled>🦜 ${T('Play against Reesho', 'العب ضد ريشو')}</button></div>`);
+      document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub = b.dataset.sub; sel = new Set(); les = null; showLes = false; way = curOk && SI.chSubject(cur) === sub ? 'cur' : 'all'; draw(); });
+      document.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = b.dataset.way; les = null; showLes = false; if (way === 'pick' && !sel.size && curHere) sel.add(cur.id); draw(); });
+      document.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { sel.has(b.dataset.u) ? sel.delete(b.dataset.u) : sel.add(b.dataset.u); les = null; showLes = false; draw(); });
+      document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const k = +b.dataset.l; les.set.has(k) ? les.set.delete(k) : les.set.add(k); draw(); });
+      const ml = $('#moreLes'); if (ml) ml.onclick = () => { showLes = true; draw(); };
+      const ord = ids.slice().sort((x, y) => (SI.chapterById(x).n || 0) - (SI.chapterById(y).n || 0)).slice(0, 8);
+      const ls = one && les && les.set.size < ln.length ? [...les.set].sort((x, y) => x - y) : [];
+      const lang = ord.length && SI.contentAr(SI.chapterById(ord[0])) ? 'ar' : 'en';
+      const mk = $('#mk'), bt = $('#bot'), cnt = $('#cnt');
+      if (!ord.length) { cnt.textContent = T('Tap at least one unit.', 'دوس على وحدة واحدة على الأقل.'); return; }
+      if (one && les && !les.set.size) { cnt.textContent = T('Choose at least one lesson.', 'اختار درس واحد على الأقل.'); return; }
+      const room = { ch: ord.join(','), ls: ls.join(','), lang, seed: 1 };
+      let n = 0; try { n = (await questions(room)).length; } catch (e) {}
+      if ($('#mk') !== mk) return;   // redrawn meanwhile
+      cnt.textContent = n >= 8 ? T(`${n >= 100 ? '100+' : n} questions ready ✓ · 60 seconds`, `${n >= 100 ? '+100' : n} سؤال جاهز ✓ · ٦٠ ثانية`) : T('Too few questions here: add a unit or a lesson.', 'الأسئلة هنا قليلة: زوّد وحدة أو درس.');
+      mk.disabled = bt.disabled = n < 8;
+      if (!db) { mk.disabled = true; cnt.textContent += ' · ' + T('A friend challenge needs the internet.', 'تحدي صاحبك محتاج إنترنت.'); }
+      mk.onclick = async () => { mk.disabled = true;
+        try { const code = await create(room.ch, room.ls, lang); history.replaceState(null, '', '#d=' + code); room2(code, 'a'); }
+        catch (e) { console.warn(e); fail('Could not start the challenge. Check the internet and try again.', 'معرفناش نبدأ التحدي. اتأكد من النت وجرّب تاني.'); } };
+      bt.onclick = () => { ga('duel_bot', { chapter: room.ch }); playBot(Object.assign({}, room, { seed: Math.floor(Math.random() * 1e9), secs: SECS })); };
+    };
+    draw();
   }
 
-  /* ---------- 3. the room: waiting, countdown, play, result ---------- */
-  function room(code, role) {
-    const mine = role, them = role === 'a' ? 'b' : 'a';
-    let d = null, P = { a: { n: '', s: 0, d: false }, b: { n: '', s: 0, d: false } };
-    let qs = null, phase = 'wait', score = 0, i = 0, tEnd = 0, tick = null, writeT = null, lastW = 0, resT = null, myDone = false, wFail = 0, wOk = false;
-    const myName = () => (d && d[mine + 'n']) || P[mine].n || '', theirName = () => (d && d[them + 'n']) || P[them].n || '';
-    const theirScore = () => P[them].s || 0;
-    /* my score goes ONLY to my own document duels/CODE/p/<me> */
+  /* ---------- 2. the friend opens the link ---------- */
+  async function join(code) {
+    if (!db) { setLang(SI.player() ? SI.isAr() : true); return fail('The challenge needs the internet. Check the connection and open the link again.', 'التحدي محتاج إنترنت. اتأكد من النت وافتح اللينك تاني.'); }
+    const role = getRole(code);
+    if (role) return room2(code, role);   // this device is already in the room: back to the same place
+    let d = null;
+    try { const s = await fs.getDoc(ref(code)); d = s.exists() ? s.data() : null; } catch (e) { setLang(true); return fail('Could not reach the challenge. Check the internet and open the link again.', 'مش عارفين نوصل للتحدي. اتأكد من النت وافتح اللينك تاني.'); }
+    setLang(d ? d.lang === 'ar' : (SI.player() ? SI.isAr() : true));
+    if (!d || d.v !== 3) return fail('This challenge was not found. Ask your friend for a new link.', 'مش لاقيين التحدي ده. اطلب من صاحبك لينك جديد.');
+    if (d.bn && d.go) return late(code, d);   // the duel was played (or is being played) by two others
+    /* who is playing on this phone: a player of this device (no typing), or a typed name */
+    const ps = Object.entries(SI.players ? SI.players() : {}).map(([id, p]) => Object.assign({ id }, p)).filter(p => p.name && p.name.toLowerCase() !== 'admin');
+    const pick = nm => doJoin(code, nm);
+    const intro = `<div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${T(`${esc(d.an)} challenges you! 60 seconds on «${esc(partName(d))}».`, `${esc(d.an)} بيتحدّاك! دقيقة واحدة على «${esc(partName(d))}».`)}</p></div>`;
+    if (d.bn) {   // someone joined already: a third phone sees the room is full; a rematch kept for the friend (no score file yet): one tap
+      let joined = false; try { joined = (await fs.getDoc(pref(code, 'b'))).exists(); } catch (e) {}
+      if (joined) return show(`<div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`${esc(d.an)} and ${esc(d.bn)} are already in this challenge.`, `${esc(d.an)} و${esc(d.bn)} داخلين التحدي ده خلاص.`)}</p></div>${SI.player() ? `<a class="btn big primary" href="duel.html#new">⚔️ ${T('Make your own challenge', 'اعمل تحدي إنت')}</a>` : `<a class="btn big primary" href="index.html">${T('Play on Motafawek', 'العب في متفوّق')}</a>`}</div>`);
+      show(`<div class="card">${intro}<button class="btn big primary" id="me" type="button">${T(`I am ${esc(d.bn)} ▸`, `أنا ${esc(d.bn)} ◂`)}</button></div>`);
+      $('#me').onclick = () => pick(d.bn); return;
+    }
+    show(`<div class="card">${intro}
+      ${ps.length ? `<div class="lbl">${T('Who is playing?', 'مين هيلعب؟')}</div><div class="who">${ps.map(p => `<button class="btn big primary" type="button" data-p="${p.id}">${p.g === 'f' ? '👧' : '👦'} ${esc(p.name)}</button>`).join('')}</div>
+        <button class="link" type="button" id="other">${T('Someone else? Write a name', 'حد تاني؟ اكتب اسمه')}</button>` : ''}
+      <div id="typed" ${ps.length ? 'hidden' : ''}><div class="lbl">${T('Your first name', 'اسمك الأول')}</div>
+        <input class="nm" id="nm" maxlength="14" autocomplete="given-name" value="${esc(savedName())}"><p class="err" id="err"></p>
+        <button class="btn big primary" id="ok" type="button">${T('Join ▸', 'ادخل ◂')}</button></div></div>`);
+    document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (SI.usePlayer) SI.usePlayer(b.dataset.p); pick(SI.players()[b.dataset.p].name); });
+    const ot = $('#other'); if (ot) ot.onclick = () => { $('#typed').hidden = false; ot.hidden = true; $('#nm').focus(); };
+    const go = () => { const r = SI.checkName($('#nm').value); if (!r.ok) { $('#err').textContent = r.msg; return; } setName(r.name); pick(r.name); };
+    $('#ok').onclick = go; $('#nm').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+  async function doJoin(code, nm) {
+    show(`<div class="card"><p class="muted">${T('Joining…', 'بندخل…')}</p></div>`);
+    let role;
+    try {
+      role = await fs.runTransaction(db, async tx => {
+        const s = await tx.get(ref(code)); if (!s.exists()) return 'none';
+        const d = s.data();
+        if (d.bn && d.bn !== nm) return 'full';
+        if (d.go && d.bn) return 'full';
+        if (nm === d.an && !d.bn) return 'same';
+        if (!d.bn) tx.update(ref(code), { bn: nm.slice(0, 14), at: fs.serverTimestamp() });
+        return 'b';
+      });
+    } catch (e) { return fail('Could not join. Check the internet and open the link again.', 'معرفناش ندخل. اتأكد من النت وافتح اللينك تاني.'); }
+    if (role === 'none') return fail('This challenge was not found. Ask your friend for a new link.', 'مش لاقيين التحدي ده. اطلب من صاحبك لينك جديد.');
+    if (role === 'full') return fail('Two players are already in this challenge.', 'التحدي ده فيه لاعبين خلاص.');
+    if (role === 'same') {   // the inviter on another phone, or a friend with the same name
+      show(`<div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`${esc(nm)} made this challenge. Is that you?`, `${esc(nm)} هو اللي عمل التحدي ده. ده إنت؟`)}</p></div>
+        <button class="btn big primary" id="yes" type="button">${T('Yes, it is my challenge', 'أيوه، ده تحدّيي')}</button>
+        <button class="btn big" id="no" type="button">${T('No, I am the friend', 'لأ، أنا صاحبه')}</button></div>`);
+      $('#yes').onclick = () => { setRole(code, 'a'); room2(code, 'a'); };
+      $('#no').onclick = () => doJoin(code, (nm.slice(0, 12) + ' 2'));
+      return;
+    }
+    try { await fs.setDoc(pref(code, 'b'), { n: nm.slice(0, 14), s: 0, d: false, at: fs.serverTimestamp() }); } catch (e) { console.warn(e); }
+    setRole(code, 'b'); ga('duel_join', {});
+    room2(code, 'b');
+  }
+  /* a link opened after two others started: the final result, and a new challenge */
+  async function late(code, d) {
+    let a = {}, b = {};
+    try { const [x, y] = await Promise.all([fs.getDoc(pref(code, 'a')), fs.getDoc(pref(code, 'b'))]); a = x.exists() ? x.data() : {}; b = y.exists() ? y.data() : {}; } catch (e) {}
+    const over = a.d && b.d;
+    show(`<div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${over ? T(`This challenge is over: ${esc(d.an)} ${a.s || 0} · ${esc(d.bn)} ${b.s || 0}.`, `التحدي ده خلص: ${esc(d.an)} ${a.s || 0} · ${esc(d.bn)} ${b.s || 0}.`) : T('Two players are already playing this challenge.', 'التحدي ده فيه لاعبين بيلعبوا دلوقتي.')}</p></div>
+      ${SI.player() ? `<a class="btn big primary" href="duel.html#new">⚔️ ${T('Make your own challenge', 'اعمل تحدي إنت')}</a>` : `<a class="btn big primary" href="index.html">${T('Play on Motafawek', 'العب في متفوّق')}</a>`}</div>`);
+  }
+
+  /* ---------- 3. the game: with a friend (room) or against Reesho (bot) ---------- */
+  function playBot(room) {
+    history.replaceState(null, '', '#bot');
+    AR = room.lang === 'ar'; game({ room: Object.assign({ an: myName() || T('You', 'إنت'), bn: T('Reesho 🦜', 'ريشو 🦜'), go: true }, room), mine: 'a', bot: true });
+  }
+  function room2(code, role) { game({ code, mine: role }); }
+
+  function game({ code, mine, room, bot }) {
+    const them = mine === 'a' ? 'b' : 'a';
+    let d = room || null;
+    const P = { a: { n: '', s: 0, d: false }, b: { n: '', s: 0, d: false } };
+    let qs = null, phase = 'wait', score = 0, i = 0, tEnd = 0, tick = null, writeT = null, lastW = 0, resT = null, myDone = false, wFail = 0;
+    let off = 0, offOk = false, seenThem = 0, seenFirst = true, hb = null, presT = null;
+    const unsub = [];
+    const stopNet = () => { unsub.forEach(f => { try { f(); } catch (e) {} }); clearInterval(hb); clearInterval(presT); };
+    const ms = t => (t && typeof t.toMillis === 'function') ? t.toMillis() : 0;
+    const nameOf = w => (d && d[w + 'n']) || P[w].n || '';
+    const online = () => bot || (seenThem > 0 && Date.now() - seenThem < OFFLINE);
+    /* my score and heartbeat go ONLY to my own document duels/CODE/p/<me> */
     const write = now => {
+      if (bot) return;
       const doIt = () => { lastW = Date.now(); const s0 = score, d0 = myDone;
-        fs.setDoc(pref(code, mine), { n: myName().slice(0, 14), s: s0, d: d0, at: fs.serverTimestamp() })
-          .then(() => { wOk = true; wFail = 0; }).catch(e => { wFail++; console.warn('duel write', e); if (d0) setTimeout(() => write(true), 1500); }); };
+        fs.setDoc(pref(code, mine), { n: nameOf(mine).slice(0, 14), s: Math.min(s0, 1500), d: d0, at: fs.serverTimestamp() })
+          .then(() => { wFail = 0; }).catch(e => { wFail++; console.warn('duel write', e); if (d0) setTimeout(() => write(true), 2000); }); };
       clearTimeout(writeT); if (now || Date.now() - lastW > 900) doIt(); else writeT = setTimeout(doIt, 900);
     };
     const vsHtml = () => {
-      const sa = score, sb = theirScore(), sum = sa + sb, pct = sum ? Math.round(100 * sa / sum) : 50, b = theirName();
-      return `<div class="vs"><div class="pl me"><b>${esc(myName())} (${T('you', 'إنت')})</b><div class="sc" id="sMe">${sa}</div></div><div class="vsx">VS</div>
-        <div class="pl them ${b ? '' : 'wait'}"><b>${b ? esc(b) + (b === myName() ? T(' (friend)', ' (صاحبك)') : '') : T('waiting…', 'مستنيين…')}</b><div class="sc" id="sThem">${sb}</div></div></div>
+      const sa = score, sb = P[them].s || 0, sum = sa + sb, pct = sum ? Math.round(100 * sa / sum) : 50, b = nameOf(them), on = online();
+      return `<div class="vs"><div class="pl me"><span class="dot"></span><b>${esc(nameOf(mine))}</b><small>${T('you', 'إنت')}</small><div class="sc" id="sMe">${sa}</div></div><div class="vsx">VS</div>
+        <div class="pl them ${b ? '' : 'wait'}"><span class="dot ${on ? '' : 'off'}" id="dotThem"></span><b>${b ? esc(b) : T('waiting…', 'مستنيين…')}</b><small id="stThem">${b ? (on ? (b === nameOf(mine) ? T('your friend', 'صاحبك') : '') : T('offline', 'مش متصل')) : ''}</small><div class="sc" id="sThem">${sb}</div></div></div>
         <div class="bar"><i id="bar" style="width:${pct}%"></i></div>`;
     };
     const paintScores = () => {
-      const sa = score, sb = theirScore(), sum = sa + sb;
-      const m = $('#sMe'), t = $('#sThem'), b = $('#bar'); if (m) m.textContent = sa; if (t) t.textContent = sb; if (b) b.style.width = (sum ? Math.round(100 * sa / sum) : 50) + '%';
+      const sa = score, sb = P[them].s || 0, sum = sa + sb, on = online();
+      const m = $('#sMe'), t = $('#sThem'), b = $('#bar'), dt = $('#dotThem'), st = $('#stThem');
+      if (m) m.textContent = sa; if (t) t.textContent = sb; if (b) b.style.width = (sum ? Math.round(100 * sa / sum) : 50) + '%';
+      if (dt) dt.classList.toggle('off', !on); if (st && nameOf(them)) st.textContent = on ? '' : T('offline', 'مش متصل');
       const w = $('#wwarn'); if (w) w.hidden = wFail < 3;
     };
+
+    /* the waiting room */
+    let shownOn = null;
     function waiting() {
-      const unit = partName(d);
+      const unit = partName(d), on = online(); shownOn = on;
       const msg = T(`Can you beat me? ⚔️ A 60-second challenge on Motafawek: «${unit}». Same questions, the higher score wins. Tap to play:`, `تقدر تغلبني؟ ⚔️ تحدّي دقيقة في متفوّق: «${unit}». نفس الأسئلة، واللي يجيب نقط أكتر يكسب. ادخل والعب:`);
+      const botBtn = `<button class="btn big bot" id="vsbot" type="button">🦜 ${T('No friend now? Play against Reesho', 'مفيش حد دلوقتي؟ العب ضد ريشو')}</button>`;
       if (mine === 'a') {
-        show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${d.bn ? T(`${esc(d.bn)} is here! Press start when you are both ready.`, `${esc(d.bn)} وصل! دوس ابدأ لما تكونوا جاهزين.`) : T('Send this link to your friend. When they open it, their name shows here.', 'ابعت اللينك ده لصاحبك. أول ما يفتحه، اسمه هيظهر هنا.')}</p></div>
+        const txt = !d.bn ? T('Send this link to your friend. When they open it, their name shows here.', 'ابعت اللينك ده لصاحبك. أول ما يفتحه، اسمه هيظهر هنا.')
+          : on ? T(`${esc(d.bn)} is here! Press start when you are both ready.`, `${esc(d.bn)} وصل! دوس ابدأ لما تكونوا جاهزين.`)
+          : T(`${esc(d.bn)} joined but is not on the page now. Wait for them, or send the link again.`, `${esc(d.bn)} دخل بس مش فاتح الصفحة دلوقتي. استناه، أو ابعتله اللينك تاني.`);
+        show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${txt}</p></div>
           <div class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div>
           <div class="code">${code}</div>
-          ${d.bn ? `<button class="btn big primary" id="start" type="button">${T('Start ▸', 'ابدأ ◂')}</button>` : `<button class="btn big wa" id="wa" type="button">🟢 ${T('Send on WhatsApp', 'ابعت على واتساب')}</button><button class="btn big" id="cp" type="button">📋 ${T('Copy the link', 'انسخ اللينك')}</button>`}
-          <p class="muted">${T('Your friend can also open motafawek.com/duel.html and type the code.', 'وممكن صاحبك يفتح motafawek.com/duel.html ويكتب الكود.')}</p></div>`);
+          ${d.bn && on ? `<button class="btn big primary" id="start" type="button">${T('Start ▸', 'ابدأ ◂')}</button>` : `<button class="btn big wa" id="wa" type="button">🟢 ${T('Send on WhatsApp', 'ابعت على واتساب')}</button><button class="btn big" id="cp" type="button">📋 ${T('Copy the link', 'انسخ اللينك')}</button>`}
+          <p class="muted">${T('Or your friend opens motafawek.com/duel.html and types the code.', 'أو صاحبك يفتح motafawek.com/duel.html ويكتب الكود.')}</p>
+          ${botBtn}</div>`);
         const w = $('#wa'); if (w) w.onclick = async () => { ga('duel_invite', { method: navigator.share ? 'native' : 'whatsapp' });
           try { if (navigator.share) await navigator.share({ text: msg, url: link(code) }); else window.open('https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link(code)), '_blank', 'noopener'); } catch (e) {} };
         const cp = $('#cp'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(link(code)); cp.textContent = T('✓ Copied', '✓ اتنسخ'); } catch (e) { prompt('', link(code)); } };
-        const st = $('#start'); if (st) st.onclick = () => { st.disabled = true; fs.updateDoc(ref(code), { go: true, st: fs.serverTimestamp(), at: fs.serverTimestamp() }).catch(() => { st.disabled = false; }); };
+        const st = $('#start'); if (st) st.onclick = () => { if (!online()) return waiting(); st.disabled = true; fs.updateDoc(ref(code), { go: true, st: fs.serverTimestamp(), at: fs.serverTimestamp() }).catch(() => { st.disabled = false; }); };
       } else {
-        show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`You are in! Waiting for ${esc(d.an)} to press start…`, `دخلت! مستنيين ${esc(d.an)} يدوس ابدأ…`)}</p></div>
-          <div class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div></div>`);
+        show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${on ? T(`You are in! Waiting for ${esc(d.an)} to press start…`, `دخلت! مستنيين ${esc(d.an)} يدوس ابدأ…`) : T(`${esc(d.an)} is not on the page now. Wait a little, or tell them to open the challenge again.`, `${esc(d.an)} مش فاتح الصفحة دلوقتي. استنى شوية، أو قوله يفتح التحدي تاني.`)}</p></div>
+          <div class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div>${botBtn}</div>`);
       }
+      $('#vsbot').onclick = () => { stopNet(); ga('duel_bot', { chapter: d.ch, from: 'room' }); playBot({ ch: d.ch, ls: d.ls, lang: d.lang, seed: Math.floor(Math.random() * 1e9), secs: SECS }); };
     }
-    /* one start time for both phones (1 Dec 2026, tester): the inviter's «start» writes st = server time; each phone knows its offset
-       to the server from the server time of its own last write, so both count down to the same moment and stop together */
-    const ms = t => (t && typeof t.toMillis === 'function') ? t.toMillis() : 0;
-    let off = 0, offOk = false, startL = 0;
+    /* one start time for both phones: «start» writes st = server time; each phone knows its offset to the server */
     async function countdown() {
       phase = 'count';
       try { qs = await questions(d); } catch (e) { return fail('Could not load the questions.', 'معرفناش نحمّل الأسئلة.'); }
       if (!qs.length) return fail('This part has no quick questions for a challenge yet.', 'الجزء ده لسه مفيهوش أسئلة سريعة للتحدي.');
-      for (let k = 0; k < 10 && !offOk; k++) await new Promise(r => setTimeout(r, 150));
-      startL = ms(d.st) ? ms(d.st) - off + 3500 : Date.now() + 3000;
-      const endL = startL + (d.secs || SECS) * 1000;
+      if (!bot) for (let k = 0; k < 10 && !offOk; k++) await new Promise(r => setTimeout(r, 150));
+      const startL = !bot && ms(d.st) ? ms(d.st) - off + 3500 : Date.now() + 3000, endL = startL + (d.secs || SECS) * 1000;
       if (Date.now() >= endL) { phase = 'done'; myDone = true; write(true); return result(); }   // came back after the end
       let last = 0;
       while (Date.now() < startL) {
@@ -293,13 +429,20 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       play(endL);
     }
     function play(endL) {
-      phase = 'play'; tEnd = endL; ga('duel_start', { chapter: d.ch });
-      show(`<div class="card">${vsHtml()}<div class="clock" id="clk"></div><div class="warn" id="wwarn" hidden>${T('Your points are not reaching your friend: check the internet.', 'نقطك مش بتوصل لصاحبك: اتأكد من الإنترنت.')}</div></div><div class="card" id="qc"><div class="q" id="q"></div><div class="opts" id="opts"></div></div>`);
+      phase = 'play'; tEnd = endL; ga('duel_start', { chapter: d.ch, bot: bot ? 1 : 0 });
+      show(`<div class="card">${vsHtml()}<div class="clock" id="clk"></div><div class="warn" id="wwarn" hidden>${T('Your points are not reaching your friend: check the internet.', 'نقطك مش بتوصل لصاحبك: اتأكد من النت.')}</div></div><div class="card" id="qc"><div class="q" id="q"></div><div class="opts" id="opts"></div></div>`);
       const clk = () => { const s = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000)); const c = $('#clk'); if (c) { c.textContent = `⏱ ${s}`; c.classList.toggle('low', s <= 10); } if (s <= 0) finish(); };
       tick = setInterval(clk, 250); clk(); next();
+      if (bot) botRun();
+    }
+    /* Reesho plays: an answer every 2.5-4.5 s, right about 70 % of the time */
+    function botRun() {
+      const r = Math.random, step = () => { if (phase !== 'play') return;
+        if (r() < 0.7) P.b.s += 10 + (r() < 0.35 ? 5 : 0); else P.b.s = Math.max(0, P.b.s - 5);
+        paintScores(); setTimeout(step, 2500 + r() * 2000); };
+      setTimeout(step, 2500 + r() * 1500);
     }
     const pop = (txt, col) => { const p = document.createElement('div'); p.className = 'pop'; p.style.color = col; p.textContent = txt; document.body.appendChild(p); setTimeout(() => p.remove(), 700); };
-    /* a wrong answer costs 5 points and a longer pause (tester: tapping at random used to win) */
     function answered(ok, t0) {
       if (ok) { const pts = 10 + (Date.now() - t0 < 4000 ? 5 : 0); score += pts; try { SI.sfx.ok(); } catch (e) {} pop('+' + pts, '#2e9e6b'); }
       else { const lost = Math.min(5, score); score -= lost; try { SI.sfx.bad(); } catch (e) {} if (lost) pop('−' + lost, '#e2603f'); }
@@ -341,104 +484,89 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     }
     function finish() {
       if (phase !== 'play') return;
-      phase = 'done'; clearInterval(tick); myDone = true; write(true); result();
-      resT = setTimeout(() => { if (phase === 'done') result(true); }, 30000);   // the friend left: after 30 s say so (no win for a runaway)
+      phase = 'done'; clearInterval(tick); myDone = true; if (bot) P.b.d = true; write(true); result();
+      resT = setTimeout(() => { if (phase === 'done') result(true); }, 30000);   // never wait more than 30 s
     }
-    /* XP: only for a finished duel against a friend who finished too, at most 5 duels a day (tester: a runaway or two tabs gave free XP) */
+    /* XP: only for a finished challenge (a friend who finished too, or Reesho), at most 5 a day */
     const XPK = 'si.duelXP';
     const award = x => { try { const t = new Date().toISOString().slice(0, 10), m = JSON.parse(localStorage.getItem(XPK) || '{}'); if (m.d !== t) { m.d = t; m.n = 0; }
       if (m.n >= 5) return 0; m.n++; localStorage.setItem(XPK, JSON.stringify(m)); SI.addXP(x); return x; } catch (e) { return 0; } };
     let paid = false;
     function result(force) {
-      if (!P[them].d && !force) { show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`Time is up! Waiting for ${esc(theirName())}'s final points…`, `الوقت خلص! مستنيين نقط ${esc(theirName())} النهائية…`)}</p></div></div>`); return; }
+      if (!P[them].d && !force) {
+        if (!online()) return result(true);   // the friend is offline: do not keep the child waiting
+        show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`Time is up! Waiting for ${esc(nameOf(them))}'s final points…`, `الوقت خلص! مستنيين نقط ${esc(nameOf(them))} النهائية…`)}</p></div></div>`); return;
+      }
       phase = 'over'; clearTimeout(resT);
-      const left = !P[them].d, sa = score, sb = theirScore(), win = sa > sb, tie = sa === sb;
-      const head = left ? T(`${esc(theirName())} left the challenge`, `${esc(theirName())} خرج من التحدي`) : tie ? T('A draw! 🤝', 'تعادل! 🤝') : win ? T('You won! 🏆', 'إنت كسبت! 🏆') : T(`${esc(theirName())} won this time 💪`, `${esc(theirName())} كسب المرة دي 💪`);
-      const why = left ? T(`You got ${sa} points. The duel does not count without your friend.`, `إنت جبت ${sa} نقطة. التحدي مش بيتحسب من غير صاحبك.`)
-        : tie ? T(`You both got ${sa} points.`, `إنتوا الاتنين جبتوا ${sa} نقطة.`) : T(`You: ${sa} points · ${esc(theirName())}: ${sb} points.`, `إنت: ${sa} نقطة · ${esc(theirName())}: ${sb} نقطة.`);
+      const left = !P[them].d, sa = score, sb = P[them].s || 0, win = sa > sb, tie = sa === sb;
+      const head = left ? T(`${esc(nameOf(them))} did not finish`, `${esc(nameOf(them))} مكمّلش التحدي`) : tie ? T('A draw! 🤝', 'تعادل! 🤝') : win ? T('You won! 🏆', G('إنت كسبت! 🏆', 'إنتِ كسبتي! 🏆')) : T(`${esc(nameOf(them))} won this time 💪`, `${esc(nameOf(them))} كسب المرة دي 💪`);
+      const why = left ? T(`You got ${sa} points. The challenge does not count without your friend, but your practice does!`, `إنت جبت ${sa} نقطة. التحدي مش بيتحسب من غير صاحبك، بس تمرينك اتحسب!`)
+        : tie ? T(`You both got ${sa} points.`, `إنتوا الاتنين جبتوا ${sa} نقطة.`) : T(`You: ${sa} points · ${esc(nameOf(them))}: ${sb} points.`, `إنت: ${sa} نقطة · ${esc(nameOf(them))}: ${sb} نقطة.`);
       let xpLine = '';
-      if (!paid && SI.player() && !left) { paid = true; const x = award(tie ? 20 : win ? 30 : 15); xpLine = `<p class="muted">${x ? `+${x} XP` : T('Duel points: 5 duels a day give XP.', 'نقط التحدي: ٥ تحديات في اليوم بس بتدّي XP.')}</p>`; }
-      ga('duel_end', { won: win && !left ? 1 : 0, tie: tie ? 1 : 0, left: left ? 1 : 0, score: sa });
+      if (!paid && SI.player()) { paid = true; const x = award(left ? 10 : bot ? (win ? 20 : 10) : tie ? 20 : win ? 30 : 15); xpLine = `<p class="muted">${x ? `+${x} XP` : T('Only 5 challenges a day give XP.', '٥ تحديات بس في اليوم بتدّي XP.')}</p>`; }
+      ga('duel_end', { won: win && !left ? 1 : 0, tie: tie ? 1 : 0, left: left ? 1 : 0, bot: bot ? 1 : 0, score: sa });
+      const again = bot ? `<button class="btn big primary" id="againBot" type="button">🔁 ${T('Again against Reesho', 'تاني ضد ريشو')}</button>${SI.player() && db ? `<a class="btn big wa" href="duel.html#new">⚔️ ${T('Challenge a friend', 'اتحدى صاحبك')}</a>` : ''}`
+        : mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${left ? T('New challenge', 'تحدي جديد') : T('Rematch', 'جولة تانية')}</button>`
+        : `<p class="muted">${T(`If ${esc(d.an)} starts a rematch, you will move to it.`, `لو ${esc(d.an)} بدأ جولة تانية، هتنتقل لها على طول.`)}</p>`;
       show(`<div class="card res">${vsHtml()}<h2>${head}</h2><p class="muted">${why}</p>${xpLine}</div>
         <div class="card"><img src="assets/parrot_${!left && (win || tie) ? 'celebrate' : 'thumbs'}.png" alt="" style="display:block;width:110px;margin:0 auto">
-        ${mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${T('Rematch', 'جولة تانية')}</button>` : `<p class="muted">${T(`If ${esc(d.an)} starts a rematch, you will move to it.`, `لو ${esc(d.an)} بدأ جولة تانية، هتنتقل لها على طول.`)}</p>`}
-        <a class="btn big" href="${SI.player() ? 'chapters.html' : 'index.html'}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Play more on Motafawek', 'العب أكتر في متفوّق')}</a></div>`);
+        ${again}
+        ${SI.player() ? `<a class="btn big" href="duel.html#new">🎯 ${T('Choose another part', 'اختار جزء تاني')}</a>` : ''}
+        <a class="btn big" href="${home()}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Play more on Motafawek', 'العب أكتر في متفوّق')}</a></div>
+        ${!SI.player() ? `<div class="card"><p class="muted">${T('Make your own player on Motafawek to keep your points.', 'اعمل لاعب ليك في متفوّق عشان نقطك تتحفظ.')}</p></div>` : ''}`);
+      const ab = $('#againBot'); if (ab) ab.onclick = () => playBot({ ch: d.ch, ls: d.ls, lang: d.lang, seed: Math.floor(Math.random() * 1e9), secs: SECS });
       const ag = $('#again'); if (ag) ag.onclick = async () => { ag.disabled = true;
-        try { const nc = await create(d.ch, d.ls, d.lang, d.bn); await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
+        try { const nc = await create(d.ch, d.ls, d.lang, left ? '' : d.bn); if (!left) await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); stopNet(); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
     }
     const onChange = () => {
       if (!d) return;
-      if (phase === 'wait') { if (d.go) countdown(); else waiting(); }
+      if (phase === 'wait') { if (d.go) return countdown(); const k = `${d.bn}|${online()}`; if (k !== lastKey) { lastKey = k; waiting(); } }
       else if (phase === 'play') paintScores();
       else if (phase === 'done') result();
     };
-    fs.onSnapshot(ref(code), s => {
+    let lastKey = '';
+    if (bot) { setLang(d.lang === 'ar'); countdown(); return; }
+
+    /* listeners: the room, the friend's document (points + heartbeat), my own document (server clock, my points after a reload) */
+    unsub.push(fs.onSnapshot(ref(code), s => {
       if (!s.exists()) return fail('This challenge was not found.', 'مش لاقيين التحدي ده.');
       d = s.data(); setLang(d.lang === 'ar');
-      if (d.nx && mine === 'b' && phase === 'over') { setRole(d.nx, 'b'); location.hash = 'd=' + d.nx; location.reload(); return; }
+      if (d.nx && mine === 'b' && phase === 'over') { stopNet(); setRole(d.nx, 'b'); location.hash = 'd=' + d.nx; location.reload(); return; }
       onChange();
-    }, () => fail('Lost the connection to the challenge.', 'الاتصال بالتحدي اتقطع.'));
-    fs.onSnapshot(pref(code, them), s => { if (s.exists()) { P[them] = s.data(); onChange(); } }, e => console.warn('duel them', e));
-    fs.onSnapshot(pref(code, mine), s => {   // my own document: the server clock, and my points when I come back to the page
+    }, () => fail('Lost the connection to the challenge.', 'الاتصال بالتحدي اتقطع.')));
+    unsub.push(fs.onSnapshot(pref(code, them), s => {
+      if (!s.exists()) return;
+      const x = s.data(), t = ms(x.at);
+      if (seenFirst) { seenFirst = false; seenThem = offOk && t ? t - off : Date.now(); }   // first look: how old is the friend's last sign of life
+      else seenThem = Date.now();
+      P[them] = x; onChange();
+    }, e => console.warn('duel them', e)));
+    unsub.push(fs.onSnapshot(pref(code, mine), s => {
       if (!s.exists()) { write(true); return; }
       const x = s.data();
       if (!(s.metadata && s.metadata.hasPendingWrites) && ms(x.at)) { off = ms(x.at) - Date.now(); offOk = true; }
       if ((phase === 'wait' || phase === 'count') && x.s > score) score = x.s;
-    }, e => console.warn('duel me', e));
-  }
-
-  /* ---------- 4. the inviter chooses the part of the curriculum ---------- */
-  async function chooser() {
-    const me = SI.player(), g = me.grade, cur = SI.chapter();
-    const units = SI.allChapters().filter(c => !c.examOnly && SI.chGrade(c) === g && SI.chReady(c));
-    const subs = SI.subjects().filter(sb => units.some(c => SI.chSubject(c) === sb.id));
-    if (!subs.length) return fail('Your grade has no units ready yet.', 'صفّك لسه مفيهوش وحدات جاهزة.');
-    let sub = (cur && SI.chGrade(cur) === g && subs.some(x => x.id === SI.chSubject(cur))) ? SI.chSubject(cur) : subs[0].id;
-    let sel = new Set(cur && SI.chSubject(cur) === sub && SI.chReady(cur) ? [cur.id] : []), lessons = null;
-    const langOf = c => SI.contentAr(c) ? 'ar' : 'en';
-    const draw = async () => {
-      setLang(SI.isAr());
-      const list = units.filter(c => SI.chSubject(c) === sub), one = sel.size === 1 ? SI.chapterById([...sel][0]) : null;
-      const ln = one ? ((AR ? one.lessonsAr : one.lessons) || one.lessons || []) : [];
-      if (one && (!lessons || lessons.unit !== one.id)) lessons = { unit: one.id, set: new Set(ln.map((_, k) => k + 1)) };
-      show(`<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('Choose what you want to play on, then send the challenge to your friend.', SI.G('اختار هتلعبوا على إيه، وبعدين ابعت التحدي لصاحبك.', 'اختاري هتلعبوا على إيه، وبعدين ابعتي التحدي لصاحبتك.'))}</p></div>
-        <div class="lbl">${T('1. The subject', '١. المادة')}</div>
-        <div class="pick">${subs.map(x => `<button class="chip" type="button" data-sub="${x.id}" aria-pressed="${x.id === sub}">${x.icon || ''} ${esc(AR ? (x.titleAr || x.title) : x.title)}</button>`).join('')}</div>
-        <div class="lbl">${T('2. The units (one or more)', '٢. الوحدات (واحدة أو أكتر)')}</div>
-        ${list.map(c => `<label class="row"><input type="checkbox" data-u="${c.id}" ${sel.has(c.id) ? 'checked' : ''}><span>${esc(SI.chWord(c))} ${c.n || ''}<small>${esc(SI.chTitle(c))}</small></span></label>`).join('')}
-        ${one && ln.length > 1 ? `<div class="lbl">${T('3. The lessons', '٣. الدروس')}</div>${ln.map((nm, k) => `<label class="row"><input type="checkbox" data-l="${k + 1}" ${lessons.set.has(k + 1) ? 'checked' : ''}><span>${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></span></label>`).join('')}` : ''}
-        <p class="muted" id="cnt"></p>
-        <button class="btn big primary" id="mk" type="button" disabled>⚔️ ${T('Make the challenge', 'اعمل التحدي')}</button></div>`);
-      document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub = b.dataset.sub; sel = new Set(); lessons = null; draw(); });
-      document.querySelectorAll('[data-u]').forEach(b => b.onchange = () => { b.checked ? sel.add(b.dataset.u) : sel.delete(b.dataset.u); lessons = null; draw(); });
-      document.querySelectorAll('[data-l]').forEach(b => b.onchange = () => { b.checked ? lessons.set.add(+b.dataset.l) : lessons.set.delete(+b.dataset.l); draw(); });
-      const ids = [...sel].sort((x, y) => (SI.chapterById(x).n || 0) - (SI.chapterById(y).n || 0)).slice(0, 8);
-      const ls = one && lessons && lessons.set.size < ln.length ? [...lessons.set].sort((x, y) => x - y) : [];
-      const lang = ids.length ? langOf(SI.chapterById(ids[0])) : 'en';
-      const mk = $('#mk'), cnt = $('#cnt');
-      if (!ids.length) { cnt.textContent = T('Choose at least one unit.', 'اختار وحدة واحدة على الأقل.'); return; }
-      if (one && lessons && !lessons.set.size) { cnt.textContent = T('Choose at least one lesson.', 'اختار درس واحد على الأقل.'); return; }
-      cnt.textContent = T('Counting the questions…', 'بنعدّ الأسئلة…');
-      const n = await countFor(ids, ls, lang);
-      if ($('#mk') !== mk) return;   // redrawn meanwhile
-      cnt.textContent = n >= 8 ? T(`${n >= 80 ? '80+' : n} quick questions ready ✓`, `${n >= 80 ? '+80' : n} سؤال سريع جاهز ✓`) : T('Too few quick questions here: add a unit or a lesson.', 'الأسئلة السريعة هنا قليلة: زوّد وحدة أو درس.');
-      mk.disabled = n < 8;
-      mk.onclick = async () => { mk.disabled = true;
-        try { const code = await create(ids.join(','), ls.join(','), lang); history.replaceState(null, '', '#d=' + code); room(code, 'a'); }
-        catch (e) { console.warn(e); fail('Could not start the challenge. Try again in a minute.', 'معرفناش نبدأ التحدي. جرّب تاني كمان دقيقة.'); } };
-    };
-    draw();
+    }, e => console.warn('duel me', e)));
+    hb = setInterval(() => { if (phase !== 'over' || Date.now() - lastW < 120000) write(true); }, HB);   // heartbeat: «I am still here»
+    presT = setInterval(() => {
+      if (phase === 'wait' && d && !d.go && shownOn !== online()) { lastKey = `${d.bn}|${online()}`; waiting(); }
+      else if (phase === 'play') paintScores();
+      else if (phase === 'done' && !online()) result(true);
+    }, 2000);
+    addEventListener('pagehide', () => { try { write(true); } catch (e) {} });
   }
 
   /* ---------- start ---------- */
   setTimeout(() => { if (document.getElementById('si-nav')) { $('#back').hidden = true; document.querySelector('.dtop').style.paddingLeft = '108px'; } }, 300);   // the site menu button sits top-left
-  setLang(SI.player() ? SI.isAr() : true);
+  netShow();
+  const hash = new URLSearchParams(location.hash.slice(1));
   if (hash.get('d')) return join(hash.get('d').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
-  if (hash.has('new')) { const me = SI.requirePlayer(); if (!me) return; return chooser(); }
-  /* no link: type a code */
+  if (hash.has('new') || hash.has('bot')) { const me = SI.requirePlayer(); if (!me) return; return chooser(); }
+  setLang(SI.player() ? SI.isAr() : true);
   show(`<div class="card"><div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${T('Type the challenge code your friend sent you.', 'اكتب كود التحدي اللي صاحبك بعتهولك.')}</p></div>
     <input class="nm" id="cd" maxlength="6" style="text-transform:uppercase;letter-spacing:4px;direction:ltr;text-align:center" placeholder="ABC123">
-    <button class="btn big primary" id="ok" type="button">${T('Join ▸', 'ادخل ◂')}</button></div>`);
+    <button class="btn big primary" id="ok" type="button">${T('Join ▸', 'ادخل ◂')}</button>
+    ${SI.player() ? `<a class="btn big" href="duel.html#new">⚔️ ${T('Or make your own challenge', 'أو اعمل تحدي إنت')}</a>` : ''}</div>`);
   $('#ok').onclick = () => { const v = $('#cd').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v.length === 6) { location.hash = 'd=' + v; join(v); } };
 })();
 </script>
