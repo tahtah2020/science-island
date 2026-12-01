@@ -547,7 +547,7 @@ window.CHAPTERS = [
     lessonsAr: ['البيانات والأسئلة الإحصائية', 'استكشاف المدرج التكراري', 'تمثيل البيانات بالمدرج التكراري', 'استكشاف المخطط الصندوقي', 'تطبيقات على التمثيلات البيانية'] },
   { id: 'mg6u7', subject: 'math', grade: 'g6', n: 7, title: 'Measures of Central Tendency and Spread', titleAr: 'مقاييس النزعة المركزية والانتشار', icon: '🎯', tint: '#ffe6cc', ready: true,
     lessons: ['Exploring the Balance of Data Sets', 'Interpreting Mean', 'Exploring Median, Mode, and Outliers', 'Exploring The Range'],
-    questions: 'math/questions_mg6u7.js', art: 'math/g6_art.js', questMax: 24, bookOrder: true,
+    questions: 'math/questions_mg6u7.js', questionsAr: 'math/questions_mg6u7_ar.js', art: 'math/g6_art.js', questMax: 24, bookOrder: true,
     game: { href: 'math-seesaw.html', name: "Balance the Seesaw", nameAr: "وازن الأرجوحة", icon: '⚖️', hint: 'The mean as a balance point and a fair share, the median, the mode, outliers and the range', hintAr: 'الوسط الحسابي كنقطة اتزان ونصيب عادل، والوسيط، والمنوال، والقيم المتطرفة، والمدى' },
     map: { img: 'math/assets/map_mg6u7.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'math/assets/map_mg6u7.svg', quizBg: 'math/assets/bg_mg6u7.svg',
