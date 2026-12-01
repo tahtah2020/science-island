@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,follow">
-<title>تحدّي صاحبك · متفوّق</title>
+<title>اتحدى صاحبك · متفوّق</title>
 <meta property="og:title" content="تحدّاك صاحبك في متفوّق! ⚔️">
 <meta property="og:description" content="دقيقة واحدة، نفس الأسئلة، واللي يجيب نقط أكتر يكسب. العب مجانًا مع ريشو.">
 <meta property="og:image" content="https://motafawek.com/assets/parrot_celebrate.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261201t105034">
+<link rel="stylesheet" href="common.css?v=20261201t113831">
 <style>
-/* «تحدّي صاحبك» (1 Dec 2026, owner): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
-   Firestore duels/{CODE}: v, ch, lang, seed, secs, an/as/ad (inviter name, score, done), bn/bs/bd (friend), go (started), nx (next room), at. */
+/* «اتحدى صاحبك» (1 Dec 2026, owner): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
+   v2 (same day): the inviter chooses the subject, one or more units and, for one unit, the lessons. Each player writes ONLY his own score document
+   (v1 kept both scores in the room document; on the live site the two results did not reach each other).
+   Firestore duels/{CODE}: v (2), ch (unit ids, comma list), ls (lessons, comma list or ''), lang, seed, secs, an, bn, go, nx, at.
+   duels/{CODE}/p/{a|b}: n (name), s (score), d (done), at. */
 body{font-family:Cairo,Nunito,sans-serif}
 .dw{max-width:560px;margin:0 auto;padding:14px 14px 40px}
 .dtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
@@ -49,18 +52,28 @@ body{font-family:Cairo,Nunito,sans-serif}
 .pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:900 34px Nunito,sans-serif;color:#2e9e6b;pointer-events:none;animation:up .7s ease-out forwards}
 @keyframes up{from{opacity:1;transform:translate(-50%,-30%)}to{opacity:0;transform:translate(-50%,-120%)}}
 input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14px;border:3px solid #cfe3ee;box-sizing:border-box}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:800 15.5px Cairo,Nunito,sans-serif;padding:8px 12px;border-radius:14px;border:3px solid #cfe3ee;background:#fff;color:var(--navy);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:#23799f;background:#e3f3fa}
+.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;background:#fff;border:2px solid #e2edf3;margin:6px 0;font-weight:800;color:var(--navy);cursor:pointer}
+.row span{flex:1;text-align:start}
+.row{justify-content:flex-start}
+.row input{width:22px;height:22px;flex:none;accent-color:#23799f}
+.row small{display:block;color:#5d7488;font-weight:700}
+.lbl{font-weight:900;color:var(--navy);margin:12px 0 4px}
+.warn{background:#fff1e6;border:2px solid #f2b134;border-radius:14px;padding:8px 10px;font-weight:800;color:#8a4b12;margin-top:8px}
 .err{color:#c2410c;font-weight:800;min-height:1.3em;white-space:pre-line}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="dw">
-  <div class="dtop"><a href="chapters.html" id="back">‹ رجوع</a><h1 id="ttl">⚔️ تحدّي صاحبك</h1></div>
+  <div class="dtop"><a href="chapters.html" id="back">‹ رجوع</a><h1 id="ttl">⚔️ اتحدى صاحبك</h1></div>
   <main id="view"><div class="card"><p class="muted">جاري التحميل…</p></div></main>
 </div>
-<script src="firebase-config.js?v=20261201t105034"></script>
-<script src="chapters.js?v=20261201t105034"></script>
-<script src="common.js?v=20261201t105034"></script>
+<script src="firebase-config.js?v=20261201t113831"></script>
+<script src="chapters.js?v=20261201t113831"></script>
+<script src="common.js?v=20261201t113831"></script>
 <script>
 (async () => {
   'use strict';
@@ -69,7 +82,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   let AR = true;
   const T = (e, a) => AR ? a : e;
   const setLang = ar => { AR = ar; document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
-    $('#ttl').textContent = T('⚔️ Challenge a friend', '⚔️ تحدّي صاحبك'); $('#back').textContent = T('‹ Back', '‹ رجوع'); };
+    $('#ttl').textContent = T('⚔️ Challenge a friend', '⚔️ اتحدى صاحبك'); $('#back').textContent = T('‹ Back', '‹ رجوع'); };
   const show = html => { view.innerHTML = html; };
   const fail = (en, ar) => show(`<div class="card"><div class="hero"><img src="assets/parrot_sad.png" alt=""><p>${T(en, ar)}</p></div><a class="btn big primary" href="chapters.html">${T('Back to my units', 'ارجع لوحداتي')}</a></div>`);
   const ga = (n, p) => { try { SI.ga(n, p || {}); } catch (e) {} };
@@ -79,20 +92,27 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + '?v=' + (Date.now() / 36e5 | 0); s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   async function questions(room) {
-    const c = SI.chapterById(room.ch); if (!c) throw new Error('chapter');
-    const file = room.lang === 'ar' ? (c.questionsAr || c.questions) : (c.questions || c.questionsAr);
-    window.IDEAS = undefined; await loadScript(file);
-    const pool = [];
-    (window.IDEAS || []).forEach(I => { if (I.bonus) return; I.variants.forEach(v => {
-      if (!['mc', 'tf', 'fill'].includes(v.type) || v.fig || v.pic || v.diagram || v.style === 'story' || String(v.q).length > 170) return;   // fast items without pictures
-      pool.push({ id: I.id, type: v.type, q: String(v.q), options: v.type === 'tf' ? [T('True ✓', 'صح ✓'), T('False ✗', 'خطأ ✗')] : v.options.slice(), answer: v.answer });
-    }); });
+    const ids = String(room.ch).split(',').filter(Boolean), ls = String(room.ls || '').split(',').filter(Boolean).map(Number), pool = [];
+    for (const id of ids) {
+      const c = SI.chapterById(id); if (!c) continue;
+      const file = room.lang === 'ar' ? (c.questionsAr || c.questions) : (c.questions || c.questionsAr); if (!file) continue;
+      window.IDEAS = undefined; await loadScript(file);
+      (window.IDEAS || []).forEach(I => { if (I.bonus) return; if (ls.length && ids.length === 1 && !ls.includes(I.lesson)) return;
+        I.variants.forEach(v => {
+          if (!['mc', 'tf', 'fill'].includes(v.type) || v.fig || v.pic || v.diagram || v.style === 'story' || String(v.q).length > 170) return;   // fast items without pictures
+          pool.push({ id: id + ':' + I.id, type: v.type, q: String(v.q), options: v.type === 'tf' ? [T('True ✓', 'صح ✓'), T('False ✗', 'خطأ ✗')] : v.options.slice(), answer: v.answer });
+        }); });
+    }
     const r = rng(room.seed);
-    return shuf(pool, r).slice(0, 80).map(q => {
-      const idx = q.type === 'tf' ? [0, 1] : shuf(q.options.map((_, i) => i), r);
-      return Object.assign(q, { order: idx });
-    });
+    return shuf(pool, r).slice(0, 80).map(q => Object.assign(q, { order: q.type === 'tf' ? [0, 1] : shuf(q.options.map((_, i) => i), r) }));
   }
+  /* how many quick questions a choice gives (the chooser shows it, a duel needs some) */
+  async function countFor(ids, ls, lang) { try { return (await questions({ ch: ids.join(','), ls: ls.join(','), lang, seed: 1 })).length; } catch (e) { return 0; } }
+  const partName = room => { const ids = String(room.ch).split(',').filter(Boolean), cs = ids.map(id => SI.chapterById(id)).filter(Boolean);
+    if (!cs.length) return '';
+    if (cs.length > 1) return cs.map(c => `${SI.chWord(c)} ${c.n}`).join(T(', ', '، '));
+    const c = cs[0], ls = String(room.ls || '').split(',').filter(Boolean).map(Number), names = (AR ? c.lessonsAr : c.lessons) || c.lessons || [];
+    return SI.chTitle(c) + (ls.length && ls.length < names.length ? ' · ' + ls.map(n => T('Lesson ', 'الدرس ') + n).join('، ') : ''); };
 
   const db = await SI.LB.ready(), fs = SI.LB._fs;
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -102,15 +122,17 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   const link = code => `https://motafawek.com/duel.html#d=${code}`;
 
   /* ---------- 1. the inviter makes a room for the unit they are in ---------- */
-  async function create(ch, lang, bn) {
-    const me = SI.player(); const nm = (me && me.name) || sessionStorage.getItem('duelName') || '';
+  const pref = (code, who) => fs.doc(db, 'duels', code, 'p', who);
+  async function create(ch, ls, lang, bn) {
+    const me = SI.player(); const nm = ((me && me.name) || sessionStorage.getItem('duelName') || '').slice(0, 14);
     for (let k = 0; k < 4; k++) {
       const code = newCode();
       try {
         await fs.runTransaction(db, async tx => {
           const s = await tx.get(ref(code)); if (s.exists()) throw new Error('taken');
-          tx.set(ref(code), { v: 1, ch, lang, seed: Math.floor(Math.random() * 1e9), secs: SECS, an: nm.slice(0, 14), as: 0, ad: false, bn: (bn || '').slice(0, 14), bs: 0, bd: false, go: false, nx: '', at: fs.serverTimestamp() });
+          tx.set(ref(code), { v: 2, ch, ls: ls || '', lang, seed: Math.floor(Math.random() * 1e9), secs: SECS, an: nm, bn: (bn || '').slice(0, 14), go: false, nx: '', at: fs.serverTimestamp() });
         });
+        await fs.setDoc(pref(code, 'a'), { n: nm, s: 0, d: false, at: fs.serverTimestamp() });
         sessionStorage.setItem('duel_' + code, 'a'); ga('duel_create', { chapter: ch });
         return code;
       } catch (e) { if (String(e.message) !== 'taken') throw e; }
@@ -135,12 +157,14 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
         role = await fs.runTransaction(db, async tx => {
           const s = await tx.get(ref(code)); if (!s.exists()) return 'none';
           const d = s.data();
+          if (d.v !== 2) return 'none';
           if (!d.bn || (d.bn === nm && !d.go)) { tx.update(ref(code), { bn: nm.slice(0, 14), at: fs.serverTimestamp() }); return 'b'; }
           return 'full';
         });
       } catch (e) { role = 'none'; }
       if (role === 'none') return fail('This challenge was not found. Ask your friend for a new link.', 'مش لاقيين التحدي ده. اطلب من صاحبك لينك جديد.');
       if (role === 'full') return fail('Two players are already in this challenge.', 'التحدي ده فيه لاعبين خلاص.');
+      try { await fs.setDoc(pref(code, 'b'), { n: nm.slice(0, 14), s: 0, d: false, at: fs.serverTimestamp() }); } catch (e) { console.warn(e); }
       sessionStorage.setItem('duel_' + code, role); ga('duel_join', {});
     }
     room(code, role);
@@ -149,28 +173,34 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   /* ---------- 3. the room: waiting, countdown, play, result ---------- */
   function room(code, role) {
     const mine = role, them = role === 'a' ? 'b' : 'a';
-    let d = null, qs = null, phase = 'wait', score = 0, i = 0, tEnd = 0, tick = null, writeT = null, lastW = 0, resT = null, myDone = false;
-    const write = (now) => {
-      const doIt = () => { lastW = Date.now(); fs.updateDoc(ref(code), { [mine + 's']: score, [mine + 'd']: myDone, at: fs.serverTimestamp() }).catch(() => {}); };
+    let d = null, P = { a: { n: '', s: 0, d: false }, b: { n: '', s: 0, d: false } };
+    let qs = null, phase = 'wait', score = 0, i = 0, tEnd = 0, tick = null, writeT = null, lastW = 0, resT = null, myDone = false, wFail = 0, wOk = false;
+    const myName = () => (d && d[mine + 'n']) || P[mine].n || '', theirName = () => (d && d[them + 'n']) || P[them].n || '';
+    const theirScore = () => P[them].s || 0;
+    /* my score goes ONLY to my own document duels/CODE/p/<me> */
+    const write = now => {
+      const doIt = () => { lastW = Date.now(); const s0 = score, d0 = myDone;
+        fs.setDoc(pref(code, mine), { n: myName().slice(0, 14), s: s0, d: d0, at: fs.serverTimestamp() })
+          .then(() => { wOk = true; wFail = 0; }).catch(e => { wFail++; console.warn('duel write', e); if (d0) setTimeout(() => write(true), 1500); }); };
       clearTimeout(writeT); if (now || Date.now() - lastW > 900) doIt(); else writeT = setTimeout(doIt, 900);
     };
     const vsHtml = () => {
-      const a = d[mine + 'n'] || '', b = d[them + 'n'] || '', sa = mine === 'a' ? (phase === 'play' ? score : d.as) : (phase === 'play' ? score : d.bs), sb = d[them + 's'] || 0;
-      const sum = sa + sb, pct = sum ? Math.round(100 * sa / sum) : 50;
-      return `<div class="vs"><div class="pl me"><b>${esc(a)} (${T('you', 'إنت')})</b><div class="sc" id="sMe">${sa}</div></div><div class="vsx">VS</div>
+      const sa = score, sb = theirScore(), sum = sa + sb, pct = sum ? Math.round(100 * sa / sum) : 50, b = theirName();
+      return `<div class="vs"><div class="pl me"><b>${esc(myName())} (${T('you', 'إنت')})</b><div class="sc" id="sMe">${sa}</div></div><div class="vsx">VS</div>
         <div class="pl ${b ? '' : 'wait'}"><b>${b ? esc(b) : T('waiting…', 'مستنيين…')}</b><div class="sc" id="sThem">${sb}</div></div></div>
         <div class="bar"><i id="bar" style="width:${pct}%"></i></div>`;
     };
     const paintScores = () => {
-      const sa = score, sb = d[them + 's'] || 0, sum = sa + sb;
+      const sa = score, sb = theirScore(), sum = sa + sb;
       const m = $('#sMe'), t = $('#sThem'), b = $('#bar'); if (m) m.textContent = sa; if (t) t.textContent = sb; if (b) b.style.width = (sum ? Math.round(100 * sa / sum) : 50) + '%';
+      const w = $('#wwarn'); if (w) w.hidden = wFail < 3;
     };
     function waiting() {
-      const c = SI.chapterById(d.ch), unit = c ? SI.chTitle(c) : '';
+      const unit = partName(d);
       const msg = T(`Can you beat me? ⚔️ A 60-second challenge on Motafawek: «${unit}». Same questions, the higher score wins. Tap to play:`, `تقدر تغلبني؟ ⚔️ تحدّي دقيقة في متفوّق: «${unit}». نفس الأسئلة، واللي يجيب نقط أكتر يكسب. ادخل والعب:`);
       if (mine === 'a') {
         show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${d.bn ? T(`${esc(d.bn)} is here! Press start when you are both ready.`, `${esc(d.bn)} وصل! دوس ابدأ لما تكونوا جاهزين.`) : T('Send this link to your friend. When they open it, their name shows here.', 'ابعت اللينك ده لصاحبك. أول ما يفتحه، اسمه هيظهر هنا.')}</p></div>
-          <div class="muted">${T('Unit', 'الوحدة')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div>
+          <div class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div>
           <div class="code">${code}</div>
           ${d.bn ? `<button class="btn big primary" id="start" type="button">${T('Start ▸', 'ابدأ ◂')}</button>` : `<button class="btn big wa" id="wa" type="button">🟢 ${T('Send on WhatsApp', 'ابعت على واتساب')}</button><button class="btn big" id="cp" type="button">📋 ${T('Copy the link', 'انسخ اللينك')}</button>`}
           <p class="muted">${T('Your friend can also open motafawek.com/duel.html and type the code.', 'وممكن صاحبك يفتح motafawek.com/duel.html ويكتب الكود.')}</p></div>`);
@@ -180,25 +210,26 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
         const st = $('#start'); if (st) st.onclick = () => { st.disabled = true; fs.updateDoc(ref(code), { go: true, at: fs.serverTimestamp() }).catch(() => { st.disabled = false; }); };
       } else {
         show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`You are in! Waiting for ${esc(d.an)} to press start…`, `دخلت! مستنيين ${esc(d.an)} يدوس ابدأ…`)}</p></div>
-          <div class="muted">${T('Unit', 'الوحدة')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div></div>`);
+          <div class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(unit)}</b> · ${T('60 seconds', '٦٠ ثانية')}</div></div>`);
       }
     }
     async function countdown() {
       phase = 'count';
       try { qs = await questions(d); } catch (e) { return fail('Could not load the questions.', 'معرفناش نحمّل الأسئلة.'); }
-      if (!qs.length) return fail('This unit has no quick questions for a challenge yet.', 'الوحدة دي لسه مفيهاش أسئلة سريعة للتحدي.');
+      if (!qs.length) return fail('This part has no quick questions for a challenge yet.', 'الجزء ده لسه مفيهوش أسئلة سريعة للتحدي.');
       for (const n of [3, 2, 1]) { show(`<div class="card">${vsHtml()}</div><div class="card"><div class="big3">${n}</div></div>`); try { SI.sfx.tick(); } catch (e) {} await new Promise(r => setTimeout(r, 850)); }
       play();
     }
     function play() {
       phase = 'play'; tEnd = Date.now() + (d.secs || SECS) * 1000; ga('duel_start', { chapter: d.ch });
-      show(`<div class="card">${vsHtml()}<div class="clock" id="clk"></div></div><div class="card" id="qc"><div class="q" id="q"></div><div class="opts" id="opts"></div></div>`);
+      show(`<div class="card">${vsHtml()}<div class="clock" id="clk"></div><div class="warn" id="wwarn" hidden>${T('Your points are not reaching your friend: check the internet.', 'نقطك مش بتوصل لصاحبك: اتأكد من الإنترنت.')}</div></div><div class="card" id="qc"><div class="q" id="q"></div><div class="opts" id="opts"></div></div>`);
       const clk = () => { const s = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000)); const c = $('#clk'); if (c) { c.textContent = `⏱ ${s}`; c.classList.toggle('low', s <= 10); } if (s <= 0) finish(); };
       tick = setInterval(clk, 250); clk(); next();
     }
     function next() {
       if (phase !== 'play') return;
       const q = qs[i % qs.length], t0 = Date.now(); i++;
+      window.__dq = q;   // test hook: the question on screen
       $('#q').textContent = q.q.replace(/___/, '_____');
       const box = $('#opts'); box.innerHTML = '';
       q.order.forEach(oi => {
@@ -219,48 +250,88 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     function finish() {
       if (phase !== 'play') return;
       phase = 'done'; clearInterval(tick); myDone = true; write(true); result();
-      resT = setTimeout(() => { if (phase === 'done') result(true); }, 15000);   // the friend's phone may have closed: show the result anyway
+      resT = setTimeout(() => { if (phase === 'done') result(true); }, 20000);   // the friend's phone may have closed: show the result anyway
     }
     let paid = false;
     function result(force) {
-      const other = d[them + 'd'], sa = score, sb = d[them + 's'] || 0;
-      if (!other && !force) { show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`Time is up! Waiting for ${esc(d[them + 'n'])} to finish…`, `الوقت خلص! مستنيين ${esc(d[them + 'n'])} يخلّص…`)}</p></div></div>`); return; }
+      if (!P[them].d && !force) { show(`<div class="card">${vsHtml()}</div><div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${T(`Time is up! Waiting for ${esc(theirName())} to finish…`, `الوقت خلص! مستنيين ${esc(theirName())} يخلّص…`)}</p></div></div>`); return; }
       phase = 'over'; clearTimeout(resT);
-      const win = sa > sb, tie = sa === sb;
-      const head = tie ? T('A draw! 🤝', 'تعادل! 🤝') : win ? T('You won! 🏆', 'إنت كسبت! 🏆') : T(`${esc(d[them + 'n'])} won this time 💪`, `${esc(d[them + 'n'])} كسب المرة دي 💪`);
-      const why = tie ? T(`You both got ${sa} points.`, `إنتوا الاتنين جبتوا ${sa} نقطة.`) : T(`${sa} points against ${sb}.`, `${sa} نقطة قصاد ${sb}.`);
+      const sa = score, sb = theirScore(), win = sa > sb, tie = sa === sb, late = !P[them].d;
+      const head = tie ? T('A draw! 🤝', 'تعادل! 🤝') : win ? T('You won! 🏆', 'إنت كسبت! 🏆') : T(`${esc(theirName())} won this time 💪`, `${esc(theirName())} كسب المرة دي 💪`);
+      const why = tie ? T(`You both got ${sa} points.`, `إنتوا الاتنين جبتوا ${sa} نقطة.`) : T(`You: ${sa} points · ${esc(theirName())}: ${sb} points.`, `إنت: ${sa} نقطة · ${esc(theirName())}: ${sb} نقطة.`);
       let xpLine = '';
       if (!paid && SI.player()) { paid = true; const x = tie ? 20 : win ? 30 : 15; try { SI.addXP(x); } catch (e) {} xpLine = `<p class="muted">+${x} XP</p>`; }
       ga('duel_end', { won: win ? 1 : 0, tie: tie ? 1 : 0, score: sa });
-      show(`<div class="card res">${vsHtml()}<h2>${head}</h2><p class="muted">${why}</p>${xpLine}</div>
+      show(`<div class="card res">${vsHtml()}<h2>${head}</h2><p class="muted">${why}</p>${late ? `<p class="muted">${T(`${esc(theirName())}'s last points did not arrive.`, `آخر نقط ${esc(theirName())} موصلتش.`)}</p>` : ''}${xpLine}</div>
         <div class="card"><img src="assets/parrot_${win || tie ? 'celebrate' : 'thumbs'}.png" alt="" style="display:block;width:110px;margin:0 auto">
-        ${mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${T('Rematch', 'جولة تانية')}</button>` : `<p class="muted" id="againWait">${T(`If ${esc(d.an)} starts a rematch, you will move to it.`, `لو ${esc(d.an)} بدأ جولة تانية، هتنتقل لها على طول.`)}</p>`}
+        ${mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${T('Rematch', 'جولة تانية')}</button>` : `<p class="muted">${T(`If ${esc(d.an)} starts a rematch, you will move to it.`, `لو ${esc(d.an)} بدأ جولة تانية، هتنتقل لها على طول.`)}</p>`}
         <a class="btn big" href="${SI.player() ? 'chapters.html' : 'index.html'}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Play more on Motafawek', 'العب أكتر في متفوّق')}</a></div>`);
       const ag = $('#again'); if (ag) ag.onclick = async () => { ag.disabled = true;
-        try { const nc = await create(d.ch, d.lang, d.bn); await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
+        try { const nc = await create(d.ch, d.ls, d.lang, d.bn); await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
     }
+    const onChange = () => {
+      if (!d) return;
+      if (phase === 'wait') { if (d.go) countdown(); else waiting(); }
+      else if (phase === 'play') paintScores();
+      else if (phase === 'done') result();
+    };
     fs.onSnapshot(ref(code), s => {
       if (!s.exists()) return fail('This challenge was not found.', 'مش لاقيين التحدي ده.');
       d = s.data(); setLang(d.lang === 'ar');
       if (d.nx && mine === 'b' && phase === 'over') { sessionStorage.setItem('duel_' + d.nx, 'b'); location.hash = 'd=' + d.nx; location.reload(); return; }
-      if (phase === 'wait') { if (d.go) countdown(); else waiting(); }
-      else if (phase === 'play') paintScores();
-      else if (phase === 'done') result();
+      onChange();
     }, () => fail('Lost the connection to the challenge.', 'الاتصال بالتحدي اتقطع.'));
+    fs.onSnapshot(pref(code, them), s => { if (s.exists()) { P[them] = s.data(); onChange(); } }, e => console.warn('duel them', e));
+  }
+
+  /* ---------- 4. the inviter chooses the part of the curriculum ---------- */
+  async function chooser() {
+    const me = SI.player(), g = me.grade, cur = SI.chapter();
+    const units = SI.allChapters().filter(c => !c.examOnly && SI.chGrade(c) === g && SI.chReady(c));
+    const subs = SI.subjects().filter(sb => units.some(c => SI.chSubject(c) === sb.id));
+    if (!subs.length) return fail('Your grade has no units ready yet.', 'صفّك لسه مفيهوش وحدات جاهزة.');
+    let sub = (cur && SI.chGrade(cur) === g && subs.some(x => x.id === SI.chSubject(cur))) ? SI.chSubject(cur) : subs[0].id;
+    let sel = new Set(cur && SI.chSubject(cur) === sub && SI.chReady(cur) ? [cur.id] : []), lessons = null;
+    const langOf = c => SI.contentAr(c) ? 'ar' : 'en';
+    const draw = async () => {
+      setLang(SI.isAr());
+      const list = units.filter(c => SI.chSubject(c) === sub), one = sel.size === 1 ? SI.chapterById([...sel][0]) : null;
+      const ln = one ? ((AR ? one.lessonsAr : one.lessons) || one.lessons || []) : [];
+      if (one && (!lessons || lessons.unit !== one.id)) lessons = { unit: one.id, set: new Set(ln.map((_, k) => k + 1)) };
+      show(`<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('Choose what you want to play on, then send the challenge to your friend.', SI.G('اختار هتلعبوا على إيه، وبعدين ابعت التحدي لصاحبك.', 'اختاري هتلعبوا على إيه، وبعدين ابعتي التحدي لصاحبتك.'))}</p></div>
+        <div class="lbl">${T('1. The subject', '١. المادة')}</div>
+        <div class="pick">${subs.map(x => `<button class="chip" type="button" data-sub="${x.id}" aria-pressed="${x.id === sub}">${x.icon || ''} ${esc(AR ? (x.titleAr || x.title) : x.title)}</button>`).join('')}</div>
+        <div class="lbl">${T('2. The units (one or more)', '٢. الوحدات (واحدة أو أكتر)')}</div>
+        ${list.map(c => `<label class="row"><input type="checkbox" data-u="${c.id}" ${sel.has(c.id) ? 'checked' : ''}><span>${esc(SI.chWord(c))} ${c.n || ''}<small>${esc(SI.chTitle(c))}</small></span></label>`).join('')}
+        ${one && ln.length > 1 ? `<div class="lbl">${T('3. The lessons', '٣. الدروس')}</div>${ln.map((nm, k) => `<label class="row"><input type="checkbox" data-l="${k + 1}" ${lessons.set.has(k + 1) ? 'checked' : ''}><span>${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></span></label>`).join('')}` : ''}
+        <p class="muted" id="cnt"></p>
+        <button class="btn big primary" id="mk" type="button" disabled>⚔️ ${T('Make the challenge', 'اعمل التحدي')}</button></div>`);
+      document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub = b.dataset.sub; sel = new Set(); lessons = null; draw(); });
+      document.querySelectorAll('[data-u]').forEach(b => b.onchange = () => { b.checked ? sel.add(b.dataset.u) : sel.delete(b.dataset.u); lessons = null; draw(); });
+      document.querySelectorAll('[data-l]').forEach(b => b.onchange = () => { b.checked ? lessons.set.add(+b.dataset.l) : lessons.set.delete(+b.dataset.l); draw(); });
+      const ids = [...sel].sort((x, y) => (SI.chapterById(x).n || 0) - (SI.chapterById(y).n || 0)).slice(0, 8);
+      const ls = one && lessons && lessons.set.size < ln.length ? [...lessons.set].sort((x, y) => x - y) : [];
+      const lang = ids.length ? langOf(SI.chapterById(ids[0])) : 'en';
+      const mk = $('#mk'), cnt = $('#cnt');
+      if (!ids.length) { cnt.textContent = T('Choose at least one unit.', 'اختار وحدة واحدة على الأقل.'); return; }
+      if (one && lessons && !lessons.set.size) { cnt.textContent = T('Choose at least one lesson.', 'اختار درس واحد على الأقل.'); return; }
+      cnt.textContent = T('Counting the questions…', 'بنعدّ الأسئلة…');
+      const n = await countFor(ids, ls, lang);
+      if ($('#mk') !== mk) return;   // redrawn meanwhile
+      cnt.textContent = n >= 8 ? T(`${n >= 80 ? '80+' : n} quick questions ready ✓`, `${n >= 80 ? '+80' : n} سؤال سريع جاهز ✓`) : T('Too few quick questions here: add a unit or a lesson.', 'الأسئلة السريعة هنا قليلة: زوّد وحدة أو درس.');
+      mk.disabled = n < 8;
+      mk.onclick = async () => { mk.disabled = true;
+        try { const code = await create(ids.join(','), ls.join(','), lang); history.replaceState(null, '', '#d=' + code); room(code, 'a'); }
+        catch (e) { console.warn(e); fail('Could not start the challenge. Try again in a minute.', 'معرفناش نبدأ التحدي. جرّب تاني كمان دقيقة.'); } };
+    };
+    draw();
   }
 
   /* ---------- start ---------- */
   setTimeout(() => { if (document.getElementById('si-nav')) { $('#back').hidden = true; document.querySelector('.dtop').style.paddingLeft = '108px'; } }, 300);   // the site menu button sits top-left
   setLang(SI.player() ? SI.isAr() : true);
   if (hash.get('d')) return join(hash.get('d').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
-  if (hash.has('new')) {
-    const me = SI.requirePlayer(); if (!me) return;
-    const c = SI.chapter(); if (!c || !SI.chReady(c)) return fail('Open a unit first, then press «Challenge a friend».', 'افتح وحدة الأول، وبعدين دوس «تحدّي صاحبك».');
-    const lang = SI.contentAr(c) ? 'ar' : 'en'; setLang(lang === 'ar' || SI.isAr());
-    try { const code = await create(c.id, lang); history.replaceState(null, '', '#d=' + code); room(code, 'a'); }
-    catch (e) { console.warn(e); fail('Could not start the challenge. Try again in a minute.', 'معرفناش نبدأ التحدي. جرّب تاني كمان دقيقة.'); }
-    return;
-  }
+  if (hash.has('new')) { const me = SI.requirePlayer(); if (!me) return; return chooser(); }
   /* no link: type a code */
   show(`<div class="card"><div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${T('Type the challenge code your friend sent you.', 'اكتب كود التحدي اللي صاحبك بعتهولك.')}</p></div>
     <input class="nm" id="cd" maxlength="6" style="text-transform:uppercase;letter-spacing:4px;direction:ltr;text-align:center" placeholder="ABC123">

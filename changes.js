@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-01', title: 'Challenge a friend v2',
+    items: [
+      { text: 'Fixed: each phone now sees the friend\'s real points (both used to see «you won» against 0)' },
+      { text: 'The inviter chooses the subject, one or more units, and the lessons' },
+      { text: 'New name: «اتحدى صاحبك»' }
+    ] },
   { date: '2026-12-01', title: 'Challenge a friend + share the site',
     items: [
       { text: 'New: «⚔️ تحدّي صاحبك» on every unit map: a 60-second live duel, same questions, both scores on screen, the higher score wins, rematch' },
