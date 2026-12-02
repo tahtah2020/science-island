@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-02', title: 'رابط قناة تليجرام في صفحات الدروس',
+    items: [
+      { text: 'مربع «اشترك في قناة متفوّق على تليجرام» لولي الأمر بعد السؤال الثالث وفي آخر كل صفحة درس، مع قياس الضغطات في GA4 (telegram_click)' }
+    ] },
   { date: '2026-12-01', title: 'Challenge a friend v4: every case',
     items: [
       { text: 'Choose in three taps: my unit, everything so far, or pick units (lessons optional)' },
