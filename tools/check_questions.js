@@ -38,6 +38,7 @@ const TAPS = { litmus: ['lmA', 'lmB', 'lmC'], dishes: ['dsA', 'dsB'], tubes: ['t
   family6: ['mbFather', 'mbMother', 'mbSister', 'mbBrother', 'mbGrandma', 'mbGrandpa'], help4: ['hpTakes', 'hpCooks', 'hpHomework', 'hpStory'],
   jobs5: ['jbFarmer', 'jbDoctor', 'jbTeacher', 'jbBaker', 'jbPilot'], celeb4: ['cbEid', 'cbSham', 'cbMother', 'cbOctober'], sounds5: ['sdExam', 'sdExit', 'sdPhone', 'sdPhoto', 'sdElephant'],
   town6: ['plHouse', 'plLibrary', 'plSuper', 'plPark', 'plStation', 'plMuseum'], landmarks3: ['lmTower', 'lmLibrary', 'lmPyramids'],
+  work8: ['j6Para', 'j6Arch', 'j6Eng', 'j6Mech', 'j6Tailor', 'j6Deliv', 'j6Clean', 'j6Traffic'], rose4: ['r6Peck', 'r6Thorn', 'r6Trash', 'r6Petal'], syl6: ['s6Tailor', 's6Mech', 's6Veh', 's6Arch', 's6Traffic', 's6Officer'],
   day6: ['plSouv', 'plFurn', 'plMusic', 'plMus6', 'plSites', 'plPhotos'], reef3: ['rfCoral', 'rfSnorkel', 'rfLand'], vlg6: ['vgFish', 'vgNet', 'vgHarvest', 'vgLoom', 'vgDye', 'vgWalk'],
   er6: ['erBear', 'erStare', 'erSquare', 'erScared', 'erWear', 'erAir'], school4: ['scBooks', 'scFlag', 'scPack', 'scPlay'], plants4: ['ptFert', 'ptWeeds', 'ptHib', 'ptBasil'],
   care3: ['cpPull', 'cpPlant', 'cpWater'], nile3: ['nlKing', 'nlCroc', 'nlTil'], ei6: ['eiPin', 'eiDesk', 'eiNet', 'eiGift', 'eiShelf', 'eiHill'], rayan4: ['ryFall', 'ryLake', 'rySkel', 'ryDunes'],

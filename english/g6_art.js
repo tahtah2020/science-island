@@ -1,7 +1,7 @@
 /* English · Grade 6 pictures (CH_DIAGRAMS). Nothing is copied from the school book.
    Units 1 "Amazing Places in Egypt" and 2 "Our Nature" (3 Dec 2026): pictures generated with Workers AI (jobs g6e_u1, g6e_u2 on branch images),
    reviewed one by one, saved as english/assets/g6_*.webp (560 px).
-     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2).
+     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2); work8, rose4, syl6 (unit 3).
      photo  (q.pic.src = ['g6_bear', …], one to three pictures side by side for a single question; never a picture that shows the answer in words)
    Every fig honours q.pic.plain (inner markup only, for the game scene) and q.pic.only = [ids] (draws only those tiles).
    Screen-reader names describe the picture, never the word the question asks for. */
@@ -39,7 +39,13 @@
     nlKing: ['g6_kingfisher', 'a blue and orange bird on a branch'], nlCroc: ['g6_crocodile', 'a big animal on a river bank'], nlTil: ['g6_tilapia', 'a fish on a plate'],
     eiPin: ['g6_pin', 'a small green thing with a point'], eiDesk: ['g6_desk', 'a wooden table with drawers'], eiNet: ['g6_bnet', 'a net with a red handle'],
     eiGift: ['g6_gift', 'a box with a ribbon'], eiShelf: ['g6_shelf', 'a board on a wall'], eiHill: ['g6_hill', 'green land under a blue sky'],
-    ryFall: ['g6_waterfall', 'white water falling'], ryLake: ['g6_lake', 'calm blue water in the desert'], rySkel: ['g6_skeleton', 'long old bones in the sand'], ryDunes: ['g6_dunes', 'sand hills and camels']
+    ryFall: ['g6_waterfall', 'white water falling'], ryLake: ['g6_lake', 'calm blue water in the desert'], rySkel: ['g6_skeleton', 'long old bones in the sand'], ryDunes: ['g6_dunes', 'sand hills and camels'],
+    j6Para: ['g6_paramedic', 'two people in an ambulance'], j6Arch: ['g6_architect', 'a woman with a white helmet and rolled papers'], j6Eng: ['g6_wengineer', 'a worker by big water pipes'],
+    j6Mech: ['g6_mechanic', 'hands in a car engine'], j6Tailor: ['g6_tailor', 'a young man with a tape measure'], j6Deliv: ['g6_delivery', 'a man on a motorbike with a box'],
+    j6Clean: ['g6_cleaner', 'a man with a broom in the street'], j6Traffic: ['g6_trafficoff', 'a man in a yellow vest on a road'],
+    r6Peck: ['g6_peck', 'a bird on a branch'], r6Thorn: ['g6_thorns', 'a cactus close up'], r6Trash: ['g6_trash', 'a full rubbish bin'], r6Petal: ['g6_petals', 'a yellow flower'],
+    s6Tailor: ['g6_tailor', 'a young man with a tape measure'], s6Mech: ['g6_mechanic', 'hands in a car engine'], s6Veh: ['g6_car', 'a car on a road'],
+    s6Arch: ['g6_architect', 'a woman with a white helmet and rolled papers'], s6Traffic: ['g6_traffic', 'many cars on a road'], s6Officer: ['g6_officer', 'a policeman with a helmet']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);
@@ -64,6 +70,9 @@
   const care3 = gridFig(['cpPull', 'cpPlant', 'cpWater'], 340, 130, 3, 100, 'Three pictures of a garden');
   const nile3 = gridFig(['nlKing', 'nlCroc', 'nlTil'], 340, 130, 3, 100, 'Three animals of the Nile');
   const ei6 = gridFig(['eiPin', 'eiDesk', 'eiNet', 'eiGift', 'eiShelf', 'eiHill'], 340, 240, 3, 100, 'Six pictures');
+  const work8 = gridFig(['j6Para', 'j6Arch', 'j6Eng', 'j6Mech', 'j6Tailor', 'j6Deliv', 'j6Clean', 'j6Traffic'], 340, 180, 4, 76, 'Eight people at work');
+  const rose4 = gridFig(['r6Peck', 'r6Thorn', 'r6Trash', 'r6Petal'], 340, 240, 2, 106, 'Four pictures');
+  const syl6 = gridFig(['s6Tailor', 's6Mech', 's6Veh', 's6Arch', 's6Traffic', 's6Officer'], 340, 240, 3, 100, 'Six pictures');
   const rayan4 = gridFig(['ryFall', 'ryLake', 'rySkel', 'ryDunes'], 340, 240, 2, 106, 'Four pictures from Fayoum');
 
   function photo(q) {   // one to three pictures side by side for a single question
@@ -72,6 +81,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, work8, rose4, syl6, photo });
   window.E6ART = { PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();
