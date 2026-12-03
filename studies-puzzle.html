@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,follow">
+<title>بازل مصر · متفوّق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<!-- Social Studies Grade 5 · Unit 1 (sg5u1) «مصر موقع متميز وطبيعة متنوعة», lesson 2 «مظاهر سطح مصر» (prototype, 4 Dec 2026).
+     A real jigsaw: the child builds the map of Egypt. The placing IS the concept: each piece is one relief unit of the book
+     (Nile valley + Delta + Fayoum, Western Desert, Eastern Desert, Sinai), then each card is a landform of the book that goes into its unit.
+     6 stages, each a small step harder (owner's rule):
+       1 · 4 pieces (the four units), names on the pieces, dashed outlines on the map
+       2 · 6 pieces (the Nile unit split into Delta, Valley, Fayoum), no outlines (only Egypt's border and the Nile)
+       3 · 3 landform cards (one per desert), the units are named on the map
+       4 · 4 cards · 5 · 5 cards · 6 · 6 cards (the last one is the hardest: Gilf Kebir, Marmarica, Ma'aza, Wadi El Arish, Dakhla, Mount Musa)
+     A card dropped in the right unit flies to its real place and leaves a pin with its name: the map fills up as the child plays.
+     Wrong drop = the unit flashes red, the piece goes back, Reesho gives the hint (never the unit's name). 💡 gives the hint any time.
+     Stars per stage: 0 mistakes 3, 1-2 = 2, more = 1. XP 10 + 5 × stars. Progress SI.chProf('sg5u1').puzzle = { lvl, best, stars[] }.
+     Every landform, its unit and its hint come from studies/questions_sg5u1_ar.js (lesson 2 ideas B2-B13); places on the map are approximate.
+     Map shapes: window.S5ART from studies/g5_art.js (drawn in code, nothing from the book). Test hook window.__pz. -->
+<style>
+:root{--navy:#1f3d57;--ink:#3a5c75;--pri:#23799f;--ok:#2e9e6b;--gold:#f2b134;--coral:#e2603f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Cairo,Nunito,sans-serif;background:linear-gradient(#bfe3f2,#e9f5fa 60%,#f6ecd2);color:var(--navy);min-height:100svh}
+.wrap{max-width:560px;margin:0 auto;padding:10px 12px 24px}
+.top{display:flex;align-items:center;gap:8px;padding-inline-end:104px}
+.top a{text-decoration:none;font-weight:900;color:var(--navy);background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 3px 10px rgba(31,61,87,.15)}
+.top h1{flex:1;margin:0;font-size:20px;white-space:nowrap}
+.pill{background:#fff;border-radius:99px;padding:4px 12px;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(31,61,87,.12)}
+.goal{background:#fff7e0;border:2px solid #f2d38a;border-radius:14px;padding:6px 10px;margin:8px 0 6px;font-weight:800;font-size:15px;text-align:center}
+.say{display:flex;gap:8px;align-items:center;margin:4px 0 6px}
+.say img{width:54px;height:auto;flex:none}
+.bubble{background:#fff;border-radius:16px;padding:8px 12px;font-size:15.5px;font-weight:700;flex:1;min-height:46px;box-shadow:0 3px 10px rgba(31,61,87,.12);line-height:1.5}
+.hintb{border:0;background:#fff3cf;border-radius:14px;font:900 15px Cairo,sans-serif;padding:8px 10px;cursor:pointer;color:var(--navy);box-shadow:0 3px 0 #e0b95a;flex:none}
+#board{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;background:#fffaf0;border-radius:18px;box-shadow:0 8px 24px rgba(31,61,87,.18)}
+.pc{cursor:grab}.pc.drag{cursor:grabbing}
+.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
+.dots i{width:11px;height:11px;border-radius:50%;background:#cfdde6}.dots i.on{background:var(--pri)}.dots i.done{background:var(--ok)}
+.veil{position:fixed;inset:0;background:rgba(20,40,58,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.veil[hidden]{display:none}
+.card{background:#fffaf0;border-radius:22px;padding:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.card img{width:110px}
+.card h2{margin:4px 0 8px;font-size:23px}
+.card ul{text-align:start;padding-inline-start:20px;margin:6px 0 12px;font-weight:700;line-height:1.7}
+.btn{display:block;width:100%;border:0;border-radius:16px;font:900 18px Cairo,sans-serif;padding:12px;margin-top:8px;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 4px 0 #17597a;text-decoration:none}
+.btn.alt{background:#fff;color:var(--navy);border:3px solid #cfe3ee;box-shadow:none}
+.stars{font-size:38px;letter-spacing:4px;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="map.html">‹ رجوع</a><h1>🧩 بازل مصر</h1><span class="pill" id="lvl">١ من ٦</span></div>
+  <div class="goal" id="goal">ركّب خريطة مصر: حط كل قطعة في مكانها</div>
+  <div class="say"><img id="rs" src="assets/parrot_wave.png" alt=""><div class="bubble" id="say" aria-live="polite"></div><button class="hintb" id="hint" type="button">💡 تلميح</button></div>
+  <svg id="board" viewBox="0 0 340 440" role="application" aria-label="خريطة مصر وتحتها قطع البازل"></svg>
+  <div class="dots" id="dots"></div>
+</div>
+<div class="veil" id="intro"><div class="card"><img src="assets/parrot_point.png" alt=""><h2>بازل مصر 🧩</h2>
+  <ul><li>اسحب كل قطعة من تحت وحطّها في مكانها على الخريطة.</li><li>لو القطعة مش في مكانها هترجع، وريشو هيدّيك تلميح.</li><li>بعد ما تركّب مصر، هتحط الجبال والهضاب والواحات في أماكنها.</li><li>كل ما تغلط أقل، تاخد نجوم أكتر.</li></ul>
+  <button class="btn" id="go">يلا نبدأ</button></div></div>
+<div class="veil" id="end" hidden><div class="card"><img id="endImg" src="assets/parrot_celebrate.png" alt=""><h2 id="endT"></h2><div class="stars" id="endS"></div><p id="endP" style="font-weight:800"></p>
+  <button class="btn" id="next">المرحلة اللي بعدها</button><a class="btn alt" href="map.html">ارجع للخريطة</a></div></div>
+<script src="firebase-config.js?v=20261202t094919"></script>
+<script src="chapters.js?v=20261202t094919"></script>
+<script src="common.js?v=20261202t094919"></script>
+<script src="studies/g5_art.js?v=20261202t094919"></script>
+<script>
+(() => {
+'use strict';
+const CH = SI.requireChapter('sg5u1'); if (!CH) return;
+const GAME = 'studies-puzzle';
+const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg', svg = $('#board');
+const A = window.S5ART, { mx, my, poly, line, EGYPT, NILE, DELTA, SINAI, WEST, EAST, UNIT, txt, f1 } = A;
+const G = (b, g) => SI.G(b, g);
+const snd = k => { try { if (!SI.isMuted()) SI.sfx[k](); } catch (e) {} };
+const num = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const CAIRO = [31.25, 30.05], DELTA_R = [[31.25, 30.05], [30.9, 30.6], [30.4, 31.45]], DELTA_D = [[31.25, 30.05], [31.5, 30.7], [31.8, 31.5]];
+const KX = 24.5, LON0 = 24.2, LAT0 = 32.2, MY = 26;
+const toLL = (x, y) => [(x - 8) / KX + LON0, LAT0 - (y - MY) / KX];
+const inPoly = ([x, y], P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const BOARD_H = 300;
+
+/* ---------- the units: shape, name, hint (the hint never says the unit's name) ---------- */
+const nileShape = (parts) => (parts.includes('delta') ? `<path d="${poly(DELTA)}" fill="${UNIT.nile}"/>` : '') +
+  (parts.includes('valley') ? `<path d="${line(NILE.concat([CAIRO]))}" fill="none" stroke="${UNIT.nile}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>` : '') +
+  (parts.includes('fayoum') ? `<ellipse cx="${f1(mx(30.6))}" cy="${f1(my(29.4))}" rx="14" ry="9" fill="${UNIT.nile}"/><path d="${line([[31.0, 29.1], [30.75, 29.35]])}" stroke="${UNIT.nile}" stroke-width="4" stroke-linecap="round"/>` : '');
+const texture = (id) => id === 'west' ? Array.from({ length: 14 }, (_, i) => `<path d="M${f1(30 + (i % 4) * 34 + (i >> 2) * 9)} ${f1(90 + (i >> 2) * 48)}q5 -5 10 0q5 -5 10 0" fill="none" stroke="#d9b866" stroke-width="1.4" stroke-linecap="round"/>`).join('')
+  : id === 'east' ? [[33.3, 27.6], [33.6, 25.5], [34.3, 23.6], [32.6, 24.6]].map(([lo, la]) => `<path d="M${f1(mx(lo) - 8)} ${f1(my(la) + 5)}l8 -11l8 11" fill="#d99a4f" stroke="#b9772c" stroke-width="1.2" stroke-linejoin="round"/>`).join('')
+  : id === 'sinai' ? [[33.9, 28.7], [34.25, 29.2]].map(([lo, la]) => `<path d="M${f1(mx(lo) - 8)} ${f1(my(la) + 5)}l8 -11l8 11" fill="#b37a55" stroke="#8f5c3c" stroke-width="1.2" stroke-linejoin="round"/>`).join('') : '';
+const UNITS = {
+  west: { name: 'الصحراء الغربية', z: 1, body: `<path d="${poly(WEST)}" fill="${UNIT.west}"/>` + texture('west'), clip: true, hint: 'أكبر قطعة، وتقع غرب نهر النيل حتى حدود ليبيا.', lab: [27.4, 26.8] },
+  east: { name: 'الصحراء الشرقية', z: 2, body: `<path d="${poly(EAST)}" fill="${UNIT.east}"/>` + texture('east'), clip: true, hint: 'بين نهر النيل والبحر الأحمر.', lab: [33.0, 25.0] },
+  sinai: { name: 'شبه جزيرة سيناء', z: 3, body: `<path d="${poly(SINAI)}" fill="${UNIT.sinai}"/>` + texture('sinai'), clip: true, hint: 'المثلث اللي شرق قناة السويس.', lab: [33.75, 29.9] },
+  nile: { name: 'وادي النيل والدلتا ومنخفض الفيوم', short: 'وادي النيل والدلتا والفيوم', z: 4, body: nileShape(['delta', 'valley', 'fayoum']), clip: true, hint: 'الشريط الأخضر على جانبي النهر، والمثلث الأخضر في الشمال.' },
+  delta: { name: 'دلتا النيل', z: 4, body: nileShape(['delta']), clip: true, hint: 'المثلث الأخضر في الشمال، حيث يتفرع النهر إلى فرعين.' },
+  valley: { name: 'وادي النيل', z: 4, body: nileShape(['valley']), clip: true, hint: 'شريط ضيق على جانبي نهر النيل من الجنوب حتى القاهرة.' },
+  fayoum: { name: 'منخفض الفيوم', z: 5, body: nileShape(['fayoum']), clip: false, hint: 'بقعة خضراء صغيرة غرب النهر، جنوب القاهرة.' }
+};
+/* ---------- landform cards (lesson 2 of the book): unit, place [lon, lat], kind, hint ---------- */
+const F = {
+  siwa: ['منخفض سيوة', 'west', [25.6, 29.2], 'oasis', 'منخفض فيه مياه جوفية ونخيل، قريب من حدود ليبيا.'],
+  redmt: ['جبال البحر الأحمر', 'east', [33.7, 26.0], 'mount', 'اسمها بيقولك هي جنب أنهي بحر.'],
+  katrin: ['جبل سانت كاترين', 'sinai', [33.95, 28.6], 'mount', 'جبل وعر في جنوب المثلث اللي شرق قناة السويس.'],
+  uwein: ['جبل العوينات', 'west', [25.35, 22.35], 'mount', 'جبل في أقصى الجنوب الغربي لمصر.'],
+  shayeb: ['جبل شايب البنات', 'east', [33.3, 27.05], 'mount', 'أعلى قمة في الجبال اللي جنب البحر الأحمر.'],
+  tih: ['هضبة التيه', 'sinai', [33.8, 29.75], 'plateau', 'هضبة في وسط المثلث اللي شرق قناة السويس.'],
+  kharga: ['منخفض الخارجة', 'west', [30.5, 25.4], 'oasis', 'منخفض فيه مياه جوفية وزراعة، غرب نهر النيل في الجنوب.'],
+  qattara: ['منخفض القطارة', 'west', [27.6, 29.7], 'bowl', 'أكبر منخفض في مصر وقليل السكان، في الشمال الغربي.'],
+  ababda: ['هضبة العبابدة', 'east', [33.6, 23.4], 'plateau', 'هضبة في الجنوب، بين النيل والبحر الأحمر.'],
+  halal: ['جبل الحلال', 'sinai', [33.95, 30.55], 'mount', 'جبل في شمال المثلث اللي شرق قناة السويس.'],
+  sand: ['بحر الرمال العظيم', 'west', [25.7, 26.4], 'dunes', 'كثبان رملية كبيرة قرب حدود ليبيا.'],
+  qena: ['وادي قنا', 'east', [32.9, 26.75], 'wadi', 'وادٍ جاف اسمه اسم مدينة على النيل في الصعيد، وبيمتد ناحية الشرق.'],
+  gilf: ['هضبة الجلف الكبير', 'west', [25.9, 23.4], 'plateau', 'هضبة كبيرة في الجنوب، غرب نهر النيل.'],
+  marm: ['هضبة مارمريكا', 'west', [25.9, 31.0], 'plateau', 'هضبة في الشمال الغربي، قرب البحر المتوسط.'],
+  maaza: ['هضبة المعازة', 'east', [32.05, 28.6], 'plateau', 'هضبة في الشمال، بين النيل والبحر الأحمر.'],
+  arish: ['وادي العريش', 'sinai', [33.75, 30.6], 'wadi', 'وادٍ جاف اسمه اسم مدينة على البحر المتوسط.'],
+  dakhla: ['منخفض الداخلة', 'west', [29.0, 25.6], 'oasis', 'منخفض فيه مياه جوفية وزراعة، في الجنوب بعيد عن النهر.'],
+  musa: ['جبل موسى', 'sinai', [34.15, 28.4], 'mount', 'جبل وعر يحمل اسم نبي، في الجنوب.']
+};
+const STAGES = [
+  { kind: 'pieces', items: ['west', 'east', 'sinai', 'nile'], ghost: true, goal: 'ركّب خريطة مصر من وحداتها الأربع', say: G('اسحب كل قطعة لمكانها. الخطوط المتقطعة هتساعدك!', 'اسحبي كل قطعة لمكانها. الخطوط المتقطعة هتساعدك!') },
+  { kind: 'pieces', items: ['west', 'east', 'sinai', 'delta', 'valley', 'fayoum'], ghost: false, goal: 'ركّب مصر تاني، المرة دي من غير خطوط مساعدة', say: G('دلوقتي وحدة النيل اتقسمت تلات قطع، ومفيش خطوط. ركّز في شكل كل قطعة!', 'دلوقتي وحدة النيل اتقسمت تلات قطع، ومفيش خطوط. ركّزي في شكل كل قطعة!') },
+  { kind: 'cards', items: ['siwa', 'redmt', 'katrin'], goal: 'حط كل مظهر في الوحدة اللي هو فيها', say: G('مصر اتركّبت! دلوقتي اسحب كل بطاقة للوحدة اللي فيها المظهر ده.', 'مصر اتركّبت! دلوقتي اسحبي كل بطاقة للوحدة اللي فيها المظهر ده.') },
+  { kind: 'cards', items: ['uwein', 'shayeb', 'tih', 'kharga'], goal: 'حط كل مظهر في الوحدة اللي هو فيها', say: 'أربع بطاقات المرة دي. كل واحدة هتروح لمكانها الحقيقي على الخريطة.' },
+  { kind: 'cards', items: ['qattara', 'ababda', 'halal', 'sand', 'qena'], goal: 'حط كل مظهر في الوحدة اللي هو فيها', say: 'خمس بطاقات! فيها منخفض ووادي جاف كمان.' },
+  { kind: 'cards', items: ['gilf', 'marm', 'maaza', 'arish', 'dakhla', 'musa'], goal: 'التحدي الأخير: ست بطاقات', say: G('آخر مرحلة وأصعبها. خد وقتك، والتلميح موجود لو احتجته.', 'آخر مرحلة وأصعبها. خدي وقتك، والتلميح موجود لو احتجتيه.') }
+];
+
+/* ---------- state and progress ---------- */
+const saved = SI.chProf(CH.id).puzzle || {};
+const S = { lvl: Math.min(STAGES.length - 1, saved.lvl || 0), miss: 0, total: 0, t0: Date.now(), last: null, busy: false, placed: [], pins: [] };
+const say = (t, img) => { $('#say').textContent = t; if (img) $('#rs').src = 'assets/parrot_' + img + '.png'; };
+const el = (tag, attrs, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+
+/* ---------- drawing ---------- */
+function boardBase(st) {
+  const rows = st.items.length > 3 ? 2 : 1, H = BOARD_H + 14 + rows * (st.kind === 'cards' ? 50 : 62);
+  svg.setAttribute('viewBox', '0 0 340 ' + H);
+  let s = `<defs><clipPath id="egClip"><path d="${poly(EGYPT)}"/></clipPath><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".3"/></filter>
+    <pattern id="empty" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbf6ea"/><circle cx="4" cy="4" r=".9" fill="#d8ccb0"/></pattern></defs>`;
+  s += `<rect x="8" y="${MY - 6}" width="324" height="262" rx="8" fill="#cfeaf8" stroke="#3a5c75" stroke-width="2"/>`;
+  s += `<path d="M8 ${MY + 18}L${f1(mx(25.0))} ${f1(my(31.6))}L${f1(mx(25.0))} ${f1(my(22))}L8 ${f1(my(22))}Z" fill="#efe4c9"/><path d="M8 ${f1(my(22))}H${f1(mx(36.9))}L332 ${f1(my(22))}V${MY + 256}H8Z" fill="#efe4c9"/>`;
+  s += `<path d="${poly(EGYPT)}" fill="url(#empty)"/><g id="placed" clip-path="url(#egClip)"></g><g id="nofill"></g>`;
+  if (st.kind === 'pieces' && st.ghost) st.items.forEach(id => { s += `<g clip-path="url(#egClip)" opacity=".55">${UNITS[id].body.replace(/fill="[^"]*"/g, 'fill="none"').replace(/stroke="[^"]*"/g, '').replace(/<path /g, '<path stroke="#8a6a3a" stroke-width="1.3" stroke-dasharray="4 3" ').replace(/<ellipse /g, '<ellipse stroke="#8a6a3a" stroke-width="1.3" stroke-dasharray="3 3" ')}</g>`; });
+  s += `<path d="${line(NILE)}" fill="none" stroke="#2f8fd0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${line(DELTA_R)}M${f1(mx(DELTA_D[0][0]))} ${f1(my(DELTA_D[0][1]))}${DELTA_D.slice(1).map(([lo, la]) => 'L' + f1(mx(lo)) + ' ' + f1(my(la))).join('')}" fill="none" stroke="#2f8fd0" stroke-width="2" stroke-linecap="round"/>`;
+  s += `<path d="${poly(EGYPT)}" fill="none" stroke="#8a6a3a" stroke-width="1.8" stroke-linejoin="round"/>`;
+  s += `<g id="flash"></g><g id="labels"></g><g id="pins"></g>`;
+  s += txt(mx(28.8), my(31.9) - 3, 'البحر المتوسط', { fs: 10, fill: '#2f6f9f' }) + txt(mx(36.3), my(25.2), 'البحر الأحمر', { fs: 10, fill: '#2f6f9f', rot: 62 });
+  s += txt(mx(24.6), my(26.5), 'ليبيا', { fs: 10, fill: '#8a6a3a' }) + txt(mx(30), my(22.0) + 14, 'السودان', { fs: 10, fill: '#8a6a3a' });
+  s += `<rect x="4" y="${BOARD_H + 4}" width="332" height="${H - BOARD_H - 8}" rx="14" fill="#eaf4f9" stroke="#cfe3ee" stroke-width="2"/><g id="tlabs"></g><g id="tray"></g>`;
+  svg.innerHTML = s;
+}
+const placedLayer = () => $('#placed');
+function addPlaced(id) {
+  const u = UNITS[id], g = el('g', { 'data-z': u.z, 'data-u': id }, u.body);
+  const host = u.clip ? placedLayer() : $('#nofill'), after = [...host.children].find(c => +c.dataset.z > u.z);
+  host.insertBefore(g, after || null);
+}
+function fullMap() { ['west', 'east', 'sinai', 'nile'].forEach(addPlaced); }
+function unitLabels() {
+  let s = '';
+  ['west', 'east', 'sinai'].forEach(id => { const [lo, la] = UNITS[id].lab; s += txt(mx(lo), my(la), UNITS[id].name, { fs: id === 'sinai' ? 8.5 : 10.5, w: 900, fill: '#6b4a22', halo: true }); });
+  s += txt(mx(30.3), my(28.2) - 2, 'وادي النيل', { fs: 8.5, w: 900, fill: '#2f6a2a', halo: true, rot: -62 });
+  $('#labels').innerHTML = s;
+}
+
+/* ---------- pieces and cards in the tray ---------- */
+const ICON = {
+  mount: '<path d="M-12 7L-4 -6L1 1L5 -4L12 7Z" fill="#b9772c" stroke="#7a4a18" stroke-width="1.2" stroke-linejoin="round"/><path d="M-4 -6L-1.5 -2L-6 -1.5Z" fill="#fff"/>',
+  plateau: '<path d="M-12 7L-8 -4H8L12 7Z" fill="#d99a4f" stroke="#8f5c3c" stroke-width="1.2" stroke-linejoin="round"/><path d="M-8 -4H8" stroke="#7a4a18" stroke-width="1.6"/>',
+  dunes: '<path d="M-13 7Q-7 -6 -1 7Z" fill="#f1cf6a" stroke="#c9a23a" stroke-width="1.1"/><path d="M-3 7Q4 -3 12 7Z" fill="#f6dc86" stroke="#c9a23a" stroke-width="1.1"/>',
+  bowl: '<path d="M-13 -3Q0 16 13 -3" fill="#e9d7a8" stroke="#8f5c3c" stroke-width="1.4"/><path d="M-13 -3H-17M13 -3H17" stroke="#8f5c3c" stroke-width="1.4"/>',
+  oasis: '<path d="M-12 7Q0 0 12 7Z" fill="#7fc9e8"/><path d="M0 7V-5" stroke="#8a5a2b" stroke-width="2"/><path d="M0 -5Q-7 -9 -10 -3M0 -5Q7 -9 10 -3M0 -5Q-3 -11 -7 -10M0 -5Q3 -11 7 -10" fill="none" stroke="#3a9a4a" stroke-width="2.2" stroke-linecap="round"/>',
+  wadi: '<path d="M-12 -6Q-2 -4 -4 1T12 7" fill="none" stroke="#c9a77a" stroke-width="5" stroke-linecap="round"/><path d="M-12 -6Q-2 -4 -4 1T12 7" fill="none" stroke="#8f6c45" stroke-width="1" stroke-dasharray="2 2"/>'
+};
+function slotXY(i, n, kind) {
+  const rh = kind === 'cards' ? 50 : 62, top = BOARD_H + 8 + (kind === 'cards' ? 25 : 26);
+  if (n <= 3) return [338 - (i + 0.5) * (332 / n), top];
+  const per = Math.ceil(n / 2), row = i < per ? 0 : 1, col = row ? i - per : i, cnt = row ? n - per : per;
+  return [338 - (col + 0.5) * (332 / cnt), top + row * rh];
+}
+function makePiece(id, i, n) {
+  const u = UNITS[id], g = el('g', { class: 'pc', 'data-id': id, role: 'button', tabindex: 0, 'aria-label': 'قطعة: ' + u.name });
+  const inner = el('g', u.clip ? { 'clip-path': 'url(#egClip)' } : {}, u.body);
+  const shape = el('g', { filter: 'url(#sh)' }); shape.appendChild(inner); g.appendChild(shape);
+  $('#tray').appendChild(g);
+  const b = inner.getBBox(), c = [b.x + b.width / 2, b.y + b.height / 2];
+  const k = Math.min(1, 40 / b.height, 70 / b.width), home = slotXY(i, n, 'pieces');
+  const lab = el('g', { class: 'plab' }, txt(home[0], home[1] + 33, u.short || u.name, { fs: n > 4 ? 10 : 10.5, w: 900, fill: '#1f3d57' }));
+  $('#tlabs').appendChild(lab);
+  const it = { id, g, lab, c, b, k, home, tol: Math.max(16, Math.min(30, Math.min(b.width, b.height) * 0.5)), kind: 'piece' };
+  setPos(it, it.home[0], it.home[1], k); return it;
+}
+function makeCard(id, i, n) {
+  const [name, , , kind] = F[id], g = el('g', { class: 'pc', 'data-id': id, role: 'button', tabindex: 0, 'aria-label': 'بطاقة: ' + name });
+  const w = 106, fs = name.length > 13 ? 9.5 : name.length > 11 ? 10.2 : 11.2;
+  g.innerHTML = `<g filter="url(#sh)"><rect x="${-w / 2}" y="-20" width="${w}" height="40" rx="12" fill="#fff" stroke="#23799f" stroke-width="2"/></g><g transform="translate(${w / 2 - 16} 0)">${ICON[kind]}</g>` + txt(-13, 4.5, name, { fs, w: 900 });
+  $('#tray').appendChild(g);
+  const it = { id, g, c: [0, 0], k: 1, home: slotXY(i, n, 'cards'), tol: 0, kind: 'card' };
+  setPos(it, it.home[0], it.home[1], it.k); return it;
+}
+/* the piece's centre goes to (x, y) at scale k */
+function setPos(it, x, y, k) { it.x = x; it.y = y; it.kk = k; it.g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${k}) translate(${f1(-it.c[0])} ${f1(-it.c[1])})`); }
+function tween(it, x, y, k, ms = 220) {
+  return new Promise(res => { const x0 = it.x, y0 = it.y, k0 = it.kk, t0 = performance.now();
+    const step = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); setPos(it, x0 + (x - x0) * e, y0 + (y - y0) * e, k0 + (k - k0) * e); if (p < 1) requestAnimationFrame(step); else res(); };
+    requestAnimationFrame(step); });
+}
+
+/* ---------- dragging ---------- */
+let items = [], drag = null;
+const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+svg.addEventListener('pointerdown', e => {
+  const g = e.target.closest('.pc'); if (!g || S.busy) return;
+  const it = items.find(x => x.g === g && !x.done); if (!it) return;
+  e.preventDefault(); svg.setPointerCapture(e.pointerId);
+  const p = pt(e); drag = { it, dx: 0, dy: it.kind === 'card' ? -26 : -18 };
+  S.last = it; g.classList.add('drag'); $('#tray').appendChild(g);
+  if (it.lab) it.lab.style.display = 'none';
+  tween(it, p.x + drag.dx, p.y + drag.dy, it.kind === 'card' ? 0.9 : 1, 120);
+});
+svg.addEventListener('pointermove', e => { if (!drag) return; const p = pt(e); setPos(drag.it, p.x + drag.dx, p.y + drag.dy, drag.it.kind === 'card' ? 0.9 : 1); });
+const endDrag = async e => {
+  if (!drag) return; const it = drag.it; drag = null; it.g.classList.remove('drag');
+  const p = it.kind === 'card' ? { x: it.x, y: it.y + 14 } : { x: it.x, y: it.y };
+  if (p.y > BOARD_H - 4) return back(it);
+  if (it.kind === 'piece') {
+    if (Math.hypot(it.x - it.c[0], it.y - it.c[1]) <= it.tol) return snapPiece(it);
+    return wrong(it, unitAt(p.x, p.y));
+  }
+  const u = unitAt(p.x, p.y);
+  if (u === F[it.id][1]) return snapCard(it);
+  return wrong(it, u);
+};
+svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+function back(it) { if (it.lab) it.lab.style.display = ''; return tween(it, it.home[0], it.home[1], it.k, 260); }
+/* which unit is under a point of the board */
+function unitAt(x, y) {
+  const ll = toLL(x, y); if (!inPoly(ll, EGYPT)) return '';
+  const dN = Math.min(...NILE.concat([CAIRO]).slice(1).map((q, i) => { const a = NILE.concat([CAIRO])[i], b = q, vx = b[0] - a[0], vy = b[1] - a[1], t = Math.max(0, Math.min(1, ((ll[0] - a[0]) * vx + (ll[1] - a[1]) * vy) / (vx * vx + vy * vy))); return Math.hypot(ll[0] - a[0] - t * vx, ll[1] - a[1] - t * vy); }));
+  if (inPoly(ll, DELTA) || dN < 0.22 || Math.hypot(ll[0] - 30.6, ll[1] - 29.4) < 0.45) return 'nile';
+  if (inPoly(ll, SINAI)) return 'sinai'; if (inPoly(ll, EAST)) return 'east'; if (inPoly(ll, WEST)) return 'west'; return '';
+}
+
+/* ---------- right and wrong ---------- */
+const PRAISE = [G('برافو! مكانها مظبوط.', 'برافو! مكانها مظبوط.'), 'تمام كده! 👏', 'أيوه! بالظبط.', G('شاطر!', 'شاطرة!')];
+async function snapPiece(it) {
+  S.busy = true; await tween(it, it.c[0], it.c[1], 1, 160);
+  it.done = true; it.g.remove(); if (it.lab) it.lab.remove(); addPlaced(it.id); snd('ok');
+  say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' ده ' + UNITS[it.id].name + '.', 'thumbs');
+  S.busy = false; S.last = null; check();
+}
+async function snapCard(it) {
+  S.busy = true; const [name, , ll] = F[it.id];
+  await tween(it, mx(ll[0]), my(ll[1]), 0.3, 300); it.done = true; it.g.remove();
+  $('#pins').insertAdjacentHTML('beforeend', `<g><circle cx="${f1(mx(ll[0]))}" cy="${f1(my(ll[1]))}" r="4.2" fill="#e2603f" stroke="#fff" stroke-width="1.6"/>${txt(mx(ll[0]), my(ll[1]) - 7, name, { fs: 9, w: 900, halo: true })}</g>`);
+  snd('ok'); say(PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' ' + name + ' في ' + UNITS[F[it.id][1]].name + '.', 'thumbs');
+  S.busy = false; S.last = null; check();
+}
+async function wrong(it, u) {
+  S.busy = true; S.miss++; S.total++; snd('bad');
+  SI.ga('game_mistake', { game: GAME, chapter: CH.id, stage: S.lvl + 1, step: it.id });
+  if (u && (it.kind === 'card' || STAGES[S.lvl].items.length <= 4)) {
+    const body = (UNITS[u] || UNITS.nile).body.replace(/fill="[^"]*"/g, 'fill="#e2603f"').replace(/stroke="#[0-9a-f]{6}"/gi, 'stroke="#e2603f"');
+    $('#flash').innerHTML = `<g clip-path="url(#egClip)" opacity=".45">${body}</g>`; setTimeout(() => { $('#flash').innerHTML = ''; }, 700);
+  }
+  const hint = it.kind === 'card' ? F[it.id][4] : UNITS[it.id].hint;
+  say((u && it.kind === 'card' ? 'مش هنا. ' : 'لسه مش مكانها. ') + 'تلميح: ' + hint, 'think');
+  await back(it); S.busy = false;
+}
+$('#hint').onclick = () => {
+  const it = S.last && !S.last.done ? S.last : items.find(x => !x.done); if (!it) return;
+  say('💡 ' + (it.kind === 'card' ? F[it.id][0] + ': ' + F[it.id][4] : UNITS[it.id].name + ': ' + UNITS[it.id].hint), 'think');
+  SI.ga('game_hint', { game: GAME, chapter: CH.id, stage: S.lvl + 1 });
+};
+
+/* ---------- stages ---------- */
+function dots() { $('#dots').innerHTML = STAGES.map((_, i) => `<i class="${i < S.lvl ? 'done' : i === S.lvl ? 'on' : ''}"></i>`).join(''); }
+function startStage() {
+  const st = STAGES[S.lvl]; S.miss = 0; S.last = null; items = [];
+  boardBase(st); dots();
+  $('#lvl').textContent = num(S.lvl + 1) + ' من ' + num(STAGES.length);
+  history.replaceState(null, '', '#stage' + (S.lvl + 1));   /* the stage is in the address: a reload resumes it, and each stage counts as its own activity for points */ $('#goal').textContent = st.goal; say(st.say, 'point');
+  if (st.kind === 'cards') { fullMap(); unitLabels(); STAGES.slice(2, S.lvl).forEach(s => s.items.forEach(id => { const [name, , ll] = F[id]; $('#pins').insertAdjacentHTML('beforeend', `<g opacity=".75"><circle cx="${f1(mx(ll[0]))}" cy="${f1(my(ll[1]))}" r="3.4" fill="#8a6a3a" stroke="#fff" stroke-width="1.2"/></g>`); })); }
+  const order = st.items.slice().sort(() => Math.random() - 0.5);
+  items = order.map((id, i) => st.kind === 'pieces' ? makePiece(id, i, order.length) : makeCard(id, i, order.length));
+  window.__pz.items = items;
+}
+function check() {
+  if (items.some(x => !x.done)) return;
+  const stars = S.miss === 0 ? 3 : S.miss <= 2 ? 2 : 1, xp = 10 + 5 * stars;
+  SI.updateChProf(c => { const p = c.puzzle = c.puzzle || { lvl: 0, best: 0, stars: [] }; p.stars[S.lvl] = Math.max(p.stars[S.lvl] || 0, stars); p.best = Math.max(p.best || 0, S.lvl + 1); p.lvl = Math.min(STAGES.length - 1, Math.max(p.lvl || 0, S.lvl + 1)); });
+  const r = SI.addXP(xp, 0, { k: 'game', p: GAME, ch: CH.id }) || {};
+  const last = S.lvl === STAGES.length - 1; snd(last ? 'win' : 'level');
+  SI.ga(last ? 'game_complete' : 'game_stage', { game: GAME, chapter: CH.id, stage: S.lvl + 1, score: xp, mistakes: S.miss, seconds: Math.round((Date.now() - S.t0) / 1000) });
+  setTimeout(() => {
+    $('#endT').textContent = last ? G('ركّبت مصر كلها! 🎉', 'ركّبتي مصر كلها! 🎉') : 'المرحلة ' + num(S.lvl + 1) + ' خلصت!';
+    $('#endS').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+    $('#endP').textContent = (S.miss ? 'غلطت ' + num(S.miss) + (S.miss === 1 ? ' مرة' : S.miss === 2 ? '' : ' مرات') : 'من غير ولا غلطة!') + ' · +' + num(r.gained || xp) + ' نقطة';
+    if (S.miss === 2) $('#endP').textContent = 'غلطت مرتين · +' + num(r.gained || xp) + ' نقطة';
+    $('#next').hidden = last; $('#endImg').src = 'assets/parrot_' + (stars === 3 ? 'celebrate' : 'thumbs') + '.png';
+    $('#end').hidden = false;
+  }, 650);
+}
+$('#next').onclick = () => { $('#end').hidden = true; S.lvl = Math.min(STAGES.length - 1, S.lvl + 1); startStage(); };
+$('#go').onclick = () => { $('#intro').hidden = true; S.t0 = Date.now(); SI.ga('game_start', { game: GAME, chapter: CH.id }); };
+const m = location.hash.match(/stage(\d)/); if (m) S.lvl = Math.min(STAGES.length - 1, +m[1] - 1);
+window.__pz = { S, STAGES, UNITS, F, unitAt, startStage, toXY: ll => [mx(ll[0]), my(ll[1])], snap: it => it.kind === 'piece' ? snapPiece(it) : snapCard(it), items: [] };
+startStage();
+})();
+</script>
+</body>
+</html>
