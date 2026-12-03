@@ -153,3 +153,11 @@ build('eg3u5', badge3(120, 880, 1.4, 'g3_mk_done') + badge3(1010, 250, 1.4, 'g3_
 const DREAM3 = { blobs: ['#fbf3d6', '#fbe7d0', '#e8f6e2', '#e1effb'], land: [[0, '#fbf3d6'], [.5, '#e3efc4'], [1, '#fbe7d0']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fbd9b0', '#fdf3dc', '#e4f1c8'], hill: ['#bfe3a0', '#a9d68a', '#f6c98f'] };
 build('eg3u6', badge3(120, 880, 1.4, 'g3_gl_success') + badge3(1010, 250, 1.4, 'g3_sm_goal') + badge3(190, 330, 1.4, 'g3_gl_goal') + badge3(640, 1150, 1.3, 'g3_cl_string', '#fbe9ee') + badge3(1060, 640, 1.4, 'g3_mb_ride') + badge3(150, 600, 1.2, 'g3_gl_reach'),
   `${badge3(300, 760, 1.9, 'g3_ya_finish')}${badge3(760, 770, 1.7, 'g3_tm_marks')}${badge3(1180, 770, 1.8, 'g3_la_spray')}`, DREAM3);
+
+/* ---------- grade 6 (generated pictures, 3 Dec 2026; embedded like grade 3) ---------- */
+const EGY6 = { blobs: ['#fde3ec', '#fbeccf', '#d8efd0', '#dbeefb'], land: [[0, '#fde3ec'], [.5, '#f3ead0'], [1, '#dbeefb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fbe0ea', '#fdf3dc', '#d8ecfa'], hill: ['#e9cf9a', '#d9b977', '#f3b9cf'] };
+build('eg6u1', badge3(120, 880, 1.4, 'g6_sites') + badge3(1010, 250, 1.4, 'g6_coral') + badge3(190, 330, 1.4, 'g6_souvenirs') + badge3(640, 1150, 1.3, 'g6_fishermen') + badge3(1060, 640, 1.4, 'g6_flag') + badge3(150, 600, 1.2, 'g6_cotton'),
+  `${badge3(300, 760, 1.9, 'g6_snorkel')}${badge3(760, 770, 1.7, 'g6_museum')}${badge3(1180, 770, 1.8, 'g6_loom')}`, EGY6);
+const NAT6 = { blobs: ['#e2f4dc', '#fbf3d6', '#d8ecfa', '#efe3fb'], land: [[0, '#e2f4dc'], [.5, '#e8f1d8'], [1, '#d8ecfa']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#dcefd6', '#fdf3dc', '#d8ecfa'], hill: ['#a9d68a', '#8fc874', '#b9d3f0'] };
+build('eg6u2', badge3(120, 880, 1.4, 'g6_grandpa') + badge3(1010, 250, 1.4, 'g6_waterfall') + badge3(190, 330, 1.4, 'g6_basil') + badge3(640, 1150, 1.3, 'g6_crocodile') + badge3(1060, 640, 1.4, 'g6_aswan') + badge3(150, 600, 1.2, 'g6_kingfisher'),
+  `${badge3(300, 760, 1.9, 'g6_felucca')}${badge3(760, 770, 1.7, 'g6_hibiscus')}${badge3(1180, 770, 1.8, 'g6_skeleton')}`, NAT6);

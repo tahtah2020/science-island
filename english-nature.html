@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature Ranger · Unit 2 · Our Nature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261203t135639">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Nature Ranger!</noscript>
+<script src="firebase-config.js?v=20261203t135639"></script>
+<script src="chapters.js?v=20261203t135639"></script>
+<script src="common.js?v=20261203t135639"></script>
+<script src="english/g6_art.js?v=20261203t135639"></script>
+<script src="game_kit.js?v=20261203t135639"></script>
+<script>
+(() => {
+'use strict';
+/* Nature Ranger · the game of English Grade 6, Unit 2 "Our Nature" (ministry book "English Primary 6", term 1, pp 20-35).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/g6_*.webp, 3 Dec 2026). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the plants (p 21).
+   Stage 2 (Missions): 1 Grandpa’s garden (lesson 1, pp 21-22) · 2 the weather in three cities (lesson 2, p 24) · 3 the present continuous (p 26)
+                       4 the Nile (lesson 3, p 28) · 5 the trip to Wadi El Rayan (lesson 4, p 31).  ?m=N opens mission N.
+   Stage 3 (Speed Round): /e/ or /ɪ/? (p 30). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = E6ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+const g = G4Game({ ch: 'eg6u2', logo: '🌿', title: ['Nature Ranger', 'حارس الطبيعة'], sub: ['Unit 2 · Our Nature', 'الوحدة 2 · طبيعتنا'],
+  bg: 'english/assets/bg_eg6u2.svg', bgc: '#e2f4dc', label: ['Plants, the weather, the Nile, Wadi El Rayan and the present continuous', 'النباتات والطقس والنيل ووادي الريان والمضارع المستمر'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'g6_grandpa' });
+  g.say(T('Welcome, Nature Ranger! Grandpa’s garden is full of plants and herbs.', 'أهلًا يا حارس الطبيعة! جنينة جدو مليانة نباتات وأعشاب.'), 'wave');
+  await g.next();
+  await tapIt('plants4', 'ptWeeds', 'Tap: <b>weeds</b>.', 'اضغط على: weeds (حشائش ضارة).', 'A wild plant in a crack.', 'نبات بري في شق.', 'weeds');
+  await tapIt('plants4', 'ptHib', 'Tap: <b>hibiscus</b>.', 'اضغط على: hibiscus (كركديه).', 'Dark red dry flowers.', 'ورد أحمر غامق ناشف.', 'hibiscus');
+  await tapIt('plants4', 'ptBasil', 'Tap: <b>basil</b>.', 'اضغط على: basil (ريحان).', 'A green herb in a pot.', 'عشب أخضر في أصيص.', 'basil');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Grandpa's garden, pp 21-22
+  set('photo', { img: 'g6_grandpa' });
+  g.say(T('Mission 1: help Grandpa care for the plants in his garden.', 'المهمة ١: ساعد جدو يهتم بالنباتات في جنينته.'), 'point'); await g.next();
+  await tapIt('care3', 'cpPull', 'Tap: <b>pull out</b> the weeds.', 'اضغط على: pull out (اقلع) الحشائش.', 'A hand takes the roots out.', 'إيد بتطلّع الجذور.', 'pull out');
+  await tapIt('care3', 'cpWater', 'Tap: <b>water</b> the plants.', 'اضغط على: water (اسقِ) النباتات.', 'Look for a hose.', 'دوّر على الخرطوم.', 'water');
+  await gaps([['g6_grandpa', ['We help my grandpa ___', 'for the plants in his garden.'], ['care', 'grow', 'pull'], 'care', 'to ___ for = to look after.', 'care for = يهتم بـ.'],
+    ['g6_olives', ['Since ancient times, people', 'used olives to make ___.'], ['oil', 'herbs', 'water'], 'oil', 'Look at the golden bottle.', 'بص على الإزازة الدهبي.'],
+    ['g6_guava', ['Farmers ___ fruits', 'like guavas and figs.'], ['grow', 'water', 'oil'], 'grow', 'Farmers + verb (no -s).', 'Farmers + فعل من غير s.']]);
+}
+async function mission2() {   // weather, p 24
+  set('photo', { img: 'g6_alex' });
+  g.say(T('Mission 2: Youssef writes to John about the weather in Egypt today.', 'المهمة ٢: يوسف بيكتب لجون عن الطقس في مصر النهارده.'), 'point'); await g.next();
+  await gaps([['g6_alex', ['In Alexandria, it’s ___', 'and rainy.'], ['windy', 'sunny', 'hot'], 'windy', 'Look at the waves and the clouds.', 'بص على الموج والسحاب.'],
+    ['g6_cairo', ['In Cairo, the weather', 'is warm and ___.'], ['sunny', 'rainy', 'windy'], 'sunny', 'Children are playing in the parks.', 'العيال بيلعبوا في الجناين.'],
+    ['g6_aswan', ['In Aswan, people sit in the ___', 'to protect themselves from the sun.'], ['shade', 'street', 'rain'], 'shade', 'A cool place out of the sun.', 'مكان ضل بعيد عن الشمس.'],
+    ['g6_wet', ['The streets are ___ because', 'it is raining heavily.'], ['wet', 'dry', 'dusty'], 'wet', 'Rain makes things …', 'المطر بيخلّي الحاجات …']]);
+}
+async function mission3() {   // present continuous, p 26
+  set('photo', { img: 'g6_tennis' });
+  g.say(T('Mission 3: what is happening now? Use am, is or are + verb-ing.', 'المهمة ٣: إيه اللي بيحصل دلوقتي؟ استخدم am أو is أو are + الفعل بـ ing.'), 'point'); await g.next();
+  await gaps([['g6_tennis', ['Maged ___ tennis', 'in the club now.'], ['is playing', 'play', 'are playing'], 'is playing', 'now → is + verb-ing.', 'now ← is + الفعل بـ ing.'],
+    ['g6_dogpark', ['She ___ with her dog', 'in the park.'], ['is playing', 'are playing', 'play'], 'is playing', 'She → is.', 'She ← is.'],
+    ['g6_eatlunch', ['___ you eating your lunch', 'at the moment?'], ['Are', 'Is', 'Do'], 'Are', 'you → are.', 'you ← are.'],
+    ['g6_football', ['They ___ a football match', 'on TV now.'], ['are watching', 'is watching', 'watch'], 'are watching', 'They → are.', 'They ← are.']]);
+}
+async function mission4() {   // the Nile, p 28
+  set('photo', { img: 'g6_felucca' });
+  g.say(T('Mission 4: the Nile is the longest river in the world. It flows from south to north.', 'المهمة ٤: النيل أطول نهر في العالم. بيجري من الجنوب للشمال.'), 'point'); await g.next();
+  await tapIt('nile3', 'nlKing', 'Tap: <b>kingfisher</b>.', 'اضغط على: kingfisher (طائر الرفراف).', 'A blue and orange bird.', 'عصفور أزرق وبرتقاني.', 'kingfisher');
+  await tapIt('nile3', 'nlTil', 'Tap: <b>tilapia</b>.', 'اضغط على: tilapia (سمك البلطي).', 'A fish on a plate.', 'سمكة في طبق.', 'tilapia');
+  await gaps([['g6_flood', ['In the past, the river ___', 'and brought good soil.'], ['flooded', 'flows', 'food'], 'flooded', 'A past verb: -ed.', 'فعل ماضي: ed.'],
+    ['g6_temple', ['Ancient Egyptians built ___', 'near the river.'], ['temples', 'food', 'boats'], 'temples', 'Big old stone buildings.', 'مباني حجر قديمة وكبيرة.']]);
+}
+async function mission5() {   // Wadi El Rayan, p 31
+  set('photo', { img: 'g6_waterfall' });
+  g.say(T('Mission 5: last Thursday, the class went on a trip to Wadi El Rayan in Fayoum.', 'المهمة ٥: الخميس اللي فات، الفصل راح رحلة لوادي الريان في الفيوم.'), 'point'); await g.next();
+  await gaps([['g6_bus', ['Last Thursday, our school', 'organized a ___ to Wadi El Rayan.'], ['trip', 'lake', 'skeleton'], 'trip', 'A visit with your class.', 'زيارة مع فصلك.'],
+    ['g6_dunes', ['We rode the bus', 'for two ___.'], ['hours', 'days', 'weeks'], 'hours', 'Read the first paragraph.', 'اقرا أول فقرة.'],
+    ['g6_waterfall', ['Mr. Tarek showed us the lakes,', 'the ___ and the palm trees.'], ['waterfalls', 'skeletons', 'camels'], 'waterfalls', 'White water falling down.', 'مية بيضا بتنزل من فوق.'],
+    ['g6_skeleton', ['Scientists found the ___', 'of ancient whales.'], ['skeletons', 'waterfalls', 'lakes'], 'skeletons', 'Old bones.', 'عضم قديم.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: '/e/', value: 'e', c: 0 }, { label: '/ɪ/', value: 'i', c: 1 }];
+  const W = [['desk', 'e', 'g6_desk'], ['net', 'e', 'g6_bnet'], ['shelf', 'e', 'g6_shelf'], ['fence', 'e', 'g6_fence'],
+    ['pin', 'i', 'g6_pin'], ['gift', 'i', 'g6_gift'], ['hill', 'i', 'g6_hill'], ['milk', 'i', 'g6_milk'], ['window', 'i', 'g6_window'], ['village', 'i', 'g6_village'], ['mint', 'i', 'g6_mint']];
+  const items = W.map(([t, ans, f]) => ({ t, ans, pic: spic(f), box: '0 0 100 100', why: ans === 'e' ? `“${t}” has /e/, like ten and bed.` : `“${t}” has /ɪ/, like sit and in.` }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('/e/ or /ɪ/?', '/e/ ولا /ɪ/؟'),
+    intro: T('Speed Round! Does the word have /e/ (like ten, bed) or /ɪ/ (like sit, in)? Be quick!', 'جولة السرعة! الكلمة فيها /e/ (زي ten وbed) ولا /ɪ/ (زي sit وin)؟ بسرعة!'),
+    think: T('/e/ or /ɪ/?', '/e/ ولا /ɪ/؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Care for Grandpa’s garden, check the weather in three cities, explore the Nile and visit Wadi El Rayan. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! اهتم بجنينة جدو، واعرف الطقس في ٣ مدن، واستكشف النيل، وزور وادي الريان. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can talk about caring for plants, the weather, the Nile and a trip, use the present continuous and hear /e/ and /ɪ/. Next, try the questions of this unit.', 'بقيت تعرف تتكلم عن العناية بالنباتات والطقس والنيل والرحلات، وتستخدم المضارع المستمر، وتفرّق بين /e/ و/ɪ/. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

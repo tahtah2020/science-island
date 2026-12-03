@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-03', title: 'English Grade 6: Units 1 and 2',
+    items: [
+      { text: 'Unit 1 «Amazing Places in Egypt»: 27 ideas, 152 questions, game Egypt Wonders Trail', links: [{ label: 'Unit 1', href: 'english-wonders.html', ch: 'eg6u1' }] },
+      { text: 'Unit 2 «Our Nature»: 25 ideas, 135 questions, game Nature Ranger', links: [{ label: 'Unit 2', href: 'english-nature.html', ch: 'eg6u2' }] },
+      { text: '81 generated pictures, a hint on every question; units 3-6 listed as coming soon' }
+    ] },
   { date: '2026-12-02', title: 'رابط قناة تليجرام في صفحات الدروس',
     items: [
       { text: 'مربع «اشترك في قناة متفوّق على تليجرام» لولي الأمر بعد السؤال الثالث وفي آخر كل صفحة درس، مع قياس الضغطات في GA4 (telegram_click)' }
