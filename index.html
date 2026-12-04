@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261204t191932">
+<link rel="stylesheet" href="common.css?v=20261204t195154">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -41,6 +41,7 @@ body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url
 .brand-en{font-size:.62em;color:var(--navy);letter-spacing:.3px}
 .title p .en{display:block;text-align:right}
 .title p .tag{font-family:"Cairo",sans-serif;font-size:19px;font-weight:900;color:var(--navy)}
+.quickHint{font-family:"Cairo",sans-serif;font-weight:800;color:var(--coral,#e2603f);font-size:16px;margin:2px 0 10px}
 .step{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 8px 28px rgba(31,61,87,.16)}
 .step h2{margin:0 0 4px;font-size:22px;font-weight:900;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .step h2{justify-content:space-between}
@@ -188,8 +189,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t191932">
-      <img src="assets/banner.jpg?v=20261204t191932" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t195154">
+      <img src="assets/banner.jpg?v=20261204t195154" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -345,9 +346,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261204t191932"></script>
-<script src="common.js?v=20261204t191932"></script>
-<script src="chapters.js?v=20261204t191932"></script>
+<script src="firebase-config.js?v=20261204t195154"></script>
+<script src="common.js?v=20261204t195154"></script>
+<script src="chapters.js?v=20261204t195154"></script>
 <script>
 (() => {
   'use strict';
@@ -360,6 +361,7 @@ details.about>*:not(summary){margin-inline:18px}
   const show = id => { if (!seen.has(id)) { seen.add(id); ga(STEP_EVENT[id]); } steps.forEach(s => $('#' + s).hidden = s !== id); const f = $('#' + id).querySelector('button:not(:disabled), input'); if (f) f.focus({ preventScroll: true }); };
   const choice = { grade: 'g5', track: 'lang', g: '' };
   let fixId = null;
+  let quick = false;   // first visit on this device: no name form before playing
   let guestId = null;   // a guest from a lesson page (play.html) who now writes a name: same player, points stay   // an existing player who has not said boy or girl yet
   /* coming from adventures.html with no player of that grade: the new player gets that grade, then the adventure opens */
   let advPending = null;
@@ -408,7 +410,17 @@ details.about>*:not(summary){margin-inline:18px}
         $('#continueBtn').onclick = () => { SI.sfx.tick(); ga('continue_click'); SI.greet().then(() => { location.href = 'map.html'; }); };
       }
     } catch (e) { console.warn(e); }
-  } else show('stepGrade');
+  } else {
+    /* a device with no player (4 Dec 2026, GA4: half the new visitors left before choosing a grade, the grade card was under the
+       parents box and the tiles): the grade card goes right under the banner, then grade → track → play at once as a guest «بطل»;
+       the name is asked at the end of the first round (quiz.html) or here later («ضيف · اكتب اسمك») */
+    quick = true;
+    const par = document.querySelector('.parents');
+    ['stepGrade', 'stepTrack', 'stepCode'].forEach(id => par.before($('#' + id)));
+    $('#stepGrade h2').innerHTML = 'إنت في سنة كام؟ <span class="ar" dir="ltr">Which grade are you in?</span>';
+    $('#stepGrade h2').insertAdjacentHTML('afterend', '<p class="hint quickHint">اختار صفك وابدأ اللعب فورًا، من غير تسجيل 🎮</p>');
+    show('stepGrade');
+  }
   if (advPending && GRADE_HINT[advPending.grade]) { choice.grade = advPending.grade; $('#gradeHint').textContent = GRADE_HINT[choice.grade]; $('#tiles').hidden = true; $('#tilesLow').hidden = true; show('stepTrack'); }
 
   $('#newPlayer').onclick = () => { SI.sfx.tick(); show('stepGrade'); };
@@ -432,7 +444,11 @@ details.about>*:not(summary){margin-inline:18px}
     if (!r.g) { fixId = r.id; $('#genderBack').hidden = true; show('stepGender'); } else enter();
   });
   document.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { choice.grade = b.dataset.grade; $('#gradeHint').textContent = GRADE_HINT[choice.grade] || ''; SI.sfx.tick(); show('stepTrack'); });
-  document.querySelectorAll('[data-track]').forEach(b => b.onclick = () => { choice.track = b.dataset.track; SI.sfx.tick(); show('stepName'); });
+  document.querySelectorAll('[data-track]').forEach(b => b.onclick = () => {
+    choice.track = b.dataset.track; SI.sfx.tick();
+    if (quick && !Object.keys(SI.players()).length) { SI.guestFor(choice.grade, choice.track); ga('onboarding_guest', { grade: choice.grade, track: choice.track }); SI.sfx.ok(); enter(); return; }
+    show('stepName');
+  });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
     SI.sfx.tick();
     if (fixId) { SI.setGender(b.dataset.g); enter(); return; }

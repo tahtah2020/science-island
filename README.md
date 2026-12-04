@@ -496,6 +496,7 @@ GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google 
 - `play.html` (noindex): uses the child already playing on this device when the grade matches, else another player of that grade, else makes a guest with `SI.guestFor(grade, 'ar')` (player `{ name: 'بطل', guest: 1 }`), sets the chapter and opens `quiz.html#lesson=N`.
 - `quiz.html#lesson=N`: that lesson's ideas in book order, at most 8 normal + 1 Boss, second chance, results «خلّصت الدرس!» with stars (not stored as the chapter Quest's stars) and a «الدرس اللي بعده» button.
 - A guest sees «🎉 احفظ نقاطك» on the results panel (boy/girl + first name) → `SI.saveGuest(name, g)` keeps the same player and points. On the home page a guest shows «ضيف · اكتب اسمك»; tapping it opens the name step and saves the same player. `SI.renamePlayer` also ends guest mode.
+- Home page on a device with no player (4 Dec 2026): the grade card moves right under the banner («إنت في سنة كام؟ … من غير تسجيل»), then track → a guest «بطل» is made (`SI.guestFor`) and goes to the chapters page; GA `onboarding_guest`. A device that already has players keeps the old steps (＋ New player asks the name).
 - Guests are kept out of the stars list (`LB.counts`) and get no recovery code (`sync.run`/`sync.auto`) until a name is saved.
 - GA4: `lesson_play` (lesson, who = new/guest/player), `guest_save_shown`, `guest_saved`, quiz events with `mode: 'lesson'`; every event carries `guest` 1/0 (register it as an event-scoped custom dimension to split reports).
 
