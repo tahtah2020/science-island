@@ -79,6 +79,22 @@ def run_gemini(prompt, ref):
     raise RuntimeError("no image in Gemini response")
 
 
+def run_pollinations(prompt, w, h, seed):
+    """Free FLUX endpoint, no key (last fallback, 4 Dec 2026). Slow and rate-limited: one at a time."""
+    from urllib.parse import quote
+    url = "https://image.pollinations.ai/prompt/" + quote(prompt[:1800], safe="")
+    q = {"width": w, "height": h, "model": "flux", "nologo": "true", "private": "true", "seed": seed or 0}
+    for attempt in range(4):
+        r = requests.get(url, params=q, timeout=240)
+        if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+            return r.content
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(15 * (attempt + 1))
+            continue
+        break
+    raise RuntimeError(f"pollinations HTTP {r.status_code}: {r.text[:300]}")
+
+
 def run(model, prompt, w, h, seed, ref):
     url = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/@cf/black-forest-labs/{model}"
     data = {"prompt": prompt, "width": str(w), "height": str(h)}
@@ -109,6 +125,8 @@ def providers():
         p.append("together")
     if GEMINI:
         p.append("gemini")
+    if os.environ.get("NO_POLLINATIONS", "") != "1":
+        p.append("pollinations")
     return p
 
 
@@ -117,6 +135,8 @@ def make(prov, model, prompt, w, h, seed, ref):
         return run(model, prompt, w, h, seed, ref)
     if prov == "together":
         return run_together(prompt, w, h, seed)
+    if prov == "pollinations":
+        return run_pollinations(prompt, w, h, seed)
     return run_gemini(prompt, ref)
 
 
