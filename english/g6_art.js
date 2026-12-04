@@ -1,7 +1,7 @@
 /* English · Grade 6 pictures (CH_DIAGRAMS). Nothing is copied from the school book.
    Units 1 "Amazing Places in Egypt" and 2 "Our Nature" (3 Dec 2026): pictures generated with Workers AI (jobs g6e_u1, g6e_u2 on branch images),
    reviewed one by one, saved as english/assets/g6_*.webp (560 px).
-     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2); work8, rose4, syl6 (unit 3).
+     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2); work8, rose4, syl6 (unit 3); mat8, mine3, oo6 (unit 4).
      photo  (q.pic.src = ['g6_bear', …], one to three pictures side by side for a single question; never a picture that shows the answer in words)
    Every fig honours q.pic.plain (inner markup only, for the game scene) and q.pic.only = [ids] (draws only those tiles).
    Screen-reader names describe the picture, never the word the question asks for. */
@@ -45,7 +45,13 @@
     j6Clean: ['g6_cleaner', 'a man with a broom in the street'], j6Traffic: ['g6_trafficoff', 'a man in a yellow vest on a road'],
     r6Peck: ['g6_peck', 'a bird on a branch'], r6Thorn: ['g6_thorns', 'a cactus close up'], r6Trash: ['g6_trash', 'a full rubbish bin'], r6Petal: ['g6_petals', 'a yellow flower'],
     s6Tailor: ['g6_tailor', 'a young man with a tape measure'], s6Mech: ['g6_mechanic', 'hands in a car engine'], s6Veh: ['g6_car', 'a car on a road'],
-    s6Arch: ['g6_architect', 'a woman with a white helmet and rolled papers'], s6Traffic: ['g6_traffic', 'many cars on a road'], s6Officer: ['g6_officer', 'a policeman with a helmet']
+    s6Arch: ['g6_architect', 'a woman with a white helmet and rolled papers'], s6Traffic: ['g6_traffic', 'many cars on a road'], s6Officer: ['g6_officer', 'a policeman with a helmet'],
+    m6Granite: ['g6_granite', 'a grey block with small dots'], m6Stones: ['g6_stones', 'many small stones in many colours'], m6Gold: ['g6_nuggets', 'shiny yellow pieces'],
+    m6Clay: ['g6_clay', 'hands making a pot on a wheel'], m6Papyrus: ['g6_papyrus', 'an old light-brown sheet'], m6Brick: ['g6_bricks', 'red blocks'],
+    m6Temple: ['g6_temple', 'old stone columns by a river'], m6Amulet: ['g6_amulet', 'a small scarab on a gold chain'],
+    n6Gold: ['g6_goldbar', 'yellow shiny bars'], n6Iron: ['g6_iron', 'long grey metal bars'], n6Rock: ['g6_rock', 'a big grey-brown stone'],
+    o6Spoon: ['g6_spoon', 'a metal spoon'], o6Moon: ['g6_moon', 'a round grey thing in the night sky'], o6Food: ['g6_food', 'a plate of pasta'],
+    o6Wood: ['g6_wood', 'logs'], o6Book: ['g6_book', 'an open book'], o6Foot: ['g6_foot', 'a foot']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);
@@ -73,6 +79,9 @@
   const work8 = gridFig(['j6Para', 'j6Arch', 'j6Eng', 'j6Mech', 'j6Tailor', 'j6Deliv', 'j6Clean', 'j6Traffic'], 340, 180, 4, 76, 'Eight people at work');
   const rose4 = gridFig(['r6Peck', 'r6Thorn', 'r6Trash', 'r6Petal'], 340, 240, 2, 106, 'Four pictures');
   const syl6 = gridFig(['s6Tailor', 's6Mech', 's6Veh', 's6Arch', 's6Traffic', 's6Officer'], 340, 240, 3, 100, 'Six pictures');
+  const mat8 = gridFig(['m6Granite', 'm6Stones', 'm6Gold', 'm6Clay', 'm6Papyrus', 'm6Brick', 'm6Temple', 'm6Amulet'], 340, 180, 4, 76, 'Eight materials');
+  const mine3 = gridFig(['n6Gold', 'n6Iron', 'n6Rock'], 340, 130, 3, 100, 'Three things from under the ground');
+  const oo6 = gridFig(['o6Spoon', 'o6Moon', 'o6Food', 'o6Wood', 'o6Book', 'o6Foot'], 340, 240, 3, 100, 'Six pictures');
   const rayan4 = gridFig(['ryFall', 'ryLake', 'rySkel', 'ryDunes'], 340, 240, 2, 106, 'Four pictures from Fayoum');
 
   function photo(q) {   // one to three pictures side by side for a single question
@@ -81,6 +90,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, work8, rose4, syl6, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, work8, rose4, syl6, mat8, mine3, oo6, photo });
   window.E6ART = { PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();
