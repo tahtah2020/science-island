@@ -1,0 +1,24 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a5_t_6_r",
+   "seed": 701,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a GIRL, a 10-year-old Egyptian girl with a long black ponytail and a pink dress, kneeling in a garden and planting exactly two small red rose plants side by side in the soil with a small shovel. Only one child in the picture."
+  },
+  {
+   "file": "a5_t_9_r",
+   "seed": 702,
+   "n": 2,
+   "ref": null,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. Two grown-up Egyptian cleaning women about forty with headscarves and aprons, standing and wiping the tops of long dining tables with cloths and spray bottles in a bright school canteen, the tables shine."
+  }
+ ]
+}
