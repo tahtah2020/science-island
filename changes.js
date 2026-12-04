@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'آراء الأبطال: 10 آراء تتقلب',
+    items: [
+      { text: 'الصفحة الرئيسية تعرض لحد 10 آراء مختلفة، تتغير كل زيارة' },
+      { text: 'تتقلب لوحدها كل 5 ثواني، والطالب يقدر يسحبها بالعرض', links: [{ label: 'الصفحة الرئيسية', href: 'index.html' }] }
+    ] },
   { date: '2026-12-04', title: 'ثبّت متفوّق على موبايلك',
     items: [
       { text: 'زرار يحط متفوّق على شاشة الموبايل زي التطبيق' },

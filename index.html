@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261204t195719">
+<link rel="stylesheet" href="common.css?v=20261204t201124">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -88,8 +88,11 @@ body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url
 .says{background:var(--card);border-radius:24px;padding:14px 16px;box-shadow:0 8px 28px rgba(31,61,87,.16)}
 .says h2{margin:0 0 8px;font-size:18px;font-weight:900;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .says h2 .ar{font-size:16.5px;color:var(--ink)}
-.says ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.says li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
+.says ul{list-style:none;margin:0;padding:2px 2px 8px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.says li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;flex:0 0 82%;max-width:340px;box-sizing:border-box;scroll-snap-align:center;min-height:86px}
+.says .nav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.says .nav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--navy);cursor:pointer}
+.says .nav small{font-weight:800;color:var(--ink);font-family:"Cairo",sans-serif;min-width:56px;text-align:center}
 .says .fc{font-size:28px;line-height:1;flex:none}
 .says .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .says q{quotes:none;font-weight:800;font-size:16.5px;line-height:1.45;overflow-wrap:anywhere;font-family:"Cairo","Nunito",system-ui,sans-serif}
@@ -189,8 +192,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t195719">
-      <img src="assets/banner.jpg?v=20261204t195719" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t201124">
+      <img src="assets/banner.jpg?v=20261204t201124" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -299,7 +302,8 @@ details.about>*:not(summary){margin-inline:18px}
 
   <section class="says" id="says" hidden>
     <h2>Players say <span class="ar">آراء الأبطال</span></h2>
-    <ul id="saysList"></ul>
+    <ul id="saysList" dir="rtl" tabindex="0" aria-label="آراء الأبطال: اسحب لترى المزيد"></ul>
+    <div class="nav" id="saysNav" hidden><button type="button" id="saysPrev" aria-label="السابق">›</button><small id="saysPos"></small><button type="button" id="saysNext" aria-label="التالي">‹</button></div>
   </section>
   <details class="about" id="about">
     <summary><h2>عن متفوّق: ألعاب تعليمية للمنهج المصري</h2></summary>
@@ -346,9 +350,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261204t195719"></script>
-<script src="common.js?v=20261204t195719"></script>
-<script src="chapters.js?v=20261204t195719"></script>
+<script src="firebase-config.js?v=20261204t201124"></script>
+<script src="common.js?v=20261204t201124"></script>
+<script src="chapters.js?v=20261204t201124"></script>
 <script>
 (() => {
   'use strict';
@@ -482,17 +486,27 @@ details.about>*:not(summary){margin-inline:18px}
     SI.sfx.ok(); enter();   // Reesho introduces himself
   });
 
-  /* "Players say": up to three of the answers the owner chose to show (first name and one line) */
+  /* "Players say" (4 Dec 2026, owner: the same three people always showed): up to 10 different answers the owner chose to show,
+     one card at a time, swiped sideways (arrows too). The newest 40 shown answers are read once and kept on the device for 6 hours
+     (Firestore free quota), one answer per child, shuffled on every visit. */
   window.addEventListener('load', () => setTimeout(async () => {
     try {
-      const db = await SI.LB.ready(); if (!db) return;
-      const fs = SI.LB._fs;
-      const ss = await fs.getDocs(fs.query(fs.collection(db, 'showcase'), fs.orderBy('at', 'desc'), fs.limit(12)));
-      const rows = ss.docs.map(d => d.data()).filter(r => r && r.rating >= 3 && r.name);
+      let rows = null;
+      try { const c = JSON.parse(localStorage.getItem('si.says') || 'null'); if (c && Date.now() - c.at < 6 * 36e5) rows = c.rows; } catch (e) {}
+      if (!rows) {
+        const db = await SI.LB.ready(); if (!db) return;
+        const fs = SI.LB._fs;
+        const ss = await fs.getDocs(fs.query(fs.collection(db, 'showcase'), fs.orderBy('at', 'desc'), fs.limit(40)));
+        rows = ss.docs.map(d => d.data()).filter(r => r && r.rating >= 3 && r.name).map(r => ({ name: r.name, rating: r.rating, text: r.text || '', label: r.label || '' }));
+        try { localStorage.setItem('si.says', JSON.stringify({ at: Date.now(), rows })); } catch (e) {}
+      }
+      const seenName = new Set();
+      rows = rows.filter(r => { const k = String(r.name).trim(); if (seenName.has(k)) return false; seenName.add(k); return true; });
       if (!rows.length) return;
       for (let i = rows.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; }
+      rows = rows.slice(0, 10);
       const box = $('#saysList');
-      rows.slice(0, 3).forEach(r => {
+      rows.forEach(r => {
         const c = SI.rate.CHOICES.find(x => x.v === r.rating) || {};
         const li = document.createElement('li'), fc = document.createElement('span'), tx = document.createElement('span'), q = document.createElement('q'), by = document.createElement('span');
         fc.className = 'fc'; fc.setAttribute('aria-hidden', 'true'); fc.textContent = c.face || '⭐';
@@ -502,6 +516,27 @@ details.about>*:not(summary){margin-inline:18px}
         tx.append(q, by); li.append(fc, tx); box.appendChild(li);
       });
       $('#says').hidden = false;
+      if (rows.length > 1) {
+        const items = [...box.children], nav = $('#saysNav'); nav.hidden = false;
+        const cur = () => { const bx = box.getBoundingClientRect(), mid = bx.left + bx.width / 2; let best = 0, d = 1e9; items.forEach((li, i) => { const r = li.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid); if (dd < d) { d = dd; best = i; } }); return best; };
+        const pos = () => { $('#saysPos').textContent = `${cur() + 1} / ${items.length}`; };
+        const go = k => { const i = Math.max(0, Math.min(items.length - 1, cur() + k)); items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); SI.sfx.tick(); };
+        $('#saysNext').onclick = () => go(1); $('#saysPrev').onclick = () => go(-1);
+        let t; box.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(pos, 80); }, { passive: true });
+        pos();
+        /* owner: «غيّر الأشخاص كل فترة»: the next card every 5 seconds (back to the first after the last); stops for good once
+           the child touches or scrolls the list or uses the arrows; off with «reduce motion» */
+        let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const stop = () => { auto = false; };
+        ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => box.addEventListener(ev, stop, { passive: true }));
+        $('#saysNext').addEventListener('pointerdown', stop); $('#saysPrev').addEventListener('pointerdown', stop);
+        setInterval(() => {
+          if (!auto || document.hidden) return;
+          const bx = box.getBoundingClientRect(); if (bx.bottom < 0 || bx.top > innerHeight) return;   // only while it is on screen
+          const i = (cur() + 1) % items.length;
+          items[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }, 5000);
+      }
     } catch (e) { console.warn(e); }
   }, 800));
 })();
