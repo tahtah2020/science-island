@@ -140,6 +140,23 @@ def make(prov, model, prompt, w, h, seed, ref):
     return run_gemini(prompt, ref)
 
 
+def save_progress(n):
+    """Commit and push the pictures made so far (every 10), so a lost runner loses little (4 Dec 2026)."""
+    import subprocess
+    sh = lambda *a: subprocess.run(list(a), cwd=ROOT, capture_output=True, text=True)
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    sh("git", "config", "user.name", "image-bot")
+    sh("git", "config", "user.email", "image-bot@users.noreply.github.com")
+    sh("git", "add", "imagegen/out")
+    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        return
+    sh("git", "commit", "-m", f"Generated pictures ({n} so far) [skip ci]")
+    sh("git", "pull", "--rebase", "origin", "images")
+    r = sh("git", "push", "origin", "HEAD:images")
+    print("saved progress", n, "ok" if r.returncode == 0 else r.stderr[-200:], flush=True)
+
+
 def main():
     made, failed = 0, 0
     provs = providers()
@@ -178,6 +195,8 @@ def main():
                 made += 1
                 done = True
                 print("made", prov, name, fn, flush=True)
+                if made % 10 == 0:
+                    save_progress(made)
             except Exception as e:
                 msg = str(e)
                 if "429" in msg or "daily" in msg.lower() or "quota" in msg.lower() or "402" in msg:
