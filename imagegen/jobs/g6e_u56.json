@@ -1,0 +1,508 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no signs with writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "g6_passport",
+   "seed": 1500,
+   "n": 1,
+   "prompt": "a closed dark green passport booklet with a small golden eagle emblem on the cover and no writing, lying on a table, plain light background."
+  },
+  {
+   "file": "g6_luggage",
+   "seed": 1501,
+   "n": 1,
+   "prompt": "two bright yellow hard suitcases with handles, standing side by side, plain light background."
+  },
+  {
+   "file": "g6_brochure",
+   "seed": 1502,
+   "n": 1,
+   "prompt": "a hand holding a folded travel leaflet with pictures of the pyramids and the sea on it, no writing, plain light background."
+  },
+  {
+   "file": "g6_exhibition",
+   "seed": 1503,
+   "n": 1,
+   "prompt": "a museum exhibition room with glass cases showing ancient Egyptian golden objects and vases, spotlights, a few visitors looking from behind."
+  },
+  {
+   "file": "g6_travelplan",
+   "seed": 1504,
+   "n": 1,
+   "prompt": "a smiling young woman tourist with a backpack holding a big open paper map in a city street with old buildings."
+  },
+  {
+   "file": "g6_infodesk",
+   "seed": 1505,
+   "n": 1,
+   "prompt": "a museum information desk at an entrance, a friendly grown-up woman behind the desk giving a leaflet to a visitor."
+  },
+  {
+   "file": "g6_guidedtour",
+   "seed": 1506,
+   "n": 1,
+   "prompt": "a tour guide, a grown-up man raising one hand, leading a small group of tourists between huge ancient Egyptian stone columns of a temple."
+  },
+  {
+   "file": "g6_fly",
+   "seed": 1507,
+   "n": 1,
+   "prompt": "a white passenger plane flying in a clear blue sky with small clouds."
+  },
+  {
+   "file": "g6_packing",
+   "seed": 1508,
+   "n": 1,
+   "prompt": "a grown-up man putting folded clothes into an open suitcase on a bed."
+  },
+  {
+   "file": "g6_booking",
+   "seed": 1509,
+   "n": 1,
+   "prompt": "a hotel reception desk, a smiling receptionist giving a room key card to a young couple."
+  },
+  {
+   "file": "g6_boarding",
+   "seed": 1510,
+   "n": 1,
+   "prompt": "a family with suitcases walking through a glass airport gate towards a plane seen through big windows."
+  },
+  {
+   "file": "g6_gem",
+   "seed": 1511,
+   "n": 2,
+   "prompt": "a huge modern museum building with a giant glass front made of triangles, a big glass entrance shaped like a pyramid, wide stone square in front, clear sky, the Giza pyramids small in the far distance."
+  },
+  {
+   "file": "g6_mask",
+   "seed": 1512,
+   "n": 1,
+   "prompt": "a golden ancient Egyptian pharaoh death mask with blue stripes, shown inside a glass museum case on a stand, dark museum room."
+  },
+  {
+   "file": "g6_solarboat",
+   "seed": 1513,
+   "n": 1,
+   "prompt": "a very long ancient wooden boat with long oars displayed inside a big modern museum hall."
+  },
+  {
+   "file": "g6_gemhall",
+   "seed": 1514,
+   "n": 1,
+   "prompt": "a grand staircase inside a modern museum with huge ancient Egyptian stone statues of pharaohs along the stairs, warm light, a few small visitors."
+  },
+  {
+   "file": "g6_screens",
+   "seed": 1515,
+   "n": 1,
+   "prompt": "children in a modern museum looking at a big bright touch screen on the wall that shows a picture of a pyramid."
+  },
+  {
+   "file": "g6_galala",
+   "seed": 1516,
+   "n": 2,
+   "prompt": "a modern city with white buildings high on a big brown mountain plateau above a turquoise sea and a sandy beach, a red cable car hanging on cables going from the mountain down to the sea."
+  },
+  {
+   "file": "g6_cablecar",
+   "seed": 1517,
+   "n": 1,
+   "prompt": "one red cable car cabin hanging on cables high above a brown mountain and the blue sea."
+  },
+  {
+   "file": "g6_beach",
+   "seed": 1518,
+   "n": 1,
+   "prompt": "a clean sandy beach with blue sea, sun umbrellas and calm waves, mountains behind."
+  },
+  {
+   "file": "g6_waterpark",
+   "seed": 1519,
+   "n": 1,
+   "prompt": "a colourful water park with water slides and a pool, children sliding and splashing."
+  },
+  {
+   "file": "g6_luxuryhotel",
+   "seed": 1520,
+   "n": 1,
+   "prompt": "a beautiful modern hotel by the sea with a big swimming pool and palm trees."
+  },
+  {
+   "file": "g6_movingin",
+   "seed": 1521,
+   "n": 1,
+   "prompt": "an Egyptian family, father, mother and two children, carrying boxes into a new white apartment building on a sunny day."
+  },
+  {
+   "file": "g6_crowded",
+   "seed": 1522,
+   "n": 1,
+   "prompt": "a very crowded old city street full of cars, buses and people, traffic jam."
+  },
+  {
+   "file": "g6_emptyland",
+   "seed": 1523,
+   "n": 1,
+   "prompt": "an empty rocky brown desert plateau with nothing on it, no buildings, no people, the sea far below."
+  },
+  {
+   "file": "g6_bake",
+   "seed": 1524,
+   "n": 1,
+   "prompt": "an Egyptian girl about ten proudly holding a freshly baked chocolate cake in a home kitchen."
+  },
+  {
+   "file": "g6_cleanshoes",
+   "seed": 1525,
+   "n": 1,
+   "prompt": "an Egyptian boy about ten cleaning a pair of new white sneakers with a brush."
+  },
+  {
+   "file": "g6_dinner",
+   "seed": 1526,
+   "n": 1,
+   "prompt": "an Egyptian family eating dinner together at a table at home in the evening."
+  },
+  {
+   "file": "g6_babycry",
+   "seed": 1527,
+   "n": 1,
+   "prompt": "a baby crying with tears in a cot."
+  },
+  {
+   "file": "g6_bundle",
+   "seed": 1528,
+   "n": 1,
+   "prompt": "a bundle of brown wooden sticks tied together tightly with a rope, plain light background."
+  },
+  {
+   "file": "g6_oldfarmer",
+   "seed": 1529,
+   "n": 1,
+   "prompt": "an old Egyptian farmer, a grown-up man about seventy with a white beard and a long brown galabeya, standing in his green field by the Nile river with palm trees, looking worried."
+  },
+  {
+   "file": "g6_sonsargue",
+   "seed": 1530,
+   "n": 2,
+   "prompt": "three young Egyptian men in galabeyas arguing angrily with each other in a green farm field, pointing at each other, a water bucket on the ground."
+  },
+  {
+   "file": "g6_trybreak",
+   "seed": 1531,
+   "n": 2,
+   "prompt": "a young Egyptian man in a galabeya trying hard to break a thick bundle of tied sticks over his knee, face red with effort, an old man with a white beard watching."
+  },
+  {
+   "file": "g6_singlestick",
+   "seed": 1532,
+   "n": 2,
+   "prompt": "three young Egyptian men in galabeyas easily snapping single thin sticks in their hands, an old man with a white beard smiling."
+  },
+  {
+   "file": "g6_worktogether",
+   "seed": 1533,
+   "n": 2,
+   "prompt": "three young Egyptian brothers in galabeyas happily working together in a green field, one carrying water, one feeding goats, one cutting crops, an old man with a white beard smiling."
+  },
+  {
+   "file": "g6_v_cook",
+   "seed": 1534,
+   "n": 1,
+   "prompt": "a woman cooking soup in a pot on a stove in a kitchen."
+  },
+  {
+   "file": "g6_v_wash",
+   "seed": 1535,
+   "n": 1,
+   "prompt": "a boy washing his hands with soap at a sink."
+  },
+  {
+   "file": "g6_v_jump",
+   "seed": 1536,
+   "n": 1,
+   "prompt": "a happy girl jumping high in a park."
+  },
+  {
+   "file": "g6_v_watch",
+   "seed": 1537,
+   "n": 1,
+   "prompt": "a family watching a funny film on TV on a sofa, laughing."
+  },
+  {
+   "file": "g6_v_help",
+   "seed": 1538,
+   "n": 1,
+   "prompt": "a boy helping an old woman carry her shopping bags."
+  },
+  {
+   "file": "g6_v_play",
+   "seed": 1539,
+   "n": 1,
+   "prompt": "two boys playing football in a school yard."
+  },
+  {
+   "file": "g6_v_call",
+   "seed": 1540,
+   "n": 1,
+   "prompt": "a girl talking on a mobile phone."
+  },
+  {
+   "file": "g6_v_smile",
+   "seed": 1541,
+   "n": 1,
+   "prompt": "a smiling boy, close-up of his happy face."
+  },
+  {
+   "file": "g6_v_paint",
+   "seed": 1542,
+   "n": 1,
+   "prompt": "a girl painting a picture of flowers on an easel."
+  },
+  {
+   "file": "g6_v_visit",
+   "seed": 1543,
+   "n": 1,
+   "prompt": "a boy and his mother visiting his grandmother at her front door, hugging."
+  },
+  {
+   "file": "g6_v_start",
+   "seed": 1544,
+   "n": 1,
+   "prompt": "children starting a running race on a school track."
+  },
+  {
+   "file": "g6_v_want",
+   "seed": 1545,
+   "n": 1,
+   "prompt": "a boy looking through a shop window at a red bicycle he wants."
+  },
+  {
+   "file": "g6_v_laugh",
+   "seed": 1546,
+   "n": 1,
+   "prompt": "two girls laughing a lot together."
+  },
+  {
+   "file": "g6_benban",
+   "seed": 1547,
+   "n": 2,
+   "prompt": "a huge solar park in a sunny desert with thousands of rows of dark blue solar panels reaching to the horizon, sunset sky."
+  },
+  {
+   "file": "g6_solarworker",
+   "seed": 1548,
+   "n": 1,
+   "prompt": "two grown-up Egyptian engineers with white helmets and orange vests fixing a solar panel in the desert."
+  },
+  {
+   "file": "g6_factorylights",
+   "seed": 1549,
+   "n": 1,
+   "prompt": "a busy factory hall with machines and bright lights, workers in helmets."
+  },
+  {
+   "file": "g6_hospital",
+   "seed": 1550,
+   "n": 1,
+   "prompt": "a modern clean hospital building with green trees in front."
+  },
+  {
+   "file": "g6_lotus",
+   "seed": 1551,
+   "n": 1,
+   "prompt": "one white and pink lotus flower open on green leaves on calm water."
+  },
+  {
+   "file": "g6_chalice",
+   "seed": 1552,
+   "n": 2,
+   "prompt": "an ancient Egyptian white alabaster cup shaped like an open lotus flower with two handles shaped like lotus buds, on a museum stand, dark background."
+  },
+  {
+   "file": "g6_displayboard",
+   "seed": 1553,
+   "n": 1,
+   "prompt": "two children pinning a big picture of an ancient golden object onto a cork display board in a classroom, the paragraph area is blank lines, no writing."
+  },
+  {
+   "file": "g6_tomb",
+   "seed": 1554,
+   "n": 1,
+   "prompt": "inside an ancient Egyptian tomb full of golden treasures, chests, a golden chair and painted walls, lit by a lamp."
+  },
+  {
+   "file": "g6_space",
+   "seed": 1555,
+   "n": 1,
+   "prompt": "a dark planetarium dome show with stars, planets and a rocket on the dome, children watching from seats."
+  },
+  {
+   "file": "g6_drip",
+   "seed": 1556,
+   "n": 1,
+   "prompt": "close-up of a metal tap with a water drop dripping into a white sink."
+  },
+  {
+   "file": "g6_overflow",
+   "seed": 1557,
+   "n": 1,
+   "prompt": "water pouring from a jug into a full glass that overflows onto a table."
+  },
+  {
+   "file": "g6_puddle",
+   "seed": 1558,
+   "n": 1,
+   "prompt": "a small pool of rain water on a dirt path in a field."
+  },
+  {
+   "file": "g6_leak",
+   "seed": 1559,
+   "n": 1,
+   "prompt": "a broken pipe with water spraying out of a crack."
+  },
+  {
+   "file": "g6_hallway",
+   "seed": 1560,
+   "n": 1,
+   "prompt": "an empty long school hallway with doors on both sides and a shiny floor."
+  },
+  {
+   "file": "g6_hose",
+   "seed": 1561,
+   "n": 1,
+   "prompt": "a hand holding a green garden hose spraying water on grass."
+  },
+  {
+   "file": "g6_gardentap",
+   "seed": 1562,
+   "n": 1,
+   "prompt": "an outdoor metal tap on a post in a green garden with water running."
+  },
+  {
+   "file": "g6_pipe",
+   "seed": 1563,
+   "n": 1,
+   "prompt": "white plastic water pipes with bends on a grey wall."
+  },
+  {
+   "file": "g6_drop",
+   "seed": 1564,
+   "n": 1,
+   "prompt": "one big clear blue water drop, plain light background."
+  },
+  {
+   "file": "g6_ws_notice",
+   "seed": 1565,
+   "n": 2,
+   "prompt": "in a school bathroom, three school friends standing together: Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt; Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts; Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, looking worried at a tap dripping into a sink; through the window a broken pipe makes a puddle in the garden."
+  },
+  {
+   "file": "g6_ws_teacher",
+   "seed": 1566,
+   "n": 2,
+   "prompt": "in a teacher's office, three school friends standing together: Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt; Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts; Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress talking to their smiling grown-up woman teacher with a green jacket who sits at her desk."
+  },
+  {
+   "file": "g6_ws_notebook",
+   "seed": 1567,
+   "n": 2,
+   "prompt": "Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt, walking in a school garden and writing in a small notebook with a pencil."
+  },
+  {
+   "file": "g6_ws_tablet",
+   "seed": 1568,
+   "n": 2,
+   "prompt": "Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts, taking a photo with a tablet of a leaking tap in a school garden."
+  },
+  {
+   "file": "g6_ws_poster",
+   "seed": 1569,
+   "n": 2,
+   "prompt": "Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, drawing a bright poster of a smiling blue water drop with coloured markers on a table, no writing on the poster."
+  },
+  {
+   "file": "g6_ws_cleaner",
+   "seed": 1570,
+   "n": 2,
+   "prompt": "Mr. Youssef the school cleaner, a grown-up Egyptian man about forty-five with a black moustache, a blue cap and blue work clothes fixing a leaking pipe under a sink with a wrench, three children watching and listening carefully."
+  },
+  {
+   "file": "g6_ws_bully",
+   "seed": 1571,
+   "n": 2,
+   "prompt": "in a school hallway, a boy pointing and laughing unkindly at three school friends standing together: Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt; Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts; Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, who stand side by side calm and proud."
+  },
+  {
+   "file": "g6_ws_running",
+   "seed": 1572,
+   "n": 1,
+   "prompt": "a school boy washing his hands and leaving the tap running while he looks away and talks to a friend."
+  },
+  {
+   "file": "g6_ws_hoseon",
+   "seed": 1573,
+   "n": 1,
+   "prompt": "a garden hose left on and forgotten on the grass, water spreading into a big puddle, nobody there."
+  },
+  {
+   "file": "g6_ws_posters",
+   "seed": 1574,
+   "n": 1,
+   "prompt": "a school corridor wall with several colourful posters of blue water drops and taps, no writing on the posters."
+  },
+  {
+   "file": "g6_ws_challenge",
+   "seed": 1575,
+   "n": 1,
+   "prompt": "a classroom where children compare small water bottles on the desks in a fun competition, a grown-up teacher smiling."
+  },
+  {
+   "file": "g6_ws_certificate",
+   "seed": 1576,
+   "n": 2,
+   "prompt": "three school friends standing together: Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt; Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts; Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, each holding a framed certificate with a gold seal and no writing, classmates clapping, in a school hall."
+  },
+  {
+   "file": "g6_ws_teeth",
+   "seed": 1577,
+   "n": 1,
+   "prompt": "a girl brushing her teeth with the tap turned off, a glass of water beside the sink."
+  },
+  {
+   "file": "g6_hikewater",
+   "seed": 1578,
+   "n": 1,
+   "prompt": "a boy hiking on a mountain path drinking water from a bottle."
+  },
+  {
+   "file": "g6_beachrubbish",
+   "seed": 1579,
+   "n": 1,
+   "prompt": "a child throwing an empty plastic bottle into a rubbish bin on a beach."
+  },
+  {
+   "file": "g6_wrapgift",
+   "seed": 1580,
+   "n": 1,
+   "prompt": "a little girl wrapping a gift box in shiny paper."
+  },
+  {
+   "file": "g6_decorate",
+   "seed": 1581,
+   "n": 1,
+   "prompt": "children decorating a classroom with colourful balloons and paper chains."
+  },
+  {
+   "file": "g6_pyramid",
+   "seed": 1582,
+   "n": 1,
+   "prompt": "the great pyramid of Giza in the desert under a blue sky."
+  }
+ ]
+}
