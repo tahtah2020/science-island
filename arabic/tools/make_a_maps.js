@@ -91,3 +91,7 @@ build('ag3u3', pyramid(200, 1000, 2) + pyramid(300, 1040, 1.4) + flag(1000, 300,
 /* Grade 5 · Unit 1 «نيلنا أمانة»: palms by the Nile (trees), pyramids, a trophy (the problem-solving hero), a book (the poem), flowers */
 build('ag5u1', tree(200, 1000, 1.6) + tree(290, 1050, 1.2) + pyramid(1000, 300, 1.6) + book(250, 340, 1.5) + trophy(660, 1140, 1.6) + flower(1060, 520, 1.6) + pencil(130, 580, 1.3),
   `${tree(300, 760, 2.4)}${pyramid(560, 790, 2.2)}${trophy(900, 770, 2)}${flower(1180, 790, 2.4)}`);
+
+/* Grade 5 · Unit 2 «فن التواصل»: a book (letters), a gate (the bridge), a flag (October victory), a pencil, a trophy, flowers */
+build('ag5u2', book(200, 1000, 1.8) + gate(300, 1050, 1.2) + flag(1000, 300, 1.6) + pencil(250, 340, 1.5) + trophy(660, 1140, 1.6) + flower(1060, 520, 1.6) + nest(130, 580, 1.3),
+  `${book(300, 770, 2.2)}${gate(560, 790, 2)}${flag(900, 770, 2)}${flower(1180, 790, 2.4)}`);
