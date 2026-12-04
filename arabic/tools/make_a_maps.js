@@ -95,3 +95,7 @@ build('ag5u1', tree(200, 1000, 1.6) + tree(290, 1050, 1.2) + pyramid(1000, 300, 
 /* Grade 5 · Unit 2 «فن التواصل»: a book (letters), a gate (the bridge), a flag (October victory), a pencil, a trophy, flowers */
 build('ag5u2', book(200, 1000, 1.8) + gate(300, 1050, 1.2) + flag(1000, 300, 1.6) + pencil(250, 340, 1.5) + trophy(660, 1140, 1.6) + flower(1060, 520, 1.6) + nest(130, 580, 1.3),
   `${book(300, 770, 2.2)}${gate(560, 790, 2)}${flag(900, 770, 2)}${flower(1180, 790, 2.4)}`);
+
+/* Grade 5 · Unit 3 «جمال الاختلاف»: many flowers (the flower shop), trees, a book, a trophy (the team), a pencil */
+build('ag5u3', flower(190, 1000, 2.2) + flower(270, 1040, 1.6) + flower(330, 990, 1.4) + tree(1000, 300, 1.5) + book(250, 340, 1.5) + trophy(660, 1140, 1.6) + pencil(1060, 520, 1.4) + gate(130, 580, 1.2),
+  `${flower(300, 780, 3)}${flower(430, 800, 2.4)}${tree(760, 770, 2)}${flower(1100, 790, 2.6)}${flower(1220, 800, 2)}`);

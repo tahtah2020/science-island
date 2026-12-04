@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'اللغة العربية للصف الخامس: الوحدة الثالثة «جمال الاختلاف»',
+    items: [
+      { text: '185 سؤالًا من كتاب الوزارة في 6 دروس، مع تلميح لكل سؤال' },
+      { text: 'لعبة «حديقة الاختلاف»: الهمزة على الألف، 5 مهمات، وجولة سرعة ظرف الزمان والمكان' },
+      { text: '30 صورة جديدة، كل سؤال في اللعبة له صورة', links: [{ label: 'حديقة الاختلاف', href: 'arabic-variety.html', ch: 'ag5u3' }] }
+    ] },
   { date: '2026-12-04', title: 'اللغة العربية للصف الخامس: الوحدة الثانية «فن التواصل»',
     items: [
       { text: '197 سؤالًا من كتاب الوزارة في 6 دروس، مع تلميح لكل سؤال' },
