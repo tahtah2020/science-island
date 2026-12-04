@@ -90,21 +90,21 @@ window.IDEAS = [
     explain: 'We use "can / can’t" + the infinitive (the verb with no -s, no -ing, no to) to talk about ability in the present. I can bring some garbage bags. We can’t cross the road safely in the morning.',
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'I can ___ some garbage bags.', options: ['bring', 'brings', 'to bring'], answer: 0, hint: 'can + verb (no -s, no to).' },
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'She ___ walk to school.', options: ['can’t', 'isn’t can', 'doesn’t can'], answer: 0, hint: 'not can = can’t.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'She ___ walk to school.', options: ['can’t', 'isn’t can', 'doesn’t can'], answer: 0, hint: 'Is it possible for her? Choose the negative.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'A fish ___ walk, but it can swim.', options: ['can’t', 'can', 'is able'], answer: 0, hint: 'Does a fish have legs?' },
       { type: 'fill', fig: 'photo', pic: ph('g6_injured', 'A boy sitting with a bandage on his leg'), mode: 'normal', level: 'medium', q: 'Ali ___ run fast. He hurt his leg.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: 'His leg hurts.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: '___ you speak French? Yes, I can.', options: ['Can', 'Are', 'Do'], answer: 0, hint: 'The answer says "Yes, I can".' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: '___ they do the research? Yes, they can.', options: ['Can', 'Can’t', 'Able'], answer: 0, hint: 'A question with can: Can + they + verb?' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: '___ you speak French? Yes, I can.', options: ['Can', 'Are', 'Do'], answer: 0, hint: 'The short answer uses the same word as the question.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: '___ they do the research? Yes, they can.', options: ['Can', 'Can’t', 'Able'], answer: 0, hint: 'The short answer uses the same word as the question.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'I ___ go to the park today. I have a lot of work to do.', options: ['can’t', 'can', 'am able to'], answer: 0, hint: 'He has a lot of work.' }
     ] },
   { id: 'L3', lesson: 2, concept: 'am / is / are + able to + verb (p 41)',
     explain: 'We use the verb to be (am / is / are) + able to + the infinitive to show ability in the present. She is able to speak with the traffic officer. My sister is able to ride a bike. I am able to run fast.',
     variants: [
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'I am ___ run fast.', options: ['able to', 'can', 'able'], answer: 0, hint: 'am + able to + verb.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'I am ___ run fast.', options: ['able to', 'can', 'able'], answer: 0, hint: 'Ability with the verb to be: am / is / are + ___ + verb.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'My sister is able to ___ a bike.', options: ['ride', 'rides', 'riding'], answer: 0, hint: 'able to + verb (no -s).' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'My brother is ___ fix my computer.', options: ['able to', 'can', 'able'], answer: 0, hint: 'is + ___ + verb.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'Laila and Hana ___ able to finish their homework before dinner.', options: ['are', 'is', 'can'], answer: 0, hint: 'Laila and Hana = they → are.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'We have a new car, so now we are ___ visit our family more often.', options: ['able to', 'can', 'able'], answer: 0, hint: 'are + able to.' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'Laila and Hana ___ able to finish their homework before dinner.', options: ['are', 'is', 'can'], answer: 0, hint: 'Laila and Hana = they. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'We have a new car, so now we are ___ visit our family more often.', options: ['able to', 'can', 'able'], answer: 0, hint: 'Ability with the verb to be: am / is / are + ___ + verb.' }
     ] },
   { id: 'L4', lesson: 2, concept: 'Put the words in order: can and able to (p 41 ex 4)',
     explain: 'I can play football outside. She’s able to speak English very well. Can they clean the room today? They are able to sing beautifully.',
@@ -117,7 +117,7 @@ window.IDEAS = [
     explain: 'can / can’t + verb. am / is / are + able to + verb. Questions: Can + subject + verb? Are + subject + able to + verb?',
     variants: [
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['She’s', 'able to', 'speak English', 'very well.'], extra: ['can'], hint: 'She’s = She is → able to.' },
-      { type: 'fill', mode: 'boss', level: 'hard', q: 'Are you ___ lift this box? It’s very heavy!', options: ['able to', 'can', 'able'], answer: 0, hint: 'Are you + able to + verb?' },
+      { type: 'fill', mode: 'boss', level: 'hard', q: 'Are you ___ lift this box? It’s very heavy!', options: ['able to', 'can', 'able'], answer: 0, hint: 'Ability with the verb to be: am / is / are + ___ + verb.' },
       { type: 'fill', mode: 'boss', level: 'hard', q: 'My little brother ___ tie his shoes yet, but he’s learning.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: '"yet … but he’s learning" = not now.' },
       { type: 'table', mode: 'boss', level: 'hard', q: 'Which word completes the sentence?', poc: 'Sentence', cols: ['can', 'able to'], items: ['___ a delivery person ride motorcycles?', 'She is ___ answer all the questions.', 'They are ___ play the song perfectly now.', 'I ___ play football outside.'], answer: [0, 1, 1, 0], hint: 'After am / is / are → able to.' }
     ] },
@@ -161,7 +161,7 @@ window.IDEAS = [
     explain: 'In a dry desert, there lived a rose with soft red petals. She was very proud and often made fun of the rough cactus covered in sharp thorns. One day, she saw a bird drink water from inside the cactus. Feeling sorry, she said sorry, and the kind cactus shared his water with her. A moral is the lesson or message we learn from a story. The moral here: never judge anyone by how they look.',
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'In a ___ desert, there lived a rose.', options: ['dry', 'soft', 'proud'], answer: 0, hint: 'A desert has no water.' },
-      { type: 'fill', mode: 'normal', level: 'easy', q: 'She had ___ red petals.', options: ['soft', 'dry', 'sharp'], answer: 0, hint: 'Petals are soft.' },
+      { type: 'fill', mode: 'normal', level: 'easy', q: 'At the beginning of the story, she had ___ red petals.', options: ['soft', 'rough', 'sharp'], answer: 0, hint: 'Read the first line of the story: how did her petals feel?' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'She often made fun of the rough ___ covered in sharp thorns.', options: ['cactus', 'rose', 'water'], answer: 0, hint: 'Who has thorns?' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Feeling sorry, she ___, and the kind cactus shared his water with her.', options: ['said sorry', 'proud', 'water'], answer: 0, hint: 'What do you say when you are wrong?' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What is a moral?', options: ['the lesson or message we learn from a story', 'the place where a story happens', 'the name of the main character'], answer: 0, hint: 'Read the Tip on p 42.' },
@@ -253,13 +253,13 @@ window.IDEAS = [
       { type: 'mc', fig: 'photo', pic: ph('g6_mechanic', 'Hands in a car engine'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is his job?', options: ['mechanic', 'architect', 'traffic officer'], answer: 0, hint: 'He fixes cars.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_cleaner', 'A man with a broom in the street'), mode: 'normal', level: 'easy', q: 'What is his job?', options: ['street cleaner', 'delivery person', 'mechanic'], answer: 0, hint: 'He keeps the city beautiful.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_trafficoff', 'A man in a yellow vest on a road'), mode: 'normal', level: 'easy', q: 'What is his job?', options: ['traffic officer', 'street cleaner', 'tailor'], answer: 0, hint: 'He helps people cross the road.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_wengineer', 'A worker by big water pipes'), mode: 'normal', level: 'medium', q: 'What is his job?', options: ['water resources engineer', 'paramedic', 'tailor'], answer: 0, hint: 'He makes sure we get clean water.' }
+      { type: 'mc', fig: 'photo', pic: ph('g6_wengineer', 'A worker by big water pipes'), mode: 'normal', level: 'medium', q: 'What is his job?', options: ['water resources engineer', 'paramedic', 'tailor'], answer: 0, hint: 'He checks the big pipes.' }
     ] },
   { id: 'O3', lesson: 5, concept: 'Quick Review: can, can’t or able to (p 49 ex 2)',
     explain: 'Can a delivery person ride motorcycles? My brother is able to fix my computer. Ali can’t run fast. He hurt his leg. She is able to answer all the questions of the test. My little brother can’t write yet, but he’s learning. Laila and Hana are able to finish their homework before dinner. Can you speak French? Yes, I can. I can’t go to the park today.',
     variants: [
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: '___ a delivery person ride motorcycles?', options: ['Can', 'Able', 'Is'], answer: 0, hint: 'A question: Can + subject + verb?' },
-      { type: 'fill', mode: 'normal', level: 'easy', q: 'She is ___ answer all the questions of the test.', options: ['able to', 'can', 'can’t'], answer: 0, hint: 'is + able to.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: '___ a delivery person ride motorcycles?', options: ['Can', 'Able', 'Is'], answer: 0, hint: 'A question about ability: which word comes before the subject?' },
+      { type: 'fill', mode: 'normal', level: 'easy', q: 'She is ___ answer all the questions of the test.', options: ['able to', 'can', 'can’t'], answer: 0, hint: 'Ability with the verb to be: am / is / are + ___ + verb.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'My little brother ___ write yet, but he’s learning.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: '"yet … but he’s learning".' }
     ] },
   { id: 'O4', lesson: 5, boss: true, concept: 'Quick Review: Dr. El-Sayed and food waste (p 49 ex 3)',
@@ -294,15 +294,15 @@ window.IDEAS = [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Do you usually ___ out with your friends?', options: ['go', 'goes'], answer: 0, hint: 'After Do: no -s.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Ali ___ his grandparents every Saturday.', options: ['visits', 'visit'], answer: 0, hint: 'Ali = he; every Saturday = a habit.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'The children ___ in the park today.', options: ['are playing', 'play'], answer: 0, hint: 'today = now.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'We ___ to the radio at the moment.', options: ['are not listening', 'am not listening'], answer: 0, hint: 'We → are.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'We ___ to the radio at the moment.', options: ['are not listening', 'am not listening'], answer: 0, hint: 'I → am; he / she / it → is; you / we / they → are.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'He ___ his bicycle this afternoon.', options: ['isn’t riding', 'aren’t riding'], answer: 0, hint: 'He → is.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_catcouch', 'A cat on a sofa'), mode: 'normal', level: 'medium', q: '___ the cat sleeping on the couch?', options: ['Is', 'Am'], answer: 0, hint: 'The cat = it → is.' }
+      { type: 'fill', fig: 'photo', pic: ph('g6_catcouch', 'A cat on a sofa'), mode: 'normal', level: 'medium', q: '___ the cat sleeping on the couch?', options: ['Is', 'Am'], answer: 0, hint: 'The cat = it. I → am; he / she / it → is; you / we / they → are.' }
     ] },
   { id: 'P4', lesson: 6, concept: 'Review 1: can, can’t or able to (p 51 ex 4)',
     explain: 'A fish can’t walk, but it can swim. She can’t swim, so she wears a life jacket in the pool. We have a new car, so now we are able to visit our family more often. Are you able to lift this box? My little brother can’t tie his shoes yet. They have practiced a lot, so they are able to play the song perfectly now.',
     variants: [
       { type: 'fill', fig: 'photo', pic: ph('g6_lifejacket', 'A girl in a life jacket in a pool'), mode: 'normal', level: 'easy', q: 'She ___ swim, so she wears a life jacket in the pool.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: 'Why does she need a life jacket?' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'They have practiced a lot, so they are ___ play the song perfectly now.', options: ['able to', 'can', 'can’t'], answer: 0, hint: 'are + able to.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'They have practiced a lot, so they are ___ play the song perfectly now.', options: ['able to', 'can', 'can’t'], answer: 0, hint: 'Ability with the verb to be: am / is / are + ___ + verb.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'A fish can’t walk, but it ___ swim.', options: ['can', 'can’t', 'able to'], answer: 0, hint: 'Fish live in water.' }
     ] },
   { id: 'P5', lesson: 6, concept: 'Review 1: Ali keeps the school clean (p 52 ex 5)',
@@ -325,7 +325,7 @@ window.IDEAS = [
     variants: [
       { type: 'table', mode: 'boss', level: 'hard', q: 'Which word completes the sentence?', poc: 'Sentence', cols: ['can', 'can’t', 'able to'], items: ['A fish ___ walk.', 'A fish ___ swim.', 'Are you ___ lift this box?', 'My little brother ___ tie his shoes yet.'], answer: [1, 0, 2, 1], hint: 'Think: is it possible? After are → able to.' },
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['Ali', 'tells his friends', 'to recycle', 'paper and bottles.'], extra: ['tell'], hint: 'Ali = he → tells.' },
-      { type: 'fill', mode: 'boss', level: 'hard', q: 'We have a new car, so now we ___ visit our family more often.', options: ['are able to', 'is able to', 'can’t'], answer: 0, hint: 'We → are; a new car helps.' }
+      { type: 'fill', mode: 'boss', level: 'hard', q: 'We have a new car, so now we ___ visit our family more often.', options: ['are able to', 'is able to', 'can’t'], answer: 0, hint: 'A new car helps. I → am; he / she / it → is; you / we / they → are.' }
     ] }
 ];
 })();

@@ -78,7 +78,7 @@ window.IDEAS = [
     explain: 'Energy is something we all need every day: to light our homes, cook, watch TV and charge our phones. In Egypt, we use electricity, gas and solar power. Energy is not endless, so we must use it wisely. The sun and wind are clean and don’t pollute. Egypt has lots of sunshine, so more solar panels save money and help the planet.',
     variants: [
       { type: 'multi', mode: 'normal', level: 'easy', q: 'What types of energy do people use in Egypt? Choose all the correct answers.', options: ['electricity', 'gas', 'solar power', 'clay'], answer: [0, 1, 2], hint: 'Read the first paragraph.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_solar', 'Panels on a roof in the sun'), mode: 'timed', seconds: 15, level: 'easy', q: 'We use ___ to get energy from the sun.', options: ['solar panels', 'wind turbines', 'fridges', 'greenhouses'], answer: 0, hint: 'solar = from the sun.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_solar', 'Panels on a roof in the sun'), mode: 'timed', seconds: 15, level: 'easy', q: 'We use ___ to get energy from the sun.', options: ['solar panels', 'wind turbines', 'fridges', 'greenhouses'], answer: 0, hint: 'They catch the sun’s light on the roof.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Energy is endless, so we can use as much as we like.', answer: 1, hint: '"But energy is not …"' },
       { type: 'mc', fig: 'photo', pic: ph('g6_wind', 'White turbines turning in the wind'), mode: 'normal', level: 'medium', q: 'Why are the sun and wind good energy?', options: ['They are clean and don’t pollute.', 'They are very old.', 'They make the air dirty.'], answer: 0, hint: 'Read the first paragraph.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Why is using solar panels good for Egypt?', options: ['Egypt has lots of sunshine, so it saves money and helps the planet.', 'Egypt has lots of rain.', 'Solar panels make cars faster.'], answer: 0, hint: '"Egypt has lots of …"' }
@@ -97,7 +97,7 @@ window.IDEAS = [
     variants: [
       { type: 'term', mode: 'normal', level: 'easy', q: 'To make something dirty or unsafe, especially the air, water, or land.', answer: 'Pollute', choices: ['Protect', 'Survive', 'Decorate'], hint: 'Smoke does it to the air.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'The usual weather in a place over a long time.', answer: 'Climate', choices: ['Energy', 'Material', 'Weather'], hint: '___ change.' },
-      { type: 'term', mode: 'normal', level: 'medium', q: 'Caring for something so you don’t make mistakes or cause harm.', answer: 'Protect', choices: ['Pollute', 'Harm', 'Waste'], hint: 'We must ___ our planet.' },
+      { type: 'term', mode: 'normal', level: 'medium', q: 'To keep something safe from harm or damage.', answer: 'Protect', choices: ['Pollute', 'Harm', 'Waste'], hint: 'We must ___ our planet.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_tap', 'A boy brushing his teeth at a sink'), mode: 'timed', seconds: 15, level: 'easy', q: 'Don’t ___ water when you brush your teeth.', options: ['waste', 'use', 'harm', 'close'], answer: 0, hint: 'Close the tap!' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'We must ___ the Earth from pollution.', options: ['protect', 'forget', 'use', 'leave'], answer: 0, hint: 'Keep it safe.' }
     ] },
@@ -150,7 +150,7 @@ window.IDEAS = [
       { type: 'fill', mode: 'normal', level: 'easy', q: 'We use iron to make ___.', options: ['steel', 'gold', 'oil'], answer: 0, hint: 'A very strong metal for buildings.' },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'The Ancient Egyptians made jewelry from natural gas.', answer: 1, hint: 'Jewelry from gas or from gold?' },
       { type: 'tf', fig: 'photo', pic: ph('g6_steel', 'A tall building with metal frames'), mode: 'normal', level: 'easy', q: 'Steel is used for cars and buildings.', answer: 0, hint: 'Read about iron.' },
-      { type: 'tf', mode: 'normal', level: 'medium', q: 'Natural resources helps plants grow better.', answer: 0, hint: 'The soil has minerals that help plants.' },
+      { type: 'tf', mode: 'normal', level: 'medium', q: 'Natural resources help plants grow better.', answer: 0, hint: 'The soil has minerals that help plants.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Where does Egypt find gold and iron today?', options: ['in the Eastern Desert', 'in the Western Desert', 'in the Nile'], answer: 0, hint: 'Read the third paragraph.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'How is the soil in Egypt?', options: ['It contains minerals which help plants grow big and strong.', 'It has no minerals.', 'It is made of gold.'], answer: 0, hint: 'Read about the soil.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Why are natural resources important for Egypt?', options: ['They help Egypt grow and develop.', 'They make Egypt colder.', 'They stop the Nile.'], answer: 0, hint: 'Read the last paragraph.' }
@@ -160,7 +160,7 @@ window.IDEAS = [
     variants: [
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match the mineral with what it is used for.', left: ['oil', 'natural gas', 'gold', 'iron'], right: ['making cars go', 'cooking and heating homes', 'making jewelry', 'making steel for buildings'], answer: [0, 1, 2, 3], hint: 'Start with gold: jewelry.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'We use natural gas for cooking and ___ homes.', options: ['heating', 'building', 'decorating'], answer: 0, hint: 'Keeping warm.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'Oil is used for making ___ go.', options: ['cars', 'plants', 'jewelry'], answer: 0, hint: 'Cars need fuel.' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'Oil is used for making ___ go.', options: ['cars', 'plants', 'jewelry'], answer: 0, hint: 'Which things need fuel to move on the road?' }
     ] },
   { id: 'S4', lesson: 3, concept: 'Long oo and short oo (p 64 ex 1-4)',
     explain: 'Long oo like spoon, moon, school, food. Short oo like wood, book, look, good, foot.',

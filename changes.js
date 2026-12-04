@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'English Grade 6: owner\'s corrections',
+    items: [
+      { text: 'Unit 6: Mr. Youssef helped fix the sink is now True; Unit 5: yesterday morning; Unit 4: Natural resources help, new meaning of protect' },
+      { text: 'Unit 1: weave the wool on looms; Unit 3: the soft petals question no longer gives its answer' },
+      { text: 'About 45 hints rewritten in all six units: they give the rule, never the answer word' }
+    ] },
   { date: '2026-12-04', title: 'English Grade 6: Units 5 and 6',
     items: [
       { text: 'Unit 5 «Made in Egypt»: 157 questions in 5 lessons and the game «Made in Egypt Explorer»' },

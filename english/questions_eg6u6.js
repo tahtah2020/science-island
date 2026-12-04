@@ -10,7 +10,7 @@
      Story characters drawn the same way in every picture: Noor (curly hair, glasses, yellow T-shirt), Ahmed (red T-shirt), Farida (teal headband, green dress), Mr. Youssef (blue cap).
      A question about WHO said or did something never shows that character alone.
    Review notes:
-   - p 91 ex 4-4 "Mr. Youssef helped the students fix a leaking sink": False — the students watched him fix it.
+   - p 91 ex 4-4 "Mr. Youssef helped the students fix a leaking sink": True (owner, 4 Dec 2026: Mr. Youssef fixed the sink, as the matching item says).
    - p 91 ex 4-5 "Noor said 'Water is life' when a classmate bullied her": True (the classmate spoke unkindly to the group; Noor answered).
    - p 92 ex 6: "document" is the extra word of the box.
    - p 92 ex 7, p 93 ex 8-9, p 96 ex 6-7, p 97 ex 8-9 are open tasks and are not asked. p 96 ex 5-2 (how can the teacher help?) has no printed answer.
@@ -114,7 +114,7 @@ window.IDEAS = [
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'The teacher did not support the students’ plan.', answer: 1, hint: '"That’s a wonderful idea."' },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'Farida’s posters had messages like "Every drop counts."', answer: 0, hint: 'Read about the posters.' },
       { type: 'tf', mode: 'normal', level: 'medium', q: 'The school skipped the students’ posters and didn’t use them.', answer: 1, hint: 'Where did the posters go?' },
-      { type: 'tf', mode: 'normal', level: 'medium', q: 'Mr. Youssef helped the students fix a leaking sink.', answer: 1, hint: 'Who fixed it? Who watched?' },
+      { type: 'tf', mode: 'normal', level: 'medium', q: 'Mr. Youssef helped the students fix a leaking sink.', answer: 0, hint: 'Read what Mr. Youssef did in the bathroom.' },
       { type: 'tf', mode: 'normal', level: 'medium', q: 'Noor said "Water is life" when a classmate bullied her.', answer: 0, hint: 'Read about the classmate.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What did teachers do each day?', options: ['They took a few minutes to talk about saving water.', 'They turned off all the taps.', 'They gave tests about water.'], answer: 0, hint: 'Read p 90.' }
     ] },
@@ -148,7 +148,7 @@ window.IDEAS = [
     variants: [
       { type: 'mc', fig: 'photo', pic: ph('g6_ws_teacher', 'Three children talking to a woman at a desk'), mode: 'normal', level: 'easy', q: 'What was the children’s idea about?', options: ['a project to help their school use water wisely', 'a trip to the museum', 'a football match'], answer: 0, hint: '"We want to do a project to …"' },
       { type: 'mc', fig: 'photo', pic: ph('g6_ws_certificate', 'Three children holding framed papers'), mode: 'normal', level: 'easy', q: 'Did the children achieve their project?', options: ['Yes. Everyone at the school became a Water Saver.', 'No. Nobody listened to them.', 'No. The school closed.'], answer: 0, hint: 'Read the end of the story.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the moral of the story?', options: ['Small actions and teamwork can make a big difference.', 'Water is only for drinking.', 'Never talk to your teacher.'], answer: 0, hint: '"small actions matter"' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the moral of the story?', options: ['Small actions and teamwork can make a big difference.', 'Water is only for drinking.', 'Never talk to your teacher.'], answer: 0, hint: 'Read the last line of the story.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the setting of the story?', options: ['a bright and busy school', 'a farm near the Nile', 'a museum in Giza'], answer: 0, hint: 'Where does the story happen?' },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'Who are the characters of the story? Choose all the correct answers.', options: ['Noor', 'Mr. Youssef', 'Farida', 'Mariam Mahmoud'], answer: [0, 1, 2], hint: 'Look at p 87.' }
     ] },

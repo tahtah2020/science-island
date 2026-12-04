@@ -135,7 +135,7 @@ window.IDEAS = [
   { id: 'W6', lesson: 2, concept: 'Past simple: negative, questions, was / were (p 75, ex 8)',
     explain: 'Negative: subject + did not (didn’t) + infinitive: Noha didn’t clean the house last night. Question: Did + subject + main verb? Did you travel last summer? – Yes, I did. Verb to be: was / were, wasn’t / weren’t; we don’t use did with verb to be: Was Maher at home yesterday? – No, he wasn’t.',
     variants: [
-      { type: 'fill', fig: 'photo', pic: ph('g6_cleanshoes', 'A boy with a brush and white shoes'), mode: 'timed', seconds: 15, level: 'easy', q: 'He ___ his new shoes last morning.', options: ['cleaned', 'cleans', 'clean'], answer: 0, hint: 'Past: add -ed.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_cleanshoes', 'A boy with a brush and white shoes'), mode: 'timed', seconds: 15, level: 'easy', q: 'He ___ his new shoes yesterday morning.', options: ['cleaned', 'cleans', 'clean'], answer: 0, hint: 'Past: add -ed.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_dinner', 'A family at a table in the evening'), mode: 'normal', level: 'easy', q: 'They ___ dinner an hour ago.', options: ['had', 'haved', 'has'], answer: 0, hint: 'have is irregular.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Noha ___ clean the house last night.', options: ['didn’t', 'doesn’t', 'wasn’t'], answer: 0, hint: 'Negative past: did not.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'The teacher ___ at the library yesterday.', options: ['wasn’t', 'didn’t', 'weren’t'], answer: 0, hint: 'Verb to be, one person, negative.' },
@@ -218,7 +218,7 @@ window.IDEAS = [
   { id: 'Y1', lesson: 4, concept: 'Benban Solar Park: facts (p 79, ex 3)',
     explain: 'Egypt is a sunny country, ideal for solar energy. Benban Solar Park near Aswan is one of the world’s largest solar stations. Built between 2018 and 2019, it has over 6 million panels and gives electricity to homes, schools, hospitals and factories.',
     variants: [
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Solar energy comes from the ___.', options: ['sun', 'wind', 'water'], answer: 0, hint: 'solar = sun.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Solar energy comes from the ___.', options: ['sun', 'wind', 'water'], answer: 0, hint: 'Look up at the sky in the daytime.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Benban Solar Park is located near ___.', options: ['Aswan', 'Luxor', 'Cairo'], answer: 0, hint: 'In Upper Egypt, in the south.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'The park has over ___ million solar panels.', options: ['6', '3', '9'], answer: 0, hint: 'Read the first paragraph.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_benban', 'Rows and rows of dark panels in the desert'), mode: 'normal', level: 'medium', q: 'When was Benban Solar Park built?', options: ['between 2018 and 2019', 'in 2015', 'between 1960 and 1970'], answer: 0, hint: '"Built between …"' },
@@ -229,7 +229,7 @@ window.IDEAS = [
     explain: 'Benban uses clean, sustainable energy, reducing pollution and keeping the air safe. It creates thousands of jobs for engineers, builders and people from nearby villages. It saves money by using sunlight instead of expensive fuel. Some workers need training, so they learn new skills. The writer feels proud of the project.',
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'The project created thousands of ___.', options: ['jobs', 'machines', 'robots'], answer: 0, hint: 'Work for engineers and builders.' },
-      { type: 'fill', mode: 'normal', level: 'easy', q: 'The writer feels ___ of the project.', options: ['proud', 'bored', 'tired'], answer: 0, hint: '"It’s a proud step …"' },
+      { type: 'fill', mode: 'normal', level: 'easy', q: 'The writer feels ___ of the project.', options: ['proud', 'bored', 'tired'], answer: 0, hint: 'Read how the writer feels at the end of the text.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Benban Solar Park helps reduce pollution.', answer: 0, hint: 'Clean energy.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_solarworker', 'Two workers with white helmets and a panel'), mode: 'normal', level: 'medium', q: 'How does Benban save money?', options: ['It uses sunlight instead of expensive fuel.', 'It sells sunlight.', 'It closes at night.'], answer: 0, hint: 'Read the third paragraph.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Who got jobs at Benban?', options: ['engineers, builders and people from nearby villages', 'only tourists', 'only children'], answer: 0, hint: 'Read the second paragraph.' },
@@ -298,7 +298,7 @@ window.IDEAS = [
     variants: [
       { type: 'table', mode: 'boss', level: 'hard', q: 'Where is it?', poc: 'Place', cols: ['near the Pyramids in Giza', 'near Ain Sokhna', 'near Aswan'], items: ['the Grand Egyptian Museum', 'Al Galala City', 'Benban Solar Park'], answer: [0, 1, 2], hint: 'Museum, smart city, solar park.' },
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['The guide asked Omar', 'if he enjoyed', 'the show.'], extra: ['enjoy'], hint: 'Past simple: -ed.' },
-      { type: 'fill', mode: 'boss', level: 'hard', q: 'The chalice ___ found in King Tutankhamun’s tomb.', options: ['was', 'were', 'did'], answer: 0, hint: 'One object, past: was found.' }
+      { type: 'fill', mode: 'boss', level: 'hard', q: 'The chalice ___ found in King Tutankhamun’s tomb.', options: ['was', 'were', 'did'], answer: 0, hint: 'One object, in the past: singular or plural?' }
     ] }
 ];
 })();

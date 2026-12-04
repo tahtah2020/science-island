@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261204t130154">
+<link rel="stylesheet" href="game_kit.css?v=20261204t132702">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Nature Ranger!</noscript>
-<script src="firebase-config.js?v=20261204t130154"></script>
-<script src="chapters.js?v=20261204t130154"></script>
-<script src="common.js?v=20261204t130154"></script>
-<script src="english/g6_art.js?v=20261204t130154"></script>
-<script src="game_kit.js?v=20261204t130154"></script>
+<script src="firebase-config.js?v=20261204t132702"></script>
+<script src="chapters.js?v=20261204t132702"></script>
+<script src="common.js?v=20261204t132702"></script>
+<script src="english/g6_art.js?v=20261204t132702"></script>
+<script src="game_kit.js?v=20261204t132702"></script>
 <script>
 (() => {
 'use strict';
@@ -106,7 +106,7 @@ async function mission1() {   // Grandpa's garden, pp 21-22
   g.say(T('Mission 1: help Grandpa care for the plants in his garden.', 'المهمة ١: ساعد جدو يهتم بالنباتات في جنينته.'), 'point'); await g.next();
   await tapIt('care3', 'cpPull', 'Tap: <b>pull out</b> the weeds.', 'اضغط على: pull out (اقلع) الحشائش.', 'A hand takes the roots out.', 'إيد بتطلّع الجذور.', 'pull out');
   await tapIt('care3', 'cpWater', 'Tap: <b>water</b> the plants.', 'اضغط على: water (اسقِ) النباتات.', 'Look for a hose.', 'دوّر على الخرطوم.', 'water');
-  await gaps([['g6_grandpa', ['We help my grandpa ___', 'for the plants in his garden.'], ['care', 'grow', 'pull'], 'care', 'to ___ for = to look after.', 'care for = يهتم بـ.'],
+  await gaps([['g6_grandpa', ['We help my grandpa ___', 'for the plants in his garden.'], ['care', 'grow', 'pull'], 'care', 'It means to look after the plants.', 'معناها يهتم بالنباتات ويرعاها.'],
     ['g6_olives', ['Since ancient times, people', 'used olives to make ___.'], ['oil', 'herbs', 'water'], 'oil', 'Look at the golden bottle.', 'بص على الإزازة الدهبي.'],
     ['g6_guava', ['Farmers ___ fruits', 'like guavas and figs.'], ['grow', 'water', 'oil'], 'grow', 'Farmers + verb (no -s).', 'Farmers + فعل من غير s.']]);
 }
@@ -121,10 +121,10 @@ async function mission2() {   // weather, p 24
 async function mission3() {   // present continuous, p 26
   set('photo', { img: 'g6_tennis' });
   g.say(T('Mission 3: what is happening now? Use am, is or are + verb-ing.', 'المهمة ٣: إيه اللي بيحصل دلوقتي؟ استخدم am أو is أو are + الفعل بـ ing.'), 'point'); await g.next();
-  await gaps([['g6_tennis', ['Maged ___ tennis', 'in the club now.'], ['is playing', 'play', 'are playing'], 'is playing', 'now → is + verb-ing.', 'now ← is + الفعل بـ ing.'],
-    ['g6_dogpark', ['She ___ with her dog', 'in the park.'], ['is playing', 'are playing', 'play'], 'is playing', 'She → is.', 'She ← is.'],
-    ['g6_eatlunch', ['___ you eating your lunch', 'at the moment?'], ['Are', 'Is', 'Do'], 'Are', 'you → are.', 'you ← are.'],
-    ['g6_football', ['They ___ a football match', 'on TV now.'], ['are watching', 'is watching', 'watch'], 'are watching', 'They → are.', 'They ← are.']]);
+  await gaps([['g6_tennis', ['Maged ___ tennis', 'in the club now.'], ['is playing', 'play', 'are playing'], 'is playing', 'Happening now: I → am; he / she / it → is; you / we / they → are. + verb-ing', 'بيحصل دلوقتي: am أو is أو are + الفعل بـ ing.'],
+    ['g6_dogpark', ['She ___ with her dog', 'in the park.'], ['is playing', 'are playing', 'play'], 'is playing', 'I → am; he / she / it → is; you / we / they → are.', 'I → am; he / she / it → is; you / we / they → are.'],
+    ['g6_eatlunch', ['___ you eating your lunch', 'at the moment?'], ['Are', 'Is', 'Do'], 'Are', 'I → am; he / she / it → is; you / we / they → are.', 'I → am; he / she / it → is; you / we / they → are.'],
+    ['g6_football', ['They ___ a football match', 'on TV now.'], ['are watching', 'is watching', 'watch'], 'are watching', 'I → am; he / she / it → is; you / we / they → are.', 'I → am; he / she / it → is; you / we / they → are.']]);
 }
 async function mission4() {   // the Nile, p 28
   set('photo', { img: 'g6_felucca' });

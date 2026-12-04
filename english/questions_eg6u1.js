@@ -98,7 +98,7 @@ window.IDEAS = [
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Visitors can learn about the ___ of the local people.', options: ['culture', 'coral reefs', 'landscapes'], answer: 0, hint: 'Their way of life.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_landscape', 'Mountains and a wide plain'), mode: 'normal', level: 'medium', q: 'People enjoy the quiet and beautiful ___ in Ras Mohamed National Park.', options: ['landscapes', 'culture', 'coral reefs'], answer: 0, hint: 'What you see on the land around you.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Ras Mohamed is full of animals, plants, and colorful ___ under its sea.', options: ['coral reefs', 'landscapes', 'culture'], answer: 0, hint: 'They are under the sea.' },
-      { type: 'term', mode: 'normal', level: 'medium', q: 'All the animals and plants that live in the sea.', answer: 'Marine life', choices: ['Landscape', 'Culture', 'Coral reefs'], hint: 'Marine = of the sea.' }
+      { type: 'term', mode: 'normal', level: 'medium', q: 'All the animals and plants that live in the sea.', answer: 'Marine life', choices: ['Landscape', 'Culture', 'Coral reefs'], hint: 'Think of fish, coral and turtles all together.' }
     ] },
   { id: 'B5', lesson: 2, concept: 'True or false: Ras Mohamed (p 12 ex 3)',
     explain: 'Ras Mohamed is in the south of Sinai. You can see mountains there. Visitors can snorkel and dive in the blue sea. It is a protected area, not a dangerous one. The nature there is amazing.',
@@ -111,7 +111,7 @@ window.IDEAS = [
   { id: 'B6', lesson: 2, concept: 'The present simple: habits and routines; he / she / it + -s (p 13)',
     explain: 'We use the present simple to talk about habits and routines. With he, she, it (one person or thing) the verb takes -s: the park has, she takes, the Red Sea contains. With I, you, we, they (many) no -s: Bedouins live, tourists go.',
     variants: [
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'The park ___ many kinds of animals and plants.', options: ['has', 'have', 'having'], answer: 0, hint: 'The park = it → has.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'The park ___ many kinds of animals and plants.', options: ['has', 'have', 'having'], answer: 0, hint: 'The park = it. The verb "have" changes with he / she / it.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'She always ___ photos of nature.', options: ['takes', 'take', 'taking'], answer: 0, hint: 'She → verb + s.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Bedouins ___ near Ras Mohamed.', options: ['live', 'lives', 'living'], answer: 0, hint: 'Bedouins = they → no -s.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'The Red Sea ___ many colorful fish.', options: ['contains', 'contain', 'containing'], answer: 0, hint: 'The Red Sea = it → verb + s.' },
@@ -123,11 +123,11 @@ window.IDEAS = [
     explain: 'My uncle travels to a different country every year. Do Basil and Nader go to work by car? She doesn’t study in the afternoon. How does Omar get ready for the exam? Does Ayman enjoy diving in the sea?',
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'My uncle ___ to a different country every year.', options: ['travels', 'travel', 'traveling'], answer: 0, hint: 'My uncle = he → verb + s.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: '___ Basil and Nader go to work by car?', options: ['Do', 'Does', 'Are'], answer: 0, hint: 'Basil and Nader = they → Do.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'She ___ study in the afternoon.', options: ['doesn’t', 'don’t', 'isn’t'], answer: 0, hint: 'She → doesn’t + verb.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'How ___ Omar get ready for the exam?', options: ['does', 'do', 'is'], answer: 0, hint: 'Omar = he → does.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: '___ Ayman enjoy diving in the sea?', options: ['Does', 'Do', 'Is'], answer: 0, hint: 'Ayman = he → Does.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'He ___ always interested in peaceful landscapes.', options: ['is', 'are', 'am'], answer: 0, hint: 'He → is.' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: '___ Basil and Nader go to work by car?', options: ['Do', 'Does', 'Are'], answer: 0, hint: 'Basil and Nader = they. I / you / we / they → do; he / she / it → does.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'She ___ study in the afternoon.', options: ['doesn’t', 'don’t', 'isn’t'], answer: 0, hint: 'I / you / we / they → don’t; he / she / it → doesn’t.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'How ___ Omar get ready for the exam?', options: ['does', 'do', 'is'], answer: 0, hint: 'Omar = he. I / you / we / they → do; he / she / it → does.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: '___ Ayman enjoy diving in the sea?', options: ['Does', 'Do', 'Is'], answer: 0, hint: 'Ayman = he. I / you / we / they → do; he / she / it → does.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'He ___ always interested in peaceful landscapes.', options: ['is', 'are', 'am'], answer: 0, hint: 'I → am; he / she / it → is; you / we / they → are.' }
     ] },
   { id: 'B8', lesson: 2, boss: true, concept: 'Put the words in order (p 13 ex 3)',
     explain: 'People visit Ras Mohamed every year. Ras Mohamed is a famous National Park. The sea is full of colorful fish. She is always happy and active. Does the park help protect nature?',
@@ -168,7 +168,7 @@ window.IDEAS = [
       { type: 'fill', mode: 'normal', level: 'easy', q: 'In Omar’s village, people fish using small ___.', options: ['fishing nets', 'fishermen', 'looms'], answer: 0, hint: 'A tool to catch fish.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_harvest', 'Farmers in a wheat field'), mode: 'normal', level: 'easy', q: 'Farmers in Salma’s village ___ the crops.', options: ['harvest', 'spins', 'fishermen'], answer: 0, hint: 'Farmers + verb (no -s).' },
       { type: 'fill', fig: 'photo', pic: ph('g6_loom', 'A woman at a big wooden machine'), mode: 'normal', level: 'medium', q: 'Hassan’s family ___ wool and weaves it on looms.', options: ['spins', 'harvest', 'fishermen'], answer: 0, hint: 'His family = it → verb + s.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'What does Hassan’s family make wool on?', options: ['on looms', 'on fishing nets', 'on boats'], answer: 0, hint: 'Machines for making cloth or carpets.' }
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'What does Hassan’s family weave the wool on?', options: ['on looms', 'on fishing nets', 'on boats'], answer: 0, hint: 'Machines for making cloth or carpets.' }
     ] },
   { id: 'C4', lesson: 3, concept: 'The /er/ sound: bear, stare, square, scared, wear, airport (p 15 ex 1)',
     explain: 'To say the /er/ sound, open your mouth slightly, say "eh", then add the /r/ sound. It is one sound, like in "wear" or "stare". It can be written ear (bear, wear), are (stare, square, scared) or air (airport).',
@@ -271,9 +271,9 @@ window.IDEAS = [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'We ___ the library every Friday to borrow books.', options: ['visit', 'visits', 'visiting'], answer: 0, hint: 'We → no -s.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'My sister ___ volleyball with her school team.', options: ['plays', 'play', 'playing'], answer: 0, hint: 'My sister = she → verb + s.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Their grandmother always ___ dinner for the whole family.', options: ['cooks', 'cook', 'cooking'], answer: 0, hint: 'Grandmother = she → verb + s.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'Ahmed ___ vegetables, but he eats fruit.', options: ['doesn’t like', 'don’t like', 'not like'], answer: 0, hint: 'Ahmed = he → doesn’t + verb.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'Ahmed ___ vegetables, but he eats fruit.', options: ['doesn’t like', 'don’t like', 'not like'], answer: 0, hint: 'Ahmed = he. I / you / we / they → don’t; he / she / it → doesn’t.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Do they ___ the newspaper every morning?', options: ['read', 'reads', 'reading'], answer: 0, hint: 'After Do the verb has no -s.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'What time ___ you usually go to bed on school nights?', options: ['do', 'does', 'are'], answer: 0, hint: 'you → do.' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'What time ___ you usually go to bed on school nights?', options: ['do', 'does', 'are'], answer: 0, hint: 'I / you / we / they → do; he / she / it → does.' }
     ] },
   { id: 'E3', lesson: 5, concept: 'Daily life words in the unit (review)',
     explain: 'buy souvenirs, make furniture, play music, take photos, coral reefs, snorkel, landscape, fishermen, harvest, loom, salute the flag, national anthem.',

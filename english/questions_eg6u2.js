@@ -97,21 +97,21 @@ window.IDEAS = [
   { id: 'G4', lesson: 2, concept: 'The present continuous: am / is / are + verb-ing (p 26)',
     explain: 'We use the present continuous for actions happening now: am / is / are + verb-ing. Ahmed is playing football now. We are visiting grandma. Negative: subject + am / is / are + not + verb-ing: They are not playing in the garden.',
     variants: [
-      { type: 'fill', fig: 'photo', pic: ph('g6_tennis', 'A boy with a racket'), mode: 'timed', seconds: 15, level: 'easy', q: 'Maged ___ tennis in the club now.', options: ['is playing', 'play', 'are playing'], answer: 0, hint: 'now → is + verb-ing.' },
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'My friend and I ___ London now.', options: ['are visiting', 'is visiting', 'visits'], answer: 0, hint: 'My friend and I = we → are.' },
-      { type: 'fill', mode: 'normal', level: 'easy', q: 'I ___ my jacket. It’s hot.', options: ['am not wearing', 'is not wearing', 'not wear'], answer: 0, hint: 'I → am not + verb-ing.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'They ___ in the garden.', options: ['are not playing', 'is not playing', 'not playing'], answer: 0, hint: 'They → are not.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'In Cairo, children ___ in the parks.', options: ['are playing', 'is playing', 'plays'], answer: 0, hint: 'children = they → are.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_tennis', 'A boy with a racket'), mode: 'timed', seconds: 15, level: 'easy', q: 'Maged ___ tennis in the club now.', options: ['is playing', 'play', 'are playing'], answer: 0, hint: 'Happening now: am / is / are + verb-ing. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'My friend and I ___ London now.', options: ['are visiting', 'is visiting', 'visits'], answer: 0, hint: 'My friend and I = we. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'normal', level: 'easy', q: 'I ___ my jacket. It’s hot.', options: ['am not wearing', 'is not wearing', 'not wear'], answer: 0, hint: 'Negative now: am / is / are + not + verb-ing. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'They ___ in the garden.', options: ['are not playing', 'is not playing', 'not playing'], answer: 0, hint: 'Negative now: am / is / are + not + verb-ing. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'In Cairo, children ___ in the parks.', options: ['are playing', 'is playing', 'plays'], answer: 0, hint: 'children = they. I → am; he / she / it → is; you / we / they → are.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'We use the present continuous for …', options: ['actions happening now', 'habits and routines', 'things that happened last week'], answer: 0, hint: 'Look at the word "now".' }
     ] },
   { id: 'G5', lesson: 2, concept: 'Present continuous questions (p 26 ex 2)',
     explain: 'Question: am / is / are + subject + verb-ing? Are you eating your lunch at the moment? Is Malik watching a football match now? What is he doing now? He is eating lunch.',
     variants: [
-      { type: 'fill', fig: 'photo', pic: ph('g6_eatlunch', 'A boy at a table with a plate'), mode: 'normal', level: 'easy', q: '___ you eating your lunch at the moment?', options: ['Are', 'Is', 'Do'], answer: 0, hint: 'you → are.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: '“Malik is watching a football match now.” Make it a question.', options: ['Is Malik watching a football match now?', 'Does Malik watching a football match now?', 'Malik is watching a football match now?'], answer: 0, hint: 'Put "is" first.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_dogpark', 'A girl and a small dog in a park'), mode: 'normal', level: 'medium', q: '“She is playing with her dog in the park at the moment.” Make it a question.', options: ['Is she playing with her dog in the park at the moment?', 'Are she playing with her dog in the park at the moment?', 'Does she playing with her dog in the park at the moment?'], answer: 0, hint: 'she → is, and put it first.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'The answer is “Yes, we’re playing tennis at the club with our friends.” What is the question?', options: ['Are you playing tennis at the club with your friends?', 'Is you playing tennis at the club with your friends?', 'Do you playing tennis at the club with your friends?'], answer: 0, hint: 'we → you → are.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'What ___ he doing now? He is eating lunch.', options: ['is', 'are', 'does'], answer: 0, hint: 'he → is.' }
+      { type: 'fill', fig: 'photo', pic: ph('g6_eatlunch', 'A boy at a table with a plate'), mode: 'normal', level: 'easy', q: '___ you eating your lunch at the moment?', options: ['Are', 'Is', 'Do'], answer: 0, hint: 'I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: '“Malik is watching a football match now.” Make it a question.', options: ['Is Malik watching a football match now?', 'Does Malik watching a football match now?', 'Malik is watching a football match now?'], answer: 0, hint: 'In a question the verb to be comes first. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_dogpark', 'A girl and a small dog in a park'), mode: 'normal', level: 'medium', q: '“She is playing with her dog in the park at the moment.” Make it a question.', options: ['Is she playing with her dog in the park at the moment?', 'Are she playing with her dog in the park at the moment?', 'Does she playing with her dog in the park at the moment?'], answer: 0, hint: 'In a question the verb to be comes first. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'The answer is “Yes, we’re playing tennis at the club with our friends.” What is the question?', options: ['Are you playing tennis at the club with your friends?', 'Is you playing tennis at the club with your friends?', 'Do you playing tennis at the club with your friends?'], answer: 0, hint: 'They answered with we, so the question uses you. I → am; he / she / it → is; you / we / they → are.' },
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'What ___ he doing now? He is eating lunch.', options: ['is', 'are', 'does'], answer: 0, hint: 'I → am; he / she / it → is; you / we / they → are.' }
     ] },
   { id: 'G6', lesson: 2, boss: true, concept: 'The present continuous: sentences and questions',
     explain: 'Am / is / are + subject + verb-ing? Subject + am / is / are (+ not) + verb-ing.',
@@ -213,7 +213,7 @@ window.IDEAS = [
       { type: 'tf', mode: 'normal', level: 'easy', q: 'Long ago, Wadi El-Hitan was covered by sea.', answer: 0, hint: 'Whales lived there.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What was the problem in the story?', options: ['The writer could not find his camera.', 'The bus broke down.', 'It was raining.'], answer: 0, hint: 'Read the fourth paragraph.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_camera', 'A wooden bench in the desert'), mode: 'normal', level: 'medium', q: 'Who found the camera?', options: ['Mr. Ahmed', 'Mr. Tarek', 'Miss Salma'], answer: 0, hint: '"Thankfully, … found it".' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Where was the camera?', options: ['under a wooden bench outside the exhibit', 'on the bus', 'in the lake'], answer: 0, hint: '"tucked under …"' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Where was the camera?', options: ['under a wooden bench outside the exhibit', 'on the bus', 'in the lake'], answer: 0, hint: 'Read the fourth paragraph.' },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'The trip was full of … Choose all the correct answers.', options: ['nature', 'history', 'fun with friends', 'rain'], answer: [0, 1, 2], hint: 'Read the last sentence.' }
     ] },
   { id: 'I4', lesson: 4, concept: 'Writing a story; skimming (pp 32-33 Tips)',
@@ -239,7 +239,7 @@ window.IDEAS = [
     explain: 'Choose one animal or plant from Egypt and make a small fact card about it. Find or draw a picture. Write 3 easy facts: where does it live? (desert, sea, river); what is the weather like there? (hot, dry, sunny); one special thing about it (what does it eat? is it dangerous or not?). Make your card, color it and share it with the class.',
     variants: [
       { type: 'multi', mode: 'normal', level: 'easy', q: 'Which facts go on the fact card? Choose all the correct answers.', options: ['where it lives', 'what the weather is like there', 'one special thing about it', 'your home address'], answer: [0, 1, 2], hint: 'Read step 3.' },
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'How many easy facts do you write on the card?', options: ['3', '1', '10'], answer: 0, hint: 'Read step 3.' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'How many easy facts do you write on the card?', options: ['3', '1', '10'], answer: 0, hint: 'Count the facts in the steps on p 34.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Where does the Nile crocodile live?', options: ['in the river', 'in the sea', 'in the desert'], answer: 0, hint: 'Its name tells you.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the last step?', options: ['Share it with the class.', 'Choose one animal.', 'Write 3 easy facts.'], answer: 0, hint: 'Step 5.' }
     ] },

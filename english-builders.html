@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261204t130154">
+<link rel="stylesheet" href="game_kit.css?v=20261204t132702">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Community Builders!</noscript>
-<script src="firebase-config.js?v=20261204t130154"></script>
-<script src="chapters.js?v=20261204t130154"></script>
-<script src="common.js?v=20261204t130154"></script>
-<script src="english/g6_art.js?v=20261204t130154"></script>
-<script src="game_kit.js?v=20261204t130154"></script>
+<script src="firebase-config.js?v=20261204t132702"></script>
+<script src="chapters.js?v=20261204t132702"></script>
+<script src="common.js?v=20261204t132702"></script>
+<script src="english/g6_art.js?v=20261204t132702"></script>
+<script src="game_kit.js?v=20261204t132702"></script>
 <script>
 (() => {
 'use strict';
@@ -114,15 +114,15 @@ async function mission2() {   // help our community, p 40
   set('photo', { img: 'g6_litter' });
   g.say(T('Mission 2: there are problems around us. Let’s help our community!', 'المهمة ٢: فيه مشاكل حوالينا. يلا نساعد مجتمعنا!'), 'point'); await g.next();
   await gaps([['g6_litter', ['Let’s pick up the ___', 'in the park.'], ['rubbish', 'flowers', 'trees'], 'rubbish', 'Look at the bottles on the grass.', 'بص على الإزايز على النجيلة.'],
-    ['g6_bikes', ['We should walk or', '___ bikes.'], ['ride', 'fly', 'drive'], 'ride', 'You ___ a bike.', 'ride مع العجلة.'],
+    ['g6_bikes', ['We should walk or', '___ bikes.'], ['ride', 'fly', 'drive'], 'ride', 'What do you do on a bike?', 'بتعمل إيه بالعجلة؟'],
     ['g6_recycle', ['When we all ___,', 'things get better.'], ['help', 'play', 'jump'], 'help', 'Working together.', 'شغل جماعي.']]);
 }
 async function mission3() {   // can / can't / able to, p 41
   set('photo', { img: 'g6_injured' });
   g.say(T('Mission 3: can, can’t or able to? We use them to talk about ability.', 'المهمة ٣: can ولا can’t ولا able to؟ بنستخدمهم عشان نتكلم عن القدرة.'), 'point'); await g.next();
   await gaps([['g6_injured', ['Ali ___ run fast.', 'He hurt his leg.'], ['can’t', 'can', 'is able to'], 'can’t', 'His leg hurts.', 'رجله بتوجعه.'],
-    ['g6_bikes', ['My sister is ___', 'ride a bike.'], ['able to', 'can', 'able'], 'able to', 'is + able to + verb.', 'is + able to + الفعل.'],
-    ['g6_delivery', ['___ a delivery person', 'ride motorcycles?'], ['Can', 'Is', 'Able'], 'Can', 'Can + subject + verb?', 'Can + الفاعل + الفعل؟'],
+    ['g6_bikes', ['My sister is ___', 'ride a bike.'], ['able to', 'can', 'able'], 'able to', 'Ability with the verb to be: am / is / are + ___ + verb.', 'القدرة مع am أو is أو are.'],
+    ['g6_delivery', ['___ a delivery person', 'ride motorcycles?'], ['Can', 'Is', 'Able'], 'Can', 'A question about ability: which word comes first?', 'سؤال عن القدرة: أنهي كلمة بتيجي الأول؟'],
     ['g6_lifejacket', ['She ___ swim, so she wears', 'a life jacket in the pool.'], ['can’t', 'can', 'is able to'], 'can’t', 'Why the life jacket?', 'ليه لابسة سترة نجاة؟']]);
 }
 async function mission4() {   // The Proud Rose, p 43
