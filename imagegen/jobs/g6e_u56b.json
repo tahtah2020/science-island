@@ -1,0 +1,58 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no signs with writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "g6_emptyland_r",
+   "seed": 2600,
+   "n": 1,
+   "prompt": "a wide empty flat brown rocky mountain top high above a blue sea, nothing on it: no buildings, no roads, no people, no water pools, only rocks and sand."
+  },
+  {
+   "file": "g6_packing_r",
+   "seed": 2601,
+   "n": 2,
+   "prompt": "a grown-up man folding a T-shirt and putting it into a big open blue suitcase on a bed, more folded clothes beside it."
+  },
+  {
+   "file": "g6_v_paint_r",
+   "seed": 2602,
+   "n": 1,
+   "prompt": "flat cartoon drawing: a girl with a brush painting flowers on a canvas on a wooden easel, paint palette in her other hand."
+  },
+  {
+   "file": "g6_v_start_r",
+   "seed": 2603,
+   "n": 1,
+   "prompt": "flat cartoon drawing: four children in a straight line at the start line of a running track, crouching and starting to run, a grown-up teacher with a whistle."
+  },
+  {
+   "file": "g6_ws_bully_r",
+   "seed": 2604,
+   "n": 2,
+   "prompt": "in a school hallway, a classmate boy with black spiky hair in a plain blue school shirt points and laughs unkindly; opposite him stand Noor, an Egyptian girl about eleven with brown skin, dark curly hair, round glasses, a yellow T-shirt and a teal skirt, Ahmed, an Egyptian boy about eleven with short brown hair, a red T-shirt and green shorts and Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, side by side, calm and proud, not angry."
+  },
+  {
+   "file": "g6_ws_poster_r",
+   "seed": 2605,
+   "n": 2,
+   "prompt": "flat cartoon drawing with thick outlines, not a photo: Farida, an Egyptian girl about eleven with long dark hair, a teal headband and a green dress, sitting at a table drawing a big smiling blue water drop on a white poster with coloured markers, no writing."
+  },
+  {
+   "file": "g6_ws_teeth_r",
+   "seed": 2606,
+   "n": 1,
+   "prompt": "a girl in pink pajamas brushing her teeth at a bathroom sink, the tap is turned off, a glass of water beside the sink."
+  },
+  {
+   "file": "g6_singlestick_r",
+   "seed": 2607,
+   "n": 2,
+   "prompt": "three young Egyptian men in galabeyas, each one has just snapped one thin stick into two pieces with his hands, broken stick pieces in their hands, an old man with a white beard smiling."
+  }
+ ]
+}
