@@ -38,6 +38,8 @@ const TAPS = { litmus: ['lmA', 'lmB', 'lmC'], dishes: ['dsA', 'dsB'], tubes: ['t
   family6: ['mbFather', 'mbMother', 'mbSister', 'mbBrother', 'mbGrandma', 'mbGrandpa'], help4: ['hpTakes', 'hpCooks', 'hpHomework', 'hpStory'],
   jobs5: ['jbFarmer', 'jbDoctor', 'jbTeacher', 'jbBaker', 'jbPilot'], celeb4: ['cbEid', 'cbSham', 'cbMother', 'cbOctober'], sounds5: ['sdExam', 'sdExit', 'sdPhone', 'sdPhoto', 'sdElephant'],
   town6: ['plHouse', 'plLibrary', 'plSuper', 'plPark', 'plStation', 'plMuseum'], landmarks3: ['lmTower', 'lmLibrary', 'lmPyramids'],
+  trv8: ['t5Pass', 't5Lugg', 't5Souv', 't5Broch', 't5Exhib', 't5Plan', 't5Desk', 't5Tour'], verb4: ['v5Fly', 'v5Pack', 'v5Book', 'v5Board'],
+  wat9: ['w6Drip', 'w6Over', 'w6Pudd', 'w6Leak', 'w6Hall', 'w6Hose', 'w6Tap', 'w6Pipe', 'w6Drop'],
   mat8: ['m6Granite', 'm6Stones', 'm6Gold', 'm6Clay', 'm6Papyrus', 'm6Brick', 'm6Temple', 'm6Amulet'], mine3: ['n6Gold', 'n6Iron', 'n6Rock'], oo6: ['o6Spoon', 'o6Moon', 'o6Food', 'o6Wood', 'o6Book', 'o6Foot'],
   work8: ['j6Para', 'j6Arch', 'j6Eng', 'j6Mech', 'j6Tailor', 'j6Deliv', 'j6Clean', 'j6Traffic'], rose4: ['r6Peck', 'r6Thorn', 'r6Trash', 'r6Petal'], syl6: ['s6Tailor', 's6Mech', 's6Veh', 's6Arch', 's6Traffic', 's6Officer'],
   day6: ['plSouv', 'plFurn', 'plMusic', 'plMus6', 'plSites', 'plPhotos'], reef3: ['rfCoral', 'rfSnorkel', 'rfLand'], vlg6: ['vgFish', 'vgNet', 'vgHarvest', 'vgLoom', 'vgDye', 'vgWalk'],

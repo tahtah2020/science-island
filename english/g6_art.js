@@ -1,7 +1,7 @@
 /* English · Grade 6 pictures (CH_DIAGRAMS). Nothing is copied from the school book.
    Units 1 "Amazing Places in Egypt" and 2 "Our Nature" (3 Dec 2026): pictures generated with Workers AI (jobs g6e_u1, g6e_u2 on branch images),
    reviewed one by one, saved as english/assets/g6_*.webp (560 px).
-     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2); work8, rose4, syl6 (unit 3); mat8, mine3, oo6 (unit 4).
+     Tap pictures (rounded tiles, pictures clipped inside): day6, reef3, vlg6, er6, school4 (unit 1); plants4, care3, nile3, ei6, rayan4 (unit 2); work8, rose4, syl6 (unit 3); mat8, mine3, oo6 (unit 4); trv8, verb4 (unit 5); wat9 (unit 6).
      photo  (q.pic.src = ['g6_bear', …], one to three pictures side by side for a single question; never a picture that shows the answer in words)
    Every fig honours q.pic.plain (inner markup only, for the game scene) and q.pic.only = [ids] (draws only those tiles).
    Screen-reader names describe the picture, never the word the question asks for. */
@@ -51,7 +51,14 @@
     m6Temple: ['g6_temple', 'old stone columns by a river'], m6Amulet: ['g6_amulet', 'a small scarab on a gold chain'],
     n6Gold: ['g6_goldbar', 'yellow shiny bars'], n6Iron: ['g6_iron', 'long grey metal bars'], n6Rock: ['g6_rock', 'a big grey-brown stone'],
     o6Spoon: ['g6_spoon', 'a metal spoon'], o6Moon: ['g6_moon', 'a round grey thing in the night sky'], o6Food: ['g6_food', 'a plate of pasta'],
-    o6Wood: ['g6_wood', 'logs'], o6Book: ['g6_book', 'an open book'], o6Foot: ['g6_foot', 'a foot']
+    o6Wood: ['g6_wood', 'logs'], o6Book: ['g6_book', 'an open book'], o6Foot: ['g6_foot', 'a foot'],
+    t5Pass: ['g6_passport', 'a small green booklet'], t5Lugg: ['g6_luggage', 'two yellow cases'], t5Souv: ['g6_souvenirs', 'a boy at a market stall with coloured plates'],
+    t5Broch: ['g6_brochure', 'a hand with a folded paper with pictures'], t5Exhib: ['g6_exhibition', 'a room with glass cases of old golden things'], t5Plan: ['g6_travelplan', 'a woman with a big map in a street'],
+    t5Desk: ['g6_infodesk', 'a woman behind a desk gives a paper to a visitor'], t5Tour: ['g6_guidedtour', 'a man with his hand up and a group by big columns'],
+    v5Fly: ['g6_fly', 'a plane in a blue sky'], v5Pack: ['g6_packing', 'a man with clothes and an open suitcase'], v5Book: ['g6_booking', 'a man and a woman at a hotel desk'], v5Board: ['g6_boarding', 'a family walking to a plane'],
+    w6Drip: ['g6_drip', 'water falls from a tap into a sink'], w6Over: ['g6_overflow', 'water from a jug into a full glass'], w6Pudd: ['g6_puddle', 'water on a path in a field'],
+    w6Leak: ['g6_leak', 'water sprays from a pipe'], w6Hall: ['g6_hallway', 'a long empty place with doors'], w6Hose: ['g6_hose', 'a hand with a green tube spraying water'],
+    w6Tap: ['g6_gardentap', 'a metal thing on a post in a garden with water'], w6Pipe: ['g6_pipe', 'white tubes on a wall'], w6Drop: ['g6_drop', 'one blue round shape']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);
@@ -82,6 +89,9 @@
   const mat8 = gridFig(['m6Granite', 'm6Stones', 'm6Gold', 'm6Clay', 'm6Papyrus', 'm6Brick', 'm6Temple', 'm6Amulet'], 340, 180, 4, 76, 'Eight materials');
   const mine3 = gridFig(['n6Gold', 'n6Iron', 'n6Rock'], 340, 130, 3, 100, 'Three things from under the ground');
   const oo6 = gridFig(['o6Spoon', 'o6Moon', 'o6Food', 'o6Wood', 'o6Book', 'o6Foot'], 340, 240, 3, 100, 'Six pictures');
+  const trv8 = gridFig(['t5Pass', 't5Lugg', 't5Souv', 't5Broch', 't5Exhib', 't5Plan', 't5Desk', 't5Tour'], 340, 180, 4, 76, 'Eight travel pictures');
+  const verb4 = gridFig(['v5Fly', 'v5Pack', 'v5Book', 'v5Board'], 340, 100, 4, 76, 'Four travel actions');
+  const wat9 = gridFig(['w6Drip', 'w6Over', 'w6Pudd', 'w6Leak', 'w6Hall', 'w6Hose', 'w6Tap', 'w6Pipe', 'w6Drop'], 340, 246, 3, 74, 'Nine water pictures');
   const rayan4 = gridFig(['ryFall', 'ryLake', 'rySkel', 'ryDunes'], 340, 240, 2, 106, 'Four pictures from Fayoum');
 
   function photo(q) {   // one to three pictures side by side for a single question
@@ -90,6 +100,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, work8, rose4, syl6, mat8, mine3, oo6, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { day6, reef3, vlg6, er6, school4, plants4, care3, nile3, ei6, rayan4, work8, rose4, syl6, mat8, mine3, oo6, trv8, verb4, wat9, photo });
   window.E6ART = { PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();

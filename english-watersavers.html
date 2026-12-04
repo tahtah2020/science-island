@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Savers · Unit 6 · The Water Savers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261204t130154">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Water Savers!</noscript>
+<script src="firebase-config.js?v=20261204t130154"></script>
+<script src="chapters.js?v=20261204t130154"></script>
+<script src="common.js?v=20261204t130154"></script>
+<script src="english/g6_art.js?v=20261204t130154"></script>
+<script src="game_kit.js?v=20261204t130154"></script>
+<script>
+(() => {
+'use strict';
+/* Water Savers · the game of English Grade 6, Unit 6 "The Water Savers" (ministry book "English Primary 6", term 1, pp 85-97).
+   Built on the shared game kit (copied from english-resources.html). Pictures: generated and reviewed (english/assets/g6_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the water words (p 86).
+   Stage 2 (Missions): 1 the dripping tap (p 88) · 2 the friends get to work (p 89) · 3 water is life (pp 89-90) · 4 Review 2 (p 95).  ?m=N opens mission N.
+   Stage 3 (Speed Round): saving water or wasting water? (the posters and Noor’s notes, p 89). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['اتعلّم', 'اتعلّمي'], ['حامي', 'حامية']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = E6ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+const g = G4Game({ ch: 'eg6u6', logo: '💧', title: ['Water Savers', 'حماة الماء'], sub: ['Unit 6 · The Water Savers', 'الوحدة 6 · حماة الماء'],
+  bg: 'english/assets/bg_eg6u6.svg', bgc: '#dff0fb', label: ['Water words and the story of Noor, Ahmed and Farida', 'كلمات الماء وقصة نور وأحمد وفريدة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'g6_drop' });
+  g.say(T('Welcome, Water Saver! Every drop counts. Let’s learn the water words.', 'أهلًا يا حامي الماية! كل نقطة مهمة. يلا نتعلّم كلمات الماية.'), 'wave');
+  await g.next();
+  await tapIt('wat9', 'w6Drop', 'Tap: <b>drop</b>.', 'اضغط على: drop (نقطة).', 'One small round bit of water.', 'حتة مية صغيرة مدوّرة.', 'drop');
+  await tapIt('wat9', 'w6Hose', 'Tap: <b>hose</b>.', 'اضغط على: hose (خرطوم).', 'A long tube for the garden.', 'أنبوبة طويلة للجنينة.', 'hose');
+  await tapIt('wat9', 'w6Leak', 'Tap: <b>leak</b>.', 'اضغط على: leak (تسريب).', 'Water sprays out of a crack.', 'المية بتطلع من شَرخ.', 'leak');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // the problem, p 88
+  set('photo', { img: 'g6_ws_notice' });
+  g.say(T('Mission 1: Noor, Ahmed and Farida noticed something at school. Help them!', 'المهمة ١: نور وأحمد وفريدة لاحظوا حاجة في المدرسة. ساعدهم!'), 'point'); await g.next();
+  await gaps([['g6_drip', ['A tap in the bathroom', 'kept ___.'], ['dripping', 'singing', 'flying'], 'dripping', 'Small drops fall.', 'نقط صغيرة بتنزل.'],
+    ['g6_leak', ['Water overflowed from', 'a broken ___.'], ['pipe', 'cup', 'door'], 'pipe', 'Water moves inside it.', 'المية بتمشي جوّاها.'],
+    ['g6_puddle', ['It formed little ___', 'near the walkway.'], ['puddles', 'flowers', 'holes'], 'puddles', 'Small pools of water.', 'برك مية صغيرة.'],
+    ['g6_ws_teacher', ['The teacher said:', '“That’s a ___ idea.”'], ['wonderful', 'bad', 'boring'], 'wonderful', 'She smiled brightly.', 'ابتسمت ابتسامة كبيرة.']]);
+}
+async function mission2() {   // getting to work, p 89
+  set('photo', { img: 'g6_ws_notebook' });
+  g.say(T('Mission 2: the next day, the three friends got to work!', 'المهمة ٢: تاني يوم، الأصحاب التلاتة بدأوا الشغل!'), 'point'); await g.next();
+  await gaps([['g6_ws_notebook', ['Noor wrote everything', 'in her ___.'], ['notebook', 'tablet', 'poster'], 'notebook', 'Look at her hands.', 'بص على إيديها.'],
+    ['g6_ws_tablet', ['Ahmed took photos', 'with his ___.'], ['tablet', 'notebook', 'markers'], 'tablet', 'Look at his hands.', 'بص على إيديه.'],
+    ['g6_ws_poster', ['Farida made bright,', '___ posters.'], ['cheerful', 'sad', 'dark'], 'cheerful', 'Happy and friendly.', 'مبهجة ولطيفة.'],
+    ['g6_ws_cleaner', ['A small drip could waste', '___ of water each day.'], ['liters', 'meters', 'grams'], 'liters', 'We measure water in …', 'المية بنقيسها بالـ …']]);
+}
+async function mission3() {   // water is life, pp 89-90
+  set('photo', { img: 'g6_ws_bully' });
+  g.say(T('Mission 3: a classmate said, “It’s just a few drops.” What did the Water Savers do?', 'المهمة ٣: زميل قال: «دي شوية نقط بس.» حماة الماية عملوا إيه؟'), 'point'); await g.next();
+  await gaps([['g6_ws_bully', ['“Because water is ___,”', 'Noor said firmly.'], ['life', 'free', 'fun'], 'life', 'We all need it to live.', 'كلنا محتاجينها علشان نعيش.'],
+    ['g6_ws_posters', ['The school hung', 'their ___.'], ['posters', 'coats', 'bags'], 'posters', 'Look at the wall.', 'بص على الحيطة.'],
+    ['g6_ws_challenge', ['Some classes had', 'mini-___.'], ['challenges', 'parties', 'holidays'], 'challenges', 'Fun competitions.', 'مسابقات لطيفة.'],
+    ['g6_ws_certificate', ['They got certificates', 'of ___.'], ['achievement', 'travel', 'birth'], 'achievement', 'For their hard work.', 'على تعبهم.']]);
+}
+async function mission4() {   // Review 2, p 95
+  set('photo', { img: 'g6_hikewater' });
+  g.say(T('Mission 4: Review 2! Rules, the past and new words.', 'المهمة ٤: المراجعة التانية! قواعد وماضي وكلمات جديدة.'), 'point'); await g.next();
+  await gaps([['g6_beachrubbish', ['We ___ throw rubbish', 'on the beach.'], ['mustn’t', 'must', 'should'], 'mustn’t', 'It is not allowed.', 'ده ممنوع.'],
+    ['g6_hikewater', ['You ___ drink plenty', 'of water when you hike.'], ['must', 'mustn’t', 'shouldn’t'], 'must', 'Your body needs water.', 'جسمك محتاج مية.'],
+    ['g6_wrapgift', ['My little sister ___', 'her gift in shiny paper.'], ['wrapped', 'decorate', 'visited'], 'wrapped', 'Past: -ed.', 'ماضي: -ed.'],
+    ['g6_decorate', ['Let’s ___ the classroom', 'with balloons!'], ['decorate', 'wrapped', 'drip'], 'decorate', 'Make it look nice.', 'خلّيه شكله حلو.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: 'saving water', value: 's', c: 0 }, { label: 'wasting water', value: 'w', c: 1 }];
+  const W = [['Turn off the tap while brushing.', 'ws_teeth', 's'], ['Fix leaks fast.', 'ws_cleaner', 's'], ['Write down the water problems.', 'ws_notebook', 's'], ['Take photos of leaky taps.', 'ws_tablet', 's'],
+    ['Join a water-saving challenge.', 'ws_challenge', 's'], ['Hang a “Save Water” poster.', 'ws_posters', 's'],
+    ['Leave the tap running.', 'ws_running', 'w'], ['Leave the hose on too long.', 'ws_hoseon', 'w'], ['Leave a tap dripping.', 'drip', 'w'], ['Let the glass overflow.', 'overflow', 'w'], ['Leave a leaking pipe.', 'leak', 'w']];
+  const items = W.map(([t, f, ans]) => ({ t, ans, pic: spic('g6_' + f), box: '0 0 100 100', why: ans === 's' ? 'Every drop counts!' : 'Water is precious. Don’t waste it!' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Saving or wasting?', 'توفير ولا إهدار؟'),
+    intro: T('Speed Round! Is it saving water or wasting water? Be quick!', 'جولة السرعة! ده توفير للمية ولا إهدار؟ بسرعة!'),
+    think: T('Saving or wasting?', 'توفير ولا إهدار؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Learn the water words and help Noor, Ahmed and Farida save water at school. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! اتعلّم كلمات الماية، وساعد نور وأحمد وفريدة يوفّروا الماية في المدرسة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the water words, can retell The Water Savers and know how to save water. Every drop counts! Next, try the questions of this unit.', 'بقيت تعرف كلمات الماية، وتحكي قصة حماة الماية، وتعرف إزاي توفّر المية. كل نقطة مهمة! جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

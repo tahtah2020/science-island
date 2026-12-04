@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made in Egypt Explorer · Unit 5 · Made in Egypt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261204t130154">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Made in Egypt Explorer!</noscript>
+<script src="firebase-config.js?v=20261204t130154"></script>
+<script src="chapters.js?v=20261204t130154"></script>
+<script src="common.js?v=20261204t130154"></script>
+<script src="english/g6_art.js?v=20261204t130154"></script>
+<script src="game_kit.js?v=20261204t130154"></script>
+<script>
+(() => {
+'use strict';
+/* Made in Egypt Explorer · the game of English Grade 6, Unit 5 "Made in Egypt" (ministry book "English Primary 6", term 1, pp 69-83).
+   Built on the shared game kit (copied from english-resources.html). Pictures: generated and reviewed (english/assets/g6_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the travel words (p 70).
+   Stage 2 (Missions): 1 getting ready for a trip (lesson 1, p 70) · 2 the Grand Egyptian Museum (lesson 1, audio p 105) · 3 Al Galala (lesson 2, p 73)
+                       4 the bundle of sticks (lesson 3, audio p 106) · 5 Benban Solar Park (lesson 4, p 79) · 6 the Lotus Chalice display board (lesson 5, p 81).  ?m=N opens mission N.
+   Stage 3 (Speed Round): -ed sounds /t/, /d/, /ɪd/ (p 78). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['جهّز', 'جهّزي'], ['اسمع', 'اسمعي'], ['اعمل', 'اعملي'], ['اتعلّم', 'اتعلّمي'], ['اعرف', 'اعرفي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = E6ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+const g = G4Game({ ch: 'eg6u5', logo: '🏺', title: ['Made in Egypt Explorer', 'مستكشف صُنع في مصر'], sub: ['Unit 5 · Made in Egypt', 'الوحدة 5 · صُنع في مصر'],
+  bg: 'english/assets/bg_eg6u5.svg', bgc: '#fbe9d0', label: ['A trip to the Grand Egyptian Museum, Al Galala, the bundle of sticks, Benban and the Lotus Chalice', 'رحلة للمتحف المصري الكبير والجلالة وحزمة العصي وبنبان وكأس اللوتس'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'g6_luggage' });
+  g.say(T('Welcome, Explorer! We are going on a trip through time. Let’s get ready!', 'أهلًا يا مستكشف! إحنا رايحين رحلة عبر الزمن. يلا نجهّز!'), 'wave');
+  await g.next();
+  await tapIt('trv8', 't5Pass', 'Tap: <b>passport</b>.', 'اضغط على: passport (جواز السفر).', 'A small book you need to travel.', 'كتيّب صغير محتاجه علشان تسافر.', 'passport');
+  await tapIt('trv8', 't5Lugg', 'Tap: <b>luggage</b>.', 'اضغط على: luggage (الشنط).', 'Bags for the trip.', 'شنط للرحلة.', 'luggage');
+  await tapIt('trv8', 't5Tour', 'Tap: <b>guided tour</b>.', 'اضغط على: guided tour (جولة مع مرشد).', 'A man leads a group.', 'راجل بيقود مجموعة.', 'guided tour');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // travel verbs, p 70
+  set('photo', { img: 'g6_boarding' });
+  g.say(T('Mission 1: book, fly, board or pack? Get ready for the trip!', 'المهمة ١: book ولا fly ولا board ولا pack؟ جهّز نفسك للرحلة!'), 'point'); await g.next();
+  await gaps([['g6_booking', ['I’d like to ___', 'a hotel room, please.'], ['book', 'fly', 'board'], 'book', 'Ask for a room before the trip.', 'اطلب أوضة قبل الرحلة.'],
+    ['g6_fly', ['They will ___', 'to Aswan next year.'], ['fly', 'pack', 'book'], 'fly', 'They go by plane.', 'هيسافروا بالطيارة.'],
+    ['g6_boarding', ['Do you have the ticket', 'to ___ the plane?'], ['board', 'pack', 'book'], 'board', 'Get on the plane.', 'اركب الطيارة.'],
+    ['g6_packing', ['Let’s ___ our clothes', 'in these suitcases.'], ['pack', 'board', 'fly'], 'pack', 'Put things in a bag.', 'حط الحاجات في الشنطة.']]);
+}
+async function mission2() {   // the Grand Egyptian Museum, audio p 105
+  set('photo', { img: 'g6_gem' });
+  g.say(T('Mission 2: welcome to the Grand Egyptian Museum, near the Pyramids in Giza!', 'المهمة ٢: أهلًا بيك في المتحف المصري الكبير، جنب الأهرامات في الجيزة!'), 'point'); await g.next();
+  await gaps([['g6_gem', ['Work on the museum took', 'almost ___ years.'], ['20', '5', '2'], '20', 'A very long time.', 'وقت طويل جدًا.'],
+    ['g6_solarboat', ['the Solar Boat', 'of King ___'], ['Khufu', 'Tutankhamun', 'Ramses'], 'Khufu', 'The king of the Great Pyramid.', 'ملك الهرم الأكبر.'],
+    ['g6_infodesk', ['Ask for help at the', 'information ___.'], ['desk', 'shop', 'park'], 'desk', 'It is at the entrance.', 'عند المدخل.'],
+    ['g6_screens', ['The museum uses smart ___', 'and amazing shows.'], ['screens', 'cars', 'boats'], 'screens', 'Modern technology.', 'تكنولوجيا حديثة.']]);
+}
+async function mission3() {   // Al Galala, p 73
+  set('photo', { img: 'g6_galala' });
+  g.say(T('Mission 3: Al Galala, Egypt’s city above the clouds!', 'المهمة ٣: الجلالة، مدينة مصر فوق السحاب!'), 'point'); await g.next();
+  await gaps([['g6_galala', ['Al Galala is a smart city', 'near Ain ___.'], ['Sokhna', 'Shams', 'Luxor'], 'Sokhna', 'On the Red Sea.', 'على البحر الأحمر.'],
+    ['g6_cablecar', ['The cable car goes from', 'the mountain to the ___.'], ['sea', 'desert', 'museum'], 'sea', 'Blue water.', 'المية الزرقا.'],
+    ['g6_emptyland', ['In the past,', 'the area ___ empty.'], ['was', 'were', 'did'], 'was', 'Verb to be, past, one place.', 'فعل be في الماضي، مكان واحد.'],
+    ['g6_movingin', ['More families', '___ moving in.'], ['are', 'is', 'was'], 'are', 'families = they.', 'families = they.']]);
+}
+async function mission4() {   // the bundle of sticks, audio p 106
+  set('photo', { img: 'g6_oldfarmer' });
+  g.say(T('Mission 4: an old farmer by the Nile and his three sons. Listen to the story!', 'المهمة ٤: فلاح عجوز جنب النيل وولاده التلاتة. اسمع الحكاية!'), 'point'); await g.next();
+  await gaps([['g6_sonsargue', ['The three sons', 'were always ___.'], ['fighting', 'sleeping', 'singing'], 'fighting', 'Look at their faces.', 'بص على وشوشهم.'],
+    ['g6_trybreak', ['The bundle of sticks', 'was ___ to break.'], ['hard', 'easy', 'soft'], 'hard', 'Each son tried and failed.', 'كل ابن حاول وفشل.'],
+    ['g6_singlestick', ['They broke', 'the single sticks ___.'], ['easily', 'never', 'slowly'], 'easily', 'One stick is weak.', 'العصاية لوحدها ضعيفة.'],
+    ['g6_worktogether', ['Unity', 'gives ___.'], ['strength', 'money', 'sticks'], 'strength', 'Together you are strong.', 'مع بعض تبقوا أقويا.']]);
+}
+async function mission5() {   // Benban, p 79
+  set('photo', { img: 'g6_benban' });
+  g.say(T('Mission 5: Egypt goes green! Mariam writes about Benban Solar Park.', 'المهمة ٥: مصر بتتحول للأخضر! مريم بتكتب عن محطة بنبان للطاقة الشمسية.'), 'point'); await g.next();
+  await gaps([['g6_benban', ['Benban Solar Park', 'is near ___.'], ['Aswan', 'Cairo', 'Luxor'], 'Aswan', 'In Upper Egypt.', 'في الصعيد.'],
+    ['g6_solarworker', ['The project created', 'thousands of ___.'], ['jobs', 'robots', 'machines'], 'jobs', 'Work for engineers and builders.', 'شغل للمهندسين والبنّائين.'],
+    ['g6_hospital', ['It gives electricity to homes,', 'schools and ___.'], ['hospitals', 'rivers', 'deserts'], 'hospitals', 'Places for sick people.', 'أماكن للعيانين.']]);
+  set('card', { photos: ['g6_benban'], lines: ['I think Benban is', 'a great project.'] });
+  g.say(T('Fact or opinion?', 'حقيقة ولا رأي؟'), 'think');
+  await g.choice({ options: ['opinion', 'fact'], correct: 'opinion', hint: T('"I think …"', '"I think …" = أنا شايف.'), ok: T(`“I think …” is an ${kw('opinion')}.`, `“I think …” ده ${kw('رأي')}.`) });
+}
+async function mission6() {   // the Lotus Chalice, p 81
+  set('photo', { img: 'g6_chalice' });
+  g.say(T('Mission 6: make a display board about the Lotus Chalice!', 'المهمة ٦: اعمل لوحة عرض عن كأس اللوتس!'), 'point'); await g.next();
+  await gaps([['g6_chalice', ['This chalice is', 'made of ___.'], ['alabaster', 'gold', 'clay'], 'alabaster', 'A white stone.', 'حجر أبيض.'],
+    ['g6_lotus', ['It looks like a white', '___ flower.'], ['lotus', 'rose', 'jasmine'], 'lotus', 'Look at the flower.', 'بص على الوردة.'],
+    ['g6_tomb', ['It was found in King', '___’s tomb.'], ['Tutankhamun', 'Khufu', 'Ramses'], 'Tutankhamun', 'The king of the golden mask.', 'ملك القناع الدهبي.'],
+    ['g6_gemhall', ['Now, it is in the', 'Grand Egyptian ___.'], ['Museum', 'Market', 'School'], 'Museum', 'Near the Pyramids.', 'جنب الأهرامات.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: '/t/', value: 't', c: 0 }, { label: '/d/', value: 'd', c: 1 }, { label: '/ɪd/', value: 'id', c: 2 }];
+  const W = [['cooked', 'cook', 't'], ['washed', 'wash', 't'], ['jumped', 'jump', 't'], ['watched', 'watch', 't'], ['helped', 'help', 't'], ['laughed', 'laugh', 't'],
+    ['played', 'play', 'd'], ['called', 'call', 'd'], ['smiled', 'smile', 'd'], ['painted', 'paint', 'id'], ['visited', 'visit', 'id'], ['started', 'start', 'id'], ['wanted', 'want', 'id']];
+  const WHY = { t: 'ends with p, k, f, s, ch or sh', d: 'ends with a vowel or a voiced sound', id: 'ends with t or d' };
+  const items = W.map(([t, f, ans]) => ({ t, ans, pic: spic('g6_v_' + f), box: '0 0 100 100', why: `“${f}” ${WHY[ans]}.` }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('/t/, /d/ or /ɪd/?', '/t/ ولا /d/ ولا /ɪd/؟'),
+    intro: T('Speed Round! How does the -ed sound: /t/, /d/ or /ɪd/? Be quick!', 'جولة السرعة! الـ -ed بتتنطق إزاي: /t/ ولا /d/ ولا /ɪd/؟ بسرعة!'),
+    think: T('/t/, /d/ or /ɪd/?', '/t/ ولا /d/ ولا /ɪd/؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Pack for a trip, visit the Grand Egyptian Museum and Al Galala, learn from the bundle of sticks, see Benban Solar Park and make a display board. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! جهّز شنطتك، وزور المتحف المصري الكبير والجلالة، واتعلّم من حزمة العصي، وشوف محطة بنبان، واعمل لوحة عرض. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can talk about travel, the Grand Egyptian Museum, Al Galala and Benban, use the past simple, tell a fact from an opinion and hear /t/, /d/ and /ɪd/. Next, try the questions of this unit.', 'بقيت تعرف تتكلم عن السفر والمتحف المصري الكبير والجلالة وبنبان، وتستخدم الماضي البسيط، وتفرّق بين الحقيقة والرأي، وتسمع /t/ و/d/ و/ɪd/. جرّب بعد كده أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
