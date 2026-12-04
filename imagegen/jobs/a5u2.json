@@ -1,0 +1,215 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a5_g_sky",
+   "seed": 600,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a wide clear blue sky with soft white clouds and a few birds flying, the tops of green palm trees at the bottom."
+  },
+  {
+   "file": "a5_g_water",
+   "seed": 601,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: one clear glass full of fresh water on a wooden kitchen table, a water jug beside it."
+  },
+  {
+   "file": "a5_g_light",
+   "seed": 602,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a desk lamp shining warm yellow light on a desk in a dark room at night."
+  },
+  {
+   "file": "a5_g_warmth",
+   "seed": 603,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a cosy living room in winter with a glowing electric heater and a thick woollen blanket on a sofa, rain on the window."
+  },
+  {
+   "file": "a5_g_puzzle",
+   "seed": 604,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a colourful jigsaw puzzle on a table, almost finished, with one single piece lying beside the empty gap."
+  },
+  {
+   "file": "a5_g_quiet",
+   "seed": 605,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a calm school library with tall bookshelves and two children about ten years old reading silently at a table, a finger on the lips of one child."
+  },
+  {
+   "file": "a5_sunrise",
+   "seed": 606,
+   "n": 1,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. The sun rising over the River Nile in the early morning, orange and pink sky, palm trees and a felucca on the water. No people.",
+   "ref": null
+  },
+  {
+   "file": "a5_football",
+   "seed": 607,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian children about ten years old playing football happily in a school playground, one kicking the ball."
+  },
+  {
+   "file": "a5_grandma_adam",
+   "seed": 608,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Adam, a 10-year-old Egyptian boy with short brown hair and a striped blue pyjama sitting on his bed at night, and his grandmother, a kind Egyptian woman about seventy with a white headscarf and glasses sitting beside him telling him a story; a bedside lamp is on."
+  },
+  {
+   "file": "a5_nubia",
+   "seed": 609,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A colourful Nubian village on the bank of the River Nile near Aswan: houses painted in bright blue, yellow and white with decorated walls and domed doorways, golden sand hills behind, palm trees, a felucca on the blue water. No people.",
+   "ref": null
+  },
+  {
+   "file": "a5_soldier_radio",
+   "seed": 610,
+   "n": 2,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian soldier about twenty-five with a short moustache, in a sand-coloured uniform and helmet, speaking into a field radio handset beside a big military radio set, in a sandy desert trench, calm and brave. No flags, no weapons.",
+   "ref": null
+  },
+  {
+   "file": "a5_pigeon",
+   "seed": 611,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grey and white homing pigeon flying over desert mountains with a tiny rolled paper tied to its leg, blue sky.",
+   "ref": null
+  },
+  {
+   "file": "a5_postman",
+   "seed": 612,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian postman about forty with a moustache, in a blue uniform and cap with a big leather bag full of envelopes, knocking on the wooden door of an Egyptian apartment building, a child peeking happily from the window.",
+   "ref": null
+  },
+  {
+   "file": "a5_email",
+   "seed": 613,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian girl with a black ponytail sitting at a computer at home, smiling, an envelope icon flying out of the screen, no text on the screen."
+  },
+  {
+   "file": "a5_paper_letter",
+   "seed": 614,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. An old paper letter in an envelope lying forgotten at the back of an open wooden drawer, a little sad cartoon face on the envelope, a mobile phone and a laptop on the desk above. No people.",
+   "ref": null
+  },
+  {
+   "file": "a5_kids_world",
+   "seed": 615,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: children of many different countries and skin colours, about ten years old, wearing different traditional clothes, holding hands in a circle on green grass around a small globe, smiling."
+  },
+  {
+   "file": "a5_handshake",
+   "seed": 616,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: two boys about ten years old from different countries shaking hands warmly and smiling in a school yard."
+  },
+  {
+   "file": "a5_happy_park",
+   "seed": 617,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian families and children happily playing together in a green park with flowers, a slide and balloons."
+  },
+  {
+   "file": "a5_khaled_mic",
+   "seed": 618,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Khaled, a 10-year-old Egyptian boy with short straight black hair, round face and an orange school shirt standing at a microphone on a small stage in an Egyptian school yard in the morning, looking shy and nervous, pupils standing in lines in front of him."
+  },
+  {
+   "file": "a5_khaled_sad",
+   "seed": 619,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Khaled, a 10-year-old Egyptian boy with short straight black hair, round face and an orange school shirt standing in a school corridor looking embarrassed and sad, holding a sheet of paper, two pupils in the background whispering and laughing."
+  },
+  {
+   "file": "a5_t_1",
+   "seed": 620,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian girl with a black ponytail holding a paintbrush, standing proudly beside several of her colourful paintings of flowers and the Nile pinned on a wall."
+  },
+  {
+   "file": "a5_t_2",
+   "seed": 621,
+   "n": 2,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian postman about forty with a moustache in a blue uniform handing exactly two white envelopes to a smiling grown-up woman at her door.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_3",
+   "seed": 622,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian farmer about forty with a moustache in a light blue galabeya watering rows of small green plants with a watering can.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_4",
+   "seed": 623,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up factory manager about fifty with grey hair in a suit shaking hands with a group of happy grown-up workers in blue overalls in a factory, giving them a certificate.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_5",
+   "seed": 624,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian grandmother about seventy with a white headscarf telling stories to three children sitting around her on a carpet in the evening."
+  },
+  {
+   "file": "a5_t_6",
+   "seed": 625,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian girl kneeling in a garden planting exactly two small red rose plants in the soil with a small shovel."
+  },
+  {
+   "file": "a5_t_7",
+   "seed": 626,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian school children about ten years old looking up and reading big colourful picture signs (only pictures and arrows, no letters) on a school wall."
+  },
+  {
+   "file": "a5_t_8",
+   "seed": 627,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up sports coach about thirty-five with a whistle and a cap talking to a group of young football players about twelve years old on a green field before a match.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_9",
+   "seed": 628,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. Two grown-up cleaning women with headscarves wiping and cleaning tables in a bright school canteen.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_10",
+   "seed": 629,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian family (father, mother and a boy) at the door of their apartment waving goodbye to visiting relatives who are leaving."
+  },
+  {
+   "file": "a5_t_11",
+   "seed": 630,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up taxi driver about forty with a moustache stopping his car at a red traffic light at a pedestrian crossing in a Cairo street with plain flat-roofed beige buildings, no domes.",
+   "ref": null
+  },
+  {
+   "file": "a5_t_12",
+   "seed": 631,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 7-year-old Egyptian boy on a balcony pointing happily at exactly two white pigeons sitting on the railing."
+  }
+ ]
+}
