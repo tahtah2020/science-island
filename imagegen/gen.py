@@ -125,7 +125,7 @@ def providers():
         p.append("together")
     if GEMINI:
         p.append("gemini")
-    if os.environ.get("NO_POLLINATIONS", "") != "1":
+    if os.environ.get("USE_POLLINATIONS", "") == "1":   # off: tested 4 Dec 2026, low quality, watermark, mostly HTTP 404
         p.append("pollinations")
     return p
 
