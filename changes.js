@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'لعب أسئلة الدرس بدون تسجيل',
+    items: [
+      { text: 'زرار «العب أسئلة الدرس ده دلوقتي» في كل صفحة درس يفتح الأسئلة فورًا بدون تسجيل' },
+      { text: 'في آخر الجولة يكتب الطالب اسمه ليحفظ نقاطه', links: [{ label: 'جرّب درس', href: 'lessons/science-g5-ch7-l3.html', ch: 'ch7' }] }
+    ] },
   { date: '2026-12-04', title: 'English Grade 6: owner\'s corrections',
     items: [
       { text: 'Unit 6: Mr. Youssef helped fix the sink is now True; Unit 5: yesterday morning; Unit 4: Natural resources help, new meaning of protect' },

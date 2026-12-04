@@ -88,6 +88,7 @@ h2{font-family:var(--head);color:var(--navy);font-size:24px;font-weight:700;line
 h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--gold);margin-top:6px}
 .lead{background:var(--card);border-radius:18px;padding:16px 20px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,122,163,.08);font-size:18.5px;font-weight:600}
 .cta{display:inline-block;background:linear-gradient(180deg,#ec7352,#d9542f);color:#fff!important;text-decoration:none;font-weight:800;font-size:18px;padding:13px 28px;border-radius:999px;margin:14px 0;box-shadow:0 5px 0 #b3401f,0 8px 16px rgba(226,96,63,.3)}
+.cta-note{margin:-6px 0 10px;font-size:14px;color:#3a5c75;font-weight:600}
 .cta:active{transform:translateY(2px);box-shadow:0 3px 0 #b3401f}
 .q{background:var(--card);border-radius:18px;padding:14px 20px 16px;margin:16px 0;border:1px solid var(--line);box-shadow:0 3px 12px rgba(23,54,79,.06)}
 .q h3{margin:0 0 8px;font-size:19.5px;font-weight:800;line-height:1.8;color:var(--navy)}
@@ -278,13 +279,14 @@ ${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}
     const body = `${crumbs(bc)}
 <h1>أسئلة على درس ${esc(lessonName)} ${esc(subAr)} ${esc(gradeAr)} – ترم أول</h1>
 <p class="lead">هذه الصفحة للطالب وولي الأمر: أسئلة تدريبية بإجاباتها على درس <strong>${esc(lessonName)}</strong> من ${uw} «${esc(c.titleAr)}» في ${esc(subAr)} ${esc(gradeAr)}، للمنهج المصري. جرّب أن تجيب أولًا ثم اقرأ الإجابة.</p>
-<a class="cta" href="/index.html">العب هذا الدرس مع ريشو</a>
+<a class="cta" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 العب أسئلة الدرس ده دلوقتي</a>
+<p class="cta-note">بدون تسجيل: تبدأ الأسئلة فورًا، وتكتب اسمك في الآخر لو حابب تحفظ نقاطك.</p>
 ${S ? searchedHtml(S.faq) : ''}
 ${!S && items.length ? `<p class="lead"><strong>الخلاصة:</strong> ${esc(items[0].filled || (items[0].q + ' الإجابة: ' + items[0].a))}.</p>` : ''}
 ${concepts.length ? `<h2>أهم ما يغطيه الدرس</h2>\n<ul class="links">${concepts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <h2>أسئلة تدريبية بالإجابات</h2>
 ${withTg(qHtml, 'lesson')}
-<a class="cta" href="/index.html">أكمل التدريب باللعب: أسئلة يومية ومراجعة وامتحان شهري</a>
+<a class="cta" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 اختبر نفسك في الدرس ده كلعبة</a>
 <!--LESSON_NAV-->`;
 
     const schema = [

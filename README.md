@@ -488,6 +488,15 @@ All files of a chapter except its game page go in its subject's folder (`science
 - `robots.txt` (allows all, blocks `/tools/` and `/shots/`, points to the sitemap) and `sitemap.xml` (two URLs) sit at the root. Do not block noindex pages in `robots.txt`: Google must crawl them to see the tag. Add a URL to the sitemap only when the page is meant to appear in search.
 - Search Console: property `motafawek.com` (Domain, verified with a DNS TXT record in Cloudflare), then submit `https://motafawek.com/sitemap.xml`.
 
+## Guest play from lesson pages (4 Dec 2026)
+GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google and left; on the home page only 298 of 1,247 new visitors finished the sign-up steps.
+- Every lesson page (`lessons/*-l<N>.html`, built by `tools/make_seo_pages.js`) now links its two buttons to `play.html?ch=<chapter id>&l=<N>` («🎮 العب أسئلة الدرس ده دلوقتي», with the line «بدون تسجيل»).
+- `play.html` (noindex): uses the child already playing on this device when the grade matches, else another player of that grade, else makes a guest with `SI.guestFor(grade, 'ar')` (player `{ name: 'بطل', guest: 1 }`), sets the chapter and opens `quiz.html#lesson=N`.
+- `quiz.html#lesson=N`: that lesson's ideas in book order, at most 8 normal + 1 Boss, second chance, results «خلّصت الدرس!» with stars (not stored as the chapter Quest's stars) and a «الدرس اللي بعده» button.
+- A guest sees «🎉 احفظ نقاطك» on the results panel (boy/girl + first name) → `SI.saveGuest(name, g)` keeps the same player and points. On the home page a guest shows «ضيف · اكتب اسمك»; tapping it opens the name step and saves the same player. `SI.renamePlayer` also ends guest mode.
+- Guests are kept out of the stars list (`LB.counts`) and get no recovery code (`sync.run`/`sync.auto`) until a name is saved.
+- GA4: `lesson_play` (lesson, who = new/guest/player), `guest_save_shown`, `guest_saved`, quiz events with `mode: 'lesson'`; every event carries `guest` 1/0 (register it as an event-scoped custom dimension to split reports).
+
 ## Search pages (SEO and GEO)
 - `node tools/make_seo_pages.js` builds static, indexable pages from `chapters.js` and each ready chapter's Arabic questions file: `lessons/<subject>-<grade>-<chapter>-l<N>.html` (one per lesson: title, key concepts, up to 8 practice questions with answers, FAQPage schema, button to the game), one test page per chapter or unit (`lessons/<subject>-<grade>-<chapter>.html`, 15 mixed questions, titled like the searches people make: «اختبار على الفصل الأول علوم الصف الخامس الابتدائي ترم أول»), one monthly review page per monthly test in `window.EXAMS` (`lessons/<subject>-<grade>-review-<exam>.html`, «مراجعة شهر أكتوبر …»), a hub per grade and subject (`lessons/<subject>-<grade>.html`), `lessons/index.html`, and it rewrites `sitemap.xml` and `llms.txt`.
 - 2 Dec 2026 (owner): every generated page has a Telegram box `tgBox(place)` («اشترك في قناة متفوّق على تليجرام», aimed at parents, link `https://t.me/motafawek`): after the 3rd question (`data-tg="lesson"` / `lesson_review`) and before the footer (`lesson_footer`). A click sends GA `telegram_click` with `from` and `page`.

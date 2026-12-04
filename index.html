@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261204t132702">
+<link rel="stylesheet" href="common.css?v=20261204t134152">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -188,8 +188,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t132702">
-      <img src="assets/banner.jpg?v=20261204t132702" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t134152">
+      <img src="assets/banner.jpg?v=20261204t134152" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -341,9 +341,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261204t132702"></script>
-<script src="common.js?v=20261204t132702"></script>
-<script src="chapters.js?v=20261204t132702"></script>
+<script src="firebase-config.js?v=20261204t134152"></script>
+<script src="common.js?v=20261204t134152"></script>
+<script src="chapters.js?v=20261204t134152"></script>
 <script>
 (() => {
   'use strict';
@@ -355,7 +355,8 @@ details.about>*:not(summary){margin-inline:18px}
   const STEP_EVENT = { stepWho: 'onboarding_who', stepGrade: 'onboarding_grade', stepTrack: 'onboarding_track', stepGender: 'onboarding_gender', stepName: 'onboarding_name', stepCode: 'onboarding_code' }, seen = new Set();
   const show = id => { if (!seen.has(id)) { seen.add(id); ga(STEP_EVENT[id]); } steps.forEach(s => $('#' + s).hidden = s !== id); const f = $('#' + id).querySelector('button:not(:disabled), input'); if (f) f.focus({ preventScroll: true }); };
   const choice = { grade: 'g5', track: 'lang', g: '' };
-  let fixId = null;   // an existing player who has not said boy or girl yet
+  let fixId = null;
+  let guestId = null;   // a guest from a lesson page (play.html) who now writes a name: same player, points stay   // an existing player who has not said boy or girl yet
   /* coming from adventures.html with no player of that grade: the new player gets that grade, then the adventure opens */
   let advPending = null;
   try { advPending = /[?&]adv=1\b/.test(location.search) ? JSON.parse(sessionStorage.getItem('si.adv') || 'null') : null; } catch (e) {}
@@ -383,9 +384,9 @@ details.about>*:not(summary){margin-inline:18px}
     const box = $('#playerList');
     list.forEach(([id, p]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'who';
-      const tag = [p.grade && p.grade !== 'g5' || manyGrades ? (GRADE_TAG[p.grade || 'g5'] || '')[p.track === 'ar' ? 1 : 0] : '', p.track === 'ar' ? 'عربي' : ''].filter(Boolean).join(' · ');   // the grade shows when the device has players of different grades
+      const tag = [p.guest ? 'ضيف · اكتب اسمك' : '', p.grade && p.grade !== 'g5' || manyGrades ? (GRADE_TAG[p.grade || 'g5'] || '')[p.track === 'ar' ? 1 : 0] : '', p.track === 'ar' ? 'عربي' : ''].filter(Boolean).join(' · ');   // the grade shows when the device has players of different grades
       b.innerHTML = `<span class="av">${SI.esc(p.name.charAt(0).toUpperCase())}</span>${SI.esc(p.name)}${tag ? ` <small>(${tag})</small>` : ''}`;
-      b.onclick = () => { SI.usePlayer(id); SI.sfx.tick(); if (!p.g) { fixId = id; $('#genderBack').hidden = true; show('stepGender'); } else enter(); };
+      b.onclick = () => { SI.usePlayer(id); SI.sfx.tick(); if (p.guest) { guestId = id; choice.grade = p.grade || 'g5'; choice.track = p.track || 'ar'; show('stepName'); return; } if (!p.g) { fixId = id; $('#genderBack').hidden = true; show('stepGender'); } else enter(); };
       /* ✏️ change the name (owner, 20 Nov 2026: on the home page, beside each name); points and progress stay */
       const w = document.createElement('span'); w.className = 'pw';
       const e = document.createElement('button'); e.type = 'button'; e.className = 'edit';
@@ -451,6 +452,11 @@ details.about>*:not(summary){margin-inline:18px}
     if (!choice.g) { $('#nameErr').textContent = 'Tap boy or girl first · اختر بطل أو بطلة'; SI.sfx.bad(); return; }
     const r = SI.checkName($('#nameInput').value);
     if (!r.ok) { $('#nameErr').textContent = r.msg; $('#nameInput').style.borderColor = '#e2603f'; $('#nameErr').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); SI.sfx.bad(); return; }
+    if (guestId) {
+      const s2 = SI.saveGuest(r.name, choice.g, guestId);
+      if (!s2.ok) { $('#nameErr').textContent = s2.msg; SI.sfx.bad(); return; }
+      SI.sfx.ok(); enter(); return;
+    }
     SI.addPlayer({ name: r.name, grade: choice.grade, track: choice.track, g: choice.g });
     ga('onboarding_done', { grade: choice.grade, track: choice.track });
     SI.sfx.ok(); enter();   // Reesho introduces himself

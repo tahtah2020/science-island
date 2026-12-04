@@ -124,6 +124,12 @@ body{
 
 /* overlays */
 .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(143,211,238,.45);backdrop-filter:blur(4px)}
+.gsave{background:#e9f7f0;border:2px dashed #2e9e6b;border-radius:18px;padding:12px 14px;margin:10px 0;text-align:center}
+.gsave p{margin:6px 0;font-weight:700;line-height:1.6}
+.gsave .gpick{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.gsave [data-gp][aria-pressed="true"]{background:#2e9e6b;color:#fff}
+.gsave input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #9fdcc4;margin:4px 0;text-align:center}
+.gsave .gerr{color:#c2410c;font-weight:800;min-height:1.2em;margin:4px 0}
 .panel{background:#fff8ea;border-radius:28px;padding:22px 26px;max-width:480px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(31,61,87,.25)}
 .panel h2{margin:6px 0 4px;font-size:32px;font-weight:900}
 .panel p{margin:6px 0 14px;font-weight:700;font-size:17px;line-height:1.45}
@@ -418,9 +424,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261204t132702"></script>
-<script src="chapters.js?v=20261204t132702"></script>
-<script src="common.js?v=20261204t132702"></script>
+<script src="firebase-config.js?v=20261204t134152"></script>
+<script src="chapters.js?v=20261204t134152"></script>
+<script src="common.js?v=20261204t134152"></script>
 <script>
 (() => {
 'use strict';
@@ -1342,6 +1348,15 @@ function buildQuest() {
   const extra = bonus.length ? [Object.assign(variantOf(bonus[Math.floor(Math.random() * bonus.length)]), { mode: 'normal' })] : [];
   return seq.concat(shuffle(boss), extra);   // one bonus question after the Boss round; it never counts for the stars
 }
+/* One lesson (quiz.html#lesson=N, from a lesson page through play.html, 4 Dec 2026): that lesson's ideas in the book's order,
+   at most 8 normal ones then one Boss idea, so a visitor finishes a short round and sees the result */
+const LESSON_N = +((/^#lesson=(\d+)/.exec(location.hash) || [])[1] || 0);
+function buildLesson(n) {
+  const ideas = window.IDEAS.filter(I => !I.bonus && I.lesson === n);
+  const normal = ideas.filter(I => !I.boss).slice(0, 8), boss = ideas.filter(I => I.boss).slice(0, 1);
+  return normal.map(I => variantOf(I)).concat(boss.map(I => Object.assign(variantOf(I), { mode: 'boss' })));
+}
+const lessonName = n => ((AR ? CH.lessonsAr : CH.lessons) || CH.lessonsAr || [])[n - 1] || '';
 /* Daily 5: ideas due for review first, then the ones the player knows least */
 function buildDaily() {
   const cards = SI.chProf().cards || {}, due = dueCards();
@@ -1449,6 +1464,31 @@ const track = (name, params) => {
 const trackAnswer = (q, r, mode) => SI.ga('question_answer', { mode, chapter: q.ch || CH.id || '', q_id: (q.ch || CH.id || '') + ':' + String(q.id || '').split('.')[0],
   lesson: q.lesson || 0, level: q.level || '', correct: r.firstTry ? 1 : 0, timeout: r.timeout ? 1 : 0 });
 
+/* guest (came from a lesson page, no name yet): save the name at the end of the round; points stay with the same player */
+function guestBox() {
+  return `<div class="gsave" id="gsave"><b>🎉 ${T('Save your points', 'احفظ نقاطك')}</b>
+    <p>${T('Write your first name so your points are kept, you join Motafawek Stars, and you continue from here next time.', 'اكتب اسمك الأول علشان نقاطك تتحفظ، وتدخل نجوم متفوّق، وتكمّل من هنا المرة الجاية.')}</p>
+    <div class="gpick"><button class="btn" type="button" data-gp="m">👦 ${T('Boy', 'بطل')}</button><button class="btn" type="button" data-gp="f">👧 ${T('Girl', 'بطلة')}</button></div>
+    <input id="gname" type="text" dir="auto" maxlength="14" autocomplete="given-name" placeholder="${T('First name', 'الاسم الأول')}" aria-label="${T('First name', 'الاسم الأول')}">
+    <p class="gerr" role="alert"></p>
+    <button class="btn primary" type="button" id="gsaveBtn">${T('Save', 'احفظ')}</button></div>`;
+}
+function wireGuest(o) {
+  const box = $('#gsave', o); if (!box) return;
+  let g = '';
+  SI.ga('guest_save_shown', {});
+  box.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => { g = b.dataset.gp; sfx.tick(); box.querySelectorAll('[data-gp]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#gname', box).focus(); });
+  const err = m => { $('.gerr', box).textContent = AR ? (m.split('\n')[1] || m) : m.split('\n')[0]; sfx.bad(); };
+  const save = () => {
+    if (!g) return err('Tap boy or girl first\nاختار بطل أو بطلة الأول');
+    const r = SI.saveGuest($('#gname', box).value, g);
+    if (!r.ok) return err(r.msg || '');
+    sfx.ok();
+    box.innerHTML = `<b>✅ ${T(`Saved, ${esc(r.name)}!`, `اتحفظ يا ${esc(r.name)}!`)}</b><p>${T(`Your points are saved. Play more lessons from the ${SI.chWords()} page.`, `نقاطك اتحفظت. ${g === 'f' ? 'العبي' : 'العب'} دروس تانية من صفحة ${SI.chWords()}.`)}</p><a class="btn" href="${SI.CHAPTERS_PAGE}">${SI.chWords()}</a>`;
+  };
+  $('#gsaveBtn', box).onclick = save;
+  $('#gname', box).addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+}
 async function results(kind, res, total, extraXP = 0) {
   const acc = total ? res.firstRight / total : 0;
   const stars = acc >= .9 ? 3 : acc >= .7 ? 2 : acc > 0 ? 1 : 0;
@@ -1460,22 +1500,25 @@ async function results(kind, res, total, extraXP = 0) {
   const gain = SI.addXP(score + extraXP, banked, { k: kind, ch: CH.id, m: score, of: total, ok: res.firstRight, st: kind === 'quest' ? stars : undefined }); banked = 0;
   const levelUp = gain.after.n > gain.before.n;
   sfx.win(); confetti(60); SI.voice('finish');
-  const me = SI.player();
+  const me = SI.player(), GUEST = !!me.guest;
+  const nextL = kind === 'lesson' && LESSON_N < ((CH.lessonsAr || CH.lessons || []).length) && window.IDEAS.some(I => !I.bonus && I.lesson === LESSON_N + 1) ? LESSON_N + 1 : 0;
   say(stars === 3 ? T(`Amazing, ${esc(me.name)}! You are a real expert on ${esc(CH.title)}!`, G(`مذهل يا ${esc(me.name)}! إنت خبير حقيقي في ${esc(SI.chTitle(CH))}!`, `مذهل يا ${esc(me.name)}! إنتي خبيرة حقيقية في ${esc(SI.chTitle(CH))}!`)) : T(`Nice work, ${esc(me.name)}! Play again to get more stars.`, G(`شغل حلو يا ${esc(me.name)}! العب تاني علشان تاخد نجوم أكتر.`, `شغل حلو يا ${esc(me.name)}! العبي تاني علشان تاخدي نجوم أكتر.`)), 'celebrate');
-  const titles = AR ? { quest: G('خلّصت التحدي!', 'خلّصتي التحدي!'), daily: G('خلّصت خماسية اليوم!', 'خلّصتي خماسية اليوم!'), review: G('خلّصت المراجعة!', 'خلّصتي المراجعة!') } : { quest: 'Quest complete!', daily: 'Daily 5 done!', review: 'Review done!' };
+  const titles = AR ? { lesson: G('خلّصت الدرس!', 'خلّصتي الدرس!'), quest: G('خلّصت التحدي!', 'خلّصتي التحدي!'), daily: G('خلّصت خماسية اليوم!', 'خلّصتي خماسية اليوم!'), review: G('خلّصت المراجعة!', 'خلّصتي المراجعة!') } : { lesson: 'Lesson done!', quest: 'Quest complete!', daily: 'Daily 5 done!', review: 'Review done!' };
   const o = mk('div', 'overlay', `<div class="panel">
     <img class="hero" src="assets/parrot_${stars >= 2 ? 'celebrate' : 'thumbs'}.png" alt="">
     <h2>${titles[kind]}</h2>
-    ${kind === 'quest' ? `<div class="stars" aria-label="${T(`${stars} of 3 stars`, `${stars} من ٣ نجوم`)}">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div>` : ''}
+    ${kind === 'quest' || kind === 'lesson' ? `<div class="stars" aria-label="${T(`${stars} of 3 stars`, `${stars} من ٣ نجوم`)}">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div>` : ''}
     <div class="stats"><span>${T('Score', 'النقاط')}: ${score}</span><span>${T('Right first time', 'صح من أول مرة')}: ${res.firstRight} / ${total}</span>${kind === 'quest' ? `<span>${T('Best', 'أعلى نتيجة')}: ${bestScore}</span>` : ''}${extraXP ? `<span>🔥 ${T('Daily bonus', 'مكافأة اليوم')} +${extraXP}</span>` : ''}</div>
+    ${GUEST ? guestBox() : ''}
     ${levelBlock(gain)}
     ${kind === 'quest' ? SI.certBtn(Math.round(acc * 100)) : ''}
     ${kind === 'quest' ? (SI.parentBtn || (() => ''))(`⭐ تحدي ${CH.titleAr || CH.title}: ${'★'.repeat(stars)} (${res.firstRight} من ${total} صح من أول مرة)`) : ''}
     ${SI.shareBtn()}
-    <p class="rank" id="rank">${T('Saving your points…', 'بنحفظ نقاطك…')}</p>
+    ${GUEST ? '' : `<p class="rank" id="rank">${T('Saving your points…', 'بنحفظ نقاطك…')}</p>`}
     <p>${res.missed.length ? T(`Reesho saved <b>${res.missed.length}</b> tricky question${res.missed.length > 1 ? 's' : ''} for your review.`, `ريشو حفظ لك <b>${res.missed.length}</b> سؤال صعب علشان تراجعه.`) : T('Perfect! Come back tomorrow for your Daily 5.', G('ممتاز! ارجع بكرة لخماسية اليوم.', 'ممتاز! ارجعي بكرة لخماسية اليوم.'))}</p>
     <div class="row acts">
-      ${res.missed.length ? `<a class="btn primary" href="quiz.html#review">${T('Review now', 'راجع دلوقتي')}</a>` : ''}
+      ${nextL ? `<a class="btn primary" href="quiz.html#lesson=${nextL}">${T(`Next lesson ▸`, `الدرس اللي بعده ◂`)}</a>` : ''}
+      ${res.missed.length ? `<a class="btn${nextL ? '' : ' primary'}" href="quiz.html#review">${T('Review now', 'راجع دلوقتي')}</a>` : ''}
       <a class="btn" href="champions.html">⭐ ${T('Motafawek Stars', 'نجوم متفوّق')}</a>
       <a class="btn" href="map.html">${T('Map', 'الخريطة')}</a>
       <button class="btn" type="button" id="again">${T('Play again', 'العب تاني')}</button>
@@ -1487,7 +1530,8 @@ async function results(kind, res, total, extraXP = 0) {
   SI.rate.guard(o, 'a[href="map.html"], a[href="champions.html"]', 'results');   // Reesho asks for a rating before the player leaves (once per chapter)
   $('#again', o).onclick = () => location.reload();
   if (levelUp) { setTimeout(() => { sfx.level(); SI.voice('level'); banner(T('Level up!', 'مستوى جديد!'), `${T('Level', 'المستوى')} ${gain.after.n} · ${gain.after.title}`); }, 900); }
-  {
+  if (GUEST) wireGuest(o);
+  else {
     try {
       await SI.LB.submitWeek();
       const m = await SI.LB.me();
@@ -1889,13 +1933,31 @@ async function examMain() {
 
 async function main() {
   const me = SI.player();
-  const mode = /^#rescue\b/.test(location.hash) ? 'rescue' : /^#(daily|review)$/.test(location.hash) ? location.hash.slice(1) : (/^#preview/.test(location.hash) && SI.isOwner()) ? 'preview' : 'quest';   // preview opens only after the owner signs in on admin.html
+  const mode = LESSON_N ? 'lesson' : /^#rescue\b/.test(location.hash) ? 'rescue' : /^#(daily|review)$/.test(location.hash) ? location.hash.slice(1) : (/^#preview/.test(location.hash) && SI.isOwner()) ? 'preview' : 'quest';   // preview opens only after the owner signs in on admin.html
   say(T(`Hi, ${esc(me.name)}! I’m Reesho.`, `أهلًا يا ${esc(me.name)}! أنا ريشو.`), 'wave');
   const set = (t, s) => { $('#title').textContent = t; $('#subtitle').textContent = s; document.title = t + T(' · Motafawek', ' · متفوّق'); };
   const TITLE = SI.chTitle(CH);
 
   if (mode === 'preview') return preview(set);
   if (mode === 'rescue') return rescueMain(set);
+  if (mode === 'lesson') {
+    const list = buildLesson(LESSON_N);
+    if (!list.length) { location.replace('quiz.html#quest'); return; }
+    rememberVariants(list);
+    const LN = lessonName(LESSON_N);
+    set(T(`Lesson ${LESSON_N}${LN ? ': ' + LN : ''}`, `درس ${LN || LESSON_N}`), T(`${TITLE} · ${list.length} questions`, `${TITLE} · ${list.length} سؤال`));
+    try { const lp = JSON.parse(sessionStorage.getItem('si.lp') || 'null'); if (lp) { sessionStorage.removeItem('si.lp'); SI.ga('lesson_play', { lesson: lp.lesson, who: lp.who }); } } catch (e) {}
+    await intro(T(`Ready, ${esc(me.name)}?`, G(`جاهز يا ${esc(me.name)}؟`, `جاهزة يا ${esc(me.name)}؟`)), T(`${list.length} questions on this lesson`, `${list.length} سؤال على درس «${esc(LN)}»`),
+      T('Tap the right answer. Wrong? Try again: the 💡 button gives you a hint.', G('اختار الإجابة الصح. غلطت؟ جرّب تاني، وزرار 💡 بيديك تلميح.', 'اختاري الإجابة الصح. غلطتي؟ جرّبي تاني، وزرار 💡 بيديكي تلميح.')), T('Start', 'ابدأ'));
+    track('quiz_start', { mode: 'lesson', chapter: CH.id || '', lesson: LESSON_N });
+    const res = await playList(list, 'lesson');
+    const retry = res.missed.filter(q => q.mode !== 'boss');
+    if (retry.length) {
+      await banner(T('Second chance', 'فرصة تانية'), T('Try them again!', G('جرّبهم تاني!', 'جرّبيهم تاني!')));
+      await playList(retry.map(q => Object.assign({}, q, { mode: 'normal' })), 'retry');
+    }
+    return results('lesson', res, list.length);
+  }
   if (mode === 'quest') {
     let saved = loadRun();
     if (saved) {   // the child left in the middle: continue from the last question, or start again

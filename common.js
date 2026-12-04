@@ -64,6 +64,35 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     store.update(s => { const q = (s.players || {})[s.current]; if (q) q.seen = t; });
     return { kind: days < 0 ? 'intro' : days === 0 ? 'hello' : days === 1 ? 'back' : days < 7 ? 'miss' : 'missbig', days };
   }
+  /* ---------- guest play (4 Dec 2026): a visitor from a lesson page plays at once, without the sign-up steps ----------
+     The guest is a normal player marked guest:1 and called «بطل» (Reesho says «أهلًا يا بطل»). No recovery code, no stars list
+     until the child saves a name (saveGuest) at the end of the round or on the home page. */
+  const GUEST_NAME = 'بطل';
+  function guestFor(grade, track) {
+    const s = store.load(), ps = s.players || {};
+    const cur = ps[s.current];
+    if (cur && (cur.grade || 'g5') === grade) return player();                       // the child who is already playing
+    const same = Object.keys(ps).find(id => (ps[id].grade || 'g5') === grade && !ps[id].guest) || Object.keys(ps).find(id => (ps[id].grade || 'g5') === grade);
+    if (same) return usePlayer(same);
+    const id = rid();
+    store.update(t => { t.players = t.players || {}; t.players[id] = { name: GUEST_NAME, grade, track: track || 'ar', g: '', guest: 1 }; t.current = id; });
+    return player();
+  }
+  function saveGuest(raw, g, pid) {
+    const st0 = store.load(), id0 = pid || st0.current, me = (st0.players || {})[id0];
+    if (!me) return { ok: false, msg: '' };
+    const r = checkName(raw); if (!r.ok) return r;
+    if (Object.entries(players()).some(([id, q]) => id !== id0 && String(q.name || '').trim() === r.name)) return { ok: false, msg: 'Another player on this device already has this name. Add a letter or your family name.\nفيه لاعب تاني على الجهاز ده بنفس الاسم. زوّد حرف أو اسم العيلة' };
+    store.update(s => {
+      const q = (s.players || {})[id0]; if (!q) return;
+      q.name = r.name; if (g) q.g = g === 'f' ? 'f' : 'm'; delete q.guest; q.dirty = 1; q.dv = (q.dv || 0) + 1;
+      s.profiles = s.profiles || {}; const pr = s.profiles[id0] = s.profiles[id0] || {}; pr.nm = { n: r.name, at: Date.now() };
+    });
+    try { ga('guest_saved', {}); } catch (e) {}
+    try { if (id0 === st0.current) { sync.dirty(); LB.submitWeek().catch(() => {}); } } catch (e) {}
+    return { ok: true, name: r.name };
+  }
+  const isGuest = () => !!(player() || {}).guest;
   function usePlayer(id) { store.update(s => { if ((s.players || {})[id]) s.current = id; }); return player(); }
   function requirePlayer() { const p = player(); if (!p || !p.name) { location.href = HOME; return null; } return p; }
   /* per-player progress shared by all chapters: xp, daily streak, the chapter being played (cur) */
@@ -222,7 +251,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const old = me.name;
     store.update(s => {
       const q = (s.players || {})[id0]; if (!q) return;
-      q.name = r.name; q.dirty = 1; q.dv = (q.dv || 0) + 1;
+      q.name = r.name; delete q.guest; q.dirty = 1; q.dv = (q.dv || 0) + 1;
       s.profiles = s.profiles || {}; const pr = s.profiles[id0] = s.profiles[id0] || {};
       pr.nm = { n: r.name, at: Date.now() };
       Object.values(s.board || {}).forEach(b => Object.values(b || {}).forEach(e => { if (e && e.name === old) e.name = r.name; }));   // this device's copy of the stars list
@@ -676,7 +705,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     },
     board() { return 'all-time'; },
     weekPoints() { return Math.round(prof().xp || 0); },
-    counts() { const p = player(); return !!(p && p.name && p.name.toLowerCase() !== 'admin'); },   // the owner's own student players count too (owner, 6 Nov 2026)
+    counts() { const p = player(); return !!(p && p.name && !p.guest && p.name.toLowerCase() !== 'admin'); },   // a guest joins the stars list once a name is saved   // the owner's own student players count too (owner, 6 Nov 2026)
     localRows() {
       const b = (store.load().board || {})[this.board()] || {};
       return Object.entries(b).map(([id, v]) => Object.assign({ id }, v)).sort((a, c) => c.score - a.score);
@@ -943,7 +972,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       if (this._busy) return this._busy.then(() => this.run());
       const go = (async () => {
         const id = store.load().current, p = player();
-        if (!p || !p.name || p.name === 'Admin' || !this.enabled()) return { ok: false };
+        if (!p || !p.name || p.guest || p.name === 'Admin' || !this.enabled()) return { ok: false };   // a guest gets a code once a name is saved
         const db = await LB.ready(); if (!db || !(window.crypto && crypto.subtle)) return { ok: false };
         const fs = LB._fs, local = JSON.parse(JSON.stringify(prof())), dv0 = p.dv || 0;
         let code = p.code, merged = null, wrote = false;
@@ -991,7 +1020,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     auto() {
       if (!this.enabled()) return;
       const s = store.load(), p = (s.players || {})[s.current];
-      if (!p || !p.name || p.name === 'Admin') return;
+      if (!p || !p.name || p.guest || p.name === 'Admin') return;
       let seen = false; try { seen = sessionStorage.getItem('si.synced.' + s.current) === '1'; } catch (e) {}
       if (!p.code || p.dirty || !seen) setTimeout(() => this.run(), 1200);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { const q = player(); if (q && q.code && q.dirty) this.run(); } });
@@ -1151,13 +1180,14 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const GA_ID = 'G-XP595P45PX';
   const NOTRACK_KEY = 'si.notrack';
   const OWNER_PAGES = /^(admin|reviews|progress)\.html$/;
-  const PAGE_NAMES = { 'english-madeinegypt.html': "Made in Egypt Explorer", 'english-watersavers.html': "Water Savers", 'english-resources.html': "Resource Hunters", 'english-builders.html': "Community Builders", 'english-wonders.html': "Egypt Wonders Trail", 'english-nature.html': "Nature Ranger", 'duel.html': "Challenge a Friend", 'metallab.html': "Metal Lab", 'litmuslab.html': "Litmus Lab", 'egyptchain.html': "Egypt Food Trail", 'foodchain.html': "Food Chain Trail", 'watertrek.html': "Water Trek", 'photolab.html': "Leaf Lab", 'arabic-hope.html': "Hope Trail", 'arabic-qualities.html': "Garden of Qualities", 'arabic-homeland.html': "Guardians of the Homeland", 'english-dream.html': "Dream Big", 'english-team.html': "Team Heroes", 'english-stories.html': "Story Time", 'english-explore.html': "Explorer Day", 'english-family.html': "My Family Album", 'english-hello.html': "Hello, Friends!", 'english-dresses.html': "Wanda's Hundred Dresses", 'english-jobs.html': "Job Helpers", 'english-egypt.html': "Egypt Tour Guide", 'english-animals.html': "Forest Park Guide", 'english-community.html': "Community Helpers", 'studies-egyptland.html': "Journey Across Egypt", 'soilstone.html': "Soil and Stone", 'rubber.html': "Rubber Band Racer", 'windcar.html': "Wind Car Race", 'sound.html': "Sound Workshop", 'light.html': "Light and Shadow Lab", 'math-bridge.html': "The Ants’ Bridge", 'math-hill.html': "Rounding Hill", 'math-ferry.html': "The Tilting Ferry", 'math-duel.html': "Fox Duel", 'math-train.html': "The Crate Train", 'math-anthill.html': "Save the Ant Colony", 'math-ladder.html': "The Kitten’s Ladder", 'math-cage.html': "Reesho’s Cage", 'math-bus.html': "Ali’s Bus Stops", 'math-reesho-bakery.html': "Reesho’s Bakery", 'math-reesho-train.html': "Reesho’s Train", 'math-reesho-rocket.html': "Number Line Rocket", 'math-reesho-ladder.html': "Rescue Ladder", 'math-city.html': "Reesho’s City", 'math-treasure.html': "Treasure Underground", 'math-adventure.html': "Decimal Adventure", 'math-bakery.html': "Market Bakery Packers", 'math-corniche.html': "Corniche Tilers", 'math-sinai.html': "Sinai Number Trail", 'studies-treasures.html': "Egypt’s Treasure Hunt", 'studies-civ.html': "Time Trip to Ancient Egypt", 'english-everglades.html': "Everglades Journey", 'english-resources.html': "Resource Rangers", 'english-town.html': "Town and Village Tour", 'waterlab.html': "Water Journey", 'weatherlab.html': "Weather Station", 'nursery.html': "Animal Nursery", 'english-weather.html': "Weather Watch", 'english-body.html': "Healthy Body Hero", 'english-nile.html': "Nile Explorer", 'growthpath.html': "Growth Path", 'flowerlab.html': "Flower Lab", 'growlab.html': "Growth Lab", 'bloodtrip.html': "Blood Express", 'math-climb.html': "Climb the Line", 'math-balance.html': "Keep It Level", 'math-signs.html': "Sign Patrol", 'math-park.html': "A Day at the Park", 'math-capsule.html': "The Time Capsule", 'math-seesaw.html': "Balance the Seesaw", 'math-boxes.html': "Food Bank Packers", 'studies-arab.html': "Arab Homeland Explorer", 'english-senses.html': "Senses Explorer", 'studies-city.html': "City Planner", 'studies-compass.html': 'Compass Trail', 'studies-egypt.html': 'Egypt Explorer', 'math-addsub.html': "Ant Colony Count", 'math-placevalue.html': "Place Value Nest", 'index.html': 'Home', 'chapters.html': 'Chapters', 'map.html': 'Island map', 'arm.html': 'Arm Mechanic', 'seasons.html': 'Season Explorer', 'seedlab.html': 'Seed Lab', 'flame.html': 'Flame Lab', 'breath.html': 'Breath Lab', 'foodtrip.html': 'Food Journey', 'habitat.html': 'Habitat Explorer', 'butterfly.html': 'Butterfly Garden', 'garden.html': 'My Little Garden', 'atomlab.html': 'Atom Lab', 'heatlab.html': 'Heat Lab', 'math-decimals.html': 'Decimal Dock', 'forcelab.html': 'Force Lab', 'celllab.html': 'Cell Lab', 'skywatch.html': 'Sky Watch', 'wardrobe.html': 'Reesho wardrobe', 'aquarium.html': 'Motafawek aquarium', 'champions.html': 'Champions', 'contact.html': 'Contact', 'parent.html': 'Parent page', 'reviews.html': 'Owner page',
+  const PAGE_NAMES = { 'english-madeinegypt.html': "Made in Egypt Explorer", 'english-watersavers.html': "Water Savers", 'english-resources.html': "Resource Hunters", 'english-builders.html': "Community Builders", 'english-wonders.html': "Egypt Wonders Trail", 'english-nature.html': "Nature Ranger", 'duel.html': "Challenge a Friend", 'metallab.html': "Metal Lab", 'litmuslab.html': "Litmus Lab", 'egyptchain.html': "Egypt Food Trail", 'foodchain.html': "Food Chain Trail", 'watertrek.html': "Water Trek", 'photolab.html': "Leaf Lab", 'arabic-hope.html': "Hope Trail", 'arabic-qualities.html': "Garden of Qualities", 'arabic-homeland.html': "Guardians of the Homeland", 'english-dream.html': "Dream Big", 'english-team.html': "Team Heroes", 'english-stories.html': "Story Time", 'english-explore.html': "Explorer Day", 'english-family.html': "My Family Album", 'english-hello.html': "Hello, Friends!", 'english-dresses.html': "Wanda's Hundred Dresses", 'english-jobs.html': "Job Helpers", 'english-egypt.html': "Egypt Tour Guide", 'english-animals.html': "Forest Park Guide", 'english-community.html': "Community Helpers", 'studies-egyptland.html': "Journey Across Egypt", 'soilstone.html': "Soil and Stone", 'rubber.html': "Rubber Band Racer", 'windcar.html': "Wind Car Race", 'sound.html': "Sound Workshop", 'light.html': "Light and Shadow Lab", 'math-bridge.html': "The Ants’ Bridge", 'math-hill.html': "Rounding Hill", 'math-ferry.html': "The Tilting Ferry", 'math-duel.html': "Fox Duel", 'math-train.html': "The Crate Train", 'math-anthill.html': "Save the Ant Colony", 'math-ladder.html': "The Kitten’s Ladder", 'math-cage.html': "Reesho’s Cage", 'math-bus.html': "Ali’s Bus Stops", 'math-reesho-bakery.html': "Reesho’s Bakery", 'math-reesho-train.html': "Reesho’s Train", 'math-reesho-rocket.html': "Number Line Rocket", 'math-reesho-ladder.html': "Rescue Ladder", 'math-city.html': "Reesho’s City", 'math-treasure.html': "Treasure Underground", 'math-adventure.html': "Decimal Adventure", 'math-bakery.html': "Market Bakery Packers", 'math-corniche.html': "Corniche Tilers", 'math-sinai.html': "Sinai Number Trail", 'studies-treasures.html': "Egypt’s Treasure Hunt", 'studies-civ.html': "Time Trip to Ancient Egypt", 'english-everglades.html': "Everglades Journey", 'english-resources.html': "Resource Rangers", 'english-town.html': "Town and Village Tour", 'waterlab.html': "Water Journey", 'weatherlab.html': "Weather Station", 'nursery.html': "Animal Nursery", 'english-weather.html': "Weather Watch", 'english-body.html': "Healthy Body Hero", 'english-nile.html': "Nile Explorer", 'growthpath.html': "Growth Path", 'flowerlab.html': "Flower Lab", 'growlab.html': "Growth Lab", 'bloodtrip.html': "Blood Express", 'math-climb.html': "Climb the Line", 'math-balance.html': "Keep It Level", 'math-signs.html': "Sign Patrol", 'math-park.html': "A Day at the Park", 'math-capsule.html': "The Time Capsule", 'math-seesaw.html': "Balance the Seesaw", 'math-boxes.html': "Food Bank Packers", 'studies-arab.html': "Arab Homeland Explorer", 'english-senses.html': "Senses Explorer", 'studies-city.html': "City Planner", 'studies-compass.html': 'Compass Trail', 'studies-egypt.html': 'Egypt Explorer', 'math-addsub.html': "Ant Colony Count", 'math-placevalue.html': "Place Value Nest", 'index.html': 'Home', 'chapters.html': 'Chapters', 'map.html': 'Island map', 'arm.html': 'Arm Mechanic', 'seasons.html': 'Season Explorer', 'seedlab.html': 'Seed Lab', 'flame.html': 'Flame Lab', 'breath.html': 'Breath Lab', 'foodtrip.html': 'Food Journey', 'habitat.html': 'Habitat Explorer', 'butterfly.html': 'Butterfly Garden', 'garden.html': 'My Little Garden', 'atomlab.html': 'Atom Lab', 'heatlab.html': 'Heat Lab', 'math-decimals.html': 'Decimal Dock', 'forcelab.html': 'Force Lab', 'celllab.html': 'Cell Lab', 'skywatch.html': 'Sky Watch', 'wardrobe.html': 'Reesho wardrobe', 'aquarium.html': 'Motafawek aquarium', 'champions.html': 'Champions', 'contact.html': 'Contact', 'parent.html': 'Parent page', 'play.html': 'Lesson play', 'reviews.html': 'Owner page',
     'quiz.html': 'Chapter Quest', 'quiz.html#quest': 'Chapter Quest', 'quiz.html#daily': 'Daily 5', 'quiz.html#review': 'Review', 'quiz.html#exam=oct': 'Exam Hall', 'quiz.html#exam=eg4oct': 'Exam Hall', 'quiz.html#exam=eg5oct': 'Exam Hall', 'quiz.html#exam=ag3nov': 'Exam Hall', 'quiz.html#exam=ig5nov': 'Exam Hall', 'quiz.html#exam=eg3nov': 'Exam Hall', 'quiz.html#exam=eg4nov': 'Exam Hall', 'quiz.html#exam=eg5nov': 'Exam Hall', 'quiz.html#exam=g4m1': 'Exam Hall', 'quiz.html#exam=sg4oct': 'Exam Hall', 'quiz.html#exam=sg5oct': 'Exam Hall', 'quiz.html#exam=sg6oct': 'Exam Hall', 'quiz.html#exam=mg6oct': 'Exam Hall', 'quiz.html#exam=g6oct': 'Exam Hall', 'quiz.html#exam=g6m1': 'Exam Hall', 'quiz.html#exam=p1oct': 'Exam Hall', 'quiz.html#exam=p2oct': 'Exam Hall' };
   function pageName() {
     const file = location.pathname.split('/').pop() || 'index.html';
     return PAGE_NAMES[file + location.hash] || PAGE_NAMES[file] || document.title;
   }
   function pageName() {
+    if (/^#lesson=/.test(location.hash)) return 'Lesson Quest';
     const file = location.pathname.split('/').pop() || 'index.html';
     return PAGE_NAMES[file + location.hash] || PAGE_NAMES[file] || document.title;
   }
@@ -1173,7 +1203,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   function gaContext() {
     const p = player() || {}, c = chapterById(prof().cur);
     return { grade: p.grade || 'none', track: p.track || 'none', gender: p.g || 'none', subject: p.grade ? (c ? chSubject(c) : subjectId()) : 'none',   // the chapter's own subject (the chosen tab could differ)
-      chapter: (c && c.id) || 'none', players_on_device: String(Object.keys(players()).length) };
+      chapter: (c && c.id) || 'none', players_on_device: String(Object.keys(players()).length), guest: p.guest ? '1' : '0' };
   }
   const GA_ON = (() => { try { return !!GA_ID && location.protocol === 'https:' && !/^(localhost|127\.)/.test(location.hostname) && !trackingOff(); } catch (e) { return false; } })();
   function ga(name, params) {
@@ -1807,7 +1837,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* the button for a results panel (empty under 75%): certBtn(pct) in the panel, then wireCert(panel, { ch, pct }) */
   const certBtn = pct => certLevel(pct) ? `<button class="btn cert" type="button" data-cert style="background:#f2b134;color:#1f3d57;box-shadow:0 4px 0 #c88a14;margin:6px auto 2px">🎓 ${T('Get your certificate', G('احصل على شهادتك', 'احصلي على شهادتك'))}</button>` : '';
   function wireCert(root, opts) { const b = root && root.querySelector('[data-cert]'); if (b) b.onclick = () => certDialog(opts); }
-  window.SI = { HOME, CHAPTERS_PAGE, store, players, player, addPlayer, usePlayer, requirePlayer, prof, updateProf,
+  window.SI = { HOME, CHAPTERS_PAGE, store, players, player, addPlayer, guestFor, saveGuest, isGuest, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
