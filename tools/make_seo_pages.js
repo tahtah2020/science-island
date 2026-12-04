@@ -94,6 +94,7 @@ h2{font-family:var(--head);color:var(--navy);font-size:24px;font-weight:700;line
 h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--gold);margin-top:6px}
 .lead{background:var(--card);border-radius:18px;padding:16px 20px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,122,163,.08);font-size:18.5px;font-weight:600}
 .cta{display:inline-block;background:linear-gradient(180deg,#ec7352,#d9542f);color:#fff!important;text-decoration:none;font-weight:800;font-size:18px;padding:13px 28px;border-radius:999px;margin:14px 0;box-shadow:0 5px 0 #b3401f,0 8px 16px rgba(226,96,63,.3)}
+.links .pl{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:#e2603f;color:#fff!important;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
 .cta-note{margin:-6px 0 10px;font-size:14px;color:#3a5c75;font-weight:600}
 .cta:active{transform:translateY(2px);box-shadow:0 3px 0 #b3401f}
 .q{background:var(--card);border-radius:18px;padding:14px 20px 16px;margin:16px 0;border:1px solid var(--line);box-shadow:0 3px 12px rgba(23,54,79,.06)}
@@ -350,15 +351,16 @@ ${it.options ? '<ol>' + it.options.map(o => `<li>${esc(o)}</li>`).join('') + '</
 <div class="ans">الإجابة: ${esc(it.a)}</div>
 ${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}
 </section>`).join('\n');
-function writeBigPage({ slug, title, desc, h1, lead, bc, items, extra, about, priority, faq }) {
+function writeBigPage({ slug, title, desc, h1, lead, bc, items, extra, about, priority, faq, play }) {
   const url = `/lessons/${slug}.html`;
   const body = `${crumbs(bc)}
 <h1>${esc(h1)}</h1>
 <p class="lead">${lead}</p>
-<a class="cta" href="/index.html">العب واختبر نفسك مع ريشو</a>
+${play ? `<a class="cta" href="${play}">🎮 العب أسئلة ${play.includes('&amp;l=') ? 'الدرس' : 'الوحدة'} دلوقتي</a>
+<p class="cta-note">بدون تسجيل: تبدأ الأسئلة فورًا، وتكتب اسمك في الآخر لو حابب تحفظ نقاطك.</p>` : `<a class="cta" href="/index.html">العب واختبر نفسك مع ريشو</a>`}
 <h2>أسئلة تدريبية بالإجابات</h2>
 ${withTg(renderQs(items), 'lesson_review')}
-<a class="cta" href="/index.html">أكمل التدريب باللعب: أسئلة يومية ومراجعة وامتحان شهري</a>
+${play ? `<a class="cta" href="${play}">🎮 اختبر نفسك كلعبة</a>` : `<a class="cta" href="/index.html">أكمل التدريب باللعب: أسئلة يومية ومراجعة وامتحان شهري</a>`}
 ${extra || ''}`;
   const schema = [
     { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'متفوّق · Motafawek', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }, ORG,
@@ -386,9 +388,9 @@ for (const hub of Object.values(hubs)) {
     const desc = `${name} (المنهج المصري، الترم الأول) بأسئلة وإجابات على كل دروس ${uw} «${c.titleAr}»، مع ألعاب للمراجعة.`;
     const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, `/lessons/${key}.html`], [`${uw} ${ord}`, null]];
     const url = writeBigPage({
-      slug: `${key}-${c.id}`, title, desc, h1: `${name} – ترم أول`, bc, items,
+      slug: `${key}-${c.id}`, title, desc, h1: `${name} – ترم أول`, bc, items, play: `/play.html?ch=${c.id}&amp;from=unit`,
       lead: `اختبار تدريبي بالإجابات على ${uw} ${ord} «${esc(c.titleAr)}» في ${esc(subAr)} ${esc(gradeAr)}، يغطي دروس ${uw === 'الوحدة' ? 'الوحدة' : 'الفصل'} كلها. جرّب أن تجيب أولًا ثم اقرأ الإجابة.`,
-      extra: `<h2>دروس ${uw} «${esc(c.titleAr)}»</h2>\n<ul class="links">${unit.lessons.map(x => `<li><a href="${x.url}">${esc(x.name)}</a></li>`).join('')}</ul>`,
+      extra: `<h2>دروس ${uw} «${esc(c.titleAr)}»</h2>\n<ul class="links">${unit.lessons.map(x => `<li><a href="${x.url}">${esc(x.name)}</a> <a class="pl" href="/play.html?ch=${c.id}&amp;l=${x.n}&amp;from=unit">🎮 العب</a></li>`).join('')}</ul>`,
       about: `${c.titleAr} - ${subAr} - ${gradeAr}`
     });
     unit.page = { url, name: `${name} – ترم أول` };
@@ -512,8 +514,9 @@ for (const k of hubKeys) {
   const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, null]];
   const exams = hubs[k].exams || [];
   const examHtml = exams.length ? `<h2>مراجعة قبل الامتحان</h2>\n<ul class="links">${exams.map(x => `<li><a href="${x.url}">${esc(x.name)}</a></li>`).join('')}</ul>\n` : '';
-  const list = examHtml + units.filter(u => u.lessons.length).map(u => `<h2>${unitWord(u.c)} ${u.c.n}: ${esc(u.c.titleAr)}</h2>\n<ul class="links">${u.page ? `<li><a href="${u.page.url}"><strong>${esc(u.page.name)}</strong></a></li>` : ''}${u.lessons.map(l => `<li><a href="${l.url}">${esc(l.name)}</a></li>`).join('')}</ul>`).join('\n');
-  const body = `${crumbs(bc)}\n<h1>أسئلة ${esc(subAr)} ${esc(gradeAr)} بالإجابات</h1>\n<p class="lead">اختر الدرس لتجد أسئلة تدريبية بإجاباتها، ثم العب واختبر نفسك مع ريشو.</p>\n<a class="cta" href="/index.html">ابدأ اللعب</a>\n${list}`;
+  const list = examHtml + units.filter(u => u.lessons.length).map(u => `<h2>${unitWord(u.c)} ${u.c.n}: ${esc(u.c.titleAr)}</h2>\n<ul class="links">${u.page ? `<li><a href="${u.page.url}"><strong>${esc(u.page.name)}</strong></a></li>` : ''}${u.lessons.map(l => `<li><a href="${l.url}">${esc(l.name)}</a> <a class="pl" href="/play.html?ch=${u.c.id}&amp;l=${l.n}&amp;from=hub">🎮 العب</a></li>`).join('')}</ul>`).join('\n');
+  const u1 = units.find(u => u.lessons.length);
+  const body = `${crumbs(bc)}\n<h1>أسئلة ${esc(subAr)} ${esc(gradeAr)} بالإجابات</h1>\n<p class="lead">اختر الدرس لتجد أسئلة تدريبية بإجاباتها، ثم العب واختبر نفسك مع ريشو.</p>\n<a class="cta" href="/play.html?ch=${u1.c.id}&amp;l=${u1.lessons[0].n}&amp;from=hub">🎮 العب أول درس دلوقتي</a>\n<p class="cta-note">بدون تسجيل. أو اضغط «🎮 العب» جنب أي درس تحت.</p>\n${list}`;
   const schema = [{ '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'متفوّق · Motafawek', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }, ORG, breadcrumbSchema(bc),
     { '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'ar-EG', isPartOf: { '@id': SITE + '/#site' } }];
   fs.writeFileSync(path.join(out, k + '.html'), shell({ title, desc, url, body, schema }));

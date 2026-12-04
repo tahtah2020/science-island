@@ -424,9 +424,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261204t135106"></script>
-<script src="chapters.js?v=20261204t135106"></script>
-<script src="common.js?v=20261204t135106"></script>
+<script src="firebase-config.js?v=20261204t191932"></script>
+<script src="chapters.js?v=20261204t191932"></script>
+<script src="common.js?v=20261204t191932"></script>
 <script>
 (() => {
 'use strict';
@@ -1940,13 +1940,13 @@ async function main() {
 
   if (mode === 'preview') return preview(set);
   if (mode === 'rescue') return rescueMain(set);
+  try { const lp = JSON.parse(sessionStorage.getItem('si.lp') || 'null'); if (lp) { sessionStorage.removeItem('si.lp'); SI.ga('lesson_play', { lesson: lp.lesson, who: lp.who, from: lp.from || 'lesson' }); } } catch (e) {}   // came from a search page (play.html)
   if (mode === 'lesson') {
     const list = buildLesson(LESSON_N);
     if (!list.length) { location.replace('quiz.html#quest'); return; }
     rememberVariants(list);
     const LN = lessonName(LESSON_N);
     set(T(`Lesson ${LESSON_N}${LN ? ': ' + LN : ''}`, `درس ${LN || LESSON_N}`), T(`${TITLE} · ${list.length} questions`, `${TITLE} · ${list.length} سؤال`));
-    try { const lp = JSON.parse(sessionStorage.getItem('si.lp') || 'null'); if (lp) { sessionStorage.removeItem('si.lp'); SI.ga('lesson_play', { lesson: lp.lesson, who: lp.who }); } } catch (e) {}
     await intro(T(`Ready, ${esc(me.name)}?`, G(`جاهز يا ${esc(me.name)}؟`, `جاهزة يا ${esc(me.name)}؟`)), T(`${list.length} questions on this lesson`, `${list.length} سؤال على درس «${esc(LN)}»`),
       T('Tap the right answer. Wrong? Try again: the 💡 button gives you a hint.', G('اختار الإجابة الصح. غلطت؟ جرّب تاني، وزرار 💡 بيديك تلميح.', 'اختاري الإجابة الصح. غلطتي؟ جرّبي تاني، وزرار 💡 بيديكي تلميح.')), T('Start', 'ابدأ'));
     track('quiz_start', { mode: 'lesson', chapter: CH.id || '', lesson: LESSON_N });

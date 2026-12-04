@@ -492,6 +492,7 @@ All files of a chapter except its game page go in its subject's folder (`science
 ## Guest play from lesson pages (4 Dec 2026)
 GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google and left; on the home page only 298 of 1,247 new visitors finished the sign-up steps.
 - Every lesson page (`lessons/*-l<N>.html`, built by `tools/make_seo_pages.js`) now links its two buttons to `play.html?ch=<chapter id>&l=<N>` («🎮 العب أسئلة الدرس ده دلوقتي», with the line «بدون تسجيل»).
+- Subject hub pages (`lessons/<subject>-<grade>.html`, the most visited) have «🎮 العب أول درس دلوقتي» and a «🎮 العب» button beside every lesson; unit test pages link to `play.html?ch=<id>` (whole unit Quest) and their lesson list has «🎮 العب» too. `from` (lesson/hub/unit) goes into `lesson_play`.
 - `play.html` (noindex): uses the child already playing on this device when the grade matches, else another player of that grade, else makes a guest with `SI.guestFor(grade, 'ar')` (player `{ name: 'بطل', guest: 1 }`), sets the chapter and opens `quiz.html#lesson=N`.
 - `quiz.html#lesson=N`: that lesson's ideas in book order, at most 8 normal + 1 Boss, second chance, results «خلّصت الدرس!» with stars (not stored as the chapter Quest's stars) and a «الدرس اللي بعده» button.
 - A guest sees «🎉 احفظ نقاطك» on the results panel (boy/girl + first name) → `SI.saveGuest(name, g)` keeps the same player and points. On the home page a guest shows «ضيف · اكتب اسمك»; tapping it opens the name step and saves the same player. `SI.renamePlayer` also ends guest mode.

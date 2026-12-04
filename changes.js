@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'زرار العب في صفحات المواد والوحدات',
+    items: [
+      { text: 'صفحة كل مادة فيها زرار «🎮 العب» جنب كل درس، يفتح الأسئلة فورًا بدون تسجيل' },
+      { text: 'صفحة اختبار كل وحدة تفتح أسئلة الوحدة فورًا', links: [{ label: 'صفحة علوم الخامس', href: 'lessons/science-g5.html', ch: 'ch1' }] }
+    ] },
   { date: '2026-12-04', title: 'English Grade 6: owner\'s review and new pictures',
     items: [
       { text: 'Corrections in units 1, 4, 5 and 6; American spelling; hints that give the rule only' },
