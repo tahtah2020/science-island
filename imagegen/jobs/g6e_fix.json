@@ -1,0 +1,262 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colors, simple clean shapes, bright daylight. Square picture. Egyptian setting. IMPORTANT: objects, food, plants, buildings, machines, rocks, the moon and the sun are drawn realistically WITHOUT any face: no eyes, no mouth, no smile on them. No extra cartoon characters, no decorative creatures. Absolutely no text, no letters, no numbers, no logos anywhere.",
+ "images": [
+  {
+   "file": "g6_airport_r",
+   "seed": 1201,
+   "n": 2,
+   "prompt": "a modern airport terminal building with a tall control tower and a white airplane on the runway, no people, no writing on the plane."
+  },
+  {
+   "file": "g6_basil_r",
+   "seed": 1202,
+   "n": 2,
+   "prompt": "a green basil plant with many small leaves in a clay pot on a kitchen table, close up."
+  },
+  {
+   "file": "g6_book_r",
+   "seed": 1203,
+   "n": 2,
+   "prompt": "one open hardback book with blank white pages lying on a wooden table."
+  },
+  {
+   "file": "g6_brochure_r",
+   "seed": 1204,
+   "n": 2,
+   "prompt": "a hand holding an open folded travel leaflet (three panels) with pictures of the pyramids, a museum and the sea, colored blocks instead of words, no readable writing."
+  },
+  {
+   "file": "g6_car_r",
+   "seed": 1205,
+   "n": 2,
+   "prompt": "one small green family car parked on an empty road, no people."
+  },
+  {
+   "file": "g6_chalice_r",
+   "seed": 1206,
+   "n": 2,
+   "prompt": "an ancient Egyptian white alabaster cup shaped like an open lotus flower with two handles shaped like lotus buds, standing in a museum glass case."
+  },
+  {
+   "file": "g6_clothbag_r",
+   "seed": 1207,
+   "n": 2,
+   "prompt": "a beige cloth shopping bag full of carrots, tomatoes and lettuce, plain light background."
+  },
+  {
+   "file": "g6_desk_r",
+   "seed": 1208,
+   "n": 2,
+   "prompt": "a wooden school teacher's desk with two drawers, plain light background."
+  },
+  {
+   "file": "g6_drip_r",
+   "seed": 1209,
+   "n": 2,
+   "prompt": "close-up of a shiny metal tap with one water drop dripping into a white sink."
+  },
+  {
+   "file": "g6_drop_r",
+   "seed": 1210,
+   "n": 2,
+   "prompt": "one big clear blue water drop falling, plain light background."
+  },
+  {
+   "file": "g6_food_r",
+   "seed": 1211,
+   "n": 2,
+   "prompt": "a family table with a bowl of Egyptian ful medames, a plate of white rice and round Egyptian baladi bread."
+  },
+  {
+   "file": "g6_foot_r",
+   "seed": 1212,
+   "n": 2,
+   "prompt": "a child's bare foot and lower leg standing on soft sand, seen from the side from a little distance."
+  },
+  {
+   "file": "g6_gasstove_r",
+   "seed": 1213,
+   "n": 2,
+   "prompt": "a kitchen gas stove with a blue gas flame under a metal cooking pot."
+  },
+  {
+   "file": "g6_gold_r",
+   "seed": 1214,
+   "n": 2,
+   "prompt": "tiny shiny sparkling gold dust in a small round glass dish on a white laboratory table, close up."
+  },
+  {
+   "file": "g6_granite_r",
+   "seed": 1215,
+   "n": 2,
+   "prompt": "one rough grey speckled granite stone block, plain light background."
+  },
+  {
+   "file": "g6_hook_r",
+   "seed": 1216,
+   "n": 2,
+   "prompt": "a metal coat hook on a wooden wall with a straw hat hanging on it."
+  },
+  {
+   "file": "g6_hospital_r",
+   "seed": 1217,
+   "n": 2,
+   "prompt": "a modern clean white hospital building with a green cross on top, an ambulance at the door and green trees, no writing."
+  },
+  {
+   "file": "g6_iron_r",
+   "seed": 1218,
+   "n": 2,
+   "prompt": "a stack of long grey iron bars tied together, plain light background."
+  },
+  {
+   "file": "g6_lake_r",
+   "seed": 1219,
+   "n": 2,
+   "prompt": "a calm blue lake in the desert with green reeds at the edge and sand dunes behind, no people, no animals."
+  },
+  {
+   "file": "g6_luggage_r",
+   "seed": 1220,
+   "n": 2,
+   "prompt": "two bright yellow hard suitcases with handles standing side by side, plain light background."
+  },
+  {
+   "file": "g6_microscope_r",
+   "seed": 1221,
+   "n": 2,
+   "prompt": "a white laboratory microscope on a lab table with glass dishes and test tubes."
+  },
+  {
+   "file": "g6_milk_r",
+   "seed": 1222,
+   "n": 2,
+   "prompt": "a glass of white milk and a glass milk bottle on a wooden table."
+  },
+  {
+   "file": "g6_mint_r",
+   "seed": 1223,
+   "n": 2,
+   "prompt": "fresh green mint and parsley plants growing in a small garden bed."
+  },
+  {
+   "file": "g6_moon_r",
+   "seed": 1224,
+   "n": 2,
+   "prompt": "a big round grey full moon with craters in a dark night sky with a few stars."
+  },
+  {
+   "file": "g6_oilpump_r",
+   "seed": 1225,
+   "n": 2,
+   "prompt": "an oil pump jack machine in a sandy desert pumping oil from under the ground, blue sky, no people."
+  },
+  {
+   "file": "g6_plastic_r",
+   "seed": 1226,
+   "n": 2,
+   "prompt": "plastic water bottles, a plastic toy car and a plastic ruler lying together, plain light background."
+  },
+  {
+   "file": "g6_pyramid_r",
+   "seed": 1227,
+   "n": 2,
+   "prompt": "the Great Pyramid of Giza made of huge stone blocks in the desert under a blue sky, realistic shape, no people."
+  },
+  {
+   "file": "g6_school_r",
+   "seed": 1228,
+   "n": 2,
+   "prompt": "a small Egyptian school building with a yard, a gate and a flag pole with the flag of Egypt (red, white and black stripes with a small golden eagle), no writing, no people."
+  },
+  {
+   "file": "g6_shelf_r",
+   "seed": 1229,
+   "n": 2,
+   "prompt": "a wooden shelf fixed on a plain wall with three books and a small plant on it."
+  },
+  {
+   "file": "g6_smoke_r",
+   "seed": 1230,
+   "n": 2,
+   "prompt": "cars and a bus on a city road with gray smoke coming out of their exhaust pipes, dirty air."
+  },
+  {
+   "file": "g6_solar_r",
+   "seed": 1231,
+   "n": 2,
+   "prompt": "blue solar panels on the flat roof of a beige Egyptian house under a bright sun."
+  },
+  {
+   "file": "g6_solarboat_r",
+   "seed": 1232,
+   "n": 2,
+   "prompt": "a very long ancient Egyptian wooden boat with long oars displayed inside a big modern museum hall."
+  },
+  {
+   "file": "g6_steel_r",
+   "seed": 1233,
+   "n": 2,
+   "prompt": "a tall building under construction with gray steel beams and a yellow crane, no people."
+  },
+  {
+   "file": "g6_stones_r",
+   "seed": 1234,
+   "n": 2,
+   "prompt": "precious stones used in ancient Egyptian jewelry: polished blue lapis lazuli, green turquoise and red carnelian stones lying on a dark cloth, close up."
+  },
+  {
+   "file": "g6_temple_r",
+   "seed": 1235,
+   "n": 2,
+   "prompt": "the great ancient Egyptian temple of Karnak at Luxor: huge round stone columns with lotus-flower tops covered in carved hieroglyph pictures, a sandstone gateway (pylon), palm trees, blue sky, no people, NOT a Greek temple, no triangular roof."
+  },
+  {
+   "file": "g6_thorns_r",
+   "seed": 1236,
+   "n": 2,
+   "prompt": "close up of a green cactus covered in long sharp white thorns in the desert."
+  },
+  {
+   "file": "g6_tilapia_r",
+   "seed": 1237,
+   "n": 2,
+   "prompt": "a live gray tilapia fish swimming in the green water of the Nile river among water plants, under the water surface."
+  },
+  {
+   "file": "g6_tooth_r",
+   "seed": 1238,
+   "n": 2,
+   "prompt": "one clean white human tooth, simple drawing, plain light background."
+  },
+  {
+   "file": "g6_waste_r",
+   "seed": 1239,
+   "n": 2,
+   "prompt": "good food thrown away in a metal rubbish bin: bread, rice, fruit and vegetables."
+  },
+  {
+   "file": "g6_weeds_r",
+   "seed": 1240,
+   "n": 2,
+   "prompt": "green weeds growing out of a crack in a gray pavement, close up."
+  },
+  {
+   "file": "g6_wires_r",
+   "seed": 1241,
+   "n": 2,
+   "prompt": "electrical wires and a plug in a wall socket, close up."
+  },
+  {
+   "file": "g6_ws_notice_r",
+   "seed": 1242,
+   "n": 2,
+   "prompt": "inside an Egyptian public school bathroom with white tiles: three Egyptian school children about eleven in Egyptian school uniform (white shirts, gray trousers or skirt) looking worried at a tap that keeps dripping into a sink."
+  }
+ ]
+}
