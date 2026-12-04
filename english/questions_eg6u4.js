@@ -162,32 +162,32 @@ window.IDEAS = [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'We use natural gas for cooking and ___ homes.', options: ['heating', 'building', 'decorating'], answer: 0, hint: 'Keeping warm.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Oil is used for making ___ go.', options: ['cars', 'plants', 'jewelry'], answer: 0, hint: 'Cars need fuel.' }
     ] },
-  { id: 'S4', lesson: 3, concept: 'Long /uː/ and short /ʊ/ (p 64 ex 1-4)',
-    explain: 'Long /uː/ like spoon, moon, school, food. Short /ʊ/ like wood, book, look, good, foot.',
+  { id: 'S4', lesson: 3, concept: 'Long oo and short oo (p 64 ex 1-4)',
+    explain: 'Long oo like spoon, moon, school, food. Short oo like wood, book, look, good, foot.',
     variants: [
       { type: 'tap', diagram: 'oo6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: spoon.', answer: 'o6Spoon', hint: 'You eat soup with it.' },
       { type: 'tap', diagram: 'oo6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: foot.', answer: 'o6Foot', hint: 'You walk on it.' },
       { type: 'tap', diagram: 'oo6', mode: 'normal', level: 'easy', q: 'Tap: wood.', answer: 'o6Wood', hint: 'Logs from trees.' },
       { type: 'tap', diagram: 'oo6', mode: 'normal', level: 'easy', q: 'Tap: moon.', answer: 'o6Moon', hint: 'You see it at night.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_spoon', 'A metal spoon'), mode: 'normal', level: 'easy', q: '“spoon”: long /uː/ or short /ʊ/?', options: ['long /uː/', 'short /ʊ/'], answer: 0, hint: 'Like "moon".' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_book', 'An open book'), mode: 'normal', level: 'easy', q: '“book”: long /uː/ or short /ʊ/?', options: ['short /ʊ/', 'long /uː/'], answer: 0, hint: 'Like "look" and "good".' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_food', 'A plate of pasta'), mode: 'normal', level: 'medium', q: '“food”: long /uː/ or short /ʊ/?', options: ['long /uː/', 'short /ʊ/'], answer: 0, hint: 'Like "school".' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_foot', 'A foot'), mode: 'normal', level: 'medium', q: '“foot”: long /uː/ or short /ʊ/?', options: ['short /ʊ/', 'long /uː/'], answer: 0, hint: 'Like "good".' }
+      { type: 'mc', fig: 'photo', pic: ph('g6_spoon', 'A metal spoon'), mode: 'normal', level: 'easy', q: '“spoon”: long oo (like room) or short oo (like cook)?', options: ['long oo (like room)', 'short oo (like cook)'], answer: 0, hint: 'Like "moon".' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_book', 'An open book'), mode: 'normal', level: 'easy', q: '“book”: long oo (like room) or short oo (like cook)?', options: ['short oo (like cook)', 'long oo (like room)'], answer: 0, hint: 'Like "look" and "good".' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_food', 'A plate of pasta'), mode: 'normal', level: 'medium', q: '“food”: long oo (like room) or short oo (like cook)?', options: ['long oo (like room)', 'short oo (like cook)'], answer: 0, hint: 'Like "school".' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_foot', 'A foot'), mode: 'normal', level: 'medium', q: '“foot”: long oo (like room) or short oo (like cook)?', options: ['short oo (like cook)', 'long oo (like room)'], answer: 0, hint: 'Like "good".' }
     ] },
-  { id: 'S5', lesson: 3, concept: 'Circle the /ʊ/ or /uː/ word (p 64 ex 5-6)',
-    explain: '/ʊ/: good (zoo, boot), wood (group, moon), foot (moon, tooth). /uː/: food (foot, good), spoon (good, look), school (hook, book).',
+  { id: 'S5', lesson: 3, concept: 'Circle the short oo or long oo word (p 64 ex 5-6)',
+    explain: 'Short oo: good (zoo, boot), wood (group, moon), foot (moon, tooth). Long oo: food (foot, good), spoon (good, look), school (hook, book).',
     variants: [
-      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word has the short /ʊ/ sound?', options: ['good', 'zoo', 'boot'], answer: 0, hint: 'Like "book".' },
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'Which word has the short /ʊ/ sound?', options: ['wood', 'group', 'moon'], answer: 0, hint: 'Like "foot".' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the short /ʊ/ sound?', options: ['foot', 'moon', 'tooth'], answer: 0, hint: 'You walk on it.' },
-      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word has the long /uː/ sound?', options: ['food', 'foot', 'good'], answer: 0, hint: 'Like "spoon".' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the long /uː/ sound?', options: ['spoon', 'good', 'look'], answer: 0, hint: 'Like "moon".' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the long /uː/ sound?', options: ['school', 'hook', 'book'], answer: 0, hint: 'Like "food".' }
+      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word has the short oo sound, like book?', options: ['good', 'zoo', 'boot'], answer: 0, hint: 'Like "book".' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'Which word has the short oo sound, like book?', options: ['wood', 'group', 'moon'], answer: 0, hint: 'Like "foot".' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the short oo sound, like book?', options: ['foot', 'moon', 'tooth'], answer: 0, hint: 'You walk on it.' },
+      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word has the long oo sound, like moon?', options: ['food', 'foot', 'good'], answer: 0, hint: 'Like "spoon".' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the long oo sound, like moon?', options: ['spoon', 'good', 'look'], answer: 0, hint: 'Like "moon".' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word has the long oo sound, like moon?', options: ['school', 'hook', 'book'], answer: 0, hint: 'Like "food".' }
     ] },
   { id: 'S6', lesson: 3, boss: true, concept: 'Minerals and the oo sounds',
-    explain: 'Long /uː/: spoon, moon, food, school. Short /ʊ/: good, foot, book, look, wood. Gold → jewelry, iron → steel, natural gas → cooking, oil → cars.',
+    explain: 'Long oo: spoon, moon, food, school. Short oo: good, foot, book, look, wood. Gold → jewelry, iron → steel, natural gas → cooking, oil → cars.',
     variants: [
-      { type: 'table', mode: 'boss', level: 'hard', q: 'Sort the words.', poc: 'Word', cols: ['long /uː/', 'short /ʊ/'], items: ['spoon', 'good', 'moon', 'foot', 'book', 'look'], answer: [0, 1, 0, 1, 1, 1], hint: 'Say each word slowly.' },
+      { type: 'table', mode: 'boss', level: 'hard', q: 'Sort the words.', poc: 'Word', cols: ['long oo (like room)', 'short oo (like cook)'], items: ['spoon', 'good', 'moon', 'foot', 'book', 'look'], answer: [0, 1, 0, 1, 1, 1], hint: 'Say each word slowly.' },
       { type: 'table', mode: 'boss', level: 'hard', q: 'True or false?', poc: 'Sentence', cols: ['true', 'false'], items: ['Oil is found in the air.', 'Egypt sells oil to other countries.', 'The Ancient Egyptians made jewelry from natural gas.', 'Steel is used for cars and buildings.'], answer: [1, 0, 1, 0], hint: 'Read p 62 again.' },
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['We use iron', 'to make steel', 'for buildings', 'and cars.'], extra: ['gold'], hint: 'Iron → steel.' }
     ] },

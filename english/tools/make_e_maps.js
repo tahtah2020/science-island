@@ -161,3 +161,9 @@ build('eg6u1', badge3(120, 880, 1.4, 'g6_sites') + badge3(1010, 250, 1.4, 'g6_co
 const NAT6 = { blobs: ['#e2f4dc', '#fbf3d6', '#d8ecfa', '#efe3fb'], land: [[0, '#e2f4dc'], [.5, '#e8f1d8'], [1, '#d8ecfa']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#dcefd6', '#fdf3dc', '#d8ecfa'], hill: ['#a9d68a', '#8fc874', '#b9d3f0'] };
 build('eg6u2', badge3(120, 880, 1.4, 'g6_grandpa') + badge3(1010, 250, 1.4, 'g6_waterfall') + badge3(190, 330, 1.4, 'g6_basil') + badge3(640, 1150, 1.3, 'g6_crocodile') + badge3(1060, 640, 1.4, 'g6_aswan') + badge3(150, 600, 1.2, 'g6_kingfisher'),
   `${badge3(300, 760, 1.9, 'g6_felucca')}${badge3(760, 770, 1.7, 'g6_hibiscus')}${badge3(1180, 770, 1.8, 'g6_skeleton')}`, NAT6);
+const COM6 = { blobs: ['#fff0d9', '#fde3ec', '#dbeefb', '#e2f4dc'], land: [[0, '#fff0d9'], [.5, '#f6ead6'], [1, '#dbeefb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fde9cf', '#fdf3dc', '#d8ecfa'], hill: ['#f0c98a', '#e3b46c', '#f3b9cf'] };
+build('eg6u3', badge3(120, 880, 1.4, 'g6_paramedic') + badge3(1010, 250, 1.4, 'g6_rose_proud') + badge3(190, 330, 1.4, 'g6_tailor') + badge3(640, 1150, 1.3, 'g6_medal') + badge3(1060, 640, 1.4, 'g6_trafficoff') + badge3(150, 600, 1.2, 'g6_recycle'),
+  `${badge3(300, 760, 1.9, 'g6_architect')}${badge3(760, 770, 1.7, 'g6_cactus_share')}${badge3(1180, 770, 1.8, 'g6_cleaner')}`, COM6);
+const RES6 = { blobs: ['#efe6d8', '#fbeccf', '#dbeefb', '#e2f4dc'], land: [[0, '#efe6d8'], [.5, '#f3ead0'], [1, '#dbeefb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#f5e6cf', '#fdf3dc', '#d8ecfa'], hill: ['#d9b977', '#c9a35e', '#b9d3f0'] };
+build('eg6u4', badge3(120, 880, 1.4, 'g6_statue') + badge3(1010, 250, 1.4, 'g6_solar') + badge3(190, 330, 1.4, 'g6_papyrus') + badge3(640, 1150, 1.3, 'g6_goldbar') + badge3(1060, 640, 1.4, 'g6_wind') + badge3(150, 600, 1.2, 'g6_bricks'),
+  `${badge3(300, 760, 1.9, 'g6_clay')}${badge3(760, 770, 1.7, 'g6_oilpump')}${badge3(1180, 770, 1.8, 'g6_jewelry')}`, RES6);

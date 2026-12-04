@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261203t135639">
+<link rel="stylesheet" href="game_kit.css?v=20261204t081953">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Community Builders!</noscript>
-<script src="firebase-config.js?v=20261203t135639"></script>
-<script src="chapters.js?v=20261203t135639"></script>
-<script src="common.js?v=20261203t135639"></script>
-<script src="english/g6_art.js?v=20261203t135639"></script>
-<script src="game_kit.js?v=20261203t135639"></script>
+<script src="firebase-config.js?v=20261204t081953"></script>
+<script src="chapters.js?v=20261204t081953"></script>
+<script src="common.js?v=20261204t081953"></script>
+<script src="english/g6_art.js?v=20261204t081953"></script>
+<script src="game_kit.js?v=20261204t081953"></script>
 <script>
 (() => {
 'use strict';
@@ -130,7 +130,7 @@ async function mission4() {   // The Proud Rose, p 43
   g.say(T('Mission 4: once upon a time, in a dry desert, there lived a beautiful rose…', 'المهمة ٤: كان يا ما كان، في صحرا ناشفة، كانت فيه وردة جميلة…'), 'point'); await g.next();
   await gaps([['g6_rose_proud', ['The rose was very ___', 'of how she looked.'], ['proud', 'embarrassed', 'thirsty'], 'proud', 'Read the title of the story.', 'اقرا عنوان القصة.'],
     ['g6_rose_dry', ['In the hot summer, her petals', 'became dry and ___.'], ['weak', 'bright', 'sharp'], 'weak', 'She was very thirsty.', 'كانت عطشانة جدًا.'],
-    ['g6_bird_cactus', ['The bird drank some water', 'from inside the ___.'], ['cactus', 'rose', 'river'], 'cactus', 'What did the bird peck?', 'العصفور نقر إيه؟'],
+    ['g6_bird_cactus', ['A small bird flew down and', 'gently ___ at the cactus.'], ['pecked', 'shared', 'judged'], 'pecked', 'To hit something with a beak.', 'يضرب حاجة بمنقاره.'],
     ['g6_cactus_share', ['The kind cactus ___', 'his water with the rose.'], ['shared', 'shares', 'sharing'], 'shared', 'The story is in the past: -ed.', 'القصة في الماضي: ed.']]);
 }
 async function mission5() {   // Dr. Mostafa El-Sayed, p 46

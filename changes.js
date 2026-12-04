@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'English Grade 6: Units 3 and 4',
+    items: [
+      { text: 'Unit 3 «Community Builders» with Review 1: 33 ideas, 160 questions, game Community Builders', links: [{ label: 'Unit 3', href: 'english-builders.html', ch: 'eg6u3' }] },
+      { text: 'Unit 4 «Resources Around Us»: 25 ideas, 130 questions, game Resource Hunters', links: [{ label: 'Unit 4', href: 'english-resources.html', ch: 'eg6u4' }] },
+      { text: 'About 75 new generated pictures, each checked against its question' }
+    ] },
   { date: '2026-12-03', title: 'English Grade 6: Units 1 and 2',
     items: [
       { text: 'Unit 1 «Amazing Places in Egypt»: 27 ideas, 152 questions, game Egypt Wonders Trail', links: [{ label: 'Unit 1', href: 'english-wonders.html', ch: 'eg6u1' }] },

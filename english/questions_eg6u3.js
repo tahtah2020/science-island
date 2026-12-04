@@ -148,8 +148,8 @@ window.IDEAS = [
   { id: 'M3', lesson: 3, concept: 'The Proud Rose: the hot summer, the bird and the cactus (p 43)',
     explain: 'One very hot summer the desert grew even drier. The rose lost her color; her petals became dry and weak, and she was very thirsty. A small bird pecked at the cactus, drank some water from inside it and flew away happy and refreshed. The rose was surprised: she didn’t know the cactus had water inside. Feeling embarrassed, she said sorry and asked for some water. The kind cactus smiled and shared his water. The rose came back to life and never judged anyone by how they looked again.',
     variants: [
-      { type: 'mc', fig: 'photo', pic: ph('g6_rose_dry', 'A dry flower in the hot sun'), mode: 'normal', level: 'easy', q: 'What happened to the rose in the summer?', options: ['She lost her color and her petals became dry and weak.', 'She grew more red petals.', 'She grew sharp thorns.'], answer: 0, hint: 'The summer was very hot and dry.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_bird_cactus', 'A small bird on a cactus'), mode: 'normal', level: 'easy', q: 'What did the bird do to get water?', options: ['It pecked at the cactus and drank water from inside.', 'It flew to the river.', 'It drank from the rose.'], answer: 0, hint: 'Read the third paragraph.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_rose_dry', 'A drooping flower on dry cracked ground'), mode: 'normal', level: 'easy', q: 'What happened to the rose in the summer?', options: ['She lost her color and her petals became dry and weak.', 'She grew more red petals.', 'She grew sharp thorns.'], answer: 0, hint: 'The summer was very hot and dry.' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'What did the bird do to get water?', options: ['It pecked at the cactus and drank water from inside.', 'It flew to the river.', 'It drank from the rose.'], answer: 0, hint: 'Read the third paragraph.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'The bird drank some water from inside the rose.', answer: 1, hint: 'Inside the rose or the cactus?' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'The kind cactus shared his stored water with the rose.', answer: 0, hint: 'Read the end of the fourth paragraph.' },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'The rose didn’t say sorry to the cactus.', answer: 1, hint: '"I’m sorry for the way I treated you."' },
@@ -210,7 +210,7 @@ window.IDEAS = [
       { type: 'multi', mode: 'normal', level: 'easy', q: 'What did Dr. El-Sayed become an expert in? Choose all the correct answers.', options: ['chemistry', 'nanoscience', 'music'], answer: [0, 1], hint: '"a global expert in …"' },
       { type: 'mc', fig: 'photo', pic: ph('g6_microscope', 'A microscope in a laboratory'), mode: 'normal', level: 'easy', q: 'What is nanoscience?', options: ['the study of very tiny things', 'the study of big animals', 'the study of the stars'], answer: 0, hint: 'Much smaller than a human hair.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'One of his most important discoveries is called El-Sayed’s ___.', options: ['Rule', 'Medal', 'Hair'], answer: 0, hint: 'A scientific idea named after him.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_gold', 'Shiny gold dust in a glass dish'), mode: 'normal', level: 'medium', q: 'How could El-Sayed help doctors detect and treat some types of cancer?', options: ['with tiny gold particles (gold nanoparticles)', 'with big gold medals', 'with water from the Nile'], answer: 0, hint: 'Read the third paragraph.' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'How could El-Sayed help doctors detect and treat some types of cancer?', options: ['with tiny gold particles (gold nanoparticles)', 'with big gold medals', 'with water from the Nile'], answer: 0, hint: 'Read the third paragraph.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'Tiny particles of gold that can help doctors.', answer: 'Gold nanoparticles', choices: ['Gold medals', 'Gold coins', 'Gold rings'], hint: 'nano = very, very small.' }
     ] },
   { id: 'N3', lesson: 4, concept: 'Awards and pride (p 46)',
@@ -260,7 +260,7 @@ window.IDEAS = [
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: '___ a delivery person ride motorcycles?', options: ['Can', 'Able', 'Is'], answer: 0, hint: 'A question: Can + subject + verb?' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'She is ___ answer all the questions of the test.', options: ['able to', 'can', 'can’t'], answer: 0, hint: 'is + able to.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_writing', 'A small boy with a pencil'), mode: 'normal', level: 'medium', q: 'My little brother ___ write yet, but he’s learning.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: '"yet … but he’s learning".' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'My little brother ___ write yet, but he’s learning.', options: ['can’t', 'can', 'is able to'], answer: 0, hint: '"yet … but he’s learning".' }
     ] },
   { id: 'O4', lesson: 5, boss: true, concept: 'Quick Review: Dr. El-Sayed and food waste (p 49 ex 3)',
     explain: 'Mostafa El-Sayed, born in 1933, became an expert in chemistry and nanoscience. After studying in Cairo, he continued his research in the United States. He is known for El-Sayed’s Rule and his work with gold nanoparticles to help detect and treat cancer.',
@@ -308,14 +308,14 @@ window.IDEAS = [
   { id: 'P5', lesson: 6, concept: 'Review 1: Ali keeps the school clean (p 52 ex 5)',
     explain: 'Ali always helps his friends at school. He picks up rubbish in the playground and puts it in the bin. He tells his friends to recycle paper and bottles. Ali thinks everyone should keep the school clean.',
     variants: [
-      { type: 'mc', fig: 'photo', pic: ph('g6_ali', 'A boy and a worker with a rubbish bag'), mode: 'normal', level: 'easy', q: 'What does Ali do in the playground?', options: ['He picks up rubbish and puts it in the bin.', 'He plays football all day.', 'He rides his bike.'], answer: 0, hint: 'Read the second sentence.' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'What does Ali do in the playground?', options: ['He picks up rubbish and puts it in the bin.', 'He plays football all day.', 'He rides his bike.'], answer: 0, hint: 'Read the second sentence.' },
       { type: 'mc', mode: 'normal', level: 'easy', q: 'What does he tell his friends?', options: ['to recycle paper and bottles', 'to throw rubbish on the ground', 'to go home early'], answer: 0, hint: 'Read the third sentence.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Ali thinks everyone should keep the school clean.', answer: 0, hint: 'Read the last sentence.' }
     ] },
   { id: 'P6', lesson: 6, concept: 'Review 1: story elements and problems with solutions (pp 52-53)',
     explain: 'Characters: a small kitten named Whiskers and a big, noisy dog. Setting: one sunny morning, a cozy house next to a big, green park. Event: a big, noisy dog ran by, Whiskers got scared and ran into the park. Problem: Whiskers was all alone and didn’t know how to find his way back home. Problems and solutions: trash on the streets → a cleanup day and more bins; no safe place to play → a new community center or safe playground; people don’t know their neighbors → a "Meet Your Neighbors" day; a broken park → ask the city to fix and clean it.',
     variants: [
-      { type: 'multi', fig: 'photo', pic: ph('g6_kitten', 'A kitten and a big dog in a park'), mode: 'normal', level: 'easy', q: 'Who are the characters in this story? Choose all the correct answers.', options: ['Whiskers, a small kitten', 'a big, noisy dog', 'a traffic officer'], answer: [0, 1], hint: 'Who is in the story?' },
+      { type: 'multi', mode: 'normal', level: 'easy', q: 'Who are the characters in this story? Choose all the correct answers.', options: ['Whiskers, a small kitten', 'a big, noisy dog', 'a traffic officer'], answer: [0, 1], hint: 'Who is in the story?' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the setting of the story?', options: ['one sunny morning, a house next to a big, green park', 'one rainy night, a school', 'last Thursday, Wadi El Rayan'], answer: 0, hint: 'Where and when does it happen?' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What is the problem in this story?', options: ['Whiskers was alone and didn’t know how to find his way home.', 'Whiskers loved to chase butterflies.', 'The park was big and green.'], answer: 0, hint: 'What is wrong at the end?' },
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match the problem to its solution.', left: ['trash and plastic on the streets', 'no safe place to play', 'people don’t know their neighbors', 'broken swings and dirty benches'], right: ['a cleanup day and more trash bins', 'a new community center or safe playground', 'a "Meet Your Neighbors" day', 'ask the city to fix and clean the park'], answer: [0, 1, 2, 3], hint: 'Start with the trash.' }
