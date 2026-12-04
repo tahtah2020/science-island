@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261204t202508">
+<link rel="stylesheet" href="common.css?v=20261204t203008">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -94,6 +94,7 @@ body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url
 .says .nav button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:900;color:var(--navy);cursor:pointer}
 .says .nav small{font-weight:800;color:var(--ink);font-family:"Cairo",sans-serif;min-width:56px;text-align:center}
 .says .fc{font-size:28px;line-height:1;flex:none}
+.says .rp{flex:none;width:64px;height:64px;object-fit:contain}
 .says .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .says q{quotes:none;font-weight:800;font-size:16.5px;line-height:1.45;overflow-wrap:anywhere;font-family:"Cairo","Nunito",system-ui,sans-serif}
 .says .by{font-weight:800;font-size:13.5px;color:var(--ink)}
@@ -192,8 +193,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t202508">
-      <img src="assets/banner.jpg?v=20261204t202508" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261204t203008">
+      <img src="assets/banner.jpg?v=20261204t203008" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -350,9 +351,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261204t202508"></script>
-<script src="common.js?v=20261204t202508"></script>
-<script src="chapters.js?v=20261204t202508"></script>
+<script src="firebase-config.js?v=20261204t203008"></script>
+<script src="common.js?v=20261204t203008"></script>
+<script src="chapters.js?v=20261204t203008"></script>
 <script>
 (() => {
   'use strict';
@@ -509,7 +510,11 @@ details.about>*:not(summary){margin-inline:18px}
       rows.forEach(r => {
         const c = SI.rate.CHOICES.find(x => x.v === r.rating) || {};
         const li = document.createElement('li'), fc = document.createElement('span'), tx = document.createElement('span'), q = document.createElement('q'), by = document.createElement('span');
-        fc.className = 'fc'; fc.setAttribute('aria-hidden', 'true'); fc.textContent = c.face || '⭐';
+        /* owner (4 Dec 2026): Reesho's picture on every card instead of the face emoji, his pose by the rating */
+        const pose = r.rating >= 4 ? (rows.indexOf(r) % 2 ? 'celebrate' : 'thumbs') : 'wave';
+        fc.className = 'fc'; fc.setAttribute('aria-hidden', 'true');
+        const im = document.createElement('img'); im.className = 'rp'; im.src = `assets/parrot_${pose}.png`; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+        fc.appendChild(im);
         li.dir = 'auto';                                             // an Arabic line puts the whole row right to left
         tx.className = 'tx'; q.textContent = r.text || c.ar || r.label || '';
         by.className = 'by'; by.textContent = r.name;
