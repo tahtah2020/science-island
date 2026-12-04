@@ -1,0 +1,214 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a5_g_trees",
+   "seed": 500,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a row of three big green trees with brown trunks on green grass beside a calm blue river, blue sky. The trees fill the picture."
+  },
+  {
+   "file": "a5_g_jug",
+   "seed": 501,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: one shiny traditional Egyptian copper water jug (ibreeq) with a long curved spout standing on a wooden table, plain warm wall behind it. The jug fills the picture."
+  },
+  {
+   "file": "a5_g_wakeup",
+   "seed": 502,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian boy with short black hair waking up in his bed in the morning, stretching his arms and yawning, sunlight through the window, a plain alarm clock with no numbers on the bedside table."
+  },
+  {
+   "file": "a5_g_exam",
+   "seed": 503,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: seen from the side, a 10-year-old Egyptian girl with a black ponytail sitting at a school desk writing carefully on a sheet of paper with a pencil, other pupils' desks behind her. The paper shows only grey lines, no writing."
+  },
+  {
+   "file": "a5_g_pencils",
+   "seed": 504,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a cup full of colourful pencils and crayons on a desk next to an open blank notebook."
+  },
+  {
+   "file": "a5_g_race",
+   "seed": 505,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three 10-year-old Egyptian children in sports clothes starting a running race on a school playground track, leaning forward and running fast, a palm tree in the background."
+  },
+  {
+   "file": "a5_nile_cairo",
+   "seed": 506,
+   "n": 1,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. Wide calm view of the River Nile in Egypt: blue water, a white-sailed felucca boat, green fields and palm trees on both banks, plain flat-roofed beige Cairo buildings far away, no domes. No people close up.",
+   "ref": null
+  },
+  {
+   "file": "a5_farmer_water",
+   "seed": 507,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian farmer about forty with a moustache, wearing a light blue galabeya and a white turban, watering green crops in his field from a small canal that comes from the River Nile, palm trees behind. Egyptian setting.",
+   "ref": null
+  },
+  {
+   "file": "a5_ancient_nile",
+   "seed": 508,
+   "n": 2,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up ancient Egyptian man about thirty with a short black beard, wearing a white linen kilt and a simple collar, kneeling on the bank of the River Nile and gently touching the clean blue water with his hand, papyrus plants and a distant pyramid behind him. Friendly face.",
+   "ref": null
+  },
+  {
+   "file": "a5_festival",
+   "seed": 509,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A happy celebration on the bank of the River Nile in summer: families in colourful clothes, children holding balloons and flowers, decorated boats with lights on the water, palm trees. Egyptian setting. No flags, no signs.",
+   "ref": null
+  },
+  {
+   "file": "a5_kids_think",
+   "seed": 510,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: four Egyptian children about ten years old sitting around a table in a classroom, thinking together, one child with a finger on his chin, one raising a hand with an idea, a blank sheet of paper on the table."
+  },
+  {
+   "file": "a5_boy_notebook",
+   "seed": 511,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian boy with short black hair sitting at his desk at home holding a small notebook and a pencil, looking up and thinking, a lamp and books on the desk. The notebook pages show only grey lines."
+  },
+  {
+   "file": "a5_kids_build",
+   "seed": 512,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three Egyptian children about ten years old building a small model bridge from wooden sticks on a table, one child holding a stick, trying again after a part fell, focused and cheerful."
+  },
+  {
+   "file": "a5_kids_trophy",
+   "seed": 513,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three happy Egyptian children about ten years old in a school yard holding up a shiny golden cup together and smiling, other pupils clapping behind them."
+  },
+  {
+   "file": "a5_nile_green",
+   "seed": 514,
+   "n": 1,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. The River Nile winding between very green fields and tall palm trees, full blue water, white clouds, a heron standing on the bank. No people. Egyptian setting.",
+   "ref": null
+  },
+  {
+   "file": "a5_loom",
+   "seed": 515,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian woman about forty with a headscarf weaving colourful cloth on a big wooden hand loom in a bright village workshop, rolls of cloth beside her. Egyptian setting.",
+   "ref": null
+  },
+  {
+   "file": "a5_mazen_ask",
+   "seed": 516,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian primary classroom with wooden desks, camera behind the pupils in the back-left corner, the board on the far wall is completely EMPTY. Mazen, a 10-year-old Egyptian boy with short curly black hair and a light green school shirt sits at his desk; his classmate, a 10-year-old boy with straight brown hair and a blue school shirt leans toward him with a pleading face, pointing at Mazen's closed notebook. Seen from the side, both boys in profile."
+  },
+  {
+   "file": "a5_mazen_think",
+   "seed": 517,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Mazen, a 10-year-old Egyptian boy with short curly black hair and a light green school shirt stands in a school corridor with his hand on his chin, thinking seriously, a backpack on his shoulders."
+  },
+  {
+   "file": "a5_school_trip",
+   "seed": 518,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a group of Egyptian school children about ten years old with their teacher, a grown-up man about thirty-five with glasses, walking on a green park path beside the River Nile on a sunny morning, a felucca on the water."
+  },
+  {
+   "file": "a5_kids_clean",
+   "seed": 519,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian children about ten years old wearing gloves picking up plastic bottles and bags from the grassy bank of the River Nile and putting them in big bags, some grown-ups helping, a small tree being planted."
+  },
+  {
+   "file": "a5_s_1",
+   "seed": 520,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian farmer about forty with a moustache in a light blue galabeya watering his green field with a hose from a canal, palm trees.",
+   "ref": null
+  },
+  {
+   "file": "a5_s_2",
+   "seed": 521,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 7-year-old Egyptian boy drinking a glass of water in a bright kitchen."
+  },
+  {
+   "file": "a5_s_3",
+   "seed": 522,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian girl with a black ponytail sitting on a sofa reading a colourful picture book."
+  },
+  {
+   "file": "a5_s_4",
+   "seed": 523,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up painter about thirty with a short beard and a beret painting a landscape of the Nile on a canvas on an easel.",
+   "ref": null
+  },
+  {
+   "file": "a5_s_5",
+   "seed": 524,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian fisherman about fifty with a grey moustache in a small wooden boat on the River Nile pulling a net with silver fish.",
+   "ref": null
+  },
+  {
+   "file": "a5_s_6",
+   "seed": 525,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian school children about ten years old in school uniforms cleaning a sandy river shore, picking up rubbish into a bag."
+  },
+  {
+   "file": "a5_s_7",
+   "seed": 526,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three Egyptian children about ten years old planting small young trees in the ground with a watering can and a small shovel, in a school garden."
+  },
+  {
+   "file": "a5_s_8",
+   "seed": 527,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 10-year-old Egyptian boy closing a running water tap at a bathroom sink with his hand."
+  },
+  {
+   "file": "a5_s_9",
+   "seed": 528,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. Grown-up tourists with hats and cameras stepping onto a white-sailed felucca boat on the River Nile at a small wooden pier, a boatman about forty helping them.",
+   "ref": null
+  },
+  {
+   "file": "a5_s_10",
+   "seed": 529,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian primary classroom with wooden desks, camera behind the pupils in the back-left corner, the board on the far wall is completely EMPTY. A grown-up woman teacher about thirty with a headscarf stands beside the board facing the class and pointing at it; the pupils are seen from behind, all facing the board."
+  },
+  {
+   "file": "a5_s_11",
+   "seed": 530,
+   "n": 1,
+   "prompt": "No reference. Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere. A grown-up Egyptian farmer about forty with a moustache harvesting golden wheat with a sickle in a field, bundles of wheat beside him, palm trees.",
+   "ref": null
+  },
+  {
+   "file": "a5_s_12",
+   "seed": 531,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian mother about thirty with a headscarf feeding her small child with a spoon at the dining table, both smiling."
+  }
+ ]
+}
