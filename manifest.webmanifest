@@ -1,0 +1,18 @@
+{
+  "name": "متفوّق · Motafawek",
+  "short_name": "متفوّق",
+  "description": "ألعاب وأسئلة على المنهج المصري مع ريشو",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/index.html?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8f6ff",
+  "theme_color": "#23799f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

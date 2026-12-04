@@ -500,6 +500,12 @@ GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google 
 - Guests are kept out of the stars list (`LB.counts`) and get no recovery code (`sync.run`/`sync.auto`) until a name is saved.
 - GA4: `lesson_play` (lesson, who = new/guest/player), `guest_save_shown`, `guest_saved`, quiz events with `mode: 'lesson'`; every event carries `guest` 1/0 (register it as an event-scoped custom dimension to split reports).
 
+## «ثبّت متفوّق على موبايلك» (install as an app, 4 Dec 2026)
+- `manifest.webmanifest` (name متفوّق, start `/index.html?src=app`, standalone, icons `icon-192.png` / `icon-512.png`) and `sw.js` (caches nothing; only an Arabic «مفيش إنترنت» page when a page cannot load). `common.js` adds the manifest link and registers the worker on every page (https only).
+- `SI.install.box()` + `SI.install.wire(root, from)`: a box «📲 ثبّت متفوّق على موبايلك» + «لاحقًا» (hides it 7 days, `si.pwaHide`). Android/Chrome: shown only after the browser's `beforeinstallprompt`, the button opens the browser's own prompt; iPhone/iPad: a popup with Share ⬆️ → «إضافة إلى الشاشة الرئيسية». Never shown inside the installed app.
+- Where: quiz results (not for a guest, who saves the name first) and `chapters.html` under «شارك متفوّق».
+- GA4: `install_shown`, `install_click` (how prompt/ios), `install_choice` (outcome), `install_later`, `app_installed`, `app_open` (once per session when opened from the icon).
+
 ## Search pages (SEO and GEO)
 - `node tools/make_seo_pages.js` builds static, indexable pages from `chapters.js` and each ready chapter's Arabic questions file: `lessons/<subject>-<grade>-<chapter>-l<N>.html` (one per lesson: title, key concepts, up to 8 practice questions with answers, FAQPage schema, button to the game), one test page per chapter or unit (`lessons/<subject>-<grade>-<chapter>.html`, 15 mixed questions, titled like the searches people make: «اختبار على الفصل الأول علوم الصف الخامس الابتدائي ترم أول»), one monthly review page per monthly test in `window.EXAMS` (`lessons/<subject>-<grade>-review-<exam>.html`, «مراجعة شهر أكتوبر …»), a hub per grade and subject (`lessons/<subject>-<grade>.html`), `lessons/index.html`, and it rewrites `sitemap.xml` and `llms.txt`.
 - 2 Dec 2026 (owner): every generated page has a Telegram box `tgBox(place)` («اشترك في قناة متفوّق على تليجرام», aimed at parents, link `https://t.me/motafawek`): after the 3rd question (`data-tg="lesson"` / `lesson_review`) and before the footer (`lesson_footer`). A click sends GA `telegram_click` with `from` and `page`.

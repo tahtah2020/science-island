@@ -424,9 +424,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261204t195154"></script>
-<script src="chapters.js?v=20261204t195154"></script>
-<script src="common.js?v=20261204t195154"></script>
+<script src="firebase-config.js?v=20261204t195719"></script>
+<script src="chapters.js?v=20261204t195719"></script>
+<script src="common.js?v=20261204t195719"></script>
 <script>
 (() => {
 'use strict';
@@ -1514,6 +1514,7 @@ async function results(kind, res, total, extraXP = 0) {
     ${kind === 'quest' ? SI.certBtn(Math.round(acc * 100)) : ''}
     ${kind === 'quest' ? (SI.parentBtn || (() => ''))(`⭐ تحدي ${CH.titleAr || CH.title}: ${'★'.repeat(stars)} (${res.firstRight} من ${total} صح من أول مرة)`) : ''}
     ${SI.shareBtn()}
+    ${GUEST ? '' : SI.install.box()}
     ${GUEST ? '' : `<p class="rank" id="rank">${T('Saving your points…', 'بنحفظ نقاطك…')}</p>`}
     <p>${res.missed.length ? T(`Reesho saved <b>${res.missed.length}</b> tricky question${res.missed.length > 1 ? 's' : ''} for your review.`, `ريشو حفظ لك <b>${res.missed.length}</b> سؤال صعب علشان تراجعه.`) : T('Perfect! Come back tomorrow for your Daily 5.', G('ممتاز! ارجع بكرة لخماسية اليوم.', 'ممتاز! ارجعي بكرة لخماسية اليوم.'))}</p>
     <div class="row acts">
@@ -1525,6 +1526,7 @@ async function results(kind, res, total, extraXP = 0) {
     </div></div>`);
   document.body.appendChild(o);
   SI.wireShare(o, { stars, score, ch: CH });
+  if (!GUEST) SI.install.wire(o, 'quiz_' + kind);   // «ثبّت متفوّق» after a round (a guest saves the name first)
   SI.wireCert(o, { ch: CH, pct: Math.round(acc * 100) });
   if (SI.wireParent) SI.wireParent(o);
   SI.rate.guard(o, 'a[href="map.html"], a[href="champions.html"]', 'results');   // Reesho asks for a rating before the player leaves (once per chapter)

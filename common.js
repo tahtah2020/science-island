@@ -1837,7 +1837,52 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* the button for a results panel (empty under 75%): certBtn(pct) in the panel, then wireCert(panel, { ch, pct }) */
   const certBtn = pct => certLevel(pct) ? `<button class="btn cert" type="button" data-cert style="background:#f2b134;color:#1f3d57;box-shadow:0 4px 0 #c88a14;margin:6px auto 2px">🎓 ${T('Get your certificate', G('احصل على شهادتك', 'احصلي على شهادتك'))}</button>` : '';
   function wireCert(root, opts) { const b = root && root.querySelector('[data-cert]'); if (b) b.onclick = () => certDialog(opts); }
-  window.SI = { HOME, CHAPTERS_PAGE, store, players, player, addPlayer, guestFor, saveGuest, isGuest, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
+  /* ---------- «ثبّت متفوّق على موبايلك» (4 Dec 2026): the site as an app icon on the phone, so children come back ----------
+     manifest.webmanifest + sw.js (caches nothing). Android/Chrome: the browser's own install prompt; iPhone: a popup that shows
+     Share ⬆️ → «Add to Home Screen». Hidden when opened from the icon, when the browser cannot install, or for 7 days after «لاحقًا». */
+  const install = (() => {
+    let deferred = null;
+    const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+    const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const hidden = () => { try { return +localStorage.getItem('si.pwaHide') > Date.now(); } catch (e) { return false; } };
+    try {
+      if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+      addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.querySelectorAll('[data-install]').forEach(b => b.hidden = false); });
+      addEventListener('appinstalled', () => { deferred = null; ga('app_installed', {}); document.querySelectorAll('[data-installbox]').forEach(b => b.remove()); });
+      if (standalone() && !sessionStorage.getItem('si.appOpen')) { sessionStorage.setItem('si.appOpen', '1'); setTimeout(() => ga('app_open', {}), 0); }
+    } catch (e) {}
+    const can = () => !standalone() && !hidden() && (!!deferred || ios());
+    /* a box with the button and «لاحقًا»; it stays hidden until the browser says it can install (Android) */
+    const box = () => standalone() || hidden() ? '' : `<div class="si-install" data-installbox style="background:#eaf6fd;border:2px solid #23799f;border-radius:18px;padding:10px 12px;margin:10px 0;text-align:center"${can() ? '' : ' hidden data-install'}>
+      <p style="margin:0 0 8px;font-weight:800;color:#1f3d57">📲 ${T('Put Motafawek on your phone like an app: one tap and you play!', G('خلّي متفوّق على موبايلك زي التطبيق: ضغطة واحدة وتلعب!', 'خلّي متفوّق على موبايلك زي التطبيق: ضغطة واحدة وتلعبي!'))}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn primary" type="button" data-install-go>📲 ${T('Install Motafawek', G('ثبّت متفوّق على موبايلك', 'ثبّتي متفوّق على موبايلك'))}</button>
+      <button class="btn" type="button" data-install-later>${T('Later', 'لاحقًا')}</button></div></div>`;
+    function wire(root, from) {
+      const b = (root || document).querySelector('[data-installbox]'); if (!b) return;
+      if (can()) { b.hidden = false; ga('install_shown', { from }); }
+      else addEventListener('beforeinstallprompt', () => { if (b.isConnected && !hidden()) { b.hidden = false; ga('install_shown', { from }); } }, { once: true });
+      b.querySelector('[data-install-later]').onclick = () => { try { localStorage.setItem('si.pwaHide', String(Date.now() + 7 * 864e5)); } catch (e) {} sfx.tick(); ga('install_later', { from }); b.remove(); };
+      b.querySelector('[data-install-go]').onclick = async () => {
+        sfx.tick(); ga('install_click', { from, how: deferred ? 'prompt' : 'ios' });
+        if (deferred) {
+          const d = deferred; deferred = null;
+          try { d.prompt(); const r = await d.userChoice; ga('install_choice', { from, outcome: r && r.outcome || '' }); if (r && r.outcome === 'accepted') b.remove(); } catch (e) {}
+          return;
+        }
+        const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto">
+          <p style="font-size:18px;font-weight:800">${T('On iPhone:', 'على الآيفون:')}</p>
+          <ol style="text-align:start;font-size:17px;line-height:1.9;margin:0 auto;max-width:300px">
+            <li>${T('Tap the Share button', 'اضغط زرار المشاركة')} <span style="display:inline-block;border:2px solid #23799f;border-radius:6px;padding:0 6px">⬆️</span> ${T('at the bottom of Safari', 'تحت في سفاري')}</li>
+            <li>${T('Choose «Add to Home Screen»', 'اختار «إضافة إلى الشاشة الرئيسية»')} ➕</li>
+            <li>${T('Tap «Add»', 'اضغط «إضافة»')}</li></ol>
+          <div class="acts"><button class="btn primary" type="button">${T('Got it', 'تمام')}</button></div>`);
+        o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
+      };
+    }
+    return { can, box, wire, standalone };
+  })();
+  window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
