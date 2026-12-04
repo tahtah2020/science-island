@@ -17,7 +17,7 @@
    - p 59 ex 5-2 "Why turn off lights and fans?" is read from the text: energy is not endless and we must use it wisely.
    - p 63 ex 3 item 5 "Natural resources helps plants grow better": True (the soil contains minerals which help plants grow).
    - p 64: the /uː/ and /ʊ/ answers come from the words (spoon, moon, food, zoo, boot, group, tooth, school /uː/; good, foot, book, look, wood, hook /ʊ/).
-     Picture 3 of ex 4 (a plate of pasta) is asked as "food".
+     Picture 3 of ex 4 (a plate of pasta) is asked as "food" (the site shows beans, rice and bread).
    - p 66 ex 3 (the research checklist) is read from the Tip on p 66.
    - p 68 ex 2: where must and should both fit, the options offer only one of them. */
 (function () {
@@ -32,8 +32,8 @@ window.IDEAS = [
       { type: 'tap', diagram: 'mat8', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: gold.', answer: 'm6Gold', hint: 'Yellow and shiny.' },
       { type: 'tap', diagram: 'mat8', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: bricks.', answer: 'm6Brick', hint: 'Red blocks for building.' },
       { type: 'tap', diagram: 'mat8', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: clay.', answer: 'm6Clay', hint: 'Hands make a pot on a wheel.' },
-      { type: 'tap', diagram: 'mat8', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: colored stones.', answer: 'm6Stones', hint: 'Many small stones in many colours.' },
-      { type: 'tap', diagram: 'mat8', mode: 'normal', level: 'easy', q: 'Tap: granite.', answer: 'm6Granite', hint: 'A grey block with small dots.' },
+      { type: 'tap', diagram: 'mat8', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: colored stones.', answer: 'm6Stones', hint: 'Many small stones in many colors.' },
+      { type: 'tap', diagram: 'mat8', mode: 'normal', level: 'easy', q: 'Tap: granite.', answer: 'm6Granite', hint: 'A gray block with small dots.' },
       { type: 'tap', diagram: 'mat8', mode: 'normal', level: 'easy', q: 'Tap: papyrus.', answer: 'm6Papyrus', hint: 'An old light-brown sheet.' },
       { type: 'tap', diagram: 'mat8', mode: 'normal', level: 'medium', q: 'Tap: temple.', answer: 'm6Temple', hint: 'Big old stone columns.' },
       { type: 'tap', diagram: 'mat8', mode: 'normal', level: 'medium', q: 'Tap: amulet.', answer: 'm6Amulet', hint: 'A small scarab on a gold chain.' }
@@ -41,7 +41,7 @@ window.IDEAS = [
   { id: 'Q2', lesson: 1, concept: 'Words: material, survive, ancient, decorate, wrapped, modern (p 56 ex 3, p 57 ex 6)',
     explain: 'material: something used to make things. survive: to continue to exist for a long time. ancient: very old; from a long time ago. decorate: to make something look nice or beautiful. wrapped: covered something by putting material or cloth around it. modern: from recent times; not old.',
     variants: [
-      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: '___ means to make something look nice or beautiful.', options: ['Decorate', 'Ancient', 'Survive'], answer: 0, hint: 'We do it with flowers and colours.' },
+      { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: '___ means to make something look nice or beautiful.', options: ['Decorate', 'Ancient', 'Survive'], answer: 0, hint: 'We do it with flowers and colors.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'To ___ is to continue to exist for a long time.', options: ['survive', 'wrap', 'decorate'], answer: 0, hint: 'The pyramids still exist today.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: '___ is something used to make things.', options: ['Material', 'Modern', 'Ancient'], answer: 0, hint: 'Clay, gold, stone …' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'Very old; from a long time ago.', answer: 'Ancient', choices: ['Modern', 'Material', 'Wrapped'], hint: '___ Egyptians.' },
@@ -52,8 +52,8 @@ window.IDEAS = [
     explain: 'Ancient Egyptians used linen to wrap mummies. We use colored stones to make beautiful jewelry. Ancient Egyptians carved huge statues from granite. In Egypt, we have many temples that we can visit. The Ancient Egyptians used papyrus to write on.',
     variants: [
       { type: 'fill', fig: 'photo', pic: ph('g6_papyrus', 'An old light-brown sheet'), mode: 'timed', seconds: 15, level: 'easy', q: 'The Ancient Egyptians used ___ to write on.', options: ['papyrus', 'granite', 'linen'], answer: 0, hint: 'An old kind of paper.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_stones', 'Many small stones in many colours'), mode: 'timed', seconds: 15, level: 'easy', q: 'We use colored ___ to make beautiful jewelry.', options: ['stones', 'temples', 'papyrus'], answer: 0, hint: 'Look at the picture.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_statue', 'A huge stone statue of a pharaoh'), mode: 'normal', level: 'easy', q: 'Ancient Egyptians carved huge statues from ___.', options: ['granite', 'linen', 'papyrus'], answer: 0, hint: 'A very hard grey stone.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_stones', 'Shiny blue, green and red stones'), mode: 'timed', seconds: 15, level: 'easy', q: 'We use colored ___ to make beautiful jewelry.', options: ['stones', 'temples', 'papyrus'], answer: 0, hint: 'Look at the picture.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_statue', 'A huge stone statue of a pharaoh'), mode: 'normal', level: 'easy', q: 'Ancient Egyptians carved huge statues from ___.', options: ['granite', 'linen', 'papyrus'], answer: 0, hint: 'A very hard gray stone.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'In Egypt, we have many ___ that we can visit.', options: ['temples', 'stones', 'linen'], answer: 0, hint: 'Big old buildings like Karnak.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_mummy', 'A mummy wrapped in white cloth'), mode: 'normal', level: 'medium', q: 'Ancient Egyptians used ___ to wrap mummies.', options: ['linen', 'granite', 'stones'], answer: 0, hint: 'A kind of cloth.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Which material did the Ancient Egyptians use for writing?', options: ['papyrus', 'linen', 'clay', 'stone'], answer: 0, hint: 'Read sentence 5 of exercise 7.' }
@@ -88,7 +88,7 @@ window.IDEAS = [
     variants: [
       { type: 'multi', fig: 'photo', pic: ph('g6_lightoff', 'A hand on a light switch'), mode: 'normal', level: 'easy', q: 'How can we save electricity at home? Choose all the correct answers.', options: ['turn off lights and devices when not in use', 'close the fridge door quickly', 'use the right size pot for cooking', 'leave the TV on all night'], answer: [0, 1, 2], hint: 'Read the second paragraph.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_bikes', 'Children going to school on foot and on bikes'), mode: 'normal', level: 'easy', q: 'How can walking or riding a bike help?', options: ['It saves energy and keeps us healthy.', 'It pollutes the air.', 'It wastes fuel.'], answer: 0, hint: 'Read the end of the second paragraph.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_smoke', 'Cars and buses with grey smoke'), mode: 'normal', level: 'easy', q: 'Gases from cars and buses can ___ the air.', options: ['pollute', 'clean', 'charge', 'protect'], answer: 0, hint: 'The smoke makes the air dirty.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_smoke', 'Cars and buses with gray smoke'), mode: 'normal', level: 'easy', q: 'Gases from cars and buses can ___ the air.', options: ['pollute', 'clean', 'charge', 'protect'], answer: 0, hint: 'The smoke makes the air dirty.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Why should we turn off lights and fans when we don’t need them?', options: ['Energy is not endless, so we must use it wisely.', 'Lights are too bright.', 'Fans make the room hot.'], answer: 0, hint: 'Read the first paragraph.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_polar', 'A polar bear on a small piece of ice'), mode: 'normal', level: 'medium', q: 'What does wasting energy cause?', options: ['climate change, which affects animals and their homes', 'more sunshine in Egypt', 'cleaner air'], answer: 0, hint: 'Read the last paragraph.' }
     ] },
@@ -134,8 +134,8 @@ window.IDEAS = [
     explain: 'Egypt has many valuable things under the ground. We call these things minerals. Egypt has a lot of oil, rocks and metals. Oil is a black liquid found deep under the ground, especially in the Western Desert and Sinai. Egypt sells oil to other countries. Natural gas is used for cooking, heating and making electricity.',
     variants: [
       { type: 'tap', diagram: 'mine3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: gold.', answer: 'n6Gold', hint: 'Yellow and shiny bars.' },
-      { type: 'tap', diagram: 'mine3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: iron.', answer: 'n6Iron', hint: 'Long grey metal bars.' },
-      { type: 'tap', diagram: 'mine3', mode: 'normal', level: 'easy', q: 'Tap: rock.', answer: 'n6Rock', hint: 'A big grey-brown stone.' },
+      { type: 'tap', diagram: 'mine3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: iron.', answer: 'n6Iron', hint: 'Long gray metal bars.' },
+      { type: 'tap', diagram: 'mine3', mode: 'normal', level: 'easy', q: 'Tap: rock.', answer: 'n6Rock', hint: 'A big gray-brown stone.' },
       { type: 'mc', mode: 'normal', level: 'easy', q: 'What do we call the valuable things under the ground in Egypt?', options: ['minerals', 'temples', 'man-made resources'], answer: 0, hint: 'Read the first paragraph.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_oilpump', 'A pump in the desert'), mode: 'normal', level: 'medium', q: 'Where do we find oil in Egypt?', options: ['deep under the ground, in the Western Desert and Sinai', 'in the air', 'in the Nile'], answer: 0, hint: 'Read the second paragraph.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Oil is a black ___.', options: ['liquid', 'metal', 'stone'], answer: 0, hint: 'It flows like water.' },
@@ -171,7 +171,7 @@ window.IDEAS = [
       { type: 'tap', diagram: 'oo6', mode: 'normal', level: 'easy', q: 'Tap: moon.', answer: 'o6Moon', hint: 'You see it at night.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_spoon', 'A metal spoon'), mode: 'normal', level: 'easy', q: '“spoon”: long oo (like room) or short oo (like cook)?', options: ['long oo (like room)', 'short oo (like cook)'], answer: 0, hint: 'Like "moon".' },
       { type: 'mc', fig: 'photo', pic: ph('g6_book', 'An open book'), mode: 'normal', level: 'easy', q: '“book”: long oo (like room) or short oo (like cook)?', options: ['short oo (like cook)', 'long oo (like room)'], answer: 0, hint: 'Like "look" and "good".' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_food', 'A plate of pasta'), mode: 'normal', level: 'medium', q: '“food”: long oo (like room) or short oo (like cook)?', options: ['long oo (like room)', 'short oo (like cook)'], answer: 0, hint: 'Like "school".' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_food', 'Beans, rice and bread on a table'), mode: 'normal', level: 'medium', q: '“food”: long oo (like room) or short oo (like cook)?', options: ['long oo (like room)', 'short oo (like cook)'], answer: 0, hint: 'Like "school".' },
       { type: 'mc', fig: 'photo', pic: ph('g6_foot', 'A foot'), mode: 'normal', level: 'medium', q: '“foot”: long oo (like room) or short oo (like cook)?', options: ['short oo (like cook)', 'long oo (like room)'], answer: 0, hint: 'Like "good".' }
     ] },
   { id: 'S5', lesson: 3, concept: 'Circle the short oo or long oo word (p 64 ex 5-6)',
@@ -233,7 +233,7 @@ window.IDEAS = [
     variants: [
       { type: 'mc', fig: 'photo', pic: ph('g6_dam', 'A long wall across a wide river'), mode: 'timed', seconds: 15, level: 'easy', q: 'Where is the High Dam?', options: ['in Aswan', 'in Alexandria', 'in Sinai'], answer: 0, hint: 'Read "What is the High Dam?".' },
       { type: 'fill', fig: 'photo', pic: ph('g6_lake', 'Calm blue water in the desert'), mode: 'normal', level: 'easy', q: 'The High Dam holds a large lake called Lake ___.', options: ['Nasser', 'Qarun', 'Rayan'], answer: 0, hint: 'Read "What is the High Dam?".' },
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'When was the High Dam opened?', options: ['in 1970', 'in 1960', 'in 1933'], answer: 0, hint: 'Read "When did Egyptians build it?".' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'When was the High Dam completed?', options: ['in 1970', 'in 1960', 'in 1933'], answer: 0, hint: 'Read "When did Egyptians build it?".' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'How long did it take to build the High Dam?', options: ['around ten years', 'one year', 'fifty years'], answer: 0, hint: '1960 to 1970.' },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'Why did Egyptians build the High Dam? Choose all the correct answers.', options: ['to solve problems with flooding and drought', 'to give people clean electricity', 'to help farmers grow more crops', 'to make the Nile dirty'], answer: [0, 1, 2], hint: 'Read "Why did Egyptians build it?".' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'A word in the text that means "very big".', answer: 'Huge', choices: ['Modern', 'Ancient', 'Low'], hint: '"a ___ wall"' }
@@ -249,7 +249,7 @@ window.IDEAS = [
   { id: 'U3', lesson: 5, concept: 'Quick Review: look and write; must, mustn’t, should, shouldn’t (p 68)',
     explain: 'clay, gold, granite, papyrus, colored stones, amulet. You must turn off the lights when you leave the room. We shouldn’t waste water when brushing our teeth. People should recycle plastic bottles. You mustn’t throw rubbish in the street. Students should study for their exams. We must help keep our school clean.',
     variants: [
-      { type: 'mc', fig: 'photo', pic: ph('g6_granite', 'A grey block with small dots'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is this?', options: ['granite', 'gold', 'clay'], answer: 0, hint: 'A hard stone for statues.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_granite', 'A gray block with small dots'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is this?', options: ['granite', 'gold', 'clay'], answer: 0, hint: 'A hard stone for statues.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_nuggets', 'Shiny yellow pieces'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is this?', options: ['gold', 'granite', 'papyrus'], answer: 0, hint: 'Yellow and shiny.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'You ___ turn off the lights when you leave the room.', options: ['must', 'mustn’t'], answer: 0, hint: 'Save energy.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'You ___ throw rubbish in the street.', options: ['mustn’t', 'must'], answer: 0, hint: 'Not allowed.' },

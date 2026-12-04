@@ -124,11 +124,11 @@ window.IDEAS = [
 
   /* ---------- Lesson 3 · The Wonderful Nile River (pp 27-30) ---------- */
   { id: 'H1', lesson: 3, concept: 'Words: kingfisher, crocodile, tilapia (p 28 ex 1)',
-    explain: 'A kingfisher is a colourful bird that catches fish. A crocodile is a dangerous animal that lives in the river. Tilapia is a fish that swims in the Nile.',
+    explain: 'A kingfisher is a colorful bird that catches fish. A crocodile is a dangerous animal that lives in the river. Tilapia is a fish that swims in the Nile.',
     variants: [
       { type: 'tap', diagram: 'nile3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: kingfisher.', answer: 'nlKing', hint: 'A blue and orange bird.' },
       { type: 'tap', diagram: 'nile3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: crocodile.', answer: 'nlCroc', hint: 'A big animal on the sand.' },
-      { type: 'tap', diagram: 'nile3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: tilapia.', answer: 'nlTil', hint: 'A fish on a plate.' },
+      { type: 'tap', diagram: 'nile3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: tilapia.', answer: 'nlTil', hint: 'A fish swimming in the river.' },
       { type: 'mc', mode: 'normal', level: 'easy', q: 'Which birds can you see near the Nile?', options: ['kingfishers, herons and ducks', 'eagles and owls', 'penguins and parrots'], answer: 0, hint: 'Read the second paragraph.' }
     ] },
   { id: 'H2', lesson: 3, concept: 'The Nile: the longest river in the world (p 28)',
@@ -147,7 +147,7 @@ window.IDEAS = [
     variants: [
       { type: 'fill', fig: 'photo', pic: ph('g6_flood', 'Water over green fields'), mode: 'timed', seconds: 15, level: 'easy', q: 'The river ___ every year and brought good soil.', options: ['flooded', 'flows', 'food'], answer: 0, hint: 'A past verb: -ed.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Farmers grow ___ like wheat and vegetables.', options: ['food', 'temples', 'crocodiles'], answer: 0, hint: 'We eat it.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_temple', 'Old stone columns by a river'), mode: 'normal', level: 'easy', q: 'In the past, Ancient Egyptians built ___ near the river.', options: ['temples', 'food', 'floods'], answer: 0, hint: 'Big old stone buildings.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_temple', 'Big old stone columns and a gate'), mode: 'normal', level: 'easy', q: 'In the past, Ancient Egyptians built ___ near the river.', options: ['temples', 'food', 'floods'], answer: 0, hint: 'Big old stone buildings.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'The ___ is very important for our lives.', options: ['Nile', 'desert', 'crocodile'], answer: 0, hint: 'It brings life to Egypt.' },
       { type: 'tf', mode: 'normal', level: 'medium', q: 'The Nile never flooded in the past.', answer: 1, hint: 'Read the third paragraph.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Why is the Nile important for farmers?', options: ['It flooded and brought good soil to grow food.', 'It has dangerous crocodiles.', 'It flows from south to north.'], answer: 0, hint: 'Read the third paragraph.' },

@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261204t134152">
+<link rel="stylesheet" href="game_kit.css?v=20261204t135106">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Resource Hunters!</noscript>
-<script src="firebase-config.js?v=20261204t134152"></script>
-<script src="chapters.js?v=20261204t134152"></script>
-<script src="common.js?v=20261204t134152"></script>
-<script src="english/g6_art.js?v=20261204t134152"></script>
-<script src="game_kit.js?v=20261204t134152"></script>
+<script src="firebase-config.js?v=20261204t135106"></script>
+<script src="chapters.js?v=20261204t135106"></script>
+<script src="common.js?v=20261204t135106"></script>
+<script src="english/g6_art.js?v=20261204t135106"></script>
+<script src="game_kit.js?v=20261204t135106"></script>
 <script>
 (() => {
 'use strict';
@@ -106,7 +106,7 @@ async function mission1() {   // Egypt past and present, pp 55-57
   set('photo', { img: 'g6_statue' });
   g.say(T('Mission 1: what did the Ancient Egyptians make with these materials?', 'المهمة ١: المصريين القدما عملوا إيه بالمواد دي؟'), 'point'); await g.next();
   await gaps([['g6_papyrus', ['The Ancient Egyptians used', '___ to write on.'], ['papyrus', 'granite', 'linen'], 'papyrus', 'An old kind of paper.', 'نوع قديم من الورق.'],
-    ['g6_statue', ['They carved huge statues', 'from ___.'], ['granite', 'linen', 'papyrus'], 'granite', 'A very hard grey stone.', 'حجر رمادي صلب جدًا.'],
+    ['g6_statue', ['They carved huge statues', 'from ___.'], ['granite', 'linen', 'papyrus'], 'granite', 'A very hard gray stone.', 'حجر رمادي صلب جدًا.'],
     ['g6_mummy', ['They used ___', 'to wrap mummies.'], ['linen', 'granite', 'gold'], 'linen', 'A kind of cloth.', 'نوع من القماش.'],
     ['g6_clay', ['They used clay', 'to make ___.'], ['pots', 'jewelry', 'statues'], 'pots', 'Look at the wheel.', 'بص على العجلة.']]);
 }
@@ -129,7 +129,7 @@ async function mission3() {   // modal verbs, pp 60-61
 async function mission4() {   // minerals, p 62
   set('photo', { img: 'g6_oilpump' });
   g.say(T('Mission 4: Egypt has many valuable things under the ground. We call them minerals.', 'المهمة ٤: مصر فيها حاجات قيّمة كتير تحت الأرض. اسمها المعادن.'), 'point'); await g.next();
-  await tapIt('mine3', 'n6Iron', 'Tap: <b>iron</b>.', 'اضغط على: iron (حديد).', 'Long grey metal bars.', 'أسياخ معدن رمادي طويلة.', 'iron');
+  await tapIt('mine3', 'n6Iron', 'Tap: <b>iron</b>.', 'اضغط على: iron (حديد).', 'Long gray metal bars.', 'أسياخ معدن رمادي طويلة.', 'iron');
   await gaps([['g6_oilpump', ['Oil is a black ___', 'deep under the ground.'], ['liquid', 'metal', 'stone'], 'liquid', 'It flows like water.', 'بيسيل زي الماية.'],
     ['g6_gasstove', ['We use natural gas', 'for ___ and heating.'], ['cooking', 'writing', 'building'], 'cooking', 'Look at the flame.', 'بص على النار.'],
     ['g6_jewelry', ['Ancient Egyptians used gold', 'to make ___.'], ['jewelry', 'steel', 'oil'], 'jewelry', 'For kings and queens.', 'للملوك والملكات.'],

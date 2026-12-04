@@ -108,7 +108,7 @@ window.IDEAS = [
   { id: 'Z25', lesson: 2, concept: 'The message spreads; the end of the story (p 90, ex 4)',
     explain: 'The school hung their posters in bathrooms, classrooms and near garden taps. Teachers took a few minutes each day to talk about how to save water. Some classes had mini-challenges to see who could save the most. The head teacher gave Noor, Ahmed and Farida certificates of achievement. From that day on, everyone at the school became a Water Saver.',
     variants: [
-      { type: 'mc', fig: 'photo', pic: ph('g6_ws_posters', 'Coloured posters of water drops on a wall'), mode: 'normal', level: 'easy', q: 'Where did the school hang the posters?', options: ['in bathrooms, classrooms and near garden taps', 'only in the head teacher’s office', 'outside the school'], answer: 0, hint: 'Read the first paragraph on p 90.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_ws_posters', 'Colored posters of water drops on a wall'), mode: 'normal', level: 'easy', q: 'Where did the school hang the posters?', options: ['in bathrooms, classrooms and near garden taps', 'only in the head teacher’s office', 'outside the school'], answer: 0, hint: 'Read the first paragraph on p 90.' },
       { type: 'mc', mode: 'normal', level: 'easy', q: 'What did the head teacher give the three friends?', options: ['certificates of achievement', 'new tablets', 'colored markers'], answer: 0, hint: 'Look at the picture.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Some classes had mini-challenges to save water.', answer: 0, hint: 'Read p 90.' },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'The teacher did not support the students’ plan.', answer: 1, hint: '"That’s a wonderful idea."' },
@@ -135,13 +135,12 @@ window.IDEAS = [
       { type: 'mc', mode: 'normal', level: 'medium', q: 'What happened after the friends talked to the teacher?', options: ['They made posters and took photos.', 'They got certificates.', 'They saw the dripping tap.'], answer: 0, hint: '"The next day, the three friends got to work."' }
     ] },
   { id: 'Z32', lesson: 3, concept: 'Complete the summary: wasted, precious, spread, teamwork (p 92 ex 6)',
-    explain: 'In a school near Luxor, three friends notice water being wasted from leaky taps and broken pipes. Concerned about saving this precious resource, they start a project called "Water Savers". Despite some bullying, they go on. Their efforts spread, helping students and teachers to save water. The story shows how teamwork and small actions can make a big difference.',
+    explain: 'In a school, three friends notice water being wasted from leaky taps and broken pipes. Concerned about saving this precious resource, they start a project called "Water Savers". Despite some bullying, they go on. Their efforts spread, helping students and teachers to save water. The story shows how teamwork and small actions can make a big difference.',
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Three friends notice water being ___ from leaky taps and broken pipes.', options: ['wasted', 'precious', 'spread'], answer: 0, hint: 'Lost for nothing.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Concerned about saving this ___ resource, they start a project called "Water Savers."', options: ['precious', 'wasted', 'document'], answer: 0, hint: 'Very valuable.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Their efforts ___, helping students and teachers to save water.', options: ['spread', 'wasted', 'document'], answer: 0, hint: 'Moved to more people.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'The story shows how ___ and small actions can make a big difference.', options: ['teamwork', 'bullying', 'document'], answer: 0, hint: 'Working together.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Where is the school in the summary?', options: ['near Luxor', 'near Aswan', 'in Alexandria'], answer: 0, hint: 'Read the first line of the summary.' }
     ] },
   { id: 'Z33', lesson: 3, concept: 'Main idea, moral and story elements of The Water Savers (pp 92, 96)',
     explain: 'The children’s idea: a project to help the school use water wisely. Did they achieve it? Yes – everyone at the school became a Water Saver. The moral: small actions matter; teamwork and small actions make a big difference. Characters: Noor, Ahmed, Farida, Mr. Youssef. Setting: a bright and busy school.',

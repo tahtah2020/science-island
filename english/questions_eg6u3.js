@@ -54,7 +54,7 @@ window.IDEAS = [
       { type: 'term', mode: 'normal', level: 'easy', q: 'Things that people use to travel, like cars, buses and bikes.', answer: 'Vehicles', choices: ['Community', 'Emergency', 'Research'], hint: 'A bus is a kind of …' },
       { type: 'term', mode: 'normal', level: 'easy', q: 'Not afraid to do difficult or scary things.', answer: 'Brave', choices: ['Proud', 'Weak', 'Tired'], hint: 'A firefighter must be …' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'A sudden situation that needs quick help.', answer: 'Emergency', choices: ['Community', 'Research', 'Control'], hint: 'You call an ambulance in an …' },
-      { type: 'term', mode: 'normal', level: 'medium', q: 'A group of people who live or work together in the same place.', answer: 'Community', choices: ['Vehicle', 'Emergency', 'Research'], hint: 'Your town or your neighbourhood.' },
+      { type: 'term', mode: 'normal', level: 'medium', q: 'A group of people who live or work together in the same place.', answer: 'Community', choices: ['Vehicle', 'Emergency', 'Research'], hint: 'Your town or your neighborhood.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'To look for information to learn more about something.', answer: 'Research', choices: ['Control', 'Community', 'Emergency'], hint: 'Adam is doing it for school.' },
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match the words to their meanings.', left: ['community', 'research', 'emergency', 'control'], right: ['a group of people who live or work together', 'to look for information to learn more', 'a sudden situation that needs quick help', 'make something happen or stop'], answer: [0, 1, 2, 3], hint: 'Start with emergency: quick help.' }
     ] },
@@ -240,7 +240,7 @@ window.IDEAS = [
   { id: 'O1', lesson: 5, concept: 'Food Waste in Egypt: causes, effects, solutions (p 48)',
     explain: 'Causes: people make more food than they eat; restaurants throw away leftover food; no easy way to donate extra food; people don’t think about wasting food. Effects: good food is thrown away; many poor people don’t get food; wasting food wastes money and water; more garbage, which causes more pollution. Solutions: plan meals, shop smart, support food banks, feed animals leftovers, store food properly.',
     variants: [
-      { type: 'mc', fig: 'photo', pic: ph('g6_waste', 'Food in a rubbish bin'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is the main heading of the poster?', options: ['Food Waste In Egypt', 'Causes', 'Plan meals'], answer: 0, hint: 'The big title at the top.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_waste', 'Food in a rubbish bin'), mode: 'timed', seconds: 15, level: 'easy', q: 'What is the main heading of the poster?', options: ['Food Waste in Egypt', 'Causes', 'Plan meals'], answer: 0, hint: 'The big title at the top.' },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'What are the causes of food waste? Choose all the correct answers.', options: ['People make more food than they eat.', 'Restaurants throw away leftover food.', 'No easy way to donate extra food.', 'People plan their meals.'], answer: [0, 1, 2], hint: 'Planning meals is a solution.' },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'What are the effects of food waste? Choose all the correct answers.', options: ['Good food is thrown away.', 'Many poor people don’t get food.', 'More garbage causes more pollution.', 'People shop smart.'], answer: [0, 1, 2], hint: 'Effects = what happens because of it.' },
       { type: 'multi', fig: 'photo', pic: ph('g6_foodbank', 'People putting food in boxes'), mode: 'normal', level: 'medium', q: 'What are the solutions? Choose all the correct answers.', options: ['Plan meals.', 'Support food banks.', 'Store food properly.', 'Throw leftovers away.'], answer: [0, 1, 2], hint: 'Solutions stop the problem.' },
@@ -286,7 +286,7 @@ window.IDEAS = [
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Doctors and paramedics wear a ___.', options: ['uniform', 'bin', 'recycling'], answer: 0, hint: 'Special clothes for work.' },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'We call 123 in case of ___.', options: ['emergency', 'community', 'recycling'], answer: 0, hint: '123 = the ambulance.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_recycle', 'Children putting bottles and paper in boxes'), mode: 'normal', level: 'medium', q: 'We put bottles and paper in the ___ box.', options: ['recycling', 'emergency', 'vehicle'], answer: 0, hint: 'Old things are used again.' },
-      { type: 'fill', mode: 'normal', level: 'medium', q: 'A ___ is a group of people who live together.', options: ['community', 'vehicle', 'uniform'], answer: 0, hint: 'Your neighbourhood.' }
+      { type: 'fill', mode: 'normal', level: 'medium', q: 'A ___ is a group of people who live together.', options: ['community', 'vehicle', 'uniform'], answer: 0, hint: 'Your neighborhood.' }
     ] },
   { id: 'P3', lesson: 6, concept: 'Review 1: present simple or present continuous (p 51 ex 3)',
     explain: 'Do you usually go out with your friends? The children are playing in the park today. We are not listening to the radio at the moment. He isn’t riding his bicycle this afternoon. Ali visits his grandparents every Saturday. Is the cat sleeping on the couch?',

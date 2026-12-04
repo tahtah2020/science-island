@@ -26,7 +26,7 @@ window.IDEAS = [
   { id: 'A1', lesson: 1, concept: 'Things to do in Egypt: buy souvenirs, make furniture, play music, walk to a small museum, visit ancient sites, take photos (p 8)',
     explain: 'In one day in Egypt, people can buy souvenirs, make furniture, play music, walk to a small museum, visit ancient sites and take photos.',
     variants: [
-      { type: 'tap', diagram: 'day6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: buy souvenirs.', answer: 'plSouv', hint: 'Look for colourful plates at a market.' },
+      { type: 'tap', diagram: 'day6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: buy souvenirs.', answer: 'plSouv', hint: 'Look for colorful plates at a market.' },
       { type: 'tap', diagram: 'day6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: make furniture.', answer: 'plFurn', hint: 'Look for a wooden chair and tools.' },
       { type: 'tap', diagram: 'day6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: play music.', answer: 'plMusic', hint: 'Look for a violin.' },
       { type: 'tap', diagram: 'day6', mode: 'normal', level: 'easy', q: 'Tap: walk to a small museum.', answer: 'plMus6', hint: 'Look for old statues in a quiet hall.' },
@@ -65,9 +65,9 @@ window.IDEAS = [
 
   /* ---------- Lesson 2 · Ras Mohamed National Park (pp 10-13) ---------- */
   { id: 'B1', lesson: 2, concept: 'Words: coral reefs, snorkel, landscape (p 11 ex 1)',
-    explain: 'Coral reefs are colourful living rocks under the sea. To snorkel is to swim at the top of the water with a mask and a tube. A landscape is everything you can see in a wide area of land.',
+    explain: 'Coral reefs are colorful living rocks under the sea. To snorkel is to swim at the top of the water with a mask and a tube. A landscape is everything you can see in a wide area of land.',
     variants: [
-      { type: 'tap', diagram: 'reef3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: coral reefs.', answer: 'rfCoral', hint: 'Colourful rocks and fish under the sea.' },
+      { type: 'tap', diagram: 'reef3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: coral reefs.', answer: 'rfCoral', hint: 'Colorful rocks and fish under the sea.' },
       { type: 'tap', diagram: 'reef3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: snorkel.', answer: 'rfSnorkel', hint: 'Look for a mask and a tube.' },
       { type: 'tap', diagram: 'reef3', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: landscape.', answer: 'rfLand', hint: 'Mountains and land, no sea.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_snorkel', 'A boy in the sea with a mask'), mode: 'normal', level: 'easy', q: 'What is the boy doing?', options: ['He is snorkeling.', 'He is taking photos.', 'He is playing music.'], answer: 0, hint: 'Look at the tube near his mouth.' }
@@ -145,7 +145,7 @@ window.IDEAS = [
     variants: [
       { type: 'tap', diagram: 'vlg6', mode: 'timed', seconds: 15, level: 'easy', q: 'Tap: a fishing net.', answer: 'vgNet', hint: 'Rope and string on a boat.' },
       { type: 'tap', diagram: 'vlg6', mode: 'normal', level: 'easy', q: 'Tap: a loom.', answer: 'vgLoom', hint: 'A big wooden machine for carpets.' },
-      { type: 'tap', diagram: 'vlg6', mode: 'normal', level: 'easy', q: 'Tap: dye.', answer: 'vgDye', hint: 'Look for pots of coloured liquid.' },
+      { type: 'tap', diagram: 'vlg6', mode: 'normal', level: 'easy', q: 'Tap: dye.', answer: 'vgDye', hint: 'Look for pots of colored liquid.' },
       { type: 'tap', diagram: 'vlg6', mode: 'normal', level: 'medium', q: 'Tap: accompany.', answer: 'vgWalk', hint: 'Two people go somewhere together.' },
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match the words to their definitions.', left: ['accompany', 'looms', 'fishing net', 'dye'], right: ['to go somewhere with another person', 'machines for making cloth or carpets', 'a tool made of rope or string used to catch fish', 'to color cloth or wool using a special liquid'], answer: [0, 1, 2, 3], hint: 'Start with the easy one: a fishing net catches fish.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'Machines for making cloth or carpets.', answer: 'Looms', choices: ['Fishing nets', 'Dyes', 'Souvenirs'], hint: 'Hassan’s family weaves wool on them.' },
@@ -185,18 +185,18 @@ window.IDEAS = [
   { id: 'C5', lesson: 3, concept: 'Which word has the /er/ sound? (p 15 ex 2-3)',
     explain: 'hare, there and pear end with the /er/ sound; ladder, hammer, here, near, purse and nurse do not. In "Where did your aunt go last week?" the /er/ word is Where. In "I had a nightmare last night that scared me." the /er/ words are nightmare and scared.',
     variants: [
-      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word ends with the /er/ sound?', options: ['hare', 'ladder', 'hammer'], answer: 0, hint: 'It rhymes with "wear".' },
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'Which word ends with the /er/ sound?', options: ['there', 'here', 'near'], answer: 0, hint: 'It rhymes with "where".' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word ends with the /er/ sound?', options: ['pear', 'purse', 'nurse'], answer: 0, hint: 'It is a fruit.' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: '“Where did your aunt go last week?” Which word has the /er/ sound?', options: ['Where', 'aunt', 'week'], answer: 0, hint: 'A question word.' },
-      { type: 'multi', mode: 'normal', level: 'medium', q: '“I had a nightmare last night that scared me.” Which words have the /er/ sound? Choose all the correct answers.', options: ['nightmare', 'scared', 'night', 'had'], answer: [0, 1], hint: 'Look for -are.' }
+      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which word ends with the /er/ sound, like in bear?', options: ['hare', 'ladder', 'hammer'], answer: 0, hint: 'It rhymes with "wear".' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'Which word ends with the /er/ sound, like in bear?', options: ['there', 'here', 'near'], answer: 0, hint: 'It rhymes with "where".' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which word ends with the /er/ sound, like in bear?', options: ['pear', 'purse', 'nurse'], answer: 0, hint: 'It is a fruit.' },
+      { type: 'mc', mode: 'normal', level: 'medium', q: '“Where did your aunt go last week?” Which word has the /er/ sound, like in bear?', options: ['Where', 'aunt', 'week'], answer: 0, hint: 'A question word.' },
+      { type: 'multi', mode: 'normal', level: 'medium', q: '“I had a nightmare last night that scared me.” Which words have the /er/ sound, like in bear? Choose all the correct answers.', options: ['nightmare', 'scared', 'night', 'had'], answer: [0, 1], hint: 'Look for -are.' }
     ] },
   { id: 'C6', lesson: 3, boss: true, concept: 'Around Egypt: words and the /er/ sound',
     explain: 'Words with /er/: bear, stare, square, scared, wear, airport, hare, there, pear, where, nightmare. accompany, looms, fishing net, dye.',
     variants: [
-      { type: 'multi', mode: 'boss', level: 'hard', q: 'Which words have the /er/ sound? Choose all the correct answers.', options: ['wear', 'stare', 'airport', 'near'], answer: [0, 1, 2], hint: '"near" sounds like "here".' },
-      { type: 'multi', mode: 'boss', level: 'hard', q: 'Which words have the /er/ sound? Choose all the correct answers.', options: ['square', 'there', 'pear', 'nurse'], answer: [0, 1, 2], hint: '"nurse" sounds like "purse".' },
-      { type: 'table', mode: 'boss', level: 'hard', q: 'Does the word have the /er/ sound?', poc: 'Word', cols: ['/er/', 'not /er/'], items: ['bear', 'here', 'scared', 'hammer'], answer: [0, 1, 0, 1], hint: 'Say each word slowly: "eh" + r.' },
+      { type: 'multi', mode: 'boss', level: 'hard', q: 'Which words have the /er/ sound, like in bear? Choose all the correct answers.', options: ['wear', 'stare', 'airport', 'near'], answer: [0, 1, 2], hint: '"near" sounds like "here".' },
+      { type: 'multi', mode: 'boss', level: 'hard', q: 'Which words have the /er/ sound, like in bear? Choose all the correct answers.', options: ['square', 'there', 'pear', 'nurse'], answer: [0, 1, 2], hint: '"nurse" sounds like "purse".' },
+      { type: 'table', mode: 'boss', level: 'hard', q: 'Does the word have the /er/ sound, like in bear?', poc: 'Word', cols: ['/er/', 'not /er/'], items: ['bear', 'here', 'scared', 'hammer'], answer: [0, 1, 0, 1], hint: 'Say each word slowly: "eh" + r.' },
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['Hassan’s family', 'spins wool', 'and weaves it', 'on looms.'], extra: ['spin'], hint: 'His family = it → spins.' }
     ] },
 
@@ -280,7 +280,7 @@ window.IDEAS = [
     variants: [
       { type: 'mc', fig: 'photo', pic: ph('g6_flag', 'Children standing in a line in a school yard'), mode: 'normal', level: 'easy', q: 'Which sentence matches the picture?', options: ['The students salute the flag.', 'The students pack their schoolbags.', 'The students take out their books.'], answer: 0, hint: 'Look at their hands.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_lunch', 'A family at a table with food'), mode: 'normal', level: 'easy', q: 'Which sentence matches the picture?', options: ['The family eats lunch together.', 'The family works in a factory.', 'The family grows cotton.'], answer: 0, hint: 'Look at the table.' },
-      { type: 'mc', fig: 'photo', pic: ph('g6_coral', 'Colourful rocks and fish under water'), mode: 'normal', level: 'medium', q: 'Which words match the picture?', options: ['coral reefs', 'landscape', 'fishing net'], answer: 0, hint: 'It is under the sea.' },
+      { type: 'mc', fig: 'photo', pic: ph('g6_coral', 'Colorful rocks and fish under water'), mode: 'normal', level: 'medium', q: 'Which words match the picture?', options: ['coral reefs', 'landscape', 'fishing net'], answer: 0, hint: 'It is under the sea.' },
       { type: 'mc', fig: 'photo', pic: ph('g6_tired', 'A boy yawning at a door with his bag'), mode: 'normal', level: 'medium', q: 'Which sentence matches the picture?', options: ['He feels a bit tired after school.', 'He wakes up at 6:30 a.m.', 'He plays in the playground.'], answer: 0, hint: 'Look at his face.' }
     ] },
   { id: 'E4', lesson: 5, boss: true, concept: 'Unit 1 review: the present simple',

@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261204t134152">
+<link rel="stylesheet" href="game_kit.css?v=20261204t135106">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Nature Ranger!</noscript>
-<script src="firebase-config.js?v=20261204t134152"></script>
-<script src="chapters.js?v=20261204t134152"></script>
-<script src="common.js?v=20261204t134152"></script>
-<script src="english/g6_art.js?v=20261204t134152"></script>
-<script src="game_kit.js?v=20261204t134152"></script>
+<script src="firebase-config.js?v=20261204t135106"></script>
+<script src="chapters.js?v=20261204t135106"></script>
+<script src="common.js?v=20261204t135106"></script>
+<script src="english/g6_art.js?v=20261204t135106"></script>
+<script src="game_kit.js?v=20261204t135106"></script>
 <script>
 (() => {
 'use strict';
@@ -130,7 +130,7 @@ async function mission4() {   // the Nile, p 28
   set('photo', { img: 'g6_felucca' });
   g.say(T('Mission 4: the Nile is the longest river in the world. It flows from south to north.', 'المهمة ٤: النيل أطول نهر في العالم. بيجري من الجنوب للشمال.'), 'point'); await g.next();
   await tapIt('nile3', 'nlKing', 'Tap: <b>kingfisher</b>.', 'اضغط على: kingfisher (طائر الرفراف).', 'A blue and orange bird.', 'عصفور أزرق وبرتقاني.', 'kingfisher');
-  await tapIt('nile3', 'nlTil', 'Tap: <b>tilapia</b>.', 'اضغط على: tilapia (سمك البلطي).', 'A fish on a plate.', 'سمكة في طبق.', 'tilapia');
+  await tapIt('nile3', 'nlTil', 'Tap: <b>tilapia</b>.', 'اضغط على: tilapia (سمك البلطي).', 'A fish swimming in the river.', 'سمكة بتعوم في النهر.', 'tilapia');
   await gaps([['g6_flood', ['In the past, the river ___', 'and brought good soil.'], ['flooded', 'flows', 'food'], 'flooded', 'A past verb: -ed.', 'فعل ماضي: ed.'],
     ['g6_temple', ['Ancient Egyptians built ___', 'near the river.'], ['temples', 'food', 'boats'], 'temples', 'Big old stone buildings.', 'مباني حجر قديمة وكبيرة.']]);
 }

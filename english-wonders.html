@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261204t134152">
+<link rel="stylesheet" href="game_kit.css?v=20261204t135106">
 <style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Egypt Wonders Trail!</noscript>
-<script src="firebase-config.js?v=20261204t134152"></script>
-<script src="chapters.js?v=20261204t134152"></script>
-<script src="common.js?v=20261204t134152"></script>
-<script src="english/g6_art.js?v=20261204t134152"></script>
-<script src="game_kit.js?v=20261204t134152"></script>
+<script src="firebase-config.js?v=20261204t135106"></script>
+<script src="chapters.js?v=20261204t135106"></script>
+<script src="common.js?v=20261204t135106"></script>
+<script src="english/g6_art.js?v=20261204t135106"></script>
+<script src="game_kit.js?v=20261204t135106"></script>
 <script>
 (() => {
 'use strict';
@@ -95,7 +95,7 @@ async function stage1() {
   set('photo', { img: 'g6_sites' });
   g.say(T('Welcome to the Egypt Wonders Trail! There is so much to do in one day in Egypt.', P('أهلًا في «رحلة عجائب مصر»! فيه حاجات كتير تتعمل في يوم واحد في مصر.')), 'wave');
   await g.next();
-  await tapIt('day6', 'plSouv', 'Tap: <b>buy souvenirs</b>.', 'اضغط على: buy souvenirs (اشترِ هدايا تذكارية).', 'Colourful plates at a market.', 'أطباق ملوّنة في سوق.', 'buy souvenirs');
+  await tapIt('day6', 'plSouv', 'Tap: <b>buy souvenirs</b>.', 'اضغط على: buy souvenirs (اشترِ هدايا تذكارية).', 'Colorful plates at a market.', 'أطباق ملوّنة في سوق.', 'buy souvenirs');
   await tapIt('day6', 'plSites', 'Tap: <b>visit ancient sites</b>.', 'اضغط على: visit ancient sites (زُر الأماكن الأثرية).', 'Very big old stone columns.', 'أعمدة حجر قديمة وكبيرة جدًا.', 'visit ancient sites');
   await tapIt('day6', 'plPhotos', 'Tap: <b>take photos</b>.', 'اضغط على: take photos (التقط صورًا).', 'Look for a camera.', 'دوّر على الكاميرا.', 'take photos');
 }

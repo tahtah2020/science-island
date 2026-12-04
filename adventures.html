@@ -59,9 +59,9 @@ body{margin:0;font-family:Nunito,Cairo,sans-serif;color:var(--navy);min-height:1
   <div class="chips" id="subjects" role="group"></div>
   <div class="grid" id="grid"></div>
 </main>
-<script src="firebase-config.js?v=20261204t134152"></script>
-<script src="chapters.js?v=20261204t134152"></script>
-<script src="common.js?v=20261204t134152"></script>
+<script src="firebase-config.js?v=20261204t135106"></script>
+<script src="chapters.js?v=20261204t135106"></script>
+<script src="common.js?v=20261204t135106"></script>
 <script>
 (() => {
 'use strict';
@@ -92,7 +92,7 @@ function render() {
     .map(([id, ic, name, k]) => `<button type="button" data-s="${id}" aria-pressed="${id === st.subject}"><span aria-hidden="true">${ic}</span>${esc(name)} <small>${k}</small></button>`).join('');
   $('#lblSubj').hidden = $('#subjects').hidden = !inGrade.length;
   const list = inGrade.filter(v => st.subject === 'all' || (v.subject || 'science') === st.subject);
-  $('#grid').innerHTML = list.length ? '' : `<div class="empty" style="grid-column:1/-1"><img src="assets/parrot_think.png" alt=""><p>${T('No adventures for this grade yet… coming soon!', 'لسه مفيش مغامرات للصف ده… قريبًا!')}</p></div>`;
+  $('#grid').innerHTML = list.length ? '' : `<div class="empty" style="grid-column:1/-1"><img src="assets/parrot_think.png" alt=""><p>${T('No adventures for this grade yet… coming soon!', 'لسه مفيش مغامرات للصف ده… قريبًا!')}</p><p>${T('Every unit already has its own game: open a unit, then the 🎮 stop on its map.', 'لكن كل وحدة ليها لعبتها: افتح الوحدة واضغط على محطة اللعبة 🎮 في خريطتها.')}</p><a class="btn" href="chapters.html">${T('Play the unit games ▸', 'العب ألعاب الوحدات ◂')}</a></div>`;
   list.forEach(v => {
     const c = SI.chapterById(v.ch), o = subjOf(v.subject || 'science');
     const P = (hasMe && (me.grade || 'g5') === v.grade) ? (SI.chProf(v.ch)[v.id] || {}) : {};

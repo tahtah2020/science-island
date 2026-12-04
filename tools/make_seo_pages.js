@@ -64,7 +64,13 @@ function pick(idea) {
   c.sort((a, b) => (a.style ? 1 : 0) - (b.style ? 1 : 0) || (a.mode === 'timed' ? 1 : 0) - (b.mode === 'timed' ? 1 : 0) || RANK[a.type] - RANK[b.type]);
   return c[0];
 }
-function qa(v, seed) {
+function qa(v, seed, en) {
+  if (en) {   // English subject: English prompts and answers (the page shows them left to right)
+    if (v.type === 'mc') return { q: v.q, options: shuffled(v.options, seed).map(([t]) => t), a: v.options[v.answer], why: v.explain || '' };
+    if (v.type === 'fill') return { q: 'Complete: ' + v.q, a: v.options[v.answer], why: v.explain || '', filled: v.q.replace('___', v.options[v.answer]) };
+    if (v.type === 'term') return { q: v.q + ' What is the word?', a: v.answer, why: v.explain || '' };
+    return { q: 'True or false? ' + v.q, a: v.answer === 0 ? 'True' : 'False', why: v.explain || '' };
+  }
   if (v.type === 'mc') {
     const opts = shuffled(v.options, seed).map(([t]) => t);
     return { q: v.q, options: opts, a: v.options[v.answer], why: v.explain || '' };
@@ -231,9 +237,11 @@ let skipped = [];
 const ideasByCh = {};        // chapter id -> its Arabic ideas (used by unit and monthly-test pages)
 
 for (const c of CHAPTERS) {
-  if (!c.ready || subj(c) === 'english' || !c.questionsAr) continue;
+  /* English has one English questions file for both tracks (no questionsAr): its pages show the questions left to right (4 Dec 2026) */
+  const qFile = c.questionsAr || (subj(c) === 'english' ? c.questions : null);
+  if (!c.ready || !qFile) continue;
   let IDEAS;
-  try { IDEAS = load(c.questionsAr).IDEAS || []; } catch (e) { skipped.push(c.id + ' (' + e.message + ')'); continue; }
+  try { IDEAS = load(qFile).IDEAS || []; } catch (e) { skipped.push(c.id + ' (' + e.message + ')'); continue; }
   ideasByCh[c.id] = IDEAS;
   if (c.examOnly) continue;   // a monthly test's own question bank (Islamic G5): used by the test page only, no unit or lesson pages
   const lessons = c.lessonsAr || [];
@@ -249,8 +257,17 @@ for (const c of CHAPTERS) {
     const items = [];
     for (const idea of ideas) {
       const v = pick(idea); if (!v) continue;
-      items.push(qa(v, c.id + idea.id));
+      items.push(qa(v, c.id + idea.id, s === 'english'));
       if (items.length >= MAX_Q) break;
+    }
+    /* a lesson made mostly of picture or tap questions: take more plain phrasings from its ideas */
+    for (const idea of ideas) {
+      if (items.length >= 3) break;
+      for (const v of (idea.variants || []).filter(plainOk)) {
+        if (items.length >= 3) break;
+        const it = qa(v, c.id + idea.id + items.length, s === 'english');
+        if (!items.some(x => x.q === it.q)) items.push(it);
+      }
     }
     if (items.length < 3) { skipped.push(`${c.id} lesson ${n}: only ${items.length} usable questions`); return; }
     const concepts = ideas.map(i => i.concept).filter(Boolean);
@@ -268,10 +285,10 @@ for (const c of CHAPTERS) {
     const desc = S ? `${lead1} أسئلة بالإجابات على درس ${lessonName} في ${subAr} ${gradeAr}، الترم الأول.` : `${quickShort ? quickShort + '. ' : ''}أسئلة تدريبية بالإجابات على درس ${lessonName} من ${uw} ${c.titleAr} في ${subAr} ${gradeAr} (المنهج المصري، الترم الأول)، ثم العب واختبر نفسك مع ريشو.`;
     const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, `/lessons/${key}.html`], [lessonName, null]];
 
-    const qHtml = items.map((it, i) => `<section class="q">
+    const qHtml = items.map((it, i) => `<section class="q"${s === 'english' ? ' dir="ltr" lang="en"' : ''}>
 <h3>${i + 1}. ${esc(it.q)}</h3>
 ${it.options ? '<ol>' + it.options.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : ''}
-<div class="ans">الإجابة: ${esc(it.a)}</div>
+<div class="ans">${s === 'english' ? 'Answer' : 'الإجابة'}: ${esc(it.a)}</div>
 ${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}
 </section>`).join('\n');
 

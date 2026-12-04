@@ -48,7 +48,7 @@ window.IDEAS = [
   { id: 'V3', lesson: 1, concept: 'Choose the correct word and sentence (p 71 ex 6, p 72 ex 7-8)',
     explain: 'You must have a passport to enter a different country. A brochure tells you about the museum. An exhibition shows old and special items. I bought a small pyramid as a souvenir from the gift shop. We saw a mummy in the new exhibition at the museum. Our teacher gave us a travel plan with times and places for the trip. I went to the information desk when I didn’t know where to go.',
     variants: [
-      { type: 'fill', fig: 'photo', pic: ph('g6_souvenirs', 'A boy at a market stall with coloured plates'), mode: 'timed', seconds: 15, level: 'easy', q: 'I bought a small pyramid as a ___ from the gift shop.', options: ['souvenir', 'color', 'sport', 'painting'], answer: 0, hint: 'You keep it to remember the trip.' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_souvenirs', 'A boy at a market stall with colored plates'), mode: 'timed', seconds: 15, level: 'easy', q: 'I bought a small pyramid as a ___ from the gift shop.', options: ['souvenir', 'color', 'sport', 'painting'], answer: 0, hint: 'You keep it to remember the trip.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'We saw a mummy in the new ___ at the museum.', options: ['exhibition', 'class', 'playground', 'hospital'], answer: 0, hint: 'A room that shows old and special items.' },
       { type: 'fill', mode: 'normal', level: 'easy', q: 'Our teacher gave us a ___ with times and places for the trip.', options: ['travel plan', 'test paper', 'storybook', 'math sheet'], answer: 0, hint: 'It tells you where to go and when.' },
       { type: 'fill', fig: 'photo', pic: ph('g6_infodesk', 'A woman behind a desk gives a paper to a visitor'), mode: 'normal', level: 'easy', q: 'I went to the ___ when I didn’t know where to go.', options: ['information desk', 'toy shop', 'swimming pool', 'bedroom'], answer: 0, hint: 'People there help visitors.' },
@@ -147,7 +147,7 @@ window.IDEAS = [
   { id: 'W7', lesson: 2, boss: true, concept: 'Past simple (sentences and questions)',
     explain: 'Did + subject + verb? Did you travel last summer? – Yes, I did. Where did he go yesterday? – He went to the club.',
     variants: [
-      { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['Did you', 'travel', 'last summer?'], extra: ['travelled'], hint: 'After did: the infinitive.' },
+      { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['Did you', 'travel', 'last summer?'], extra: ['traveled'], hint: 'After did: the infinitive.' },
       { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['He', 'went to', 'the club.'], extra: ['goed'], hint: 'go is irregular.' },
       { type: 'table', mode: 'boss', level: 'hard', q: 'Regular or irregular?', poc: 'Past form', cols: ['regular (-ed)', 'irregular'], items: ['played', 'went', 'smiled', 'ate', 'cried', 'bought'], answer: [0, 1, 0, 1, 0, 1], hint: 'Regular verbs end in -ed.' },
       { type: 'fill', mode: 'boss', level: 'hard', q: 'There ___ no homes or roads in Al Galala in the past.', options: ['were', 'was', 'did'], answer: 0, hint: 'homes and roads = more than one.' }
@@ -271,7 +271,7 @@ window.IDEAS = [
     variants: [
       { type: 'order', fig: 'photo', pic: ph('g6_displayboard', 'Two children putting a picture on a board'), mode: 'normal', level: 'medium', q: 'Put the steps to make a display board in order.', items: ['Write the title.', 'Add a picture.', 'Write a short paragraph.'], answer: [0, 1, 2], hint: 'The title goes at the top.' },
       { type: 'multi', mode: 'normal', level: 'easy', q: 'What should a good display board have? Choose all the correct answers.', options: ['a title', 'a good picture or drawing', 'an informative paragraph', 'no information'], answer: [0, 1, 2], hint: 'Read p 81 ex 3.' },
-      { type: 'multi', mode: 'normal', level: 'medium', q: 'What can you write about in the paragraph? Choose all the correct answers.', options: ['what the object looks like', 'where it was found', 'what it was used for', 'your favourite football team'], answer: [0, 1, 2], hint: 'Information about the object.' },
+      { type: 'multi', mode: 'normal', level: 'medium', q: 'What can you write about in the paragraph? Choose all the correct answers.', options: ['what the object looks like', 'where it was found', 'what it was used for', 'your favorite football team'], answer: [0, 1, 2], hint: 'Information about the object.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'The name of a book, story, or display.', answer: 'Title', choices: ['Paragraph', 'Label', 'Setting'], hint: 'It goes at the top.' },
       { type: 'term', mode: 'normal', level: 'medium', q: 'A group of sentences that share a topic.', answer: 'Paragraph', choices: ['Title', 'Label', 'Brochure'], hint: 'Many sentences together.' }
     ] },
@@ -280,7 +280,7 @@ window.IDEAS = [
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'We saw a special ___ at the museum.', options: ['exhibition', 'street', 'playground', 'hospital'], answer: 0, hint: 'Old things in glass cases.' },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'People use a ___ to remember their trips.', options: ['souvenir', 'recipe', 'magazine', 'bicycle'], answer: 0, hint: 'A small gift from the trip.' },
-      { type: 'fill', fig: 'photo', pic: ph('g6_brochure', 'A hand with a folded paper with pictures'), mode: 'normal', level: 'easy', q: 'I ___ a travel brochure to learn about Al Galala City.', options: ['read', 'cooked', 'watched', 'wrote'], answer: 0, hint: 'What do you do with a brochure?' },
+      { type: 'fill', fig: 'photo', pic: ph('g6_brochure', 'A folded paper with pictures and lines'), mode: 'normal', level: 'easy', q: 'I ___ a travel brochure to learn about Al Galala City.', options: ['read', 'cooked', 'watched', 'wrote'], answer: 0, hint: 'What do you do with a brochure?' },
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match the sentences to express opinions.', left: ['I think Al Galala City is amazing', 'In my opinion, museums are', 'I believe we should visit'], right: ['because it has clean beaches and smart services.', 'great places to learn about history.', 'a new city like Al Galala.'], answer: [0, 1, 2], hint: '"because" gives a reason.' }
     ] },
   { id: 'Z4', lesson: 5, concept: 'Quick Review: past simple in a paragraph (p 82 ex 3)',
@@ -297,7 +297,7 @@ window.IDEAS = [
     explain: 'The GEM near the Pyramids, Al Galala on the plateau, Benban near Aswan; the past simple; facts and opinions.',
     variants: [
       { type: 'table', mode: 'boss', level: 'hard', q: 'Where is it?', poc: 'Place', cols: ['near the Pyramids in Giza', 'near Ain Sokhna', 'near Aswan'], items: ['the Grand Egyptian Museum', 'Al Galala City', 'Benban Solar Park'], answer: [0, 1, 2], hint: 'Museum, smart city, solar park.' },
-      { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['The guide asked Omar', 'if he enjoyed', 'the show.'], extra: ['enjoy'], hint: 'Past simple: -ed.' },
+      { type: 'build', style: 'sentence', mode: 'boss', level: 'hard', q: 'Put the words in order.', parts: ['Omar', 'enjoyed', 'the light show', 'at the museum.'], extra: ['enjoy'], hint: 'Past simple: regular verbs add -ed.' },
       { type: 'fill', mode: 'boss', level: 'hard', q: 'The chalice ___ found in King Tutankhamun’s tomb.', options: ['was', 'were', 'did'], answer: 0, hint: 'One object, in the past: singular or plural?' }
     ] }
 ];
