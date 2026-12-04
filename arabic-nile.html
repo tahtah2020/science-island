@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardians of the Nile · Our Nile Is a Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261204t202440">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Guardians of the Nile.</noscript>
+<script src="firebase-config.js?v=20261204t202440"></script>
+<script src="chapters.js?v=20261204t202440"></script>
+<script src="common.js?v=20261204t202440"></script>
+<script src="game_kit.js?v=20261204t202440"></script>
+<script>
+(() => {
+'use strict';
+/* Guardians of the Nile · the game of «نيلنا أمانة» (Arabic g5, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): همزة قطع or ألف وصل at the start of a word (lessons 2-3), a generated picture of the thing
+   Stage 2 (Missions): 1 the secret of life (lesson 1) · 2 I did not pollute the river (lesson 2) · 3 the problem-solving hero (lesson 3) · 4 a tale of giving, Shawqi's poem (lesson 4) · 5 Mazen: right or pleasing a friend? (lesson 5)
+   Stage 3 (Speed Round): the coloured word is فاعل or مفعول به (lessons 2-3)
+   No people are drawn in code (owner, 17 Nov 2026). EVERY question has a generated picture (arabic/assets/a5_*.webp, 4 Dec 2026), chosen so it never shows the answer. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'a5_nile_cairo' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#8fd3ee" stroke="#5fb4d6" stroke-width="2"/>`;
+function render() {
+  /* the generated picture as a rounded square in the middle of the scene */
+  return `<rect width="${VW}" height="${VH}" fill="#e3f2fb"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ag5u1', logo: '🌊', title: ['Guardians of the Nile', 'حراس النيل'], sub: ['Unit 1 · Our Nile Is a Trust', 'الوحدة 1 · نيلنا أمانة'],
+  bg: 'arabic/assets/bg_ag5u1.svg', bgc: '#d8eefa', label: ['Guardians of the Nile', 'حراس النيل'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const QAT = 'همزة قطع', WASL = 'ألف وصل';
+
+/* Warm Up: the picture is the thing, the word is written, the child decides همزة قطع or ألف وصل */
+const WORDS = [['a5_g_trees', 'أشجار', QAT, 'وأشجار'], ['a5_g_wakeup', 'استيقاظ', WASL, 'واستيقاظ'], ['a5_g_jug', 'إبريق', QAT, 'وإبريق'],
+  ['a5_g_exam', 'امتحان', WASL, 'وامتحان'], ['a5_g_pencils', 'أقلام', QAT, 'وأقلام'], ['a5_g_race', 'انطلاق', WASL, 'وانطلاق']];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, w, right, wa] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome, guardian of the Nile! Look at the picture: ${w}. Does it start with hamzat al-qat or alif al-wasl?`, P(`أهلًا يا حارس النيل! انظر إلى الصورة: ${kw(w)}. هل تبدأ الكلمة بهمزة قطع أم بألف وصل؟`, `أهلًا يا حارسة النيل! انظري إلى الصورة: ${kw(w)}. هل تبدأ الكلمة بهمزة قطع أم بألف وصل؟`))
+      : T(`And this one: ${w}?`, `والآن: كلمة ${kw(w)}؟`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [QAT, WASL], correct: right, hint: T('Put و before the word: do you say the hamza?', P(`ضع الواو قبلها وانطقها: (${wa}). هل تنطق الهمزة؟`, `ضعي الواو قبلها وانطقيها: (${wa}). هل تنطقين الهمزة؟`)),
+      ok: T('Right!', right === QAT ? `صح! نقول (${wa}) فننطق الهمزة: همزة قطع.` : `صح! نقول (${wa}) فلا ننطقها: ألف وصل.`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · the secret of life */
+  set('a5_nile_cairo');
+  g.say(T('Mission 1: the Nile is the secret of life in Egypt. Why is it so important?', 'المهمة ١: النيل سر الحياة في مصر. لماذا هو مهم جدًّا لنا؟'), 'point');
+  await g.choice({ options: ['منه نشرب ونروي الأرض ونصيد السمك', 'لأنه بعيد عن المدن', 'لأنه يجف كل صيف'], correct: 'منه نشرب ونروي الأرض ونصيد السمك', hint: T('Think of what we take from it every day.', P('فكّر فيما نأخذه من النيل كل يوم.', 'فكّري فيما نأخذه من النيل كل يوم.')),
+    ok: T('Right.', 'صح! النيل سر الحياة.') });
+  set('a5_kids_clean');
+  g.say(T('Which act protects the Nile?', 'أي تصرف يحافظ على نهر النيل؟'), 'think');
+  await g.choice({ options: ['لا ألقي المخلفات في النهر', 'أترك الصنبور مفتوحًا', 'أرمي الأكياس في الماء'], correct: 'لا ألقي المخلفات في النهر', hint: T('Keep the water clean.', 'اختر ما يُبقي الماء نظيفًا.'),
+    ok: T('Right.', 'برافو! النيل أمانة في أيدينا.') });
+
+  /* Mission 2 · I did not pollute the river */
+  set('a5_ancient_nile');
+  g.say(T('Mission 2: an ancient Egyptian left us his confessions. How did he begin them?', 'المهمة ٢: ترك لنا المصري القديم اعترافاته. بماذا بدأها؟'), 'point');
+  await g.choice({ options: ['أنا لم ألوث ماء النهر', 'أنا بنيت الأهرام', 'أنا زرعت القطن'], correct: 'أنا لم ألوث ماء النهر', hint: T('It is the title of the lesson.', 'هي عنوان الدرس.'),
+    ok: T('Right.', 'صح! لم يلوث ماء النيل، ولم يمنع جريانه ولا فيضانه.') });
+  set('a5_nile_green');
+  g.say(T('What is the Nile called?', 'ماذا يُطلق على نهر النيل؟'), 'think');
+  await g.choice({ options: ['أبو الأنهار الإفريقية', 'أصغر الأنهار', 'نهر الصحراء'], correct: 'أبو الأنهار الإفريقية', hint: T('The continent it runs through.', 'القارة التي يجري فيها.'),
+    ok: T('Right.', 'برافو! أبو الأنهار الإفريقية.') });
+  set('a5_festival');
+  g.say(T('Egyptians still celebrate the Nile Flood Festival. On which day?', 'ما زال المصريون يحتفلون بعيد وفاء النيل. في أي يوم؟'), 'think');
+  await g.choice({ options: ['١٥ أغسطس', '١ يناير', '٦ أكتوبر'], correct: '١٥ أغسطس', hint: T('In summer, the time of the old flood.', 'في فصل الصيف، وقت الفيضان قديمًا.'),
+    ok: T('Right.', 'صح! يوم ١٥ أغسطس من كل عام.') });
+  set('a5_farmer_water');
+  g.say(T('سقى الفلاحُ الأرضَ: which word is the object?', 'في جملة (سقى الفلاحُ الأرضَ)، ما المفعول به؟'), 'think');
+  await g.choice({ options: ['الأرضَ', 'الفلاحُ', 'سقى'], correct: 'الأرضَ', hint: T('What received the watering?', 'ما الذي وقع عليه السقي؟'),
+    ok: T('Right.', `برافو! ${kw('الأرضَ')} مفعول به منصوب.`) });
+
+  /* Mission 3 · the problem-solving hero */
+  set('a5_kids_think');
+  g.say(T('Mission 3: what makes real heroes special?', 'المهمة ٣: ما الذي يميز الأبطال الحقيقيين؟'), 'point');
+  await g.choice({ options: ['قدرتهم على حل المشكلات', 'القوة الخارقة', 'الملابس اللامعة'], correct: 'قدرتهم على حل المشكلات', hint: T('Not power, not clothes.', 'ليست القوة ولا الملابس.'),
+    ok: T('Right.', 'صح! يرون المشكلة فرصة للتفكير.') });
+  set('a5_boy_notebook');
+  g.say(T('What is the first step in solving a problem?', 'ما أول خطوة في حل المشكلة؟'), 'think');
+  await g.choice({ options: ['تحديد أسباب المشكلة', 'تتويج البطل', 'تجربة الحل'], correct: 'تحديد أسباب المشكلة', hint: T('We start with the cause.', 'نبدأ بمعرفة السبب.'),
+    ok: T('Right.', 'برافو! نحدّد المشكلة بوضوح أولًا.') });
+  set('a5_kids_build');
+  g.say(T('The solution did not work. What do we do?', 'جرّب الأطفال حلًّا ولم ينجح. ماذا يفعلون؟'), 'think');
+  await g.choice({ options: ['ينتقلون لحل آخر', 'يستسلمون', 'يلومون بعضهم'], correct: 'ينتقلون لحل آخر', hint: T('Not every solution works the first time.', 'ليس كل حل ينجح من المرة الأولى.'),
+    ok: T('Right.', 'صح! نتعلم ونجرب حلًّا آخر.') });
+  set('a5_kids_trophy');
+  g.say(T('Crowning the hero: what do we do in this step?', 'في خطوة «تتويج البطل»، ماذا نفعل؟'), 'think');
+  await g.choice({ options: ['نتعلم من تجربتنا ونشاركها مع الآخرين', 'نحتفظ بالحل لأنفسنا', 'نترك المشكلة كما هي'], correct: 'نتعلم من تجربتنا ونشاركها مع الآخرين', hint: T('Share your wisdom.', 'شارك حكمتك؛ لعلهم يستفيدون.'),
+    ok: T('Right.', 'برافو! الأبطال يصبحون أبطالًا بالتجربة والتعلم.') });
+
+  /* Mission 4 · a tale of giving (Ahmed Shawqi's poem) */
+  set('a5_nile_green');
+  g.say(T('Mission 4: in his poem, the Prince of Poets likened the Nile to which river?', 'المهمة ٤: في قصيدة أمير الشعراء أحمد شوقي، بأي نهر شبّه النيل؟'), 'point');
+  await g.choice({ options: ['نهر الكوثر في الجنة', 'نهر صغير جاف', 'نهر الأمازون'], correct: 'نهر الكوثر في الجنة', hint: T('A river in Paradise.', 'نهر في الجنة.'),
+    ok: T('Right.', 'صح! الكوثر نهر في الجنة.') });
+  set('a5_loom');
+  g.say(T('The poet made the Nile a loom for our clothes. Which crop do we grow with its water to make clothes?', 'جعل الشاعر النيل منوالًا لما نلبسه. ما المحصول الذي نزرعه بمائه ونصنع منه الملابس؟'), 'think');
+  await g.choice({ options: ['القطن', 'القمح', 'الأرز'], correct: 'القطن', hint: T('A white soft crop.', 'محصول أبيض ناعم.'),
+    ok: T('Right.', 'برافو! اشتهرت مصر بزراعة القطن.') });
+  set('a5_nile_cairo');
+  g.say(T('Which two words are synonyms?', 'أي كلمتين مترادفتان؟'), 'think');
+  await g.choice({ options: ['أبهى – أنضر', 'أبهى – أقبح', 'منبع – مصبّ'], correct: 'أبهى – أنضر', hint: T('Same meaning: more beautiful.', 'لهما المعنى نفسه: أجمل.'),
+    ok: T('Right.', 'صح! الترادف يؤكد المعنى.') });
+
+  /* Mission 5 · right or pleasing a friend? */
+  set('a5_mazen_ask');
+  g.say(T('Mission 5: a classmate asks Mazen for his homework to copy it. Why does Mazen hesitate?', 'المهمة ٥: طلب زميل من مازن أن يعطيه واجبه لينسخه. لماذا تردد مازن؟'), 'point');
+  await g.choice({ options: ['لأنه يعلم أن هذا غير صحيح', 'لأنه نسي واجبه', 'لأنه لا يحب صديقه'], correct: 'لأنه يعلم أن هذا غير صحيح', hint: T('Copying homework is not right.', 'نسخ الواجب ليس صوابًا.'),
+    ok: T('Right.', 'صح! لكنه خاف أن يغضب صديقه.') });
+  set('a5_mazen_think');
+  g.say(T('What is the right answer for Mazen?', 'ما الرد الصحيح من مازن؟'), 'think');
+  await g.choice({ options: ['لن أعطيك واجبي، لكن أساعدك في حله', 'خذ واجبي وانسخه', 'لن أكلمك أبدًا'], correct: 'لن أعطيك واجبي، لكن أساعدك في حله', hint: T('Say no kindly and offer real help.', 'يقول «لا» بلطف ويساعده مساعدة حقيقية.'),
+    ok: T('Right.', 'برافو! من حقي أن أقول «لا» للخطأ.') });
+}
+/* each sentence has its picture; the coloured word is asked: فاعل (f) or مفعول به (m) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;   /* highlighted, because the whole sentence is coloured in the veil card */
+const DM = [[`سقى الفلاحُ ${C('الأرضَ')}.`, 'm', 1], [`شرب ${C('الطفلُ')} الماءَ.`, 'f', 2], [`قرأت سلمى ${C('القصةَ')}.`, 'm', 3], [`رسم ${C('الفنانُ')} لوحةً.`, 'f', 4],
+  [`اصطاد الصيادُ ${C('السمكَ')}.`, 'm', 5], [`نظّف ${C('التلاميذُ')} الشاطئَ.`, 'f', 6], [`زرع الأطفالُ ${C('الأشجارَ')}.`, 'm', 7], [`أغلق ${C('الولدُ')} الصنبورَ.`, 'f', 8],
+  [`ركب السائحون ${C('المركبَ')}.`, 'm', 9], [`شرحت ${C('المعلمةُ')} الدرسَ.`, 'f', 10], [`حصد الفلاحُ ${C('القمحَ')}.`, 'm', 11], [`حدّثت ${C('الأمُّ')} ابنَها.`, 'f', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a5_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a5_nile_green');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'f' ? T('It did the action: فاعل.', 'هو الذي قام بالفعل، فهو فاعل مرفوع.') : T('The action fell on it: مفعول به.', 'وقع عليه فعل الفاعل، فهو مفعول به منصوب.') })), rounds: 10,
+    buttons: [{ label: T('فاعل', 'فاعل'), value: 'f', c: 0 }, { label: T('مفعول به', 'مفعول به'), value: 'm', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة بالأصفر:'),
+    intro: T('Speed Round! A sentence comes in. Is the coloured word the doer (فاعل) or the object (مفعول به)?', P('جولة السرعة! ستظهر جملة. هل الكلمة المظللة بالأصفر فاعل (قام بالفعل) أم مفعول به (وقع عليه الفعل)؟ اختر بسرعة!', 'جولة السرعة! ستظهر جملة. هل الكلمة المظللة بالأصفر فاعل (قام بالفعل) أم مفعول به (وقع عليه الفعل)؟ اختاري بسرعة!')),
+    think: T('Did it do the action, or did the action fall on it?', 'قام بالفعل أم وقع عليه الفعل؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Become a guardian of the Nile: hamzat al-qat and alif al-wasl, the Nile in the ancient confessions, the problem-solving hero, Shawqi's poem, Mazen's choice and the object of the verb.`,
+    P(`أهلًا يا <b>${g.name()}</b>! كن حارسًا للنيل: همزة القطع وألف الوصل، والنيل في اعترافات المصري القديم، وبطل حل المشكلات، وقصيدة شوقي، واختيار مازن، والفاعل والمفعول به.`,
+      `أهلًا يا <b>${g.name()}</b>! كوني حارسة للنيل: همزة القطع وألف الوصل، والنيل في اعترافات المصري القديم، وبطل حل المشكلات، وقصيدة شوقي، واختيار مازن، والفاعل والمفعول به.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know hamzat al-qat from alif al-wasl, why the Nile is a trust, the steps of solving a problem, Shawqi\'s poem, how to say no to what is wrong, and the doer and the object. Next, try the questions of this unit.',
+      P('أصبحت تعرف همزة القطع وألف الوصل، ولماذا النيل أمانة، وخطوات حل المشكلات، وقصيدة شوقي، وكيف تقول «لا» للخطأ، والفاعل والمفعول به. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين همزة القطع وألف الوصل، ولماذا النيل أمانة، وخطوات حل المشكلات، وقصيدة شوقي، وكيف تقولين «لا» للخطأ، والفاعل والمفعول به. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

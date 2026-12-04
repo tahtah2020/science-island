@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-04', title: 'اللغة العربية للصف الخامس: الوحدة الأولى «نيلنا أمانة»',
+    items: [
+      { text: '208 سؤالًا من كتاب الوزارة في 6 دروس، مع تلميح لكل سؤال' },
+      { text: 'لعبة «حراس النيل»: همزة القطع وألف الوصل، 5 مهمات، وجولة سرعة الفاعل والمفعول به' },
+      { text: '32 صورة جديدة، كل سؤال في اللعبة له صورة', links: [{ label: 'حراس النيل', href: 'arabic-nile.html', ch: 'ag5u1' }] }
   { date: '2026-12-04', title: 'آراء الأبطال: 10 آراء تتقلب',
     items: [
       { text: 'الصفحة الرئيسية تعرض لحد 10 آراء مختلفة، تتغير كل زيارة' },
