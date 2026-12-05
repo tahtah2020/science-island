@@ -115,3 +115,7 @@ build('ag6u3', book(200, 1000, 1.7) + pencil(300, 1050, 1.3) + flag(1000, 300, 1
 /* Grade 4 · Unit 1 «أنا وحلمي»: a trophy (the dream), books (the dream box, reading), a flag (اسلمي يا مصر), a pencil, trees, a gate (the school) */
 build('ag4u1', trophy(200, 1000, 2) + book(300, 1050, 1.4) + flag(1000, 300, 1.6) + pencil(250, 340, 1.5) + gate(660, 1140, 1.4) + tree(1060, 520, 1.5) + flower(130, 580, 1.4),
   `${trophy(300, 770, 2.4)}${book(560, 790, 2)}${flag(900, 770, 2.2)}${gate(1180, 780, 2)}`);
+
+/* Grade 4 · Unit 2 «أخلاقي.. حياتي»: flowers (kindness), a nest (water for the birds), a gate (holding the door), a book (the poem), a trophy, trees */
+build('ag4u2', flower(190, 1000, 2.2) + flower(270, 1040, 1.6) + nest(1000, 300, 1.6) + gate(250, 340, 1.4) + book(660, 1140, 1.5) + trophy(1060, 520, 1.5) + tree(130, 580, 1.4),
+  `${flower(300, 780, 3)}${nest(560, 790, 2)}${book(900, 770, 2)}${flower(1180, 790, 2.4)}`);
