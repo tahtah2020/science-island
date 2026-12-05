@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dream Box · Me and My Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261205t131412">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Dream Box.</noscript>
+<script src="firebase-config.js?v=20261205t131412"></script>
+<script src="chapters.js?v=20261205t131412"></script>
+<script src="common.js?v=20261205t131412"></script>
+<script src="game_kit.js?v=20261205t131412"></script>
+<script>
+(() => {
+'use strict';
+/* The Dream Box · the game of «أنا وحلمي» (Arabic g4, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): writing لـ / بـ / كـ before a word with ال (lessons 2-3), a generated picture of the thing
+   Stage 2 (Missions): 1 each of us has a dream (lesson 1) · 2 the dream box (lesson 2) · 3 who am I? Abla Fadila (lesson 3) · 4 Be safe, O Egypt (lesson 4) · 5 how we treat others (lesson 5)
+   Stage 3 (Speed Round): the highlighted word is اسم, فعل or حرف (lesson 2)
+   No people are drawn in code (owner, 17 Nov 2026). EVERY question has a generated picture (arabic/assets/a4_*.webp, 5 Dec 2026), chosen so it never shows the answer.
+   Real people (Abla Fadila, the poet) are never drawn: their questions show a radio, a microphone, the flag. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'a4_dream_box' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#f6e3b0" stroke="#e2c98a" stroke-width="2"/>`;
+function render() {
+  /* the generated picture as a rounded square in the middle of the scene */
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1dc"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ag4u1', logo: '🌟', title: ['The Dream Box', 'صندوق الأحلام'], sub: ['Unit 1 · Me and My Dream', 'الوحدة 1 · أنا وحلمي'],
+  bg: 'arabic/assets/bg_ag4u1.svg', bgc: '#fde7c2', label: ['The Dream Box', 'صندوق الأحلام'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture is the thing; the child joins the letter to the word that starts with (ال) */
+const WORDS = [['a4_g_school', 'لـ', 'المدرسة', 'للمدرسة', 'لالمدرسة'], ['a5_g_pencils', 'بـ', 'القلم', 'بالقلم', 'بلقلم'], ['a4_g_lion', 'كـ', 'الأسد', 'كالأسد', 'كلأسد'],
+  ['a4_g_garden', 'لـ', 'الحديقة', 'للحديقة', 'لالحديقة'], ['a4_g_ball', 'بـ', 'الكرة', 'بالكرة', 'بلكرة'], ['a4_g_sea', 'لـ', 'البحر', 'للبحر', 'لالبحر']];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, h, w, right, wrong] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the dream box! Look at the picture: join ${h} to ${w}. How do we write it?`, P(`أهلًا بك عند صندوق الأحلام! انظر إلى الصورة: نضيف ${kw(h)} إلى كلمة ${kw(w)}. كيف نكتبها؟`, `أهلًا بكِ عند صندوق الأحلام! انظري إلى الصورة: نضيف ${kw(h)} إلى كلمة ${kw(w)}. كيف نكتبها؟`))
+      : T(`And now: ${h} + ${w}?`, `والآن: ${kw(h)} + ${kw(w)}؟`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right, wrong], correct: right, hint: T('Only the lam drops the alif of ال.', P('تذكّر: اللام وحدها تحذف ألف (ال)، أما الباء والكاف والفاء فلا.', 'تذكّري: اللام وحدها تحذف ألف (ال)، أما الباء والكاف والفاء فلا.')),
+      ok: T('Right!', h === 'لـ' ? `صح! مع اللام نحذف ألف (ال): ${kw(right)}.` : `صح! مع ${h === 'بـ' ? 'الباء' : 'الكاف'} تبقى ألف (ال): ${kw(right)}.`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · each of us has a dream */
+  set('a4_dream_boy');
+  g.say(T('Mission 1: each of us has a dream. How do dreams come true?', 'المهمة ١: كل منا له حلم. كيف تتحقق الأحلام؟'), 'point');
+  await g.choice({ options: ['بالعمل الجاد والجهد المستمر', 'بالانتظار دون عمل', 'بالنوم الطويل'], correct: 'بالعمل الجاد والجهد المستمر', hint: T('What do we give to reach a goal?', 'ماذا نبذل لنصل إلى الهدف؟'),
+    ok: T('Right.', 'صح! الأحلام تتحقق بالعمل والجهد.') });
+  set('a4_kids_hill');
+  g.say(T('Which act helps you reach your dream?', 'أي تصرف يساعدك على تحقيق حلمك؟'), 'think');
+  await g.choice({ options: ['أحدد حلمي بوضوح', 'أستسلم عند أول صعوبة', 'أقول سأحققه دون عمل'], correct: 'أحدد حلمي بوضوح', hint: T('A clear goal is easier to plan for.', 'الهدف الواضح أسهل في التخطيط له.'),
+    ok: T('Right.', 'برافو! ونطلب المساعدة إذا احتجنا إليها.') });
+
+  /* Mission 2 · the dream box */
+  set('a4_yasmin_first_day');
+  g.say(T('Mission 2: Yasmin is in Grade 4 now. How many years have passed since she joined school?', 'المهمة ٢: ياسمين في الصف الرابع الآن. كم سنة مضت منذ التحاقها بالمدرسة؟'), 'point');
+  await g.choice({ options: ['ثلاث سنوات', 'سنة واحدة', 'خمس سنوات'], correct: 'ثلاث سنوات', hint: T('Grades 1, 2 and 3.', 'الصف الأول والثاني والثالث.'),
+    ok: T('Right.', 'صح! ثلاث سنوات، وصار عندها أصدقاء كثيرون.') });
+  set('a4_yasmin_friends');
+  g.say(T('What did Yasmin learn that no power can take from her?', 'ما الشيء الذي أدركت ياسمين أن أي قوة لا تستطيع أن تأخذه منها؟'), 'think');
+  await g.choice({ options: ['العلم', 'المال', 'الملابس الجديدة'], correct: 'العلم', hint: T('She learned it at school.', 'تعلمته في المدرسة، وهو أمانة عندها.'),
+    ok: T('Right.', 'برافو! العلم ملكنا للأبد، واستخدامه في الخير واجب.') });
+  set('a4_dream_box');
+  g.say(T('When will the pupils open the dream box?', 'متى سيفتح التلاميذ صندوق الأحلام؟'), 'think');
+  await g.choice({ options: ['في آخر يوم من الصف السادس', 'غدًا', 'في أول يوم من الصف الخامس'], correct: 'في آخر يوم من الصف السادس', hint: T('At the end of primary school.', 'في نهاية المرحلة الابتدائية.'),
+    ok: T('Right.', 'صح! ليروا هل حققوا أحلامهم.') });
+  set('a4_yasmin_reading');
+  g.say(T('What is Yasmin\'s plan to win the reading competition?', 'ما خطة ياسمين للفوز في مسابقة القراءة؟'), 'think');
+  await g.choice({ options: ['قراءة كتاب كل شهر', 'قراءة كتاب كل سنة', 'قراءة كتاب واحد فقط'], correct: 'قراءة كتاب كل شهر', hint: T('Twelve books a year.', 'اثنا عشر كتابًا في العام.'),
+    ok: T('Right.', 'برافو! الحلم يحتاج إلى خطة.') });
+
+  /* Mission 3 · who am I? (Abla Fadila, a real person: no drawing of her) */
+  set('a4_old_radio');
+  g.say(T('Mission 3: Abla Fadila entered every home with her lovely voice. What was her famous programme?', 'المهمة ٣: كانت أبلة فضيلة تدخل كل بيت بصوتها الجميل. ما اسم برنامجها الشهير؟'), 'point');
+  await g.choice({ options: ['غنوة وحدوتة', 'صندوق الأحلام', 'المبرمج الصغير'], correct: 'غنوة وحدوتة', hint: T('A song and a tale.', 'أغنية وحكاية.'),
+    ok: T('Right.', 'صح! وما زالت حكاياتها تُسمع حتى اليوم.') });
+  set('a4_kids_listen');
+  g.say(T('Why did children love her tales?', 'لماذا أحب الأطفال حكايات أبلة فضيلة؟'), 'think');
+  await g.choice({ options: ['لأنها مليئة بالدروس المفيدة', 'لأنها طويلة جدًّا', 'لأنها مخيفة'], correct: 'لأنها مليئة بالدروس المفيدة', hint: T('The children learned something.', 'كانت تعلّم الأطفال شيئًا.'),
+    ok: T('Right.', 'برافو! حكايات ممتعة ومفيدة.') });
+  set('a4_microphone');
+  g.say(T('What was the secret of her success?', 'ما سر نجاح أبلة فضيلة في تحقيق حلمها؟'), 'think');
+  await g.choice({ options: ['الإصرار والعمل الجاد', 'الحظ', 'المال'], correct: 'الإصرار والعمل الجاد', hint: T('She never said: this is hard.', 'لم تقل يومًا: هذا صعب.'),
+    ok: T('Right.', 'صح! لا شيء مستحيل مع الإصرار والعمل الجاد.') });
+  set('a4_painter_expo');
+  g.say(T('«الرسامون مبدعون»: what kind of word is الرسامون?', 'في جملة (الرسامون مبدعون)، ما نوع كلمة (الرسامون)؟'), 'think');
+  await g.choice({ options: ['جمع مذكر سالم', 'جمع مؤنث سالم', 'مثنى'], correct: 'جمع مذكر سالم', hint: T('Look at its ending: ون.', P('انظر إلى آخرها: (ون).', 'انظري إلى آخرها: (ون).')),
+    ok: T('Right.', 'برافو! جمع مذكر سالم ينتهي بـ (ون) أو (ين).') });
+
+  /* Mission 4 · Be safe, O Egypt */
+  set('a4_flag_nile');
+  g.say(T('Mission 4: in the poem «اسلمي يا مصر», what does the poet wish for Egypt?', 'المهمة ٤: في نشيد «اسلمي يا مصر»، ماذا يتمنى الشاعر لمصر؟'), 'point');
+  await g.choice({ options: ['أن تحيا في أمن وسلام', 'أن ينساها الناس', 'أن تضعف أمام الأعداء'], correct: 'أن تحيا في أمن وسلام', hint: T('The meaning of اسلمي.', 'معنى كلمة (اسلمي).'),
+    ok: T('Right.', 'صح! وهو مستعد للتضحية من أجلها.') });
+  set('a4_kids_salute');
+  g.say(T('Who wrote the poem «اسلمي يا مصر»?', 'من قائل نشيد «اسلمي يا مصر»؟'), 'think');
+  await g.choice({ options: ['مصطفى صادق الرافعي', 'أحمد شوقي', 'حافظ إبراهيم'], correct: 'مصطفى صادق الرافعي', hint: T('A poet born in Bahtim, Qalyubia.', 'شاعر وُلد في قرية بهتيم بالقليوبية.'),
+    ok: T('Right.', 'برافو! ومن إبداعاته «وحي القلم».') });
+  set('a4_flag_nile');
+  g.say(T('«رمى الدهر سهامه»: real or figurative?', 'عبارة (رمى الدهرُ سهامَه): هل هي تعبير حقيقي أم مجازي؟'), 'think');
+  await g.choice({ options: ['مجازي', 'حقيقي'], correct: 'مجازي', hint: T('Can time really shoot arrows?', 'هل يرمي الزمن السهام حقًّا؟'),
+    ok: T('Right.', 'صح! صوّر الزمن إنسانًا يرمي السهام.') });
+
+  /* Mission 5 · how we treat others */
+  set('a4_teacher_class');
+  g.say(T('Mission 5: three pupils told the teacher what upset them. What do the three acts have in common?', 'المهمة ٥: حكى ثلاثة تلاميذ للمعلم مواقف مزعجة. ما الأمر المشترك بين المواقف الثلاثة؟'), 'point');
+  await g.choice({ options: ['كلها تؤذي الآخرين', 'كلها حدثت في البيت', 'كلها مواقف مضحكة'], correct: 'كلها تؤذي الآخرين', hint: T('How did each pupil feel?', 'كيف شعر كل تلميذ؟'),
+    ok: T('Right.', 'صح! لذلك يجب أن نكون لطفاء ونحترم بعضنا.') });
+  set('a4_book_taken');
+  g.say(T('What should Adel\'s classmate have done?', 'ماذا كان يجب على زميل عادل أن يفعل؟'), 'think');
+  await g.choice({ options: ['أن يستأذن قبل أن يأخذ الكتاب', 'أن يخفي الكتاب', 'أن يأخذه ويضحك'], correct: 'أن يستأذن قبل أن يأخذ الكتاب', hint: T('We ask before we take.', 'نطلب الإذن قبل أن نأخذ أشياء غيرنا.'),
+    ok: T('Right.', 'برافو! الاحترام يبدأ بطلب الإذن.') });
+}
+/* each sentence has its picture; the highlighted word is asked: اسم (n), فعل (v) or حرف (p) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;   /* highlighted, because the whole sentence is coloured in the veil card */
+const DM = [[`${C('يركضُ')} وائلٌ في الملعب.`, 'v', 1], [`قرأت ياسمينُ ${C('الكتابَ')}.`, 'n', 2], [`جلست البنتُ ${C('على')} الكرسي.`, 'p', 3], [`${C('رسمَ')} الولدُ زهرةً.`, 'v', 4],
+  [`العصفورُ ${C('في')} الشجرة.`, 'p', 5], [`${C('الشمسُ')} مشرقةٌ.`, 'n', 6], [`ذهب الأطفالُ ${C('إلى')} الحديقة.`, 'p', 7], [`${C('تسبحُ')} البنتُ في المسبح.`, 'v', 8],
+  [`شربتُ الحليبَ ${C('ثمّ')} نمتُ.`, 'p', 9], [`${C('الفلاحُ')} يزرع القمح.`, 'n', 10], [`${C('اكتبْ')} واجبَك.`, 'v', 11], [`${C('القطةُ')} نائمةٌ.`, 'n', 12]];
+const WHY = { n: T('It names a person, animal, thing or place: اسم.', 'تدل على إنسان أو حيوان أو جماد أو نبات، فهي اسم.'), v: T('It tells of an action in time: فعل.', 'تدل على حدث في زمن، فهي فعل.'), p: T('It has no full meaning alone: حرف.', 'لا تعطي معنى كاملًا وحدها، فهي حرف.') };
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a4_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a4_dream_box');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100', why: WHY[r] })), rounds: 10,
+    buttons: [{ label: T('اسم', 'اسم'), value: 'n', c: 0 }, { label: T('فعل', 'فعل'), value: 'v', c: 1 }, { label: T('حرف', 'حرف'), value: 'p', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة بالأصفر:'),
+    intro: T('Speed Round! A sentence comes in. Is the highlighted word a noun, a verb or a particle?', P('جولة السرعة! ستظهر جملة. هل الكلمة المظللة بالأصفر اسم أم فعل أم حرف؟ اختر بسرعة!', 'جولة السرعة! ستظهر جملة. هل الكلمة المظللة بالأصفر اسم أم فعل أم حرف؟ اختاري بسرعة!')),
+    think: T('A thing, an action, or a small linking word?', 'شيء، أم حدث، أم كلمة صغيرة لا معنى لها وحدها؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Open the dream box: writing لـ and بـ before ال, how dreams come true, Yasmin's dream box, Abla Fadila's secret, the poem «اسلمي يا مصر», kindness to others, and noun, verb or particle.`,
+    P(`أهلًا يا <b>${g.name()}</b>! افتح صندوق الأحلام: كتابة اللام والباء مع (ال)، وكيف تتحقق الأحلام، وصندوق أحلام ياسمين، وسر نجاح أبلة فضيلة، ونشيد اسلمي يا مصر، واحترام الآخرين، والاسم والفعل والحرف.`,
+      `أهلًا يا <b>${g.name()}</b>! افتحي صندوق الأحلام: كتابة اللام والباء مع (ال)، وكيف تتحقق الأحلام، وصندوق أحلام ياسمين، وسر نجاح أبلة فضيلة، ونشيد اسلمي يا مصر، واحترام الآخرين، والاسم والفعل والحرف.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know how to write لـ and بـ before ال, how dreams come true, the dream box, Abla Fadila\'s secret, the poem «اسلمي يا مصر», how to treat others, and noun, verb and particle. Next, try the questions of this unit.',
+      P('أصبحت تعرف كتابة اللام والباء مع (ال)، وكيف تتحقق الأحلام، وصندوق الأحلام، وسر نجاح أبلة فضيلة، ونشيد اسلمي يا مصر، وكيف نعامل الآخرين، والاسم والفعل والحرف. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين كتابة اللام والباء مع (ال)، وكيف تتحقق الأحلام، وصندوق الأحلام، وسر نجاح أبلة فضيلة، ونشيد اسلمي يا مصر، وكيف نعامل الآخرين، والاسم والفعل والحرف. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

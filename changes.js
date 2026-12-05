@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-05', title: 'اللغة العربية للصف الرابع: الوحدة الأولى «أنا وحلمي»',
+    items: [
+      { text: 'الوحدة الأولى من كتاب اللغة العربية للصف الرابع (كتاب واحد للمسارين): ٣٩ فكرة و٢٧٣ صيغة بترتيب الكتاب، وتلميح لكل سؤال' },
+      { text: 'لعبة «صندوق الأحلام»: كتابة اللام والباء والكاف مع (ال)، وخمس مهمات، وجولة سرعة: اسم أم فعل أم حرف' },
+      { text: '٤٣ صورة مولدة وروجعت كل صورة مع سؤالها', links: [{ label: 'أسئلة الوحدة', href: 'quiz.html#quest', ch: 'ag4u1' }] }
+    ] },
   { date: '2026-12-05', title: 'صفحة متفوّق على فيسبوك',
     items: [
       { text: 'زر فيسبوك في الصفحة الرئيسية وفي القائمة وأسفل الصفحات وصفحة التواصل وصفحات الدروس' }

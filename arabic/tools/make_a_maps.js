@@ -111,3 +111,7 @@ build('ag6u2', book(200, 1000, 1.8) + flower(290, 1050, 1.5) + pyramid(1000, 300
 /* Grade 6 · Unit 3 «العلم والخيال والمستقبل»: a book (Ibn al-Haytham), a pencil (inventions), a flag (the homeland), trees, a trophy */
 build('ag6u3', book(200, 1000, 1.7) + pencil(300, 1050, 1.3) + flag(1000, 300, 1.6) + tree(250, 340, 1.5) + trophy(660, 1140, 1.6) + flower(1060, 520, 1.6) + gate(130, 580, 1.2),
   `${book(300, 770, 2.2)}${flag(600, 770, 2.2)}${tree(900, 770, 2)}${trophy(1180, 770, 2)}`);
+
+/* Grade 4 · Unit 1 «أنا وحلمي»: a trophy (the dream), books (the dream box, reading), a flag (اسلمي يا مصر), a pencil, trees, a gate (the school) */
+build('ag4u1', trophy(200, 1000, 2) + book(300, 1050, 1.4) + flag(1000, 300, 1.6) + pencil(250, 340, 1.5) + gate(660, 1140, 1.4) + tree(1060, 520, 1.5) + flower(130, 580, 1.4),
+  `${trophy(300, 770, 2.4)}${book(560, 790, 2)}${flag(900, 770, 2.2)}${gate(1180, 780, 2)}`);
