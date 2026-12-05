@@ -1,0 +1,41 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4_reem_space_r",
+   "seed": 800,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: ONE single 9-year-old Egyptian girl with long black hair (only one girl in the whole picture, no other people) standing on a balcony at night looking through a small telescope at the sky full of stars and a big moon; Cairo buildings below."
+  },
+  {
+   "file": "a4_wael_run_r",
+   "seed": 801,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Wael, a 9-year-old Egyptian boy with short curly black hair in a green t-shirt, running fast on a red school running track in the early morning, a stopwatch hanging from his neck; ONE small sun low in the sky, school wall and palm trees behind."
+  },
+  {
+   "file": "a4_g_ball_r",
+   "seed": 802,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: one round black-and-white soccer football (a round ball with black pentagons, NOT an oval rugby ball) on green grass in a school playground, a small goal behind it."
+  },
+  {
+   "file": "a4_ball_kick_r",
+   "seed": 803,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a school yard at break time: one 9-year-old Egyptian boy in a red shirt kicks a round black-and-white soccer football very hard straight toward another boy (short brown hair, yellow shirt) who raises his arms in fright. The ball is round, not oval."
+  },
+  {
+   "file": "a4_g_school_r",
+   "seed": 804,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: an Egyptian primary school building with yellow walls, two floors of windows and a green gate, palm trees beside it, morning sun; no flag, no writing on the building."
+  }
+ ]
+}
