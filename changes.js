@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-05', title: 'التسجيل بالاسم إجباري بعد أول جولة',
+    items: [
+      { text: 'الضيف يلعب جولة أسئلة واحدة، وفي آخرها لازم يكتب اسمه قبل ما تظهر باقي الأزرار' },
+      { text: 'أي لعبة أو مغامرة أو «اتحدى صاحبك» أو نجوم متفوّق تطلب من الضيف تسجيل اسمه الأول' }
+    ] },
   { date: '2026-12-05', title: 'اللغة العربية للصف السادس: الوحدات الثلاث للترم الأول',
     items: [
       { text: '821 سؤالًا من كتاب الوزارة مع تلميح لكل سؤال' },

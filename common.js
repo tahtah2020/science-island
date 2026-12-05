@@ -93,6 +93,45 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     return { ok: true, name: r.name };
   }
   const isGuest = () => !!(player() || {}).guest;
+  /* ---------- the name is a must (owner, 5 Dec 2026) ----------
+     A guest plays ONE round of questions without a name (quiz.html asks for it at the end and shows nothing else until it is
+     saved). Every other page (kit games, adventures, «اتحدى صاحبك» duel.html, champions, wardrobe, parent page…) asks for the
+     name first, and once the guest has finished a round, every page asks (the home page has its own name step). */
+  const GATE_FREE = ['index.html', 'admin.html', 'progress.html', 'reviews.html', 'contact.html'];
+  const GATE_FIRST = ['chapters.html', 'map.html', 'quiz.html', 'play.html'];   // open to a guest until the first round ends
+  function guestPlayed() { const pr = prof(); return (pr.xp || 0) > 0 || (pr.log || []).length > 0; }
+  function guestGate() {
+    const p = player(); if (!p || !p.guest) return;
+    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (GATE_FREE.includes(page) || (GATE_FIRST.includes(page) && !guestPlayed())) return;
+    if (document.getElementById('siGate')) return;
+    codeCss();
+    const o = document.createElement('div');
+    o.id = 'siGate'; o.className = 'rt-ov'; o.style.zIndex = '9999'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+    if (isAr()) o.dir = 'rtl';
+    const back = !GATE_FIRST.includes(page);
+    o.innerHTML = `<div class="rt-p" style="text-align:center"><img src="assets/parrot_wave.png" alt="" style="width:86px;height:auto">
+      <h2 style="margin:4px 0 6px;font-size:20px">✍️ ${T('Write your name to go on', 'سجّل اسمك علشان تكمّل')}</h2>
+      <p style="margin:6px 0 10px;line-height:1.6">${T('Your points stay with you. After that the games, Challenge a friend and Motafawek Stars are open.', 'نقاطك هتفضل معاك. بعد التسجيل الألعاب و«اتحدى صاحبك» ونجوم متفوّق هتفتح لك.')}</p>
+      <div class="si-acts" style="justify-content:center"><button class="btn" type="button" data-gp="m">👦 ${T('Boy', 'ولد')}</button><button class="btn" type="button" data-gp="f">👧 ${T('Girl', 'بنت')}</button></div>
+      <input class="rt-in" type="text" dir="auto" maxlength="14" autocomplete="given-name" placeholder="${T('First name', 'الاسم الأول')}" aria-label="${T('First name', 'الاسم الأول')}" style="margin-top:10px">
+      <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;white-space:pre-line"></p>
+      <div class="si-acts" style="justify-content:center">${back ? `<a class="btn" href="${CHAPTERS_PAGE}" data-k="back">${T('Back', 'رجوع')}</a>` : ''}<button class="btn primary" type="button" data-k="ok">${T('Save', 'احفظ')}</button></div></div>`;
+    document.body.appendChild(o);
+    let g = '';
+    const inp = o.querySelector('input'), msg = o.querySelector('.si-nmsg');
+    const err = m => { msg.textContent = isAr() ? (m.split('\n')[1] || m) : m.split('\n')[0]; sfx.tick(); };
+    o.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => { g = b.dataset.gp; sfx.tick(); o.querySelectorAll('[data-gp]').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); x.classList.toggle('primary', x === b); }); inp.focus(); });
+    const save = () => {
+      if (!g) return err('Tap boy or girl first\nاختار ولد أو بنت الأول');
+      const r = saveGuest(inp.value, g); if (!r.ok) return err(r.msg || '');
+      try { ga('guest_gate_saved', { page }); } catch (e) {}
+      o.remove(); location.reload();
+    };
+    o.querySelector('[data-k="ok"]').onclick = save;
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+    try { ga('guest_gate_shown', { page }); } catch (e) {}
+  }
   function usePlayer(id) { store.update(s => { if ((s.players || {})[id]) s.current = id; }); return player(); }
   function requirePlayer() { const p = player(); if (!p || !p.name) { location.href = HOME; return null; } return p; }
   /* per-player progress shared by all chapters: xp, daily streak, the chapter being played (cur) */
@@ -1882,7 +1921,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     }
     return { can, box, wire, standalone };
   })();
-  window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
+  window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
@@ -1892,4 +1931,5 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   applyLang();
   sync.auto();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navMenu); else navMenu();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guestGate); else guestGate();
 })();

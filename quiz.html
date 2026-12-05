@@ -124,6 +124,7 @@ body{
 
 /* overlays */
 .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(143,211,238,.45);backdrop-filter:blur(4px)}
+.gwait>:not(.hero):not(h2):not(.stars):not(.stats):not(.gsave){display:none!important}
 .gsave{background:#e9f7f0;border:2px dashed #2e9e6b;border-radius:18px;padding:12px 14px;margin:10px 0;text-align:center}
 .gsave p{margin:6px 0;font-weight:700;line-height:1.6}
 .gsave .gpick{display:flex;gap:8px;justify-content:center;margin:6px 0}
@@ -424,9 +425,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261205t070216"></script>
-<script src="chapters.js?v=20261205t070216"></script>
-<script src="common.js?v=20261205t070216"></script>
+<script src="firebase-config.js?v=20261205t100709"></script>
+<script src="chapters.js?v=20261205t100709"></script>
+<script src="common.js?v=20261205t100709"></script>
 <script>
 (() => {
 'use strict';
@@ -1467,7 +1468,7 @@ const trackAnswer = (q, r, mode) => SI.ga('question_answer', { mode, chapter: q.
 /* guest (came from a lesson page, no name yet): save the name at the end of the round; points stay with the same player */
 function guestBox() {
   return `<div class="gsave" id="gsave"><b>🎉 ${T('Save your points', 'احفظ نقاطك')}</b>
-    <p>${T('Write your first name so your points are kept, you join Motafawek Stars, and you continue from here next time.', 'اكتب اسمك الأول علشان نقاطك تتحفظ، وتدخل نجوم متفوّق، وتكمّل من هنا المرة الجاية.')}</p>
+    <p>${T('Write your first name to keep your points and keep playing: games, Challenge a friend and Motafawek Stars open after that.', 'اكتب اسمك الأول علشان نقاطك تتحفظ وتكمّل اللعب: الألعاب و«اتحدى صاحبك» ونجوم متفوّق بتفتح بعد التسجيل.')}</p>
     <div class="gpick"><button class="btn" type="button" data-gp="m">👦 ${T('Boy', 'بطل')}</button><button class="btn" type="button" data-gp="f">👧 ${T('Girl', 'بطلة')}</button></div>
     <input id="gname" type="text" dir="auto" maxlength="14" autocomplete="given-name" placeholder="${T('First name', 'الاسم الأول')}" aria-label="${T('First name', 'الاسم الأول')}">
     <p class="gerr" role="alert"></p>
@@ -1484,6 +1485,7 @@ function wireGuest(o) {
     const r = SI.saveGuest($('#gname', box).value, g);
     if (!r.ok) return err(r.msg || '');
     sfx.ok();
+    const pan = box.closest('.panel'); if (pan) pan.classList.remove('gwait');   // the round's buttons show only after the name is saved (owner, 5 Dec 2026)
     box.innerHTML = `<b>✅ ${T(`Saved, ${esc(r.name)}!`, `اتحفظ يا ${esc(r.name)}!`)}</b><p>${T(`Your points are saved. Play more lessons from the ${SI.chWords()} page.`, `نقاطك اتحفظت. ${g === 'f' ? 'العبي' : 'العب'} دروس تانية من صفحة ${SI.chWords()}.`)}</p><a class="btn" href="${SI.CHAPTERS_PAGE}">${SI.chWords()}</a>`;
   };
   $('#gsaveBtn', box).onclick = save;
@@ -1504,7 +1506,7 @@ async function results(kind, res, total, extraXP = 0) {
   const nextL = kind === 'lesson' && LESSON_N < ((CH.lessonsAr || CH.lessons || []).length) && window.IDEAS.some(I => !I.bonus && I.lesson === LESSON_N + 1) ? LESSON_N + 1 : 0;
   say(stars === 3 ? T(`Amazing, ${esc(me.name)}! You are a real expert on ${esc(CH.title)}!`, G(`مذهل يا ${esc(me.name)}! إنت خبير حقيقي في ${esc(SI.chTitle(CH))}!`, `مذهل يا ${esc(me.name)}! إنتي خبيرة حقيقية في ${esc(SI.chTitle(CH))}!`)) : T(`Nice work, ${esc(me.name)}! Play again to get more stars.`, G(`شغل حلو يا ${esc(me.name)}! العب تاني علشان تاخد نجوم أكتر.`, `شغل حلو يا ${esc(me.name)}! العبي تاني علشان تاخدي نجوم أكتر.`)), 'celebrate');
   const titles = AR ? { lesson: G('خلّصت الدرس!', 'خلّصتي الدرس!'), quest: G('خلّصت التحدي!', 'خلّصتي التحدي!'), daily: G('خلّصت خماسية اليوم!', 'خلّصتي خماسية اليوم!'), review: G('خلّصت المراجعة!', 'خلّصتي المراجعة!') } : { lesson: 'Lesson done!', quest: 'Quest complete!', daily: 'Daily 5 done!', review: 'Review done!' };
-  const o = mk('div', 'overlay', `<div class="panel">
+  const o = mk('div', 'overlay', `<div class="panel${GUEST ? ' gwait' : ''}">
     <img class="hero" src="assets/parrot_${stars >= 2 ? 'celebrate' : 'thumbs'}.png" alt="">
     <h2>${titles[kind]}</h2>
     ${kind === 'quest' || kind === 'lesson' ? `<div class="stars" aria-label="${T(`${stars} of 3 stars`, `${stars} من ٣ نجوم`)}">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3 - stars)}</span></div>` : ''}
