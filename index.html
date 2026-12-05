@@ -21,11 +21,11 @@
 <meta name="twitter:title" content="متفوّق · ألعاب تعليمية للمنهج المصري">
 <meta name="twitter:description" content="يلا نكتشفها سوا! ألعاب وأسئلة تفاعلية للعلوم والرياضيات والدراسات.">
 <meta name="twitter:image" content="https://motafawek.com/assets/banner.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://motafawek.com/#site","url":"https://motafawek.com/","name":"متفوّق · Motafawek","alternateName":["Motafawek","متفوق"],"inLanguage":["ar","en"],"publisher":{"@id":"https://motafawek.com/#org"}},{"@type":"Organization","@id":"https://motafawek.com/#org","name":"متفوّق · Motafawek","url":"https://motafawek.com/","logo":"https://motafawek.com/assets/parrot_wave.png","sameAs":["https://t.me/motafawek"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://motafawek.com/#site","url":"https://motafawek.com/","name":"متفوّق · Motafawek","alternateName":["Motafawek","متفوق"],"inLanguage":["ar","en"],"publisher":{"@id":"https://motafawek.com/#org"}},{"@type":"Organization","@id":"https://motafawek.com/#org","name":"متفوّق · Motafawek","url":"https://motafawek.com/","logo":"https://motafawek.com/assets/parrot_wave.png","sameAs":["https://t.me/motafawek","https://www.facebook.com/profile.php?id=61597109675268"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261205t100709">
+<link rel="stylesheet" href="common.css?v=20261205t101801">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -115,6 +115,8 @@ body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url
 .parents a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:900;font-size:14.5px;border-radius:12px;padding:8px 12px;min-height:42px;white-space:nowrap}
 .parents .pMsg{background:var(--coral);color:#fff;box-shadow:0 3px 0 #b9482c}
 .parents .pTg{background:#229ed9;color:#fff;box-shadow:0 3px 0 #1a7fb0}
+.parents .pFb{background:#1877f2;color:#fff;box-shadow:0 3px 0 #0f56b8}
+.parents a svg{flex:none}
 .parents a:active{transform:translateY(2px);box-shadow:none}
 .parents a:focus-visible{outline:3px solid #f7b267;outline-offset:2px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -148,8 +150,8 @@ details.about summary::after{content:"＋";font-weight:900;color:var(--primary);
 details.about[open] summary::after{content:"－"}
 details.about[open]{padding-bottom:16px}
 details.about>*:not(summary){margin-inline:18px}
-@media (max-width:400px){
-  .parents{flex-wrap:wrap}.parents .pBtns{width:100%}.parents .pBtns a{flex:1;justify-content:center;min-width:0;padding-left:5px;padding-right:5px;white-space:nowrap;font-size:13.5px}
+@media (max-width:640px){
+  .parents{flex-wrap:wrap}.parents .pBtns{width:100%;flex-wrap:wrap}.parents .pBtns a{flex:1 1 28%;justify-content:center;min-width:0;padding-left:5px;padding-right:5px;white-space:nowrap;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){.tStars .topAv{animation:none}}
 
@@ -193,8 +195,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261205t100709">
-      <img src="assets/banner.jpg?v=20261205t100709" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261205t101801">
+      <img src="assets/banner.jpg?v=20261205t101801" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -208,6 +210,7 @@ details.about>*:not(summary){margin-inline:18px}
       <a class="pMsg" href="contact.html" data-ga="parents_contact">✉️ راسلنا</a>
       <a class="pMsg" href="#" role="button" id="shareSite" data-ga="parents_share">📤 شارك</a>
       <a class="pTg" href="https://t.me/motafawek" target="_blank" rel="noopener" data-tg="home" aria-label="قناة متفوّق على تليجرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span>تليجرام</span></a>
+      <a class="pFb" href="https://www.facebook.com/profile.php?id=61597109675268" target="_blank" rel="noopener" data-fb="home" aria-label="صفحة متفوّق على فيسبوك"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" class="fbI"><clipPath id="fbClip"><circle cx="24" cy="24" r="24"/></clipPath><circle cx="24" cy="24" r="24" fill="#fff"/><path clip-path="url(#fbClip)" fill="#1877f2" d="M26.9 48V29.2h5.6l.9-6.6h-6.5v-4.2c0-1.9.6-3.2 3.3-3.2h3.4V9.3c-.6-.1-2.6-.3-5-.3-5 0-8.3 3-8.3 8.6v5H14.7v6.6h5.6V48z"/></svg><span>فيسبوك</span></a>
     </span>
   </section>
 
@@ -334,10 +337,12 @@ details.about>*:not(summary){margin-inline:18px}
       <li><a href="/lessons/math-g4.html">رياضيات الصف الرابع الابتدائي</a></li>
       <li><a href="/lessons/science-g4.html">علوم الصف الرابع الابتدائي</a></li>
       <li><a href="/lessons/studies-g4.html">دراسات اجتماعية الصف الرابع الابتدائي</a></li>
+      <li><a href="/lessons/arabic-g5.html">لغة عربية الصف الخامس الابتدائي</a></li>
       <li><a href="/lessons/english-g5.html">لغة إنجليزية الصف الخامس الابتدائي</a></li>
       <li><a href="/lessons/math-g5.html">رياضيات الصف الخامس الابتدائي</a></li>
       <li><a href="/lessons/science-g5.html">علوم الصف الخامس الابتدائي</a></li>
       <li><a href="/lessons/studies-g5.html">دراسات اجتماعية الصف الخامس الابتدائي</a></li>
+      <li><a href="/lessons/arabic-g6.html">لغة عربية الصف السادس الابتدائي</a></li>
       <li><a href="/lessons/english-g6.html">لغة إنجليزية الصف السادس الابتدائي</a></li>
       <li><a href="/lessons/math-g6.html">رياضيات الصف السادس الابتدائي</a></li>
       <li><a href="/lessons/science-g6.html">علوم الصف السادس الابتدائي</a></li>
@@ -351,9 +356,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261205t100709"></script>
-<script src="common.js?v=20261205t100709"></script>
-<script src="chapters.js?v=20261205t100709"></script>
+<script src="firebase-config.js?v=20261205t101801"></script>
+<script src="common.js?v=20261205t101801"></script>
+<script src="chapters.js?v=20261205t101801"></script>
 <script>
 (() => {
   'use strict';

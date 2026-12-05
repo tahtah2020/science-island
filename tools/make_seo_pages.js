@@ -112,6 +112,7 @@ footer{font-size:14.5px;margin:34px 0 14px;color:#5d7a8d;border-top:1px solid va
 .tg .t{flex:1 1 0;min-width:0}.tg b{display:block;font-size:17.5px;line-height:1.6}.tg small{display:block;font-size:14.5px;font-weight:600;color:#4b6a7f;line-height:1.6}
 .tg .go{flex:none;margin-inline-start:auto;background:#229ed9;color:#fff;border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #1b7fb0}
 @media(max-width:520px){.tg{flex-wrap:wrap}.tg .t{flex-basis:calc(100% - 60px)}.tg .go{margin-inline-start:56px}}
+.fbl{text-align:center;margin:10px 0}.fbl a{display:inline-flex;align-items:center;gap:8px;color:#1f3d57;background:#f3f7ff;border:2px solid #c9dcfb;border-radius:999px;padding:7px 16px;font-weight:800;text-decoration:none}.fbl a:hover{border-color:#1877f2}
 @media(max-width:520px){body{font-size:17px}h1{font-size:26px}h2{font-size:21px}.q h3{font-size:18px}}`;
 
 
@@ -150,6 +151,7 @@ function shell({ title, desc, url, body, schema }) {
 <main class="wrap">
 ${body}
 ${tgBox('lesson_footer')}
+<p class="fbl"><a href="https://www.facebook.com/profile.php?id=61597109675268" target="_blank" rel="noopener" data-fb="lesson_footer"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><clipPath id="fbClip"><circle cx="24" cy="24" r="24"/></clipPath><circle cx="24" cy="24" r="24" fill="#1877f2"/><path clip-path="url(#fbClip)" fill="#fff" d="M26.9 48V29.2h5.6l.9-6.6h-6.5v-4.2c0-1.9.6-3.2 3.3-3.2h3.4V9.3c-.6-.1-2.6-.3-5-.3-5 0-8.3 3-8.3 8.6v5H14.7v6.6h5.6V48z"/></svg><span>تابع صفحة متفوّق على فيسبوك</span></a></p>
 <footer>متفوّق موقع للتعلم باللعب لطلاب المنهج المصري. هذه أسئلة تدريبية من إعدادنا مرتبطة بدروس الكتاب المدرسي، وليست نصوص الكتاب.</footer>
 </main>
 <script>
@@ -164,7 +166,7 @@ var s=document.createElement('script');s.async=true;s.src='https://www.googletag
 `;
 }
 
-const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'متفوّق · Motafawek', url: SITE + '/', logo: SITE + '/assets/parrot_wave.png', sameAs: ['https://t.me/motafawek'] };
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'متفوّق · Motafawek', url: SITE + '/', logo: SITE + '/assets/parrot_wave.png', sameAs: ['https://t.me/motafawek', 'https://www.facebook.com/profile.php?id=61597109675268'] };
 const EDU = { educationalUse: 'practice', learningResourceType: 'أسئلة تدريبية بالإجابات', audience: { '@type': 'EducationalAudience', educationalRole: 'student' }, isAccessibleForFree: true, publisher: { '@id': SITE + '/#org' }, educationalAlignment: { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: 'المنهج المصري - الترم الأول 2026/2027' } };
 const crumbs = list => '<nav class="crumbs" aria-label="مسار التصفح">' + list.map(([n, u]) => (u ? `<a href="${u}">${esc(n)}</a>` : esc(n))).join(' › ') + '</nav>';
 const breadcrumbSchema = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + (u || '') })).filter(x => x.item !== SITE) });

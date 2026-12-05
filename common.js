@@ -1559,6 +1559,10 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
      It never appears during play: only after a good rating, or when a child taps a chapter that is still closed (tgSoon).
      Any link with data-tg="place" counts as tapping the channel button; the place goes to the statistics (telegram_click). */
   const TG_URL = 'https://t.me/motafawek';
+  /* Facebook page (owner, 5 Dec 2026): links carry data-fb="place" → GA facebook_click */
+  const FB_URL = 'https://www.facebook.com/profile.php?id=61597109675268';
+  const FB_ICON = '<svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" class="fbI"><clipPath id="fbClip"><circle cx="24" cy="24" r="24"/></clipPath><circle cx="24" cy="24" r="24" fill="#1877f2"/><path clip-path="url(#fbClip)" fill="#fff" d="M26.9 48V29.2h5.6l.9-6.6h-6.5v-4.2c0-1.9.6-3.2 3.3-3.2h3.4V9.3c-.6-.1-2.6-.3-5-.3-5 0-8.3 3-8.3 8.6v5H14.7v6.6h5.6V48z"/></svg>';
+  document.addEventListener('click', e => { const a = e.target && e.target.closest ? e.target.closest('a[data-fb]') : null; if (a) ga('facebook_click', { from: a.dataset.fb || '' }); }, true);
   const TG_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>';
   const TG_CSS = `
 .tg-p{max-width:430px}
@@ -1655,10 +1659,11 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       .si-navP a .i{font-size:26px;flex:none}.si-navP a small{display:block;font-size:13px;font-weight:700;color:#3a5c75}
       .si-navP a.here{border-color:#2e9e6b;background:#e3f6ea}
       .si-navP button.x{justify-content:center;background:#eef3f7;border-color:#eef3f7}
+      .si-navP a.fbrow{border-color:#c9dcfb;background:#f3f7ff}.si-navP a.fbrow .i{display:flex}.si-navP a.fbrow .i svg{width:26px;height:26px}
       .si-navP a.tgrow{border-color:#bfe3f5;background:#f2faff}.si-navP a.tgrow .i{color:#229ed9;display:flex}.si-navP a.tgrow .i svg{width:26px;height:26px}
-      .si-tgfoot{display:flex;justify-content:center;margin:22px auto 14px;padding:0 16px}
+      .si-tgfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 14px;padding:0 16px}
       .si-tgfoot a{display:inline-flex;align-items:center;gap:7px;color:#3a5c75;background:rgba(255,250,240,.85);border:2px solid #d6e9f3;border-radius:999px;padding:6px 14px;font:800 14px Cairo,Nunito,sans-serif;text-decoration:none}
-      .si-tgfoot a svg{color:#229ed9;width:18px;height:18px;flex:none}.si-tgfoot a:hover{border-color:#229ed9}
+      .si-tgfoot a svg{color:#229ed9;width:18px;height:18px;flex:none}.si-tgfoot a:hover{border-color:#229ed9}.si-tgfoot a.fb:hover{border-color:#1877f2}
       @media (max-width:420px){#si-nav{padding:6px 12px;font-size:15px}}
       @media (max-height:520px) and (orientation:landscape){#si-nav{padding:5px 12px;font-size:14px}.si-navP{gap:6px;padding:10px}.si-navP a{padding:7px 12px;font-size:16px}}`;
     document.head.appendChild(css);
@@ -1678,6 +1683,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     o.innerHTML = `<div class="si-navP"><h2>${T('Where to?', G('تحب تروح فين؟', 'تحبي تروحي فين؟'))}</h2>${items.map(([h, i, t, sub]) =>
       `<a href="${h}"${h === page ? ' class="here" aria-current="page"' : ''}><span class="i" aria-hidden="true">${i}</span><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></a>`).join('')}
       <a class="tgrow" href="${TG_URL}" target="_blank" rel="noopener" data-tg="menu"><span class="i" aria-hidden="true">${TG_ICON}</span><span>${T('Motafawek channel on Telegram', 'قناة متفوّق على تليجرام')}<small>${T('For parents: news of new units and games', 'لأولياء الأمور: أخبار الوحدات والألعاب الجديدة')}</small></span></a>
+      <a class="fbrow" href="${FB_URL}" target="_blank" rel="noopener" data-fb="menu"><span class="i" aria-hidden="true">${FB_ICON}</span><span>${T('Motafawek on Facebook', 'صفحة متفوّق على فيسبوك')}<small>${T('Tips, new games and news for parents', 'نصايح وألعاب جديدة وأخبار لأولياء الأمور')}</small></span></a>
       <button type="button" class="x">${T('Close', 'إغلاق')} ✕</button></div>`;
     const close = () => { o.hidden = true; btn.focus(); };
     btn.onclick = () => { o.hidden = false; const f = o.querySelector('a'); if (f) f.focus(); };
@@ -1687,7 +1693,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     /* a quiet Telegram line at the very end of the browse pages (never on quiz or game pages, never a pop-up) */
     if (/^(chapters|map|adventures|champions|wardrobe)\.html$/.test(page) && !document.querySelector('.si-tgfoot')) {
       const f = document.createElement('div'); f.className = 'si-tgfoot';
-      f.innerHTML = `<a href="${TG_URL}" target="_blank" rel="noopener" data-tg="footer">${TG_ICON}<span>${T('New units are announced on our Telegram channel', 'الوحدات الجديدة بنعلن عنها في قناة تليجرام')}</span></a>`;
+      f.innerHTML = `<a href="${TG_URL}" target="_blank" rel="noopener" data-tg="footer">${TG_ICON}<span>${T('New units are announced on our Telegram channel', 'الوحدات الجديدة بنعلن عنها في قناة تليجرام')}</span></a><a class="fb" href="${FB_URL}" target="_blank" rel="noopener" data-fb="footer">${FB_ICON}<span>${T('Follow us on Facebook', 'تابعنا على فيسبوك')}</span></a>`;
       (document.querySelector('main') || document.body).append(f);
     }
     /* the button goes at the top, in the page's header (first thing in its .hud, or beside its back link);
@@ -1925,7 +1931,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
-    noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing,
+    noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}
   applyLang();
