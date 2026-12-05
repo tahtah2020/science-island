@@ -1,0 +1,35 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4_p_girl_r",
+   "seed": 1000,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: exactly ONE 9-year-old Egyptian GIRL with long black hair in two braids tied with pink ribbons, wearing a pink dress, alone, drawing a picture with crayons at a table. Only one person, a girl."
+  },
+  {
+   "file": "a4_p_two_girls_r",
+   "seed": 1001,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: exactly TWO 9-year-old Egyptian GIRLS with long hair (one with a ponytail, one with two braids), both wearing dresses, watering flowers together with small watering cans in a garden. No boys, only two girls."
+  },
+  {
+   "file": "a4_s2_girls_study_r",
+   "seed": 1002,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three 9-year-old Egyptian GIRLS with long hair and hair ribbons, all girls, no boys, studying hard together at a table with notebooks and pencils; the notebooks show only lines."
+  },
+  {
+   "file": "a4_angry_boy_r",
+   "seed": 1003,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a classroom: a 9-year-old Egyptian boy with short black hair standing by his desk, angry, frowning with clenched fists, his cheeks a little pink; other pupils look at him. The board is EMPTY."
+  }
+ ]
+}
