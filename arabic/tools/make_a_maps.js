@@ -99,3 +99,15 @@ build('ag5u2', book(200, 1000, 1.8) + gate(300, 1050, 1.2) + flag(1000, 300, 1.6
 /* Grade 5 · Unit 3 «جمال الاختلاف»: many flowers (the flower shop), trees, a book, a trophy (the team), a pencil */
 build('ag5u3', flower(190, 1000, 2.2) + flower(270, 1040, 1.6) + flower(330, 990, 1.4) + tree(1000, 300, 1.5) + book(250, 340, 1.5) + trophy(660, 1140, 1.6) + pencil(1060, 520, 1.4) + gate(130, 580, 1.2),
   `${flower(300, 780, 3)}${flower(430, 800, 2.4)}${tree(760, 770, 2)}${flower(1100, 790, 2.6)}${flower(1220, 800, 2)}`);
+
+/* Grade 6 · Unit 1 «أطوّر ذاتي»: a trophy (the time treasure), books (the decision), a pencil (the plan), the Nile palms (the poem), a gate (the market) */
+build('ag6u1', trophy(200, 1000, 2) + book(300, 1050, 1.3) + tree(1000, 300, 1.5) + pencil(250, 340, 1.5) + trophy(660, 1140, 1.6) + gate(1060, 520, 1.4) + flower(130, 580, 1.4),
+  `${trophy(300, 770, 2.4)}${book(560, 790, 2)}${tree(900, 770, 2)}${pencil(1180, 790, 2.2)}`);
+
+/* Grade 6 · Unit 2 «أنا مسئول»: a book (the power of words), flowers, a gate, a trophy (responsibility), pyramids (the builders of glory) */
+build('ag6u2', book(200, 1000, 1.8) + flower(290, 1050, 1.5) + pyramid(1000, 300, 1.6) + gate(250, 340, 1.4) + trophy(660, 1140, 1.6) + tree(1060, 520, 1.4) + pencil(130, 580, 1.3),
+  `${book(300, 770, 2.2)}${pyramid(560, 790, 2.2)}${trophy(900, 770, 2)}${flower(1180, 790, 2.4)}`);
+
+/* Grade 6 · Unit 3 «العلم والخيال والمستقبل»: a book (Ibn al-Haytham), a pencil (inventions), a flag (the homeland), trees, a trophy */
+build('ag6u3', book(200, 1000, 1.7) + pencil(300, 1050, 1.3) + flag(1000, 300, 1.6) + tree(250, 340, 1.5) + trophy(660, 1140, 1.6) + flower(1060, 520, 1.6) + gate(130, 580, 1.2),
+  `${book(300, 770, 2.2)}${flag(600, 770, 2.2)}${tree(900, 770, 2)}${trophy(1180, 770, 2)}`);

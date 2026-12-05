@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-05', title: 'اللغة العربية للصف السادس: الوحدات الثلاث للترم الأول',
+    items: [
+      { text: '821 سؤالًا من كتاب الوزارة مع تلميح لكل سؤال' },
+      { text: 'ثلاث ألعاب جديدة وكل سؤال فيها له صورة', links: [{ label: 'كنز الوقت', href: 'arabic-growth.html', ch: 'ag6u1' }, { label: 'قوة الكلمة', href: 'arabic-words.html', ch: 'ag6u2' }, { label: 'مختبر المستقبل', href: 'arabic-future.html', ch: 'ag6u3' }] }
+    ] },
   { date: '2026-12-04', title: 'اللغة العربية للصف الخامس: الوحدة الثالثة «جمال الاختلاف»',
     items: [
       { text: '185 سؤالًا من كتاب الوزارة في 6 دروس، مع تلميح لكل سؤال' },

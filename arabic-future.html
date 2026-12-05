@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Future Lab · Science, Imagination and the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261205t070216">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Future Lab.</noscript>
+<script src="firebase-config.js?v=20261205t070216"></script>
+<script src="chapters.js?v=20261205t070216"></script>
+<script src="common.js?v=20261205t070216"></script>
+<script src="game_kit.js?v=20261205t070216"></script>
+<script>
+(() => {
+'use strict';
+/* The Future Lab · the game of «العلم والخيال والمستقبل» (Arabic g6, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the hamza in the middle on the waw (lessons 2-3): pick the right spelling, a generated picture of the thing
+   Stage 2 (Missions): 1 from imagination to reality (lesson 1) · 2 who is behind the camera? (lesson 2) · 3 a journey to the future (lesson 3) · 4 the happiness of nations, Maarouf Al-Rusafi's poem (lesson 4) · 5 the courage to refuse (lesson 5)
+   Stage 3 (Speed Round): the highlighted noun after كان/إنّ and their sisters (written without its last vowel) is مرفوع or منصوب (lessons 2-3)
+   No people are drawn in code (owner, 17 Nov 2026); no real scientist is drawn (Ibn al-Haytham: the dark room experiment instead). EVERY question has a generated picture (arabic/assets/a6_*.webp, 5 Dec 2026), chosen so it never shows the answer. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'a6_dark_room' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#d9d2f0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#b9aee6" stroke="#8f80cc" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#efeafb"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ag6u3', logo: '🚀', title: ['The Future Lab', 'مختبر المستقبل'], sub: ['Unit 3 · Science, Imagination and the Future', 'الوحدة 3 · العلم والخيال والمستقبل'],
+  bg: 'arabic/assets/bg_ag6u3.svg', bgc: '#e2f4dc', label: ['The Future Lab', 'مختبر المستقبل'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture shows the thing; the child picks the spelling with the hamza on the waw */
+const WORDS = [
+  ['a6_g_pearl', 'وجد الصياد ___ في الصدفة.', ['اللؤلؤ', 'اللألأ', 'اللئلئ'], 'الهمزة ساكنة وقبلها حرف مضموم (اللام).'],
+  ['a6_g_axes', 'علّق الفلاح ___ على الحائط.', ['الفؤوس', 'الفأوس', 'الفئوس'], 'الهمزة مضمومة وقبلها حرف مضموم.'],
+  ['a6_g_conference', 'حضر العلماء ___.', ['المؤتمر', 'المأتمر', 'المئتمر'], 'الهمزة ساكنة وقبلها حرف مضموم (الميم).'],
+  ['a6_g_muezzin', 'صوت ___ عذب.', ['المؤذن', 'المأذن', 'المئذن'], 'الهمزة مفتوحة وقبلها حرف مضموم (الميم).'],
+  ['a6_g_question', 'طرح التلميذ ___ على معلمه.', ['سؤالًا', 'سأالًا', 'سئالًا'], 'الهمزة مفتوحة وقبلها حرف مضموم (السين).'],
+  ['a6_g_optimist', 'ما أجمل ___!', ['التفاؤل', 'التفاأل', 'التفائل'], 'الهمزة مضمومة وقبلها حرف ساكن (الألف).']];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Future Lab! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك في مختبر المستقبل! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ في مختبر المستقبل! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Look for the damma: on the hamza or on the letter before it.', P('ابحث عن الضمة: على الهمزة أو على الحرف الذي قبلها.', 'ابحثي عن الضمة: على الهمزة أو على الحرف الذي قبلها.')),
+      ok: T('Right!', `صح! ${why} فتُكتب على الواو.`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · from imagination to reality */
+  set('a6_old_plane');
+  g.say(T('Mission 1: flying once looked impossible. How did the inventions we use today begin?', 'المهمة ١: كان الطيران يبدو مستحيلًا. كيف بدأت المخترعات التي نراها اليوم؟'), 'point');
+  await g.choice({ options: ['بأفكار خيالية في الماضي', 'بالصدفة وحدها', 'بلا تفكير'], correct: 'بأفكار خيالية في الماضي', hint: T('Every invention starts with…', 'كل اختراع يبدأ بـ...'),
+    ok: T('Right.', 'صح! الخيال يبدأ الفكرة والعلم يحققها.') });
+  set('a6_dream_draw');
+  g.say(T('Is science alone enough to invent new things?', 'هل يكفي العلم وحده لاختراع أشياء جديدة؟'), 'think');
+  await g.choice({ options: ['لا، نحتاج إلى العلم والخيال معًا', 'نعم، العلم وحده يكفي', 'لا نحتاج إلى أي شيء'], correct: 'لا، نحتاج إلى العلم والخيال معًا', hint: T('Look at the boy dreaming.', P('انظر إلى الولد وهو يتخيل.', 'انظري إلى الولد وهو يتخيل.')),
+    ok: T('Right.', 'برافو! العلم والخيال والمستقبل.') });
+
+  /* Mission 2 · who is behind the camera? */
+  set('a6_dark_room');
+  g.say(T('Mission 2: light enters a dark room through a tiny hole. What does it show on the wall?', 'المهمة ٢: دخل الضوء من فتحة صغيرة في غرفة مظلمة. ماذا يعرض على الحائط؟'), 'point');
+  await g.choice({ options: ['صورة مقلوبة لما خارج الغرفة', 'لا شيء', 'نارًا'], correct: 'صورة مقلوبة لما خارج الغرفة', hint: T('Remember Ibn al-Haytham\'s discovery.', 'تذكّر ما اكتشفه الحسن بن الهيثم.'),
+    ok: T('Right.', 'صح! هذا ما اكتشفه الحسن بن الهيثم.') });
+  set('a6_dark_room');
+  g.say(T('This discovery was the basis of which part of modern cameras?', 'كان هذا الاكتشاف أساس صناعة ماذا في الكاميرات الحديثة؟'), 'think');
+  await g.choice({ options: ['العدسات', 'البطاريات', 'الأزرار'], correct: 'العدسات', hint: T('The glass in front of the camera.', 'الزجاج في مقدمة الكاميرا.'),
+    ok: T('Right.', 'برافو! بدأت الفكرة منذ أكثر من ألف عام.') });
+  set('a6_old_books');
+  g.say(T('Ibn al-Haytham wrote a famous book. What was its name?', 'ألّف الحسن بن الهيثم كتابًا شهيرًا. ما اسمه؟'), 'think');
+  await g.choice({ options: ['كتاب المناظر', 'كتاب العدسات', 'كتاب السينما'], correct: 'كتاب المناظر', hint: T('It is about how we see things.', 'تناول فيه كيفية رؤية الأشياء.'),
+    ok: T('Right.', 'صح! ظل يُدرّس في أوروبا لعدة قرون.') });
+  set('a6_wings');
+  g.say(T('«كان ابنُ الهيثم عالمًا متميزًا». What is the predicate of كان?', `«كان ابنُ الهيثم ${kw('عالمًا')} متميزًا». ما إعراب (عالمًا)؟`), 'think');
+  await g.choice({ options: ['خبر كان منصوب', 'اسم كان مرفوع', 'مفعول به'], correct: 'خبر كان منصوب', hint: T('كان raises the subject and…', 'كان ترفع الاسم و...'),
+    ok: T('Right.', 'برافو! وهو خبر مفرد.') });
+
+  /* Mission 3 · a journey to the future */
+  set('a6_moon_house');
+  g.say(T('Mission 3: in the writer\'s dream, why did people move to live on the moon?', 'المهمة ٣: في خيال الكاتبة، لماذا انتقل الناس إلى السكن على القمر؟'), 'point');
+  await g.choice({ options: ['بعد أن ازدحمت كثير من مدن العالم', 'لأن الأرض اختفت', 'لأن القمر أدفأ'], correct: 'بعد أن ازدحمت كثير من مدن العالم', hint: T('A problem on Earth.', 'مشكلة في المدن.'),
+    ok: T('Right.', 'صح! وصار الوصول إلى القمر يسيرًا.') });
+  set('a6_clean_air');
+  g.say(T('How do these future cars help the environment?', 'كيف تحافظ سيارات المستقبل على البيئة؟'), 'think');
+  await g.choice({ options: ['تعمل بالطاقة الشمسية النظيفة', 'تعمل بالفحم', 'تُخرج دخانًا كثيرًا'], correct: 'تعمل بالطاقة الشمسية النظيفة', hint: T('Energy that does not pollute.', 'طاقة لا تلوث البيئة.'),
+    ok: T('Right.', 'برافو! طاقة متجددة لا تلوث البيئة.') });
+  set('a6_vr');
+  g.say(T('«إنّ التقدّمَ العلميَّ أساسُ تطور المجتمعات». What is «التقدم»?', `«إنّ ${kw('التقدّمَ')} العلميَّ أساسُ تطور المجتمعات». ما إعراب (التقدم)؟`), 'think');
+  await g.choice({ options: ['اسم إن منصوب', 'خبر إن مرفوع', 'مبتدأ مرفوع'], correct: 'اسم إن منصوب', hint: T('إنّ makes its noun…', 'إنّ تنصب الاسم وترفع الخبر.'),
+    ok: T('Right.', 'صح! و(أساس) خبر إن مرفوع.') });
+  set('a6_phone_kid');
+  g.say(T('Why should we use smartphones in moderation?', 'لماذا يجب أن نستخدم الهاتف الذكي باعتدال؟'), 'think');
+  await g.choice({ options: ['لأن الإسراف في استخدامه يؤدي إلى أضرار عديدة', 'لأنه بلا فائدة', 'لأنه غالي الثمن'], correct: 'لأن الإسراف في استخدامه يؤدي إلى أضرار عديدة', hint: T('Too much of anything…', 'الإسراف يضر دائمًا.'),
+    ok: T('Right.', 'برافو! نستخدمه بحكمة.') });
+
+  /* Mission 4 · the happiness of nations (Maarouf Al-Rusafi) */
+  set('a6_school_build');
+  g.say(T('Mission 4: for Al-Rusafi, what is the foundation of a country\'s building?', 'المهمة ٤: عند الشاعر معروف الرصافي، ما أساس عمران البلاد؟'), 'point');
+  await g.choice({ options: ['التعاون', 'المال وحده', 'الحروب'], correct: 'التعاون', hint: T('He repeated the word twice.', 'كرّر الشاعر الكلمة مرتين.'),
+    ok: T('Right.', 'صح! والتعاون لا يتحقق إلا بنشر العلم.') });
+  set('a6_factory');
+  g.say(T('The poet praised what the Arabs built in the أقطار of the land. What does أقطار mean?', 'افتخر الشاعر بما بناه العرب في أقطار البلاد. ما معنى (أقطار)؟'), 'think');
+  await g.choice({ options: ['جهات', 'قطارات', 'قطرات'], correct: 'جهات', hint: T('Its singular is قُطر.', 'مفردها قُطر.'),
+    ok: T('Right.', 'برافو! بنوا المدارس والمصانع في كل الجهات.') });
+  set('a6_mother_hug');
+  g.say(T('«الوطن كالأم لنا في حنانها». What is this?', 'نقول: (الوطن كالأم لنا في حنانها). ماذا نسمي هذا الأسلوب؟'), 'think');
+  await g.choice({ options: ['تشبيه', 'ترادف', 'تكرار'], correct: 'تشبيه', hint: T('Two things share one quality.', 'شيئان يشتركان في صفة.'),
+    ok: T('Right.', 'صح! الصفة المشتركة: الحنان.') });
+
+  /* Mission 5 · the courage to refuse */
+  set('a6_salim_gate');
+  g.say(T('Mission 5: some pupils asked Salim to leave through the back gate without the teacher knowing. What did he say?', 'المهمة ٥: طلب بعض التلاميذ من سليم أن يخرج معهم من الباب الخلفي دون علم المعلم. ماذا قال؟'), 'point');
+  await g.choice({ options: ['لن أفعل ذلك، فهذا غير صحيح', 'هيا بنا بسرعة', 'سأخرج معكم مرة واحدة'], correct: 'لن أفعل ذلك، فهذا غير صحيح', hint: T('He chose what is right.', 'اختار الصواب بثبات.'),
+    ok: T('Right.', 'صح! وخرج من الباب المخصص.') });
+  set('a6_salim_praise');
+  g.say(T('What did the teacher tell the pupils?', 'ماذا قال المعلم للتلاميذ في اليوم التالي؟'), 'think');
+  await g.choice({ options: ['الالتزام بالقواعد دليل قوة', 'الباب الخلفي أسرع', 'لا تهتموا بالقواعد'], correct: 'الالتزام بالقواعد دليل قوة', hint: T('He praised Salim.', 'أشاد برفض سليم.'),
+    ok: T('Right.', 'برافو! الشجاعة في قول «لا» للخطأ.') });
+}
+/* each sentence has its picture; the highlighted noun (written without its last vowel) is asked: مرفوع (r) after كان and its sisters, منصوب (n) after إنّ and its sisters */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`كان ${C('الجو')} باردًا.`, 'r', 1], [`إنّ ${C('السماء')} صافيةٌ.`, 'n', 2], [`أصبح ${C('الطالب')} نشيطًا.`, 'r', 3], [`لعلّ ${C('الرحلة')} غدًا.`, 'n', 4],
+  [`ظلّ ${C('المطر')} يسقط.`, 'r', 5], [`كأنّ ${C('القمر')} مصباحٌ.`, 'n', 6], [`صار ${C('الجو')} حارًّا.`, 'r', 7], [`ليت ${C('الربيع')} يدوم.`, 'n', 8],
+  [`بات ${C('الحارس')} يقظًا.`, 'r', 9], [`إنّ ${C('النظافة')} من الإيمان.`, 'n', 10], [`أمسى ${C('الطفل')} نائمًا.`, 'r', 11], [`الامتحان صعب لكنّ ${C('المجتهد')} ناجحٌ.`, 'n', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a6_k_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a6_robot_help');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'r' ? T('After كان and its sisters the noun is marfu\'.', 'جاء بعد فعل ناسخ (كان وأخواتها)، فهو اسمه مرفوع.') : T('After إنّ and its sisters the noun is mansub.', 'جاء بعد حرف ناسخ (إنّ وأخواتها)، فهو اسمه منصوب.') })), rounds: 10,
+    buttons: [{ label: T('مرفوع', 'مرفوع'), value: 'r', c: 0 }, { label: T('منصوب', 'منصوب'), value: 'n', c: 2 }],
+    ask: T('The highlighted noun is…', 'الاسم المظلل بالأصفر:'),
+    intro: T('Speed Round! The highlighted noun comes after كان or إنّ (or a sister). Is it marfu\' or mansub?', P('جولة السرعة! الاسم المظلل جاء بعد كان أو إنّ أو إحدى أخواتهما، وكُتب بلا ضبط في آخره. هل هو مرفوع أم منصوب؟ تذكّر: كان ترفع الاسم، وإنّ تنصبه. اختر بسرعة!', 'جولة السرعة! الاسم المظلل جاء بعد كان أو إنّ أو إحدى أخواتهما، وكُتب بلا ضبط في آخره. هل هو مرفوع أم منصوب؟ تذكّري: كان ترفع الاسم، وإنّ تنصبه. اختاري بسرعة!')),
+    think: T('كان or إنّ?', 'فعل ناسخ أم حرف ناسخ؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Future Lab: the hamza on the waw, imagination and science, the dark room of Ibn al-Haytham, a journey to the future, Al-Rusafi's poem, Salim's courage, and كان and إنّ with their sisters.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل مختبر المستقبل: الهمزة على الواو، والخيال والعلم، وغرفة ابن الهيثم المظلمة، ورحلة إلى المستقبل، وقصيدة الرصافي، وشجاعة سليم، وكان وإنّ وأخواتهما.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي مختبر المستقبل: الهمزة على الواو، والخيال والعلم، وغرفة ابن الهيثم المظلمة، ورحلة إلى المستقبل، وقصيدة الرصافي، وشجاعة سليم، وكان وإنّ وأخواتهما.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know when the hamza sits on the waw, how imagination and science build the future, Ibn al-Haytham\'s discovery, Al-Rusafi\'s poem, the courage to say no, and how كان and إنّ change the nominal sentence. Next, try the questions of this unit.',
+      P('أصبحت تعرف متى تُكتب الهمزة على الواو، وكيف يصنع الخيال والعلم المستقبل، واكتشاف ابن الهيثم، وقصيدة الرصافي، وشجاعة قول «لا»، وكيف تغيّر كان وإنّ الجملة الاسمية. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين متى تُكتب الهمزة على الواو، وكيف يصنع الخيال والعلم المستقبل، واكتشاف ابن الهيثم، وقصيدة الرصافي، وشجاعة قول «لا»، وكيف تغيّر كان وإنّ الجملة الاسمية. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
