@@ -1,0 +1,424 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "s6c_fields",
+   "seed": 1500,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. wide green farm fields and orchards beside a river and irrigation canals, fertile dark soil, palm trees, Egyptian countryside."
+  },
+  {
+   "file": "s6c_wheat",
+   "seed": 1501,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a golden wheat field with ripe ears of wheat under a blue sky."
+  },
+  {
+   "file": "s6c_sugarcane",
+   "seed": 1502,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a tall green sugar cane field with thick jointed stalks, Upper Egypt, palm trees far away."
+  },
+  {
+   "file": "s6c_cotton",
+   "seed": 1503,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a cotton field with fluffy white cotton bolls on green plants."
+  },
+  {
+   "file": "s6c_drip",
+   "seed": 1504,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. rows of young green plants in sandy desert soil watered by thin black drip irrigation pipes, and a sprinkler spraying water."
+  },
+  {
+   "file": "s6c_desal",
+   "seed": 1505,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a modern seawater desalination plant beside a blue sea with large pipes and white tanks."
+  },
+  {
+   "file": "s6c_dam",
+   "seed": 1506,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a big concrete dam across a wide river with water flowing out, a lake behind it, desert hills."
+  },
+  {
+   "file": "s6c_newdelta",
+   "seed": 1507,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a red tractor ploughing a very large new green farm field in the desert, straight rows of crops, solar panels at the edge."
+  },
+  {
+   "file": "s6c_toshka",
+   "seed": 1508,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a large date palm farm in the desert beside a blue lake, circular green fields seen behind."
+  },
+  {
+   "file": "s6c_farmer",
+   "seed": 1509,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: an Egyptian farmer (a grown-up man about forty with a moustache, simple galabeya) working with a hoe in a green field, seen from the side."
+  },
+  {
+   "file": "s6c_veg_market",
+   "seed": 1510,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an open market stall full of fresh vegetables, fruits, crates of tomatoes, oranges and dates."
+  },
+  {
+   "file": "s6c_truck",
+   "seed": 1511,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a truck loaded with crates of fruits and vegetables driving on a road between green farms."
+  },
+  {
+   "file": "s6c_seed_lab",
+   "seed": 1512,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a plant laboratory with small seedlings in trays, a microscope and test tubes on a white table."
+  },
+  {
+   "file": "s6c_sprawl",
+   "seed": 1513,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. new concrete buildings being built over green farmland, a crane, half the field already covered by houses."
+  },
+  {
+   "file": "s6c_dry",
+   "seed": 1514,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. dry cracked earth of a field with a few dead dry plants under a hot sun, no water."
+  },
+  {
+   "file": "s6c_steppe",
+   "seed": 1515,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a wide plain of short green grass with a flock of sheep and goats grazing, low hills, mild weather."
+  },
+  {
+   "file": "s6c_savanna",
+   "seed": 1516,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a hot savanna with tall yellow-green grass and a few acacia trees, a herd of cows grazing."
+  },
+  {
+   "file": "s6c_camels",
+   "seed": 1517,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a group of camels standing on dry sandy desert land with sparse thorny bushes."
+  },
+  {
+   "file": "s6c_buffalo",
+   "seed": 1518,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. two dark water buffaloes standing in green grass beside a river with reeds and palm trees, wet green land."
+  },
+  {
+   "file": "s6c_dairy",
+   "seed": 1519,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. bottles and jugs of milk, a block of white cheese, yogurt cups and butter on a wooden table."
+  },
+  {
+   "file": "s6c_poultry",
+   "seed": 1520,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. inside a modern clean poultry farm building with many white chickens, feeders and lights."
+  },
+  {
+   "file": "s6c_fishfarm",
+   "seed": 1521,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. rectangular fish farm ponds full of water separated by earth paths, with fish jumping, flat green land, a lake behind."
+  },
+  {
+   "file": "s6c_fishboat",
+   "seed": 1522,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. wooden fishing boats with nets on a blue ocean beside a long sandy coast."
+  },
+  {
+   "file": "s6c_fish_net",
+   "seed": 1523,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a net full of fresh silver fish on the deck of a boat."
+  },
+  {
+   "file": "s6c_overgraze",
+   "seed": 1524,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. bare ground with almost no grass left, a few hungry goats searching, dusty land."
+  },
+  {
+   "file": "s6c_vet",
+   "seed": 1525,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: a grown-up veterinarian woman in a white coat with a stethoscope examining a cow in a clean barn."
+  },
+  {
+   "file": "s6c_feed",
+   "seed": 1526,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. stacked sacks of animal feed and a pile of hay in a farm store."
+  },
+  {
+   "file": "s6c_pollution",
+   "seed": 1527,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a dirty polluted sea shore with plastic bottles, bags and oily water, dead fish."
+  },
+  {
+   "file": "s6c_steel",
+   "seed": 1528,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a big steel bridge over a river and a long train crossing it."
+  },
+  {
+   "file": "s6c_copper",
+   "seed": 1529,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. rolls of shiny copper electric wire and cables."
+  },
+  {
+   "file": "s6c_gold",
+   "seed": 1530,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. gold rings, bracelets and necklaces on a dark velvet tray."
+  },
+  {
+   "file": "s6c_paint",
+   "seed": 1531,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. open cans of colourful paint with brushes and a sheet of grey steel beside them."
+  },
+  {
+   "file": "s6c_fertilizer",
+   "seed": 1532,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. white sacks of fertilizer and a pile of grey phosphate rock beside a green field."
+  },
+  {
+   "file": "s6c_sulfur",
+   "seed": 1533,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. bright yellow sulfur rocks on a table beside medicine bottles and pills."
+  },
+  {
+   "file": "s6c_oil",
+   "seed": 1534,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. oil pump jacks and oil storage tanks in a sandy desert."
+  },
+  {
+   "file": "s6c_gas",
+   "seed": 1535,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a gas stove with a blue flame and a pot on it, a gas pipe behind."
+  },
+  {
+   "file": "s6c_gas_rig",
+   "seed": 1536,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an offshore natural gas platform standing in a blue sea."
+  },
+  {
+   "file": "s6c_coal",
+   "seed": 1537,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a pile of black coal next to a factory with smoke coming out of tall chimneys, grey dirty sky."
+  },
+  {
+   "file": "s6c_solar",
+   "seed": 1538,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. rows of blue solar panels in a sunny desert, bright sun."
+  },
+  {
+   "file": "s6c_wind",
+   "seed": 1539,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a line of tall white wind turbines in a desert near brown mountains, blue sky."
+  },
+  {
+   "file": "s6c_hydro",
+   "seed": 1540,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. water rushing out of the gates of a big dam power station on a river."
+  },
+  {
+   "file": "s6c_pyramids",
+   "seed": 1541,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. the pyramids of Giza and the Sphinx in the desert under a blue sky."
+  },
+  {
+   "file": "s6c_luxor",
+   "seed": 1542,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. the ancient Luxor temple with tall columns and a stone obelisk, sunset."
+  },
+  {
+   "file": "s6c_spring",
+   "seed": 1543,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a round natural mineral water spring pool surrounded by palm trees in the Sinai desert."
+  },
+  {
+   "file": "s6c_reef",
+   "seed": 1544,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a colourful coral reef under clear blue sea water with many fish."
+  },
+  {
+   "file": "s6c_beach",
+   "seed": 1545,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a sunny Red Sea beach resort with umbrellas, palm trees, clear turquoise water and mountains behind."
+  },
+  {
+   "file": "s6c_souk",
+   "seed": 1546,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a narrow old Moroccan souk street with colourful lanterns, carpets, leather bags and pottery."
+  },
+  {
+   "file": "s6c_mall",
+   "seed": 1547,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a big modern shopping mall inside, several floors, shop windows and bright lights."
+  },
+  {
+   "file": "s6c_cedar",
+   "seed": 1548,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a forest of large cedar trees on a mountain with snow on the peaks."
+  },
+  {
+   "file": "s6c_conference",
+   "seed": 1549,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a large empty modern conference hall with rows of chairs, a stage and a big screen with nothing on it."
+  },
+  {
+   "file": "s6c_stadium",
+   "seed": 1550,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a big modern football stadium seen from outside at sunset, green pitch visible."
+  },
+  {
+   "file": "s6c_hotel",
+   "seed": 1551,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a modern hotel building with a swimming pool and palm trees."
+  },
+  {
+   "file": "s6c_airport",
+   "seed": 1552,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a modern airport terminal with an airplane at the gate, sunny day."
+  },
+  {
+   "file": "s6c_museum",
+   "seed": 1553,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a huge modern museum hall with a giant ancient Egyptian king statue in the middle and a wide staircase with statues."
+  },
+  {
+   "file": "s6c_alamein",
+   "seed": 1554,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a new coastal city with tall modern towers by a white sand beach and turquoise Mediterranean sea."
+  },
+  {
+   "file": "s6c_parade",
+   "seed": 1555,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. golden decorated carriages in the shape of ancient Egyptian boats driving on a lit avenue at night, fireworks."
+  },
+  {
+   "file": "s6c_burj",
+   "seed": 1556,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a very tall needle-shaped skyscraper in a modern city and an artificial island shaped like a palm tree in the sea."
+  },
+  {
+   "file": "s6c_festival",
+   "seed": 1557,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a night festival with colourful lights, a ferris wheel, and fireworks over a city."
+  },
+  {
+   "file": "s6c_oldcity",
+   "seed": 1558,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an old walled Moroccan city with a medina gate decorated with tiles and a square minaret."
+  }
+ ]
+}
