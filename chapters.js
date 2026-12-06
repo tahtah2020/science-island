@@ -695,6 +695,16 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sg6u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sg6u2.svg', quizBg: 'studies/assets/bg_sg6u2.svg',
     lessonsAr: ['شبه الجزيرة العربية (قبل وبعد ظهور الإسلام)', 'الهجرة وعالمية الدعوة', 'إنجازات الخلفاء الراشدين (رضي الله عنهم)', 'الدولة الإسلامية (الأمويون – العباسيون)'] },
+  /* Social Studies Grade 6 · Unit 3 (6 Dec 2026, book pages 75-107): agriculture, animal and fish wealth, minerals and energy, tourism.
+     Generated pictures studies/assets/s6c_*.webp (a few s6b_* from unit 2). */
+  { id: 'sg6u3', subject: 'studies', grade: 'g6', n: 3, title: 'Our Arab Homeland and Economic Development', titleAr: 'وطننا العربي والتنمية الاقتصادية', icon: '🌾', tint: '#e2f4dc', ready: true,
+    lessons: ['Agriculture in Our Arab Homeland', 'Animal and Fish Wealth in Our Arab Homeland', 'Minerals and Energy Sources in Our Arab Homeland', 'Tourism in Our Arab Homeland'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sg6u3_ar.js', art: 'studies/sg6u3_art.js', questMax: 32,
+    game: { href: 'studies-economy.html', name: 'Treasures of the Arab Homeland', nameAr: 'كنوز الوطن العربي', icon: '🌾', hint: 'Visit the farms, pastures and fish farms, the mines and power stations, and the tourist places of the Arab homeland.', hintAr: 'زر مزارع الوطن العربي ومراعيه ومزارعه السمكية، ومناجمه ومحطات طاقته، وأماكنه السياحية.' },
+    map: { img: 'studies/assets/map_sg6u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sg6u3.svg', quizBg: 'studies/assets/bg_sg6u3.svg',
+    lessonsAr: ['النشاط الزراعي في وطننا العربي', 'الثروة الحيوانية والسمكية في وطننا العربي', 'المعادن ومصادر الطاقة في وطننا العربي', 'النشاط السياحي في وطننا العربي'] },
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).

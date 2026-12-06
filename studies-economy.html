@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Treasures of the Arab Homeland · Our Arab Homeland and Economic Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261206t122008">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>.veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Treasures of the Arab Homeland.</noscript>
+<script src="firebase-config.js?v=20261206t122008"></script>
+<script src="chapters.js?v=20261206t122008"></script>
+<script src="common.js?v=20261206t122008"></script>
+<script src="game_kit.js?v=20261206t122008"></script>
+<script>
+(() => {
+'use strict';
+/* Treasures of the Arab Homeland · the game of Unit 3, «وطننا العربي والتنمية الاقتصادية» (Social Studies, Grade 6). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): agriculture: soil, crops, irrigation, national projects (lesson 1, pages 76-81).
+   Stage 2 (Missions): 1 pastures and animals (lesson 2) · 2 poultry and fish (lesson 2) · 3 minerals (lesson 3) · 4 energy (lesson 3) · 5 tourism (lesson 4).
+   Stage 3 (Speed Round): renewable or non-renewable energy? (lesson 3).
+   Every T('English', 'عربي') has both languages; options and names stay Arabic, as in the Arabic school book.
+   EVERY question has a generated picture (studies/assets/s6c_*.webp, 6 Dec 2026), chosen so it never shows the answer. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const sc = { img: 's6c_fields' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e8f6e2"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'sg6u3', logo: '🌾', title: ['Treasures of the Arab Homeland', 'كنوز الوطن العربي'], sub: ['Unit 3 · Our Arab Homeland and Economic Development', 'الوحدة 3 · وطننا العربي والتنمية الاقتصادية'],
+  bg: 'studies/assets/bg_sg6u3.svg', bgc: '#e2f4dc', label: ['Treasures of the Arab Homeland', 'كنوز الوطن العربي'], render });
+const set = img => { sc.img = img; g.paint(); };
+/* one question: picture, words, options (right answer first), hint, praise */
+async function q(img, en, ar, options, hint, ok, pose) {
+  set(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* Warm Up: agriculture */
+async function stage1() {
+  await q('s6c_fields', 'Welcome, explorer! Fertile soil in Egypt and Sudan lies in the plains of which river?', P('أهلًا يا مستكشف! التربة الخصبة في مصر والسودان توجد في سهول أي نهر؟', 'أهلًا يا مستكشفة! التربة الخصبة في مصر والسودان توجد في سهول أي نهر؟'),
+    ['نهر النيل', 'نهرا دجلة والفرات', 'نهر الأردن'], ['The river of Egypt.', 'نهر يمر في مصر والسودان.'], ['Right.', 'صح! ودجلة والفرات في العراق.'], 'point');
+  await q('s6c_sugarcane', 'Sugar cane is grown in many areas of…', 'يُزرع قصب السكر في مناطق متعددة من:',
+    ['صعيد مصر', 'شمال سيناء', 'الساحل الشمالي'], ['South of Egypt.', 'جنوب مصر.'], ['Right.', 'برافو! ويُستخدم في صناعة السكر.']);
+  await q('s6c_cotton', 'Egypt leads in producing cotton of…', 'تتصدر مصر إنتاج القطن:',
+    ['طويل التيلة', 'قصير التيلة', 'الملوّن'], ['One of the best kinds.', 'من أجود الأنواع.'], ['Right.', 'صح! ويُستخدم في الملابس والمنسوجات الفاخرة.']);
+  await q('s6c_drip', 'Why do Arab countries use drip and sprinkler irrigation?', 'لماذا تستخدم الدول العربية الري بالرش والتنقيط؟',
+    ['لتوفير المياه بسبب ندرتها', 'لزيادة استهلاك المياه', 'لأنها تلوث التربة'], ['Fresh water is scarce.', 'المياه العذبة نادرة.'], ['Right.', 'برافو! من جهود حل مشكلات الزراعة.']);
+  await q('s6c_toshka', 'The Toshka project depends on water from…', 'يعتمد مشروع توشكى بجنوب الوادي على مياه:',
+    ['نهر النيل', 'الأمطار', 'البحر الأحمر'], ['Lake Nasser is on it.', 'بحيرة ناصر عليه.'], ['Right.', 'صح! ويزرع القمح والفواكه والنخيل.']);
+}
+
+async function stage2() {
+  /* Mission 1 · pastures and animals */
+  await q('s6c_savanna', 'Mission 1: hot pastures with tall grass (savanna) are found in…', 'المهمة ١: المراعي الحارة (السافانا) ذات الحشائش الطويلة توجد في:',
+    ['السودان', 'المغرب', 'لبنان'], ['South of Egypt.', 'جنوب مصر.'], ['Right.', 'صح! وتُربى عليها الأبقار والأغنام.'], 'point');
+  await q('s6c_camels', 'Which country is first in raising camels?', 'ما أولى الدول العربية في تربية الإبل؟',
+    ['الصومال', 'مصر', 'لبنان'], ['Its lands are dry.', 'أراضيها جافة.'], ['Right.', 'برافو! بسبب طبيعة أراضيها الجافة.']);
+  await q('s6c_buffalo', 'Which country is first in raising buffaloes?', 'ما الدولة التي تحتل المركز الأول عربيًّا في تربية الجاموس؟',
+    ['مصر', 'الصومال', 'السعودية'], ['The banks of the Nile.', 'ضفاف نهر النيل.'], ['Right.', 'صح! بفضل البيئة الزراعية الخصبة.']);
+  await q('s6c_overgraze', 'Too much grazing leads to…', 'الإفراط في الرعي يؤدي إلى:',
+    ['الإضرار بالمراعي الطبيعية', 'زيادة المراعي', 'تحسين الأعلاف'], ['The grass disappears.', 'تختفي الحشائش.'], ['Right.', 'برافو! لذلك تنظم الدول المراعي وتحميها.']);
+
+  /* Mission 2 · poultry and fish */
+  await q('s6c_poultry', 'Mission 2: which two countries produce the most poultry?', 'المهمة ٢: الدولتان العربيتان الكبريان في إنتاج الدواجن:',
+    ['مصر والسعودية', 'الصومال وجيبوتي', 'لبنان والأردن'], ['Plenty of feed and modern farms.', 'وفرة الأعلاف والمزارع الحديثة.'], ['Right.', 'صح! والدواجن تعوض نقص اللحوم الحمراء.'], 'point');
+  await q('s6c_fishfarm', 'Which Arab country produces the most fish from fish farms?', 'أكبر دول الوطن العربي في إنتاج الأسماك من المزارع السمكية:',
+    ['مصر', 'المغرب', 'السودان'], ['Nile Delta farms.', 'مزارع دلتا النيل وبركة غليون.'], ['Right.', 'برافو! مصر.']);
+  await q('s6c_fishboat', 'And which country is first in sea fisheries?', 'وأولى الدول العربية في المصايد البحرية:',
+    ['المغرب', 'مصر', 'الأردن'], ['Long coasts on the Atlantic and the Mediterranean.', 'سواحل طويلة على المحيط الأطلنطي والبحر المتوسط.'], ['Right.', 'صح! المغرب.']);
+  await q('s6c_pollution', 'Polluted water harms fish. What do Arab countries do?', 'التلوث يضر بالثروة السمكية. ماذا تفعل الدول العربية؟',
+    ['تسن القوانين للحد من التلوث', 'تزيد الصيد الجائر', 'تستخدم وسائل صيد بدائية'], ['Laws protect the sea.', 'القوانين تحمي البحار.'], ['Right.', 'برافو! وتمنع الصيد الجائر.']);
+
+  /* Mission 3 · minerals */
+  await q('s6c_steel', 'Mission 3: which metal is used for bridges, trains and cars?', 'المهمة ٣: أي معدن يُستخدم في بناء الكباري وصناعة القطارات والسيارات؟',
+    ['الحديد', 'الذهب', 'الكبريت'], ['Mauritania, Algeria and Egypt produce it.', 'تنتجه موريتانيا والجزائر ومصر.'], ['Right.', 'صح! الحديد.'], 'point');
+  await q('s6c_copper', 'Which countries are first in producing copper?', 'أولى الدول العربية إنتاجًا للنحاس:',
+    ['سلطنة عمان والمغرب', 'السودان ومصر', 'العراق والجزائر'], ['One in the east, one in the west.', 'دولة في الشرق ودولة في الغرب.'], ['Right.', 'برافو! ويُستخدم في الأسلاك الكهربائية.']);
+  await q('s6c_gold', 'Which countries are first in producing gold?', 'أولى الدول العربية إنتاجًا للذهب:',
+    ['السودان ومصر', 'قطر واليمن', 'تونس وسوريا'], ['The Nile valley.', 'دولتا وادي النيل.'], ['Right.', 'صح! ويُستخدم في الحلي والعملات وبعض الأدوية.']);
+  await q('s6c_fertilizer', 'This rock is used to make farm fertilizers. What is it?', 'صخر اقتصادي يُستخدم في صناعة الأسمدة الزراعية والطوب الحراري. ما هو؟',
+    ['الفوسفات', 'الكبريت', 'المنجنيز'], ['Morocco, Egypt and Jordan.', 'تنتجه المغرب ومصر والأردن.'], ['Right.', 'برافو! الفوسفات.']);
+  await q('s6c_sulfur', 'Sulfur is used for medicines. Which countries produce it?', 'يُستخدم الكبريت في صناعة الأدوية. أين يتركز إنتاجه؟',
+    ['العراق والجزائر', 'مصر والسودان', 'عمان والمغرب'], ['One in Asia, one in Africa.', 'دولة آسيوية ودولة إفريقية.'], ['Right.', 'صح! العراق والجزائر.']);
+
+  /* Mission 4 · energy */
+  await q('s6c_oil', 'Mission 4: which countries produce the most oil?', 'المهمة ٤: من أكثر دول الوطن العربي إنتاجًا للبترول:',
+    ['السعودية والعراق والكويت', 'لبنان والأردن', 'تونس والمغرب'], ['Around the Gulf.', 'حول الخليج العربي.'], ['Right.', 'صح! وهو سبب قوة اقتصادها.'], 'point');
+  await q('s6c_coal', 'Coal is used in factories to…', 'يُستخدم الفحم في المصانع لـ:',
+    ['صهر الحديد', 'تحلية المياه', 'صناعة السكر'], ['A very high heat.', 'حرارة عالية جدًا.'], ['Right.', 'برافو! لكنه أكثر مصادر الطاقة غير المتجددة تلويثًا.']);
+  await q('s6c_wind', 'Which countries produce the most wind energy?', 'أكثر الدول العربية إنتاجًا لطاقة الرياح:',
+    ['مصر والمغرب وتونس', 'قطر والكويت', 'السودان والصومال'], ['North Africa.', 'دول شمال إفريقيا.'], ['Right.', 'صح! من خلال التوربينات.']);
+  await q('s6c_hydro', 'Which countries rely most on water power?', 'أكثر دول الوطن العربي اعتمادًا على الطاقة المائية:',
+    ['مصر والسودان', 'قطر والإمارات', 'تونس والجزائر'], ['The Nile.', 'نهر النيل.'], ['Right.', 'برافو! كهرباء آمنة ونظيفة.']);
+
+  /* Mission 5 · tourism */
+  await q('s6c_pyramids', 'Mission 5: visiting the pyramids is which kind of tourism?', 'المهمة ٥: زيارة الأماكن الأثرية مثل الأهرامات سياحة:',
+    ['ثقافية', 'علاجية', 'رياضية'], ['Museums and monuments.', 'المتاحف والآثار.'], ['Right.', 'صح! سياحة ثقافية.'], 'point');
+  await q('s6c_spring', 'Springs of mineral water like Ayoun Musa are for which tourism?', 'عيون موسى ذات المياه المعدنية مثال للسياحة:',
+    ['العلاجية', 'الدينية', 'التسوق'], ['People go to get well.', 'يزورها الناس للعلاج.'], ['Right.', 'برافو! ومثلها عين ماعين في الأردن.']);
+  await q('s6c_cedar', 'The Al-Shouf Cedar reserve is in…', 'محمية أرز الشوف توجد في:',
+    ['لبنان', 'مصر', 'الأردن'], ['The cedar is on its flag.', 'شجرة الأرز على علمها.'], ['Right.', 'صح! وهذه سياحة بيئية.']);
+  await q('s6c_stadium', 'The World Cup was hosted by…', 'استضافت كأس العالم دولة:',
+    ['قطر', 'لبنان', 'تونس'], ['A Gulf country.', 'دولة خليجية.'], ['Right.', 'برافو! هذه سياحة رياضية.']);
+  await q('s6c_museum', 'Why did Egypt build the Grand Egyptian Museum?', 'لماذا أنشأت مصر المتحف المصري الكبير؟',
+    ['لجذب السياح وتعريفهم بحضارة مصر', 'لتخزين القمح', 'لصناعة السيارات'], ['Tourism.', 'من جهود تنشيط السياحة.'], ['Right.', 'صح! ومثله تطوير منطقة الأهرامات والعلمين الجديدة.']);
+}
+
+/* Speed Round: renewable or not? Each source has its picture. */
+const EN = [['البترول', 'n', 's6c_oil'], ['الطاقة الشمسية', 'r', 's6c_solar'], ['الفحم', 'n', 's6c_coal'], ['طاقة الرياح', 'r', 's6c_wind'],
+  ['الغاز الطبيعي', 'n', 's6c_gas_rig'], ['الطاقة المائية', 'r', 's6c_hydro'], ['الغاز في الطهي', 'n', 's6c_gas'], ['توليد الكهرباء من السدود', 'r', 's6c_dam']];
+const WHY = { r: T('Renewable: it does not run out.', 'متجددة: لا تنفد.'), n: T('Non-renewable: it runs out.', 'غير متجددة: تنفد مع الاستخدام.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('s6c_solar');
+  await g.speedRound({ items: EN.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Renewable', 'متجددة'), value: 'r', c: 0 }, { label: T('Non-renewable', 'غير متجددة'), value: 'n', c: 2 }],
+    ask: T('This energy source is…', 'مصدر الطاقة هذا:'),
+    intro: T('Speed Round! An energy source appears. Is it renewable or non-renewable?', P('جولة السرعة! هيظهر مصدر طاقة. هل هو متجدد أم غير متجدد؟ اختر بسرعة!', 'جولة السرعة! هيظهر مصدر طاقة. هل هو متجدد أم غير متجدد؟ اختاري بسرعة!')),
+    think: T('Can it run out?', 'هل يمكن أن ينفد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Discover the treasures of the Arab homeland: its farms, pastures and fish, its minerals and energy, and its tourist places.`,
+    P(`أهلًا يا <b>${g.name()}</b>! اكتشف كنوز الوطن العربي: مزارعه ومراعيه وأسماكه، ومعادنه ومصادر طاقته، وأماكنه السياحية.`,
+      `أهلًا يا <b>${g.name()}</b>! اكتشفي كنوز الوطن العربي: مزارعه ومراعيه وأسماكه، ومعادنه ومصادر طاقته، وأماكنه السياحية.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the farms and crops of the Arab homeland, its animals and fish, its minerals and energy sources, and its kinds of tourism. Next, try the questions of this unit.',
+      P('أصبحت تعرف الزراعة ومحاصيلها في الوطن العربي، وثروته الحيوانية والسمكية، ومعادنه ومصادر طاقته، وأنواع السياحة فيه. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الزراعة ومحاصيلها في الوطن العربي، وثروته الحيوانية والسمكية، ومعادنه ومصادر طاقته، وأنواع السياحة فيه. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
