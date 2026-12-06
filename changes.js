@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-06', title: 'قواعد اللعب منشورة',
+    items: [
+      { text: 'زر «📜 قواعد اللعب» في صفحة نجوم متفوّق يشرح النقاط والسباق ولوحة الشرف' },
+      { text: 'سطر «قواعد النقاط والسباق» في القائمة ☰', links: [{ label: 'قواعد اللعب', href: 'champions.html#rules' }] }
+    ] },
   { date: '2026-12-06', title: 'لوحة الشرف للطلاب النشطين',
     items: [
       { text: 'الطالب اللي ما لعبش ٣ أيام يختفي اسمه من القائمة ومن «في القمة»، ونقاطه محفوظة ويرجع أول ما يلعب', links: [{ label: 'نجوم متفوّق', href: 'champions.html' }] }

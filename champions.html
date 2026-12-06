@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261206t152511">
+<link rel="stylesheet" href="common.css?v=20261206t153107">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -143,6 +143,16 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
 .sheet .prev{--s:130px}
 .sheet .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .sheet .btn{font-size:16px;min-height:46px;padding:10px 16px}
+.rulesBtn{display:block;margin:-6px auto 14px;position:relative;z-index:2;font:900 15px "Cairo","Nunito",sans-serif;color:#1f3d57;background:#f2b134;border:0;border-radius:999px;padding:9px 20px;min-height:44px;box-shadow:0 4px 0 #b9851f;cursor:pointer}
+.rulesBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9851f}
+.rulesBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sheet.rules{max-width:520px;max-height:86vh;overflow:auto;text-align:start;align-items:stretch;gap:6px}
+.sheet.rules h3{text-align:center}
+.rules h4{margin:10px 0 2px;font-size:17px;font-weight:900;color:#1f3d57}
+.rules ul{margin:0;padding-inline-start:20px}
+.rules li{font-weight:700;color:var(--ink);font-size:14.5px;line-height:1.7}
+.rules .tip{margin-top:10px;background:#e7f6ef;border-radius:14px;padding:10px 12px;font-weight:900;color:#1f6b4a;font-size:15px;text-align:center}
+.rules .btn{align-self:center;margin-top:8px}
 .sheet .msg{font-weight:900;color:#1b6182;min-height:20px}
 .cel{text-align:center;color:#fff}
 .cel img{width:170px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
@@ -181,6 +191,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
       <svg id="reesho" viewBox="0 -110 376 630" role="img" aria-label="Reesho"><image href="assets/parrot_wave.png" width="376" height="520"/><g id="hat"></g></svg>
       <div><h2 data-ar="اطلع على المنصة!">Climb the podium!</h2><p id="lead"></p></div>
     </div>
+    <button class="rulesBtn" type="button" id="rulesBtn" data-ar="📜 قواعد اللعب">📜 How it works</button>
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-k="wgrade" aria-selected="true" data-ar="⭐ أسبوع صفّي">⭐ My grade</button>
       <button role="tab" data-k="week" aria-selected="false" data-ar="🌍 أسبوع الكل">🌍 Everyone</button>
@@ -233,14 +244,22 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   </div>
 </div>
 
+<div class="veil" id="rulesVeil" hidden>
+  <div class="sheet rules" role="dialog" aria-modal="true" aria-labelledby="rulesH">
+    <h3 id="rulesH" data-ar="📜 قواعد نجوم متفوّق">📜 Motafawek Stars rules</h3>
+    <div id="rulesBody"></div>
+    <button class="btn primary" type="button" id="rulesClose" data-ar="فهمت، يلّا نلعب!">Got it, let’s play!</button>
+  </div>
+</div>
+
 <div class="veil" id="celVeil" hidden>
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261206t152511"></script>
-<script src="chapters.js?v=20261206t152511"></script>
-<script src="wardrobe_items.js?v=20261206t152511"></script>
-<script src="common.js?v=20261206t152511"></script>
+<script src="firebase-config.js?v=20261206t153107"></script>
+<script src="chapters.js?v=20261206t153107"></script>
+<script src="wardrobe_items.js?v=20261206t153107"></script>
+<script src="common.js?v=20261206t153107"></script>
 <script>
 (async () => {
   'use strict';
@@ -498,6 +517,36 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
 
   document.querySelectorAll('#tabs button').forEach(b => { b.onclick = () => load(b.dataset.k); });
   LB.photoStatus().catch(() => {});
+  /* «قواعد اللعب» (owner, 6 Dec 2026: publish the rules clearly): built from the live values, opens with champions.html#rules */
+  function rulesHtml() {
+    const D = SI.RACE_DAY, A = LB.ACTIVE_DAYS, sec = (h, items) => `<h4>${h}</h4><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    return sec(T('⭐ How you earn points', '⭐ إزاي تجمع نقاط'), [
+        T('A right answer on the first try: easy 10, medium 15, hard 25. A Boss question gives 5 more.', SI.G('إجابة صح من أول مرة: السهلة 10، والمتوسطة 15، والصعبة 25. وسؤال التحدي (Boss) عليه 5 زيادة.', 'إجابة صح من أول مرة: السهلة 10، والمتوسطة 15، والصعبة 25. وسؤال التحدي (Boss) عليه 5 زيادة.')),
+        T('Right on the second try: 5 points.', 'صح في المحاولة التانية: 5 نقاط.'),
+        T('⚡ Speed questions: up to 10 extra points, the faster the more.', '⚡ أسئلة السرعة: لحد 10 نقاط زيادة، وكل ما تجاوب أسرع تاخد أكتر.'),
+        T('🔥 3 right in a row: 5 extra for each answer after that. 5 in a row: a mystery box 🎁.', '🔥 3 إجابات صح ورا بعض: 5 زيادة على كل إجابة بعدها. و5 ورا بعض: صندوق مفاجآت 🎁.'),
+        T('Games, adventures, Daily 5 and Review all give points.', 'الألعاب والمغامرات والأسئلة اليومية والمراجعة كلها بتدي نقاط.')])
+      + sec(T('🔁 Playing the same thing again', SI.G('🔁 لو كررت نفس النشاط', '🔁 لو كررتي نفس النشاط')), [
+        T('The same activity on the same day: full points the first time, half the second time, then a fifth.', 'نفس النشاط في نفس اليوم: المرة الأولى نقاط كاملة، والتانية نصها، وبعد كده الخُمس.'),
+        T('A new lesson or an adventure gives full points again.', SI.G('درس جديد أو مغامرة بيدّوك نقاط كاملة من تاني.', 'درس جديد أو مغامرة بيدّوكي نقاط كاملة من تاني.'))])
+      + sec(T('🏁 The weekly race', '🏁 سباق الأسبوع'), [
+        T('It starts from zero every Saturday.', 'بيبدأ من الصفر كل سبت.'),
+        T(`Up to ${D} points a day count in the race. Points above that still raise your level and the Hall of fame.`, SI.G(`بيتحسب فيه لحد ${D} نقطة في اليوم بس. النقاط الزيادة بتعلّي مستواك ولوحة الشرف.`, `بيتحسب فيه لحد ${D} نقطة في اليوم بس. النقاط الزيادة بتعلّي مستواكي ولوحة الشرف.`)),
+        T('«My grade»: students of your grade. «Everyone»: all grades.', SI.G('«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.', '«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.'))])
+      + sec(T('🏆 Hall of fame', '🏆 لوحة الشرف'), [
+        T('All your points since your first day. They are never deleted.', SI.G('كل نقاطك من أول يوم، وما بتتمسحش أبدًا.', 'كل نقاطك من أول يوم، وما بتتمسحش أبدًا.')),
+        T(`It lists students who played in the last ${A} days. Away for ${A} days? Your name leaves the list and comes back as soon as you play.`, SI.G(`بتعرض اللي لعبوا في آخر ${A} أيام. لو غبت ${A} أيام اسمك يختفي، ويرجع أول ما تلعب.`, `بتعرض اللي لعبوا في آخر ${A} أيام. لو غبتي ${A} أيام اسمك يختفي، ويرجع أول ما تلعبي.`))])
+      + sec(T('🎉 Team goal and photos', '🎉 هدف الفريق والصور'), [
+        T(`If all of us reach ${TEAM_GOAL} points in a week, Reesho wears his party hat.`, `لو جمعنا كلنا ${TEAM_GOAL} نقطة في الأسبوع، ريشو يلبس قبعة الحفلة.`),
+        T('Your photo shows on the list only after we approve it.', 'صورتك بتظهر في القائمة بعد ما نوافق عليها بس.')])
+      + `<p class="tip">${T('💡 The secret: a little every day beats one long day!', '💡 سر الفوز: شوية كل يوم أحسن من يوم واحد طويل!')}</p>`;
+  }
+  const openRules = () => { $('#rulesBody').innerHTML = rulesHtml(); $('#rulesVeil').hidden = false; const sh = $('#rulesVeil .sheet'); sh.scrollTop = 0; $('#rulesClose').focus({ preventScroll: true }); SI.ga && SI.ga('rules_open', { from: 'champions' }); };
+  $('#rulesBtn').onclick = openRules;
+  $('#rulesClose').onclick = () => { $('#rulesVeil').hidden = true; if (location.hash === '#rules') history.replaceState(null, '', location.pathname); };
+  $('#rulesVeil').onclick = e => { if (e.target.id === 'rulesVeil') $('#rulesVeil').hidden = true; };
+  if (location.hash === '#rules') openRules();
+  addEventListener('hashchange', () => { if (location.hash === '#rules') openRules(); });
   load('wgrade');
 })();
 </script>

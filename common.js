@@ -1728,7 +1728,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       ch ? ['map.html', '🗺️', T('This unit’s map', 'خريطة الوحدة'), `${chWord(ch)} ${ch.n || ''} · ${chTitle(ch)}`] : null,
       ['adventures.html', '🎮', T('Reesho’s adventures', 'مغامرات ريشو'), ''],
       ['aquarium.html', '🐠', T('Motafawek aquarium', 'حوض متفوّق'), fishLine()],
-      ['champions.html', '⭐', T('Motafawek Stars', 'نجوم متفوّق'), '']
+      ['champions.html', '⭐', T('Motafawek Stars', 'نجوم متفوّق'), ''],
+      ['champions.html#rules', '📜', T('How points and the race work', 'قواعد النقاط والسباق'), '']
     ].filter(Boolean);
     const btn = document.createElement('button');
     btn.id = 'si-nav'; btn.type = 'button'; btn.innerHTML = `☰ <span>${T('Menu', 'القائمة')}</span>`;
