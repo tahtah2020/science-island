@@ -1,0 +1,36 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4c_bag_open_r",
+   "seed": 1200,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a primary classroom with TWO GIRLS only, both in dresses with long hair: one girl with curly red hair opens her friend's school bag on the desk to look inside, while her friend (a girl with brown pigtails and pink ribbons) looks upset. No boys. The board behind them is completely EMPTY."
+  },
+  {
+   "file": "a4c_dinner_r",
+   "seed": 1201,
+   "n": 2,
+   "prompt": "New picture: an Egyptian family of four at a round dinner table in a warm kitchen: the FATHER is a big grown-up MAN with short black hair, a thick black moustache and a blue shirt, talking with his hand raised; the MOTHER is a woman with long black hair and no moustache, smiling; a 9-year-old boy with brown hair in a white t-shirt listens; his older sister about 14 with pink glasses sits beside him.",
+   "ref": null
+  },
+  {
+   "file": "a4c_s_two_cats_r",
+   "seed": 1202,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: exactly TWO separate cats, one orange and one grey, sleeping side by side on a cushion. Two cats, clearly separate."
+  },
+  {
+   "file": "a4c_s_two_birds_r",
+   "seed": 1203,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: exactly TWO small yellow birds singing side by side on one branch of a green tree. Only two birds and no people."
+  }
+ ]
+}
