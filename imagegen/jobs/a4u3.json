@@ -1,0 +1,229 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4c_lights_off",
+   "seed": 1100,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old Egyptian boy at the door of his bedroom pressing the light switch to turn off the lamp as he leaves the room, daylight from the window."
+  },
+  {
+   "file": "a4c_cloth_bag",
+   "seed": 1101,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian mother in a headscarf and her 9-year-old son carrying green cloth shopping bags full of vegetables at a market stall; no plastic bags."
+  },
+  {
+   "file": "a4c_team_clean",
+   "seed": 1102,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a team of five Egyptian school children with gloves cleaning a public garden together, putting litter into big bags and a green bin, trees and flowers."
+  },
+  {
+   "file": "a4c_tree_green",
+   "seed": 1103,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a huge old green tree with thick branches and fresh green leaves and an empty rope swing, in the middle of a garden at the edge of an Egyptian village with mud-brick houses and palm trees, clean blue sky."
+  },
+  {
+   "file": "a4c_tree_dry",
+   "seed": 1104,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: the same kind of huge old tree, now with yellow dry leaves falling in the wind, an empty rope swing, cracked dry ground with litter and plastic bags around it, at the edge of an Egyptian village with mud-brick houses and palm trees, grey dusty sky."
+  },
+  {
+   "file": "a4c_kids_tree",
+   "seed": 1105,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: two Egyptian children (a boy in blue overalls and a girl in pink overalls with a pink bow) caring for an old tree: the girl rakes dry leaves, the boy waters a small plant; a green recycling bin and a blank white sign board on a post with NO writing; an Egyptian village with mud-brick houses and palm trees."
+  },
+  {
+   "file": "a4c_campaign",
+   "seed": 1106,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian school children talking kindly to grown-up villagers (a man in a galabeya, a woman in a headscarf) in a village street, handing them small blank papers with no writing; an Egyptian village with mud-brick houses and palm trees."
+  },
+  {
+   "file": "a4c_farida",
+   "seed": 1107,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old Egyptian girl with a ponytail watering a big green tree in her school yard with a small watering can, smiling, early morning."
+  },
+  {
+   "file": "a4c_dinner",
+   "seed": 1108,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian family at the dinner table in a warm kitchen: the father (a grown-up man with a moustache and glasses) talks, the mother smiles, Zaid, a 9-year-old Egyptian boy with short brown hair in a white t-shirt listens, and his older sister (about 14, black hair, pink glasses) sits beside him."
+  },
+  {
+   "file": "a4c_zaid_research",
+   "seed": 1109,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Zaid, a 9-year-old Egyptian boy with short brown hair in a white t-shirt sitting at his desk at home reading several open books with interest; the pages show only grey lines."
+  },
+  {
+   "file": "a4c_plate",
+   "seed": 1110,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Zaid, a 9-year-old Egyptian boy with short brown hair in a white t-shirt at the table putting a small portion of rice and vegetables on his plate with a spoon."
+  },
+  {
+   "file": "a4c_samer",
+   "seed": 1111,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Egyptian pupils of the upper grades walking through the school corridor turning off lights in empty classrooms and closing a dripping tap."
+  },
+  {
+   "file": "a4c_neighbors",
+   "seed": 1112,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: grown-up Egyptian neighbours and a 10-year-old boy meeting in the entrance hall of an apartment building, talking and nodding together."
+  },
+  {
+   "file": "a4c_gardener",
+   "seed": 1113,
+   "n": 1,
+   "prompt": "New picture: a grown-up Egyptian gardener about forty with a moustache, in a galabeya, planting a red rose bush in a garden.",
+   "ref": null
+  },
+  {
+   "file": "a4c_orchard",
+   "seed": 1114,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a beautiful orchard with apple and orange trees full of fruit, green grass, flowers and a small river, birds flying, sunshine."
+  },
+  {
+   "file": "a4c_bird_sing",
+   "seed": 1115,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a small colourful bird singing happily on a branch full of blossoms, small musical notes in the air."
+  },
+  {
+   "file": "a4c_river_field",
+   "seed": 1116,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: a river flowing gently between green fields and fruit trees, watering the land, palm trees, Egyptian countryside."
+  },
+  {
+   "file": "a4c_mother_story",
+   "seed": 1117,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian mother in a headscarf sitting on a bench in a garden telling a story to three little girls who listen happily; fruit trees around them."
+  },
+  {
+   "file": "a4c_bag_open",
+   "seed": 1118,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a primary classroom: a girl with curly hair opens her classmate's school bag on the desk to look inside, while the classmate (a girl with a ponytail) looks upset. The board behind them is completely EMPTY."
+  },
+  {
+   "file": "a4c_open_bag",
+   "seed": 1119,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: an open school bag on a classroom desk with pencils and a notebook about to fall out."
+  },
+  {
+   "file": "a4c_carpenter_son",
+   "seed": 1120,
+   "n": 1,
+   "prompt": "New picture: a carpentry workshop: a grown-up Egyptian carpenter about fifty with a grey beard and an orange apron talks to his grown son (a young man about twenty in a red shirt) who stands with his hands in his pockets.",
+   "ref": null
+  },
+  {
+   "file": "a4c_farm_work",
+   "seed": 1121,
+   "n": 1,
+   "prompt": "New picture: a young Egyptian man about twenty in a red shirt working hard with a hoe in a green farm field under the sun.",
+   "ref": null
+  },
+  {
+   "file": "a4c_g_train",
+   "seed": 1122,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: an Egyptian passenger train on the railway near palm trees."
+  },
+  {
+   "file": "a4c_g_doctors",
+   "seed": 1123,
+   "n": 1,
+   "prompt": "New picture: a group of four grown-up Egyptian doctors (two men, two women in headscarves) in white coats with stethoscopes standing together in a hospital corridor.",
+   "ref": null
+  },
+  {
+   "file": "a4c_g_bird_far",
+   "seed": 1124,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: one bird flying far away high in the blue sky over fields."
+  },
+  {
+   "file": "a4c_s_two_boys_study",
+   "seed": 1125,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: exactly TWO 9-year-old Egyptian boys, no one else, studying hard at one desk with notebooks. Only two people."
+  },
+  {
+   "file": "a4c_s_teachers",
+   "seed": 1126,
+   "n": 1,
+   "prompt": "New picture: a group of FIVE grown-up Egyptian teachers (men and women in headscarves) standing together smiling in a school corridor with books.",
+   "ref": null
+  },
+  {
+   "file": "a4c_s_farmers",
+   "seed": 1127,
+   "n": 1,
+   "prompt": "New picture: a group of FIVE grown-up Egyptian farmers in galabeyas working together in a wheat field.",
+   "ref": null
+  },
+  {
+   "file": "a4c_s_two_trees",
+   "seed": 1128,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: exactly TWO fruit trees full of red apples standing side by side on green grass. Only two trees."
+  },
+  {
+   "file": "a4c_s_painters",
+   "seed": 1129,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a group of FIVE Egyptian children painting pictures at easels in an art room."
+  },
+  {
+   "file": "a4c_s_two_birds",
+   "seed": 1130,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: exactly TWO small birds singing side by side on one branch. Only two birds."
+  },
+  {
+   "file": "a4c_s_travellers",
+   "seed": 1131,
+   "n": 1,
+   "prompt": "New picture: a group of FIVE grown-up travellers with suitcases walking in a railway station.",
+   "ref": null
+  },
+  {
+   "file": "a4c_s_two_boys_clean",
+   "seed": 1132,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: exactly TWO 9-year-old Egyptian boys, no one else, sweeping and picking up litter in their street. Only two people."
+  },
+  {
+   "file": "a4c_s_carpenters",
+   "seed": 1133,
+   "n": 1,
+   "prompt": "New picture: a group of FIVE grown-up Egyptian carpenters with aprons working with wood in a workshop.",
+   "ref": null
+  },
+  {
+   "file": "a4c_s_two_cats",
+   "seed": 1134,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: no people: exactly TWO cats sleeping curled up side by side on a cushion. Only two cats."
+  }
+ ]
+}
