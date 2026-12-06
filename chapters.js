@@ -685,6 +685,16 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sg6u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sg6u1.svg', quizBg: 'studies/assets/bg_sg6u1.svg',
     lessonsAr: ['وطننا العربي (الموقع - الأهمية)', 'تضاريس وطننا العربي', 'وطننا العربي (المناخ - النبات الطبيعي)', 'التحديات البيئية في وطننا العربي'] },
+  /* Social Studies Grade 6 · Unit 2 (6 Dec 2026, book pages 41-73): Islamic history. Pictures are places and objects only (studies/assets/s6b_*.webp):
+     the Prophet ﷺ, the companions and the caliphs are never drawn. The November bank sg6b stays as it is (its test uses it). */
+  { id: 'sg6u2', subject: 'studies', grade: 'g6', n: 2, title: 'The Islamic State: From Its Beginning to a Worldwide Call', titleAr: 'الدولة الإسلامية من النشأة إلى العالمية', icon: '🕌', tint: '#f3e6cc', ready: true,
+    lessons: ['The Arabian Peninsula before and after Islam', 'The Hijra and the Worldwide Call', 'Achievements of the Rightly Guided Caliphs', 'The Islamic State: the Umayyads and the Abbasids'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sg6u2_ar.js', art: 'studies/sg6u2_art.js', questMax: 32,
+    game: { href: 'studies-islamic.html', name: 'Journey of the Islamic State', nameAr: 'رحلة الدولة الإسلامية', icon: '🕌', hint: 'Travel from the Arabian Peninsula before Islam, through the Hijra and the founding of the state in Madinah, to the Rightly Guided Caliphs, the Umayyads and the Abbasids.', hintAr: 'سافر من شبه الجزيرة العربية قبل الإسلام، مرورًا بالهجرة وبناء الدولة في المدينة، إلى الخلفاء الراشدين والأمويين والعباسيين.' },
+    map: { img: 'studies/assets/map_sg6u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sg6u2.svg', quizBg: 'studies/assets/bg_sg6u2.svg',
+    lessonsAr: ['شبه الجزيرة العربية (قبل وبعد ظهور الإسلام)', 'الهجرة وعالمية الدعوة', 'إنجازات الخلفاء الراشدين (رضي الله عنهم)', 'الدولة الإسلامية (الأمويون – العباسيون)'] },
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).

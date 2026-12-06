@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-06', title: 'الدولة الإسلامية من النشأة إلى العالمية',
+    items: [
+      { text: 'الصف السادس · الدراسات: الوحدة الثانية كاملة بأسئلتها ولعبة «رحلة الدولة الإسلامية»', links: [{ label: 'ادخل الوحدة', href: 'studies-islamic.html', ch: 'sg6u2' }] }
+    ] },
   { date: '2026-12-06', title: 'اللغة العربية للصف الرابع: الوحدة الثالثة «رسالة من أطفال مصر»',
     items: [
       { text: 'الوحدة الثالثة: ٣١ فكرة و٢١٤ صيغة بترتيب الكتاب، وتلميح لكل سؤال' },

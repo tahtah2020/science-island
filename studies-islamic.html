@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Journey of the Islamic State · The Islamic State: From Its Beginning to a Worldwide Call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261206t120427">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>.veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Journey of the Islamic State.</noscript>
+<script src="firebase-config.js?v=20261206t120427"></script>
+<script src="chapters.js?v=20261206t120427"></script>
+<script src="common.js?v=20261206t120427"></script>
+<script src="game_kit.js?v=20261206t120427"></script>
+<script>
+(() => {
+'use strict';
+/* Journey of the Islamic State · the game of Unit 2, «الدولة الإسلامية من النشأة إلى العالمية» (Social Studies, Grade 6). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): life in the Arabian Peninsula before Islam, picture by picture (lesson 1, pages 42-45).
+   Stage 2 (Missions): 1 Makkah and the call (lesson 1) · 2 the Hijra (lesson 2) · 3 building the state in Madinah (lesson 2) · 4 the battles and the worldwide call (lesson 2)
+   · 5 the Rightly Guided Caliphs (lesson 3) · 6 the Umayyads and the Abbasids (lesson 4).
+   Stage 3 (Speed Round): Umayyad or Abbasid? (lesson 4).
+   Every T('English', 'عربي') has both languages; options and names stay Arabic, as in the Arabic school book.
+   EVERY question has a generated picture (studies/assets/s6b_*.webp, 6 Dec 2026): places and objects only. The Prophet ﷺ, the companions and the caliphs are never drawn. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const sc = { img: 's6b_caravan' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#ecd9ab"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#f6e8c4" stroke="#dcc48e" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fbf1dc"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'sg6u2', logo: '🕌', title: ['Journey of the Islamic State', 'رحلة الدولة الإسلامية'], sub: ['Unit 2 · The Islamic State: From Its Beginning to a Worldwide Call', 'الوحدة 2 · الدولة الإسلامية من النشأة إلى العالمية'],
+  bg: 'studies/assets/bg_sg6u2.svg', bgc: '#f3e6cc', label: ['Journey of the Islamic State', 'رحلة الدولة الإسلامية'], render });
+const set = img => { sc.img = img; g.paint(); };
+/* one question: picture, words, options (right answer first), hint, praise */
+async function q(img, en, ar, options, hint, ok, pose) {
+  set(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* Warm Up: life before Islam. The picture shows the thing; the child names it. */
+async function stage1() {
+  await q('s6b_shepherd', 'Welcome, traveller! Herding was the most widespread craft. What did the Prophet ﷺ learn from herding?', 'أهلًا يا رحّالة! رعي الأغنام أكثر الحرف انتشارًا قبل الإسلام. ماذا اكتسب النبي ﷺ من حرفة الرعي؟',
+    ['الصبر والتواضع والرحمة والشجاعة', 'الغضب والتسرع', 'حب المال'], ['Good qualities.', 'صفات حسنة تحتاجها رعاية القطيع.'], ['Right.', 'صح! الصبر والتواضع والرحمة والشجاعة.'], 'point');
+  await q('s6b_blacksmith', 'Craftsmen made swords and spears. Which social class were the craftsmen in?', 'صنع الحرفيون السيوف والرماح. إلى أي طبقة كان ينتمي الحرفيون قبل الإسلام؟',
+    ['صغار التجار والحرفيين', 'الأغنياء وأصحاب الأراضي', 'الفقراء والعبيد'], ['The middle class.', 'الطبقة الوسطى بين الفقراء والأغنياء.'], ['Right.', 'برافو! طبقة صغار التجار والحرفيين.']);
+  await q('s6b_caravan', 'The winter journey went to…', 'رحلة الشتاء كانت تتجه إلى:',
+    ['اليمن', 'الشام', 'مصر'], ['South, where it is warm.', 'جنوبًا حيث الدفء.'], ['Right.', 'صح! ورحلة الصيف إلى الشام.']);
+  await q('s6b_market', 'In this market poets and speakers competed. Its name?', 'في هذا السوق كان يتنافس الشعراء والخطباء. ما اسمه؟',
+    ['سوق عكاظ', 'سوق الوراقين', 'سوق الحميدية'], ['A market before Islam.', 'سوق من أسواق العرب قبل الإسلام.'], ['Right.', 'برافو! ومعه سوق ذي المجاز.']);
+  await q('s6b_tents', 'What was the political system before Islam?', 'ما النظام السياسي الذي ساد قبل الإسلام؟',
+    ['النظام القبلي', 'النظام الملكي', 'نظام الدولة الواحدة'], ['Every tribe had its sheikh.', 'لكل قبيلة شيخ يحكمها.'], ['Right.', 'صح! وأشهر القبائل قريش.']);
+}
+
+async function stage2() {
+  /* Mission 1 · Makkah and the call */
+  await q('s6b_old_mecca', 'Mission 1: this city lies in a valley surrounded by high mountains. Which city?', 'المهمة ١: مدينة في وادٍ تحيط به الجبال العالية، وهي أشهر المدن التجارية. ما هي؟',
+    ['مكة', 'يثرب', 'الطائف'], ['The city of the Kaaba.', 'المدينة التي فيها الكعبة.'], ['Right.', 'صح! وفيها وُلد النبي ﷺ.'], 'point');
+  await q('s6b_elephant', 'In the Year of the Elephant, who tried to destroy the Kaaba?', 'في عام الفيل، عام مولد النبي ﷺ، من الذي حاول هدم الكعبة مستخدمًا الفيلة؟',
+    ['أبرهة الحبشي', 'النجاشي', 'مسيلمة الكذاب'], ['He came from Abyssinia (Al-Habasha).', 'جاء من الحبشة.'], ['Right.', 'برافو! وكان ذلك عام ' + L('570') + 'م.']);
+  await q('s6b_cave_hira', 'Where did the revelation first come down?', 'أين نزل الوحي على النبي ﷺ لأول مرة؟',
+    ['غار حراء', 'غار ثور', 'دار الندوة'], ['He used to worship there.', 'كان يتعبد فيه في رمضان.'], ['Right.', 'صح! نزل جبريل بالوحي في غار حراء.']);
+  await q('s6b_arqam_house', 'In the secret call, where did the Prophet ﷺ teach the Muslims?', 'في الدعوة السرية، أين كان النبي ﷺ يعلّم المسلمين؟',
+    ['دار الأرقم بن أبي الأرقم', 'سوق عكاظ', 'دار الندوة'], ['A house used as a school.', 'دار اتخذها مدرسة.'], ['Right.', 'برافو! استمرت الدعوة سرًا ثلاث سنوات.']);
+
+  /* Mission 2 · the Hijra */
+  await q('s6b_two_camels', 'Mission 2: the Hijra. Who prepared two camels and went with the Prophet ﷺ?', 'المهمة ٢: الهجرة. من جهّز ناقتين وصاحب النبي ﷺ؟',
+    ['أبو بكر الصديق', 'عمر بن الخطاب', 'علي بن أبي طالب'], ['The first caliph.', 'أول الخلفاء الراشدين.'], ['Right.', 'صح! وخرجا ليلًا في سرية تامة.'], 'point');
+  await q('s6b_cave_thawr', 'They hid in a cave for three days. Which cave?', 'اختبأ النبي ﷺ وصاحبه ثلاثة أيام في غار. ما اسمه؟',
+    ['غار ثور', 'غار حراء', 'دار الأرقم'], ['Not the cave of the revelation.', 'ليس غار الوحي.'], ['Right.', 'برافو! ثم سلكا طريقًا غير مألوف.']);
+
+  /* Mission 3 · building the state in Madinah */
+  await q('s6b_quba', 'Mission 3: building the mosque was the first act in Madinah. What was the first mosque in Islam?', 'المهمة ٣: بناء المسجد أول أعمال النبي ﷺ في المدينة. ما أول مسجد في الإسلام؟',
+    ['مسجد قباء', 'المسجد الأموي', 'مسجد قبة الصخرة'], ['The other two were built much later.', 'المسجدان الآخران بُنيا بعد ذلك بزمن طويل.'], ['Right.', 'صح! مسجد قباء، مركز للعبادة ومقر للحكم.'], 'point');
+  await q('s6b_scroll', 'The first political document in Islam is…', 'أول وثيقة سياسية في الإسلام:',
+    ['صحيفة المدينة', 'صلح الحديبية', 'ديوان الخاتم'], ['It set the rights of Muslims and non-Muslims.', 'حددت حقوق المسلمين وغير المسلمين.'], ['Right.', 'برافو! وأكدت على التعايش السلمي.']);
+
+  /* Mission 4 · the battles and the worldwide call */
+  await q('s6b_wells', 'Mission 4: which battle was named after a well?', 'المهمة ٤: أي غزوة سُميت باسم بئر؟',
+    ['بدر', 'أُحد', 'الخندق'], ['The first battle, in ' + L('2') + ' AH.', 'أولى الغزوات عام ' + L('2') + ' هـ.'], ['Right.', 'صح! وانتصر المسلمون رغم قلة عددهم.'], 'point');
+  await q('s6b_uhud', 'At Uhud the victory turned into defeat. Why?', 'في غزوة أُحد تحول النصر إلى هزيمة. لماذا؟',
+    ['خالف بعض الرماة أمر النبي ﷺ', 'هبت رياح شديدة', 'قل الماء'], ['They left their places for the spoils.', 'تركوا أماكنهم لجمع الغنائم.'], ['Right.', 'برافو! طاعة القائد سبب النصر.']);
+  await q('s6b_trench', 'Who suggested digging the trench?', 'من اقترح حفر الخندق حول المدينة؟',
+    ['سلمان الفارسي', 'الحُباب بن المنذر', 'خالد بن الوليد'], ['A companion from Persia.', 'صحابي من بلاد فارس.'], ['Right.', 'صح! وهبت رياح شديدة فانتصر المسلمون دون قتال.']);
+  await q('s6b_letters', 'After the Treaty of Hudaybiyah the Prophet ﷺ sent letters to…', 'بعد صلح الحديبية أرسل النبي ﷺ الرسائل إلى:',
+    ['ملوك العالم', 'شيوخ قريش فقط', 'أهل الطائف فقط'], ['The worldwide call began.', 'بدأت مرحلة عالمية الدعوة.'], ['Right.', 'برافو! يدعوهم إلى الإسلام.']);
+
+  /* Mission 5 · the Rightly Guided Caliphs */
+  await q('s6b_saqifa', 'Mission 5: where did the companions meet to choose Abu Bakr?', 'المهمة ٥: أين اجتمع الصحابة لاختيار أبي بكر خليفة؟',
+    ['سقيفة بني ساعدة', 'دار الندوة', 'دار الأرقم'], ['A roofed place in Madinah.', 'مكان مسقوف في المدينة.'], ['Right.', 'صح! وبايعوه أول خليفة للمسلمين.'], 'point');
+  await q('s6b_mushaf', 'Who copied the Quran into one Mushaf to unite its reading?', 'من الخليفة الذي نسخ القرآن في مصحف واحد لتوحيد قراءته؟',
+    ['عثمان بن عفان', 'أبو بكر الصديق', 'علي بن أبي طالب'], ['Abu Bakr collected it; another caliph copied it.', 'أبو بكر جمعه، وخليفة آخر نسخه.'], ['Right.', 'برافو! ووزعه على البلدان المفتوحة.']);
+  await q('s6b_diwan', 'Who set up the Diwans, such as Bayt al-Mal?', 'من الخليفة الذي أنشأ الدواوين مثل بيت المال وديوان الجند؟',
+    ['عمر بن الخطاب', 'عثمان بن عفان', 'أبو بكر الصديق'], ['Al-Faruq.', 'الفاروق.'], ['Right.', 'صح! لتنظيم شئون الدولة.']);
+  await q('s6b_crescent', 'Omar made the Hijri calendar start with…', 'جعل عمر بن الخطاب بداية التقويم الهجري:',
+    ['هجرة النبي ﷺ', 'ميلاد النبي ﷺ', 'فتح مكة'], ['Look at the calendar\'s name.', 'من اسم التقويم.'], ['Right.', 'برافو! التقويم الهجري.']);
+  await q('s6b_fustat', 'Which city did Omar found in Egypt?', 'ما المدينة التي أسسها عمر بن الخطاب في مصر؟',
+    ['الفسطاط', 'القاهرة', 'القيروان'], ['And Kufa in Iraq.', 'وأسس الكوفة في العراق.'], ['Right.', 'صح! بعد أن فتح عمرو بن العاص مصر.']);
+  await q('s6b_fleet', 'Who built the first Islamic fleet?', 'من أنشأ أول أسطول بحري إسلامي؟',
+    ['عثمان بن عفان', 'عمر بن الخطاب', 'علي بن أبي طالب'], ['To protect the coasts of Egypt and Al-Sham.', 'لحماية سواحل مصر والشام.'], ['Right.', 'برافو! الخليفة الثالث.']);
+  await q('s6b_city_night', 'Who organised the police to keep the peace?', 'من الخليفة الذي نظّم الشرطة لحفظ الأمن؟',
+    ['علي بن أبي طالب', 'أبو بكر الصديق', 'عمر بن الخطاب'], ['He moved the capital to Kufa.', 'نقل مقر الخلافة إلى الكوفة.'], ['Right.', 'صح! الخليفة الرابع.']);
+
+  /* Mission 6 · the Umayyads and the Abbasids */
+  await q('s6b_damascus', 'Mission 6: which city was the capital of the Umayyads?', 'المهمة ٦: ما عاصمة الدولة الأموية؟',
+    ['دمشق', 'بغداد', 'المدينة'], ['In Al-Sham.', 'في بلاد الشام.'], ['Right.', 'صح! اتخذها معاوية عاصمة.'], 'point');
+  await q('s6b_kairouan', 'Why did Muawiya build Kairouan?', 'لماذا أنشأ معاوية مدينة القيروان؟',
+    ['لنشر الإسلام في شمال إفريقيا', 'لتكون عاصمة الدولة', 'لصيد الأسماك'], ['It is in Tunisia today.', 'تقع اليوم في تونس.'], ['Right.', 'برافو! في شمال إفريقيا.']);
+  await q('s6b_coins', 'Who minted the first Islamic coin?', 'من سك أول عملة إسلامية؟',
+    ['عبد الملك بن مروان', 'معاوية بن أبي سفيان', 'هارون الرشيد'], ['He also built the Dome of the Rock.', 'وشيّد مسجد قبة الصخرة.'], ['Right.', 'صح! خليفة أموي.']);
+  await q('s6b_baghdad', 'Who built Baghdad?', 'من بنى مدينة بغداد وجعلها عاصمة الخلافة؟',
+    ['أبو جعفر المنصور', 'أبو العباس عبد الله', 'هارون الرشيد'], ['The real founder of the Abbasid state.', 'المؤسس الحقيقي للدولة العباسية.'], ['Right.', 'برافو! بغداد صارت مركزًا للعلم.']);
+  await q('s6b_library', 'Who founded the library «Bayt al-Hikma» in Baghdad?', 'من أسس مكتبة «بيت الحكمة» في بغداد؟',
+    ['هارون الرشيد', 'المأمون', 'المعتصم بالله'], ['The most famous Abbasid caliph.', 'أشهر خلفاء الدولة العباسية.'], ['Right.', 'صح! وأنشأ سوق الوراقين.']);
+  await q('s6b_observatory', 'Who built the first observatory in Baghdad?', 'من أنشأ أول مرصد فلكي في بغداد؟',
+    ['المأمون', 'هارون الرشيد', 'أبو جعفر المنصور'], ['He loved science and translation.', 'شجع الترجمة ودعم العلماء.'], ['Right.', 'برافو! المأمون بن هارون.']);
+}
+
+/* Speed Round: Umayyad or Abbasid? Each work has its picture. */
+const WK = [['دمشق عاصمة الدولة', 'u', 's6b_damascus'], ['بناء بغداد', 'a', 's6b_baghdad'], ['مدينة القيروان', 'u', 's6b_kairouan'], ['بيت الحكمة', 'a', 's6b_library'],
+  ['أول عملة إسلامية', 'u', 's6b_coins'], ['أول مرصد فلكي', 'a', 's6b_observatory'], ['مسجد قبة الصخرة', 'u', 's6b_dome_rock'], ['مدينة سامراء', 'a', 's6b_samarra'],
+  ['ديوان الخاتم', 'u', 's6b_seal'], ['سوق الوراقين', 'a', 's6b_book_market'], ['منارات طريق الحج بين مكة والكوفة', 'a', 's6b_hajj_road'], ['ترجمة الكتب من اليونانية والفارسية', 'a', 's6b_translate']];
+const WHY = { u: T('Umayyad.', 'من أعمال الدولة الأموية.'), a: T('Abbasid.', 'من أعمال الدولة العباسية.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('s6b_damascus');
+  await g.speedRound({ items: WK.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 10,
+    buttons: [{ label: T('Umayyad', 'الأموية'), value: 'u', c: 0 }, { label: T('Abbasid', 'العباسية'), value: 'a', c: 2 }],
+    ask: T('Which state?', 'من أعمال أي دولة؟'),
+    intro: T('Speed Round! A work appears. Which state did it: the Umayyads or the Abbasids?', P('جولة السرعة! هيظهر عمل من الأعمال. اختر الدولة التي قامت به: الأموية أم العباسية. بسرعة!', 'جولة السرعة! هيظهر عمل من الأعمال. اختاري الدولة التي قامت به: الأموية أم العباسية. بسرعة!')),
+    think: T('Damascus for the Umayyads, Baghdad for the Abbasids.', 'الأمويون في دمشق، والعباسيون في بغداد.') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Travel through the history of the Islamic state: life before Islam, the call, the Hijra, building the state in Madinah, the battles, the Rightly Guided Caliphs, the Umayyads and the Abbasids.`,
+    P(`أهلًا يا <b>${g.name()}</b>! سافر معي في تاريخ الدولة الإسلامية: الحياة قبل الإسلام، والدعوة، والهجرة، وبناء الدولة في المدينة، والغزوات، والخلفاء الراشدين، والأمويين والعباسيين.`,
+      `أهلًا يا <b>${g.name()}</b>! سافري معي في تاريخ الدولة الإسلامية: الحياة قبل الإسلام، والدعوة، والهجرة، وبناء الدولة في المدينة، والغزوات، والخلفاء الراشدين، والأمويين والعباسيين.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know life in the Arabian Peninsula before Islam, the stages of the call, the Hijra and the foundations of the state, the battles, the works of the Rightly Guided Caliphs, and the Umayyad and Abbasid states. Next, try the questions of this unit.',
+      P('أصبحت تعرف الحياة في شبه الجزيرة العربية قبل الإسلام، ومراحل الدعوة، والهجرة وأسس بناء الدولة، والغزوات، وأعمال الخلفاء الراشدين، والدولتين الأموية والعباسية. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الحياة في شبه الجزيرة العربية قبل الإسلام، ومراحل الدعوة، والهجرة وأسس بناء الدولة، والغزوات، وأعمال الخلفاء الراشدين، والدولتين الأموية والعباسية. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
