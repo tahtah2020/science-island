@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261206t153107">
+<link rel="stylesheet" href="common.css?v=20261206t155439">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -256,10 +256,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261206t153107"></script>
-<script src="chapters.js?v=20261206t153107"></script>
-<script src="wardrobe_items.js?v=20261206t153107"></script>
-<script src="common.js?v=20261206t153107"></script>
+<script src="firebase-config.js?v=20261206t155439"></script>
+<script src="chapters.js?v=20261206t155439"></script>
+<script src="wardrobe_items.js?v=20261206t155439"></script>
+<script src="common.js?v=20261206t155439"></script>
 <script>
 (async () => {
   'use strict';
@@ -267,7 +267,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   SI.applyTheme();
   const $ = s => document.querySelector(s), T = SI.T, G = SI.G, esc = SI.esc, LB = SI.LB;
   if (SI.isAr()) document.title = 'نجوم متفوّق · متفوّق';
-  const TEAM_GOAL = 5000;   // everybody's points this week together → Reesho wears the party hat
+  const TEAM_GOAL = 50000;   // owner, 6 Dec 2026 (was 5000, too easy): everybody's points this week together → Reesho wears the party hat
 
   /* twinkling sky */
   const sky = $('#sky'); for (let i = 0; i < 70; i++) { const s = document.createElement('i'); if (i % 9 === 0) s.className = 'b'; s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:${(Math.random() * 3).toFixed(2)}s`; sky.appendChild(s); }

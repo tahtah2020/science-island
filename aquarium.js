@@ -26,7 +26,7 @@
 (function () {
   'use strict';
   const A = 'assets/aquarium/';
-  const TEAM_GOAL = 5000;   // same as champions.html
+  const TEAM_GOAL = 50000;   // same as champions.html (owner, 6 Dec 2026: 5000 was too easy)
   const COLORS = ['#ff7a59', '#ffb627', '#4cc9f0', '#f15bb5', '#7bd389', '#9b5de5', '#00bbf9', '#fee440', '#ff006e', '#3a86ff', '#fb5607', '#06d6a0'];
   const hash = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) | 0; return Math.abs(h); };
   /* size keeps growing with points: 0 → 30 px, 400 → 56, 1600 → 82, 2500 → 95, capped at 110 */
