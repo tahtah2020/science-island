@@ -318,12 +318,27 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* «نجوم متفوّق» extras (7 Nov 2026): points this week (wkK = week key, wkB = XP when the week started) and points per subject (sx) */
   function noteGain(p, n, before) {
     if (!n) return;
-    const k = weekKey(); if (p.wkK !== k) { p.wkK = k; p.wkB = before; }
+    const k = weekKey();
+    if (p.wkK !== k) { p.wkK = k; p.wkB = before; p.wr = 0; }
+    else if (p.wr == null) p.wr = Math.min(Math.max(0, before - (p.wkB || 0)), RACE_DAY * weekDaysIn());   // first gain after the 6 Dec change
+    const d = today(); if (p.wrD !== d) { p.wrD = d; p.wrN = 0; }
+    const add = Math.min(n, Math.max(0, RACE_DAY - (p.wrN || 0))); p.wrN = (p.wrN || 0) + add; p.wr = (p.wr || 0) + add;
     p.lx = today();   // the last day the player earned points (the aquarium: a fish eats only on days its student plays)
     let s = 'science'; try { s = subjectId() || 'science'; } catch (e) {}
     p.sx = p.sx || {}; p.sx[s] = (p.sx[s] || 0) + n;
   }
   const weekXP = () => { const p = prof(); return p.wkK === weekKey() ? Math.max(0, (p.xp || 0) - (p.wkB || 0)) : 0; };
+  /* weekly race «أسبوع صفّي / أسبوع الكل» (owner, 6 Dec 2026: one child played a whole day and nobody could catch him):
+     only RACE_DAY points a day count in the race (p.wr = this week's race points, p.wrN = race points today); the rest still
+     goes to the child's total XP, level and the Hall of fame. Before the change a child's race points = this week's XP, at most
+     RACE_DAY for each day of the week so far. */
+  const RACE_DAY = 500;
+  const weekDaysIn = () => Math.floor((Date.now() - new Date(weekKey() + 'T00:00:00')) / 864e5) + 1;
+  const raceXP = () => { const p = prof(); if (p.wkK !== weekKey()) return 0; return Math.floor(p.wr != null ? p.wr : Math.min(weekXP(), RACE_DAY * weekDaysIn())); };
+  const raceToday = () => { const p = prof(); return p.wrD === today() ? Math.floor(p.wrN || 0) : 0; };
+  /* the race boards moved to a new key on 6 Dec 2026 (the Friday that ends the week, still a date for the Firestore rules), so
+     the old uncapped scores of that week are not on them; the rules only let a score go up */
+  function raceKey(date = new Date()) { const d = new Date(weekKey(date) + 'T00:00:00'); d.setDate(d.getDate() + 6); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
   /* a Boss question answered right (quiz.html) → the «صيّاد التحديات» badge */
   function countBoss() { updateProf(p => { p.boss = (p.boss || 0) + 1; }); }
   /* badges shown under the name on «نجوم متفوّق»: "fire:5,sub:math,boss:12,adv:3,full:4" */
@@ -345,11 +360,18 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
      The count goes up in addXP (end of the activity); bankXP during play uses the same rate, so addXP's «total − banked» matches. */
   const actKey = () => { let c = ''; try { c = chapterId() || ''; } catch (e) {} return location.pathname.split('/').pop() + (location.hash.split(/[=&.]/)[0] || '') + ':' + c; };
   const playsToday = p => { const r = p.rp || {}; return r.d === today() ? (r.k || {})[actKey()] || 0 : 0; };
-  const repeatRate = (p = prof()) => { const n = playsToday(p); return n < 2 ? 1 : n === 2 ? .5 : .25; };
+  /* 6 Dec 2026 (owner): 1st time full points, 2nd time half, 3rd and after a fifth. The play is counted at its FIRST point
+     (bankXP) so leaving before the end and starting again does not reset it; addXP counts only plays that banked nothing. */
+  const RATES = [1, .5, .2], sessRate = {};
+  const repeatRate = (p = prof()) => { const k = actKey(); return sessRate[k] != null ? sessRate[k] : RATES[Math.min(playsToday(p), 2)]; };
+  function countPlay(p) { const k = actKey(); if (sessRate[k] != null) return; sessRate[k] = RATES[Math.min(playsToday(p), 2)]; const r = p.rp && p.rp.d === today() ? p.rp : (p.rp = { d: today(), k: {} }); r.k[k] = (r.k[k] || 0) + 1; }
   function bankXP(n) {
-    n = Math.max(0, Math.round((n || 0) * repeatRate())); if (!n) return 0;
+    if (!n || n <= 0) return 0;
+    let rate = 1; updateProf(p => { countPlay(p); rate = sessRate[actKey()]; });
+    n = Math.max(0, Math.round(n * rate)); if (!n) return 0;
     updateProf(p => { const b = p.xp || 0; p.xp = b + n; noteGain(p, n, b); });
     clearTimeout(lbTimer); lbTimer = setTimeout(() => { lbTimer = null; LB.submitWeek().catch(() => {}); }, 4000);
+    try { raceCapToast(); } catch (e) {}
     return n;
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') lbFlush(); });
@@ -428,13 +450,14 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* addXP(n, banked, info): info describes the finished activity for the parent page (log below); pages that pass none are logged as 'play' with the page name */
   function addXP(n, banked = 0, info) {
     banked = Math.max(0, Math.round(banked || 0));
-    const rate = repeatRate(); n = Math.max(0, Math.round((n || 0) * rate));
+    let rate = repeatRate(); if (!banked) updateProf(p => { countPlay(p); rate = sessRate[actKey()]; }); n = Math.max(0, Math.round((n || 0) * rate));
     let b = 0, a = 0; updateProf(p => {
-      const r = p.rp && p.rp.d === today() ? p.rp : (p.rp = { d: today(), k: {} }); r.k[actKey()] = (r.k[actKey()] || 0) + 1; a = p.xp || 0; const g = Math.max(0, n - banked); p.xp = a + g; noteGain(p, g, a); a = p.xp; b = Math.max(0, a - n);
+      countPlay(p); delete sessRate[actKey()]; a = p.xp || 0; const g = Math.max(0, n - banked); p.xp = a + g; noteGain(p, g, a); a = p.xp; b = Math.max(0, a - n);
       logInto(p, Object.assign({ k: 'play', ch: p.cur || null }, info || {}, { x: n })); });
     clearTimeout(lbTimer); lbTimer = null;
     sync.dirty(); LB.submitWeek().catch(() => {}).then(() => setTimeout(rankToast, 1200));
     if (rate < 1) setTimeout(() => repeatToast(rate), 300);
+    setTimeout(() => { try { raceCapToast(); } catch (e) {} }, 900);
     return { before: levelInfo(b), after: levelInfo(a), gained: a - b, gems: Math.floor(a / GEM_XP) - Math.floor(b / GEM_XP), rate }; }
 
 
@@ -443,10 +466,20 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     if (document.getElementById('si-rep')) return;
     const t = document.createElement('div'); t.id = 'si-rep';
     t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(31,61,87,.25);direction:' + (isAr() ? 'rtl' : 'ltr');
-    t.textContent = T(`You played this one many times today, so it gave ${rate === .5 ? 'half' : 'a quarter of'} the points. Try a new lesson or an adventure for full points! 🚀`,
-      G(`لعبت النشاط ده كتير النهارده، فأخدت ${rate === .5 ? 'نص' : 'ربع'} النقاط بس. جرّب درس جديد أو مغامرة وخد النقاط كاملة! 🚀`, `لعبتي النشاط ده كتير النهارده، فأخدتي ${rate === .5 ? 'نص' : 'ربع'} النقاط بس. جرّبي درس جديد أو مغامرة وخدي النقاط كاملة! 🚀`));
+    t.textContent = T(`You already played this one today, so it gave ${rate === .5 ? 'half' : 'a fifth of'} the points. Try a new lesson or an adventure for full points! 🚀`,
+      G(`لعبت النشاط ده قبل كده النهارده، فأخدت ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّب درس جديد أو مغامرة وخد النقاط كاملة! 🚀`, `لعبتي النشاط ده قبل كده النهارده، فأخدتي ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّبي درس جديد أو مغامرة وخدي النقاط كاملة! 🚀`));
     document.body.appendChild(t); setTimeout(() => t.remove(), 7000);
+  }  /* once a day, when the child reaches the race's daily limit: the points still count for the level and the Hall of fame */
+  function raceCapToast() {
+    const p = player(); if (!p || raceToday() < RACE_DAY) return;
+    const k = 'si.racecap.' + p.id; try { if (localStorage.getItem(k) === today()) return; localStorage.setItem(k, today()); } catch (e) { return; }
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(31,61,87,.25)';
+    t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points. Keep playing: your points still go to your level and the Hall of fame, and the race goes on tomorrow ⭐`,
+      G(`يوم رائع! وصلت لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّل لعب: نقاطك بتزيد مستواك ولوحة الشرف، والسباق يكمل بكرة ⭐`, `يوم رائع! وصلتي لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّلي لعب: نقاطك بتزيد مستواكي ولوحة الشرف، والسباق يكمل بكرة ⭐`));
+    document.body.appendChild(t); setTimeout(() => t.remove(), 8000);
   }
+
   /* after any game that gives points: a small note with the child's place in «نجوم متفوّق», unless the page shows it itself (quiz, kit games) */
   async function rankToast() {
     try {
@@ -779,8 +812,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const up = async (ref, sc) => { if (!sc) return; const sn = await fs.getDoc(ref); if (!sn.exists() || sn.data().score < sc) await fs.setDoc(ref, { name: p.name, score: sc, at: fs.serverTimestamp() }); };
       const g = p.grade || grade();
       await up(fs.doc(db, 'grades', g, 'scores', id), score).catch(e => console.warn(e));
-      await up(fs.doc(db, 'weeks', weekKey(), 'scores', id), Math.min(this.CAP, weekXP())).catch(e => console.warn(e));
-      await up(fs.doc(db, 'wgrades', weekKey() + '_' + g, 'scores', id), Math.min(this.CAP, weekXP())).catch(e => console.warn(e));   // 8 Nov 2026: this week, my grade only
+      await up(fs.doc(db, 'weeks', raceKey(), 'scores', id), Math.min(this.CAP, raceXP())).catch(e => console.warn(e));
+      await up(fs.doc(db, 'wgrades', raceKey() + '_' + g, 'scores', id), Math.min(this.CAP, raceXP())).catch(e => console.warn(e));   // 8 Nov 2026: this week, my grade only
       const card = { name: p.name, grade: g, g: p.g === 'f' ? 'f' : 'm', streak: dailyState().streak || 0, lvl: levelInfo(score).n, bdg: badges() };
       const key = 'si.card.' + id, js = JSON.stringify(card);
       let same = false; try { same = sessionStorage.getItem(key) === js; } catch (e) {}
@@ -790,8 +823,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     col(kind) {
       const db = this._db, fs = this._fs, p = player() || {};
       if (kind === 'grade') return fs.collection(db, 'grades', p.grade || grade(), 'scores');
-      if (kind === 'week') return fs.collection(db, 'weeks', weekKey(), 'scores');
-      if (kind === 'wgrade') return fs.collection(db, 'wgrades', weekKey() + '_' + (p.grade || grade()), 'scores');
+      if (kind === 'week') return fs.collection(db, 'weeks', raceKey(), 'scores');
+      if (kind === 'wgrade') return fs.collection(db, 'wgrades', raceKey() + '_' + (p.grade || grade()), 'scores');
       return fs.collection(db, 'boards', this.board(), 'scores');
     },
     /* «نجوم الأسبوع · صفّي» (owner, 8 Nov 2026): this week's points, my grade only. Until the wgrades rules are published (or
@@ -856,7 +889,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     async lastWeek() {
       const db = await this.ready(); if (!db) return null;
       try {
-        const fs = this._fs, k = weekKey(new Date(Date.now() - 7 * 864e5)), s = await fs.getDoc(fs.doc(db, 'weeks', k, 'scores', await this.myId()));
+        const fs = this._fs, prev = new Date(Date.now() - 7 * 864e5), id = await this.myId();
+        let s = await fs.getDoc(fs.doc(db, 'weeks', raceKey(prev), 'scores', id));
+        if (!s.exists()) s = await fs.getDoc(fs.doc(db, 'weeks', weekKey(prev), 'scores', id));   // weeks before 6 Dec 2026
         return s.exists() ? s.data().score || 0 : 0;
       } catch (e) { console.warn(e); return null; }
     },
@@ -1930,7 +1965,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
-    weekKey, weekEndsIn, weekXP, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
+    weekKey, weekEndsIn, weekXP, raceXP, raceToday, RACE_DAY, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}

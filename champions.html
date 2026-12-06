@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261206t150902">
+<link rel="stylesheet" href="common.css?v=20261206t151955">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -237,10 +237,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261206t150902"></script>
-<script src="chapters.js?v=20261206t150902"></script>
-<script src="wardrobe_items.js?v=20261206t150902"></script>
-<script src="common.js?v=20261206t150902"></script>
+<script src="firebase-config.js?v=20261206t151955"></script>
+<script src="chapters.js?v=20261206t151955"></script>
+<script src="wardrobe_items.js?v=20261206t151955"></script>
+<script src="common.js?v=20261206t151955"></script>
 <script>
 (async () => {
   'use strict';
@@ -255,9 +255,9 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
 
   $('#lead').textContent = T('Every point counts: quests, games, adventures, Daily 5 and Review.', 'كل نقطة بتتحسب: التحديات والألعاب والمغامرات والأسئلة اليومية والمراجعة.');
   const INFO = {
-    wgrade: T(`This week’s points, ${SI.gradeName()} only. A new race starts every Saturday: your points are always kept in the Hall of fame.`,
-      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في لوحة الشرف.`),
-    week: T('This week’s points, all grades. A new race every Saturday.', 'نقاط الأسبوع ده لكل الصفوف. سباق جديد كل سبت.'),
+    wgrade: T(`This week’s points, ${SI.gradeName()} only, up to ${SI.RACE_DAY} a day: playing every day wins. A new race starts every Saturday: your points are always kept in the Hall of fame.`,
+      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس، وبيتحسب منها ${SI.RACE_DAY} نقطة بس في اليوم، فاللي يلعب كل يوم يكسب. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في لوحة الشرف.`),
+    week: T(`This week’s points, all grades, up to ${SI.RACE_DAY} a day. A new race every Saturday.`, `نقاط الأسبوع ده لكل الصفوف، لحد ${SI.RACE_DAY} نقطة في اليوم. سباق جديد كل سبت.`),
     all: T('All the points since the start. They are never deleted.', 'كل النقاط من أول يوم. ما بتتمسحش أبدًا.')
   };
   const youTxt = T('YOU', SI.G('أنت', 'أنتِ'));

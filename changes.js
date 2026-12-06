@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-06', title: 'سباق أسبوعي أعدل في نجوم متفوّق',
+    items: [
+      { text: 'يُحسب في سباق الأسبوع ٥٠٠ نقطة في اليوم كحد أقصى، والباقي يزيد المستوى ولوحة الشرف' },
+      { text: 'تكرار نفس النشاط في نفس اليوم: المرة الثانية نصف النقاط، ثم الخُمس', links: [{ label: 'نجوم متفوّق', href: 'champions.html' }] }
+    ] },
   { date: '2026-12-06', title: 'إصلاح شريط أولياء الأمور',
     items: [
       { text: 'الأزرار تنزل تحت العنوان بدل ما تضغط النص في عمود ضيق', links: [{ label: 'الرئيسية', href: 'index.html' }] }
