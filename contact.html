@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261206t122008">
+<link rel="stylesheet" href="common.css?v=20261206t150655">
 <style>
 /* Contact page for parents and teachers. A message is saved in Firestore `messages`
    (visitors can only write); the owner reads it, signed in, on reviews.html. */
@@ -37,6 +37,10 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
 .fbb{flex:none;background:#1877f2;color:#fff;box-shadow:0 4px 0 #0f56b8;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .fbb:active{box-shadow:0 2px 0 #0f56b8}
 .fbc{border-color:#c9dcfb}
+.mlb{flex:none;background:#23799f;color:#fff;box-shadow:0 4px 0 #1a5d7c;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.mlb:active{box-shadow:0 2px 0 #1a5d7c}
+.mlc{border-color:#bfe8d6}
+.mla{font-family:"Nunito","Cairo",system-ui,sans-serif;font-weight:800;color:#23799f;user-select:all}
 form{display:flex;flex-direction:column;gap:14px}
 .f label,.f .lab{display:block;font-weight:900;font-size:17px;margin:0 2px 6px}
 .f input,.f textarea{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--navy);background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px}
@@ -82,6 +86,14 @@ form{display:flex;flex-direction:column;gap:14px}
         <h2>لأولياء الأمور والمعلمين<span class="en">For parents and teachers</span></h2>
         <p>عندك اقتراح، ملاحظة على سؤال، أو تريد استخدام الموقع مع فصلك؟ اكتب لنا وسنرد عليك.</p>
       </div>
+    </div>
+
+    <div class="card tgc mlc">
+      <div>
+        <h2>راسلونا بالبريد<span class="en">Email us</span></h2>
+        <p>لأي سؤال أو اقتراح، اكتبوا لنا على: <bdi dir="ltr" class="mla">info@motafawek.com</bdi></p>
+      </div>
+      <a class="btn mlb" href="mailto:info@motafawek.com" data-mail="contact"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7l6.4 4.2L18.4 7H5.6z"/></svg><span>أرسل بريدًا</span></a>
     </div>
 
     <div class="card tgc">
@@ -138,8 +150,8 @@ form{display:flex;flex-direction:column;gap:14px}
   </main>
 </div>
 <noscript>Please turn on JavaScript.</noscript>
-<script src="firebase-config.js?v=20261206t122008"></script>
-<script src="common.js?v=20261206t122008"></script>
+<script src="firebase-config.js?v=20261206t150655"></script>
+<script src="common.js?v=20261206t150655"></script>
 <script>
 (() => {
   'use strict';
@@ -181,5 +193,6 @@ form{display:flex;flex-direction:column;gap:14px}
   });
 })();
 </script>
+<script>document.querySelectorAll('[data-mail]').forEach(a=>a.addEventListener('click',()=>{try{SI.ga('email_click',{from:a.dataset.mail})}catch(e){}}));</script>
 </body>
 </html>

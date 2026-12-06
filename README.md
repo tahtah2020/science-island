@@ -220,7 +220,7 @@ To add a test (for example November): add an entry to `window.EXAMS` (with `grad
 The channel `https://t.me/motafawek` announces new chapters and games. The players are children, so Reesho talks to the child but the invitation is for a parent ("ask Mum or Dad"). The code is `SI.tg` in `common.js` (the address is `TG_URL`).
 - **A closed chapter** (`chapters.html`): tapping a "Soon" chapter opens `SI.tg.soon(title)`: "… is coming soon", plus the channel button.
 - **After a good rating** (3 faces or more): the rating pop-up is followed once by `SI.tg.ask('rating')`. Nothing appears after a low rating.
-- **Fixed links**: the footer of `index.html` and a card on `contact.html`. Any link with `data-tg="place"` counts as opening the channel.
+- **Fixed links**: the footer of `index.html` and a card on `contact.html`. `contact.html` also has an «راسلونا بالبريد» card with info@motafawek.com (mailto button, GA event `email_click`); the address is in the home page Organization JSON-LD. Any link with `data-tg="place"` counts as opening the channel.
 - Rules, saved for the whole device in `tg` inside `si.v2` (`seen`, `no`, `go` = days): at most once in 7 days, hidden for 30 days after "Not now", never again after the channel button was tapped. No XP or stars for joining, and never during play. A closed chapter always answers the tap (after joining it only says where the news will be).
 - Statistics (GA4 events, each with `from` = `soon` | `rating` | `home` | `contact`): `telegram_shown`, `telegram_click`, `telegram_later`.
 
