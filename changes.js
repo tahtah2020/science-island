@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-06', title: 'إصلاح شريط أولياء الأمور',
+    items: [
+      { text: 'الأزرار تنزل تحت العنوان بدل ما تضغط النص في عمود ضيق', links: [{ label: 'الرئيسية', href: 'index.html' }] }
+    ] },
   { date: '2026-12-06', title: 'البريد على صفحة تواصل معنا',
     items: [
       { text: 'بطاقة «راسلونا بالبريد» بعنوان info@motafawek.com في صفحة تواصل معنا', links: [{ label: 'تواصل معنا', href: 'contact.html' }] }

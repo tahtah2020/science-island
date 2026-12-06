@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261206t150655">
+<link rel="stylesheet" href="common.css?v=20261206t150902">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -106,12 +106,12 @@ body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url
 .about ul{margin:0;padding:0 18px 0 0}
 
 /* ---- home redesign (7 Nov 2026): parents bar under the banner, the player card, then tiles; «عن متفوّق» folded ---- */
-.parents{display:flex;align-items:center;gap:10px;background:#fff8ea;border-radius:20px;padding:8px 10px 8px 12px;box-shadow:0 6px 18px rgba(31,61,87,.16);border:2px solid #f6c9b6;font-family:"Cairo","Nunito",sans-serif}
+.parents{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff8ea;border-radius:20px;padding:8px 10px 8px 12px;box-shadow:0 6px 18px rgba(31,61,87,.16);border:2px solid #f6c9b6;font-family:"Cairo","Nunito",sans-serif}
 .parents .pIc{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#ffe3d6,#ffd0bb)}
-.parents .pTx{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+.parents .pTx{display:flex;flex-direction:column;flex:1 1 220px;min-width:0;line-height:1.3}
 .parents .pTx b{font-size:16px;font-weight:900;color:var(--navy)}
 .parents .pTx small{font-size:12.5px;font-weight:700;color:var(--ink)}
-.parents .pBtns{display:flex;gap:6px;flex:none}
+.parents .pBtns{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto}
 .parents a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:900;font-size:14.5px;border-radius:12px;padding:8px 12px;min-height:42px;white-space:nowrap}
 .parents .pMsg{background:var(--coral);color:#fff;box-shadow:0 3px 0 #b9482c}
 .parents .pTg{background:#229ed9;color:#fff;box-shadow:0 3px 0 #1a7fb0}
@@ -195,8 +195,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261206t150655">
-      <img src="assets/banner.jpg?v=20261206t150655" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261206t150902">
+      <img src="assets/banner.jpg?v=20261206t150902" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -356,9 +356,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261206t150655"></script>
-<script src="common.js?v=20261206t150655"></script>
-<script src="chapters.js?v=20261206t150655"></script>
+<script src="firebase-config.js?v=20261206t150902"></script>
+<script src="common.js?v=20261206t150902"></script>
+<script src="chapters.js?v=20261206t150902"></script>
 <script>
 (() => {
   'use strict';
