@@ -119,3 +119,7 @@ build('ag4u1', trophy(200, 1000, 2) + book(300, 1050, 1.4) + flag(1000, 300, 1.6
 /* Grade 4 · Unit 2 «أخلاقي.. حياتي»: flowers (kindness), a nest (water for the birds), a gate (holding the door), a book (the poem), a trophy, trees */
 build('ag4u2', flower(190, 1000, 2.2) + flower(270, 1040, 1.6) + nest(1000, 300, 1.6) + gate(250, 340, 1.4) + book(660, 1140, 1.5) + trophy(1060, 520, 1.5) + tree(130, 580, 1.4),
   `${flower(300, 780, 3)}${nest(560, 790, 2)}${book(900, 770, 2)}${flower(1180, 790, 2.4)}`);
+
+/* Grade 4 · Unit 3 «رسالة من أطفال مصر»: trees (the old tree, the orchard), flowers, a nest (the birds), a gate (the school), a book */
+build('ag4u3', tree(190, 1000, 2.2) + tree(300, 1050, 1.6) + flower(1000, 300, 1.6) + nest(250, 340, 1.4) + gate(660, 1140, 1.4) + tree(1060, 520, 1.6) + book(130, 580, 1.3),
+  `${tree(300, 780, 2.6)}${flower(560, 790, 2.4)}${tree(900, 770, 2.4)}${nest(1180, 790, 2)}`);

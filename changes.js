@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-06', title: 'اللغة العربية للصف الرابع: الوحدة الثالثة «رسالة من أطفال مصر»',
+    items: [
+      { text: 'الوحدة الثالثة: ٣١ فكرة و٢١٤ صيغة بترتيب الكتاب، وتلميح لكل سؤال' },
+      { text: 'لعبة «أصدقاء الطبيعة»: حروف تنطق ولا تكتب، وخمس مهمات، وجولة سرعة: الألف أم الواو' },
+      { text: '٣٤ صورة مولدة وروجعت كل صورة مع سؤالها', links: [{ label: 'أسئلة الوحدة', href: 'quiz.html#quest', ch: 'ag4u3' }] }
+    ] },
   { date: '2026-12-05', title: 'اللغة العربية للصف الرابع: الوحدة الثانية «أخلاقي.. حياتي»',
     items: [
       { text: 'الوحدة الثانية: ٣٨ فكرة و٢٤٨ صيغة بترتيب الكتاب، وتلميح لكل سؤال' },
