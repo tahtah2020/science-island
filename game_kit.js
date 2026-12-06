@@ -301,7 +301,7 @@
       </div>`;
       document.body.appendChild(o);
       SI.LB.submitWeek().catch(() => {}).then(() => SI.LB.me()).then(m => {   // «نجوم متفوّق»: the child's place right on the results
-        $('#kitRank', o).innerHTML = m ? T(`⭐ Motafawek Stars: you are <b>#${m.rank}</b> with ${m.score} points`, `⭐ ترتيبك في نجوم متفوّق: <b>#${m.rank}</b> بـ ${m.score} نقطة`) : '';
+        $('#kitRank', o).innerHTML = m && m.rank ? T(`⭐ Motafawek Stars: you are <b>#${m.rank}</b> with ${m.score} points`, `⭐ ترتيبك في نجوم متفوّق: <b>#${m.rank}</b> بـ ${m.score} نقطة`) : '';
       }).catch(() => { $('#kitRank', o).textContent = ''; });
       SI.wireShare(o, { stars, score, ch: SI.chapterById(cfg.ch) });
       SI.rate.guard(o, 'a[href="map.html"]', 'results');   // Reesho asks for a rating before the player leaves (once per chapter)

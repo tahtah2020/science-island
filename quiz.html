@@ -425,9 +425,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261206t151955"></script>
-<script src="chapters.js?v=20261206t151955"></script>
-<script src="common.js?v=20261206t151955"></script>
+<script src="firebase-config.js?v=20261206t152511"></script>
+<script src="chapters.js?v=20261206t152511"></script>
+<script src="common.js?v=20261206t152511"></script>
 <script>
 (() => {
 'use strict';
@@ -1539,7 +1539,7 @@ async function results(kind, res, total, extraXP = 0) {
     try {
       await SI.LB.submitWeek();
       const m = await SI.LB.me();
-      $('#rank', o).innerHTML = m ? T(`⭐ Motafawek Stars: you are <b>#${m.rank}</b>${m.online ? '' : ' on this device'}!`, `⭐ ترتيبك في نجوم متفوّق <b>#${m.rank}</b>${m.online ? '' : ' على الجهاز ده'}!`) : '';
+      $('#rank', o).innerHTML = m && m.rank ? T(`⭐ Motafawek Stars: you are <b>#${m.rank}</b>${m.online ? '' : ' on this device'}!`, `⭐ ترتيبك في نجوم متفوّق <b>#${m.rank}</b>${m.online ? '' : ' على الجهاز ده'}!`) : '';
     } catch (e) { $('#rank', o).textContent = ''; }
   }
 }

@@ -484,7 +484,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   async function rankToast() {
     try {
       if (document.getElementById('rank') || document.getElementById('kitRank') || document.getElementById('si-rank')) return;
-      const m = await LB.me(); if (!m) return;
+      const m = await LB.me(); if (!m || !m.rank) return;
       const t = document.createElement('a'); t.id = 'si-rank'; t.href = 'champions.html';
       t.style.cssText = 'position:fixed;z-index:400;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1f3d57;color:#fff;border:3px solid #f2b134;border-radius:999px;padding:9px 18px;font:900 16px Cairo,Nunito,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(31,61,87,.35);white-space:nowrap';
       t.innerHTML = T(`⭐ Motafawek Stars: you are #${m.rank}`, `⭐ ترتيبك في نجوم متفوّق: #${m.rank}`);
@@ -798,7 +798,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const fs = this._fs, ref = fs.doc(db, 'boards', this.board(), 'scores', id);
       try {
         const snap = await fs.getDoc(ref);
-        if (!snap.exists() || snap.data().score < score) await fs.setDoc(ref, { name: p.name, score, at: fs.serverTimestamp() });
+        if (!snap.exists() || snap.data().score < score) { await fs.setDoc(ref, { name: p.name, score, at: fs.serverTimestamp() }); this._act = null; }
         await this.extras(id, p, score).catch(e => console.warn('Stars extras:', e));
         return { saved: true, online: true };
       } catch (e) { console.warn(e); return { saved: true, online: false }; }
@@ -854,6 +854,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     async meOf(kind = 'all') {
       const p = player(); if (!p || !this.counts()) return null;
       const db = await this.ready(); if (!db) return kind === 'all' ? this.me() : null;
+      if (kind === 'all') { const m = await this.me(); return m ? Object.assign({ id: await this.myId() }, m) : null; }   // active students only (6 Dec 2026)
       if (kind === 'wgrade') {   // from the list (60 at most): rank, the two above and the two below me
         const r = await this.wgradeRows(), id = await this.myId(); if (!r) return null;
         const i = r.rows.findIndex(x => x.id === id); if (i < 0) return null;
@@ -953,9 +954,25 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         return null;
       }).filter(Boolean);
     },
+    /* «لوحة الشرف» shows ACTIVE students only (owner, 6 Dec 2026: a leader who stopped playing a week ago discouraged the others):
+       a student whose total has not gone up for ACTIVE_DAYS days leaves the list and «في القمة»; his points stay, and he comes
+       back at once when he plays (`at` changes only when the score goes up). Ranks count active students only. */
+    ACTIVE_DAYS: 3, _act: null,
+    cutoff() { return Date.now() - this.ACTIVE_DAYS * 864e5; },
+    async activeRows() {
+      if (this._act && Date.now() - this._act.t < 120000) return this._act.r;
+      const db = await this.ready(); if (!db) return null;
+      try {
+        const fs = this._fs, N = 400;
+        const ss = await fs.getDocs(fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.where('at', '>=', fs.Timestamp.fromMillis(this.cutoff())), fs.orderBy('at', 'desc'), fs.limit(N)));
+        const r = { rows: ss.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.score - a.score), full: ss.size < N };
+        this._act = { t: Date.now(), r }; return r;
+      } catch (e) { console.warn(e); return null; }
+    },
     async top(n = 10) {
       const db = await this.ready();
       if (db) {
+        const a = await this.activeRows(); if (a) return { online: true, rows: a.rows.slice(0, n) };
         try {
           const fs = this._fs, q = fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.orderBy('score', 'desc'), fs.limit(n));
           const ss = await fs.getDocs(q);
@@ -972,7 +989,10 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         try {
           const fs = this._fs, col = fs.collection(db, 'boards', this.board(), 'scores');
           const snap = await fs.getDoc(fs.doc(col, await this.myId())); if (!snap.exists()) return null;
-          const score = snap.data().score;
+          const score = snap.data().score, at = snap.data().at, id = await this.myId();
+          if (at && at.toMillis && at.toMillis() < this.cutoff()) return { score, rank: null, inactive: true, online: true };
+          const a = await this.activeRows(), i = a ? a.rows.findIndex(r => r.id === id) : -1;
+          if (i >= 0) return { score, rank: i + 1, online: true, above: a.rows[i - 1] || null, near: a.rows.slice(Math.max(0, i - 2), i + 3) };
           const c = await fs.getCountFromServer(fs.query(col, fs.where('score', '>', score)));
           return { score, rank: c.data().count + 1, online: true };
         } catch (e) { console.warn(e); }
