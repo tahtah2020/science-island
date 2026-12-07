@@ -1,0 +1,23 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Modern everyday home. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i3_dua_girl_h",
+   "seed": 3401,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: an 8-year-old girl in a long blue dress sits on a green prayer rug in her sunny bedroom making a Muslim supplication: her two hands are held APART at chest height, both palms open and facing the sky, fingers not touching; eyes gently closed, peaceful smile. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks. The hijab is light blue."
+  },
+  {
+   "file": "i3_girl_storm_h",
+   "seed": 3402,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: an 8-year-old girl sitting up in her bed at night looking worried at the window, lightning and rain outside the window, a small lamp on. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks. The hijab is pink."
+  }
+ ]
+}
