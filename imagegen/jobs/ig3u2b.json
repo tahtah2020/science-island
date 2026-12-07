@@ -1,0 +1,29 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i3b_family_r",
+   "seed": 4300,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a family at home on a sofa: the father with short black hair and a short beard, the mother, a 9-year-old girl and a 6-year-old boy sitting together laughing; the boy hands his sister a toy. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows, wrapped under the chin; the hijab fabric itself frames the face directly: NO inner cap, NO dark, grey or brown band at the forehead, NO hair visible at all. No pyramids, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_pray_r",
+   "seed": 4301,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old boy in a white galabiya and white cap standing in Muslim prayer on a green prayer rug, his right hand placed over his left hand on his chest (arms folded across the chest), eyes looking down, seen from the side; the palms are NOT pressed together. No pyramids, no hieroglyphs."
+  },
+  {
+   "file": "i3b_card_mom_r",
+   "seed": 4302,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old girl gives her mother a handmade paper card decorated with a big red heart and flowers (no writing); the mother smiles, cosy living room. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows, wrapped under the chin; the hijab fabric itself frames the face directly: NO inner cap, NO dark, grey or brown band at the forehead, NO hair visible at all. No pyramids, no hieroglyphs."
+  }
+ ]
+}
