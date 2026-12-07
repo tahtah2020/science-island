@@ -32,7 +32,7 @@ window.SUBJECTS = [
   { id: 'arabic', title: 'Arabic', titleAr: 'اللغة العربية', icon: '📖', tint: '#fbe3e3', dir: 'arabic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6'] },
   { id: 'english', title: 'English', titleAr: 'اللغة الإنجليزية', icon: '🔤', tint: '#efe3fb', dir: 'english', lang: { lang: 'en', ar: 'en' } },
   { id: 'discover', title: 'Discover', titleAr: 'اكتشف', icon: '🧭', tint: '#fff3c4', dir: 'discover', grades: ['g1', 'g2', 'g3'] },
-  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g5'] },   // 27 Nov 2026: November test only (exam-only question bank, no unit yet)
+  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g5'] },   // 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1
 ];
 
 window.CHAPTERS = [
@@ -907,6 +907,14 @@ window.CHAPTERS = [
     lessons: ['Surat Al-Qiyamah', 'The Holy Quran', 'Places of articulation', 'Fasting', 'The Prophet’s letters to kings', 'Zaid ibn Thabit', 'Knowledge'],
     lessonsAr: ['سورة القيامة', 'القرآن الكريم', 'مخارج الحروف', 'الصيام', 'رسائل النبي إلى الملوك', 'زيد بن ثابت رضي الله عنه', 'العلم وفضله'],
     questionsAr: 'islamic/questions_ig5b_ar.js', art: 'islamic/i5_art.js' },
+  /* Islamic Education Grade 3 (one Arabic book for both tracks), unit 1 «الثقة بالله» (book pages 7-29, 7 Dec 2026) */
+  { id: 'ig3u1', subject: 'islamic', grade: 'g3', n: 1, title: 'Trust in Allah', titleAr: 'الثقة بالله', icon: '🌙', tint: '#dff3ea', ready: true, bookOrder: true, questMax: 20,
+    lessons: ['The Pillars of Faith', 'Surat Al-Ghashiyah', 'The Friday Prayer', 'The Year of Sorrow', 'Allah\'s Prophet Zakariya', 'Trust in Allah'],
+    lessonsAr: ['أركان الإيمان', 'سورة الغاشية', 'صلاة الجمعة', 'عام الحزن', 'نبي الله زكريا عليه السلام', 'الثقة بالله'],
+    game: { href: 'islamic-trust.html', name: "Trust Path", nameAr: "درب الثقة", icon: '🌙', hint: 'Complete verses of Surat Al-Ghashiyah, the pillars of faith, the Friday prayer, the Year of Sorrow, the story of Zakariya and trust in Allah!', hintAr: 'أكمل آيات سورة الغاشية، وأركان الإيمان، وصلاة الجمعة، وعام الحزن، وقصة نبي الله زكريا، والثقة بالله!' },
+    map: { img: 'islamic/assets/map_ig3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig3u1.svg', quizBg: 'islamic/assets/bg_ig3u1.svg',
+    questionsAr: 'islamic/questions_ig3u1_ar.js', art: 'islamic/i3u1_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

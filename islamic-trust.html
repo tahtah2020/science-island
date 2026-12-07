@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust Path · Trust in Allah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261207t160656">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Trust Path.</noscript>
+<script src="firebase-config.js?v=20261207t160656"></script>
+<script src="chapters.js?v=20261207t160656"></script>
+<script src="common.js?v=20261207t160656"></script>
+<script src="game_kit.js?v=20261207t160656"></script>
+<script>
+(() => {
+'use strict';
+/* Trust Path «درب الثقة» · the game of «الثقة بالله» (Islamic Education g3, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-Ghashiyah 17-20: the picture shows the creature, the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 the pillars of faith · 2 Surat Al-Ghashiyah · 3 the Friday prayer · 4 the Year of Sorrow · 5 Zakariya (peace be upon him) · 6 trust in Allah
+   Stage 3 (Speed Round): manners of the Friday prayer or not? (lesson 3)
+   EVERY question has a generated picture (islamic/assets/i3_*.webp, 7 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, the companions, Khadija, Abu Talib, Zakariya, Maryam, Yahya (places and things only; ordinary children and worshippers seen from behind). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i3_mosque_noon' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig3u1', logo: '🌙', title: ['Trust Path', 'درب الثقة'], sub: ['Unit 1 · Trust in Allah', 'الوحدة 1 · الثقة بالله'],
+  bg: 'islamic/assets/bg_ig3u1.svg', bgc: '#dff3ea', label: ['Trust Path', 'درب الثقة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: the picture shows the creature named in the verse; the child picks the verb that completes it */
+const VERBS = ['خُلِقَتْ', 'رُفِعَتْ', 'نُصِبَتْ', 'سُطِحَتْ'];
+const WARM = [['i3_camels', 'أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ ___', 0], ['i3_sky', 'وَإِلَى السَّمَاءِ كَيْفَ ___', 1], ['i3_mountains', 'وَإِلَى الْجِبَالِ كَيْفَ ___', 2], ['i3_earth', 'وَإِلَى الْأَرْضِ كَيْفَ ___', 3]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, k] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-Ghashiyah: ﴿${verse}﴾`, P(`أهلًا بك في درب الثقة! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة الغاشية: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الثقة! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة الغاشية: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    const opts = [VERBS[k]].concat(VERBS.filter((_, j) => j !== k).slice(0, 2));
+    await g.choice({ options: opts, correct: VERBS[k], hint: T('Think of what Allah made each creature like.', P('ردّد الآيات من أولها: الإبل ثم السماء ثم الجبال ثم الأرض.', 'ردّدي الآيات من أولها: الإبل ثم السماء ثم الجبال ثم الأرض.')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', VERBS[k])} ﴾`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · the pillars of faith */
+  set('i3_dua_girl');
+  g.say(T('Mission 1: faith means believing what the Prophet brought from Allah. How many pillars does faith have?', `المهمة ١: الإيمان أن نصدّق بما جاء به النبي ${PBUH} من عند الله. على كم ركنًا يقوم الإيمان؟`), 'point');
+  await g.choice({ options: ['ستة', 'خمسة', 'سبعة'], correct: 'ستة', hint: T('Count them in the hadith.', 'عُدّ ما في الحديث: بالله، وملائكته، وكتبه، ...'),
+    ok: T('Right.', 'صح! بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.') });
+  set('i3_quran_stand');
+  g.say(T('Which one is a pillar of faith?', 'أيّ هذه من أركان الإيمان؟'), 'think');
+  await g.choice({ options: ['الإيمان بالرسل', 'الزكاة', 'الحج'], correct: 'الإيمان بالرسل', hint: T('Pillars of faith are things we believe in our hearts.', 'أركان الإيمان أشياء نصدّق بها بقلوبنا، أما الزكاة والحج فعبادات.'),
+    ok: T('Right.', 'برافو! الزكاة والحج من أركان الإسلام.') });
+  set('i3_strong_house');
+  g.say(T('A strong building does not shake in the storm. Faith makes the Muslim…', 'البناء القوي لا تهزه العواصف. والإيمان يجعل المسلم:'), 'think');
+  await g.choice({ options: ['ثابتًا أمام الشدائد', 'يخاف من الأزمات', 'قلقًا من كل شيء'], correct: 'ثابتًا أمام الشدائد', hint: T('Like the strong house.', 'مثل البيت القوي في الصورة.'),
+    ok: T('Right.', 'صح! والإيمان سبب السعادة في الدنيا والآخرة.') });
+
+  /* Mission 2 · Surat Al-Ghashiyah */
+  set('i3_two_boys_quran');
+  g.say(T('Mission 2: Surat Al-Ghashiyah is Makkan. What does «Al-Ghashiyah» mean?', 'المهمة ٢: سورة الغاشية سورة مكية. ما معنى (الغاشية)؟'), 'point');
+  await g.choice({ options: ['يوم القيامة الذي يغشى الناس', 'يوم الجمعة', 'الليل المظلم'], correct: 'يوم القيامة الذي يغشى الناس', hint: T('A great day that covers all people.', 'يوم عظيم يعمّ الناس جميعًا.'),
+    ok: T('Right.', 'صح! ولذلك سُمّيت السورة بهذا الاسم.') });
+  set('i3_quran_stand');
+  g.say(T('﴿لست عليهم بمصيطر﴾: what does «بمصيطر» mean?', 'في قوله (تعالى): ﴿ لَّسْتَ عَلَيْهِم بِمُصَيْطِرٍ ﴾ ما معنى (بمصيطر)؟'), 'think');
+  await g.choice({ options: ['بمتسلط', 'بمذكِّر', 'برجوع'], correct: 'بمتسلط', hint: T('The Prophet does not force people.', `النبي ${PBUH} لا يُجبر الناس على الإيمان.`),
+    ok: T('Right.', 'برافو! دوره التذكير والدعوة إلى الحق.') });
+  set('i3_two_boys_quran');
+  g.say(T('What will happen to the one who turns away and disbelieves?', 'ما مصير من أعرض عن الإيمان ورفض التذكير؟'), 'think');
+  await g.choice({ options: ['يعذبه الله العذاب الأكبر', 'يعيش في سلام دائم', 'يُترك دون حساب'], correct: 'يعذبه الله العذاب الأكبر', hint: T('Verse 24.', 'ردّد الآيتين ٢٣ و٢٤.'),
+    ok: T('Right.', 'صح! وكل إنسان سيعود إلى الله فيحاسبه على أعماله.') });
+
+  /* Mission 3 · the Friday prayer */
+  set('i3_shop_closed');
+  g.say(T('Mission 3: why did Allah make the Friday prayer a weekly meeting?', 'المهمة ٣: لماذا شرع الله للمسلمين اجتماعًا أسبوعيًا يوم الجمعة؟'), 'point');
+  await g.choice({ options: ['لتعزيز الترابط بين المسلمين', 'ليبيع الناس ويشتروا', 'ليبقى كل واحد في بيته'], correct: 'لتعزيز الترابط بين المسلمين', hint: T('They meet together.', 'يلتقي المسلمون معًا في بيوت الله.'),
+    ok: T('Right.', 'صح! ونصليها بدلًا من صلاة الظهر.') });
+  set('i3_minbar');
+  g.say(T('On Friday, which comes first?', 'في يوم الجمعة:'), 'think');
+  await g.choice({ options: ['الخطبة قبل الصلاة', 'الصلاة قبل الخطبة', 'لا توجد خطبة'], correct: 'الخطبة قبل الصلاة', hint: T('We listen, then we pray.', 'نستمع أولًا ثم نصلي.'),
+    ok: T('Right.', 'برافو! ونستمع إلى الخطبة بإنصات.') });
+  set('i3_rows_listen');
+  g.say(T('Who gives the Friday sermon?', 'من الذي يخطب في المصلين يوم الجمعة ليذكّرهم بأمور دينهم؟'), 'think');
+  await g.choice({ options: ['الإمام', 'المؤذن', 'أصغر المصلين'], correct: 'الإمام', hint: T('He also leads the prayer.', 'هو الذي يصلي بالناس أيضًا.'),
+    ok: T('Right.', 'صح!') });
+  set('i3_friday_prep');
+  g.say(T('Why do we wash, use perfume and wear clean clothes on Friday?', 'لماذا نغتسل ونتطيب ونلبس الملابس النظيفة يوم الجمعة؟'), 'think');
+  await g.choice({ options: ['ليلقى المسلم المصلين في أنقى صورة وأجمل رائحة', 'ليتأخر عن الصلاة', 'ليلعب بعد الصلاة'], correct: 'ليلقى المسلم المصلين في أنقى صورة وأجمل رائحة', hint: T('We meet many people.', 'نلتقي بكثير من المصلين في المسجد.'),
+    ok: T('Right.', 'برافو! ويُستحب الذهاب مبكرًا.') });
+
+  /* Mission 4 · the Year of Sorrow (no people drawn) */
+  set('i3_sunset');
+  g.say(T('Mission 4: after the call became public, the idolaters hurt the Prophet. Who protected him?', `المهمة ٤: بعد الجهر بالدعوة اشتد إيذاء المشركين للنبي ${PBUH}. من كان يحميه من أذى الكفار؟`), 'point');
+  await g.choice({ options: ['عمه أبو طالب', 'أبو لهب', 'العباس'], correct: 'عمه أبو طالب', hint: T('His uncle.', 'كان عمه، وكانت السيدة خديجة تواسيه.'),
+    ok: T('Right.', 'صح! وكانت زوجته السيدة خديجة تخفف عنه بحبها وعطفها.') });
+  set('i3_old_makkah');
+  g.say(T('In the tenth year, Abu Talib died, then Khadija. What was that year called?', 'في العام العاشر من البعثة توفي أبو طالب ثم السيدة خديجة (رضي الله عنها). ماذا سُمّي ذلك العام؟'), 'think');
+  await g.choice({ options: ['عام الحزن', 'عام الفيل', 'عام الهجرة'], correct: 'عام الحزن', hint: T('He lost two loved ones.', 'فقد النبي فيه اثنين من أحبابه.'),
+    ok: T('Right.', 'صح! فقد الأحبة، وفقد الدعم والسند.') });
+  set('i3_old_makkah');
+  g.say(T('What did the Prophet do after that year?', `ماذا فعل النبي ${PBUH} بعد عام الحزن؟`), 'think');
+  await g.choice({ options: ['ظل يدعو إلى الإسلام مستمدًّا القوة من الله', 'ترك الدعوة', 'يئس من قومه'], correct: 'ظل يدعو إلى الإسلام مستمدًّا القوة من الله', hint: T('His faith did not shake.', 'إيمانه أعظم من أن يهتز.'),
+    ok: T('Right.', 'برافو! لم ييأس رغم الإيذاء والألم.') });
+
+  /* Mission 5 · Zakariya (peace be upon him) — places and things only */
+  set('i3_dusk_light');
+  g.say(T('Mission 5: Zakariya was old and his wife could not have children. What did he wish for?', 'المهمة ٥: كبر سن نبي الله زكريا (عليه السلام) وكانت زوجته عقيمًا. ماذا تمنى من الله؟'), 'point');
+  await g.choice({ options: ['ولدًا صالحًا', 'مالًا كثيرًا', 'بيتًا كبيرًا'], correct: 'ولدًا صالحًا', hint: T('He had no children.', 'أمنية لم تتحقق لأنه بلا أولاد.'),
+    ok: T('Right.', 'صح!') });
+  set('i3_mihrab_fruit');
+  g.say(T('Whenever Zakariya visited Maryam he found food he had not brought. What did she say?', 'كلما دخل زكريا (عليه السلام) على مريم وجد عندها طعامًا لم يأتها به. بماذا أجابته؟'), 'think');
+  await g.choice({ options: ['هُوَ مِنْ عِندِ اللَّهِ', 'أحضره أبي', 'اشتريته من السوق'], correct: 'هُوَ مِنْ عِندِ اللَّهِ', hint: T('She answered with trust and faith.', 'أجابته بثقة وإيمان.'),
+    ok: T('Right.', 'صح! فتجدد الأمل في قلب زكريا فرفع يديه بالدعاء.') });
+  set('i3_dusk_light');
+  g.say(T('Allah answered his prayer and gave him a son. What was his name?', 'استجاب الله دعاء زكريا (عليه السلام) ورزقه ولدًا. ما اسمه؟'), 'think');
+  await g.choice({ options: ['يحيى', 'عيسى', 'إسماعيل'], correct: 'يحيى', hint: T('He became a prophet too.', 'صار نبيًّا صالحًا مثل أبيه.'),
+    ok: T('Right.', 'برافو! فالله يرزق من يشاء بغير حساب.') });
+
+  /* Mission 6 · trust in Allah */
+  set('i3_father_hug');
+  g.say(T('Mission 6: a child trusts his father. What does trusting Allah mean?', 'المهمة ٦: يثق الطفل بأبيه فيلجأ إلى حضنه. ماذا تعني الثقة بالله؟'), 'point');
+  await g.choice({ options: ['أن نؤمن أن الله يعتني بنا', 'أن نعتمد على أنفسنا فقط', 'أن ننسى الله'], correct: 'أن نؤمن أن الله يعتني بنا', hint: T('He manages everything.', 'الله يدبّر كل شيء في حياتنا.'),
+    ok: T('Right.', 'صح! فنشعر بالأمان والاطمئنان.') });
+  set('i3_girl_storm');
+  g.say(T('Mona was scared of the thunder at night. What should she do?', 'خافت منى من البرق والرعد في الليل. ماذا تفعل؟'), 'think');
+  await g.choice({ options: ['تدعو الله وتثق به', 'تصرخ وتبقى خائفة', 'تيأس'], correct: 'تدعو الله وتثق به', hint: T('What do we do when we are afraid?', 'ماذا نفعل عندما نخاف؟'),
+    ok: T('Right.', 'برافو! الثقة بالله تُذهب الخوف.') });
+  set('i3_sick_friend');
+  g.say(T('Your friend is ill and sad. What do you advise him?', 'مرض صديقك فحزن. بماذا تنصحه؟'), 'think');
+  await g.choice({ options: ['أن يدعو الله ويثق بأنه يعتني به', 'أن ييأس من الشفاء', 'ألا يدعو أبدًا'], correct: 'أن يدعو الله ويثق بأنه يعتني به', hint: T('Remember the example in the book.', 'تذكّر مثال الكتاب: دعوت الله عندما مرضت؛ فشفاني.'),
+    ok: T('Right.', 'صح! الواثق بالله يجد في كل محنة فرجًا.') });
+}
+/* Speed Round: is it one of the manners of the Friday prayer? each item has its own picture */
+const AD = [['الاغتسال قبل الذهاب إلى المسجد', 'y', 'i3_s_shower'], ['التطيب', 'y', 'i3_s_perfume'], ['ارتداء الملابس النظيفة', 'y', 'i3_s_galabiya'], ['الذهاب إلى الصلاة مبكرًا', 'y', 'i3_s_early'],
+  ['الاستماع إلى الخطبة بإنصات', 'y', 'i3_rows_listen'], ['اللعب بالكرة في ساحة المسجد', 'n', 'i3_s_ball'], ['التحدث مع من بجوارك في أثناء الخطبة', 'n', 'i3_s_whisper'], ['الذهاب بملابس متسخة', 'n', 'i3_s_dirty'], ['النوم حتى تنتهي الخطبة', 'n', 'i3_s_sleep']];
+const WHY = { y: T('Yes: one of the manners of the Friday prayer.', 'نعم، هذا من آداب صلاة الجمعة.'), n: T('No: it is not one of its manners.', 'لا، هذا ليس من آداب صلاة الجمعة.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i3_mosque_noon');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Yes ✓', 'من الآداب ✓'), value: 'y', c: 0 }, { label: T('No ✗', 'ليس منها ✗'), value: 'n', c: 2 }],
+    ask: T('One of the manners of the Friday prayer?', 'هل هذا من آداب صلاة الجمعة؟'),
+    intro: T('Speed Round! Is it one of the manners of the Friday prayer?', P('جولة السرعة! هل هذا من آداب صلاة الجمعة أم لا؟ اختر بسرعة!', 'جولة السرعة! هل هذا من آداب صلاة الجمعة أم لا؟ اختاري بسرعة!')),
+    think: T('Does it help us meet the worshippers clean and listen to the sermon?', 'هل يجعلنا في أنقى صورة ويساعدنا على الإنصات للخطبة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Trust Path: the creatures of Surat Al-Ghashiyah, the pillars of faith, the Friday prayer, the Year of Sorrow, the story of Zakariya, and trust in Allah.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الثقة: مخلوقات سورة الغاشية، وأركان الإيمان، وصلاة الجمعة، وعام الحزن، وقصة نبي الله زكريا، والثقة بالله.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الثقة: مخلوقات سورة الغاشية، وأركان الإيمان، وصلاة الجمعة، وعام الحزن، وقصة نبي الله زكريا، والثقة بالله.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know verses of Surat Al-Ghashiyah, the six pillars of faith, the Friday prayer and its manners, the Year of Sorrow, the story of Zakariya, and how trust in Allah brings safety. Next, try the questions of this unit.',
+      P('أصبحت تعرف آيات من سورة الغاشية، وأركان الإيمان الستة، وصلاة الجمعة وآدابها، وعام الحزن، وقصة نبي الله زكريا، وكيف تمنحنا الثقة بالله الأمان. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين آيات من سورة الغاشية، وأركان الإيمان الستة، وصلاة الجمعة وآدابها، وعام الحزن، وقصة نبي الله زكريا، وكيف تمنحنا الثقة بالله الأمان. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
