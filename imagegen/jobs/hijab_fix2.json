@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Keep the flat cartoon children's-book drawing style of image 0. Absolutely no text, no letters, no numbers.",
+ "images": [
+  {
+   "file": "a3_salma_desk_b",
+   "seed": 3601,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/a3_salma_desk.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the teacher in the pink headscarf: the dark hair now showing on her forehead under the pink headscarf must disappear completely. Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows so the forehead hairline is hidden, wrapping under the chin and over the neck; NO hair visible at all, not a single strand. Keep it pink."
+  },
+  {
+   "file": "a3_leen_medicine_b",
+   "seed": 3602,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/a3_leen_medicine.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the old grandmother on the right: her grey hair must be hidden. Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows so the forehead hairline is hidden, wrapping under the chin and over the neck; NO hair visible at all, not a single strand. Keep the little girl on the left EXACTLY as she is, with her uncovered brown hair and green headband; do not give the girl a headscarf."
+  },
+  {
+   "file": "g3_football_b",
+   "seed": 3603,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/g3_football.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the girl on the right with the backpack: Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows so the forehead hairline is hidden, wrapping under the chin and over the neck; NO hair visible at all, not a single strand. Keep her brown flowered headscarf colour. Keep the boy on the left EXACTLY as he is, with his short uncovered brown hair and NO headscarf."
+  }
+ ]
+}
