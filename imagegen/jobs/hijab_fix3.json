@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Keep the flat cartoon children's-book drawing style of image 0. Absolutely no text, no letters, no numbers.",
+ "images": [
+  {
+   "file": "a3_leen_medicine_c",
+   "seed": 3701,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/a3_leen_medicine.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the old grandmother on the right (keep her old wrinkled face and her pink flowered scarf colour): Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows, wrapping under the chin and over the neck. The hijab fabric itself frames the face directly: NO inner cap, NO dark or grey band at the forehead, and NO hair visible at all. Keep the little girl on the left EXACTLY as she is with her uncovered brown hair and green headband."
+  },
+  {
+   "file": "g3_football_c",
+   "seed": 3702,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/g3_football.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the girl on the right with the backpack (keep the brown flowered colour): Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows, wrapping under the chin and over the neck. The hijab fabric itself frames the face directly: NO inner cap, NO dark or grey band at the forehead, and NO hair visible at all. Keep the boy on the left EXACTLY as he is with short uncovered brown hair and NO headscarf."
+  },
+  {
+   "file": "g3_bed_c",
+   "seed": 3703,
+   "n": 2,
+   "ref": "imagegen/refs/hijab/g3_bed.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the girl's headscarf (keep the brown flowered colour): Her headscarf must be a proper Islamic hijab wrapped snugly around the whole head, pulled down to just above the eyebrows, wrapping under the chin and over the neck. The hijab fabric itself frames the face directly: NO inner cap, NO dark or grey band at the forehead, and NO hair visible at all."
+  }
+ ]
+}
