@@ -1,0 +1,185 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i3b_classroom",
+   "seed": 4100,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a bright primary classroom seen from the back-left corner: the students sit at desks seen from behind, all facing the front; at the front a young male teacher in a light blue shirt stands beside a completely EMPTY green chalkboard. Two of the students are girls. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, covering ALL of her hair, edge low on the forehead just above the eyebrows, wrapped under the chin; NO hair visible at all, no dark band at the forehead. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_pray",
+   "seed": 4101,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old boy in a white galabiya and white cap standing in prayer on a green prayer rug in a calm room, hands folded on his chest, seen from the side. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_zakat",
+   "seed": 4102,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a kind grown-up man about forty with a short beard hands a small cloth bag of coins to a poor old man sitting by a wall in a quiet street; both smile. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_iftar",
+   "seed": 4103,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a family dining table at sunset ready for the fasting break: a plate of dates, glasses of water and juice, a bowl of soup and bread, a window shows the orange sunset sky and a minaret, a hanging Ramadan lantern. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_kaaba",
+   "seed": 4104,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: the Kaaba in Makkah, a black cube with a golden band, seen from far above the courtyard, surrounded by a huge circle of very tiny pilgrims in white; daylight; tall white minarets of the mosque around. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_shahada",
+   "seed": 4105,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old boy in a white galabiya sitting calmly on a prayer rug, raising the index finger of his right hand, peaceful smile, mosque window behind. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_sky",
+   "seed": 4106,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a calm night sky full of bright stars with soft beams of white light shining down through thin clouds over quiet hills. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_road",
+   "seed": 4107,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a long old desert road at dawn leading towards distant hills, a few palm trees, soft pink sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_s_sunrise",
+   "seed": 4108,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a huge golden sun rising over a vast flat empty plain, dramatic bright light filling the whole sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_butterfly",
+   "seed": 4109,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one beautiful colourful butterfly with perfectly symmetrical patterned wings resting on a flower, a green garden behind. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_bird_chicks",
+   "seed": 4110,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a mother bird on a nest in a tree feeding three small chicks with open beaks, a bee flying to a flower nearby. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_pasture",
+   "seed": 4111,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a wide fresh green pasture with tall green grass and a few white sheep grazing, blue sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_hay",
+   "seed": 4112,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a field of dried dark brown and blackish withered grass and dry hay lying on the ground after the summer, a grey sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_garden_view",
+   "seed": 4113,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a breathtaking beautiful landscape: a river between green hills, colourful flowers, a rainbow and birds in the sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_eid_rows",
+   "seed": 4114,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: Eid morning prayer in a big open square: long straight rows of grown-up men and boys in clean white galabiyas and caps standing in prayer, seen from behind, many rows, morning light, a mosque minaret far away. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_eid_clothes",
+   "seed": 4115,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: new colourful children's festive clothes neatly laid on a bed with new shoes, a few balloons and a gift box beside them, bright morning light from the window. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_eid_morning",
+   "seed": 4116,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an empty wide square in front of a mosque early in the morning, the sun just risen low over the rooftops, colourful festive flags and lanterns hanging on strings, green prayer mats laid in rows on the ground. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_taif_orchard",
+   "seed": 4117,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: green mountains of Taif with terraced orchards of grapevines and pomegranate trees, a mud-brick wall of a garden, a small old village of stone houses, blue sky. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_stones",
+   "seed": 4118,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a dusty mountain path with many small sharp stones scattered on the ground, an orchard wall and grapevines beside it, harsh midday light. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_two_mountains",
+   "seed": 4119,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: two huge dark rocky mountains standing face to face on both sides of a narrow valley with a small old town of mud houses between them, evening light. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_palm_dates",
+   "seed": 4120,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a single tall palm tree in a quiet desert valley with heavy bunches of ripe fresh golden-brown dates, a few fresh dates on the ground below, a tiny stream of water beside it. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_clay_bird",
+   "seed": 4121,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: on a wooden table: a small grey clay model of a bird beside a lump of wet clay, and a real white bird flying up from the table towards an open window with sunlight. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_mihrab",
+   "seed": 4122,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old quiet stone prayer niche (arched mihrab) in a temple room, soft golden light shining down from a high window onto it, a small oil lamp. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_old_book",
+   "seed": 4123,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old leather-bound holy book with a golden cover pattern lying closed on a carved wooden stand on a cloth, soft light, no letters anywhere. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_handshake",
+   "seed": 4124,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three 9-year-old boys with school backpacks shaking hands and smiling in a school yard, friendly. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_girls_hug",
+   "seed": 4125,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three 9-year-old girls in long dresses hugging each other happily in a green park, each in a different colour. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, covering ALL of her hair, edge low on the forehead just above the eyebrows, wrapped under the chin; NO hair visible at all, no dark band at the forehead. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_family",
+   "seed": 4126,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian family at home: the father with a short beard, the mother, a boy and a girl sitting together on a sofa laughing; the boy hands his little sister a toy. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, covering ALL of her hair, edge low on the forehead just above the eyebrows, wrapped under the chin; NO hair visible at all, no dark band at the forehead. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_card_mom",
+   "seed": 4127,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old girl gives her mother a handmade paper card decorated with a big red heart and flowers (no writing on the card); the mother smiles and hugs her, cosy living room. Every girl or woman wears a proper Islamic hijab wrapped snugly around the whole head, covering ALL of her hair, edge low on the forehead just above the eyebrows, wrapped under the chin; NO hair visible at all, no dark band at the forehead. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i3b_help_grandpa",
+   "seed": 4128,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old boy helps an old grandfather with a white beard cross a quiet street, holding his arm and carrying his bag, both smiling. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  }
+ ]
+}
