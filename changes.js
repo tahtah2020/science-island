@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-07', title: 'صورتان بالحجاب الكامل في وحدة «الثقة بالله»',
+    items: [
+      { text: 'أُعيدت صورة البنت التي تدعو وصورة البنت في ليلة العاصفة بحجاب يغطي الشعر كله' }
+    ] },
   { date: '2026-12-07', title: 'التربية الدينية الإسلامية للصف الثالث: الوحدة الأولى «الثقة بالله»',
     items: [
       { text: 'مادة التربية الدينية الإسلامية تظهر الآن للصف الثالث، والوحدة الأولى كاملة: ٢٠٠ سؤال من دروسها الستة بترتيب الكتاب، مع تلميح لكل سؤال' },
