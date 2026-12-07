@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-07', title: 'الحجاب في كل الصور يغطي الشعر كله',
+    items: [
+      { text: 'راجعنا صور الموقع كلها، وعدّلنا ١٥ صورة في اللغة العربية والإنجليزية كان الشعر ظاهرًا فيها من تحت الحجاب' }
+    ] },
   { date: '2026-12-07', title: 'صورتان بالحجاب الكامل في وحدة «الثقة بالله»',
     items: [
       { text: 'أُعيدت صورة البنت التي تدعو وصورة البنت في ليلة العاصفة بحجاب يغطي الشعر كله' }
