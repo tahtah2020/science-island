@@ -1,0 +1,179 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Egyptian setting. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i3_camels",
+   "seed": 3100,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: two Egyptian camels with humps standing on golden desert sand under a clear blue sky, a few small palm trees far away."
+  },
+  {
+   "file": "i3_sky",
+   "seed": 3101,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a huge wide bright blue sky with soft white clouds and the sun, seen above a very low flat horizon line; the sky fills most of the picture."
+  },
+  {
+   "file": "i3_mountains",
+   "seed": 3102,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: tall steep red granite mountains of South Sinai standing firm under a blue sky, rocky valley in front, no buildings."
+  },
+  {
+   "file": "i3_earth",
+   "seed": 3103,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: wide flat green Egyptian farm fields stretching far to a straight horizon, a long straight flat dirt road, tiny flat-roofed village houses very far away, completely flat land, no hills and no mountains."
+  },
+  {
+   "file": "i3_dua_girl",
+   "seed": 3104,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an 8-year-old Egyptian girl wearing a light blue headscarf and a long blue dress sits on a green prayer rug in her calm sunny bedroom, raising both open hands in prayer (dua), eyes gently closed, peaceful smile."
+  },
+  {
+   "file": "i3_quran_stand",
+   "seed": 3105,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an open holy book on a carved wooden folding book stand (rahla) placed on a red prayer rug in a quiet room with a window; the pages show only soft wavy grey lines, no letters."
+  },
+  {
+   "file": "i3_strong_house",
+   "seed": 3106,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a strong solid stone house with a flat roof standing firm and safe while a strong storm wind bends the palm trees beside it, dark clouds and rain, the house is not damaged at all."
+  },
+  {
+   "file": "i3_two_boys_quran",
+   "seed": 3107,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: two 9-year-old Egyptian boys wearing white galabiyas and white caps sit cross-legged on colourful prayer rugs facing each other, each reading from an open green book on a small wooden stand, the pages show only wavy lines, calm mosque corner behind them."
+  },
+  {
+   "file": "i3_mosque_noon",
+   "seed": 3108,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an Egyptian mosque with one tall minaret and a dome at noon on a sunny day, clean street in front, wooden doors open, palm trees, plain flat-roofed beige Cairo buildings around."
+  },
+  {
+   "file": "i3_minbar",
+   "seed": 3109,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: inside a quiet Egyptian mosque: an empty carved wooden minbar (pulpit with steps) beside the prayer niche, rows of red carpet, soft light through arched windows."
+  },
+  {
+   "file": "i3_rows_listen",
+   "seed": 3110,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: inside a mosque, rows of Egyptian men and boys in clean white galabiyas sitting quietly on the red carpet, seen from behind, all facing a wooden minbar far away at the front; nobody turns to the camera."
+  },
+  {
+   "file": "i3_friday_prep",
+   "seed": 3111,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a neat shelf in a clean bathroom-dressing corner: a clean white galabiya hanging on a hanger, a small glass perfume bottle, a folded towel and a bar of soap."
+  },
+  {
+   "file": "i3_shop_closed",
+   "seed": 3112,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a small Egyptian grocery shop with its metal shutter pulled down and closed at noon, a mosque minaret rising behind in a sunny sky."
+  },
+  {
+   "file": "i3_old_makkah",
+   "seed": 3113,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an ancient desert town of simple low mud-brick houses in a dry rocky valley surrounded by bare brown mountains, warm evening light, no domes, no minarets, no modern buildings."
+  },
+  {
+   "file": "i3_sunset",
+   "seed": 3114,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an orange desert sunset with sand dunes and a few lonely palm trees, a calm and slightly sad mood."
+  },
+  {
+   "file": "i3_mihrab_fruit",
+   "seed": 3115,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a quiet stone prayer niche (arched mihrab) in an old temple room lit by a small oil lamp; on a low wooden table inside the niche a bowl full of fresh grapes, figs and pomegranates."
+  },
+  {
+   "file": "i3_dusk_light",
+   "seed": 3116,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old stone temple courtyard at dusk with tall columns and a small oil lamp, soft golden rays of light shining down from the evening sky, peaceful and hopeful mood."
+  },
+  {
+   "file": "i3_father_hug",
+   "seed": 3117,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian father about thirty-five with a short black beard, kneeling and hugging his 6-year-old son, the boy rests his head on his father's chest smiling and feeling safe, cosy living room."
+  },
+  {
+   "file": "i3_girl_storm",
+   "seed": 3118,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an 8-year-old Egyptian girl with a pink headscarf sitting up in her bed at night looking worried at the window, lightning and rain outside the window."
+  },
+  {
+   "file": "i3_sick_friend",
+   "seed": 3119,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a 9-year-old Egyptian boy lying sick in bed with a blanket and a glass of water beside him, his friend of the same age sits on a chair beside the bed visiting him."
+  },
+  {
+   "file": "i3_s_shower",
+   "seed": 3120,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a clean bathroom with a shower, a fresh folded white towel and a bar of soap with bubbles."
+  },
+  {
+   "file": "i3_s_perfume",
+   "seed": 3121,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one small elegant glass perfume bottle with a golden cap on a wooden table, a few soft sparkles."
+  },
+  {
+   "file": "i3_s_galabiya",
+   "seed": 3122,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one clean ironed white galabiya hanging on a wooden hanger on a wall hook."
+  },
+  {
+   "file": "i3_s_early",
+   "seed": 3123,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: inside an empty Egyptian mosque in the morning, long rows of red carpet with nobody yet, sunrays through the windows, a wooden minbar at the front."
+  },
+  {
+   "file": "i3_s_ball",
+   "seed": 3124,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a football lying on the tiled courtyard of a mosque, arches and a fountain for washing behind."
+  },
+  {
+   "file": "i3_s_whisper",
+   "seed": 3125,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: inside a mosque, two Egyptian boys in galabiyas sitting in a row on the carpet turn their heads to each other and whisper and giggle, seen from behind and the side; other people far in front."
+  },
+  {
+   "file": "i3_s_dirty",
+   "seed": 3126,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a dirty boy's shirt with big mud and food stains crumpled on the floor."
+  },
+  {
+   "file": "i3_s_sleep",
+   "seed": 3127,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian boy still sleeping in his bed at noon with the blanket over him, bright midday sun shining through the window."
+  }
+ ]
+}
