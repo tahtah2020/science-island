@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-07', title: 'أسئلة سريعة في صفحات الدروس',
+    items: [
+      { text: '٣ أسئلة تفاعلية في كل صفحة درس وصفحة مادة، ثم «كمّل مع ريشو»' },
+      { text: 'زر «الدرس اللي بعده» في آخر صفحة الدرس' },
+      { text: 'قياس: mini_quiz_answer و mini_quiz_done و play_click' }
+    ] },
   { date: '2026-12-07', title: 'التربية الإسلامية للصف الثالث: الوحدة الثانية «الإيمان والمحبة»',
     items: [
       { text: '١٧٥ سؤالًا على الدروس الستة بترتيب الكتاب، مع تلميح لكل سؤال' },

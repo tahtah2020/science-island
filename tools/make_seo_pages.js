@@ -95,6 +95,13 @@ h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;backg
 .lead{background:var(--card);border-radius:18px;padding:16px 20px;border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,122,163,.08);font-size:18.5px;font-weight:600}
 .cta{display:inline-block;background:linear-gradient(180deg,#ec7352,#d9542f);color:#fff!important;text-decoration:none;font-weight:800;font-size:18px;padding:13px 28px;border-radius:999px;margin:14px 0;box-shadow:0 5px 0 #b3401f,0 8px 16px rgba(226,96,63,.3)}
 .links .pl{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:#e2603f;color:#fff!important;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.mq{background:#fff;border:2px solid var(--mint);border-radius:18px;padding:6px 16px 14px;margin:18px 0;box-shadow:0 3px 12px rgba(23,54,79,.06)}.mq h2{margin-top:.4em}.mq-sub{margin:-4px 0 6px;font-size:14.5px;color:#4b6a7f;font-weight:600}
+.mqi{border-top:1px dashed var(--line);padding:8px 0}.mqi:first-of-type{border-top:0}.mqq{margin:4px 0 8px;font-weight:800;color:var(--navy)}
+.mqo{display:flex;flex-wrap:wrap;gap:8px}.mqo button{font:700 16.5px/1.6 Cairo,Tahoma,sans-serif;color:var(--navy);background:#f3faf7;border:2px solid #cfe5dc;border-radius:14px;padding:8px 16px;cursor:pointer;min-height:46px}
+.mqo button:hover{border-color:var(--primary)}.mqo button.ok{background:#d9f3e6;border-color:#2e9e6b}.mqo button.no{background:#fde3dc;border-color:var(--coral)}.mqo button:disabled{cursor:default;opacity:1}
+.mqh{font-size:15px;margin-top:6px;color:#4b6a7f}.mqh summary{cursor:pointer;font-weight:700;color:var(--primary)}.mqf{margin:6px 0 0;font-weight:700}.mqf.ok{color:#2e9e6b}.mqf.no{color:#b3401f}
+.mqr{text-align:center;border-top:2px solid var(--mint);margin-top:8px;padding-top:8px}.mqs{font-size:19px;font-weight:800;color:var(--navy);margin:4px 0}
+p.next{margin:18px 0}p.next a{display:block;text-align:center;background:#e8f5fc;border:2px solid #b9dff2;border-radius:16px;padding:10px 14px;text-decoration:none}
 .cta-note{margin:-6px 0 10px;font-size:14px;color:#3a5c75;font-weight:600}
 .cta:active{transform:translateY(2px);box-shadow:0 3px 0 #b3401f}
 .q{background:var(--card);border-radius:18px;padding:14px 20px 16px;margin:16px 0;border:1px solid var(--line);box-shadow:0 3px 12px rgba(23,54,79,.06)}
@@ -159,7 +166,19 @@ ${tgBox('lesson_footer')}
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
 gtag('config','G-XP595P45PX',{allow_google_signals:false,allow_ad_personalization_signals:false});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tg]');if(a)gtag('event','telegram_click',{from:a.dataset.tg,page:location.pathname})},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/play.html"]');if(a)gtag('event','play_click',{pos:a.dataset.pos||'other',page:location.pathname})},true);
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XP595P45PX';document.head.appendChild(s)}catch(e){}})();
+</script>
+<script>
+(function(){var box=document.querySelector('.mq');if(!box)return;var en=box.lang==='en',done=0,right=0,n=+box.dataset.n;
+function ga(e,p){try{if(window.gtag){p.page=location.pathname;gtag('event',e,p)}}catch(x){}}
+box.addEventListener('click',function(e){var b=e.target.closest('.mqo button');if(!b)return;var it=b.closest('.mqi');if(it.dataset.done)return;it.dataset.done=1;
+var ok=!!b.dataset.ok,i=[].indexOf.call(box.querySelectorAll('.mqi'),it)+1,f=it.querySelector('.mqf'),good=it.querySelector('[data-ok]');
+[].forEach.call(it.querySelectorAll('button'),function(x){x.disabled=true});b.classList.add(ok?'ok':'no');good.classList.add('ok');
+f.hidden=false;f.className='mqf '+(ok?'ok':'no');f.textContent=ok?(en?'✔️ Correct!':'✔️ إجابة صحيحة!'):(en?'The right answer: ':'الإجابة الصحيحة: ')+(ok?'':good.textContent);
+done++;if(ok)right++;ga('mini_quiz_answer',{n:i,correct:ok?1:0});
+if(done===n){var r=box.querySelector('.mqr');r.hidden=false;box.querySelector('.mqs').textContent=(en?'You got '+right+' of '+n+' right'+(right===n?' 🌟':''):'جاوبت '+right+' من '+n+' صح'+(right===n?' 🌟 برافو!':' 💪 كمّل وهتتحسن'));ga('mini_quiz_done',{score:right});}
+});})();
 </script>
 </body>
 </html>
@@ -232,6 +251,56 @@ const SEARCHED = {
     ]
   }
 };
+/* ---------- «جرّب ٣ أسئلة سريعة»: 3 tap questions inside the page (7 Dec 2026) ----------
+   GA4 (28 days to 6 Dec): most search visitors land on lesson and subject pages, read and leave.
+   The child answers 3 easy questions in the page, sees the score, then gets «كمّل مع ريشو» (play.html).
+   Events: mini_quiz_answer (n, correct), mini_quiz_done (score); clicks on play links: play_click (pos). */
+const MQ_TYPES = { mc: 1, fill: 1, tf: 1 };
+function miniItems(ideas, en, seed) {
+  const out = [];
+  for (const idea of ideas) {
+    if (out.length >= 3) break;
+    if (idea.bonus) continue;
+    const vs = (idea.variants || []).filter(v => MQ_TYPES[v.type] && v.mode !== 'boss' && plainOk(v));
+    if (!vs.length) continue;
+    vs.sort((a, b) => (a.level === 'easy' ? 0 : 1) - (b.level === 'easy' ? 0 : 1) || (a.style ? 1 : 0) - (b.style ? 1 : 0));
+    const v = vs[0];
+    let q = v.q, opts, ok;
+    if (v.type === 'tf') { q = (en ? 'True or false? ' : 'صح أم خطأ؟ ') + v.q; opts = en ? ['True', 'False'] : ['صح', 'خطأ']; ok = v.answer === 0 ? 0 : 1; }
+    else {
+      const sh = shuffled(v.options, seed + idea.id);
+      opts = sh.map(([t]) => t); ok = sh.findIndex(([, i]) => i === v.answer);
+      if (v.type === 'fill') q = (en ? 'Complete: ' : 'أكمل: ') + v.q.replace('___', '……');
+    }
+    out.push({ q, opts, ok, hint: v.hint || '', lesson: idea.lesson, v });
+  }
+  /* a lesson with fewer than 3 usable ideas: take a second phrasing of the same ideas */
+  for (const idea of ideas) {
+    if (out.length >= 3) break;
+    if (idea.bonus) continue;
+    for (const v of (idea.variants || []).filter(v => MQ_TYPES[v.type] && v.mode !== 'boss' && plainOk(v))) {
+      if (out.length >= 3 || out.some(x => x.v === v || x.v.q === v.q)) continue;
+      out.push(...miniItems([{ ...idea, variants: [v] }], en, seed + out.length));
+      break;
+    }
+  }
+  return out.slice(0, 3);
+}
+function miniQuiz(list, play, en, heading) {
+  if (list.length < 3) return '';
+  const T = (e, a) => (en ? e : a);
+  return `<section class="mq"${en ? ' dir="ltr" lang="en"' : ''} data-n="${list.length}">
+<h2>${heading}</h2>
+<p class="mq-sub">${T('Tap your answer. No sign-up.', 'اضغط على الإجابة، من غير تسجيل.')}</p>
+${list.map((it, i) => `<div class="mqi">
+<p class="mqq">${i + 1}. ${esc(it.q)}</p>
+<div class="mqo">${it.opts.map((o, j) => `<button type="button"${j === it.ok ? ' data-ok="1"' : ''}>${esc(o)}</button>`).join('')}</div>
+${it.hint ? `<details class="mqh"><summary>💡 ${T('Need a hint?', 'محتاج تلميح؟')}</summary>${esc(it.hint)}</details>` : ''}
+<p class="mqf" hidden></p>
+</div>`).join('\n')}
+<div class="mqr" hidden><p class="mqs"></p><a class="cta" data-pos="mini" href="${play}">🎮 ${T('Keep going with Reesho', 'كمّل باقي الأسئلة مع ريشو')}</a></div>
+</section>`;
+}
 const searchedHtml = f => `<h2>أسئلة يبحث عنها الطلاب عن هذا الدرس</h2>\n` + f.map(([q, a]) => `<section class="q">\n<h3>${esc(q)}</h3>\n<div class="ans">الإجابة: ${esc(a)}</div>\n</section>`).join('\n');
 
 const pages = [];            // { url, priority }
@@ -299,14 +368,15 @@ ${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}
     const body = `${crumbs(bc)}
 <h1>أسئلة على درس ${esc(lessonName)} ${esc(subAr)} ${esc(gradeAr)} – ترم أول</h1>
 <p class="lead">هذه الصفحة للطالب وولي الأمر: أسئلة تدريبية بإجاباتها على درس <strong>${esc(lessonName)}</strong> من ${uw} «${esc(c.titleAr)}» في ${esc(subAr)} ${esc(gradeAr)}، للمنهج المصري. جرّب أن تجيب أولًا ثم اقرأ الإجابة.</p>
-<a class="cta" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 العب أسئلة الدرس ده دلوقتي</a>
+<a class="cta" data-pos="top" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 العب أسئلة الدرس ده دلوقتي</a>
 <p class="cta-note">بدون تسجيل: تبدأ الأسئلة فورًا، وتكتب اسمك في الآخر لو حابب تحفظ نقاطك.</p>
 ${S ? searchedHtml(S.faq) : ''}
 ${!S && items.length ? `<p class="lead"><strong>الخلاصة:</strong> ${esc(items[0].filled || (items[0].q + ' الإجابة: ' + items[0].a))}.</p>` : ''}
+${miniQuiz(miniItems(ideas, s === 'english', slug), `/play.html?ch=${c.id}&amp;l=${n}&amp;from=mini`, s === 'english', s === 'english' ? '🎯 Try 3 quick questions' : '🎯 جرّب ٣ أسئلة سريعة على الدرس')}
 ${concepts.length ? `<h2>أهم ما يغطيه الدرس</h2>\n<ul class="links">${concepts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 <h2>أسئلة تدريبية بالإجابات</h2>
 ${withTg(qHtml, 'lesson')}
-<a class="cta" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 اختبر نفسك في الدرس ده كلعبة</a>
+<a class="cta" data-pos="bottom" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 اختبر نفسك في الدرس ده كلعبة</a>
 <!--LESSON_NAV-->`;
 
     const schema = [
@@ -499,7 +569,9 @@ for (const hub of Object.values(hubs)) {
     for (const l of unit.lessons) {
       const file = path.join(out, l.url.split('/').pop());
       const novL = (examLessons[unit.c.id] || []).filter(x => !x.lessons || x.lessons.has(l.n));
-      const nav = `${novL.map(x => `<p><a href="${x.url}"><strong>${esc(x.name)}</strong></a></p>\n`).join('')}${unit.page ? `<p><a href="${unit.page.url}">${esc(unit.page.name)}</a></p>\n` : ''}<h2>دروس ${unitWord(unit.c)} «${esc(unit.c.titleAr)}»</h2>\n<ul class="links">${unit.lessons.map(x => `<li>${x.n === l.n ? '<strong>' + esc(x.name) + '</strong>' : `<a href="${x.url}">${esc(x.name)}</a>`}</li>`).join('')}</ul>\n<p><a href="/lessons/${hub.s}-${hub.g}.html">كل دروس ${esc(subjAr(hub.s))} ${esc(GRADES[hub.g])}</a></p>`;
+      const nx = unit.lessons.find(x => x.n === l.n + 1);
+      const nextBtn = nx ? `<p class="next"><a href="${nx.url}" data-pos="next">الدرس اللي بعده: ${esc(nx.name)} ←</a></p>\n` : '';
+      const nav = nextBtn + `${novL.map(x => `<p><a href="${x.url}"><strong>${esc(x.name)}</strong></a></p>\n`).join('')}${unit.page ? `<p><a href="${unit.page.url}">${esc(unit.page.name)}</a></p>\n` : ''}<h2>دروس ${unitWord(unit.c)} «${esc(unit.c.titleAr)}»</h2>\n<ul class="links">${unit.lessons.map(x => `<li>${x.n === l.n ? '<strong>' + esc(x.name) + '</strong>' : `<a href="${x.url}">${esc(x.name)}</a>`}</li>`).join('')}</ul>\n<p><a href="/lessons/${hub.s}-${hub.g}.html">كل دروس ${esc(subjAr(hub.s))} ${esc(GRADES[hub.g])}</a></p>`;
       fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('<!--LESSON_NAV-->', nav));
     }
   }
@@ -516,9 +588,15 @@ for (const k of hubKeys) {
   const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, null]];
   const exams = hubs[k].exams || [];
   const examHtml = exams.length ? `<h2>مراجعة قبل الامتحان</h2>\n<ul class="links">${exams.map(x => `<li><a href="${x.url}">${esc(x.name)}</a></li>`).join('')}</ul>\n` : '';
-  const list = examHtml + units.filter(u => u.lessons.length).map(u => `<h2>${unitWord(u.c)} ${u.c.n}: ${esc(u.c.titleAr)}</h2>\n<ul class="links">${u.page ? `<li><a href="${u.page.url}"><strong>${esc(u.page.name)}</strong></a></li>` : ''}${u.lessons.map(l => `<li><a href="${l.url}">${esc(l.name)}</a> <a class="pl" href="/play.html?ch=${u.c.id}&amp;l=${l.n}&amp;from=hub">🎮 العب</a></li>`).join('')}</ul>`).join('\n');
+  const list = examHtml + units.filter(u => u.lessons.length).map(u => `<h2>${unitWord(u.c)} ${u.c.n}: ${esc(u.c.titleAr)}</h2>\n<ul class="links">${u.page ? `<li><a href="${u.page.url}"><strong>${esc(u.page.name)}</strong></a></li>` : ''}${u.lessons.map(l => `<li><a href="${l.url}">${esc(l.name)}</a> <a class="pl" data-pos="list" href="/play.html?ch=${u.c.id}&amp;l=${l.n}&amp;from=hub">🎮 العب</a></li>`).join('')}</ul>`).join('\n');
   const u1 = units.find(u => u.lessons.length);
-  const body = `${crumbs(bc)}\n<h1>أسئلة ${esc(subAr)} ${esc(gradeAr)} بالإجابات</h1>\n<p class="lead">اختر الدرس لتجد أسئلة تدريبية بإجاباتها، ثم العب واختبر نفسك مع ريشو.</p>\n<a class="cta" href="/play.html?ch=${u1.c.id}&amp;l=${u1.lessons[0].n}&amp;from=hub">🎮 العب أول درس دلوقتي</a>\n<p class="cta-note">بدون تسجيل. أو اضغط «🎮 العب» جنب أي درس تحت.</p>\n${list}`;
+  /* the 3 quick questions come from the newest unit on the site (what pupils study now), its first lesson */
+  const uN = units.filter(u => u.lessons.length).pop();
+  const enH = s === 'english';
+  const mqL = uN.lessons[0].n;
+  const mq = miniQuiz(miniItems((ideasByCh[uN.c.id] || []).filter(i => i.lesson === mqL), enH, k), `/play.html?ch=${uN.c.id}&amp;l=${mqL}&amp;from=mini`, enH,
+    enH ? `🎯 Try 3 quick questions: ${esc(uN.c.title || uN.c.titleAr)}` : `🎯 جرّب ٣ أسئلة سريعة من ${unitWord(uN.c)} «${esc(uN.c.titleAr)}»`);
+  const body = `${crumbs(bc)}\n<h1>أسئلة ${esc(subAr)} ${esc(gradeAr)} بالإجابات</h1>\n<p class="lead">اختر الدرس لتجد أسئلة تدريبية بإجاباتها، ثم العب واختبر نفسك مع ريشو.</p>\n<a class="cta" data-pos="top" href="/play.html?ch=${u1.c.id}&amp;l=${u1.lessons[0].n}&amp;from=hub">🎮 العب أول درس دلوقتي</a>\n<p class="cta-note">بدون تسجيل. أو اضغط «🎮 العب» جنب أي درس تحت.</p>\n${mq}\n${list}`;
   const schema = [{ '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'متفوّق · Motafawek', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }, ORG, breadcrumbSchema(bc),
     { '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'ar-EG', isPartOf: { '@id': SITE + '/#site' } }];
   fs.writeFileSync(path.join(out, k + '.html'), shell({ title, desc, url, body, schema }));

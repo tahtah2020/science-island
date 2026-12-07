@@ -548,6 +548,13 @@ GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google 
 - Guests are kept out of the stars list (`LB.counts`) and get no recovery code (`sync.run`/`sync.auto`) until a name is saved.
 - GA4: `lesson_play` (lesson, who = new/guest/player), `guest_save_shown`, `guest_saved`, quiz events with `mode: 'lesson'`; every event carries `guest` 1/0 (register it as an event-scoped custom dimension to split reports).
 
+## «جرّب ٣ أسئلة سريعة» on lesson and subject pages (7 Dec 2026)
+GA4 (28 days to 6 Dec 2026): the most visited search pages are the subject pages (`lessons/science-g4`, `science-g6`, `science-g5`, ~70 sessions each), then the lesson pages; ~75 organic sessions a day land on `/lessons`; `lesson_play` was 12 → 20 → 50 a day on 4-6 Dec.
+- `tools/make_seo_pages.js` `miniItems()` + `miniQuiz()`: 3 tap questions (mc / fill / tf, easy first, no picture questions, no Boss), each with its 💡 hint in a `<details>`; after the 3rd answer the score and «كمّل باقي الأسئلة مع ريشو» (`play.html?…&from=mini`). Lesson pages: after the summary/searched questions; subject pages: from the first lesson of the NEWEST unit on the site, under the top button. A lesson with fewer than 3 usable ideas takes a second phrasing of the same idea; ~45 picture-only lessons have no box.
+- Lesson pages end with «الدرس اللي بعده: … ←» (`p.next`) above the unit's lesson list.
+- GA4 events (lesson pages only, https): `mini_quiz_answer` (`n`, `correct`), `mini_quiz_done` (`score`), `play_click` (`pos` = top / mini / bottom / list / other). `from=mini` reaches `lesson_play`. Register `score` and `pos` as event-scoped custom dimensions to see them in reports.
+- Follow-up after one week (14 Dec 2026): organic sessions on `/lessons`, `mini_quiz_done` ÷ those sessions, `lesson_play` per day and by `from`, `guest_saved`.
+
 ## «ثبّت متفوّق على موبايلك» (install as an app, 4 Dec 2026)
 - `manifest.webmanifest` (name متفوّق, start `/index.html?src=app`, standalone, icons `icon-192.png` / `icon-512.png`) and `sw.js` (caches nothing; only an Arabic «مفيش إنترنت» page when a page cannot load). `common.js` adds the manifest link and registers the worker on every page (https only).
 - `SI.install.box()` + `SI.install.wire(root, from)`: a box «📲 ثبّت متفوّق على موبايلك» + «لاحقًا» (hides it 7 days, `si.pwaHide`). Android/Chrome: shown only after the browser's `beforeinstallprompt`, the button opens the browser's own prompt; iPhone/iPad: a popup with Share ⬆️ → «إضافة إلى الشاشة الرئيسية». Never shown inside the installed app.
