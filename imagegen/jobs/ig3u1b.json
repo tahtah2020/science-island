@@ -1,0 +1,23 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Modern everyday home. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i3_dua_girl_r2",
+   "seed": 3301,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: an 8-year-old girl wearing a light blue headscarf and a long blue dress sits on a green prayer rug in her sunny bedroom making a Muslim supplication: her two hands are held APART at chest height with a small gap between them, both palms open and facing the sky like a bowl; her fingers do not touch; eyes gently closed, peaceful smile."
+  },
+  {
+   "file": "i3_s_perfume_r2",
+   "seed": 3302,
+   "n": 1,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person or composition. New picture with NO people: one small glass perfume bottle with a golden cap standing on a plain wooden shelf in front of a plain pale cream wall; the wall is completely empty, no statues, no pictures, no decorations; a few soft sparkles."
+  }
+ ]
+}
