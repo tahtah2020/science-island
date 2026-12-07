@@ -556,6 +556,13 @@ GA4 (28 days to 6 Dec 2026): the most visited search pages are the subject pages
 - GA4 events (lesson pages only, https): `mini_quiz_answer` (`n`, `correct`), `mini_quiz_done` (`score`), `play_click` (`pos` = top / mini / bottom / list / other). `from=mini` reaches `lesson_play`. Register `score` and `pos` as event-scoped custom dimensions to see them in reports.
 - Follow-up after one week (14 Dec 2026): organic sessions on `/lessons`, `mini_quiz_done` ÷ those sessions, `lesson_play` per day and by `from`, `guest_saved`.
 
+## Searched questions from Search Console (8 Dec 2026)
+Search Console is connected to Windsor.ai (`searchconsole`, `sc-domain:motafawek.com`), so query and page data can be pulled in chat. 28 days to 6 Dec: subject pages get ~6% CTR, lesson pages ~1% at position ~5.
+- `SEARCHED` in `tools/make_seo_pages.js` now also covers `studies-g4-sg4u2-l3` (الأماكن الخدمية), `science-g4-g4c4-l4` (الظل وحركة الشمس), `studies-g5-sg5u2-l4` (البطالمة والرومان); more searched questions on `science-g4-g4c4-l2`, `studies-g4-sg4u1-l1`, `science-g5-ch1-l1`; shorter titles «السؤال؟ الإجابة + أسئلة <مادة> <صف> | متفوّق».
+- Answers come from the `explain` text of the site's own questions files (written from the book); Drive has no readable copy of these lessons.
+- A searched page's meta description shows the question, the START of the answer (≤ 70 letters + «…») and «الإجابة كاملة في الصفحة…»: a full answer in the snippet gave people no reason to click. The full answer stays at the top of the page.
+- Baseline (28 days to 6 Dec, clicks/impressions): g4c4-l2 24/3494, sg4u2-l3 3/718, sg4u1-l1 7/424, g4c4-l4 2/458, sg5u2-l4 4/416, ch1-l1 3/397. Compare after 2-3 weeks (Google needs time to re-crawl).
+
 ## «ثبّت متفوّق على موبايلك» (install as an app, 4 Dec 2026)
 - `manifest.webmanifest` (name متفوّق, start `/index.html?src=app`, standalone, icons `icon-192.png` / `icon-512.png`) and `sw.js` (caches nothing; only an Arabic «مفيش إنترنت» page when a page cannot load). `common.js` adds the manifest link and registers the worker on every page (https only).
 - `SI.install.box()` + `SI.install.wire(root, from)`: a box «📲 ثبّت متفوّق على موبايلك» + «لاحقًا» (hides it 7 days, `si.pwaHide`). Android/Chrome: shown only after the browser's `beforeinstallprompt`, the button opens the browser's own prompt; iPhone/iPad: a popup with Share ⬆️ → «إضافة إلى الشاشة الرئيسية». Never shown inside the installed app.
