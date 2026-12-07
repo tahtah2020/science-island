@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Friendship · Faith and Friendship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261207t185556">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Friendship.</noscript>
+<script src="firebase-config.js?v=20261207t185556"></script>
+<script src="chapters.js?v=20261207t185556"></script>
+<script src="common.js?v=20261207t185556"></script>
+<script src="game_kit.js?v=20261207t185556"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Friendship «درب الصداقة» · the game of «الإيمان والصداقة» (Islamic Education g3, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat At-Tariq 1-5: the picture shows the sky and the star, the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 faith in Allah · 2 Surat At-Tariq · 3 the conditions of prayer · 4 Al-Isra and Al-Mi'raj · 5 Abu Bakr · 6 friendship
+   Stage 3 (Speed Round): does this behaviour show faith in Allah? (lessons 1 and 6)
+   EVERY question has a generated picture (islamic/assets/i3c_*.webp, 7 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, Abu Bakr, any companion, Jibril (places and things only; ordinary children). Every hijab covers all the hair. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i3c_stars' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig3u3', logo: '🤝', title: ['Path of Friendship', 'درب الصداقة'], sub: ['Unit 3 · Faith and Friendship', 'الوحدة 3 · الإيمان والصداقة'],
+  bg: 'islamic/assets/bg_ig3u3.svg', bgc: '#e3eefc', label: ['Path of Friendship', 'درب الصداقة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: Surat At-Tariq 1-5 */
+const WARM = [['i3c_stars', 'وَالسَّمَاءِ وَ___', 'الطَّارِقِ', ['الْأَعْلَى', 'الْغَاشِيَةِ']], ['i3c_tariq', 'النَّجْمُ ___', 'الثَّاقِبُ', ['الطَّارِقُ', 'الْحَافِظُ']],
+  ['i3c_study', 'إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا ___', 'حَافِظٌ', ['نَاصِرٌ', 'ثَاقِبٌ']], ['i3c_peaks', 'فَلْيَنظُرِ الْإِنسَانُ مِمَّ ___', 'خُلِقَ', ['رُفِعَ', 'نُصِبَ']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat At-Tariq: ﴿${verse}﴾`, P(`أهلًا بك في درب الصداقة! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة الطارق: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الصداقة! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة الطارق: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from the start.', P('ردّد الآيات من أولها: والسماء والطارق ...', 'ردّدي الآيات من أولها: والسماء والطارق ...')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · faith in Allah */
+  await ask('i3c_scholar', 'Mission 1: faith in Allah is…', 'المهمة ١: الإيمان بالله (تعالى) هو ___ أركان الإيمان.', ['أول', 'ثاني', 'ثالث'], 'It comes first.', 'ردّد حديث جبريل: أن تؤمن بالله، ...', 'صح! وهو أساس الدين.', 'point');
+  await ask('i3c_sunny', 'What did Allah create to light the day?', 'ماذا خلق الله (عز وجل) ليضيء لنا النهار؟', ['الشمس', 'القمر', 'النجوم'], 'We see it in the day.', 'نراها عالية في النهار.', 'برافو! والقمر ينير الليل، والنجوم تزين السماء.');
+  await ask('i3c_moon', 'Why does the believer avoid wrongdoing?', 'لماذا يمتنع المؤمن عن الظلم والشر؟', ['لأنه يعلم أن الله يسمعه ويراه', 'لأنه يخاف من أصدقائه فقط', 'لأنه لا يعرف الشر'], 'Allah hears and sees.', 'الله السميع البصير.', 'صح! فيطمئن قلبه ويستقيم سلوكه.');
+
+  /* Mission 2 · Surat At-Tariq */
+  await ask('i3c_tariq', 'Mission 2: what does «Ath-Thaqib» mean?', 'المهمة ٢: ما معنى (الثَّاقِبُ)؟', ['المضيء المتوهج', 'المرتفع', 'الكبير'], 'Its light is strong.', 'ضوؤه قوي يثقب الظلام.', 'صح! والطارق: نجم يضيء في الليل.', 'point');
+  await ask('i3c_honest', 'What do we learn from «every soul has a guardian over it»?', 'ماذا نتعلم من قوله (تعالى): ﴿إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ﴾؟', ['مع كل إنسان ملك يسجّل أعماله', 'لا أحد يرى أعمالنا', 'النجوم تحفظنا'], 'The guardian is an angel.', 'الحافظ ملك يسجّل الخير والشر.', 'برافو! فلا يضيع شيء نفعله.');
+  await ask('i3c_peaks', 'Surat At-Tariq is…', 'سورة الطارق سورة:', ['مكية', 'مدنية', 'نزلت في الطائف'], 'Like Al-A\'la.', 'مثل سورتي الغاشية والأعلى.', 'صح! وآياتها سبع عشرة آية.');
+
+  /* Mission 3 · conditions of prayer */
+  await ask('i3c_clock_noon', 'Mission 3: can we pray Dhuhr before its time?', 'المهمة ٣: هل تصح صلاة الظهر قبل دخول وقتها؟', ['لا تصح؛ دخول الوقت شرط', 'تصح في أي وقت', 'تصح في المسجد فقط'], 'The first condition.', 'أول شروط صحة الصلاة.', 'صح!', 'point');
+  await ask('i3c_wudu', 'Purity of the body is by…', 'تكون طهارة الجسد بـ:', ['الوضوء أو الاغتسال', 'لبس ملابس جديدة', 'تنظيف المكان'], 'Water.', 'نغسل أعضاءنا بالماء.', 'برافو! والطهارة تشمل الجسد والثوب والمكان.');
+  await ask('i3c_clean_rug', 'Where is the intention?', 'النية في الصلاة محلها:', ['القلب', 'اللسان', 'اليد'], 'Inside us.', 'أن أقصد بقلبي القيام للصلاة.', 'صح! وقبلتنا الكعبة.');
+
+  /* Mission 4 · Al-Isra and Al-Mi'raj (places only) */
+  await ask('i3c_night_light', 'Mission 4: Allah took His Prophet by night from Makkah to…', `المهمة ٤: أسرى الله بنبيه ${PBUH} ليلًا من مكة إلى:`, ['المسجد الأقصى', 'المدينة المنورة', 'الطائف'], 'In Jerusalem.', 'في بيت المقدس.', 'صح! وصلى إمامًا بالأنبياء.', 'point');
+  await ask('i3c_paradise', 'What gift did Allah give in this journey?', 'ما الهدية الربانية للنبي وأمته في رحلة الإسراء والمعراج؟', ['الصلاة', 'الزكاة', 'الصيام'], 'Five times a day.', 'تصلنا بربنا خمس مرات كل يوم.', 'برافو! فُرضت في السماء لأهميتها.');
+  await ask('i3c_dome', 'A lesson from the journey…', 'من الدروس المستفادة من رحلة الإسراء والمعراج:', ['أن بعد العسر يسرًا', 'أن النبي لن يواجه صعوبات بعدها', 'أن قريشًا آمنت فورًا'], 'It came after the year of sorrow.', 'جاءت الرحلة بعد عام الحزن.', 'صح! ووراء كل محنة منحة.');
+
+  /* Mission 5 · Abu Bakr (no person drawn) */
+  await ask('i3c_calligraphy', 'Mission 5: why was Abu Bakr called As-Siddiq?', 'المهمة ٥: لماذا لُقّب أبو بكر (رضي الله عنه) بالصديق؟', ['لأنه كان يصدّق النبي في كل ما يقول', 'لأنه كان كثير الأصدقاء', 'لأنه كان غنيًّا'], 'Especially after Al-Isra.', 'كان أول من صدّق النبي في رحلة الإسراء.', 'صح!', 'point');
+  await ask('i3c_peaks', 'Which journey did Abu Bakr make with the Prophet?', `رافق أبو بكر النبي ${PBUH} في:`, ['الهجرة إلى المدينة', 'رحلته إلى الطائف', 'الإسراء والمعراج'], 'From Makkah to Madinah.', 'وكان معه في غار ثور.', 'برافو! تحمّل معه مشقة الطريق.');
+  await ask('i3c_coins', 'After the Prophet died, Abu Bakr became…', `بعد وفاة النبي ${PBUH} أصبح أبو بكر:`, ['أول خليفة للمسلمين', 'ثاني خليفة', 'تاجرًا في الطائف'], 'He led the nation.', 'حمل أمانة الأمة من بعده.', 'صح! وقاد الأمة بحكمة وعدل.');
+
+  /* Mission 6 · friendship */
+  await ask('i3c_friends', 'Mission 6: friendship is built on…', 'المهمة ٦: تقوم الصداقة على:', ['المودة والتعاون', 'الكذب والخصام', 'السخرية'], 'Love and help.', 'من أسمى العلاقات الإنسانية.', 'صح! وتُبنى على الصدق والإخلاص.', 'point');
+  await ask('i3c_friend_help', 'The good friend…', 'الصديق الصالح هو الذي:', ['يفرح عند نجاح صديقه', 'يغار من صديقه', 'يسخر من صديقه'], 'He wishes him happiness.', 'يتمنى لصديقه السعادة.', 'برافو!');
+  await ask('i3c_friend_comfort', '«A man follows the religion of his…»', 'أكمل قول النبي: «الرجل على دين ___، فلينظر أحدكم من يخالل»', ['خليله', 'جاره', 'معلمه'], 'His companion.', 'الخليل: الصاحب.', 'صح! فلنختر أصدقاءنا بعناية.');
+}
+/* Speed Round: does this behaviour show faith in Allah? */
+const AD = [['الاجتهاد في المذاكرة', 'y', 'i3c_study'], ['السخرية من الزملاء الجدد', 'n', 'i3c_mock'], ['الرفق بالحيوان', 'y', 'i3c_cat'], ['مساعدة كبار السن في عبور الشارع', 'y', 'i3c_cross'],
+  ['إلقاء القمامة في الشارع', 'n', 'i3c_litter'], ['ردّ الشيء المفقود إلى صاحبه', 'y', 'i3c_honest'], ['الكذب على الصديق', 'n', 'i3c_whisper_lie'], ['مساعدة الصديق في دروسه', 'y', 'i3c_friend_help'], ['مواساة الصديق الحزين', 'y', 'i3c_friend_comfort']];
+const WHY = { y: T('Yes: a believer does good.', 'نعم، المؤمن يسعى في فعل الخير.'), n: T('No: a believer avoids harm.', 'لا، المؤمن يبتعد عن الشر والأذى.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i3c_friends');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Yes ✓', 'يعكس الإيمان ✓'), value: 'y', c: 0 }, { label: T('No ✗', 'لا يعكسه ✗'), value: 'n', c: 2 }],
+    ask: T('Does it show faith in Allah?', 'هل هذا السلوك يعكس الإيمان بالله؟'),
+    intro: T('Speed Round! Does this behaviour show faith in Allah?', P('جولة السرعة! هل هذا السلوك يعكس الإيمان بالله؟ اختر بسرعة!', 'جولة السرعة! هل هذا السلوك يعكس الإيمان بالله؟ اختاري بسرعة!')),
+    think: T('Is it good, or does it hurt someone?', 'هل هو فعل خير، أم فيه أذى لأحد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Friendship: Surat At-Tariq, faith in Allah, the conditions of prayer, Al-Isra and Al-Mi'raj, Abu Bakr As-Siddiq, and friendship.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الصداقة: سورة الطارق، والإيمان بالله، وشروط الصلاة، والإسراء والمعراج، وأبو بكر الصديق، والصداقة.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الصداقة: سورة الطارق، والإيمان بالله، وشروط الصلاة، والإسراء والمعراج، وأبو بكر الصديق، والصداقة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know verses of Surat At-Tariq, faith in Allah, the conditions of prayer, Al-Isra and Al-Mi\'raj, the story of Abu Bakr, and how to choose a good friend. Next, try the questions of this unit.',
+      P('أصبحت تعرف آيات من سورة الطارق، والإيمان بالله، وشروط صحة الصلاة، والإسراء والمعراج، وقصة أبي بكر الصديق، وكيف تختار الصديق الصالح. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين آيات من سورة الطارق، والإيمان بالله، وشروط صحة الصلاة، والإسراء والمعراج، وقصة أبي بكر الصديق، وكيف تختارين الصديقة الصالحة. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -922,6 +922,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig3u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig3u2.svg', quizBg: 'islamic/assets/bg_ig3u2.svg',
     questionsAr: 'islamic/questions_ig3u2_ar.js', art: 'islamic/i3u2_art.js' },
+  { id: 'ig3u3', subject: 'islamic', grade: 'g3', n: 3, title: 'Faith and Friendship', titleAr: 'الإيمان والصداقة', icon: '🤝', tint: '#e3eefc', ready: true, bookOrder: true, questMax: 20,
+    lessons: ['Faith in Allah', 'Surat At-Tariq', 'Conditions of a Valid Prayer', 'Al-Isra and Al-Mi\'raj', 'Abu Bakr As-Siddiq', 'Friendship'],
+    lessonsAr: ['الإيمان بالله تعالى', 'سورة الطارق', 'شروط صحة الصلاة', 'الإسراء والمعراج', 'أبو بكر الصديق رضي الله عنه', 'الصداقة'],
+    game: { href: 'islamic-friends.html', name: "Path of Friendship", nameAr: "درب الصداقة", icon: '🤝', hint: 'Verses of Surat At-Tariq, faith in Allah, the conditions of prayer, Al-Isra and Al-Mi\'raj, Abu Bakr and friendship!', hintAr: 'آيات سورة الطارق، والإيمان بالله، وشروط الصلاة، والإسراء والمعراج، وأبو بكر الصديق، والصداقة!' },
+    map: { img: 'islamic/assets/map_ig3u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig3u3.svg', quizBg: 'islamic/assets/bg_ig3u3.svg',
+    questionsAr: 'islamic/questions_ig3u3_ar.js', art: 'islamic/i3u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

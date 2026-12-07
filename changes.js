@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-07', title: 'التربية الإسلامية للصف الثالث: الوحدة الثالثة «الإيمان والصداقة»',
+    items: [
+      { text: '١٧٢ سؤالًا على الدروس الستة بترتيب الكتاب، مع تلميح لكل سؤال' },
+      { text: 'لعبة «درب الصداقة»: آيات سورة الطارق، وست مهمات، وجولة سرعة: هل هذا السلوك يعكس الإيمان بالله؟ وصورة لكل سؤال', links: [{ label: 'درب الصداقة', href: 'islamic-friends.html', ch: 'ig3u3' }] }
+    ] },
   { date: '2026-12-07', title: 'أسئلة سريعة في صفحات الدروس',
     items: [
       { text: '٣ أسئلة تفاعلية في كل صفحة درس وصفحة مادة، ثم «كمّل مع ريشو»' },
