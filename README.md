@@ -543,6 +543,9 @@ GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google 
 - Where: quiz results (not for a guest, who saves the name first) and `chapters.html` under «شارك متفوّق».
 - GA4: `install_shown`, `install_click` (how prompt/ios), `install_choice` (outcome), `install_later`, `app_installed`, `app_open` (once per session when opened from the icon).
 
+## Ratings page `reviews.html` (7 Dec 2026)
+Each rating card shows, before the unit tags, the student's grade (orange tag, from the unit's `grade`: a student sees only his grade's units) and the subject's Arabic name.
+
 ## «آراء الأبطال» on the home page (4 Dec 2026)
 Up to 10 different children (one answer per name) from the newest 40 answers the owner showed (`showcase`, chosen on `reviews.html`), shuffled on every visit, one card at a time: swipe sideways or the ‹ › arrows with «3 / 10». The next card comes every 5 seconds while the list is on screen, until the child touches it. The 40 rows are kept on the device for 6 hours (`si.says`) so each visit does not read Firestore again. More variety = show more answers from `reviews.html`.
 

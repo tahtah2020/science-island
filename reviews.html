@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261207t074405">
+<link rel="stylesheet" href="common.css?v=20261207t151737">
 <style>
 /* Owner's page: ratings and messages. Only the owner's Google account can read them
    (the Firestore rules decide that, not this page). */
@@ -41,6 +41,7 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
 .dist .tr i{display:block;height:100%;min-width:0;border-radius:4px;background:var(--primary)}
 .dist .ct{font-family:"Nunito",sans-serif;font-weight:900;font-size:15px;min-width:2ch;text-align:left;direction:ltr}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag.grade{background:#fde8c8;border-color:#f7b267;color:#7a4300;font-weight:900}
 .chip{font:inherit;font-weight:800;font-size:15px;border:3px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:5px 14px;min-height:40px;cursor:pointer}
 .chip[aria-pressed="true"]{border-color:var(--primary);background:#e3f1f7}
 .list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
@@ -138,15 +139,18 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
   </main>
 </div>
 <noscript>Please turn on JavaScript.</noscript>
-<script src="firebase-config.js?v=20261207t074405"></script>
-<script src="chapters.js?v=20261207t074405"></script>
-<script src="common.js?v=20261207t074405"></script>
+<script src="firebase-config.js?v=20261207t151737"></script>
+<script src="chapters.js?v=20261207t151737"></script>
+<script src="common.js?v=20261207t151737"></script>
 <script>
 (async () => {
   'use strict';
   const $ = s => document.querySelector(s), esc = SI.esc;
   const show = id => ['gate', 'denied', 'panel'].forEach(k => { $('#' + k).hidden = k !== id; });
   const FACES = {}; SI.rate.CHOICES.forEach(c => { FACES[c.v] = c; });
+  /* each rating shows the student's grade first (owner, 7 Dec 2026): a student sees only his grade's units, so the unit's grade is his grade */
+  const GRADE_AR = { g1: 'الصف الأول', g2: 'الصف الثاني', g3: 'الصف الثالث', g4: 'الصف الرابع', g5: 'الصف الخامس', g6: 'الصف السادس', p1: 'الصف الأول الإعدادي', p2: 'الصف الثاني الإعدادي', p3: 'الصف الثالث الإعدادي' };
+  const subjAr = ch => { const sb = SI.subjectById(SI.chSubject(ch)); return sb ? (sb.titleAr || sb.title || '') : ''; };
   const WANTS = {}; SI.rate.WANTS.forEach(w => { WANTS[w.k] = w; });
   const ROLES = { parent: 'ولي أمر', teacher: 'معلم', other: 'آخر' };
   const FROM = { results: 'بعد شاشة النتيجة', map: 'عند الخروج من الخريطة' };
@@ -217,7 +221,7 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
         <div class="body">
         <div class="who"><b dir="auto">${esc(r.name || '—')}</b><span class="lab">${esc(f.ar)}</span></div>
         <div class="tags">
-          ${ch ? `<span class="tag">${SI.isUnits(ch) ? 'الوحدة' : 'الفصل'} ${ch.n}</span><span class="tag en">${esc(ch.title)}</span>` : ''}
+          ${ch ? `<span class="tag grade">${esc(GRADE_AR[SI.chGrade(ch)] || '')}</span><span class="tag">${esc(subjAr(ch))}</span><span class="tag">${SI.isUnits(ch) ? 'الوحدة' : 'الفصل'} ${ch.n}</span><span class="tag en">${esc(ch.title)}</span>` : ''}
           ${r.at ? `<span class="tag">${esc(when(r.at))}</span>` : ''}
           ${FROM[r.from] ? `<span class="tag">${FROM[r.from]}</span>` : ''}
           ${r.shown ? '<span class="tag on">معروض في الرئيسية</span>' : ''}
