@@ -85,3 +85,8 @@ const palm = (x, y, k) => g(x, y, k, `${shadow}<path d="M0 30q-6 -40 4 -74" fill
 /* Grade 3 · Unit 1 «الثقة بالله»: lanterns, a crescent, a mosque (Friday prayer), palms (the desert of the Year of Sorrow), a book (the Quran) */
 build('ig3u1', mosque(160, 930, 1.9) + lantern(470, 1170, 1.1) + crescent(1000, 300, 1.6) + book(250, 340, 1.5) + lantern(660, 1150, 1.3) + palm(1060, 520, 1.5) + palm(130, 590, 1.3),
   `${mosque(300, 770, 2.4)}${lantern(600, 760, 2)}${palm(900, 770, 2.2)}${crescent(1180, 740, 2)}`);
+
+/* Grade 3 · Unit 2 «الإيمان والمحبة»: hearts (love), palms with dates (Isa's palm), a mosque (Eid prayer), lanterns, a crescent */
+const heart = (x, y, k) => g(x, y, k, `${shadow}<path d="M0 26c-30 -22 -46 -36 -46 -54c0 -14 11 -24 24 -24c10 0 17 6 22 14c5 -8 12 -14 22 -14c13 0 24 10 24 24c0 18 -16 32 -46 54z" fill="#f28da0" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-26 -36q-8 4 -8 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`);
+build('ig3u2', heart(170, 960, 1.6) + palm(470, 1180, 1.2) + crescent(1000, 300, 1.5) + mosque(230, 360, 1.7) + lantern(660, 1150, 1.2) + heart(1060, 560, 1.3) + palm(120, 600, 1.3),
+  `${heart(300, 760, 2.2)}${mosque(600, 770, 2.2)}${palm(900, 770, 2.2)}${lantern(1180, 760, 2)}`);

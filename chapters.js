@@ -915,6 +915,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig3u1.svg', quizBg: 'islamic/assets/bg_ig3u1.svg',
     questionsAr: 'islamic/questions_ig3u1_ar.js', art: 'islamic/i3u1_art.js' },
+  { id: 'ig3u2', subject: 'islamic', grade: 'g3', n: 2, title: 'Faith and Love', titleAr: 'الإيمان والمحبة', icon: '💚', tint: '#fde6ea', ready: true, bookOrder: true, questMax: 20,
+    lessons: ['Islam and Faith', 'Surat Al-A\'la', 'The Two Eid Prayers', 'The Prophet\'s Journey to Taif', 'Allah\'s Prophet Isa', 'A Quality of the Believer: Love'],
+    lessonsAr: ['بين الإسلام والإيمان', 'سورة الأعلى', 'صلاة العيدين', 'رحلة النبي (صلى الله عليه وسلم) إلى الطائف', 'نبي الله عيسى عليه السلام', 'من صفات المؤمن: المحبة'],
+    game: { href: 'islamic-love.html', name: "Path of Love", nameAr: "درب المحبة", icon: '💚', hint: 'Complete verses of Surat Al-A\'la, Islam and faith, the Eid prayer, the journey to Taif, the story of Isa and love!', hintAr: 'أكمل آيات سورة الأعلى، والإسلام والإيمان، وصلاة العيد، ورحلة الطائف، وقصة نبي الله عيسى، والمحبة!' },
+    map: { img: 'islamic/assets/map_ig3u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig3u2.svg', quizBg: 'islamic/assets/bg_ig3u2.svg',
+    questionsAr: 'islamic/questions_ig3u2_ar.js', art: 'islamic/i3u2_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

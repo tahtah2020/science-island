@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Love · Faith and Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261207t175428">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Love.</noscript>
+<script src="firebase-config.js?v=20261207t175428"></script>
+<script src="chapters.js?v=20261207t175428"></script>
+<script src="common.js?v=20261207t175428"></script>
+<script src="game_kit.js?v=20261207t175428"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Love «درب المحبة» · the game of «الإيمان والمحبة» (Islamic Education g3, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-A'la 1-5: the picture shows Allah's creation, the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 Islam and faith · 2 Surat Al-A'la · 3 the Eid prayer · 4 the journey to Taif · 5 Isa (peace be upon him) · 6 love
+   Stage 3 (Speed Round): a pillar of Islam or a pillar of faith? (lesson 1)
+   EVERY question has a generated picture (islamic/assets/i3b_*.webp, 7 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, Maryam, Isa, Jibril (places and things only; ordinary children and worshippers). Every hijab covers all the hair. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i3b_eid_morning' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig3u2', logo: '💚', title: ['Path of Love', 'درب المحبة'], sub: ['Unit 2 · Faith and Love', 'الوحدة 2 · الإيمان والمحبة'],
+  bg: 'islamic/assets/bg_ig3u2.svg', bgc: '#fde6ea', label: ['Path of Love', 'درب المحبة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: the picture shows the creature named in the verse; the child picks the verb that completes it */
+/* Warm Up: the picture shows what Allah created; the child picks the word that completes the verse */
+const WARM = [['i3b_butterfly', 'الَّذِي خَلَقَ ___', 'فَسَوَّى', ['فَهَدَى', 'أَحْوَى']], ['i3b_bird_chicks', 'وَالَّذِي قَدَّرَ ___', 'فَهَدَى', ['فَسَوَّى', 'أَحْوَى']],
+  ['i3b_pasture', 'وَالَّذِي ___ الْمَرْعَى', 'أَخْرَجَ', ['قَدَّرَ', 'خَلَقَ']], ['i3b_hay', 'فَجَعَلَهُ غُثَاءً ___', 'أَحْوَى', ['فَسَوَّى', 'فَهَدَى']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-A'la: ﴿${verse}﴾`, P(`أهلًا بك في درب المحبة! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة الأعلى: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب المحبة! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة الأعلى: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from the start.', P('ردّد الآيات من أولها: سبّح اسم ربك الأعلى، الذي خلق ...', 'ردّدي الآيات من أولها: سبّح اسم ربك الأعلى، الذي خلق ...')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · Islam and faith */
+  await ask('i3b_classroom', 'Mission 1: Islam and faith…', 'المهمة ١: سأل المعلم عن العلاقة بين الإسلام والإيمان. الإسلام والإيمان:', ['يكمل بعضهما بعضًا', 'مختلفان تمامًا', 'لا يلتقيان'], 'They complete each other.', 'الإسلام هو الأساس، ومنه يبدأ طريق الإيمان.', 'صح! الإسلام أساس الدين، والإيمان تصديق في القلب.', 'point');
+  await ask('i3b_classroom', 'Where is faith?', 'أين يكون الإيمان؟', ['في القلب', 'في الأعمال فقط', 'في المدرسة'], 'Believing is inside us.', 'الإيمان تصديق، والتصديق شيء داخلنا.', 'برافو! ثم يظهر بالقول والعمل.');
+  await ask('i3b_s_pray', 'How many pillars does Islam have?', 'على كم ركن بُني الإسلام؟', ['خمسة', 'ستة', 'أربعة'], 'Recite the hadith.', 'ردّد الحديث: بني الإسلام على ...', 'صح! الشهادتان والصلاة والزكاة والحج والصوم.');
+
+  /* Mission 2 · Surat Al-A'la */
+  await ask('i3b_garden_view', 'Mission 2: why do we say «Subhan Allah» when we see a beautiful view?', 'المهمة ٢: لماذا نقول «سبحان الله» كلما رأينا منظرًا جميلًا؟', ['لأننا نعظّم الله الذي خلق كل شيء بجمال وحكمة', 'لأننا نشعر بالتعب', 'لأن المنظر قديم'], 'Who made it?', 'من خلق هذا المنظر الجميل؟', 'صح! التسبيح تنزيه الله وتعظيمه.', 'point');
+  await ask('i3b_butterfly', 'What does «fasawwa» mean?', 'ما معنى (فَسَوَّى)؟', ['أتقن خلقه', 'أرشده', 'جعله يابسًا'], 'Allah made everything perfect.', 'خلق الله كل شيء في أحسن صورة.', 'برافو! و(فهدى): أرشد كل مخلوق إلى ما يناسبه.');
+  await ask('i3b_hay', 'What does «ahwa» mean?', 'ما معنى (أَحْوَى)؟', ['أسود بعد الخضرة', 'أخضر جميل', 'أبيض ناصع'], 'The colour of dried grass.', 'لون النبات بعد أن يجف.', 'صح! والله قادر على تغيير النبات وتبديله.');
+
+  /* Mission 3 · the Eid prayer */
+  await ask('i3b_eid_clothes', 'Mission 3: when does the Eid prayer start?', 'المهمة ٣: متى يبدأ وقت صلاة العيدين؟', ['صباح يوم العيد بعد ارتفاع الشمس', 'بعد صلاة العصر', 'في منتصف الليل'], 'In the morning.', 'قالت فاطمة: صباح يوم العيد.', 'صح! ويستمر حتى قبيل صلاة الظهر.', 'point');
+  await ask('i3b_eid_rows', 'How many rak\'as is the Eid prayer?', 'كم ركعة صلاة العيد؟', ['ركعتان', 'ثلاث ركعات', 'أربع ركعات'], 'Ahmad answered.', 'أجاب أحمد إجابة صحيحة.', 'برافو! في الأولى ٧ تكبيرات، وفي الثانية ٥.');
+  await ask('i3b_eid_morning', 'When is the Eid sermon?', 'خطبة العيد تكون:', ['بعد الصلاة', 'قبل الصلاة', 'لا توجد خطبة'], 'Unlike Friday.', 'في الجمعة قبل الصلاة، وفي العيد عكسها.', 'صح! وليس لصلاة العيد أذان ولا إقامة.');
+
+  /* Mission 4 · the journey to Taif (places only) */
+  await ask('i3b_taif_orchard', 'Mission 4: why did the Prophet go to Taif?', `المهمة ٤: لماذا ذهب النبي ${PBUH} إلى الطائف؟`, ['لدعوة أهلها للإسلام', 'للراحة والنزهة', 'لزيارة أصدقائه'], 'He called people to Allah.', 'كان يبحث عمن ينصر دين الله.', 'صح!', 'point');
+  await ask('i3b_stones', 'How did Thaqif receive his call?', 'كيف استقبلت قبيلة ثقيف دعوته؟', ['بالرفض والتكذيب', 'بالترحيب والإسلام', 'بالاستماع والمناقشة'], 'They did not accept.', 'حرّضوا عليه سفهاءهم.', 'صح! رموه بالحجارة حتى سالت منه الدماء.');
+  await ask('i3b_two_mountains', 'The angel of the mountains came. What did the Prophet answer?', `جاء ملك الجبال. بماذا ردّ النبي ${PBUH}؟`, ['بل أرجو أن يخرج الله من أصلابهم من يعبد الله وحده', 'أهلكهم جميعًا', 'لا أريد أن أراهم'], 'He forgave.', 'أبى إلا العفو.', 'برافو! جاء رحمة للعالمين.');
+
+  /* Mission 5 · Isa (peace be upon him) — places and things only */
+  await ask('i3b_mihrab', 'Mission 5: which angel gave Maryam the good news?', 'المهمة ٥: كانت السيدة مريم عابدة في محرابها. من الملك الذي بشّرها بابن مبارك؟', ['جبريل', 'ميكائيل', 'إسرافيل'], 'The angel who asked about faith.', 'الملك الذي سأل النبي عن الإيمان.', 'صح!', 'point');
+  await ask('i3b_old_book', 'Which book did Allah send down to Isa?', 'ما الكتاب الذي أنزله الله (تعالى) على سيدنا عيسى؟', ['الإنجيل', 'التوراة', 'القرآن'], 'Remember the lesson.', 'الكتاب الذي جاءه مع الوحي.', 'برافو! ودعا قومه إلى الإخلاص في العبادة.');
+  await ask('i3b_clay_bird', 'Allah supported Isa with…', 'أيّد الله (تعالى) نبيه عيسى بـ:', ['المعجزات', 'المال الكثير', 'الجيوش'], 'Signs that show he is a prophet.', 'كان يحيي الموتى ويشفي المرضى بإذن الله.', 'صح! وكلها دليل على صدق نبوته.');
+
+  /* Mission 6 · love */
+  await ask('i3b_garden_view', 'Mission 6: true love is shown by…', 'المهمة ٦: المحبة الحقيقية تترجم بـ:', ['الأفعال', 'الأقوال فقط', 'السكوت'], 'Kindness and good treatment.', 'في الرفق والتعامل الحسن.', 'صح! كما جسّدها النبي.', 'point');
+  await ask('i3b_handshake', 'What do we do to show our love for people?', 'ماذا نفعل لنظهر محبتنا للناس؟', ['نساعدهم ونبتسم لهم', 'نتركهم', 'نغضب منهم'], 'Help and a smile.', 'المحبة لطف وعطاء.', 'برافو!');
+  await ask('i3b_girls_hug', 'Complete the hadith…', 'أكمل قول النبي: «لا يؤمن أحدكم حتى يحب لأخيه ___»', ['ما يحب لنفسه', 'ما يكره', 'ما يملك'], 'What you love for yourself.', 'نحب لغيرنا مثل ما نحب لأنفسنا.', 'صح! المحبة دليل على الإيمان.');
+}
+/* Speed Round: a pillar of Islam or a pillar of faith? each item has its own picture */
+const AD = [['الصلاة', 'i', 'i3b_s_pray'], ['الزكاة', 'i', 'i3b_s_zakat'], ['صوم رمضان', 'i', 'i3b_s_iftar'], ['الحج', 'i', 'i3b_s_kaaba'], ['الشهادتان', 'i', 'i3b_s_shahada'],
+  ['الإيمان بالكتب السماوية', 'f', 'i3_quran_stand'], ['الإيمان بالملائكة', 'f', 'i3b_s_sky'], ['التصديق بالرسل', 'f', 'i3b_s_road'], ['الإيمان باليوم الآخر', 'f', 'i3b_s_sunrise']];
+const WHY = { i: T('A pillar of Islam.', 'من أركان الإسلام: عبادة نؤديها.'), f: T('A pillar of faith.', 'من أركان الإيمان: نصدّق به بقلوبنا.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i3b_eid_morning');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Islam', 'ركن إسلام'), value: 'i', c: 0 }, { label: T('Faith', 'ركن إيمان'), value: 'f', c: 2 }],
+    ask: T('A pillar of Islam or of faith?', 'من أركان الإسلام أم من أركان الإيمان؟'),
+    intro: T('Speed Round! A pillar of Islam or of faith?', P('جولة السرعة! هل هذا من أركان الإسلام أم من أركان الإيمان؟ اختر بسرعة!', 'جولة السرعة! هل هذا من أركان الإسلام أم من أركان الإيمان؟ اختاري بسرعة!')),
+    think: T('Is it worship we do, or something we believe in our hearts?', 'هل هو عبادة نؤديها، أم شيء نصدّق به بقلوبنا؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Love: Surat Al-A'la, Islam and faith, the Eid prayer, the journey to Taif, the story of Isa, and love.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب المحبة: سورة الأعلى، والإسلام والإيمان، وصلاة العيد، ورحلة الطائف، وقصة نبي الله عيسى، والمحبة.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب المحبة: سورة الأعلى، والإسلام والإيمان، وصلاة العيد، ورحلة الطائف، وقصة نبي الله عيسى، والمحبة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know verses of Surat Al-A\'la, the pillars of Islam and faith, the Eid prayer, the journey to Taif, the story of Isa, and how true love shows in our actions. Next, try the questions of this unit.',
+      P('أصبحت تعرف آيات من سورة الأعلى، وأركان الإسلام والإيمان، وصلاة العيد، ورحلة الطائف، وقصة نبي الله عيسى، وكيف تظهر المحبة الحقيقية في أفعالنا. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين آيات من سورة الأعلى، وأركان الإسلام والإيمان، وصلاة العيد، ورحلة الطائف، وقصة نبي الله عيسى، وكيف تظهر المحبة الحقيقية في أفعالنا. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
