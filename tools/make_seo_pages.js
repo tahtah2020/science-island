@@ -201,7 +201,7 @@ const SEARCHED = {
     ]
   },
   'science-g5-ch1-l1': {
-    title: 'ماذا تفعل العضلة بالعظم عندما تنقبض؟ أسئلة درس العظام والعضلات علوم الصف الخامس الابتدائي | متفوّق',
+    title: 'أسئلة على درس العظام والعضلات علوم الصف الخامس الابتدائي ترم أول 2027 بالإجابات | متفوّق',
     faq: [
       ['ماذا تفعل العضلة بالعظم المرتبط بها عندما تنقبض؟', 'العضلة المنقبضة تشد (تسحب) العظمة فتتحرك.'],
       ['لماذا يستطيع جسم الإنسان أن يتحرك؟', 'لأن العضلات تنقبض وتنبسط، والعضلة المنقبضة تشد العظمة.']
@@ -384,7 +384,7 @@ for (const hub of Object.values(hubs)) {
     if (items.length < 8 || !unit.lessons.length) continue;
     const uw = unitWord(c), ord = (uw === 'الوحدة' ? ORD_F : ORD_M)[c.n] || String(c.n);
     const name = `اختبار على ${uw} ${ord} ${subAr} ${gradeAr}`;
-    const title = `${name} ترم أول 2027 بالإجابات | متفوّق`;
+    const title = (key === 'science-g5' && c.n === 1) ? 'اختبار العظام والعضلات: الفصل الأول علوم خامسة ابتدائي ترم أول 2027 بالإجابات | متفوّق' : `${name} ترم أول 2027 بالإجابات | متفوّق`;
     const desc = `${name} (المنهج المصري، الترم الأول) بأسئلة وإجابات على كل دروس ${uw} «${c.titleAr}»، مع ألعاب للمراجعة.`;
     const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, `/lessons/${key}.html`], [`${uw} ${ord}`, null]];
     const url = writeBigPage({
@@ -509,7 +509,7 @@ const hubKeys = Object.keys(hubs).filter(k => hubs[k].units.some(u => u.lessons.
 for (const k of hubKeys) {
   const { s, g, units } = hubs[k];
   const gradeAr = GRADES[g], subAr = subjAr(s), url = `/lessons/${k}.html`;
-  const title = `أسئلة ${subAr} ${gradeAr} الترم الأول بالإجابات – كل الدروس | متفوّق`;
+  const title = k === 'science-g5' ? 'أسئلة علوم الصف الخامس الابتدائي ترم أول 2027 بالإجابات – كل الدروس | متفوّق' : `أسئلة ${subAr} ${gradeAr} الترم الأول بالإجابات – كل الدروس | متفوّق`;
   const desc = `أسئلة تدريبية بالإجابات على دروس ${subAr} ${gradeAr} (المنهج المصري، الترم الأول) مرتبة حسب الكتاب المدرسي، مع ألعاب وامتحان شهري.`;
   const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, null]];
   const exams = hubs[k].exams || [];
