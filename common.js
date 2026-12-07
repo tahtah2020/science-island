@@ -1474,7 +1474,13 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* true when this player has finished something in the chapter and has not been asked yet */
   function rateDue(id) {
     id = id || chapterId(); const p = player();
-    return !!(p && p.name && chapterById(id) && !chProf(id).rate && ratePlayed(id));
+    return !!(p && p.name && chapterById(id) && !chProf(id).rate && ratePlayed(id) && !rateRecent());
+  }
+  /* a player who was asked for his opinion (rated or skipped) in any unit is not asked again for 7 days (owner, 7 Dec 2026) */
+  const RATE_GAP_DAYS = 7;
+  function rateRecent() {
+    const t = today(), ch = prof().ch || {};
+    return Object.keys(ch).some(k => { const r = (ch[k] || {}).rate; return r && r.on && dayDiff(r.on, t) < RATE_GAP_DAYS; });
   }
   let rateSending = false;
   async function rateFlush() {

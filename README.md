@@ -544,6 +544,7 @@ GA4 showed ~1,500 visitors without a grade: ~700 read a lesson page from Google 
 - GA4: `install_shown`, `install_click` (how prompt/ios), `install_choice` (outcome), `install_later`, `app_installed`, `app_open` (once per session when opened from the icon).
 
 ## Ratings page `reviews.html` (7 Dec 2026)
+Reesho asks a player for his opinion at most once every 7 days: after he rates (or skips) any unit, `rateDue` waits `RATE_GAP_DAYS` (7) days before asking in another unit (`rateRecent` in common.js).
 Each rating card shows, before the unit tags, the student's grade (orange tag, from the unit's `grade`: a student sees only his grade's units) and the subject's Arabic name.
 
 ## «آراء الأبطال» on the home page (4 Dec 2026)
