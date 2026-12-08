@@ -31,7 +31,7 @@ window.IDEAS = [
     variants: [
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Muscles pull bones and move the body by ___.', options: ['contracting', 'relaxing', 'expanding'], answer: 0 },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Why can the human body move?', options: ['Because muscles contract and relax', 'Because bones bend in the middle', 'Because bones contract like muscles', 'Because the skin pulls the bones'], answer: 0 },
-      { type: 'order', mode: 'normal', level: 'medium', q: 'Omar lifts his school bag. Put what happens in order.', items: ['The arm bends', 'The inner muscle contracts', 'The forearm bone is pulled up'], answer: [1, 2, 0] },
+      { type: 'order', fig: 'ch1Photo', p: 'c1bag', mode: 'normal', level: 'medium', q: 'Omar lifts his school bag. Put what happens in order.', items: ['The arm bends', 'The inner muscle contracts', 'The forearm bone is pulled up'], answer: [1, 2, 0] },
       { type: 'build', style: 'whatif', mode: 'normal', level: 'medium', q: 'What happens if all the muscles of the body stopped working?', parts: ['The body', 'will not be able', 'to move'], extra: ['will become soft', 'to grow'] }
     ] },
   { id: 'M4', lesson: 1, concept: 'A contracting muscle gets hard',
@@ -46,7 +46,7 @@ window.IDEAS = [
     explain: 'When you bend your arm, the inner muscle contracts and the outer muscle relaxes.',
     variants: [
       { type: 'tap', diagram: 'armBent', mode: 'timed', seconds: 20, level: 'easy', q: 'Tap the muscle that becomes hard when you bend your arm.', answer: 'in' },
-      { type: 'mc', style: 'story', mode: 'normal', level: 'medium', q: 'Omar bends his arm to lift his heavy school bag. What are his arm muscles doing?', options: ['Inner muscle contracts, outer muscle relaxes', 'Outer muscle contracts, inner muscle relaxes', 'Both muscles contract', 'Both muscles push the bone'], answer: 0 },
+      { type: 'mc', fig: 'ch1Photo', p: 'c1bag', style: 'story', mode: 'normal', level: 'medium', q: 'Omar bends his arm to lift his heavy school bag. What are his arm muscles doing?', options: ['Inner muscle contracts, outer muscle relaxes', 'Outer muscle contracts, inner muscle relaxes', 'Both muscles contract', 'Both muscles push the bone'], answer: 0 },
       { type: 'match', mode: 'normal', level: 'medium', q: 'You bend your arm. Match each muscle to what it does.', left: ['Inner muscle (biceps)', 'Outer muscle (triceps)'], right: ['Contracts', 'Relaxes'], answer: [0, 1] }
     ] },
   { id: 'M6', lesson: 1, concept: 'Stretching the arm',
@@ -179,8 +179,8 @@ window.IDEAS = [
     explain: 'Many animals, like dogs, cats and rabbits, have a backbone like humans, and joints in their front and back legs (limbs).',
     variants: [
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Many animals, like dogs, have a backbone just like humans.', answer: 0 },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which statement correctly explains the structure of a dog’s front legs?', options: ['It has joints (bending parts), just like humans', 'It is one connected hard bone that does not bend anywhere', 'It has muscles but no bones', 'It can bend only at the paw'], answer: 0 },
-      { type: 'mc', style: 'story', mode: 'normal', level: 'medium', q: 'Salma looks at her dog’s front leg and finds the part that matches a human “elbow”. Where is it?', options: ['Higher up the leg, away from the ground', 'Touching the ground', 'On the dog’s back', 'A dog has no such part'], answer: 0 }
+      { type: 'mc', fig: 'ch1Photo', p: 'c1dog', mode: 'normal', level: 'medium', q: 'Which statement correctly explains the structure of a dog’s front legs?', options: ['It has joints (bending parts), just like humans', 'It is one connected hard bone that does not bend anywhere', 'It has muscles but no bones', 'It can bend only at the paw'], answer: 0 },
+      { type: 'mc', fig: 'ch1Photo', p: 'c1dog', style: 'story', mode: 'normal', level: 'medium', q: 'Salma looks at her dog’s front leg and finds the part that matches a human “elbow”. Where is it?', options: ['Higher up the leg, away from the ground', 'Touching the ground', 'On the dog’s back', 'A dog has no such part'], answer: 0 }
     ] },
   { id: 'A2', lesson: 4, concept: 'Animals move with muscles and bones',
     explain: 'Animals like dogs and horses also move by their muscles contracting and pulling their bones, just like humans.',
@@ -193,7 +193,7 @@ window.IDEAS = [
     explain: 'Bone length and how the muscles are attached differ a little depending on how the animal lives, like running fast or flying. The way bones and muscles move the body is very similar to humans.',
     variants: [
       { type: 'mc', mode: 'boss', level: 'hard', q: 'What does the difference in bone length and shape among animals depend on?', options: ['How the animal lives and moves (running, jumping, flying)', 'The colour of the animal’s body', 'How much water the animal drinks', 'Whether the animal has a backbone or not'], answer: 0 },
-      { type: 'mc', style: 'story', mode: 'boss', level: 'hard', q: 'Omar holds a rabbit and sees that its back legs have very long bones. Why?', options: ['Long back-leg bones make it easy to jump', 'Long bones keep the rabbit warm', 'Long bones protect its heart and lungs', 'Long bones mean the rabbit has no joints'], answer: 0 },
+      { type: 'mc', fig: 'ch1Photo', p: 'c1rabbit', style: 'story', mode: 'boss', level: 'hard', q: 'Omar holds a rabbit and sees that its back legs have very long bones. Why?', options: ['Long back-leg bones make it easy to jump', 'Long bones keep the rabbit warm', 'Long bones protect its heart and lungs', 'Long bones mean the rabbit has no joints'], answer: 0 },
       { type: 'mc', mode: 'boss', level: 'hard', q: 'Which statement correctly explains the body structure of animals?', options: ['Bone shapes differ because each animal is adapted to its own kind of movement', 'Animal muscles push bones, but human muscles pull them', 'Animals have no joints, so their legs do not bend', 'Every animal has exactly the same bones as a human'], answer: 0 },
       { type: 'build', style: 'why', mode: 'boss', level: 'hard', q: 'The shapes and lengths of bones differ from one animal to another.', parts: ['Because each animal', 'lives and moves', 'in a different way'], extra: ['has a different colour', 'drinks different water'] }
     ] },
@@ -203,7 +203,7 @@ window.IDEAS = [
   { id: 'C1', lesson: 4, bonus: true, concept: 'Camel knee pads',
     explain: 'When a camel sits, the joints that touch the ground are covered by thick skin called calluses. Soft cushioning tissue inside protects where the bones connect.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'A camel sits down on the hard ground. What protects the joints that touch the ground?', options: ['Thick skin pads (calluses) with soft cushions inside', 'Its long hair', 'Its hump', 'Nothing protects them'], answer: 0 },
+      { type: 'mc', fig: 'ch1Photo', p: 'c1camel', mode: 'normal', level: 'medium', q: 'A camel sits down on the hard ground. What protects the joints that touch the ground?', options: ['Thick skin pads (calluses) with soft cushions inside', 'Its long hair', 'Its hump', 'Nothing protects them'], answer: 0 },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'A camel has thick skin pads on the joints that touch the ground when it sits.', answer: 0 }
     ] },
   { id: 'C2', lesson: 4, bonus: true, concept: 'Camel toe bones',

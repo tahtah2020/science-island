@@ -203,6 +203,23 @@
       ${ring('rock', T('On top of the rock, in the sun', 'فوق الصخرة تحت أشعة الشمس'))}${ring('crevice', T('Inside the rock crevice', 'داخل شق الصخرة'))}${ring('sand', T('Out on the open sand', 'على الرمال المكشوفة'))}</svg>`;
   }
 
+
+  /* ch2Photo: one picture above the question (q.p = id). Screen-reader names describe the picture, never the answer. */
+  const PHOTOS = {
+    c2flamingo: ['g5_c2_flamingo.webp', 'Pink birds standing in a lake', 'طيور وردية تقف في بحيرة'],
+    c2galabiya: ['g5_c2_galabiya.webp', 'A farmer in a wide white galabiya in the sun', 'فلاح يرتدي جلبابًا أبيض واسعًا في الشمس'],
+    c2winter: ['g5_c2_lizard_winter.webp', 'A bare garden on a cool winter day', 'حديقة جرداء في يوم شتوي بارد']
+  };
+  function ch2Photo(q) {
+    const id = (q && q.p) || Object.keys(PHOTOS)[0], plain = !!(q && q.pic && q.pic.plain), P = PHOTOS[id];
+    const k = 'ch2ph' + (++PUID), nm = String(T(P[1], P[2])).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const inner = (plain ? '' : '<rect width="340" height="190" rx="14" fill="#f7f4ea"/>')
+      + `<clipPath id="${k}"><rect x="85" y="10" width="170" height="170" rx="16"/></clipPath><rect x="81" y="6" width="178" height="178" rx="19" fill="#fff"/>`
+      + `<image href="science/assets/${P[0]}" x="85" y="10" width="170" height="170" preserveAspectRatio="xMidYMid slice" clip-path="url(#${k})"/>`;
+    return plain ? inner : `<svg class="diagram" viewBox="0 0 340 190" role="img" aria-label="${nm}">${inner}</svg>`;
+  }
+  let PUID = 0;
+
   window.CH2ART = { temp, season, COLD, plant, lizard, back, rocks, thermo, GEO, mix, sstep };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { plantYear, lizardSummer: () => lizardPlaces(false), lizardWinter: () => lizardPlaces(true) });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { ch2Photo, plantYear, lizardSummer: () => lizardPlaces(false), lizardWinter: () => lizardPlaces(true) });
 })();

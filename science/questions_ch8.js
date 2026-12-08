@@ -68,7 +68,7 @@ window.IDEAS = [
   { id: 'M21', lesson: 2, concept: 'Clouds move with the wind',
     explain: 'Clouds move with the wind. There is a pattern for their movement.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'What makes the clouds move?', options: ['The wind', 'The moon', 'The birds'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8clouds', mode: 'normal', level: 'easy', q: 'What makes the clouds move?', options: ['The wind', 'The moon', 'The birds'], answer: 0 },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Clouds move with the ___.', options: ['wind', 'sea', 'sand'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'There is a pattern for how clouds move.', answer: 0 }
     ] },
@@ -166,14 +166,14 @@ window.IDEAS = [
   { id: 'F31', lesson: 3, bonus: true, concept: 'The weather satellite Meteosat',
     explain: 'The weather satellite “Meteosat” observes the weather in Europe and Africa and collects data on the air and ocean from about 35,800 km above the equator.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which weather satellite observes the weather in Europe and Africa?', options: ['Meteosat', 'Radarsat', 'Cloudsat'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8sat', mode: 'normal', level: 'medium', q: 'Which weather satellite observes the weather in Europe and Africa?', options: ['Meteosat', 'Radarsat', 'Cloudsat'], answer: 0 },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'Meteosat observes the weather from about 35,800 km above the ___.', options: ['equator', 'desert', 'Nile'], answer: 0 }
     ] },
   { id: 'F32', lesson: 3, bonus: true, concept: 'Weather radar',
     explain: 'A weather radar uses radio waves to observe where and how heavily it is raining or snowing in real time. It is used for short-term weather forecasts and disaster prevention information.',
     variants: [
       { type: 'tap', diagram: 'ch8Tools', mode: 'normal', level: 'medium', q: 'Tap the machine on the ground that uses radio waves to see where and how heavily it is raining or snowing.', answer: 'c8radar' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'What does a weather radar use to observe where and how heavily it is raining or snowing?', options: ['Radio waves', 'A compass', 'Photographs from a tower'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8radar', mode: 'normal', level: 'medium', q: 'What does a weather radar use to observe where and how heavily it is raining or snowing?', options: ['Radio waves', 'A compass', 'Photographs from a tower'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'A weather radar is used for short-term weather forecasts.', answer: 0 }
     ] },
   { id: 'F33', lesson: 3, bonus: true, concept: 'Egypt’s skies: almost no clouds',

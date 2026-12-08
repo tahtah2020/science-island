@@ -44,7 +44,7 @@ window.IDEAS = [
   { id: 'E24', lesson: 1, concept: 'Faster evaporation: high temperature, sunny, wind',
     explain: 'Evaporation happens faster when the temperature is high, when it is sunny, and when there is wind.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'easy', fig: 'ch9Photo', p: 'c9laundry', q: 'Under what weather conditions does laundry dry quickly?', options: ['A day when the temperature is high and it’s sunny.', 'A day when the temperature is low and it’s heavily cloudy.', 'A rainy day.'], answer: 0 },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'Under what weather conditions does laundry dry quickly?', options: ['A day when the temperature is high and it’s sunny.', 'A day when the temperature is low and it’s heavily cloudy.', 'A rainy day.'], answer: 0 },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'Evaporation happens faster when … Choose all correct answers.', options: ['the temperature is high', 'it is sunny', 'there is wind', 'the temperature is low', 'it is raining'], answer: [0, 1, 2] },
       { type: 'mc', mode: 'timed', seconds: 15, level: 'medium', q: 'You hang one wet cloth in the sun and one in the shade. Which will dry faster?', options: ['The cloth in the sun', 'The cloth in the shade', 'Both at the same time'], answer: 0 },
       { type: 'table', mode: 'normal', level: 'hard', q: 'Sort the conditions: does evaporation happen faster or slower?', cols: ['Faster', 'Slower'], items: ['High temperature', 'Wind', 'Low temperature', 'Heavily cloudy day'], answer: [0, 0, 1, 1] }
@@ -181,7 +181,7 @@ window.IDEAS = [
   { id: 'W33', lesson: 3, bonus: true, concept: 'The Nile’s journey from the south',
     explain: 'Rain falls on the high mountains of Ethiopia and Sudan. That water becomes a river again and travels all the way down to Egypt.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', fig: 'ch9Photo', p: 'c9mtrain', q: 'Where does heavy rain fall that later flows down the Nile to Egypt?', options: ['On the high mountains of Ethiopia and Sudan', 'On the Sahara Desert of Egypt', 'On the Mediterranean coast only'], answer: 0 },
+      { type: 'mc', mode: 'normal', level: 'medium', fig: 'ch9Photo', p: 'c9felucca', q: 'Where does heavy rain fall that later flows down the Nile to Egypt?', options: ['On the high mountains of Ethiopia and Sudan', 'On the Sahara Desert of Egypt', 'On the Mediterranean coast only'], answer: 0 },
       { type: 'tf', mode: 'normal', level: 'medium', q: 'The water flowing in Egypt arrives from countries far away to the south.', answer: 0 }
     ] },
   { id: 'W34', lesson: 3, bonus: true, concept: 'The Aswan High Dam',
@@ -206,7 +206,7 @@ window.IDEAS = [
   { id: 'S22', lesson: 4, concept: 'Fair test: what seeds need to germinate',
     explain: 'Testing “Is water needed?”: change the presence or absence of water; keep temperature, air and brightness the same. Testing “Is sunlight needed?”: change the presence or absence of sunlight; keep temperature, air and water the same.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', fig: 'ch9Photo', p: 'c9sprout', q: 'You are testing “Is water needed for germination?”. Which condition do you change?', options: ['The presence or absence of water', 'The temperature', 'The air'], answer: 0 },
+      { type: 'mc', fig: 'ch9Photo', p: 'c9cups', mode: 'normal', level: 'medium', q: 'You are testing “Is water needed for germination?”. Which condition do you change?', options: ['The presence or absence of water', 'The temperature', 'The air'], answer: 0 },
       { type: 'table', mode: 'normal', level: 'hard', q: 'Testing “Is sunlight needed for germination?”: sort the conditions.', cols: ['Change', 'Keep the same'], items: ['Sunlight', 'Temperature', 'Air', 'Water'], answer: [0, 1, 1, 1] },
       { type: 'multi', mode: 'normal', level: 'medium', q: 'Testing “Is water needed for germination?”: which conditions must be kept the same? Choose all correct answers.', options: ['Temperature', 'Air', 'Brightness', 'Water'], answer: [0, 1, 2] }
     ] },

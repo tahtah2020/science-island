@@ -24,6 +24,7 @@
     c9dam: ['dam', 'A big wall of stone holding back a lake', 'جدار حجري كبير يحجز بحيرة'],
     c9felucca: ['felucca', 'A boat with a white sail on calm water', 'مركب بشراع أبيض على ماء هادئ'],
     c9micro: ['micro', 'A tool with lenses, a stage and a knob', 'أداة لها عدسات ومنصة ومقبض'],
+    c9cups: ['cups', 'Two cups with bean seeds on cotton', 'كوبان فيهما بذور فاصوليا على قطن'],
     c9sprout: ['sprout', 'A small green seedling in a clay pot', 'شتلة خضراء صغيرة في أصيص فخار']
   };
   const CY = { w9sea: ['The sea', 'البحر'], w9cloud: ['The cloud in the sky', 'السحابة في السماء'], w9rain: ['Rain over the mountain', 'المطر فوق الجبل'], w9river: ['The river on the land', 'النهر على اليابسة'] };

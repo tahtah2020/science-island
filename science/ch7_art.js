@@ -67,6 +67,13 @@
   const ch7Hatch = makeSet(['c7fish', 'c7eggs'], 340, 190, PAIR, 76, () => T('Two pictures under the water', 'صورتان تحت الماء'));
   const ch7Reserves = makeSet(['c7coral', 'c7gazelle'], 340, 190, PAIR, 76, () => T('Two places where animals live', 'مكانان تعيش فيهما الحيوانات'));
 
+
+  /* ch7Photo: one picture above the question (q.p = id) */
+  function ch7Photo(q) {
+    const id = (q && q.p) || Object.keys(PH)[0], plain = !!(q && q.pic && q.pic.plain);
+    return wrap(340, 190, nameOf(id), (plain ? '' : back(340, 190)) + card(id, 85, 10, 170, 170), plain);
+  }
+
   window.CH7ART = { PH, src, nameOf, photo, card };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { ch7Kittens, ch7Six, ch7Hatch, ch7Reserves });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { ch7Photo, ch7Kittens, ch7Six, ch7Hatch, ch7Reserves });
 })();

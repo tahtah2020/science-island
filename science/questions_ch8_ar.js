@@ -65,7 +65,7 @@ window.IDEAS = [
   { id: 'M21', lesson: 2, concept: 'السحب تتحرك مع الرياح',
     explain: 'تتحرّك السحب مع الرياح، ويوجد نمط لحركتها.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'ما الذي يجعل السحب تتحرك؟', options: ['الرياح', 'القمر', 'الطيور'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8clouds', mode: 'normal', level: 'easy', q: 'ما الذي يجعل السحب تتحرك؟', options: ['الرياح', 'القمر', 'الطيور'], answer: 0 },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'تتحرّك السحب مع ___.', options: ['الرياح', 'البحر', 'الرمال'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'يوجد نمط لحركة السحب.', answer: 0 }
     ] },
@@ -163,14 +163,14 @@ window.IDEAS = [
   { id: 'F31', lesson: 3, bonus: true, concept: 'القمر الصناعي ميتيوسات',
     explain: 'يراقب القمر الصناعي للطقس «ميتيوسات» الطقس في أوروبا وإفريقيا، ويجمع بيانات عن الهواء والمحيطات من ارتفاع حوالي ٣٥٬٨٠٠ كيلومتر فوق خط الاستواء.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'أيّ قمر صناعي يراقب الطقس في أوروبا وإفريقيا؟', options: ['ميتيوسات', 'رادارسات', 'كلاودسات'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8sat', mode: 'normal', level: 'medium', q: 'أيّ قمر صناعي يراقب الطقس في أوروبا وإفريقيا؟', options: ['ميتيوسات', 'رادارسات', 'كلاودسات'], answer: 0 },
       { type: 'fill', mode: 'normal', level: 'medium', q: 'يراقب «ميتيوسات» الطقس من ارتفاع حوالي ٣٥٬٨٠٠ كيلومتر فوق ___.', options: ['خط الاستواء', 'الصحراء', 'النيل'], answer: 0 }
     ] },
   { id: 'F32', lesson: 3, bonus: true, concept: 'رادار الطقس',
     explain: 'رادار الطقس جهاز يستخدم موجات الراديو لمراقبة أين وبأي شدة تهطل الأمطار أو الثلوج في الوقت الفعلي. يُستخدم في التنبيهات الجوية قصيرة المدى، ومعلومات الوقاية من الكوارث.',
     variants: [
       { type: 'tap', diagram: 'ch8Tools', mode: 'normal', level: 'medium', q: 'المس الجهاز الموجود على الأرض الذي يستخدم موجات الراديو لمراقبة أين وبأي شدة تهطل الأمطار أو الثلوج.', answer: 'c8radar' },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'ماذا يستخدم رادار الطقس لمراقبة أين وبأي شدة تهطل الأمطار أو الثلوج؟', options: ['موجات الراديو', 'البوصلة', 'صورًا من برج'], answer: 0 },
+      { type: 'mc', fig: 'ch8Photo', p: 'c8radar', mode: 'normal', level: 'medium', q: 'ماذا يستخدم رادار الطقس لمراقبة أين وبأي شدة تهطل الأمطار أو الثلوج؟', options: ['موجات الراديو', 'البوصلة', 'صورًا من برج'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'يُستخدم رادار الطقس في التنبيهات الجوية قصيرة المدى.', answer: 0 }
     ] },
   { id: 'F33', lesson: 3, bonus: true, concept: 'سماء مصر: سحب قليلة جدًّا',

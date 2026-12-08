@@ -93,7 +93,7 @@ window.IDEAS = [
     variants: [
       { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Where do lizards and similar animals often spend their time during the cold winter?', options: ['Staying still in the soil or in rock crevices', 'Moving around actively'], answer: 0 },
       { type: 'tap', diagram: 'lizardWinter', mode: 'normal', level: 'medium', q: 'It is a cold winter day. Tap where the lizard is staying still.', answer: 'crevice' },
-      { type: 'mc', style: 'story', mode: 'normal', level: 'medium', q: 'On a cold winter day, Youssef searches the park and cannot find any lizards. Where did they go?', options: ['They are staying still in the soil or in rock crevices', 'They are running on the sunny rocks', 'They flew to a warmer country', 'They withered like plants'], answer: 0 }
+      { type: 'mc', fig: 'ch2Photo', p: 'c2winter', style: 'story', mode: 'normal', level: 'medium', q: 'On a cold winter day, Youssef searches the park and cannot find any lizards. Where did they go?', options: ['They are staying still in the soil or in rock crevices', 'They are running on the sunny rocks', 'They flew to a warmer country', 'They withered like plants'], answer: 0 }
     ] },
   { id: 'T5', lesson: 2, concept: 'Hibernation',
     explain: 'During cold winters, animals like lizards stay still in the soil or in rock crevices to conserve energy. This is called hibernation.',
@@ -117,7 +117,7 @@ window.IDEAS = [
   { id: 'T7', lesson: 2, boss: true, concept: 'The same lizard in summer and in winter',
     explain: 'A lizard is affected by the temperature. When it is high, the lizard is active and quick. In the cold winter it stays still in the soil or in rock crevices to conserve energy.',
     variants: [
-      { type: 'mc', style: 'story', mode: 'boss', level: 'hard', q: 'It is a cold winter morning. Kareem can still run around the park, but the lizard he saw in summer is nowhere. Which sentence explains this?', options: ['Lizards are affected by the temperature, so in the cold they stay still and hibernate', 'Lizards run so fast in the cold that Kareem cannot see them', 'Lizards wither in winter, like plants', 'Kareem cannot really run when it is cold'], answer: 0 },
+      { type: 'mc', fig: 'ch2Photo', p: 'c2winter', style: 'story', mode: 'boss', level: 'hard', q: 'It is a cold winter morning. Kareem can still run around the park, but the lizard he saw in summer is nowhere. Which sentence explains this?', options: ['Lizards are affected by the temperature, so in the cold they stay still and hibernate', 'Lizards run so fast in the cold that Kareem cannot see them', 'Lizards wither in winter, like plants', 'Kareem cannot really run when it is cold'], answer: 0 },
       { type: 'mc', mode: 'boss', level: 'hard', q: 'In summer a lizard basks on a sunny rock and moves quickly. In winter it stays still in a rock crevice. What changed its behaviour?', options: ['The temperature: high in summer and low in winter', 'The colour of the rock', 'The shape of the rock crevice', 'Nothing changed, it only looks different'], answer: 0 },
       { type: 'mc', style: 'spot', mode: 'boss', level: 'hard', q: '“During cold winters, lizards become more active and move quickly to keep warm.” Choose the right fix.', options: ['During cold winters, lizards stay still in the soil or in rock crevices to conserve energy', 'During cold winters, lizards move quickly to find food', 'During cold winters, lizards produce seeds'], answer: 0 },
       { type: 'build', style: 'whatif', mode: 'boss', level: 'hard', q: 'What happens to a lizard if the temperature suddenly rises on a winter day?', parts: ['The lizard', 'becomes more active', 'and moves quickly'], extra: ['stays still', 'and withers'] }
@@ -147,8 +147,8 @@ window.IDEAS = [
   { id: 'D3', lesson: 2, bonus: true, concept: 'Why the galabeya is loose',
     explain: 'The galabeya is loose and baggy. The air inside warms up, becomes lighter and floats up, and fresh air comes in from the bottom. This air circulation helps sweat evaporate faster and takes away body heat. A white galabeya also reflects the sunlight.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Why is the traditional Egyptian galabeya so loose and baggy?', options: ['Air moves between the cloth and the body and takes away body heat', 'To make the body heavier', 'To stop any air from reaching the skin', 'To keep sweat on the skin'], answer: 0 },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'What does a WHITE galabeya do with the sunlight?', options: ['It reflects the sunlight to block the heat', 'It soaks up all the sunlight', 'It turns the sunlight into water', 'It does nothing'], answer: 0 },
+      { type: 'mc', fig: 'ch2Photo', p: 'c2galabiya', mode: 'normal', level: 'medium', q: 'Why is the traditional Egyptian galabeya so loose and baggy?', options: ['Air moves between the cloth and the body and takes away body heat', 'To make the body heavier', 'To stop any air from reaching the skin', 'To keep sweat on the skin'], answer: 0 },
+      { type: 'mc', fig: 'ch2Photo', p: 'c2galabiya', mode: 'normal', level: 'medium', q: 'What does a WHITE galabeya do with the sunlight?', options: ['It reflects the sunlight to block the heat', 'It soaks up all the sunlight', 'It turns the sunlight into water', 'It does nothing'], answer: 0 },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'Inside a loose galabeya, the warm air becomes lighter and floats up, and fresh air comes in from the bottom.', answer: 0 }
     ] },
 
@@ -159,7 +159,7 @@ window.IDEAS = [
     variants: [
       { type: 'term', mode: 'normal', level: 'medium', q: 'The movement of some birds from cold places to warmer places, where food and water are available.', answer: 'Migration' },
       { type: 'fix', mode: 'normal', level: 'medium', q: 'Hibernation is the movement of birds from cold regions to warmer regions.', wrong: 'Hibernation', answer: 'Migration' },
-      { type: 'build', style: 'why', mode: 'normal', level: 'hard', q: 'Flamingos migrate to Egypt in winter.', parts: ['Because Egypt is warm in winter,', 'and food and water', 'are available there'], extra: ['Because Egypt is very cold in winter,', 'and rock crevices'] },
+      { type: 'build', fig: 'ch2Photo', p: 'c2flamingo', style: 'why', mode: 'normal', level: 'hard', q: 'Flamingos migrate to Egypt in winter.', parts: ['Because Egypt is warm in winter,', 'and food and water', 'are available there'], extra: ['Because Egypt is very cold in winter,', 'and rock crevices'] },
       { type: 'tf', mode: 'normal', level: 'easy', q: 'Migration and hibernation are two different ways for animals to survive the cold winter.', answer: 0 }
     ] },
   { id: 'Y2', lesson: 2, bonus: true, guide: true, concept: 'Birds migrate, lizards hibernate',

@@ -50,7 +50,7 @@ window.IDEAS = [
   { id: 'B15', lesson: 1, concept: 'Kittens look like their parents',
     explain: 'Kittens are very small at first, but they look exactly like their father and mother. Then, they grow as time passes.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which is right about newborn kittens?', options: ['They are very small, but look exactly like their father and mother', 'They look completely different from their parents', 'They are as big as their parents'], answer: 0 },
+      { type: 'mc', fig: 'ch7Photo', p: 'c7kitten', mode: 'normal', level: 'medium', q: 'Which is right about newborn kittens?', options: ['They are very small, but look exactly like their father and mother', 'They look completely different from their parents', 'They are as big as their parents'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Kittens grow as time passes.', answer: 0 },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'Kittens are very ___ at first.', options: ['small', 'big', 'strong'], answer: 0 }
     ] },
@@ -73,10 +73,10 @@ window.IDEAS = [
   { id: 'E11', lesson: 2, concept: 'Fish lay many eggs in the water',
     explain: 'Unlike cats, fish do not raise their babies inside their bodies. A mother fish releases many eggs into the water.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'How do fish like Tilapia reproduce?', options: ['They lay eggs', 'They give birth to babies', 'They multiply by dividing'], answer: 0 },
+      { type: 'mc', fig: 'ch7Photo', p: 'c7fish', mode: 'normal', level: 'easy', q: 'How do fish like Tilapia reproduce?', options: ['They lay eggs', 'They give birth to babies', 'They multiply by dividing'], answer: 0 },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'A mother fish releases many ___ into the water.', options: ['eggs', 'babies', 'seeds'], answer: 0 },
       { type: 'tf', mode: 'timed', seconds: 10, level: 'easy', q: 'Like cats, fish raise their babies inside their bodies.', answer: 1 },
-      { type: 'mc', mode: 'normal', level: 'medium', q: 'Where does a mother fish release her eggs?', options: ['Into the water', 'Inside her body', 'In the soil'], answer: 0 }
+      { type: 'mc', fig: 'ch7Photo', p: 'c7fish', mode: 'normal', level: 'medium', q: 'Where does a mother fish release her eggs?', options: ['Into the water', 'Inside her body', 'In the soil'], answer: 0 }
     ] },
   { id: 'E12', lesson: 2, concept: 'Hatching',
     explain: 'After a certain period of time, babies hatch from the eggs released in the water. This is called hatching. Very small fish come out of the eggs and start swimming.',
@@ -141,7 +141,7 @@ window.IDEAS = [
   { id: 'P14', lesson: 3, concept: 'Comparing animals in a table',
     explain: 'Cat: gives birth to babies, lives on land, a similar animal is the dog. Chicken: lays eggs, lives on land, a similar animal is the duck. Fish: lays eggs, lives in water.',
     variants: [
-      { type: 'tap', diagram: 'ch7Six', mode: 'normal', level: 'easy', q: 'In the book’s table, which animal is similar to the cat? Tap it.', answer: 'c7dog' },
+      { type: 'tap', diagram: 'ch7Six', mode: 'normal', level: 'easy', q: 'The cat gives birth to babies and lives with people at home. Tap the animal in the book’s table that is similar to the cat.', answer: 'c7dog' },
       { type: 'tap', diagram: 'ch7Six', mode: 'normal', level: 'medium', q: 'Tap the animal that lays eggs and lives on land.', answer: 'c7chicken' },
       { type: 'tap', diagram: 'ch7Six', mode: 'normal', level: 'medium', q: 'Tap the animal that lays eggs and lives in water.', answer: 'c7fish' },
       { type: 'table', mode: 'normal', level: 'hard', q: 'Where do they live?', cols: ['On land', 'In water'], items: ['Cat', 'Chicken', 'Fish'], answer: [0, 0, 1] }
@@ -157,7 +157,7 @@ window.IDEAS = [
     explain: 'A chicken lays eggs on land. A fish lays its eggs in water.',
     variants: [
       { type: 'match', mode: 'normal', level: 'medium', q: 'Match each animal to where it lays its eggs.', left: ['Chicken', 'Fish'], right: ['On land', 'In water'], answer: [0, 1] },
-      { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Where does a chicken lay its eggs?', options: ['On land', 'In water', 'Inside its body'], answer: 0 }
+      { type: 'mc', fig: 'ch7Photo', p: 'c7chicken', mode: 'timed', seconds: 15, level: 'easy', q: 'Where does a chicken lay its eggs?', options: ['On land', 'In water', 'Inside its body'], answer: 0 }
     ] },
   { id: 'P17', lesson: 3, boss: true, concept: 'Comparing and preserving',
     explain: 'Some animals give birth to babies (cat, dog), and some lay eggs (chicken, duck, fish). Reproduction leads to preserving the species, and nature reserves such as Ras Mohammed and the White Desert protect animals so they can safely pass on life.',

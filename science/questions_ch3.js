@@ -113,7 +113,7 @@ window.IDEAS = [
     explain: 'To investigate air: the condition to change is exposed to air or not exposed to air. In cup B the seeds are completely submerged in water, so they are not exposed to air. The conditions to keep the same are temperature, brightness and water.',
     variants: [
       { type: 'mc', mode: 'normal', level: 'medium', q: 'In the experiment about air and germination, what do you do with the seeds in cup B?', options: ['Submerge them in water', 'Place them in a dry place', 'Put them in the refrigerator'], answer: 0 },
-      { type: 'multi', mode: 'normal', level: 'hard', q: 'In the experiment about air and germination, choose all the conditions to keep the same in cups A and B.', options: ['Place both in a place with air', 'Place both in a place with the same temperature', 'Give water to both'], answer: [1, 2] },
+      { type: 'multi', mode: 'normal', level: 'hard', q: 'In the experiment about air and germination, choose all the conditions to keep the same in cups A and B.', options: ['Submerge the seeds of both cups in water', 'Place both in a place with the same temperature', 'Give water to both'], answer: [1, 2] },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'If you submerge the seeds in water, they can’t be exposed to ___.', options: ['air', 'water', 'cold'], answer: 0 },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Which is the “condition to change” in the experiment about air and germination?', options: ['Exposed to air or not exposed to air', 'Presence or absence of water', 'Temperature (high or low)'], answer: 0 }
     ] },

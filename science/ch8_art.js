@@ -68,6 +68,13 @@
     const n = (q && q.n) || 0, plain = !!(q && q.pic && q.pic.plain);
     return wrap(340, 170, T(`The sky cut into 8 blocks, ${n} covered by clouds`, `السماء مقسّمة إلى ٨ مربعات، ${n} منها مغطاة بالغيوم`), (plain ? '' : back(340, 170)) + grid(n, 50, 20, 240, 130), plain);
   }
+
+  /* ch8Photo: one picture above the question (q.p = id) */
+  function ch8Photo(q) {
+    const id = (q && q.p) || Object.keys(PH)[0], plain = !!(q && q.pic && q.pic.plain);
+    return wrap(340, 190, nameOf(id), (plain ? '' : back(340, 190)) + card(id, 85, 10, 170, 170), plain);
+  }
+
   window.CH8ART = { PH, src, nameOf, photo, card, grid };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { ch8Sky, ch8Refs, ch8Tools, ch8Dust, ch8Grid });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { ch8Photo, ch8Sky, ch8Refs, ch8Tools, ch8Dust, ch8Grid });
 })();

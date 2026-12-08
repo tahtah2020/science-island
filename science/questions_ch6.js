@@ -31,7 +31,7 @@ window.IDEAS = [
   { id: 'O3', lesson: 1, concept: 'The stages of human growth',
     explain: 'The human body continues to change through clearly defined stages: infancy, childhood, youth, adulthood and old age.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'medium', fig: 'lifeStages', q: 'Which is the correct order for the stages of human growth?', options: ['Infancy, childhood, youth, adulthood, old age', 'Childhood, youth, infancy, adulthood, old age', 'Infancy, youth, childhood, adulthood, old age'], answer: 0 },
+      { type: 'mc', mode: 'normal', level: 'medium', q: 'Which is the correct order for the stages of human growth?', options: ['Infancy, childhood, youth, adulthood, old age', 'Childhood, youth, infancy, adulthood, old age', 'Infancy, youth, childhood, adulthood, old age'], answer: 0 },
       { type: 'order', mode: 'normal', level: 'medium', q: 'Put the stages of human growth in order.', items: ['Adulthood', 'Infancy', 'Old age', 'Youth', 'Childhood'], answer: [1, 4, 3, 0, 2] },
       { type: 'mc', mode: 'timed', seconds: 15, level: 'easy', q: 'Which stage comes right after childhood?', options: ['Youth', 'Infancy', 'Old age', 'Adulthood'], answer: 0 },
       { type: 'fill', mode: 'timed', seconds: 15, level: 'easy', q: 'After childhood, human growth continues through youth, adulthood and old ___.', options: ['age', 'time', 'year'], answer: 0 }
