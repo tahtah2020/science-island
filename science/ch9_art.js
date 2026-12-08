@@ -23,7 +23,7 @@
     c9river: ['river', 'A river between green banks going to the sea', 'نهر بين ضفاف خضراء يتجه إلى البحر'],
     c9dam: ['dam', 'A big wall of stone holding back a lake', 'جدار حجري كبير يحجز بحيرة'],
     c9felucca: ['felucca', 'A boat with a white sail on calm water', 'مركب بشراع أبيض على ماء هادئ'],
-    c9micro: ['micro', 'A tool with lenses, a stage and a knob', 'أداة لها عدسات ومنصة ومقبض'],
+    c9micro: ['micro', 'A tool with lenses, a stage and a knob', 'أداة لها عدسات ومنضدة وقرص ضبط'],
     c9cups: ['cups', 'Two cups with bean seeds on cotton', 'كوبان فيهما بذور فاصوليا على قطن'],
     c9sprout: ['sprout', 'A small green seedling in a clay pot', 'شتلة خضراء صغيرة في أصيص فخار']
   };
