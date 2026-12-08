@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Keep the flat cartoon children's-book drawing style of image 0. Absolutely no text, no letters, no numbers.",
+ "images": [
+  {
+   "file": "i3c_scholar",
+   "seed": 3700,
+   "n": 2,
+   "ref": "imagegen/refs/azhar/i3c_scholar.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the man's headwear: he wears a traditional Egyptian Al-Azhar scholar turban (imma azhariya): a short round RED felt cap (tarboush) with a flat red top, wrapped around its lower part by a neat WHITE cloth band wound in smooth even layers; the flat red top of the cap is clearly visible above the white wrapping. No tassel, no checkered pattern, no red-and-white stripes, no loose cloth hanging down. He keeps his dark robe, his beard and the microphone; the boys stay exactly as they are."
+  },
+  {
+   "file": "a6_seminar",
+   "seed": 3701,
+   "n": 2,
+   "ref": "imagegen/refs/azhar/a6_seminar.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the man's headwear: he wears a traditional Egyptian Al-Azhar scholar turban (imma azhariya): a short round RED felt cap (tarboush) with a flat red top, wrapped around its lower part by a neat WHITE cloth band wound in smooth even layers; the flat red top of the cap is clearly visible above the white wrapping. No tassel, no checkered pattern, no red-and-white stripes, no loose cloth hanging down. He keeps his dark robe, his beard, the table and the microphone; the audience stays exactly as it is."
+  }
+ ]
+}
