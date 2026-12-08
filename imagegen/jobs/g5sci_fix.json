@@ -1,0 +1,66 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture.",
+ "images": [
+  {
+   "file": "g5_c9_cups",
+   "prompt": "Two identical clear plastic cups side by side on a wooden table, each holding a small layer of cotton with five reddish-brown bean seeds resting on it. The cotton in the left cup is soaked and shiny with water; the cotton in the right cup is completely dry and fluffy. Nothing else in the picture, plain light background.",
+   "seed": 901,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c1_bag",
+   "prompt": "A cheerful Egyptian schoolboy about ten years old with short black hair, wearing a light-blue school shirt and dark trousers, lifting a heavy blue school bag up in front of him with one arm bent at the elbow. Side view, full body, plain light classroom corridor background.",
+   "seed": 902,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c1_dog",
+   "prompt": "A friendly brown and white dog standing on green grass in side view, the whole body and all four legs clearly visible, calm and looking forward, plain simple background.",
+   "seed": 903,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c1_rabbit",
+   "prompt": "A brown rabbit in mid-jump on green grass in side view, the long strong hind legs stretched out behind it and the short front legs forward, whole body visible, plain simple background.",
+   "seed": 904,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c1_camel",
+   "prompt": "A camel kneeling down on hard dry ground in the Egyptian desert, folded legs and the thick pads on its knees visible, side view, sandy yellow background with a few rocks, no people.",
+   "seed": 905,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c2_flamingo",
+   "prompt": "A group of pink flamingos standing in shallow blue water of a calm lake in Egypt with a few ducks swimming nearby, reeds and a distant palm tree, pleasant winter day, no people.",
+   "seed": 906,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c2_galabiya",
+   "prompt": "A grown-up Egyptian farmer about forty years old with a short moustache, wearing a loose wide white galabiya and a white skullcap, standing in a sunny green field on a hot summer day, the loose cloth swaying a little in the breeze, full body, front view.",
+   "seed": 907,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "g5_c2_lizard_winter",
+   "prompt": "A bare winter garden in Egypt with brown dry plant stems and a small stone, cool grey-blue sky, no animals visible anywhere, no people, plain calm scene.",
+   "seed": 908,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
