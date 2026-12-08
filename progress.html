@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261207t230619">
+<link rel="stylesheet" href="common.css?v=20261208t040501">
 <style>
 /* Owner's progress board: the whole plan (every subject, Grade 1 to Prep 3, first term) in one table.
    Each cell = one subject in one grade: units published out of the term's units, for the Languages track and the Arabic track.
    Read live from chapters.js; PLAN below gives the number of units of a term that is not listed in chapters.js yet. */
 :root{--ok:#2e9e6b;--okbg:#e4f6ec;--wip:#f2b134;--no:#c9d6df;--nobg:#f1f5f8}
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1100px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
+.wrap{max-width:1280px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
 .box{background:rgba(255,250,240,.96);border:2px solid var(--line);border-radius:20px;padding:14px 16px}
 h1{margin:0 0 4px;font-size:23px;font-weight:900;color:var(--navy)}
 .lead{margin:0;font-weight:700;color:var(--ink);font-size:14.5px;line-height:1.7}
@@ -26,9 +26,18 @@ h1{margin:0 0 4px;font-size:23px;font-weight:900;color:var(--navy)}
 .big .v small{font-size:16px;color:var(--ink)}
 .bar{height:10px;border-radius:99px;background:var(--nobg);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+/* 8 Dec 2026: with 7+ subjects the table was wider than the card and the last column (on the left) was cut off with no sign of scrolling.
+   Now: fixed equal columns that fit the card on a computer, subject names wrap, the grade column stays in place while a phone scrolls, and a hint shows when there is more to the left. */
 .scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
-table.m{border-collapse:separate;border-spacing:6px;width:100%;min-width:640px}
-.m th{font-weight:900;font-size:14.5px;color:var(--navy);padding:4px;white-space:nowrap}
+table.m{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed}
+.m col.gc{width:104px}
+.m th{font-weight:900;font-size:13.5px;color:var(--navy);padding:4px 2px;white-space:normal;line-height:1.35;vertical-align:bottom}
+.m th.g{position:sticky;right:0;z-index:2;background:#fdf9f1;box-shadow:8px 0 0 #fdf9f1,-5px 0 0 #fdf9f1;font-size:14px;white-space:normal}
+.ln .mini{display:none}
+@media (min-width:1150px){ .ln .mini{display:block} }
+@media (max-width:900px){ table.m{min-width:860px} }
+.more{display:none;font-weight:800;font-size:13px;color:var(--primary);margin:0 0 6px}
+.more.on{display:block}
 .m th.g{text-align:start;font-size:15px}
 .m th.g small{display:block;font-size:12px;font-weight:800;color:var(--ink)}
 .cell{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;min-height:62px;padding:7px 8px;border-radius:12px;background:#fff;border:2px solid var(--line);cursor:pointer}
@@ -37,7 +46,7 @@ table.m{border-collapse:separate;border-spacing:6px;width:100%;min-width:640px}
 .cell.full{background:var(--okbg);border-color:#bfe3cf}
 .ln{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink)}
 .ln b{font-size:14.5px;font-weight:900;color:var(--navy);margin-inline-start:auto;direction:ltr}
-.ln .mini{flex:1;height:7px;border-radius:99px;background:var(--nobg);overflow:hidden;min-width:20px}
+.ln .mini{flex:1;height:7px;border-radius:99px;background:var(--nobg);overflow:hidden;min-width:14px}
 .ln .mini i{display:block;height:100%;background:var(--ok)}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:800;font-size:13.5px;color:var(--ink);margin-top:10px}
 .key span{display:inline-flex;align-items:center;gap:6px}
@@ -87,6 +96,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
     <section class="big" id="big"></section>
 
     <section class="box">
+      <p class="more" id="moreM">اسحب الجدول لليسار لترى باقي المواد ←</p>
       <div class="scroll"><table class="m" id="m"></table></div>
       <div class="key">
         <span><i class="sq" style="background:var(--ok)"></i>منشورة</span>
@@ -111,9 +121,9 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
-<script src="firebase-config.js?v=20261207t230619"></script>
-<script src="chapters.js?v=20261207t230619"></script>
-<script src="common.js?v=20261207t230619"></script>
+<script src="firebase-config.js?v=20261208t040501"></script>
+<script src="chapters.js?v=20261208t040501"></script>
+<script src="common.js?v=20261208t040501"></script>
 <script>
 (() => {
   /* Units in the first term of a subject and grade, when chapters.js does not list all of them yet: 'grade.subject': number.
@@ -162,7 +172,10 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
     const any = SUBJ.some(s => cellData(g, s).list.some(c => c.ready));
     return `<tr><th class="g">${name}${any ? '' : '<small>لم نبدأ بعد</small>'}</th>${cells}</tr>`;
   }).join('');
-  document.getElementById('m').innerHTML = head + body;
+  document.getElementById('m').innerHTML = `<colgroup><col class="gc">${SUBJ.map(() => '<col>').join('')}</colgroup>` + head + body;
+  const sc = document.getElementById('m').parentElement, more = document.getElementById('moreM');
+  const hint = () => more.classList.toggle('on', sc.scrollWidth > sc.clientWidth + 4 && Math.abs(sc.scrollLeft) + sc.clientWidth < sc.scrollWidth - 4);
+  sc.addEventListener('scroll', hint); addEventListener('resize', hint); hint();
 
   /* ---------- November monthly tests (owner, 26 Nov 2026): grades 3, 4, 5, 6, both tracks ----------
      A cell = one subject in one grade. Its test is the window.EXAMS entry of that grade and subject whose id or title says November.
