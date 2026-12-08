@@ -138,10 +138,10 @@ window.IDEAS = [
       { type: 'mc', mode: 'normal', level: 'medium', hint: 'Who travels between flowers?', q: 'What carries pollen for luffa plants to pollinate?', options: ['Bugs like bees', 'Water from the soil', 'The petals', 'The seeds'], answer: 0 }
     ] },
   { id: 'N3', lesson: 3, concept: 'From pollination to seeds',
-    explain: 'After pollination, the base of the pistil becomes a fruit, and seeds are made inside. After that, the seeds sprout and grow, passing on the plant’s life.',
+    explain: 'After pollination, the swelling at the base of the female flower becomes a fruit, and seeds are made inside. After that, the seeds sprout and grow, passing on the plant’s life.',
     variants: [
       { type: 'order', mode: 'normal', level: 'medium', hint: 'Think about what happens to the female flower from the moment pollen arrives.', q: 'Put the changes in order.', items: ['Seeds are made inside the fruit', 'Pollination', 'The swelling at the base grows'], answer: [1, 2, 0] },
-      { type: 'mc', mode: 'normal', level: 'medium', hint: 'The part that changes after pollination.', q: 'What becomes a fruit after pollination?', options: ['The base of the pistil', 'The petals', 'The stamen', 'The sepals'], answer: 0 },
+      { type: 'mc', mode: 'normal', level: 'medium', hint: 'The part that looks like a fruit under the petals.', q: 'What becomes a fruit after pollination?', options: ['The swelling at the base of the flower', 'The petals', 'The stamen', 'The sepals'], answer: 0 },
       { type: 'fill', mode: 'normal', level: 'medium', hint: 'What is inside a fruit?', q: 'After pollination, ___ are made inside the fruit.', options: ['seeds', 'petals', 'stamens'], answer: 0 }
     ] },
   { id: 'N4', lesson: 3, concept: 'The pollination experiment',
