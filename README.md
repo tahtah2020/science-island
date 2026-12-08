@@ -556,6 +556,12 @@ GA4 (28 days to 6 Dec 2026): the most visited search pages are the subject pages
 - GA4 events (lesson pages only, https): `mini_quiz_answer` (`n`, `correct`), `mini_quiz_done` (`score`), `play_click` (`pos` = top / mini / bottom / list / other). `from=mini` reaches `lesson_play`. Register `score` and `pos` as event-scoped custom dimensions to see them in reports.
 - Follow-up after one week (14 Dec 2026): organic sessions on `/lessons`, `mini_quiz_done` ÷ those sessions, `lesson_play` per day and by `from`, `guest_saved`.
 
+## Owner rule: check Google ranking before changing a lesson page (8 Dec 2026)
+Before ANY change to a page in `lessons/` (title, description, searched questions, order of content), pull its Search Console data (Windsor.ai `searchconsole`, `sc-domain:motafawek.com`): the page's queries with clicks, impressions and average position for the last 28 days, and the same for the 28 days before to see the trend.
+- If the page ranks high on Google's first page for its main searches (average position about 1-5), STOP: tell the owner the current title, the queries and positions, and what you want to change, and wait for his answer. The default is to leave such a page alone for a while.
+- Change it without asking only if its position is getting worse (falling compared with the period before).
+- Pages that rank low or get many impressions with few clicks can be improved, but still show the owner the before/after title.
+
 ## Searched questions from Search Console (8 Dec 2026)
 Search Console is connected to Windsor.ai (`searchconsole`, `sc-domain:motafawek.com`), so query and page data can be pulled in chat. 28 days to 6 Dec: subject pages get ~6% CTR, lesson pages ~1% at position ~5.
 - `SEARCHED` in `tools/make_seo_pages.js` now also covers `studies-g4-sg4u2-l3` (الأماكن الخدمية), `science-g4-g4c4-l4` (الظل وحركة الشمس), `studies-g5-sg5u2-l4` (البطالمة والرومان); more searched questions on `science-g4-g4c4-l2`, `studies-g4-sg4u1-l1`, `science-g5-ch1-l1`; titles keep the long form «السؤال؟ أسئلة درس <اسم الدرس> <المادة> الصف … الابتدائي | متفوّق»: the owner found «أسئلة درس العظام والعضلات علوم الصف الخامس الابتدائي» ranks first in Google (8 Dec 2026), so never drop the lesson name, subject and full grade from a title.
