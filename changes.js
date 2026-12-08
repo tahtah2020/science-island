@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-08', title: 'بطولة الأصحاب',
+    items: [
+      { text: 'تحدي جديد لعدة أصحاب: العب ٦٠ ثانية وابعت اللينك، وكل صاحب يلعب نفس الأسئلة في الوقت اللي يناسبه ويسابق ظلّك' },
+      { text: 'ترتيب البطولة يعرض أفضل ٥، واللينك مفتوح ٧ أيام', links: [{ label: 'بطولة الأصحاب', href: 'duel.html#new' }] }
+    ] },
   { date: '2026-12-08', title: 'Grade 5 Science: easier chapter 3',
     items: [
       { text: 'Chapter 3 has fewer hard questions; more medium questions come first' }

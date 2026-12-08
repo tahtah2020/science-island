@@ -176,6 +176,38 @@ service cloud.firestore {
           && request.resource.data.at == request.time;
       }
     }
+    match /cups/{code} {
+      allow get: if code.matches('^[A-Z2-9]{6}$');
+      allow list, update, delete: if false;
+      allow create: if code.matches('^[A-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'on', 'og', 'os', 'ol', 'at'])
+        && request.resource.data.keys().hasAll(['v', 'ch', 'ls', 'lang', 'seed', 'secs', 'on', 'og', 'os', 'ol', 'at'])
+        && request.resource.data.v == 1
+        && request.resource.data.ch is string && request.resource.data.ch.size() <= 100
+        && request.resource.data.ls is string && request.resource.data.ls.size() <= 40
+        && request.resource.data.lang in ['ar', 'en']
+        && request.resource.data.seed is int
+        && request.resource.data.secs == 60
+        && request.resource.data.on is string && request.resource.data.on.size() >= 1 && request.resource.data.on.size() <= 14
+        && request.resource.data.og in ['m', 'f']
+        && request.resource.data.os is int && request.resource.data.os >= 0 && request.resource.data.os <= 1500
+        && request.resource.data.ol is string && request.resource.data.ol.size() <= 2000
+        && request.resource.data.at == request.time;
+      match /p/{pid} {
+        allow get: if pid.matches('^[a-z2-9]{12}$');
+        allow list: if request.query.limit <= 50;
+        allow update, delete: if false;
+        allow create: if pid.matches('^[a-z2-9]{12}$')
+          && request.resource.data.keys().hasOnly(['n', 'g', 's', 'at'])
+          && request.resource.data.keys().hasAll(['n', 'g', 's', 'at'])
+          && request.resource.data.n is string && request.resource.data.n.size() >= 1 && request.resource.data.n.size() <= 14
+          && request.resource.data.g in ['m', 'f', '']
+          && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s <= 1500
+          && request.resource.data.at == request.time
+          && exists(/databases/$(database)/documents/cups/$(code))
+          && request.time < get(/databases/$(database)/documents/cups/$(code)).data.at + duration.value(7, 'd');
+      }
+    }
     match /progress/{id} {
       allow get: if id.matches('^[0-9a-f]{32}$');
       allow list: if isOwner();

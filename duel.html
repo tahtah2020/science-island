@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261208t094949">
+<link rel="stylesheet" href="common.css?v=20261208t132906">
 <style>
 /* «اتحدى صاحبك» (owner, 1 Dec 2026): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
    v4 (same day, the owner asked to go through every case): pick the part in three taps (my unit / all units / choose), play against Reesho when no
@@ -85,6 +85,21 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
 .link{background:none;border:0;color:#23799f;font:800 15px Cairo,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0}
 .foot{position:sticky;bottom:0;background:rgba(255,250,240,.98);border-radius:22px 22px 0 0;padding:10px 16px 14px;box-shadow:0 -6px 18px rgba(31,61,87,.12);margin:0 -14px}
 .who{display:grid;gap:8px;margin-top:8px}
+/* «بطولة الأصحاب» (owner, 8 Dec 2026): play 60 s, send a link; friends play the same questions any time within 7 days against your ghost; top 5 shown */
+.cupb{list-style:none;padding:0;margin:8px 0 0}
+.cupb li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff;margin-bottom:6px;font-weight:800;color:var(--navy)}
+.cupb li.me{background:#fff6dd;border:3px solid #f2b134}
+.cupb .rk{width:30px;text-align:center;font-size:18px;flex:none}
+.cupb .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupb .tg{font-size:12px;color:#5d7488;font-weight:700}
+.cupb .s{font:900 20px Nunito,sans-serif;color:#23799f}
+.cupb li.more{background:none;justify-content:center;color:#5d7488;font-size:13.5px;padding:4px}
+.cupl{direction:ltr;text-align:center;background:#fff;border:2px dashed #23799f;border-radius:12px;padding:8px;font:800 14px Nunito,monospace;margin-top:8px;word-break:break-all}
+.btn.cup{background:#f2b134;color:#1f3d57;box-shadow:0 4px 0 #c48a1c}
+.mycups{display:grid;gap:6px;margin-bottom:12px}
+.mycups a{display:flex;align-items:center;gap:8px;text-decoration:none;background:#fff6df;border:3px solid #f2b134;border-radius:16px;padding:8px 12px;font-weight:800;color:var(--navy)}
+.mycups a small{margin-inline-start:auto;color:#8a6a1c;font-size:12.5px;white-space:nowrap}
+.ghost .sc{color:#8a9aa8!important}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -94,18 +109,18 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   <main id="view"><div class="card"><p class="muted">جاري التحميل…</p></div></main>
 </div>
 <div class="net" id="net" hidden></div>
-<script src="firebase-config.js?v=20261208t094949"></script>
-<script src="chapters.js?v=20261208t094949"></script>
-<script src="common.js?v=20261208t094949"></script>
+<script src="firebase-config.js?v=20261208t132906"></script>
+<script src="chapters.js?v=20261208t132906"></script>
+<script src="common.js?v=20261208t132906"></script>
 <script>
 (async () => {
   'use strict';
   const $ = s => document.querySelector(s), view = $('#view'), esc = SI.esc;
   const SECS = 60, CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', HB = 8000, OFFLINE = 22000;
-  let AR = true;
+  let AR = true, cupMode = false;
   const T = (e, a) => AR ? a : e;
   const setLang = ar => { AR = ar; document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
-    $('#ttl').textContent = T('⚔️ Challenge a friend', '⚔️ اتحدى صاحبك'); $('#back').textContent = T('‹ Back', '‹ رجوع'); };
+    $('#ttl').textContent = cupMode ? T('🏆 Friends\' Cup', '🏆 بطولة الأصحاب') : T('⚔️ Challenge a friend', '⚔️ اتحدى صاحبك'); $('#back').textContent = T('‹ Back', '‹ رجوع'); };
   const show = html => { view.innerHTML = html; };
   const home = () => SI.player() ? 'chapters.html' : 'index.html';
   const fail = (en, ar, extra) => show(`<div class="card"><div class="hero"><img src="assets/parrot_sad.png" alt=""><p>${T(en, ar)}</p></div>${extra || ''}<a class="btn big primary" href="${home()}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Go to Motafawek', 'ادخل متفوّق')}</a></div>`);
@@ -206,6 +221,165 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   const newCode = () => Array.from({ length: 6 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
   const SITE = /^https:\/\/(www\.)?motafawek\.com$/.test(location.origin) ? location.origin : 'https://motafawek.com';   // the friend opens the same address (www or not) as the inviter
   const link = code => `${SITE}/duel.html#d=${code}`;
+
+  /* XP: only for a finished challenge (a friend who finished too, or Reesho), at most 5 a day */
+  const XPK = 'si.duelXP';
+  const award = x => { try { const t = new Date().toISOString().slice(0, 10), m = JSON.parse(localStorage.getItem(XPK) || '{}'); if (m.d !== t) { m.d = t; m.n = 0; }
+    if (m.n >= 5) return 0; m.n++; localStorage.setItem(XPK, JSON.stringify(m)); SI.addXP(x); return x; } catch (e) { return 0; } };
+
+  /* ---------- «بطولة الأصحاب» (8 Dec 2026): the owner plays 60 s alone, then friends play the same questions any time within 7 days ----------
+     Firestore cups/{CODE}: v (1), ch, ls, lang, seed, secs, on (owner name), og (m|f), os (owner score), ol (owner timeline «tenths:score,…»), at.
+     cups/{CODE}/p/{pid}: n, g, s, at. Created once (the first try counts), never updated. The board = the top 5 of up to 50 read.
+     This device remembers its cups in localStorage si.cups: { CODE: { pid, mine, part, at, s } }. */
+  const CUP_DAYS = 7, CUP_TOP = 5;
+  const cupRef = code => fs.doc(db, 'cups', code), cupP = (code, pid) => fs.doc(db, 'cups', code, 'p', pid);
+  const cupLink = code => `${SITE}/duel.html#c=${code}`;
+  const CK = 'si.cups', cups = () => { try { return JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) { return {}; } };
+  const cupSave = (code, x) => { try { const m = cups(); m[code] = Object.assign(m[code] || {}, x); const k = Object.keys(m); if (k.length > 30) delete m[k[0]]; localStorage.setItem(CK, JSON.stringify(m)); } catch (e) {} };
+  const newPid = () => Array.from({ length: 12 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 32)]).join('');
+  const tms = t => (t && typeof t.toMillis === 'function') ? t.toMillis() : Date.now();
+  const cupLeft = d => tms(d.at) + CUP_DAYS * 864e5 - Date.now();
+  const lineEnc = line => { let out = '', last = -1; for (const [t, s] of line) { if (s === last) continue; last = s; const piece = `${t}:${s}`; if ((out + ',' + piece).length > 1900) break; out += (out ? ',' : '') + piece; } return out; };
+  const lineDec = str => [[0, 0]].concat(String(str || '').split(',').filter(Boolean).map(x => x.split(':').map(Number)).filter(x => x.length === 2 && x.every(isFinite)));
+  const scoreAt = (line, tenths) => { let v = 0; for (const [t, s] of line) { if (t <= tenths) v = s; else break; } return v; };
+  const cupMsg = d => d.og === 'f'
+    ? T(`${d.on} scored ${d.os} points on «${partName(d)}» on Motafawek 🦜 Join the Friends' Cup and try to beat her!`, `${d.on} جابت ${d.os} نقطة في «${partName(d)}» على متفوّق 🦜 تعالى ادخل بطولة الأصحاب وحاول تغلبها!`)
+    : T(`${d.on} scored ${d.os} points on «${partName(d)}» on Motafawek 🦜 Join the Friends' Cup and try to beat him!`, `${d.on} جاب ${d.os} نقطة في «${partName(d)}» على متفوّق 🦜 تعالى ادخل بطولة الأصحاب وحاول تغلبه!`);
+  async function cupCreate(room, score, line, nm, g) {
+    for (let k = 0; k < 4; k++) {
+      const code = newCode(), pid = newPid();
+      try {
+        await fs.runTransaction(db, async tx => {
+          const s = await tx.get(cupRef(code)); if (s.exists()) throw new Error('taken');
+          tx.set(cupRef(code), { v: 1, ch: room.ch, ls: room.ls || '', lang: room.lang, seed: room.seed, secs: SECS, on: nm.slice(0, 14), og: g === 'f' ? 'f' : 'm', os: Math.min(score, 1500), ol: lineEnc(line), at: fs.serverTimestamp() });
+        });
+        await fs.setDoc(cupP(code, pid), { n: nm.slice(0, 14), g: g === 'f' ? 'f' : g === 'm' ? 'm' : '', s: Math.min(score, 1500), at: fs.serverTimestamp() });
+        cupSave(code, { pid, mine: true, part: partName(room), at: Date.now(), s: score });
+        ga('cup_create', { chapter: room.ch, score });
+        return code;
+      } catch (e) { if (String(e.message) !== 'taken') throw e; }
+    }
+    throw new Error('no code');
+  }
+  async function cupRows(code) {
+    const ss = await fs.getDocs(fs.query(fs.collection(db, 'cups', code, 'p'), fs.orderBy('s', 'desc'), fs.limit(50)));
+    const rows = []; ss.forEach(x => rows.push(Object.assign({ id: x.id }, x.data())));
+    return rows.sort((a, b) => (b.s || 0) - (a.s || 0) || tms(a.at) - tms(b.at));
+  }
+  function cupBoard(rows, d, myPid, ownerPid) {
+    const medal = ['🥇', '🥈', '🥉'];
+    const li = (p, i) => `<li class="${p.id === myPid ? 'me' : ''}"><span class="rk">${medal[i] || i + 1}</span><span class="nm">${esc(p.n)}${p.id === ownerPid || (!ownerPid && p.n === d.on && p.s === d.os) ? ` <span class="tg">· ${T('started it', d.og === 'f' ? 'صاحبة البطولة' : 'صاحب البطولة')}</span>` : ''}</span><span class="s">${p.s}</span></li>`;
+    let html = rows.slice(0, CUP_TOP).map(li).join('');
+    const mi = rows.findIndex(p => p.id === myPid);
+    if (mi >= CUP_TOP) html += `<li class="more">${T('Your place in the cup', 'ترتيبك في البطولة')}</li>` + li(rows[mi], mi);
+    const rest = rows.length - CUP_TOP - (mi >= CUP_TOP ? 1 : 0);
+    if (rest > 0) html += `<li class="more">${rest === 1 ? T('and 1 more played', 'وواحد كمان لعب') : T(`and ${rest}${rows.length >= 50 ? '+' : ''} more played`, `${rest}${rows.length >= 50 ? '+' : ''} لعبوا كمان`)}</li>`;
+    return `<ul class="cupb">${html}</ul>`;
+  }
+  /* the owner plays alone first */
+  function playCup(room) {
+    if (!db) return fail('The Friends\' Cup needs the internet.', 'بطولة الأصحاب محتاجة إنترنت.');
+    history.replaceState(null, '', '#cup'); cupMode = true;
+    const me = SI.player() || {}, nm = myName() || T('Me', 'أنا');
+    const r = Object.assign({}, room, { seed: Math.floor(Math.random() * 1e9), secs: SECS, an: nm, bn: '', go: true });
+    AR = r.lang === 'ar';
+    game({ room: r, mine: 'a', bot: true, cup: { done: async (score, line) => {
+      show(`<div class="card"><p class="muted">${T('Saving your cup…', 'بنجهّز بطولتك…')}</p></div>`);
+      let code;
+      try { code = await cupCreate(r, score, line, nm, me.g); }
+      catch (e) { console.warn(e); return show(`<div class="card"><div class="hero"><img src="assets/parrot_sad.png" alt=""><p>${T(`You got ${score} points, but we could not save the cup. Check the internet and try again.`, `جبت ${score} نقطة، بس معرفناش نحفظ البطولة. اتأكد من النت وجرّب تاني.`)}</p></div><button class="btn big primary" id="retry" type="button">🔁 ${T('Try again', 'جرّب تاني')}</button></div>`),
+        $('#retry').onclick = async () => { try { code = await cupCreate(r, score, line, nm, me.g); history.replaceState(null, '', '#c=' + code); cupOpen(code, { fresh: score }); } catch (e2) { $('#retry').textContent = T('Still no connection…', 'لسه مفيش اتصال…'); } }; }
+      const x = award(15);
+      history.replaceState(null, '', '#c=' + code);
+      cupOpen(code, { fresh: score, xp: x });
+    } } });
+  }
+  /* one page for a cup link: the board, and (for a new friend) who plays, then the race against the owner's ghost */
+  async function cupOpen(code, opt) {
+    opt = opt || {}; cupMode = true;
+    if (!db) { setLang(SI.player() ? SI.isAr() : true); return fail('The Friends\' Cup needs the internet. Check the connection and open the link again.', 'بطولة الأصحاب محتاجة إنترنت. اتأكد من النت وافتح اللينك تاني.'); }
+    let d = null, rows = [];
+    try { const s = await fs.getDoc(cupRef(code)); d = s.exists() ? s.data() : null; if (d) rows = await cupRows(code); }
+    catch (e) { console.warn(e); setLang(true); return fail('Could not reach the cup. Check the internet and open the link again.', 'مش عارفين نوصل للبطولة. اتأكد من النت وافتح اللينك تاني.'); }
+    setLang(d ? d.lang === 'ar' : (SI.player() ? SI.isAr() : true));
+    if (!d || d.v !== 1) return fail('This cup was not found. Ask your friend for a new link.', 'مش لاقيين البطولة دي. اطلب من صاحبك لينك جديد.');
+    const loc = cups()[code] || null, left = cupLeft(d), over = left <= 0, ownerPid = loc && loc.mine ? loc.pid : '';
+    const days = Math.max(1, Math.ceil(left / 864e5));
+    const ghost = { n: d.on, s: d.os, line: lineDec(d.ol) };
+    const room = { ch: d.ch, ls: d.ls, lang: d.lang, seed: d.seed, secs: d.secs || SECS };
+    const unit = `<p class="muted">${T('Questions from', 'الأسئلة من')}: <b>${esc(partName(d))}</b> · ${T('60 seconds', '٦٠ ثانية')}</p>`;
+    const board = `<div class="card"><h2 style="margin:0;text-align:center;color:var(--navy)">🏆 ${T('Cup ranking', 'ترتيب البطولة')}</h2>${cupBoard(rows, d, loc && loc.pid, ownerPid)}
+      <p class="muted">${over ? T('This cup is over.', 'البطولة دي خلصت.') : T(`Open for ${days} more day${days > 1 ? 's' : ''}`, `مفتوحة ${days === 1 ? 'يوم كمان' : days === 2 ? 'يومين كمان' : days + ' أيام كمان'}`)}</p></div>`;
+    const practice = `<button class="btn big" id="again" type="button">🔁 ${T('Play again (practice)', G('العب تاني (تدريب)', 'العبي تاني (تدريب)'))}</button>`;
+    const mine = SI.player() ? `<a class="btn big" href="duel.html#new">🏆 ${T('Start a new cup', G('اعمل بطولة جديدة', 'اعملي بطولة جديدة'))}</a>` : `<a class="btn big primary" href="index.html">${T('Play on Motafawek', 'العب في متفوّق')}</a>`;
+    const wire = () => {
+      const a = $('#again'); if (a) a.onclick = () => race(room, ghost, null, d, code);
+      const w = $('#wa'); if (w) w.onclick = async () => { ga('cup_invite', { method: navigator.share ? 'native' : 'whatsapp' });
+        try { if (navigator.share) await navigator.share({ text: cupMsg(d), url: cupLink(code) }); else window.open('https://wa.me/?text=' + encodeURIComponent(cupMsg(d) + ' ' + cupLink(code)), '_blank', 'noopener'); } catch (e) {} };
+      const cp = $('#cp'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(cupMsg(d) + ' ' + cupLink(code)); cp.textContent = T('✓ Copied', '✓ اتنسخ'); } catch (e) { prompt('', cupLink(code)); } };
+    };
+    if (loc && loc.mine) {   // the owner: share the link, watch the board
+      show(`${opt.fresh != null ? `<div class="card res"><img src="assets/parrot_celebrate.png" alt="" style="display:block;width:100px;margin:0 auto"><h2>${T('Your score', 'نتيجتك')}: ${opt.fresh}</h2>${opt.xp ? `<p class="muted">+${opt.xp} XP</p>` : ''}</div>` : ''}
+        <div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${over ? T('Your cup is over. Here is the final ranking.', 'بطولتك خلصت، ودي النتيجة النهائية.') : T('Send the link to your friends. Each one plays the same questions whenever they like and tries to beat you.', G('ابعت اللينك لصحابك. كل واحد يلعب نفس الأسئلة في الوقت اللي يناسبه ويحاول يغلبك.', 'ابعتي اللينك لصحابك. كل واحد يلعب نفس الأسئلة في الوقت اللي يناسبه ويحاول يغلبك.'))}</p></div>${unit}
+        ${over ? '' : `<div class="cupl">${cupLink(code)}</div><button class="btn big wa" id="wa" type="button">🟢 ${T('Send on WhatsApp', G('ابعت على واتساب', 'ابعتي على واتساب'))}</button><button class="btn big" id="cp" type="button">📋 ${T('Copy the link', 'انسخ اللينك')}</button>`}</div>
+        ${board}<div class="card">${practice}${mine}</div>`);
+      return wire();
+    }
+    if (loc && loc.pid || over) {   // played here before, or the cup is over: the board
+      show(`<div class="card"><div class="hero"><img src="assets/parrot_think.png" alt=""><p>${over ? T(`${esc(d.on)}'s cup is over.`, `بطولة ${esc(d.on)} خلصت.`) : T(`You played ${esc(d.on)}'s cup: ${loc.s} points. Only the first try counts.`, G(`إنت لعبت بطولة ${esc(d.on)} وجبت ${loc.s} نقطة. أول محاولة بس هي اللي بتتحسب.`, `إنتِ لعبتي بطولة ${esc(d.on)} وجبتي ${loc.s} نقطة. أول محاولة بس هي اللي بتتحسب.`))}</p></div>${unit}</div>
+        ${board}<div class="card">${over ? '' : practice}${mine}</div>`);
+      return wire();
+    }
+    /* a new friend: who plays on this phone */
+    const ps = Object.entries(SI.players ? SI.players() : {}).map(([id, p]) => Object.assign({ id }, p)).filter(p => p.name && p.name.toLowerCase() !== 'admin');
+    show(`<div class="card"><div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${d.og === 'f'
+        ? T(`${esc(d.on)} challenges you! She scored ${d.os} points in 60 seconds. Play her questions and race her ghost. Can you beat her?`, G(`${esc(d.on)} بتتحدّاك! جابت ${d.os} نقطة في ٦٠ ثانية. هتلعب نفس أسئلتها وهتشوف ظلّها بيجري جنبك. تقدر تغلبها؟`, `${esc(d.on)} بتتحدّاكي! جابت ${d.os} نقطة في ٦٠ ثانية. هتلعبي نفس أسئلتها وهتشوفي ظلّها بيجري جنبك. تقدري تغلبيها؟`))
+        : T(`${esc(d.on)} challenges you! He scored ${d.os} points in 60 seconds. Play his questions and race his ghost. Can you beat him?`, G(`${esc(d.on)} بيتحدّاك! جاب ${d.os} نقطة في ٦٠ ثانية. هتلعب نفس أسئلته وهتشوف ظلّه بيجري جنبك. تقدر تغلبه؟`, `${esc(d.on)} بيتحدّاكي! جاب ${d.os} نقطة في ٦٠ ثانية. هتلعبي نفس أسئلته وهتشوفي ظلّه بيجري جنبك. تقدري تغلبيه؟`))}</p></div>${unit}
+      ${ps.length ? `<div class="lbl">${T('Who is playing?', 'مين هيلعب؟')}</div><div class="who">${ps.map(p => `<button class="btn big cup" type="button" data-p="${p.id}">${p.g === 'f' ? '👧' : '👦'} ${esc(p.name)}</button>`).join('')}</div>
+        <button class="link" type="button" id="other">${T('Someone else? Write a name', 'حد تاني؟ اكتب اسمه')}</button>` : ''}
+      <div id="typed" ${ps.length ? 'hidden' : ''}><div class="lbl">${T('Your first name', 'اسمك الأول')}</div>
+        <input class="nm" id="nm" maxlength="14" autocomplete="given-name" value="${esc(savedName())}"><p class="err" id="err"></p>
+        <button class="btn big cup" id="ok" type="button">💪 ${T('Accept the challenge', G('اقبل التحدي', 'اقبلي التحدي'))}</button></div></div>${board}`);
+    const go = (nm, g) => race(room, ghost, { nm, g }, d, code);
+    document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (SI.usePlayer) SI.usePlayer(b.dataset.p); const p = SI.players()[b.dataset.p]; go(p.name, p.g); });
+    const ot = $('#other'); if (ot) ot.onclick = () => { $('#typed').hidden = false; ot.hidden = true; $('#nm').focus(); };
+    const typed = () => { const r = SI.checkName($('#nm').value); if (!r.ok) { $('#err').textContent = r.msg; return; } setName(r.name); go(r.name, ''); };
+    $('#ok').onclick = typed; $('#nm').onkeydown = e => { if (e.key === 'Enter') typed(); };
+  }
+  /* the race against the owner's ghost; first = { nm, g } for the counted first try, null for practice */
+  function race(room, ghost, first, d, code) {
+    const nm = first ? first.nm : (myName() || T('Me', 'أنا'));
+    ga('cup_play', { chapter: room.ch, first: first ? 1 : 0 });
+    game({ room: Object.assign({}, room, { an: nm, bn: ghost.n, go: true }), mine: 'a', bot: true, cup: { ghost, done: async (score, line) => {
+      const won = score > ghost.s, tie = score === ghost.s, fem = d.og === 'f';
+      let saved = true, pid = '';
+      if (first) {
+        pid = newPid();
+        try { await fs.setDoc(cupP(code, pid), { n: nm.slice(0, 14), g: first.g === 'f' ? 'f' : first.g === 'm' ? 'm' : '', s: Math.min(score, 1500), at: fs.serverTimestamp() }); }
+        catch (e) { console.warn(e); saved = false; }
+        if (saved) cupSave(code, { pid, mine: false, part: partName(room), at: tms(d.at), s: score });
+      }
+      ga('cup_end', { first: first ? 1 : 0, won: won ? 1 : 0, tie: tie ? 1 : 0, score });
+      let rows = []; try { rows = await cupRows(code); } catch (e) {}
+      const x = first && saved && SI.player() ? award(won ? 25 : 15) : 0;
+      const head = tie ? T('A draw! 🤝', 'تعادل! 🤝') : won ? T(`You beat ${esc(ghost.n)}! 🎉`, G(`غلبت ${esc(ghost.n)}! 🎉`, `غلبتي ${esc(ghost.n)}! 🎉`)) : T('So close! 💪', G('قربت جدًا! 💪', 'قربتي جدًا! 💪'));
+      const why = tie ? T(`You both got ${score} points.`, `إنتوا الاتنين جبتوا ${score} نقطة بالظبط.`)
+        : won ? T(`You got ${score} and ${esc(ghost.n)} got ${ghost.s}: ${score - ghost.s} points more.`, `${G('إنت جبت', 'إنتِ جبتي')} ${score}، و${esc(ghost.n)} ${fem ? 'جابت' : 'جاب'} ${ghost.s}: يعني زيادة ${score - ghost.s} نقطة.`)
+        : T(`You got ${score} and ${esc(ghost.n)} got ${ghost.s}. Only ${ghost.s - score} points to go.`, `${G('إنت جبت', 'إنتِ جبتي')} ${score}، و${esc(ghost.n)} ${fem ? 'جابت' : 'جاب'} ${ghost.s}. فاضل ${ghost.s - score} نقطة بس.`);
+      const loc = cups()[code];
+      show(`<div class="card res"><img src="assets/parrot_${won || tie ? 'celebrate' : 'thumbs'}.png" alt="" style="display:block;width:100px;margin:0 auto"><h2>${head}</h2><p class="muted">${why}</p>
+          ${!first ? `<p class="muted">${T('This try was practice: the ranking keeps the first try.', 'المحاولة دي تدريب: الترتيب بياخد أول محاولة بس.')}</p>` : !saved ? `<p class="err">${T('Your points did not reach the cup (internet). Open the link again later.', 'نقطك موصلتش للبطولة (النت). افتح اللينك تاني بعدين.')}</p>` : ''}${x ? `<p class="muted">+${x} XP</p>` : ''}</div>
+        <div class="card"><h2 style="margin:0;text-align:center;color:var(--navy)">🏆 ${T('Cup ranking', 'ترتيب البطولة')}</h2>${cupBoard(rows, d, (loc && loc.pid) || pid, '')}</div>
+        <div class="card">${first && saved ? `<button class="btn big cup" id="back" type="button">↩️ ${T('Challenge back: send your own cup', G('ردّ التحدي: ابعت بطولة برقمك', 'ردّي التحدي: ابعتي بطولة برقمك'))}</button>` : ''}
+          <button class="btn big" id="again" type="button">🔁 ${T('Play again (practice)', G('العب تاني (تدريب)', 'العبي تاني (تدريب)'))}</button>
+          <a class="btn big" href="${home()}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Play more on Motafawek', 'العب أكتر في متفوّق')}</a></div>
+        ${!SI.player() ? `<div class="card"><p class="muted">${T('Make your own player on Motafawek to keep your points.', 'اعمل لاعب ليك في متفوّق عشان نقطك تتحفظ.')}</p></div>` : ''}`);
+      $('#again').onclick = () => race(room, ghost, null, d, code);
+      const bk = $('#back'); if (bk) bk.onclick = async () => { bk.disabled = true;
+        try { const r2 = Object.assign({}, room, { seed: room.seed }); const nc = await cupCreate(r2, score, line, nm, first.g); history.replaceState(null, '', '#c=' + nc); cupOpen(nc, { fresh: score }); }
+        catch (e) { bk.disabled = false; bk.textContent = T('No connection, try again', 'مفيش اتصال، جرّب تاني'); } };
+    } } });
+  }
   async function create(ch, ls, lang, bn) {
     const nm = myName();
     for (let k = 0; k < 4; k++) {
@@ -239,7 +413,9 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       const ids = way === 'cur' ? [cur.id] : way === 'all' ? list.map(c => c.id) : [...sel].filter(id => list.some(c => c.id === id));
       const one = ids.length === 1 ? SI.chapterById(ids[0]) : null, ln = one ? ((AR ? one.lessonsAr : one.lessons) || one.lessons || []) : [];
       if (one && (!les || les.unit !== one.id)) les = { unit: one.id, set: new Set(ln.map((_, k) => k + 1)) };
-      show(`<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('What do you want to play on?', G('هتلعب على إيه؟', 'هتلعبي على إيه؟'))}</p></div>
+      const live = Object.entries(cups()).filter(([, c]) => c.at && Date.now() - c.at < CUP_DAYS * 864e5).sort((x, y) => y[1].at - x[1].at).slice(0, 3);
+      const strip = live.length ? `<div class="mycups"><div class="lbl" style="margin:0">🏆 ${T('My cups', 'بطولاتي')}</div>${live.map(([k, c]) => { const dl = Math.max(1, Math.ceil((c.at + CUP_DAYS * 864e5 - Date.now()) / 864e5)); return `<a href="#c=${k}" data-cup="${k}">${c.mine ? '🏆' : '⚔️'} <span>${esc(c.part || k)}</span><small>${T(`${dl} d left`, `فاضل ${dl === 1 ? 'يوم' : dl === 2 ? 'يومين' : dl + ' أيام'}`)}</small></a>`; }).join('')}</div>` : '';
+      show(`${strip}<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('What do you want to play on?', G('هتلعب على إيه؟', 'هتلعبي على إيه؟'))}</p></div>
         ${subs.length > 1 ? `<div class="subs">${subs.map(x => `<button class="sub" type="button" data-sub="${x.id}" aria-pressed="${x.id === sub}">${subName(x.id)}</button>`).join('')}</div>` : ''}
         <div class="ways">
           ${curHere ? `<button class="way" type="button" data-way="cur" aria-pressed="${way === 'cur'}"><span class="ic">📍</span><span><b>${T('The unit I am in', 'الوحدة اللي أنا فيها')}</b><small>${esc(SI.chWord(cur))} ${cur.n || ''} · ${esc(SI.chTitle(cur))}</small></span></button>` : ''}
@@ -247,11 +423,12 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
           <button class="way" type="button" data-way="pick" aria-pressed="${way === 'pick'}"><span class="ic">✋</span><span><b>${T('I choose the units', 'أختار الوحدات بنفسي')}</b><small>${T('One unit or more', 'وحدة واحدة أو أكتر')}</small></span></button>
         </div>
         ${way === 'pick' ? `<div class="tiles">${list.map(c => `<button class="tile" type="button" data-u="${c.id}" aria-pressed="${sel.has(c.id)}">${c.cover ? `<img src="${c.cover}" alt="" loading="lazy">` : ''}<span class="ck">✓</span><b>${esc(SI.chWord(c))} ${c.n || ''}</b><small>${esc(SI.chTitle(c))}</small></button>`).join('')}</div>` : ''}
-        ${one && ln.length > 1 ? (showLes ? `<div class="lbl">${T('Which lessons?', 'أنهي دروس؟')}</div><div class="les">${ln.map((nm, k) => `<button class="le" type="button" data-l="${k + 1}" aria-pressed="${les.set.has(k + 1)}">${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></button>`).join('')}</div>`
+        ${one && ln.length > 1 ? (showLes ? `<div class="lbl">${T('Which lessons?', 'أي الدروس؟')}</div><div class="les">${ln.map((nm, k) => `<button class="le" type="button" data-l="${k + 1}" aria-pressed="${les.set.has(k + 1)}">${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></button>`).join('')}</div>`
           : `<button class="link" type="button" id="moreLes">${T('Only some lessons? (optional)', 'عايز دروس معينة بس؟ (اختياري)')}</button>`) : ''}
       </div>
       <div class="foot"><p class="muted" id="cnt">…</p>
         <button class="btn big primary" id="mk" type="button" disabled>⚔️ ${T('Challenge a friend', 'اتحدى صاحبك')}</button>
+        <button class="btn big cup" id="cupb" type="button" disabled style="display:flex;flex-direction:column;align-items:center;gap:2px">🏆 ${T('Friends\' Cup', 'بطولة الأصحاب')}<small style="display:block;font-size:13px;font-weight:700">${T('Play now, your friends play when they are free', 'العب دلوقتي، وصحابك يلعبوا وقت ما يفضوا')}</small></button>
         <button class="btn big bot" id="bot" type="button" disabled>🦜 ${T('Play against Reesho', 'العب ضد ريشو')}</button></div>`);
       document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub = b.dataset.sub; sel = new Set(); les = null; showLes = false; way = curOk && SI.chSubject(cur) === sub ? 'cur' : 'all'; draw(); });
       document.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = b.dataset.way; les = null; showLes = false; if (way === 'pick' && !sel.size && curHere) sel.add(cur.id); draw(); });
@@ -261,18 +438,20 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       const ord = ids.slice().sort((x, y) => (SI.chapterById(x).n || 0) - (SI.chapterById(y).n || 0)).slice(0, 8);
       const ls = one && les && les.set.size < ln.length ? [...les.set].sort((x, y) => x - y) : [];
       const lang = ord.length && SI.contentAr(SI.chapterById(ord[0])) ? 'ar' : 'en';
-      const mk = $('#mk'), bt = $('#bot'), cnt = $('#cnt');
+      document.querySelectorAll('[data-cup]').forEach(a => a.onclick = e => { e.preventDefault(); history.replaceState(null, '', '#c=' + a.dataset.cup); cupOpen(a.dataset.cup); });
+      const mk = $('#mk'), bt = $('#bot'), cb = $('#cupb'), cnt = $('#cnt');
       if (!ord.length) { cnt.textContent = T('Tap at least one unit.', 'دوس على وحدة واحدة على الأقل.'); return; }
       if (one && les && !les.set.size) { cnt.textContent = T('Choose at least one lesson.', 'اختار درس واحد على الأقل.'); return; }
       const room = { ch: ord.join(','), ls: ls.join(','), lang, seed: 1 };
       let n = 0; try { n = (await questions(room)).length; } catch (e) {}
       if ($('#mk') !== mk) return;   // redrawn meanwhile
       cnt.textContent = n >= 8 ? T(`${n >= 100 ? '100+' : n} questions ready ✓ · 60 seconds`, `${n >= 100 ? '+100' : n} سؤال جاهز ✓ · ٦٠ ثانية`) : T('Too few questions here: add a unit or a lesson.', 'الأسئلة هنا قليلة: زوّد وحدة أو درس.');
-      mk.disabled = bt.disabled = n < 8;
-      if (!db) { mk.disabled = true; cnt.textContent += ' · ' + T('A friend challenge needs the internet.', 'تحدي صاحبك محتاج إنترنت.'); }
+      mk.disabled = bt.disabled = cb.disabled = n < 8;
+      if (!db) { mk.disabled = cb.disabled = true; cnt.textContent += ' · ' + T('A friend challenge needs the internet.', 'تحدي صاحبك محتاج إنترنت.'); }
       mk.onclick = async () => { mk.disabled = true;
         try { const code = await create(room.ch, room.ls, lang); history.replaceState(null, '', '#d=' + code); room2(code, 'a'); }
         catch (e) { console.warn(e); fail('Could not start the challenge. Check the internet and try again.', 'معرفناش نبدأ التحدي. اتأكد من النت وجرّب تاني.'); } };
+      cb.onclick = () => playCup(room);
       bt.onclick = () => { ga('duel_bot', { chapter: room.ch }); playBot(Object.assign({}, room, { seed: Math.floor(Math.random() * 1e9), secs: SECS })); };
     };
     draw();
@@ -353,7 +532,8 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   }
   function room2(code, role) { game({ code, mine: role }); }
 
-  function game({ code, mine, room, bot }) {
+  function game({ code, mine, room, bot, cup }) {
+    const solo = !!(cup && !cup.ghost), line = [[0, 0]]; let t0p = 0;
     const them = mine === 'a' ? 'b' : 'a';
     let d = room || null;
     const P = { a: { n: '', s: 0, d: false }, b: { n: '', s: 0, d: false } };
@@ -373,16 +553,17 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       clearTimeout(writeT); if (now || Date.now() - lastW > 900) doIt(); else writeT = setTimeout(doIt, 900);
     };
     const vsHtml = () => {
+      if (solo) return `<div class="vs" style="grid-template-columns:1fr"><div class="pl me"><b>${esc(nameOf(mine))}</b><small>${T('your cup round', 'جولة بطولتك')}</small><div class="sc" id="sMe">${score}</div></div></div>`;
       const sa = score, sb = P[them].s || 0, sum = sa + sb, pct = sum ? Math.round(100 * sa / sum) : 50, b = nameOf(them), on = online();
       return `<div class="vs"><div class="pl me"><span class="dot"></span><b>${esc(nameOf(mine))}</b><small>${T('you', 'إنت')}</small><div class="sc" id="sMe">${sa}</div></div><div class="vsx">VS</div>
-        <div class="pl them ${b ? '' : 'wait'}"><span class="dot ${on ? '' : 'off'}" id="dotThem"></span><b>${b ? esc(b) : T('waiting…', 'مستنيين…')}</b><small id="stThem">${b ? (on ? (b === nameOf(mine) ? T('your friend', 'صاحبك') : '') : T('offline', 'مش متصل')) : ''}</small><div class="sc" id="sThem">${sb}</div></div></div>
+        <div class="pl them ${b ? '' : 'wait'} ${cup ? 'ghost' : ''}"><span class="dot ${on ? '' : 'off'}" id="dotThem"></span><b>${b ? esc(b) : T('waiting…', 'مستنيين…')}</b><small id="stThem">${cup ? T('ghost 👻', 'الظل 👻') : b ? (on ? (b === nameOf(mine) ? T('your friend', 'صاحبك') : '') : T('offline', 'مش متصل')) : ''}</small><div class="sc" id="sThem">${sb}</div></div></div>
         <div class="bar"><i id="bar" style="width:${pct}%"></i></div>`;
     };
     const paintScores = () => {
       const sa = score, sb = P[them].s || 0, sum = sa + sb, on = online();
       const m = $('#sMe'), t = $('#sThem'), b = $('#bar'), dt = $('#dotThem'), st = $('#stThem');
       if (m) m.textContent = sa; if (t) t.textContent = sb; if (b) b.style.width = (sum ? Math.round(100 * sa / sum) : 50) + '%';
-      if (dt) dt.classList.toggle('off', !on); if (st && nameOf(them)) st.textContent = on ? '' : T('offline', 'مش متصل');
+      if (dt) dt.classList.toggle('off', !on); if (st && nameOf(them) && !cup) st.textContent = on ? '' : T('offline', 'مش متصل');
       const w = $('#wwarn'); if (w) w.hidden = wFail < 3;
     };
 
@@ -401,7 +582,8 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
           <div class="code">${code}</div>
           ${d.bn && on ? `<button class="btn big primary" id="start" type="button">${T('Start ▸', 'ابدأ ◂')}</button>` : `<button class="btn big wa" id="wa" type="button">🟢 ${T('Send on WhatsApp', 'ابعت على واتساب')}</button><button class="btn big" id="cp" type="button">📋 ${T('Copy the link', 'انسخ اللينك')}</button>`}
           <p class="muted">${T('Or your friend opens motafawek.com/duel.html and types the code.', 'أو صاحبك يفتح motafawek.com/duel.html ويكتب الكود.')}</p>
-          ${botBtn}</div>`);
+          ${!d.bn || !on ? `<button class="btn big cup" id="mkcup" type="button">🏆 ${T('Make it a Friends\' Cup and send it', 'اعملها بطولة وابعتها لصحابك')}</button>` : ''}${botBtn}</div>`);
+        const mc = $('#mkcup'); if (mc) mc.onclick = () => { stopNet(); ga('cup_from_duel', {}); playCup({ ch: d.ch, ls: d.ls, lang: d.lang }); };
         const w = $('#wa'); if (w) w.onclick = async () => { ga('duel_invite', { method: navigator.share ? 'native' : 'whatsapp' });
           try { if (navigator.share) await navigator.share({ text: msg, url: link(code) }); else window.open('https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link(code)), '_blank', 'noopener'); } catch (e) {} };
         const cp = $('#cp'); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(link(code)); cp.textContent = T('✓ Copied', '✓ اتنسخ'); } catch (e) { prompt('', link(code)); } };
@@ -429,11 +611,12 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       play(endL);
     }
     function play(endL) {
-      phase = 'play'; tEnd = endL; ga('duel_start', { chapter: d.ch, bot: bot ? 1 : 0 });
+      phase = 'play'; tEnd = endL; t0p = endL - (d.secs || SECS) * 1000; if (!cup) ga('duel_start', { chapter: d.ch, bot: bot ? 1 : 0 });
       show(`<div class="card">${vsHtml()}<div class="clock" id="clk"></div><div class="warn" id="wwarn" hidden>${T('Your points are not reaching your friend: check the internet.', 'نقطك مش بتوصل لصاحبك: اتأكد من النت.')}</div></div><div class="card" id="qc"><div class="q" id="q"></div><div class="opts" id="opts"></div></div>`);
-      const clk = () => { const s = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000)); const c = $('#clk'); if (c) { c.textContent = `⏱ ${s}`; c.classList.toggle('low', s <= 10); } if (s <= 0) finish(); };
+      const clk = () => { const s = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+        if (cup && cup.ghost) { const gs = scoreAt(cup.ghost.line, Math.round((Date.now() - t0p) / 100)); if (gs !== P.b.s) { P.b.s = gs; paintScores(); } } const c = $('#clk'); if (c) { c.textContent = `⏱ ${s}`; c.classList.toggle('low', s <= 10); } if (s <= 0) finish(); };
       tick = setInterval(clk, 250); clk(); next();
-      if (bot) botRun();
+      if (bot && !cup) botRun();
     }
     /* Reesho plays: an answer every 2.5-4.5 s, right about 70 % of the time */
     function botRun() {
@@ -446,6 +629,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     function answered(ok, t0) {
       if (ok) { const pts = 10 + (Date.now() - t0 < 4000 ? 5 : 0); score += pts; try { SI.sfx.ok(); } catch (e) {} pop('+' + pts, '#2e9e6b'); }
       else { const lost = Math.min(5, score); score -= lost; try { SI.sfx.bad(); } catch (e) {} if (lost) pop('−' + lost, '#e2603f'); }
+      if (cup) line.push([Math.round((Date.now() - t0p) / 100), score]);
       paintScores(); write();
       setTimeout(next, ok ? 450 : 1600);
     }
@@ -484,13 +668,10 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     }
     function finish() {
       if (phase !== 'play') return;
+      if (cup) { phase = 'over'; clearInterval(tick); if (cup.ghost) P.b.s = cup.ghost.s; return cup.done(score, line); }
       phase = 'done'; clearInterval(tick); myDone = true; if (bot) P.b.d = true; write(true); result();
       resT = setTimeout(() => { if (phase === 'done') result(true); }, 30000);   // never wait more than 30 s
     }
-    /* XP: only for a finished challenge (a friend who finished too, or Reesho), at most 5 a day */
-    const XPK = 'si.duelXP';
-    const award = x => { try { const t = new Date().toISOString().slice(0, 10), m = JSON.parse(localStorage.getItem(XPK) || '{}'); if (m.d !== t) { m.d = t; m.n = 0; }
-      if (m.n >= 5) return 0; m.n++; localStorage.setItem(XPK, JSON.stringify(m)); SI.addXP(x); return x; } catch (e) { return 0; } };
     let paid = false;
     function result(force) {
       if (!P[them].d && !force) {
@@ -506,7 +687,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       if (!paid && SI.player()) { paid = true; const x = award(left ? 10 : bot ? (win ? 20 : 10) : tie ? 20 : win ? 30 : 15); xpLine = `<p class="muted">${x ? `+${x} XP` : T('Only 5 challenges a day give XP.', '٥ تحديات بس في اليوم بتدّي XP.')}</p>`; }
       ga('duel_end', { won: win && !left ? 1 : 0, tie: tie ? 1 : 0, left: left ? 1 : 0, bot: bot ? 1 : 0, score: sa });
       const again = bot ? `<button class="btn big primary" id="againBot" type="button">🔁 ${T('Again against Reesho', 'تاني ضد ريشو')}</button>${SI.player() && db ? `<a class="btn big wa" href="duel.html#new">⚔️ ${T('Challenge a friend', 'اتحدى صاحبك')}</a>` : ''}`
-        : mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${left ? T('New challenge', 'تحدي جديد') : T('Rematch', 'جولة تانية')}</button>`
+        : mine === 'a' ? `<button class="btn big primary" id="again" type="button">🔁 ${left ? T('New challenge', 'تحدي جديد') : T('Rematch', 'جولة تانية')}</button>${left ? `<button class="btn big cup" id="mkcup2" type="button">🏆 ${T('Make it a Friends\' Cup', 'اعملها بطولة وابعتها لصحابك')}</button>` : ''}`
         : `<p class="muted">${T(`If ${esc(d.an)} starts a rematch, you will move to it.`, `لو ${esc(d.an)} بدأ جولة تانية، هتنتقل لها على طول.`)}</p>`;
       show(`<div class="card res">${vsHtml()}<h2>${head}</h2><p class="muted">${why}</p>${xpLine}</div>
         <div class="card"><img src="assets/parrot_${!left && (win || tie) ? 'celebrate' : 'thumbs'}.png" alt="" style="display:block;width:110px;margin:0 auto">
@@ -514,6 +695,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
         ${SI.player() ? `<a class="btn big" href="duel.html#new">🎯 ${T('Choose another part', 'اختار جزء تاني')}</a>` : ''}
         <a class="btn big" href="${home()}">${SI.player() ? T('Back to my units', 'ارجع لوحداتي') : T('Play more on Motafawek', 'العب أكتر في متفوّق')}</a></div>
         ${!SI.player() ? `<div class="card"><p class="muted">${T('Make your own player on Motafawek to keep your points.', 'اعمل لاعب ليك في متفوّق عشان نقطك تتحفظ.')}</p></div>` : ''}`);
+      const mc2 = $('#mkcup2'); if (mc2) mc2.onclick = () => { stopNet(); ga('cup_from_duel', { from: 'left' }); playCup({ ch: d.ch, ls: d.ls, lang: d.lang }); };
       const ab = $('#againBot'); if (ab) ab.onclick = () => playBot({ ch: d.ch, ls: d.ls, lang: d.lang, seed: Math.floor(Math.random() * 1e9), secs: SECS });
       const ag = $('#again'); if (ag) ag.onclick = async () => { ag.disabled = true;
         try { const nc = await create(d.ch, d.ls, d.lang, left ? '' : d.bn); if (!left) await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); stopNet(); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
@@ -560,8 +742,9 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   setTimeout(() => { if (document.getElementById('si-nav')) { $('#back').hidden = true; document.querySelector('.dtop').style.paddingLeft = '108px'; } }, 300);   // the site menu button sits top-left
   netShow();
   const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get('c')) return cupOpen(hash.get('c').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
   if (hash.get('d')) return join(hash.get('d').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6));
-  if (hash.has('new') || hash.has('bot')) { const me = SI.requirePlayer(); if (!me) return; return chooser(); }
+  if (hash.has('new') || hash.has('bot') || hash.has('cup')) { const me = SI.requirePlayer(); if (!me) return; return chooser(); }
   setLang(SI.player() ? SI.isAr() : true);
   show(`<div class="card"><div class="hero"><img src="assets/parrot_wave.png" alt=""><p>${T('Type the challenge code your friend sent you.', 'اكتب كود التحدي اللي صاحبك بعتهولك.')}</p></div>
     <input class="nm" id="cd" maxlength="6" style="text-transform:uppercase;letter-spacing:4px;direction:ltr;text-align:center" placeholder="ABC123">
