@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-08', title: 'Grade 5 Science: hints in chapters 1 and 2',
+    items: [
+      { text: 'Every question in ch1 and ch2 now has a hint (Arabic and English)' }
+    ] },
   { date: '2026-12-08', title: 'Grade 5 Science: fixes and new pictures',
     items: [
       { text: 'Fixed 7 mistakes in questions and pictures (ch3, ch4, ch6, ch7, ch9)' },
