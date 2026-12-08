@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-08', title: 'العمامة الأزهرية',
+    items: [
+      { text: 'الشيخ في صورتي «ما معنى الإيمان بالله؟» (التربية الإسلامية للصف الثالث) والندوة (اللغة العربية للصف السادس) يلبس الآن العمامة الأزهرية' }
+    ] },
   { date: '2026-12-08', title: 'رجوع عناوين صفحات الدروس للصيغة الكاملة',
     items: [
       { text: 'العنوان يبدأ بالسؤال ثم «أسئلة درس … الصف … الابتدائي» كاملة' }
