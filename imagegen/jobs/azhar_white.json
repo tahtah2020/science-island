@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Keep the flat cartoon children's-book drawing style of image 0. Absolutely no text, no letters, no numbers.",
+ "images": [
+  {
+   "file": "i3c_scholar_w",
+   "seed": 3710,
+   "n": 2,
+   "ref": "imagegen/refs/azhar/i3c_scholar_red.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the colour of the man's turban: the whole turban becomes pure WHITE, including the round cap on top. The turban keeps the same shape, size and smooth wrapped layers. No red anywhere on the turban, no stripes, no pattern. The boys stay exactly as they are."
+  },
+  {
+   "file": "a6_seminar_w",
+   "seed": 3711,
+   "n": 2,
+   "ref": "imagegen/refs/azhar/a6_seminar_red.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same scene, people, faces, poses, clothes, colours, objects and drawing style. Change ONLY the colour of the man's turban: the whole turban becomes pure WHITE, including the round cap on top. The turban keeps the same shape, size and smooth wrapped layers. No red anywhere on the turban, no stripes, no pattern. The audience and the red stage curtains stay exactly as they are."
+  }
+ ]
+}
