@@ -30,7 +30,7 @@
   const arSubject = () => { try { const s = subjectById(subjectId()); return !!(s && s.lang && s.lang.lang === 'ar' && s.lang.ar === 'ar'); } catch (e) { return false; } };
   const enSubject = () => { try { const s = subjectById(subjectId()); return !!(s && s.lang && s.lang.lang === 'en' && s.lang.ar === 'en'); } catch (e) { return false; } };   // English: English only on both tracks
   const isAr = () => (LANG_OVR ? LANG_OVR === 'ar' : (enSubject() ? false : ((player() || {}).track === 'ar' || arSubject())));
-  const T = (en, ar) => (isAr() && ar != null ? ar : en);
+  const T = (en, ar) => (isAr() && ar != null ? ar : en), T0 = T;
   const chTitle = c => (c ? (isAr() && c.titleAr) || c.title : '');
   const RTL_CSS = `
 html[dir=rtl] body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -391,6 +391,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     if (!out.sj) out.sj = c ? chSubject(c) : e.ex ? chSubject((window.EXAMS || []).find(x => x.id === e.ex) || {}) : subjectId();
     Object.keys(out).forEach(k => { if (out[k] == null || out[k] === '') delete out[k]; });
     p.log = (p.log || []).concat(out).slice(-LOG_MAX);
+    const cp = questPct(out); if (certLevel(cp)) { p.certs = p.certs || {}; const o = p.certs[out.ch]; if (!o || cp > (o.p || 0)) p.certs[out.ch] = { p: cp, t: out.t }; }
   }
   function noteAnswer(o) {
     if (!o || !o.ch || !o.id) return;
@@ -1130,6 +1131,16 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         return Object.assign({ ok: true, code }, this.unpack(snap.data()));
       } catch (e) { console.warn(e); return { ok: false, why: 'offline' }; }
     },
+    /* the owner's «الطلاب» list (admin.html) opens parent.html#id=<document id>: the same file read by its id (rules allow get by id) */
+    async fetchId(id) {
+      if (!/^[0-9a-f]{32}$/.test(id || '')) return { ok: false, why: 'format' };
+      const db = await LB.ready(); if (!db) return { ok: false, why: 'offline' };
+      try {
+        const snap = await Promise.race([LB._fs.getDoc(LB._fs.doc(db, 'progress', id)), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10000))]);
+        if (!snap.exists()) return { ok: false, why: 'unknown' };
+        return Object.assign({ ok: true, code: '', id }, this.unpack(snap.data()));
+      } catch (e) { console.warn(e); return { ok: false, why: 'offline' }; }
+    },
     /* the recovery code typed on a device: the child comes back with all progress, merged with what this device has */
     async restore(raw) {
       const f = await this.fetch(raw); if (!f.ok) return f;
@@ -1170,6 +1181,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       return la > lb ? a : lb > la ? b : Object.assign({}, a, { streak: Math.max(a.streak || 0, b.streak || 0) });
     }
     if (parent === 'cards' && typeof a === 'object') return (b.box || 0) > (a.box || 0) ? b : a;   // Review: the higher box
+    if (parent === 'certs' && typeof a === 'object') return (b.p || 0) > (a.p || 0) ? b : a;     // certificates: the better one, with its date
     if (key === 'log' && Array.isArray(a) && Array.isArray(b)) {   // activities of both devices, once each, oldest first
       const seen = new Set(), all = a.concat(b).filter(e => e && !seen.has(e.t + (e.k || '') + (e.p || '')) && seen.add(e.t + (e.k || '') + (e.p || '')));
       return JSON.parse(JSON.stringify(all.sort((x, y) => x.t - y.t).slice(-LOG_MAX)));
@@ -1869,6 +1881,26 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const CERT_MIN = 75, CERT_GOLD = 90;
   const certLevel = pct => pct >= CERT_GOLD ? 'gold' : pct >= CERT_MIN ? 'silver' : null;
   const arDig = v => String(v).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  /* «شهاداتي» (9 Dec 2026): every certificate stays with the child. profile.certs = { chapterId: { p: percent, t: time } } (the best
+     one per chapter; p 0 = gold from 3 quest stars, percent unknown). certsOf(profile) also finds the certificates earned before this
+     existed: a quest in the activity log (from 26 Nov 2026) with 75% or more right first time, else a chapter with 3 quest stars (≥ 90%). */
+  const lvOf = pct => (pct == null || pct === 0 ? 'gold' : certLevel(pct));
+  const questPct = e => (e && e.k === 'quest' && e.ch && e.of ? Math.round((e.ok || 0) / e.of * 100) : 0);
+  function certsOf(P) {
+    P = P || {}; const out = {};
+    const put = (ch, p, t) => { if (!chapterById(ch) || (p && !certLevel(p))) return; const o = out[ch]; if (!o || p > o.p || (p === o.p && !o.t && t)) out[ch] = { p, t: t || 0 }; };
+    Object.keys(P.certs || {}).forEach(ch => put(ch, P.certs[ch].p || 0, P.certs[ch].t));
+    (P.log || []).forEach(e => { const p = questPct(e); if (certLevel(p)) put(e.ch, p, e.t); });
+    Object.keys(P.ch || {}).forEach(ch => { const q = P.ch[ch] && P.ch[ch].quest; if (q && q.stars >= 3) put(ch, 0, 0); });
+    return Object.keys(out).map(ch => ({ ch, c: chapterById(ch), pct: out[ch].p || null, lv: lvOf(out[ch].p), t: out[ch].t || 0 })).sort((a, b) => (b.t || 0) - (a.t || 0));
+  }
+  /* copy what certsOf found into profile.certs, so it stays after the log drops old activities (changes the save only when needed) */
+  function saveCerts() {
+    const P = prof(), L = certsOf(P), C = P.certs || {};
+    if (!L.some(x => !C[x.ch] || (x.pct || 0) > (C[x.ch].p || 0))) return L;
+    updateProf(p => { p.certs = p.certs || {}; L.forEach(x => { const o = p.certs[x.ch]; if (!o || (x.pct || 0) > (o.p || 0)) p.certs[x.ch] = { p: x.pct || 0, t: x.t || 0 }; }); });
+    return L;
+  }
   /* fractions of the picture: ribbon centre, rows (y), the stamp circle, the date and the site name; below row .6 the text moves right of Reesho */
   const CERT_LAY = {
     land: { w: 1492, h: 1054, ribbon: [.5, .178, .44], y: { to: .335, name: .43, rule: .492, for: .552, ch: .62, sub: .68, grade: .765, foot: .838 }, wide: .6, wlow: .5, stamp: [.498, .9, .042] },
@@ -1879,8 +1911,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     if (!certFontsP) certFontsP = Promise.race([Promise.all([['CertDisplayAr', 'lalezar-ar.woff2', '400'], ['CertBodyAr', 'elmessiri-ar-700.woff2', '700'], ['CertDisplayEn', 'fredoka-600.woff2', '600'], ['CertBodyEn', 'nunito-800.woff2', '800']].map(([n, f, w]) => new FontFace(n, `url(assets/fonts/${f})`, { weight: w }).load().then(ff => document.fonts.add(ff)))), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
     return certFontsP;
   }
-  async function certCanvas({ ch, pct, kind = 'land', lang }) {
-    const L = CERT_LAY[kind], lvl = certLevel(pct) || 'silver', AR = (lang || (isAr() ? 'ar' : 'en')) === 'ar', t = (en, ar) => (AR ? ar : en), p = player() || {}, c = ch || chapterById(prof().cur);
+  /* who = { name, grade, g } of another child (parent page); date = when it was earned (default today); pct null = gold from 3 stars */
+  async function certCanvas({ ch, pct, kind = 'land', lang, who, date }) {
+    const L = CERT_LAY[kind], lvl = lvOf(pct) || 'silver', AR = (lang || (isAr() ? 'ar' : 'en')) === 'ar', t = (en, ar) => (AR ? ar : en), p = who || player() || {}, c = ch || chapterById(prof().cur);
     const cv = document.createElement('canvas'); cv.width = L.w; cv.height = L.h; const x = cv.getContext('2d'), W = L.w, H = L.h, Y = L.y;
     await certFonts();
     const img = new Image(); img.src = `assets/cert/cert_${lvl}_${kind}.webp`;
@@ -1892,9 +1925,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     /* one centre axis (.5) for every line, so the block reads as a column; fit() shrinks long text to maxw of the width */
     const fit = (txt, size, y, maxw, col, wt = 900, cx = .5) => { const ar = AR || hasAr(txt); let n = size; do { x.direction = ar ? 'rtl' : 'ltr'; x.font = F(wt, n, ar); n -= 2; } while (x.measureText(txt).width > maxw * W && n > 18); x.fillStyle = col; x.fillText(txt, cx * W, y * H); return x.measureText(txt).width; };
     const rule = (y, wd) => { const g = x.createLinearGradient((.5 - wd / 2) * W, 0, (.5 + wd / 2) * W, 0); g.addColorStop(0, accent + '00'); g.addColorStop(.5, accent); g.addColorStop(1, accent + '00'); x.fillStyle = g; x.fillRect((.5 - wd / 2) * W, y * H - 2, wd * W, 4); x.fillStyle = accent; x.save(); x.translate(W / 2, y * H); x.rotate(Math.PI / 4); x.fillRect(-8, -8, 16, 16); x.restore(); };
-    const g = (m, f) => (gender() === 'f' ? f : m), pc = AR ? arDig(pct) + '٪' : pct + '%';
+    const gw = who ? who.g : gender(), g = (m, f) => (gw === 'f' ? f : m), pc = pct == null ? '★★★' : AR ? arDig(pct) + '٪' : pct + '%';
     const word = lvl === 'gold' ? t('Excellent', 'ممتاز') : t('Very good', 'جيد جدًّا');
-    const GR = GRADES[p.grade || grade()] || GRADES.g5, sj = subject(), sjn = sj ? t(sj.title, sj.titleAr || sj.title) : '';
+    const GR = GRADES[p.grade || grade()] || GRADES.g5, sj = subjectById(chSubject(c)) || subject(), sjn = sj ? t(sj.title, sj.titleAr || sj.title) : '';
     const chTxt = AR ? (c.titleAr || c.title) : c.title, name = (p.name || '').trim();
     const [rx, ry, rw] = L.ribbon;
     fit(t('Certificate of Achievement', 'شهادة تقدير'), W * (AR ? .07 : .062), ry - .004, rw, navy, 900, rx);
@@ -1904,15 +1937,16 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     fit(t('for successfully completing the questions of', g('لإتمامه أسئلة', 'لإتمامها أسئلة')), W * .028, Y.for, L.wlow, soft, 700);
     fit(`«${chTxt}»`, W * .05, Y.ch, L.wlow, accent);
     fit(`${sjn}  ·  ${t(GR[0], GR[1])}`, W * .027, Y.sub, L.wlow, soft, 700);
-    fit(t(`with a grade of ${word} (${pc})`, `${g('وحصل', 'وحصلت')} على تقدير ${word} بنسبة ${pc}`), W * .036, Y.grade, L.wlow, navy);
+    fit(pct == null ? t(`with a grade of ${word}`, `${g('وحصل', 'وحصلت')} على تقدير ${word}`) : t(`with a grade of ${word} (${pc})`, `${g('وحصل', 'وحصلت')} على تقدير ${word} بنسبة ${pc}`), W * .036, Y.grade, L.wlow, navy);
     const [sx, sy, sr] = L.stamp; x.direction = 'ltr'; fit(pc, W * .03, sy, sr * 1.7, accent, 900, sx);
-    const d = new Date(), ds = d.toLocaleDateString(AR ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    const d = date ? new Date(date) : new Date(), ds = d.toLocaleDateString(AR ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
     fit(ds, W * .024, Y.foot, .2, soft, 700, .665);
     fit('motafawek.com', W * .024, Y.foot, .2, soft, 800, .335);
     return new Promise(r => cv.toBlob(r, 'image/png'));
   }
-  function certDialog({ ch, pct }) {
-    if (!certLevel(pct)) return;
+  function certDialog({ ch, pct, who, date }) {
+    if (!lvOf(pct)) return;
+    const T = who ? (en, ar) => ar : T0;   // the parent page is Arabic
     const o = document.createElement('div'); o.setAttribute('role', 'dialog');
     o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(31,61,87,.6);display:grid;place-items:center;padding:12px;overflow:auto';
     o.innerHTML = `<div style="background:#fff8ea;border-radius:22px;padding:14px;max-width:560px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center;font-family:Cairo,Nunito,sans-serif">
@@ -1925,26 +1959,26 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     document.body.appendChild(o);
     const close = () => o.remove(); o.querySelector('[data-cx]').onclick = close; o.addEventListener('click', e => { if (e.target === o) close(); });
     const nm = k => `motafawek-certificate-${k}.png`, download = (b, f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); };
-    let lang = isAr() ? 'ar' : 'en', land, sq, seq = 0;
+    let lang = who || isAr() ? 'ar' : 'en', land, sq, seq = 0;
     const bs = o.querySelector('[data-cs]'), bd = o.querySelector('[data-cd]'), pic = o.querySelector('#si-cert-pic');
     const mark = () => o.querySelectorAll('[data-l]').forEach(b => { const on = b.dataset.l === lang; b.style.background = on ? '#2e9e6b' : ''; b.style.color = on ? '#fff' : ''; });
     async function make() {
       const my = ++seq; mark(); bs.disabled = bd.disabled = true;
       try {
-        const [l, q] = await Promise.all([certCanvas({ ch, pct, kind: 'land', lang }), certCanvas({ ch, pct, kind: 'sq', lang })]);
+        const [l, q] = await Promise.all([certCanvas({ ch, pct, kind: 'land', lang, who, date }), certCanvas({ ch, pct, kind: 'sq', lang, who, date })]);
         if (my !== seq) return; land = l; sq = q;
         pic.innerHTML = ''; const im = new Image(); im.src = URL.createObjectURL(land); im.alt = T('Your certificate', 'شهادتك'); im.style.cssText = 'width:100%;border-radius:12px;display:block'; pic.appendChild(im); bs.disabled = bd.disabled = false;
       } catch (e) { pic.textContent = T('Sorry, the certificate could not be made. Try again.', 'معلش، مقدرناش نجهّز الشهادة. حاول تاني.'); }
     }
     o.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (lang !== b.dataset.l) { lang = b.dataset.l; make(); } });
-    const certPing = () => { const cc = ch || chapterById(prof().cur) || {}; ownerPing('certificate', { key: cc.id || '', info: `${certLevel(pct) === 'gold' ? 'ذهبية «ممتاز»' : 'فضية «جيد جدًّا»'} ${pct}% · ${cc.titleAr || cc.title || ''}` }); };
-    bd.onclick = () => { if (land) { download(land, nm('print-' + lang)); ga('certificate', { method: 'download', level: certLevel(pct), pct, lang }); certPing(); } };
+    const certPing = () => { const cc = ch || chapterById(prof().cur) || {}; ownerPing('certificate', { key: cc.id || '', name: who && who.name, grade: who && who.grade, info: `${who ? '(من صفحة ولي الأمر) ' : ''}${lvOf(pct) === 'gold' ? 'ذهبية «ممتاز»' : 'فضية «جيد جدًّا»'} ${pct}% · ${cc.titleAr || cc.title || ''}` }); };
+    bd.onclick = () => { if (land) { download(land, nm('print-' + lang)); ga('certificate', { method: 'download', level: lvOf(pct), pct: pct || 0, lang, from: who ? 'parent' : pageFile() }); certPing(); } };
     bs.onclick = async () => {
       if (!sq) return; const file = new File([sq], nm('share-' + lang), { type: 'image/png' }); let method = 'download';
       try {
         if (navigator.canShare && navigator.canShare({ files: [file] })) { method = 'native_image'; await navigator.share({ files: [file], text: shareText({ ch }) + ' ' + SHARE_URL }); }
         else download(sq, nm('share-' + lang));
-        ga('certificate', { method, level: certLevel(pct), pct, lang });
+        ga('certificate', { method, level: lvOf(pct), pct: pct || 0, lang, from: who ? 'parent' : pageFile() });
         certPing();
       } catch (e) { if (!e || e.name !== 'AbortError') download(sq, nm('share-' + lang)); }
     };
@@ -1953,6 +1987,31 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* the button for a results panel (empty under 75%): certBtn(pct) in the panel, then wireCert(panel, { ch, pct }) */
   const certBtn = pct => certLevel(pct) ? `<button class="btn cert" type="button" data-cert style="background:#f2b134;color:#1f3d57;box-shadow:0 4px 0 #c88a14;margin:6px auto 2px">🎓 ${T('Get your certificate', G('احصل على شهادتك', 'احصلي على شهادتك'))}</button>` : '';
   function wireCert(root, opts) { const b = root && root.querySelector('[data-cert]'); if (b) b.onclick = () => certDialog(opts); }
+  /* «🎓 شهاداتي»: the list of a child's certificates; each opens certDialog to look at, share or download it again.
+     list = certsOf(profile); who/AR for the parent page (another child, Arabic page) */
+  function certsDialog(list, who) {
+    list = list || saveCerts(); const ar = who ? true : isAr(), t = (en, a) => (ar ? a : en);
+    const o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.className = 'si-certs';
+    o.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(31,61,87,.6);display:grid;place-items:center;padding:12px;overflow:auto';
+    const day = tm => (tm ? new Date(tm).toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+    const rows = list.map((x, i) => {
+      const sj = subjectById(chSubject(x.c)) || {}, gold = x.lv === 'gold';
+      return `<button type="button" data-i="${i}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 12px;border:2px solid ${gold ? '#f2b134' : '#9cc9de'};border-radius:16px;background:${gold ? '#fff4d6' : '#eef7fb'};cursor:pointer;font:inherit;color:#1f3d57">
+        <span style="font-size:30px;flex:none">${gold ? '🥇' : '🥈'}</span>
+        <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">${esc(ar ? (x.c.titleAr || x.c.title) : x.c.title)}</b>
+        <small style="font-weight:700;color:#3a5c75">${esc(ar ? (sj.titleAr || sj.title || '') : (sj.title || ''))} · ${gold ? t('Excellent', 'ممتاز') : t('Very good', 'جيد جدًّا')}${x.pct ? ` ${t('', 'بنسبة')} <bdi>${ar ? arDig(x.pct) + '٪' : '(' + x.pct + '%)'}</bdi>` : ''}${x.t ? `<br>📅 <bdi>${day(x.t)}</bdi>` : ''}</small></span>
+        <span style="flex:none;font-weight:900;color:#23799f">${t('Open', 'افتح')} ⬇️</span></button>`;
+    }).join('');
+    o.innerHTML = `<div style="background:#fff8ea;border-radius:22px;padding:16px;max-width:520px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:Cairo,Nunito,sans-serif" dir="${ar ? 'rtl' : 'ltr'}">
+      <h2 style="margin:0 0 6px;font-size:20px;font-weight:900;color:#1f3d57">🎓 ${who ? t('Certificates', 'الشهادات') : t('My certificates', 'شهاداتي')}</h2>
+      <p style="margin:0 0 10px;font-weight:700;color:#3a5c75;font-size:13.5px">${list.length ? t('Tap a certificate to see it, share it or download it again.', 'اضغط على أي شهادة علشان تشوفها أو تشاركها أو تحمّلها تاني.') : t('Finish a unit challenge with 75% or more right first time to earn a certificate.', 'خلّص تحدي أي وحدة بنسبة ٧٥٪ أو أكتر صح من أول مرة وخد شهادة.')}</p>
+      <div style="display:flex;flex-direction:column;gap:8px">${rows}</div>
+      <div style="text-align:center;margin-top:12px"><button class="btn" type="button" data-x>${t('Close', 'إغلاق')}</button></div></div>`;
+    document.body.appendChild(o);
+    const close = () => o.remove(); o.querySelector('[data-x]').onclick = close; o.addEventListener('click', e => { if (e.target === o) close(); });
+    o.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; certDialog({ ch: x.c, pct: x.pct, who, date: x.t || null }); });
+    return o;
+  }
   /* ---------- «ثبّت متفوّق على موبايلك» (4 Dec 2026): the site as an app icon on the phone, so children come back ----------
      manifest.webmanifest + sw.js (caches nothing). Android/Chrome: the browser's own install prompt; iPhone: a popup that shows
      Share ⬆️ → «Add to Home Screen». Hidden when opened from the icon, when the browser cannot install, or for 7 days after «لاحقًا». */
@@ -2003,7 +2062,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, RACE_DAY, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
-    gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
+    gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}
   applyLang();
   sync.auto();

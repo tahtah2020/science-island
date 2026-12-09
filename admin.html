@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261208t132906">
+<link rel="stylesheet" href="common.css?v=20261209t134504">
 <style>
 /* Owner's page: what changed, and every question in English and Arabic side by side.
    "New" and "changed" are worked out on this device: each phrasing's content is remembered once you have seen it. */
@@ -51,6 +51,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
 .msg{color:#b42318;font-weight:800;font-size:14.5px;margin:8px 0 0;min-height:1em}
 @media (max-width:520px){ .gate{flex-direction:column;text-align:center} .gate img{height:90px} }
 @media (max-width:720px){ .row{grid-template-columns:1fr} }
+.kids{width:100%;border-collapse:collapse;font-size:14.5px;font-weight:700;background:#fff;border-radius:14px;overflow:hidden}.kids th{background:#e3f1f7;color:var(--navy);font-weight:900;padding:7px 8px;text-align:start;white-space:nowrap}.kids td{padding:7px 8px;border-top:1px solid var(--line);white-space:nowrap}.kids tr:hover td{background:#f7fbfd}.kids a{font-weight:900;color:var(--primary-d)}
 .phList{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ph{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:10px;width:150px}.ph img{width:100px;height:100px;border-radius:50%;object-fit:cover}.ph .btn{font-size:14px;min-height:38px;padding:6px 10px;margin:2px}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -91,6 +92,17 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       </div>
     </section>
     <div class="wrap" id="panel" hidden>
+    <section class="card" id="kidsAdmin">
+      <h2>👨‍🎓 الطلاب</h2>
+      <p>كل طالب له رمز استعادة: مستواه ونقاطه وآخر نشاط وشهاداته والأسئلة اللي محتاجة مراجعة. «التفاصيل» تفتح صفحة الطالب كاملة (الأنشطة، الامتحانات، الأخطاء بنصها، الشهادات).</p>
+      <div class="bar"><button class="btn primary" type="button" id="kidsLoad">عرض الطلاب</button>
+        <select id="kidsGrade" aria-label="الصف"><option value="">كل الصفوف</option></select>
+        <input id="kidsFind" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم" style="font:inherit;font-weight:800;border:3px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px">
+        <select id="kidsSort" aria-label="الترتيب"><option value="at">آخر نشاط</option><option value="xp">النقاط</option><option value="certs">الشهادات</option><option value="name">الاسم</option></select></div>
+      <p class="sum" id="kidsSum"></p>
+      <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
+      <p class="msg" id="kidsMsg" role="status"></p>
+    </section>
     <section class="card" id="starsAdmin">
       <h2>⭐ نجوم متفوّق</h2>
       <p>يضيف كل الطلاب الذين لهم رمز استعادة إلى القائمة بمجموع نقاطهم القديمة. لا يحذف أحدًا، ولا ينقص نقاط أحد.</p>
@@ -122,10 +134,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261208t132906"></script>
-<script src="chapters.js?v=20261208t132906"></script>
-<script src="changes.js?v=20261208t132906"></script>
-<script src="common.js?v=20261208t132906"></script>
+<script src="firebase-config.js?v=20261209t134504"></script>
+<script src="chapters.js?v=20261209t134504"></script>
+<script src="changes.js?v=20261209t134504"></script>
+<script src="common.js?v=20261209t134504"></script>
 <script>
 (async () => {
   'use strict';
@@ -173,6 +185,41 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   });
 
   function start() {
+  /* ---------- «الطلاب» (9 Dec 2026): every child's online progress file (owner may list `progress`), one row each ---------- */
+  const GR_AR = { g1: 'الأول', g2: 'الثاني', g3: 'الثالث', g4: 'الرابع', g5: 'الخامس', g6: 'السادس', p1: 'أولى إعدادي', p2: 'تانية إعدادي', p3: 'تالتة إعدادي' };
+  let kids = [];
+  const kidDay = t => t ? new Date(t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : '—';
+  function drawKids() {
+    const g = $('#kidsGrade').value, q = $('#kidsFind').value.trim().toLowerCase(), by = $('#kidsSort').value;
+    const L = kids.filter(k => (!g || k.grade === g) && (!q || k.name.toLowerCase().includes(q)));
+    L.sort((a, b) => by === 'name' ? a.name.localeCompare(b.name, 'ar') : by === 'xp' ? b.xp - a.xp : by === 'certs' ? b.certs.length - a.certs.length || b.at - a.at : b.at - a.at);
+    const wk = Date.now() - 7 * 864e5;
+    $('#kidsSum').textContent = `${L.length} طالب · نشطين آخر ٧ أيام: ${L.filter(k => k.at > wk).length} · شهادات: ${L.reduce((n, k) => n + k.certs.length, 0)}`;
+    $('#kidsTable tbody').innerHTML = L.map(k => `<tr><td><b>${esc(k.name)}</b> ${k.g === 'f' ? '👧' : k.g === 'm' ? '👦' : ''}</td><td>${esc(GR_AR[k.grade] || k.grade)}</td><td>${k.track === 'ar' ? 'عربي' : 'لغات'}</td><td>${k.lv}</td><td>${k.xp}</td><td>${kidDay(k.at)}</td><td>${k.certs.filter(c => c.lv === 'gold').length ? '🥇' + k.certs.filter(c => c.lv === 'gold').length + ' ' : ''}${k.certs.filter(c => c.lv !== 'gold').length ? '🥈' + k.certs.filter(c => c.lv !== 'gold').length : ''}${k.certs.length ? '' : '—'}</td><td>${k.open || '—'}</td><td><a href="parent.html#id=${k.id}" target="_blank" rel="noopener">التفاصيل ↗</a></td></tr>`).join('');
+    $('#kidsTable').hidden = !L.length;
+  }
+  $('#kidsLoad').onclick = async () => {
+    const b = $('#kidsLoad'), msg = t => { $('#kidsMsg').textContent = t; };
+    b.disabled = true; msg('جاري القراءة…');
+    try {
+      const ss = await fs.getDocs(fs.collection(db, 'progress'));
+      kids = ss.docs.map(d => {
+        const v = d.data(), P = SI.sync.unpack(v).prof, log = P.log || [];
+        const at = Math.max(v.at && v.at.toMillis ? v.at.toMillis() : 0, ...log.map(e => e.t || 0));
+        const open = Object.keys(P.miss || {}).filter(k => !(P.miss[k].done > P.miss[k].at)).length;
+        return { id: d.id, name: String((P.nm && P.nm.n) || v.name || '').trim(), grade: v.grade || '', track: v.track || '', g: v.g || '', xp: Math.round(P.xp || 0), lv: SI.levelInfo(P.xp || 0).n, at, open, certs: SI.certsOf(P) };
+      }).filter(k => k.name && k.name.toLowerCase() !== 'admin');
+      const gs = [...new Set(kids.map(k => k.grade))].sort();
+      $('#kidsGrade').innerHTML = '<option value="">كل الصفوف</option>' + gs.map(g => `<option value="${esc(g)}">${esc(GR_AR[g] || g)}</option>`).join('');
+      msg(''); drawKids();
+    } catch (e) {
+      console.warn(e);
+      msg(e && e.code === 'permission-denied' ? 'قواعد قاعدة البيانات لا تسمح بقراءة تقدّم الطلاب.' : 'تعذّر التحميل. أعد المحاولة.');
+    }
+    b.disabled = false;
+  };
+  ['kidsGrade', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
+
   /* ---------- «نجوم متفوّق»: put every child's saved points on the board (needs `allow list: if isOwner()` on progress) ---------- */
   $('#starsFill').onclick = async () => {
     const b = $('#starsFill'), msg = t => { $('#starsMsg').textContent = t; };

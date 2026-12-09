@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261208t132906">
+<link rel="stylesheet" href="common.css?v=20261209t134504">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -18,6 +18,7 @@
 .lvl .t{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:14.5px}
 .lvl .t span:last-child{flex:none;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .pbox .wa.big{flex-basis:100%;flex-direction:column;align-items:center;gap:2px;padding:12px 16px;border-radius:18px;font-size:16px;animation:waPulse 1.6s ease-in-out infinite}.pbox .wa.big small{font-size:13px;font-weight:700;opacity:.95}@keyframes waPulse{50%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.pbox .wa.big{animation:none}}
+.pbox .certs{background:#f2b134;color:#1f3d57;box-shadow:0 3px 0 #c88a14}.pbox .certs b{background:#fff;border-radius:999px;padding:0 7px}
 .pbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pbox:empty{display:none}.pbox a,.pbox button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:999px;font:800 13.5px "Nunito","Cairo",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(31,61,87,.14)}.pbox .mis{background:#fde3dc;color:#9a3412}.pbox .wa{background:#25d366;color:#fff}
 .lvl small{font-weight:800;color:var(--ink);font-size:12.5px}
 .sect{margin:4px 2px 0;font-size:15px;font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
@@ -163,9 +164,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261208t132906"></script>
-<script src="chapters.js?v=20261208t132906"></script>
-<script src="common.js?v=20261208t132906"></script>
+<script src="firebase-config.js?v=20261209t134504"></script>
+<script src="chapters.js?v=20261209t134504"></script>
+<script src="common.js?v=20261209t134504"></script>
 <script>
 (() => {
   'use strict';
@@ -206,6 +207,8 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
       c.innerHTML = `<span>🟢 ${SI.T('Send your test result to your parent', SI.G('ابعت نتيجة امتحانك لبابا أو ماما', 'ابعتي نتيجة امتحانك لبابا أو ماما'))}</span><small>${SI.esc ? SI.esc(last.line) : last.line.replace(/</g, '&lt;')}</small>`;
       c.onclick = () => { SI.sfx.tick(); SI.parentReport(last.line); parentBox(); }; box.appendChild(c);
     }
+    /* «🎓 شهاداتي» (9 Dec 2026): every certificate the child earned, to see, share or download again */
+    if (SI.certsOf) { const L = SI.saveCerts(); if (L.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'certs'; b.innerHTML = `🎓 ${SI.T('My certificates', 'شهاداتي')} <b>${L.length}</b>`; b.onclick = () => { SI.sfx.tick(); SI.certsDialog(); }; box.appendChild(b); } }
     if (SI.sync.code()) { const b = document.createElement('button'); b.type = 'button'; b.className = 'wa'; b.innerHTML = `🟢 ${SI.T('Send my report to my parent', SI.G('ابعت تقريري لبابا أو ماما', 'ابعتي تقريري لبابا أو ماما'))}`; b.onclick = () => { SI.sfx.tick(); SI.parentReport(); parentBox(); }; box.appendChild(b); }
   }
   try { parentBox(); } catch (e) { console.warn(e); } document.addEventListener('si-sync', () => { try { parentBox(); } catch (e) {} });

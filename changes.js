@@ -3,6 +3,13 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-09', title: 'Certificates kept: «My certificates», parent page and owner student list',
+    items: [
+      { text: 'Every certificate is saved with the child (synced); older ones are found from the activity log or 3 quest stars' },
+      { text: 'Chapters page: «🎓 شهاداتي» button lists the certificates to view, share or download again' },
+      { text: 'Parent page: «🎓 الشهادات» section with view and download' },
+      { text: 'Admin: «👨‍🎓 الطلاب» table of every child (level, points, last activity, certificates, mistakes) with a link to the full report' }
+    ] },
   { date: '2026-12-08', title: 'بطولة الأصحاب',
     items: [
       { text: 'تحدي جديد لعدة أصحاب: العب ٦٠ ثانية وابعت اللينك، وكل صاحب يلعب نفس الأسئلة في الوقت اللي يناسبه ويسابق ظلّك' },

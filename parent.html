@@ -8,12 +8,14 @@
 <script>
 /* the parent link carries the child's recovery code in the hash (parent.html#c=XXXXXXXX): keep it in this tab only and take it out of
    the address before anything else loads, so it is never sent to the statistics or left in the browser history */
-(function () { var m = /[#&]c=([A-Za-z0-9٠-٩-]{6,12})/.exec(location.hash); if (m) { try { sessionStorage.setItem('si.pcode', m[1]); } catch (e) {} history.replaceState(null, '', location.pathname); } })();
+(function () { var m = /[#&]c=([A-Za-z0-9٠-٩-]{6,12})/.exec(location.hash); if (m) { try { sessionStorage.setItem('si.pcode', m[1]); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  /* the owner's «الطلاب» list (admin.html, 9 Dec 2026) opens parent.html#id=<progress document id> */
+  var d = /[#&]id=([0-9a-f]{32})/.exec(location.hash); if (d) { try { sessionStorage.setItem('si.pid', d[1]); } catch (e) {} history.replaceState(null, '', location.pathname); } })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261208t132906">
+<link rel="stylesheet" href="common.css?v=20261209t134504">
 <style>
 /* Parent page «متابعة ولي الأمر» (26 Nov 2026): the parent types the child's recovery code (or opens the WhatsApp link the child sent)
    and sees, read only: activity of the last 14 days, monthly tests, every quiz and game, the questions the child got wrong with the
@@ -89,9 +91,9 @@ details summary{cursor:pointer;font-weight:900;color:#23799f;margin-top:4px}
   </section>
   <div id="report" hidden></div>
 </main>
-<script src="firebase-config.js?v=20261208t132906"></script>
-<script src="chapters.js?v=20261208t132906"></script>
-<script src="common.js?v=20261208t132906"></script>
+<script src="firebase-config.js?v=20261209t134504"></script>
+<script src="chapters.js?v=20261209t134504"></script>
+<script src="common.js?v=20261209t134504"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s), esc = SI.esc;
@@ -170,6 +172,15 @@ function activityResult(e) {
   return e.x ? `<span class="d">+${AR_DIG(e.x)} نقطة</span>` : '';
 }
 
+/* owner view: a child's file by its document id (from admin.html «الطلاب»); no statistics, no alerts, no «keep» button */
+async function openId(id) {
+  const err = $('#err'); err.hidden = true;
+  $('#report').hidden = false; $('#report').innerHTML = '<section class="box"><p class="empty">⏳ بنجيب التقرير…</p></section>';
+  const f = await SI.sync.fetchId(id);
+  if (!f.ok) { $('#report').hidden = true; err.textContent = f.why === 'unknown' ? 'مفيش ملف بالرقم ده.' : 'مقدرناش نوصل للتقرير دلوقتي. جرّب تاني.'; err.hidden = false; return; }
+  render(f, '').catch(e => { console.error(e); err.textContent = 'حصلت مشكلة في عرض التقرير. جرّب تاني.'; err.hidden = false; });
+}
+
 async function open(raw) {
   const err = $('#err'); err.hidden = true;
   const code = SI.sync.clean(raw);
@@ -225,11 +236,15 @@ async function render(f, code) {
     .sort((a, b) => (SI.chSubject(a.c) + a.c.n).localeCompare(SI.chSubject(b.c) + b.c.n, 'en', { numeric: true }))
     .map(({ c, d }) => { const st = (d.quest && d.quest.stars) || 0, gm = d.game || {}; return `<li><div class="row"><span class="t">${esc(subjAr(SI.chSubject(c)))} · ${chWordAr(c)} ${AR_DIG(c.n || '')} «${esc(chAr(c))}»</span><span class="stars">${'★'.repeat(st)}<span class="off">${'★'.repeat(3 - st)}</span></span></div><div class="d">${d.quest && d.quest.plays ? `التحدي: ${AR_DIG(d.quest.plays)} مرة` : 'لسه ما لعبش التحدي'}${gm.plays ? ` · اللعبة: ${AR_DIG(gm.plays)} مرة` : ''}</div></li>`; });
 
+  /* certificates (9 Dec 2026): the ones saved with the child, and the ones found in older activities (SI.certsOf) */
+  const certs = SI.certsOf ? SI.certsOf(P) : [], who = { name: (P.nm && P.nm.n) || f.name, grade: f.grade, g: f.g };
+  const certRows = certs.map((x, i) => `<li><div class="row"><span class="t">${x.lv === 'gold' ? '🥇' : '🥈'} ${esc(subjAr(SI.chSubject(x.c)))} · ${chWordAr(x.c)} ${AR_DIG(x.c.n || '')} «${esc(chAr(x.c))}»</span><button class="btn small" type="button" data-cert="${i}">⬇️ عرض وتحميل</button></div><div class="d">تقدير ${x.lv === 'gold' ? 'ممتاز' : 'جيد جدًّا'}${x.pct ? ` بنسبة ${AR_DIG(x.pct)}٪` : ' (٣ نجوم)'}${x.t ? ` · 📅 ${new Date(x.t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</div></li>`);
+
   const kidLink = 'https://motafawek.com/quiz.html#mistakes';
   $('#report').innerHTML = `
   <section class="box">
     <div class="kid"><div><b>${name}</b><div class="meta">${esc(({ g3: 'الصف الثالث', g4: 'الصف الرابع', g5: 'الصف الخامس', g6: 'الصف السادس', p1: 'الصف الأول الإعدادي', p2: 'الصف الثاني الإعدادي' })[f.grade] || '')} · ${f.track === 'ar' ? 'مسار عربي' : 'مسار لغات'} · المستوى ${AR_DIG(lv.n)}</div></div>
-      <button class="btn small" type="button" id="keep">⭐ احفظ الرمز على الجهاز ده</button></div>
+      ${code ? '<button class="btn small" type="button" id="keep">⭐ احفظ الرمز على الجهاز ده</button>' : '<span class="tag">👁️ عرض المالك</span>'}</div>
     <div class="tiles">
       <div class="tile"><div class="v">${AR_DIG(days.size)}</div><div class="k">أيام نشاط من آخر ١٤ يوم</div></div>
       <div class="tile"><div class="v">${AR_DIG(week)}</div><div class="k">نشاط في آخر ٧ أيام</div></div>
@@ -239,6 +254,10 @@ async function render(f, code) {
     <div class="days" aria-label="أيام النشاط">${strip}</div>
     <div class="days-cap"><span>من أسبوعين</span><span>النهارده</span></div>
   </section>
+
+  <section class="box"><h2>🎓 الشهادات <small>${AR_DIG(certs.length)} شهادة</small></h2>
+    ${certs.length ? `<ul class="list">${certRows.join('')}</ul><p class="note">${girl ? 'بتاخد' : 'بياخد'} شهادة لما ${girl ? 'تخلّص' : 'يخلّص'} تحدي وحدة بنسبة ٧٥٪ أو أكتر صح من أول مرة: فضية من ٧٥٪ وذهبية من ٩٠٪.</p>`
+      : `<p class="empty">لسه مفيش شهادات. الشهادة بتظهر لما ${girl ? 'تخلّص' : 'يخلّص'} تحدي وحدة بنسبة ٧٥٪ أو أكتر صح من أول مرة.</p>`}</section>
 
   <section class="box"><h2>📝 امتحانات الشهر</h2>
     ${exItems.length ? `<ul class="list">${exItems.join('')}</ul>` : `<p class="empty">لسه ما امتحنش امتحان شهر على الموقع.</p>`}</section>
@@ -260,6 +279,8 @@ async function render(f, code) {
     <div class="acts"><a class="btn" href="contact.html">✉️ راسل فريق متفوّق</a><button class="btn" type="button" id="reload">🔄 تحديث التقرير</button></div>
     <p class="note">🔒 الرمز ده بيفتح ملف ${girl ? 'بنتك' : 'ابنك'} على متفوّق. متشاركهوش غير مع حد بتثق فيه.</p></section>`;
 
+  document.querySelectorAll('[data-cert]').forEach(b => b.onclick = () => { const x = certs[+b.dataset.cert]; SI.certDialog({ ch: x.c, pct: x.pct, who, date: x.t || null }); });
+  if (!code) { $('#reload').onclick = () => openId(f.id); $('#report').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   $('#keep').onclick = () => { const L = saved().filter(s => s.code !== code); L.unshift({ code, name: (P.nm && P.nm.n) || f.name }); keep(L); showSaved(); $('#keep').textContent = '✓ اتحفظ'; };
   $('#reload').onclick = () => open(code);
   const sk = $('#sendKid'); if (sk) sk.onclick = () => { SI.whatsapp(`يلّا نراجع الأسئلة اللي غلط${girl ? 'تي' : 'ت'} فيها على متفوّق 💪\n${kidLink}`); SI.ga('parent_send_kid', {}); if (SI.ownerPing) SI.ownerPing('parent_send_kid', { name: (P.nm && P.nm.n) || f.name, grade: f.grade, key: code }); };
@@ -269,7 +290,9 @@ async function render(f, code) {
 $('#form').onsubmit = e => { e.preventDefault(); open($('#code').value); };
 showSaved();
 let first = ''; try { first = sessionStorage.getItem('si.pcode') || ''; } catch (e) {}
-if (first) { $('#code').value = SI.sync.show(SI.sync.clean(first)); open(first); }
+let firstId = ''; try { firstId = sessionStorage.getItem('si.pid') || ''; } catch (e) {}
+if (firstId) openId(firstId);
+else if (first) { $('#code').value = SI.sync.show(SI.sync.clean(first)); open(first); }
 window.__parent = { open, render, answer };
 })();
 </script>
