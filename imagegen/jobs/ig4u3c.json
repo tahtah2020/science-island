@@ -1,0 +1,17 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i4c_shop_r",
+   "seed": 8500,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people and NO animals: inside a small grocery shop: wooden shelves full of plain white rice sacks, plain oil bottles, plain cardboard boxes and plain metal cans, a wooden counter. The objects are ordinary realistic objects: NO faces, NO eyes, NO mouths, NO smiles on any bag, bottle, can, box or object. Labels are plain coloured stripes with no writing. No text, no letters."
+  }
+ ]
+}
