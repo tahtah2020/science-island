@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-10', title: 'تصحيحات التربية الإسلامية',
+    items: [
+      { text: 'الصف الخامس: حديث «للصائم فرحتان» بلفظ كتاب الوزارة، و١٤ سؤالًا جديدًا من أنشطة الكتاب' },
+      { text: 'الصف الرابع: استبدال صورة الادخار (كانت حصالة على شكل خنزير) بكيس نقود وصندوق' }
+    ] },
   { date: '2026-12-10', title: 'ترتيب «آخر نشاط» في لوحة الطلاب',
     items: [
       { text: 'تاريخ من جهاز ساعته خاطئة لم يعد يضع الطالب أول القائمة' }
