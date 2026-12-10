@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261210t214038">
+<link rel="stylesheet" href="common.css?v=20261210t215359">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -29,6 +29,7 @@ body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-
 .tabs button{flex:1;border:0;background:transparent;color:#e3f2fb;font:inherit;font-weight:900;font-size:15px;padding:10px 6px;border-radius:999px;cursor:pointer;min-height:44px}
 .tabs button[aria-selected="true"]{background:#f2b134;color:#1f3d57;box-shadow:0 3px 0 #c98c10}
 .tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.myScores{position:relative;z-index:2;margin:0 auto 12px;max-width:520px;background:rgba(255,250,240,.95);color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:8px 14px;text-align:center;font:800 14px "Cairo","Nunito",sans-serif}.myScores div{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;font-size:16px}.myScores b{font-weight:900}.myScores small{display:block;margin-top:2px;font-size:13px;color:#3a5c75}
 .tabInfo{margin:-2px 0 22px;position:relative;z-index:2;text-align:center;font:800 13.5px "Cairo","Nunito",sans-serif;color:#e3f2fb}
 .near{padding:14px 16px}
 .near h3{margin:0 0 8px;font:900 17px "Cairo","Nunito",sans-serif;color:var(--navy)}
@@ -191,6 +192,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
       <svg id="reesho" viewBox="0 -110 376 630" role="img" aria-label="Reesho"><image href="assets/parrot_wave.png" width="376" height="520"/><g id="hat"></g></svg>
       <div><h2 data-ar="اطلع على المنصة!">Climb the podium!</h2><p id="lead"></p></div>
     </div>
+    <div class="myScores" id="myScores" aria-live="polite"><div><b id="msMine"></b><b id="msRace"></b></div><small id="msToday"></small></div>
     <button class="rulesBtn" type="button" id="rulesBtn" data-ar="📜 قواعد اللعب">📜 How it works</button>
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-k="wgrade" aria-selected="true" data-ar="⭐ أسبوع صفّي">⭐ My grade</button>
@@ -256,10 +258,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261210t214038"></script>
-<script src="chapters.js?v=20261210t214038"></script>
-<script src="wardrobe_items.js?v=20261210t214038"></script>
-<script src="common.js?v=20261210t214038"></script>
+<script src="firebase-config.js?v=20261210t215359"></script>
+<script src="chapters.js?v=20261210t215359"></script>
+<script src="wardrobe_items.js?v=20261210t215359"></script>
+<script src="common.js?v=20261210t215359"></script>
 <script>
 (async () => {
   'use strict';
@@ -273,11 +275,13 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   const sky = $('#sky'); for (let i = 0; i < 70; i++) { const s = document.createElement('i'); if (i % 9 === 0) s.className = 'b'; s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 70}%;animation-delay:${(Math.random() * 3).toFixed(2)}s`; sky.appendChild(s); }
 
   $('#lead').textContent = T('Every point counts: quests, games, adventures, Daily 5 and Review.', 'كل نقطة بتتحسب: التحديات والألعاب والمغامرات والأسئلة اليومية والمراجعة.');
+  const paintScores = () => { const sc = SI.scoreLines(); $('#msMine').textContent = sc.mine; $('#msRace').textContent = sc.race; $('#msToday').textContent = sc.today; };
+  paintScores();
   const INFO = {
-    wgrade: T(`This week’s points, ${SI.gradeName()} only, up to ${SI.RACE_DAY} a day: playing every day wins. A new race starts every Saturday: your points are always kept in the Hall of fame.`,
-      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس، وبيتحسب منها ${SI.RACE_DAY} نقطة بس في اليوم، فاللي يلعب كل يوم يكسب. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في لوحة الشرف.`),
+    wgrade: T(`This week’s points, ${SI.gradeName()} only, up to ${SI.RACE_DAY} a day: playing every day wins. A new race starts every Saturday: all your points are always kept in ⭐ My points and the Hall of fame.`,
+      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس، وبيتحسب منها ${SI.RACE_DAY} نقطة بس في اليوم، فاللي يلعب كل يوم يكسب. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في «⭐ نقاطي» ولوحة الشرف.`),
     week: T(`This week’s points, all grades, up to ${SI.RACE_DAY} a day. A new race every Saturday.`, `نقاط الأسبوع ده لكل الصفوف، لحد ${SI.RACE_DAY} نقطة في اليوم. سباق جديد كل سبت.`),
-    all: T(`All the points since the start, never deleted. Only students who played in the last ${LB.ACTIVE_DAYS} days are listed.`, `كل النقاط من أول يوم، وما بتتمسحش أبدًا. القائمة بتعرض اللي لعبوا في آخر ${LB.ACTIVE_DAYS} أيام بس.`)
+    all: T(`⭐ My points: all the points since the start, never deleted. Only students who played in the last ${LB.ACTIVE_DAYS} days are listed.`, `«⭐ نقاطي»: كل النقاط من أول يوم، وما بتتمسحش أبدًا. القائمة بتعرض اللي لعبوا في آخر ${LB.ACTIVE_DAYS} أيام بس.`)
   };
   const youTxt = T('YOU', SI.G('أنت', 'أنتِ'));
 

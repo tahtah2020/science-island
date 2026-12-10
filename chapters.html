@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261210t214038">
+<link rel="stylesheet" href="common.css?v=20261210t215359">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -16,10 +16,11 @@
 .intro .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .lvl{display:flex;flex-direction:column;gap:5px}
 .lvl .t{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:14.5px}
-.lvl .t span:last-child{flex:none;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.lvl .t span:last-child{flex:none;white-space:nowrap;unicode-bidi:plaintext}
 .pbox .wa.big{flex-basis:100%;flex-direction:column;align-items:center;gap:2px;padding:12px 16px;border-radius:18px;font-size:16px;animation:waPulse 1.6s ease-in-out infinite}.pbox .wa.big small{font-size:13px;font-weight:700;opacity:.95}@keyframes waPulse{50%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.pbox .wa.big{animation:none}}
 .pbox .certs{background:#f2b134;color:#1f3d57;box-shadow:0 3px 0 #c88a14}.pbox .certs b{background:#fff;border-radius:999px;padding:0 7px}
 .pbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pbox:empty{display:none}.pbox a,.pbox button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:999px;font:800 13.5px "Nunito","Cairo",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(31,61,87,.14)}.pbox .mis{background:#fde3dc;color:#9a3412}.pbox .wa{background:#25d366;color:#fff}
+.lvl .scores{display:flex;flex-direction:column;gap:2px;margin-top:3px;padding:6px 10px;border-radius:12px;background:#fff3d6;font-size:13.5px}.lvl .scores b{font-weight:900;color:var(--ink)}
 .lvl small{font-weight:800;color:var(--ink);font-size:12.5px}
 .sect{margin:4px 2px 0;font-size:15px;font-weight:900;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .sect .ar{direction:rtl;unicode-bidi:isolate;font-size:14px}
@@ -141,6 +142,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
           <div class="t"><span id="lvlTitle"></span><span id="lvlXp"></span></div>
           <div class="xpbar" aria-hidden="true"><i id="lvlBar"></i></div>
           <small id="lvlNext"></small>
+          <div class="scores"><b id="scRace"></b><small id="scToday"></small></div>
         </div>
         <div id="codeBox"></div>
         <div id="parentBox" class="pbox"></div>
@@ -164,9 +166,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261210t214038"></script>
-<script src="chapters.js?v=20261210t214038"></script>
-<script src="common.js?v=20261210t214038"></script>
+<script src="firebase-config.js?v=20261210t215359"></script>
+<script src="chapters.js?v=20261210t215359"></script>
+<script src="common.js?v=20261210t215359"></script>
 <script>
 (() => {
   'use strict';
@@ -214,9 +216,11 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   try { parentBox(); } catch (e) { console.warn(e); } document.addEventListener('si-sync', () => { try { parentBox(); } catch (e) {} });
   const lv = SI.levelInfo(SI.xp());
   $('#lvlTitle').textContent = `${T('Level', 'المستوى')} ${lv.n} · ${lv.title}`;
-  $('#lvlXp').textContent = `${lv.xp} XP`;
+  const sc = SI.scoreLines();
+  $('#lvlXp').textContent = sc.mine;
+  $('#scRace').textContent = sc.race; $('#scToday').textContent = sc.today;
   $('#lvlBar').style.width = Math.round(lv.pct * 100) + '%';
-  $('#lvlNext').textContent = lv.to ? T(`${lv.to - lv.xp} XP to ${lv.next}`, `باقي ${lv.to - lv.xp} XP للوصول إلى مستوى «${lv.next}»`) : T('Top level reached!', 'وصلت لأعلى مستوى!');
+  $('#lvlNext').textContent = lv.to ? T(`${lv.to - lv.xp} more points to ${lv.next}`, `باقي ${lv.to - lv.xp} نقطة للوصول إلى مستوى «${lv.next}»`) : T('Top level reached!', 'وصلت لأعلى مستوى!');
   $('#streak').textContent = SI.dailyState().streak;
   $('#gems').textContent = SI.gems();
 

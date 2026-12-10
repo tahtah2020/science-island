@@ -321,7 +321,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const k = weekKey();
     if (p.wkK !== k) { p.wkK = k; p.wkB = before; p.wr = 0; }
     else if (p.wr == null) p.wr = Math.min(Math.max(0, before - (p.wkB || 0)), RACE_DAY * weekDaysIn());   // first gain after the 6 Dec change
-    const d = today(); if (p.wrD !== d) { p.wrD = d; p.wrN = 0; }
+    const d = today(); if (p.wrD !== d) { p.wrD = d; p.wrN = 0; p.dx = 0; }
+    p.dx = (p.dx || 0) + n;   // all the points won today (11 Dec 2026: shown beside the race so the child sees points above the daily limit)
     const add = Math.min(n, Math.max(0, RACE_DAY - (p.wrN || 0))); p.wrN = (p.wrN || 0) + add; p.wr = (p.wr || 0) + add;
     p.lx = today();   // the last day the player earned points (the aquarium: a fish eats only on days its student plays)
     let s = 'science'; try { s = subjectId() || 'science'; } catch (e) {}
@@ -336,6 +337,19 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const weekDaysIn = () => Math.floor((Date.now() - new Date(weekKey() + 'T00:00:00')) / 864e5) + 1;
   const raceXP = () => { const p = prof(); if (p.wkK !== weekKey()) return 0; return Math.floor(p.wr != null ? p.wr : Math.min(weekXP(), RACE_DAY * weekDaysIn())); };
   const raceToday = () => { const p = prof(); return p.wrD === today() ? Math.floor(p.wrN || 0) : 0; };
+  const pointsToday = () => { const p = prof(); return p.wrD === today() ? Math.floor(Math.max(p.dx || 0, p.wrN || 0)) : 0; };
+  /* the child's two scores with the same names on every page (owner, 11 Dec 2026): «⭐ نقاطي» = all points (level, Hall of fame),
+     «🏁 سباق الأسبوع» = at most RACE_DAY a day; «📅 النهارده» shows how today's points split between the two */
+  function scoreLines() {
+    const all = xp(), race = raceXP(), day = pointsToday(), dr = raceToday(), extra = Math.max(0, day - dr);
+    return {
+      mine: T(`⭐ My points: ${all}`, `⭐ نقاطي: ${all}`),
+      race: T(`🏁 Week race: ${race}`, `🏁 سباق الأسبوع: ${race}`),
+      today: !day ? T(`📅 Today: no points yet (up to ${RACE_DAY} count in the race)`, `📅 النهارده: لسه مفيش نقاط (لحد ${RACE_DAY} بتتحسب في السباق)`)
+        : extra ? T(`📅 Today: ${day} points = ${dr} in the race (full) + ${extra} more to My points`, `📅 النهارده: ${day} نقطة = ${dr} في السباق (اكتمل) + ${extra} زيادة في نقاطي`)
+        : T(`📅 Today: ${day} points, ${dr} of ${RACE_DAY} in the race`, `📅 النهارده: ${day} نقطة، ${dr} من ${RACE_DAY} في السباق`)
+    };
+  }
   /* the race boards moved to a new key on 6 Dec 2026 (the Friday that ends the week, still a date for the Firestore rules), so
      the old uncapped scores of that week are not on them; the rules only let a score go up */
   function raceKey(date = new Date()) { const d = new Date(weekKey(date) + 'T00:00:00'); d.setDate(d.getDate() + 6); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -476,8 +490,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const k = 'si.racecap.' + p.id; try { if (localStorage.getItem(k) === today()) return; localStorage.setItem(k, today()); } catch (e) { return; }
     const t = document.createElement('div');
     t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(31,61,87,.25)';
-    t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points. Keep playing: your points still go to your level and the Hall of fame, and the race goes on tomorrow ⭐`,
-      G(`يوم رائع! وصلت لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّل لعب: نقاطك بتزيد مستواك ولوحة الشرف، والسباق يكمل بكرة ⭐`, `يوم رائع! وصلتي لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّلي لعب: نقاطك بتزيد مستواكي ولوحة الشرف، والسباق يكمل بكرة ⭐`));
+    t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points. Keep playing: every point still goes to ⭐ My points (your level and the Hall of fame), and the race goes on tomorrow ⭐`,
+      G(`يوم رائع! وصلت لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّل لعب: كل نقطة بتروح لـ «⭐ نقاطي» (مستواك ولوحة الشرف)، والسباق يكمل بكرة ⭐`, `يوم رائع! وصلتي لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّلي لعب: كل نقطة بتروح لـ «⭐ نقاطي» (مستواكي ولوحة الشرف)، والسباق يكمل بكرة ⭐`));
     document.body.appendChild(t); setTimeout(() => t.remove(), 8000);
   }
 
@@ -2060,7 +2074,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
-    weekKey, weekEndsIn, weekXP, raceXP, raceToday, RACE_DAY, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
+    weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}

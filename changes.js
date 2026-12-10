@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-10', title: 'Two scores side by side',
+    items: [
+      { text: 'Chapters page and Stars page show ⭐ My points, 🏁 Week race and how today\'s points split (race up to 500 + the rest to My points)' }
+    ] },
   { date: '2026-12-10', title: 'التربية الإسلامية للصف الرابع: الوحدة الأولى «الدين والكرم»',
     items: [
       { text: '٧ دروس، ٢٤٣ سؤالًا بتلميحات، من الإيمان بالرسل إلى إكرام الضيف' },
