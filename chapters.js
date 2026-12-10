@@ -943,6 +943,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig4u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig4u2.svg', quizBg: 'islamic/assets/bg_ig4u2.svg',
     questionsAr: 'islamic/questions_ig4u2_ar.js', art: 'islamic/i4u2_art.js' },
+  { id: 'ig4u3', subject: 'islamic', grade: 'g4', n: 3, title: 'Religion and Accepting Others', titleAr: 'الدين وقبول الآخر', icon: '🕊️', tint: '#fdf3dc', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Prophethood and Messengership', 'Surat Abasa', 'Review: the Lam of «Al» and Izhar', 'Kinds of Zakat', 'The Charter of Madinah', 'Uthman ibn Affan', 'Generosity'],
+    lessonsAr: ['بين النبوة والرسالة', 'سورة عبس', 'مراجعة على أحكام لام (أل) والإظهار الحلقي', 'أنواع الزكاة', 'وثيقة المدينة وأسس الدولة الإسلامية', 'عثمان بن عفان رضي الله عنه', 'السخاء'],
+    game: { href: 'islamic-peace.html', name: 'Path of Peace', nameAr: 'درب السلام', icon: '🕊️', hint: 'Verses of Surat Abasa, prophets and messengers, the kinds of zakat, the Charter of Madinah, Uthman ibn Affan and generosity!', hintAr: 'آيات سورة عبس، والنبي والرسول، وأنواع الزكاة، ووثيقة المدينة، وعثمان بن عفان، والسخاء!' },
+    map: { img: 'islamic/assets/map_ig4u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig4u3.svg', quizBg: 'islamic/assets/bg_ig4u3.svg',
+    questionsAr: 'islamic/questions_ig4u3_ar.js', art: 'islamic/i4u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Peace · Religion and Accepting Others</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261210t220941">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Peace.</noscript>
+<script src="firebase-config.js?v=20261210t220941"></script>
+<script src="chapters.js?v=20261210t220941"></script>
+<script src="common.js?v=20261210t220941"></script>
+<script src="game_kit.js?v=20261210t220941"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Peace «درب السلام» · the game of «الدين وقبول الآخر» (Islamic Education g4, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Abasa 25-31: a picture of rain, sprouting earth, grain, grapes, olives and palms, gardens, fruit; the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 prophethood and messengership · 2 Surat Abasa · 3 tajweed review · 4 kinds of zakat · 5 the Charter of Madinah · 6 Uthman ibn Affan · 7 generosity
+   Stage 3 (Speed Round): generosity or stinginess? (lesson 7)
+   EVERY question has a generated picture (islamic/assets/i4c_*.webp and some i4_/i4b_ pictures, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any prophet, Abdullah ibn Umm Maktum, Uthman or any companion (places and things only; ordinary children). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i4c_rain' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig4u3', logo: '🕊️', title: ['Path of Peace', 'درب السلام'], sub: ['Unit 3 · Religion and Accepting Others', 'الوحدة 3 · الدين وقبول الآخر'],
+  bg: 'islamic/assets/bg_ig4u3.svg', bgc: '#fdf3dc', label: ['Path of Peace', 'درب السلام'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+
+
+
+/* Warm Up: Surat Abasa 25-31 */
+const WARM = [['i4c_rain', 'أَنَّا صَبَبْنَا ___ صَبًّا', 'الْمَاءَ', ['الْأَرْضَ', 'الْحَبَّ']], ['i4c_sprout', 'ثُمَّ شَقَقْنَا ___ شَقًّا', 'الْأَرْضَ', ['الْمَاءَ', 'السَّمَاءَ']],
+  ['i4c_wheat', 'فَأَنبَتْنَا فِيهَا ___', 'حَبًّا', ['عِنَبًا', 'أَبًّا']], ['i4c_grapes', 'وَ___ وَقَضْبًا', 'عِنَبًا', ['زَيْتُونًا', 'نَخْلًا']],
+  ['i4c_olives', 'وَزَيْتُونًا وَ___', 'نَخْلًا', ['عِنَبًا', 'رُمَّانًا']], ['i4c_orchard', 'وَ___ غُلْبًا', 'حَدَائِقَ', ['جَنَّاتٍ', 'أَشْجَارًا']],
+  ['i4c_fruit_grass', 'وَفَاكِهَةً وَ___', 'أَبًّا', ['قَضْبًا', 'حَبًّا']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Abasa: ﴿${verse}﴾`, P(`أهلًا بك في درب السلام! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة عبس: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب السلام! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة عبس: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite from «Let man look at his food».', P('ردّد من: فلينظر الإنسان إلى طعامه ...', 'ردّدي من: فلينظر الإنسان إلى طعامه ...')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · prophethood and messengership */
+  await ask('i4c_scrolls', 'Mission 1: every messenger is a prophet, but not every prophet is a…', 'المهمة ١: كل رسول نبي، لكن ليس كل نبي ___', ['رسولًا', 'إنسانًا', 'صالحًا'], 'The messenger was told to convey.', 'الرسول أُمر بالتبليغ.', 'صح!', 'point');
+  await ask('i4_kids_listen', 'The main difference between a prophet and a messenger:', 'الفرق الأساسي بين النبي والرسول أن:', ['الرسول يبلّغ رسالة جديدة', 'النبي لا ينزل عليه الوحي', 'النبي لا يدعو إلى الهداية'], 'Conveying.', 'التبليغ.', 'برافو!');
+  await ask('i4b_class_story', 'Prophethood and messengership were sealed with…', 'ختم الله (تعالى) النبوة والرسالة بسيدنا:', ['محمد (صلى الله عليه وسلم)', 'موسى (عليه السلام)', 'عيسى (عليه السلام)'], 'The seal of the prophets.', 'خاتم النبيين.', 'صح! فلا نبي بعده.');
+
+  /* Mission 2 · Surat Abasa */
+  await ask('i4c_rain', 'Mission 2: Surat Abasa is…', 'المهمة ٢: سورة عبس سورة:', ['مكية', 'مدنية'], 'Revealed in Makkah.', 'نزلت في مكة.', 'صح! وآياتها اثنتان وأربعون.', 'point');
+  await ask('i4_kids_listen', 'Who came seeking knowledge?', 'الأعمى الذي جاء يطلب العلم هو الصحابي:', ['عبد الله ابن أم مكتوم', 'عثمان بن عفان', 'أبو بكر الصديق'], 'He was blind.', 'كان كفيفًا.', 'برافو! ونتعلم منه تقدير العلم.');
+  await ask('i4_star_sky', 'What does «as-Sakhkha» mean?', 'معنى (الصَّاخَّةُ):', ['الصيحة، والمقصود القيامة', 'المطر', 'الريح'], 'A loud cry.', 'صوت شديد.', 'صح!');
+
+  /* Mission 3 · tajweed review */
+  await ask('i4_boy_recite', 'Mission 3: the number of Izhar letters and where they come from:', 'المهمة ٣: عدد حروف الإظهار الحلقي ومخرجها:', ['٦ حروف - من الحلق', '٥ حروف - من الشفتين', '٧ حروف - من اللسان'], 'The throat.', 'ء هـ ع ح غ خ.', 'صح!', 'point');
+  await ask('i4_mushaf_stand', 'The lam in «as-Sakhkha» is…', 'اللام في كلمة (الصَّاخَّةُ):', ['شمسية', 'قمرية'], 'Look for a shadda.', 'على الصاد شدة.', 'برافو! حكمها الإدغام.');
+
+  /* Mission 4 · kinds of zakat */
+  await ask('i4c_home', 'Mission 4: is zakat due on the house we live in?', 'المهمة ٤: هل تجب الزكاة في البيت الذي نسكنه؟', ['لا تجب', 'تجب'], 'We use it.', 'نستخدمه ولا نستثمره.', 'صح! ولا في السيارة التي نركبها ولا الملابس التي نلبسها.', 'point');
+  await ask('i4c_shop', 'A trader\'s shop full of goods for sale is…', 'تاجر عنده محل مليء بالبضائع للبيع. هذا المال:', ['سلع تجب فيها الزكاة', 'مال شخصي لا زكاة فيه', 'أنعام'], 'Bought and sold.', 'تباع وتشترى.', 'برافو!');
+  await ask('i4c_savings', 'The measure that tells which wealth owes zakat is…', 'الميزان الذي نميّز به المال الذي تجب فيه الزكاة:', ['نية مالك المال', 'لون المال', 'مكان المال'], 'Saving or using?', 'ادخار أم استعمال؟', 'صح!');
+
+  /* Mission 5 · the Charter of Madinah */
+  await ask('i4c_parchment', 'Mission 5: the Charter of Madinah is the first written… in Islam.', 'المهمة ٥: وثيقة المدينة هي أول ___ مكتوب في الإسلام.', ['دستور', 'كتاب تاريخ', 'شعر'], 'Rights and duties.', 'نظام يحدد الحقوق والواجبات.', 'صح!', 'point');
+  await ask('i4_madina_street', 'The Charter gave the Jews the right of…', 'منحت الوثيقة اليهود حق:', ['حرية العقيدة وممارسة عباداتهم', 'حكم المدينة وحدهم', 'ترك الدفاع عن المدينة'], 'Freedom of belief.', 'لكل إنسان دينه.', 'برافو!');
+  await ask('i4c_doves', 'The Charter said the Muslims are…', 'نصّت الوثيقة على أن المسلمين:', ['أمة واحدة متضامنة ومتعاونة', 'قبائل متفرقة', 'المهاجرون أعلى من الأنصار'], 'No difference between them.', 'دون تمييز بين المهاجرين والأنصار.', 'صح!');
+
+  /* Mission 6 · Uthman ibn Affan (no person drawn) */
+  await ask('i4_madina_street', 'Mission 6: Uthman became Muslim through…', 'المهمة ٦: أسلم عثمان بن عفان بدعوة من:', ['أبي بكر الصديق', 'عمر بن الخطاب', 'عبد الرحمن بن عوف'], 'The friend who invited many.', 'صديقه الذي دعا كثيرين.', 'صح!', 'point');
+  await ask('i4c_supplies', 'Uthman equipped the Muslim army in the expedition of…', 'جهّز عثمان جيش المسلمين من ماله الخاص في غزوة:', ['تبوك', 'بدر', 'أحد'], 'He missed Badr.', 'لم يشهد بدرًا.', 'برافو!');
+  await ask('i4c_mushafs', 'Why did Uthman copy the Quran and send it to the lands?', 'لماذا جمع عثمان القرآن ونسخه وأرسله إلى البلدان؟', ['لمنع الاختلاف في تلاوة القرآن', 'ليبيعه', 'ليزيّن المساجد'], 'One reading for all.', 'نسخة واحدة للجميع.', 'صح! ولُقّب بذي النورين.');
+
+  /* Mission 7 · generosity */
+  await ask('i4c_door_basket', 'Mission 7: generosity is…', 'المهمة ٧: السخاء هو:', ['العطاء دون انتظار مقابل', 'الاحتفاظ بكل شيء', 'العطاء لمن يشكرنا فقط'], 'Giving freely.', 'دون منّ أو انتظار شكر.', 'صح! وهو دليل على طهارة القلب من البخل.', 'point');
+  await ask('i4c_s_donate', '«Whatever you spend, He will…»', 'أكمل: ﴿وَمَا أَنفَقْتُم مِّن شَيْءٍ فَهُوَ ___﴾', ['يُخْلِفُهُ', 'يَأْخُذُهُ', 'يَحْفَظُهُ'], 'He replaces it.', 'يعوّضه.', 'برافو! (سبأ: ٣٩)');
+  await ask('i4b_shared_meal', 'Asked «What did you leave for your family?», Abu Bakr said…', 'سأل النبي أبا بكر: «ما أبقيت لأهلك؟» فقال:', ['أبقيت لهم الله ورسوله', 'أبقيت لهم نصف مالي', 'لم أُبقِ لهم شيئًا'], 'Trust in Allah.', 'بثقة المؤمن.', 'صح!');
+}
+/* Speed Round: generosity or stinginess? */
+const AD = [['أُعير زميلي قلمي', 'y', 'i4c_s_lend'], ['أحتفظ بكل ألعابي ولا أشارك أحدًا', 'n', 'i4c_s_hoard'], ['أشرح الدرس لصديقي', 'y', 'i4c_s_teach'], ['أخفي طعامي عن زميل جائع', 'n', 'i4c_s_refuse'],
+  ['أتبرع بملابس لا أحتاجها', 'y', 'i4c_s_donate'], ['أشارك طعامي مع صديقي', 'y', 'i4b_kids_share'], ['أساعد رجلًا كبيرًا في حمل أغراضه', 'y', 'i4_boy_helps'], ['أترك سلة طعام لجار محتاج', 'y', 'i4c_door_basket']];
+const WHY = { y: T('Yes: that is generosity.', 'نعم، هذا سخاء.'), n: T('No: that is stinginess.', 'لا، هذا بخل.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i4c_door_basket');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Generous ✓', 'سخاء ✓'), value: 'y', c: 0 }, { label: T('Stingy ✗', 'بخل ✗'), value: 'n', c: 2 }],
+    ask: T('Generosity or stinginess?', 'سخاء أم بخل؟'),
+    intro: T('Speed Round! Generosity or stinginess?', P('جولة السرعة! سخاء أم بخل؟ اختر بسرعة!', 'جولة السرعة! سخاء أم بخل؟ اختاري بسرعة!')),
+    think: T('Does he give, or keep everything?', 'هل يعطي غيره، أم يحتفظ بكل شيء لنفسه؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Peace: prophets and messengers, Surat Abasa, tajweed review, the kinds of zakat, the Charter of Madinah, Uthman ibn Affan and generosity.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب السلام: النبوة والرسالة، وسورة عبس، ومراجعة التجويد، وأنواع الزكاة، ووثيقة المدينة، وعثمان بن عفان، والسخاء.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب السلام: النبوة والرسالة، وسورة عبس، ومراجعة التجويد، وأنواع الزكاة، ووثيقة المدينة، وعثمان بن عفان، والسخاء.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the difference between a prophet and a messenger, verses of Surat Abasa, the tajweed rules, the kinds of zakat, the Charter of Madinah, the story of Uthman ibn Affan and generosity. Next, try the questions of this unit.',
+      P('أصبحت تعرف الفرق بين النبي والرسول، وآيات سورة عبس، وأحكام التجويد، وأنواع الزكاة، ووثيقة المدينة، وقصة عثمان بن عفان، والسخاء. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الفرق بين النبي والرسول، وآيات سورة عبس، وأحكام التجويد، وأنواع الزكاة، ووثيقة المدينة، وقصة عثمان بن عفان، والسخاء. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-10', title: 'التربية الإسلامية للصف الرابع: الوحدة الثالثة «الدين وقبول الآخر»',
+    items: [
+      { text: '٧ دروس، ٢٢٠ سؤالًا بتلميحات: النبوة والرسالة، سورة عبس، مراجعة التجويد، أنواع الزكاة، وثيقة المدينة، عثمان بن عفان، السخاء' },
+      { text: 'لعبة «درب السلام»: آيات عبس بالصور، ٧ مهمات، وجولة سرعة «سخاء أم بخل؟»', links: [{ label: 'درب السلام', href: 'islamic-peace.html', ch: 'ig4u3' }] }
+    ] },
   { date: '2026-12-10', title: 'التربية الإسلامية للصف الرابع: الوحدة الثانية «الأخوة في الدين»',
     items: [
       { text: '٧ دروس، ٢٣٩ سؤالًا بتلميحات: وظيفة الرسل، سورة التكوير، الإظهار الحلقي، شروط الزكاة، المؤاخاة، عبد الرحمن بن عوف، الاعتماد على النفس' },
