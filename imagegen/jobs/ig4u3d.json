@@ -1,0 +1,23 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i4b_horses_r",
+   "seed": 8600,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people: exactly three horses (brown, white and black) grazing calmly in a green field near two palm trees, seen from the side, spaced apart. Simple calm picture, few animals, NOT a crowd, NO faces in the background, NO text."
+  },
+  {
+   "file": "i4c_supplies_r",
+   "seed": 8700,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people: exactly three camels walking in a line across desert sand dunes, each carrying large plain cloth sacks on its back, seen from the side, one hump each, one head each. Simple calm picture, few animals, NOT a crowd, NO faces in the background, NO text."
+  }
+ ]
+}
