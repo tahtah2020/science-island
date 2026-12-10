@@ -1,0 +1,29 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i4_w_camel_r",
+   "seed": 6300,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: exactly ONE brown camel with ONE head and ONE neck and four legs, standing on sand, seen from the side, centred, plain sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i4_old_mosque_r",
+   "seed": 6301,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a wide open courtyard building from long ago in the desert: long low walls of brown mud bricks surround a sandy yard; along one side a shaded area whose flat roof of dry palm leaves rests on a row of straight palm-tree trunks used as pillars; palm trees outside the walls. No dome, no minaret, no modern building. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  },
+  {
+   "file": "i4_food_bags_r",
+   "seed": 6302,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a smiling Egyptian family, a father with a short black beard, a mother and their son of about ten, packs rice, oil and lentils into cloth food bags on a kitchen table to give to poor families. The mother wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin; NO hair visible at all; NO inner cap, NO dark or grey band at the forehead. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs."
+  }
+ ]
+}
