@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261210t220941">
+<link rel="stylesheet" href="common.css?v=20261210t232551">
 <style>
 /* Owner's page: what changed, and every question in English and Arabic side by side.
    "New" and "changed" are worked out on this device: each phrasing's content is remembered once you have seen it. */
@@ -134,10 +134,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261210t220941"></script>
-<script src="chapters.js?v=20261210t220941"></script>
-<script src="changes.js?v=20261210t220941"></script>
-<script src="common.js?v=20261210t220941"></script>
+<script src="firebase-config.js?v=20261210t232551"></script>
+<script src="chapters.js?v=20261210t232551"></script>
+<script src="changes.js?v=20261210t232551"></script>
+<script src="common.js?v=20261210t232551"></script>
 <script>
 (async () => {
   'use strict';
@@ -188,7 +188,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   /* ---------- «الطلاب» (9 Dec 2026): every child's online progress file (owner may list `progress`), one row each ---------- */
   const GR_AR = { g1: 'الأول', g2: 'الثاني', g3: 'الثالث', g4: 'الرابع', g5: 'الخامس', g6: 'السادس', p1: 'أولى إعدادي', p2: 'تانية إعدادي', p3: 'تالتة إعدادي' };
   let kids = [];
-  const kidDay = t => t ? new Date(t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + ' ' + new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : '—';
+  const kidDay = t => t ? new Date(t).toLocaleDateString('ar-EG', new Date(t).getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : '—';
   function drawKids() {
     const g = $('#kidsGrade').value, q = $('#kidsFind').value.trim().toLowerCase(), by = $('#kidsSort').value;
     const L = kids.filter(k => (!g || k.grade === g) && (!q || k.name.toLowerCase().includes(q)));
@@ -205,7 +205,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       const ss = await fs.getDocs(fs.collection(db, 'progress'));
       kids = ss.docs.map(d => {
         const v = d.data(), P = SI.sync.unpack(v).prof, log = P.log || [];
-        const at = Math.max(v.at && v.at.toMillis ? v.at.toMillis() : 0, ...log.map(e => e.t || 0));
+        /* log times come from the child's device clock: a device set to a wrong date (e.g. next year) put a child on top of «آخر نشاط»
+           (11 Dec 2026). Keep only times not later than now (+10 min); the server time of the file is always trusted. */
+        const lim = Date.now() + 6e5, sv = v.at && v.at.toMillis ? v.at.toMillis() : 0;
+        const at = Math.max(sv, ...log.map(e => +e.t).filter(t => Number.isFinite(t) && t <= lim)) || 0;
         const open = Object.keys(P.miss || {}).filter(k => !(P.miss[k].done > P.miss[k].at)).length;
         return { id: d.id, name: String((P.nm && P.nm.n) || v.name || '').trim(), grade: v.grade || '', track: v.track || '', g: v.g || '', xp: Math.round(P.xp || 0), lv: SI.levelInfo(P.xp || 0).n, at, open, certs: SI.certsOf(P) };
       }).filter(k => k.name && k.name.toLowerCase() !== 'admin');
