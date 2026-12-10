@@ -32,7 +32,7 @@ window.SUBJECTS = [
   { id: 'arabic', title: 'Arabic', titleAr: 'اللغة العربية', icon: '📖', tint: '#fbe3e3', dir: 'arabic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6'] },
   { id: 'english', title: 'English', titleAr: 'اللغة الإنجليزية', icon: '🔤', tint: '#efe3fb', dir: 'english', lang: { lang: 'en', ar: 'en' } },
   { id: 'discover', title: 'Discover', titleAr: 'اكتشف', icon: '🧭', tint: '#fff3c4', dir: 'discover', grades: ['g1', 'g2', 'g3'] },
-  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g5'] },   // 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1
+  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5'] },   // 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
 ];
 
 window.CHAPTERS = [
@@ -929,6 +929,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig3u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig3u3.svg', quizBg: 'islamic/assets/bg_ig3u3.svg',
     questionsAr: 'islamic/questions_ig3u3_ar.js', art: 'islamic/i3u3_art.js' },
+  { id: 'ig4u1', subject: 'islamic', grade: 'g4', n: 1, title: 'Religion and Generosity', titleAr: 'الدين والكرم', icon: '🕌', tint: '#dff3ea', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Faith in the Messengers', 'Surat Al-Infitar', 'Recite the Quran: the Lam of «Al»', 'Zakat', 'Building the Prophet\'s Mosque', 'Abu Ayyub Al-Ansari', 'Honouring the Guest'],
+    lessonsAr: ['الإيمان بالرسل', 'سورة الانفطار', 'ورتل القرآن ترتيلًا: أحكام لام (أل)', 'الزكاة', 'بناء المسجد النبوي', 'أبو أيوب الأنصاري رضي الله عنه', 'إكرام الضيف'],
+    game: { href: 'islamic-generosity.html', name: 'Path of Generosity', nameAr: 'درب الكرم', icon: '🕌', hint: 'Verses of Surat Al-Infitar, the Lam of «Al», faith in the messengers, zakat, the Prophet\'s Mosque, Abu Ayyub and honouring the guest!', hintAr: 'آيات سورة الانفطار، ولام (أل)، والإيمان بالرسل، والزكاة، والمسجد النبوي، وأبو أيوب الأنصاري، وإكرام الضيف!' },
+    map: { img: 'islamic/assets/map_ig4u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig4u1.svg', quizBg: 'islamic/assets/bg_ig4u1.svg',
+    questionsAr: 'islamic/questions_ig4u1_ar.js', art: 'islamic/i4u1_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

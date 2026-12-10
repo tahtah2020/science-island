@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-10', title: 'التربية الإسلامية للصف الرابع: الوحدة الأولى «الدين والكرم»',
+    items: [
+      { text: '٧ دروس، ٢٤٣ سؤالًا بتلميحات، من الإيمان بالرسل إلى إكرام الضيف' },
+      { text: 'لعبة «درب الكرم»: اللام الشمسية والقمرية، ٧ مهمات، وجولة سرعة عن إكرام الضيف', links: [{ label: 'درب الكرم', href: 'islamic-generosity.html', ch: 'ig4u1' }] }
+    ] },
   { date: '2026-12-09', title: 'Certificates kept: «My certificates», parent page and owner student list',
     items: [
       { text: 'Every certificate is saved with the child (synced); older ones are found from the activity log or 3 quest stars' },
