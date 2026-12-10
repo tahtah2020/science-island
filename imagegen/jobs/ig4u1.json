@@ -1,0 +1,239 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i4_class_board",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: an Egyptian primary classroom seen from the back-left corner behind the pupils; the board on the far wall is completely EMPTY and clean; a young woman teacher stands beside the board facing the class, smiling, holding a marker; boys and girls sit at desks seen from behind and in profile, ALL facing the board, none looks at the camera. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark or grey band at the forehead. Every girl also wears such a hijab. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6100
+  },
+  {
+   "file": "i4_mushaf_stand",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an open Holy Quran book with plain decorated page borders on a carved wooden folding stand on a green prayer rug, soft light. The pages show no readable letters. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6101
+  },
+  {
+   "file": "i4_kids_listen",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: three Egyptian children, two boys and a girl, sit cross-legged on a carpet in a quiet library corner, listening carefully with interested faces, a shelf of books behind them. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark or grey band at the forehead. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6102
+  },
+  {
+   "file": "i4_desert_road",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a long sandy desert road between dunes leading to a far town with palm trees under a calm blue sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6103
+  },
+  {
+   "file": "i4_star_sky",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a calm night sky full of bright stars and a few planets above dark hills. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6104
+  },
+  {
+   "file": "i4_sea",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a wide blue sea with waves and a rocky shore under a cloudy sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6105
+  },
+  {
+   "file": "i4_grandma_quran",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a smiling grandmother and her grandson of about nine sit side by side on a prayer rug; an open Quran lies on a wooden stand in front of them and the boy recites while she listens. The boy wears a white cap. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark or grey band at the forehead. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6106
+  },
+  {
+   "file": "i4_boy_helps",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about nine carries a heavy shopping bag for an old man with a walking stick on a sunny Cairo street of plain flat-roofed beige apartment buildings, no domes. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6107
+  },
+  {
+   "file": "i4_garden",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a beautiful green garden with rivers, fruit trees full of fruit, flowers and a soft golden light. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6108
+  },
+  {
+   "file": "i4_boy_desk",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about nine sits at his desk at home writing neatly in his notebook with a pencil, a lamp beside him. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6109
+  },
+  {
+   "file": "i4_boy_recite",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about nine with a white cap sits cross-legged in a quiet mosque corner reading from an open Quran on a wooden stand, warm light from a window. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6110
+  },
+  {
+   "file": "i4_w_sea",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a small calm blue sea with gentle waves and a sandy beach, centred, plain sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6111
+  },
+  {
+   "file": "i4_w_palm",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one tall date palm tree with orange dates on a plain sandy ground, centred. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6112
+  },
+  {
+   "file": "i4_w_camel",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one brown camel standing on sand, side view, centred, plain sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6113
+  },
+  {
+   "file": "i4_w_rose",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one red rose with green leaves in a small glass vase, centred, plain light background. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6114
+  },
+  {
+   "file": "i4_w_apple",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one shiny red apple with a green leaf, centred, plain light background. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6115
+  },
+  {
+   "file": "i4_w_tree",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one big round green tree on a small grassy hill, centred, plain sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6116
+  },
+  {
+   "file": "i4_zakat_box",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten in a white galabiya and a white cap puts a folded paper banknote into a wooden donation box at the door of a mosque, evening golden light. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6117
+  },
+  {
+   "file": "i4_food_bags",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a smiling Egyptian family, a father with a short black beard, a mother and two children, packs rice, oil and lentils into cloth food bags on a kitchen table to give to poor families. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark or grey band at the forehead. The girl also wears such a hijab. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6118
+  },
+  {
+   "file": "i4_traveler",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a tired grown-up man about forty with a moustache, carrying a travel bag, stands alone at a far bus station looking at his empty wallet. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6119
+  },
+  {
+   "file": "i4_hospital",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a new white hospital building and a school building being built side by side, with cranes, on a sunny street, plain flat-roofed buildings, no domes. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6120
+  },
+  {
+   "file": "i4_coins",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a small pile of gold coins and paper money on a wooden table beside a small cloth bag. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6121
+  },
+  {
+   "file": "i4_old_mosque",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a very simple early mosque from long ago: low walls of brown mud bricks, a flat roof of palm branches resting on palm tree trunks used as pillars, a sandy floor, palm trees around it, desert light. No dome, no minaret. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6122
+  },
+  {
+   "file": "i4_mud_bricks",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a neat stack of brown sun-dried mud bricks next to a wooden mould on sand, palm trees behind. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6123
+  },
+  {
+   "file": "i4_green_dome",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a big beautiful modern mosque with a green dome, white minarets and large white umbrellas in a wide marble yard, blue sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6124
+  },
+  {
+   "file": "i4_mosque_class",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: inside a modern mosque, a group of boys sits in a circle on the carpet around a grown-up teacher about forty with a short black beard and a plain white cap, each boy holds a book. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6125
+  },
+  {
+   "file": "i4_madina_street",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old Arabian desert town from long ago: narrow sandy streets, two-storey houses of brown mud with small wooden windows, palm trees, mountains behind, morning light. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6126
+  },
+  {
+   "file": "i4_two_storey",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one old two-storey house of brown mud with a wooden door on the ground floor and a small wooden window upstairs, palm tree beside it, sandy street. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6127
+  },
+  {
+   "file": "i4_kneel_camel",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a camel with a simple saddle kneeling on the sand in front of the wooden door of an old mud house, palm trees. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6128
+  },
+  {
+   "file": "i4_city_sea",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a historic city on a blue strait of sea with many round domes and slender pencil-shaped minarets on green hills, old stone walls by the water, ships. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6129
+  },
+  {
+   "file": "i4_guest_door",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: at the open front door of an Egyptian apartment a boy of about ten and his father with a short black beard warmly welcome a smiling grandfather guest with grey hair, the boy shakes his hand, the mother smiles behind them. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark or grey band at the forehead. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 2,
+   "seed": 6130
+  },
+  {
+   "file": "i4_guest_table",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a low table in a cosy Egyptian living room set with plates of grilled meat, rice, bread, salad, a tea tray and glasses of juice, ready for guests. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6131
+  },
+  {
+   "file": "i4_s_smile",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a smiling boy of about ten opens the door and welcomes a grown-up man guest with a big friendly smile. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6132
+  },
+  {
+   "file": "i4_s_seat",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten politely shows an old man guest to the best comfortable armchair in a living room, with his open hand. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6133
+  },
+  {
+   "file": "i4_s_food",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten serves a glass of juice on a small tray to a smiling grown-up man guest sitting on a sofa. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6134
+  },
+  {
+   "file": "i4_s_phone",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten sits on a sofa staring at his mobile phone, not looking at the grown-up man guest who sits beside him looking bored. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6135
+  },
+  {
+   "file": "i4_s_frown",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten stands at an open door with crossed arms and an angry frown while a grown-up man guest stands outside. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6136
+  },
+  {
+   "file": "i4_s_talk",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten and an old man guest sit on a sofa chatting and laughing together kindly. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+   "n": 1,
+   "seed": 6137
+  }
+ ]
+}
