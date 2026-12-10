@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-10', title: 'علامة «✅ خلّصتها» على الوحدات المنتهية',
+    items: [
+      { text: 'الوحدة التي أنهى الطالب أسئلتها ولعبتها تظهر بعلامة خضراء «✅ خلّصتها» بدل «كمّل»، وريشو يهنئه ويدله على الوحدة التالية' },
+      { text: 'التربية الإسلامية واللغة العربية: «الوحدة» بدل «الفصل» كما في الكتاب' }
+    ] },
   { date: '2026-12-10', title: 'تصحيحات التربية الإسلامية',
     items: [
       { text: 'الصف الخامس: حديث «للصائم فرحتان» بلفظ كتاب الوزارة، و١٤ سؤالًا جديدًا من أنشطة الكتاب' },

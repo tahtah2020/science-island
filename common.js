@@ -150,7 +150,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   /* the preparatory-stage books are made of units («الوحدة»), not chapters («الفصل»): the pages name them the way the book does.
      c = a chapter (its grade decides); without it the player's grade decides */
   const UNIT_GRADES = { p1: true, p2: true };
-  const isUnits = c => !!UNIT_GRADES[c ? chGrade(c) : grade()] || ['math', 'studies', 'english'].includes(c ? chSubject(c) : subjectId());   // the Math, Social Studies and English books are made of units («الوحدة») in every grade
+  const isUnits = c => !!UNIT_GRADES[c ? chGrade(c) : grade()] || ['math', 'studies', 'english', 'arabic', 'islamic'].includes(c ? chSubject(c) : subjectId());   // the Math, Social Studies and English books are made of units («الوحدة») in every grade
   const chWord = c => (isUnits(c) ? T('Unit', 'الوحدة') : T('Chapter', 'الفصل'));
   const chWords = c => (isUnits(c) ? T('Units', 'الوحدات') : T('Chapters', 'الفصول'));
   const questName = c => (isUnits(c) ? T('Unit Quest', 'تحدي الوحدة') : T('Chapter Quest', 'تحدي الفصل'));

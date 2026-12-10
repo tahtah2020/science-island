@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261210t233105">
+<link rel="stylesheet" href="common.css?v=20261210t234138">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -73,6 +73,8 @@ html[dir=rtl] button.ch{text-align:right}
 .ch .st .no{color:#e3d9c4}
 .ch .go{flex:none;font-size:24px;font-weight:900;color:var(--primary)}
 .ch.cur .go{font-size:13px;background:var(--ok);color:#fff;border-radius:99px;padding:4px 10px}
+.ch.done .go{font-size:13px;background:#e3f5ec;color:#1f7a4f;border:2px solid var(--ok);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.ch.done.cur .go{background:var(--ok);color:#fff}
 .subj{display:flex;gap:8px;flex-wrap:wrap}
 .subj:empty{display:none}
 .subj button{display:flex;align-items:center;gap:7px;font:inherit;font-weight:900;font-size:15.5px;color:var(--navy);cursor:pointer;
@@ -166,9 +168,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261210t233105"></script>
-<script src="chapters.js?v=20261210t233105"></script>
-<script src="common.js?v=20261210t233105"></script>
+<script src="firebase-config.js?v=20261210t234138"></script>
+<script src="chapters.js?v=20261210t234138"></script>
+<script src="common.js?v=20261210t234138"></script>
 <script>
 (() => {
   'use strict';
@@ -230,6 +232,8 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   mute.onclick = () => { SI.setMuted(!SI.isMuted()); paint(); }; paint();
 
   let started = false;
+  /* a unit is finished when its Quest has stars and, if it has a game, the game has stars too */
+  const unitDone = c => { const p = SI.chProf(c.id); return !!((p.quest || {}).stars && (!c.game || (p.game || {}).stars)); };
   function render() {
   try { parentBox(); } catch (e) {}
   { const sb = document.getElementById('shareSite'); if (sb) sb.onclick = () => { SI.sfx.tick(); SI.shareSite('chapters'); }; }
@@ -264,12 +268,13 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     const tile = `<span class="tile" style="background-color:${c.tint || '#e3f1f7'}${c.cover ? `;background-image:url(${c.cover})` : ''}">${c.cover ? '' : c.icon || '📘'}<span class="n">${c.n}</span></span>`;
     const nL = c.lessons.length, lessons = T(`${nL} lesson${nL > 1 ? 's' : ''}`, nL === 1 ? 'درس واحد' : nL === 2 ? 'درسان' : `${nL} دروس`), title = SI.chTitle(c), chN = `${SI.chWord(c)} ${c.n}`;
     if (SI.chReady(c)) {
+      const done = unitDone(c);   // finished = the unit's questions (Quest) and its game played to the end at least once (owner, 11 Dec 2026)
       const a = document.createElement('a');
-      a.className = 'ch' + (c.id === cur ? ' cur' : ''); a.href = 'map.html';
-      a.setAttribute('aria-label', T(`${chN}: ${c.title}, ${s.got} of ${s.of} stars`, `${chN}: ${title}، ${s.got} من ${s.of} نجوم`));
+      a.className = 'ch' + (c.id === cur ? ' cur' : '') + (done ? ' done' : ''); a.href = 'map.html';
+      a.setAttribute('aria-label', T(`${chN}: ${c.title}, ${s.got} of ${s.of} stars${done ? ', done' : ''}`, `${chN}: ${title}، ${s.got} من ${s.of} نجوم${done ? '، تم الانتهاء منها' : ''}`));
       a.innerHTML = `${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta"><span>${lessons}</span><span class="st" aria-hidden="true">${'★'.repeat(s.got)}<span class="no">${'★'.repeat(s.of - s.got)}</span></span></span></span>
-        <span class="go" aria-hidden="true">${c.id === cur ? T('Continue ▸', 'كمّل ◂') : '›'}</span>`;
+        <span class="go" aria-hidden="true">${done ? T('✅ Done', SI.G('✅ خلّصتها', '✅ خلّصتيها')) : c.id === cur ? T('Continue ▸', 'كمّل ◂') : '›'}</span>`;
       a.onclick = () => { SI.setChapter(c.id); SI.sfx.tick(); };
       li.appendChild(a);
     } else {
@@ -307,7 +312,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   render();
 
   const curCh = SI.chapter(), U = SI.isUnits();
-  $('#bubble').innerHTML = started && curCh
+  $('#bubble').innerHTML = started && curCh && unitDone(curCh)
+    ? T(`Well done, <b>${esc(me.name)}</b>! You finished <b>${esc(curCh.title)}</b> ✅. Pick the next ${U ? 'unit' : 'chapter'}, or replay it for more stars.`, SI.G(`برافو يا <b>${esc(me.name)}</b>! خلّصت <b>${esc(SI.chTitle(curCh))}</b> ✅. اختر ${U ? 'الوحدة' : 'الفصل'} اللي بعدها، أو العب تاني عشان تجمع نجوم أكتر.`, `برافو يا <b>${esc(me.name)}</b>! خلّصتي <b>${esc(SI.chTitle(curCh))}</b> ✅. اختاري ${U ? 'الوحدة' : 'الفصل'} اللي بعدها، أو العبي تاني عشان تجمعي نجوم أكتر.`))
+    : started && curCh
     ? T(`Welcome back, <b>${esc(me.name)}</b>! Keep going with <b>${esc(curCh.title)}</b>, or pick another ${U ? 'unit' : 'chapter'}.`, SI.G(`أهلًا بعودتك يا <b>${esc(me.name)}</b>! كمّل في <b>${esc(SI.chTitle(curCh))}</b>، أو اختر ${U ? 'وحدة أخرى' : 'فصلًا آخر'}.`, `أهلًا بعودتك يا <b>${esc(me.name)}</b>! كمّلي في <b>${esc(SI.chTitle(curCh))}</b>، أو اختاري ${U ? 'وحدة أخرى' : 'فصلًا آخر'}.`))
     : T(`Hi, <b>${esc(me.name)}</b>! I’m Reesho. Pick a ${U ? 'unit' : 'chapter'} and let’s play!`, SI.G(`أهلًا يا <b>${esc(me.name)}</b>! أنا ريشو. اختر ${U ? 'وحدة' : 'فصلًا'} ويلّا نلعب!`, `أهلًا يا <b>${esc(me.name)}</b>! أنا ريشو. اختاري ${U ? 'وحدة' : 'فصلًا'} ويلّا نلعب!`));
   if (started) $('#parrot').src = 'assets/parrot_thumbs.png';
