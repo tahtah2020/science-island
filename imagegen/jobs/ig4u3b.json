@@ -1,0 +1,17 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i4c_savings_r",
+   "seed": 8400,
+   "n": 2,
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people and NO animals at all: a small cloth money pouch tied with a string, a neat stack of coins and folded paper money and a closed wooden money box on a wooden desk, a bookshelf behind. Absolutely NO piggy bank, NO pig, NO animal shapes of any kind. No text, no letters, no writing."
+  }
+ ]
+}
