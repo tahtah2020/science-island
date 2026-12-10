@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Brotherhood · Brotherhood in Religion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261210t220027">
+<style>/* speed round: a small picture so the sentence stays visible */ .veilCard{gap:4px} .veilCard svg{width:auto;height:min(118px,15vh);max-height:none} .veilCard strong{font-size:clamp(17px,3.6vw,24px)} @media (max-height:520px) and (orientation:landscape){.veilCard svg{height:22vh}}</style>
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Brotherhood.</noscript>
+<script src="firebase-config.js?v=20261210t220027"></script>
+<script src="chapters.js?v=20261210t220027"></script>
+<script src="common.js?v=20261210t220027"></script>
+<script src="game_kit.js?v=20261210t220027"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Brotherhood «درب الأخوة» · the game of «الأخوة في الدين» (Islamic Education g4, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat At-Takwir: a picture of the sun, stars, mountains, wild animals, sea, night and dawn; the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 the task of the messengers · 2 Surat At-Takwir · 3 Izhar · 4 conditions of zakat · 5 the brotherhood · 6 Abdur-Rahman ibn Awf · 7 self-reliance
+   Stage 3 (Speed Round): is this self-reliance? (lesson 7)
+   EVERY question has a generated picture (islamic/assets/i4b_*.webp and some i4_*.webp, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any prophet, angels, the Muhajirun and Ansar, Abdur-Rahman, Saad (places and things only; ordinary children). Every hijab covers all the hair. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i4b_sun' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig4u2', logo: '🤝', title: ['Path of Brotherhood', 'درب الأخوة'], sub: ['Unit 2 · Brotherhood in Religion', 'الوحدة 2 · الأخوة في الدين'],
+  bg: 'islamic/assets/bg_ig4u2.svg', bgc: '#e3eefc', label: ['Path of Brotherhood', 'درب الأخوة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+
+
+/* Warm Up: Surat At-Takwir */
+const WARM = [['i4b_sun', 'إِذَا الشَّمْسُ ___', 'كُوِّرَتْ', ['سُيِّرَتْ', 'سُجِّرَتْ']], ['i4_star_sky', 'وَإِذَا النُّجُومُ ___', 'انكَدَرَتْ', ['انفَطَرَتْ', 'حُشِرَتْ']],
+  ['i4b_mountains', 'وَإِذَا الْجِبَالُ ___', 'سُيِّرَتْ', ['كُوِّرَتْ', 'عُطِّلَتْ']], ['i4b_wild', 'وَإِذَا الْوُحُوشُ ___', 'حُشِرَتْ', ['نُشِرَتْ', 'زُوِّجَتْ']],
+  ['i4b_sea', 'وَإِذَا الْبِحَارُ ___', 'سُجِّرَتْ', ['فُجِّرَتْ', 'سُعِّرَتْ']], ['i4b_dark_night', 'وَاللَّيْلِ إِذَا ___', 'عَسْعَسَ', ['تَنَفَّسَ', 'سَجَى']],
+  ['i4b_dawn', 'وَالصُّبْحِ إِذَا ___', 'تَنَفَّسَ', ['عَسْعَسَ', 'أَسْفَرَ']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat At-Takwir: ﴿${verse}﴾`, P(`أهلًا بك في درب الأخوة! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة التكوير: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الأخوة! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة التكوير: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from the start.', P('ردّد الآيات من أولها: إذا الشمس كورت ...', 'ردّدي الآيات من أولها: إذا الشمس كورت ...')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · the task of the messengers */
+  await ask('i4b_class_story', 'Mission 1: the main task of the messengers is…', 'المهمة ١: الوظيفة الأساسية للرسل هي:', ['تبليغ رسالة الله إلى الناس', 'جمع الأموال', 'معاقبة المخطئين'], '«Convey what was sent down to you.»', 'يا أيها الرسول بلّغ ما أنزل إليك.', 'صح! والرسل أمناء على الوحي.', 'point');
+  await ask('i4b_two_paths', 'All the messengers came with one message:', 'الرسل جميعهم جاءوا برسالة واحدة، هي:', ['عبادة الله وحده', 'الانتصار للقبيلة', 'إجبار الناس على العبادة'], 'Tawhid.', 'كلهم دعوا إلى التوحيد.', 'برافو!');
+  await ask('i4b_desert_route', '«In their stories there is a… for people of understanding»', 'أكمل: ﴿لَقَدْ كَانَ فِي قَصَصِهِمْ ___ لِّأُولِي الْأَلْبَابِ﴾', ['عِبْرَةٌ', 'قِصَّةٌ', 'حِكْمَةٌ'], 'A lesson.', 'درس نتعلم منه.', 'صح! (يوسف: ١١١)');
+
+  /* Mission 2 · Surat At-Takwir */
+  await ask('i4b_dawn', 'Mission 2: who is the «noble messenger» in At-Takwir?', 'المهمة ٢: المقصود بـ ﴿رَسُولٍ كَرِيمٍ﴾ في سورة التكوير:', ['جبريل (عليه السلام)', 'النبي موسى', 'أحد الصحابة'], 'The trustee of revelation.', 'أمين الوحي.', 'صح! ذو قوة، مكين، مطاع، أمين.', 'point');
+  await ask('i4b_sun', 'How many verses are in Surat At-Takwir?', 'عدد آيات سورة التكوير:', ['٢٩ آية', '١٩ آية', '٣٠ آية'], 'Look at the last verse.', 'انظر إلى رقم آخر آية.', 'برافو! وهي سورة مكية.');
+  await ask('i4_star_sky', 'What does «inkadarat» mean?', 'معنى (انكَدَرَتْ):', ['تناثرت وتساقطت', 'أضاءت', 'احترقت'], 'Their light goes.', 'النجوم يذهب نورها.', 'صح!');
+
+  /* Mission 3 · Izhar */
+  await ask('i4_boy_recite', 'Mission 3: how many throat letters of Izhar?', 'المهمة ٣: عدد أحرف الإظهار الحلقي:', ['ستة', 'أربعة', 'أربعة عشر'], 'ء هـ ع ح غ خ', 'عدّ: ء هـ ع ح غ خ.', 'صح! وننطق النون واضحة بلا غنة.', 'point');
+  await ask('i4_mushaf_stand', 'In «man ʿamila» the Izhar letter is…', 'حرف الإظهار في (مَنْ عَمِلَ):', ['العين', 'الميم', 'اللام'], 'The letter after the nun.', 'الحرف الذي بعد النون الساكنة.', 'برافو!');
+
+  /* Mission 4 · conditions of zakat */
+  await ask('i4_zakat_box', 'Mission 4: zakat is due on the wealth of… only.', 'المهمة ٤: الزكاة فريضة في أموال ___ فقط.', ['المسلمين', 'الفقراء', 'الأطفال'], 'The first condition.', 'الشرط الأول.', 'صح!', 'point');
+  await ask('i4b_gold_silver', 'The nisab equals the value of… grams of gold.', 'نصاب الزكاة يعادل قيمة ___ جرامًا من الذهب.', ['٨٥', '٥٩٥', '٢٠'], 'Silver has the bigger number.', 'رقم الفضة أكبر بكثير.', 'برافو! أو ٥٩٥ جرامًا من الفضة.');
+  await ask('i4b_sun', '«Hawalan al-hawl» means…', 'معنى «حولان الحول»:', ['مرور سنة هجرية كاملة على اكتمال النصاب', 'مرور شهر واحد', 'مرور يوم واحد'], 'Al-hawl = the year.', 'الحول: العام.', 'صح! «لا زكاة في مال حتى يحول عليه الحول».');
+
+  /* Mission 5 · the brotherhood (no person drawn) */
+  await ask('i4b_desert_route', 'Mission 5: the Prophet made brothers of…', 'المهمة ٥: عندما وصل النبي إلى المدينة آخى بين:', ['المهاجرين والأنصار', 'الأنصار واليهود', 'أهل مكة وأهل الطائف'], 'Those who emigrated and those who helped.', 'من هاجروا ومن نصروا.', 'صح!', 'point');
+  await ask('i4b_shared_meal', '«The believers are but…»', 'أكمل: ﴿إِنَّمَا الْمُؤْمِنُونَ ___﴾', ['إِخْوَةٌ', 'أَصْحَابٌ', 'جِيرَانٌ'], 'The unit\'s title.', 'عنوان الوحدة.', 'برافو! (الحجرات: ١٠)');
+  await ask('i4b_kids_share', 'What does «khasasa» mean?', 'معنى (خَصَاصَةٌ) في ﴿وَيُؤْثِرُونَ عَلَىٰ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ﴾:', ['فقر واحتياج', 'غنى', 'حسد'], 'They give even when in need.', 'يؤثرون غيرهم ولو كانوا محتاجين.', 'صح! وهذا هو الإيثار.');
+
+  /* Mission 6 · Abdur-Rahman ibn Awf (no person drawn) */
+  await ask('i4_madina_street', 'Mission 6: who invited Abdur-Rahman to Islam?', 'المهمة ٦: الصحابي الذي دعا عبد الرحمن بن عوف إلى الإسلام:', ['أبو بكر الصديق', 'سعد بن الربيع', 'عمر بن الخطاب'], 'His friend.', 'صديقه الذي حمل إليه الخبر.', 'صح! وكان من أوائل المسلمين.', 'point');
+  await ask('i4b_desert_route', 'Abdur-Rahman told Saad: «…show me the…»', 'قال عبد الرحمن لسعد: «بارك الله لك في مالك، ولكن دلّني على ___»', ['السوق', 'المسجد', 'البيت'], 'Where trade happens.', 'مكان التجارة.', 'برافو! مثال في الاعتماد على النفس.');
+  await ask('i4b_gold_silver', 'Abdur-Rahman died in the year…', 'تُوفي عبد الرحمن بن عوف عام:', ['٣٢ هـ', '٢٣ هـ', '٤٠ هـ'], 'Thirty-two.', 'ثلاثون واثنان.', 'صح! وأوصى بجزء من ثروته للفقراء.');
+
+  /* Mission 7 · self-reliance */
+  await ask('i4b_study', 'Mission 7: «Man has nothing except what he…»', 'المهمة ٧: أكمل: ﴿وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا ___﴾', ['سَعَىٰ', 'أَخَذَ', 'تَمَنَّىٰ'], 'Effort.', 'من السعي والعمل.', 'صح! (النجم: ٣٩)', 'point');
+  await ask('i4b_s_bag', 'Self-reliance does not mean giving up…', 'الاعتماد على النفس لا يعني ترك:', ['التعاون مع الآخرين', 'العمل', 'الاجتهاد'], 'Society needs it.', 'المجتمع يحتاج إليه.', 'برافو!');
+  await ask('i4b_mountains', 'Which companion travelled from land to land seeking the truth?', 'الصحابي الذي سافر بين البلدان بحثًا عن الحق:', ['سلمان الفارسي', 'سعد بن الربيع', 'ثوبان'], 'He came from Persia.', 'من بلاد فارس.', 'صح! لم ينتظر أن يأتيه الحق.');
+}
+/* Speed Round: is this self-reliance? */
+const AD = [['أرتّب سريري بنفسي', 'y', 'i4b_s_bed'], ['أمي تحلّ واجبي وأنا ألعب', 'n', 'i4b_s_mom_homework'], ['أحضّر حقيبتي المدرسية بنفسي', 'y', 'i4b_s_bag'], ['أترك ملابسي وألعابي على الأرض وأنام', 'n', 'i4b_s_lazy'],
+  ['أغسل طبقي بعد الأكل', 'y', 'i4b_s_dish'], ['أنتظر من يحل واجبي', 'n', 'i4b_s_wait'], ['أربط حذائي بنفسي', 'y', 'i4b_s_shoes'], ['أذاكر دروسي باجتهاد', 'y', 'i4b_study']];
+const WHY = { y: T('Yes: that is self-reliance.', 'نعم، هذا اعتماد على النفس.'), n: T('No: that depends on others.', 'لا، هذا اعتماد على الغير.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i4b_study');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Yes ✓', 'اعتماد على النفس ✓'), value: 'y', c: 0 }, { label: T('No ✗', 'ليس اعتمادًا ✗'), value: 'n', c: 2 }],
+    ask: T('Is this self-reliance?', 'هل هذا اعتماد على النفس؟'),
+    intro: T('Speed Round! Is this self-reliance?', P('جولة السرعة! هل هذا اعتماد على النفس؟ اختر بسرعة!', 'جولة السرعة! هل هذا اعتماد على النفس؟ اختاري بسرعة!')),
+    think: T('Who does the work here?', 'من يقوم بالعمل هنا: أنا أم غيري؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Brotherhood: the task of the messengers, Surat At-Takwir, Izhar, the conditions of zakat, the brotherhood in Madinah, Abdur-Rahman ibn Awf and self-reliance.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الأخوة: وظيفة الرسل، وسورة التكوير، والإظهار الحلقي، وشروط الزكاة، والمؤاخاة، وعبد الرحمن بن عوف، والاعتماد على النفس.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الأخوة: وظيفة الرسل، وسورة التكوير، والإظهار الحلقي، وشروط الزكاة، والمؤاخاة، وعبد الرحمن بن عوف، والاعتماد على النفس.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the task of the messengers, verses of Surat At-Takwir, Izhar, the conditions of zakat, the brotherhood of the Muhajirun and Ansar, the story of Abdur-Rahman ibn Awf and self-reliance. Next, try the questions of this unit.',
+      P('أصبحت تعرف وظيفة الرسل، وآيات سورة التكوير، والإظهار الحلقي، وشروط الزكاة، والمؤاخاة بين المهاجرين والأنصار، وقصة عبد الرحمن بن عوف، والاعتماد على النفس. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين وظيفة الرسل، وآيات سورة التكوير، والإظهار الحلقي، وشروط الزكاة، والمؤاخاة بين المهاجرين والأنصار، وقصة عبد الرحمن بن عوف، والاعتماد على النفس. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

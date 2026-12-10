@@ -98,3 +98,7 @@ build('ig3u3', crescent(180, 380, 1.6) + mosque(160, 960, 1.8) + heart(1050, 560
 /* Grade 4 · Unit 1 «الدين والكرم»: a mosque (the Prophet's Mosque), palms (Madinah), a book (the Quran), lanterns, a crescent, a heart (generosity) */
 build('ig4u1', mosque(170, 950, 1.9) + palm(470, 1180, 1.2) + book(1000, 290, 1.4) + crescent(190, 370, 1.5) + lantern(660, 1150, 1.2) + heart(1060, 580, 1.3) + palm(1070, 900, 1.3),
   `${mosque(300, 770, 2.4)}${palm(600, 770, 2.2)}${heart(900, 760, 2.2)}${lantern(1180, 760, 2)}`);
+
+/* Grade 4 · Unit 2 «الأخوة في الدين»: hearts (brotherhood), palms (Madinah), a crescent and a book (At-Takwir), a mosque, lanterns */
+build('ig4u2', heart(180, 950, 1.6) + palm(470, 1180, 1.2) + crescent(1000, 300, 1.5) + book(230, 360, 1.4) + lantern(660, 1150, 1.2) + mosque(1050, 600, 1.4) + heart(1060, 920, 1.2),
+  `${heart(300, 760, 2.2)}${palm(600, 770, 2.2)}${mosque(900, 770, 2.2)}${crescent(1180, 740, 2)}`);

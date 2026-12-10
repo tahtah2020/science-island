@@ -936,6 +936,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig4u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig4u1.svg', quizBg: 'islamic/assets/bg_ig4u1.svg',
     questionsAr: 'islamic/questions_ig4u1_ar.js', art: 'islamic/i4u1_art.js' },
+  { id: 'ig4u2', subject: 'islamic', grade: 'g4', n: 2, title: 'Brotherhood in Religion', titleAr: 'الأخوة في الدين', icon: '🤝', tint: '#e3eefc', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['The Task of the Messengers', 'Surat At-Takwir', 'Recite the Quran: Clear Throat Pronunciation (Izhar)', 'Conditions of Zakat', 'Brotherhood of the Muhajirun and the Ansar', 'Abdur-Rahman ibn Awf', 'Self-Reliance'],
+    lessonsAr: ['وظيفة الرسل', 'سورة التكوير', 'ورتل القرآن ترتيلًا: الإظهار الحلقي', 'شروط الزكاة', 'المؤاخاة بين المهاجرين والأنصار', 'عبد الرحمن بن عوف رضي الله عنه', 'الاعتماد على النفس'],
+    game: { href: 'islamic-brotherhood.html', name: 'Path of Brotherhood', nameAr: 'درب الأخوة', icon: '🤝', hint: 'Verses of Surat At-Takwir, the throat letters, the task of the messengers, the conditions of zakat, the brotherhood in Madinah, Abdur-Rahman ibn Awf and self-reliance!', hintAr: 'آيات سورة التكوير، والإظهار الحلقي، ووظيفة الرسل، وشروط الزكاة، والمؤاخاة، وعبد الرحمن بن عوف، والاعتماد على النفس!' },
+    map: { img: 'islamic/assets/map_ig4u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig4u2.svg', quizBg: 'islamic/assets/bg_ig4u2.svg',
+    questionsAr: 'islamic/questions_ig4u2_ar.js', art: 'islamic/i4u2_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.
