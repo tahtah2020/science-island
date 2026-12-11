@@ -1,0 +1,39 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i6_birds_r",
+   "ref": null,
+   "seed": 9960,
+   "n": 1,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. NO people at all. Exactly three small birds flying in a clear blue sky above green tree tops. Modern Egyptian setting. Objects have NO faces. No text, no letters, no writing anywhere."
+  },
+  {
+   "file": "i6_s_stone_r",
+   "ref": null,
+   "seed": 9961,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. In a street, a naughty boy about eleven in a school uniform lifts his arm to throw a small pebble at one frightened stray dog that is running away. Exactly one boy and one dog. Modern Egyptian setting. Objects have NO faces. No text, no letters, no writing anywhere."
+  },
+  {
+   "file": "i6_s_tail_r",
+   "ref": null,
+   "seed": 9962,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. A naughty boy about eleven grabs and pulls the long tail of one angry hissing orange cat in a garden. Exactly one boy and one cat. Modern Egyptian setting. Objects have NO faces. No text, no letters, no writing anywhere."
+  },
+  {
+   "file": "i6_s_cage_r",
+   "ref": null,
+   "seed": 9963,
+   "n": 1,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. NO people. One sad small yellow bird sits in a small dirty cage; its little water dish is completely EMPTY and dry and its food dish is EMPTY. Exactly one bird. Modern Egyptian setting. Objects have NO faces. No text, no letters, no writing anywhere."
+  }
+ ]
+}
