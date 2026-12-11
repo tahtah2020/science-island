@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'صور جديدة للعبة كنوز مصر',
+    items: [
+      { text: '٣١ صورة بدل البطاقات المكتوبة في أسئلة اللعبة', links: [{ label: 'رحلة كنوز مصر', href: 'studies-treasures.html', ch: 'sg5u3' }] }
+    ] },
   { date: '2026-12-11', title: 'تصحيح لعبة كنوز مصر (دراسات خامسة)',
     items: [
       { text: 'حذف الوجه من صورة الشمس وصورة القطار' },
