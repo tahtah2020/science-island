@@ -1,0 +1,179 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i5b_boy_quran",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten wearing a white prayer cap sits cross-legged on a mosque carpet reading a Quran placed on a wooden stand; calm warm light. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9100
+  },
+  {
+   "file": "i5b_lantern",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a glowing Ramadan lantern on a small wooden table beside a closed green Quran, a window showing evening sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9101
+  },
+  {
+   "file": "i5b_sunrise",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: early dawn: the sun just rising over a quiet Egyptian city with mosque minarets, soft orange sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9102
+  },
+  {
+   "file": "i5b_crescent",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a very thin new crescent moon low in the orange sunset sky above two mosque minarets. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9103
+  },
+  {
+   "file": "i5b_family",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a father with a short beard and his son of about ten sit together on a sofa in a cosy living room, the father talking kindly. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9104
+  },
+  {
+   "file": "i5b_teacher_boy",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a grown-up man about thirty-five with a short beard (a Quran teacher) and a boy of about ten sit on a mosque carpet facing each other; the teacher points to his own mouth as he shows how to pronounce, the boy listens. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9105
+  },
+  {
+   "file": "i5b_city_gate",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: the big wooden gate of an old walled desert town with mud-brick walls and palm trees. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9106
+  },
+  {
+   "file": "i5b_ruins",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: the ruins of a huge ancient palace: broken stone columns and a cracked great arch in the desert, empty and abandoned. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9107
+  },
+  {
+   "file": "i5b_old_map",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old paper map with drawn coasts, mountains and rivers spread on a wooden table, a compass beside it; no writing on the map. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9108
+  },
+  {
+   "file": "i5b_scroll_shelves",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: wooden shelves full of rolled old scrolls and a writing desk with a quill and ink pot, lit by a small oil lamp. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9109
+  },
+  {
+   "file": "i5b_abacus",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a wooden abacus with coloured beads, a few blank papers and a pencil on a desk. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9110
+  },
+  {
+   "file": "i5b_madina_palms",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: an old town of low mud-brick houses surrounded by green palm groves under a blue sky. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9111
+  },
+  {
+   "file": "i5b_kids_library",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten in a white prayer cap and a girl of about ten sit side by side on a carpet in a library reading one big open book together, shelves of books behind them. The girl wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, NO dark band at the forehead. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9112
+  },
+  {
+   "file": "i5b_classroom",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: a classroom seen from the back of the room: four pupils at desks seen from behind, all facing the board where a male teacher stands beside it; the board is empty. No faces turned to the camera. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9113
+  },
+  {
+   "file": "i5b_graduate",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a happy boy of about twelve in a blue graduation gown and cap holds a rolled certificate tied with a ribbon, on a school stage. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9114
+  },
+  {
+   "file": "i5b_path_garden",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a pretty stone path between green trees leading to a sunny garden with flowers. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9115
+  },
+  {
+   "file": "i5b_w_moon",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a big bright full moon in a dark night sky over calm hills. The moon is a plain round moon with NO face. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9116
+  },
+  {
+   "file": "i5b_w_door",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a closed carved wooden front door of a house with a metal handle, front view. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9117
+  },
+  {
+   "file": "i5b_w_bread",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: round Egyptian loaves of baladi bread in a wicker basket on a kitchen table. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9118
+  },
+  {
+   "file": "i5b_w_sun",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: a big bright yellow sun with rays shining in a clear blue sky over green fields. The sun has NO face. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9119
+  },
+  {
+   "file": "i5b_w_lemon",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: three fresh yellow lemons, one cut in half, with green leaves on a plate. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9120
+  },
+  {
+   "file": "i5b_w_palm",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy any person, children or composition from it. New picture with NO people at all: one tall date palm tree with clusters of orange dates, standing alone in a sunny field. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9121
+  },
+  {
+   "file": "i5b_s_homework",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten sits at his desk at home doing his homework in a notebook with a pencil, concentrating, a lamp on the desk. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9122
+  },
+  {
+   "file": "i5b_s_raise_hand",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: in a classroom, a boy of about ten at his desk raises his hand to ask the teacher a question; seen from the side; the board is empty. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9123
+  },
+  {
+   "file": "i5b_s_phone_class",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: in a classroom, a boy of about ten hides a mobile phone under his desk and plays a game while the teacher explains at the empty board; seen from the side. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9124
+  },
+  {
+   "file": "i5b_s_sleep_class",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children or composition. New picture: in a classroom, a boy of about ten sleeps with his head on his folded arms on his desk during the lesson; seen from the side; the board is empty. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9125
+  },
+  {
+   "file": "i5b_s_games",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten sits on the sofa at night playing a video game on a game controller in front of a TV, his closed school bag and books thrown on the floor beside him. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9126
+  },
+  {
+   "file": "i5b_s_skip",
+   "prompt": "Use image 0 ONLY for the drawing style. Do NOT copy its children, school yard or composition. New picture: a boy of about ten throws his school bag away on the ground and runs off to play football in the street instead of studying. Modern everyday setting. No pyramids, no ancient Egyptian statues, no hieroglyphs. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 1,
+   "seed": 9127
+  }
+ ]
+}
