@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark navy outlines, soft clean pastel colours, simple shapes, bright friendly look, square picture, the subject centred on a plain soft pastel background. Modern everyday Egypt: no pyramids, no ancient statues, no hieroglyphs, no domes. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object, the sun has no face. No people unless the prompt asks for them, no animals unless asked. Absolutely no text, no letters, no numbers, no writing, no labels, no flags, no logos, no arrows, no symbols anywhere in the picture.",
+ "images": [
+  {
+   "file": "tr_bardawil_r",
+   "prompt": "A natural sea lagoon on a sandy desert coast, seen from a low hill: calm shallow blue-green salt water on the left, a long thin curved strip of golden sand dunes separating it from the deeper dark blue open sea on the right, two small wooden fishing boats on the lagoon, clear sky. Natural shoreline, not a pool, no walls, no frame.",
+   "seed": 911,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_sokhna_r",
+   "prompt": "A desert sea coast: calm blue sea in front, a quiet sandy beach, and behind it tall bare rocky mountains in brown and beige colours with no plants at all, clear sky. No buildings, no trees, no boats.",
+   "seed": 923,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
