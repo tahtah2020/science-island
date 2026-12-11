@@ -964,6 +964,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig5u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig5u2.svg', quizBg: 'islamic/assets/bg_ig5u2.svg',
     questionsAr: 'islamic/questions_ig5u2_ar.js', art: 'islamic/i5u2_art.js' },
+  { id: 'ig5u3', subject: 'islamic', grade: 'g5', n: 3, title: 'Religion and Humility', titleAr: 'الدين والتواضع', icon: '🤝', tint: '#f4ecdc', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['The revelation of the Quran', 'Surat Al-Muddaththir', 'Fasting: conditions and manners', 'The expedition of Khaybar', 'Sa\'d ibn Abi Waqqas', 'Humility'],
+    lessonsAr: ['نزول القرآن الكريم', 'سورة المدثر', 'شروط الصوم وآدابه', 'غزوة خيبر', 'سعد بن أبي وقاص رضي الله عنه', 'التواضع خلق المسلم'],
+    game: { href: 'islamic-humility.html', name: 'Path of Humility', nameAr: 'درب التواضع', icon: '🤝', hint: 'The revelation of the Quran, Surat Al-Muddaththir, fasting, Khaybar, Sa\'d ibn Abi Waqqas and humility!', hintAr: 'نزول القرآن، وسورة المدثر، وشروط الصوم وآدابه، وغزوة خيبر، وسعد بن أبي وقاص، والتواضع!' },
+    map: { img: 'islamic/assets/map_ig5u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig5u3.svg', quizBg: 'islamic/assets/bg_ig5u3.svg',
+    questionsAr: 'islamic/questions_ig5u3_ar.js', art: 'islamic/i5u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

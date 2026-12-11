@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Humility · Religion and Humility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t072651">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Humility.</noscript>
+<script src="firebase-config.js?v=20261211t072651"></script>
+<script src="chapters.js?v=20261211t072651"></script>
+<script src="common.js?v=20261211t072651"></script>
+<script src="game_kit.js?v=20261211t072651"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Humility «درب التواضع» · the game of «الدين والتواضع» (Islamic Education g5, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the manners of fasting: a picture (suhoor, iftar, dua, Quran, charity, calm, prayer); the child names the manner (lesson 3)
+   Stage 2 (Missions): 1 the revelation of the Quran · 2 Surat Al-Muddaththir · 3 fasting: conditions and manners · 4 the expedition of Khaybar · 5 Sa'd ibn Abi Waqqas · 6 humility
+   Stage 3 (Speed Round): humility or arrogance? (lesson 6)
+   EVERY question has a generated picture (islamic/assets/i5c_*.webp and some i5b_/i5_ pictures, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, Jibril or any angel, Sa'd or any companion, any battle with people (places and things only; ordinary children). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i5c_suhoor' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig5u3', logo: '🤝', title: ['Path of Humility', 'درب التواضع'], sub: ['Unit 3 · Religion and Humility', 'الوحدة 3 · الدين والتواضع'],
+  bg: 'islamic/assets/bg_ig5u3.svg', bgc: '#f4ecdc', label: ['Path of Humility', 'درب التواضع'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: which manner of fasting is in the picture? */
+const WARM = [['i5c_suhoor', 'تأخير السحور إلى قرب الفجر', ['تعجيل الفطور', 'التسامح وضبط النفس']],
+  ['i5_iftar', 'تعجيل الفطور عند غروب الشمس', ['تأخير السحور', 'الإكثار من الصدقة']],
+  ['i5c_dua_hands', 'الدعاء عند الإفطار', ['حفظ اللسان', 'تأخير السحور']],
+  ['i5b_boy_quran', 'الإكثار من تلاوة القرآن', ['تعجيل الفطور', 'الدعاء عند الإفطار']],
+  ['i5c_food_bags', 'الإحسان إلى الفقراء والمحتاجين', ['تأخير السحور', 'تلاوة القرآن']],
+  ['i5c_calm_boy', 'التسامح وضبط النفس: «إني صائم»', ['تعجيل الفطور', 'الإكثار من الصدقة']],
+  ['i5c_prayer_rug', 'الحرص على الصلاة في وقتها', ['تأخير السحور', 'تعجيل الفطور']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T('Welcome! Which manner of fasting does the picture show?', P(`أهلًا بك في درب التواضع! انظر إلى الصورة: أيّ ${kw('أدب من آداب الصيام')} تراه؟`, `أهلًا بكِ في درب التواضع! انظري إلى الصورة: أيّ ${kw('أدب من آداب الصيام')} ترينه؟`))
+      : T('And this one?', P('وهذه الصورة؟ أيّ أدب تراه؟', 'وهذه الصورة؟ أيّ أدب ترينه؟')), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Look at what is happening and when.', P('انظر ماذا يحدث، وفي أي وقت.', 'انظري ماذا يحدث، وفي أي وقت.')), ok: T('Right!', `صح! ${right}.`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · the revelation of the Quran */
+  await ask('i5c_night_sky', 'Mission 1: the Quran came down to the lowest heaven on the night of…', 'المهمة ١: نزل القرآن الكريم إلى السماء الدنيا في ليلة:', ['القدر', 'الإسراء والمعراج', 'عرفة'], 'In Ramadan.', 'من رمضان.', 'صح! ﴿إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ﴾', 'point');
+  await ask('i5c_mushaf_light', 'The Quran came down to the Prophet through…', 'نزل القرآن على النبي ' + PBUH + ' عن طريق:', ['جبريل (عليه السلام)', 'ميكائيل (عليه السلام)', 'إسرافيل (عليه السلام)'], 'The angel of revelation.', 'الملك الموكل بالوحي.', 'برافو! على مدار ٢٣ سنة.');
+  await ask('i5c_quran_circle', '«The best of you is the one who learns the Quran and…»', '«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَ___»', ['عَلَّمَهُ', 'حَفِظَهُ', 'قَرَأَهُ'], 'Teach it to others.', 'نعلّمه لغيرنا.', 'صح! (رواه البخاري)');
+
+  /* Mission 2 · Surat Al-Muddaththir */
+  await ask('i5c_desert_dawn', 'Mission 2: Surat Al-Muddaththir is…', 'المهمة ٢: سورة المدثر سورة:', ['مكية، نزلت في بداية البعثة', 'مدنية', 'من آخر ما نزل'], 'Before the Hijra.', 'قبل الهجرة.', 'صح! وآياتها ٥٦ آية.', 'point');
+  await ask('i5c_clean_clothes', '«And your clothes…»', 'أكمل: ﴿وَثِيَابَكَ ___﴾', ['فَطَهِّرْ', 'فَكَبِّرْ', 'فَاهْجُرْ'], 'Purity.', 'من الطهارة.', 'برافو! طهارة الجسم والروح.');
+  await ask('i5c_mushaf_light', 'The people of Saqar said: «We were not of those who…»', 'قال أهل سقر: ﴿لَمْ نَكُ مِنَ ___﴾', ['الْمُصَلِّينَ', 'الصَّائِمِينَ', 'الْحَاجِّينَ'], 'They left the prayer.', 'تركوا الصلاة.', 'صح! ﴿وَلَمْ نَكُ نُطْعِمُ الْمِسْكِينَ﴾');
+
+  /* Mission 3 · fasting */
+  await ask('i5c_school_mosque', 'Mission 3: which of these is a condition for fasting to be required?', 'المهمة ٣: من شروط وجوب الصيام:', ['البلوغ', 'الغنى', 'بلوغ الأربعين'], 'Reaching the age of duty.', 'سن التكليف.', 'صح! والإسلام والعقل والقدرة والإقامة.', 'point');
+  await ask('i5c_suitcase', 'A traveller in Ramadan…', 'المسافر في رمضان:', ['له أن يفطر ويقضي بعد ذلك', 'لا يجوز له الفطر أبدًا', 'يفطر ولا يقضي'], 'A permission.', 'رخصة مع القضاء.', 'برافو! ﴿يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ﴾');
+  await ask('i5c_calm_boy', 'If someone insults you while you fast, you say…', 'إذا أساء إليك أحد وأنت صائم تقول:', ['إني صائم', 'سأرد عليك', 'لن أكلمك'], 'Self-control.', 'ضبط النفس.', 'صح!');
+
+  /* Mission 4 · Khaybar (no people drawn) */
+  await ask('i5c_fort', 'Mission 4: Khaybar had…', 'المهمة ٤: كانت خيبر شديدة التحصين، وتضم:', ['ثمانية حصون', 'ستة حصون', 'سبعة حصون'], 'Eight.', 'ثمانية.', 'صح! على بعد ١٦٥ كم شمال المدينة.', 'point');
+  await ask('i5c_rocky_oasis', 'The expedition of Khaybar was in the year…', 'وقعت غزوة خيبر في السنة:', ['السابعة للهجرة', 'الخامسة للهجرة', 'التاسعة للهجرة'], 'Year 7.', 'في شهر محرم.', 'برافو! بجيش من ١٦٠٠ مقاتل.');
+  await ask('i5c_fort_gate', 'One of the main results of Khaybar:', 'من أهم نتائج غزوة خيبر:', ['تأمين المدينة المنورة من خطر اليهود', 'هزيمة المسلمين', 'زيادة قوة اليهود'], 'Safety.', 'الأمن.', 'صح!');
+
+  /* Mission 5 · Sa'd ibn Abi Waqqas (no person drawn) */
+  await ask('i5c_old_mecca', 'Mission 5: Sa\'d became Muslim through the call of…', 'المهمة ٥: أسلم سعد بن أبي وقاص بدعوة من:', ['أبي بكر الصديق', 'عمر بن الخطاب', 'زيد بن ثابت'], 'The friend who invited many.', 'الصديق.', 'صح! وكان عمره ١٧ سنة.', 'point');
+  await ask('i5c_bow', 'The Prophet told Sa\'d: «Shoot, may my father and mother…»', 'قال النبي ' + PBUH + ' لسعد: «ارْمِ، ___ أَبِي وَأُمِّي»', ['فِدَاكَ', 'مَعَكَ', 'سَلَّمَكَ'], 'He said it to no one else.', 'لم يقلها لأحد غيره.', 'برافو! (متفق عليه)');
+  await ask('i5c_river_city', 'Sa\'d led the Muslims against the Persians in the battle of…', 'قاد سعد المسلمين ضد الفرس في معركة:', ['القادسية', 'بدر', 'خيبر'], 'In Iraq.', 'وأسس بعدها الكوفة.', 'صح!');
+
+  /* Mission 6 · humility */
+  await ask('i5c_greet_worker', 'Mission 6: humility is…', 'المهمة ٦: التواضع هو:', ['التعامل مع الآخرين باحترام ولطف', 'الكبر والتعالي', 'عدم الانشغال بالناس'], 'Respect for all.', 'دون النظر إلى المال أو المنصب.', 'صح!', 'point');
+  await ask('i5c_flour_cart', 'Which caliph carried food on his back for the poor?', 'الصحابي الذي كان يحمل الطعام على ظهره ليوزعه على الفقراء:', ['عمر بن الخطاب', 'أبو بكر الصديق', 'عثمان بن عفان'], 'The second caliph.', 'الخليفة الثاني.', 'برافو!');
+  await ask('i5c_share_lunch', '«No one humbles himself for Allah but Allah…»', '«وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلَّا ___ اللَّهُ»', ['رَفَعَهُ', 'أَعْطَاهُ', 'حَفِظَهُ'], 'Raises him.', 'يرفعه درجات.', 'صح! (رواه مسلم)');
+}
+/* Speed Round: humility or arrogance? */
+const AD = [['أسلّم على عامل النظافة بابتسامة', 'y', 'i5c_greet_worker'], ['أساعد زميلي في حمل كتبه', 'y', 'i5c_help_books'], ['أشارك زملائي طعامي', 'y', 'i5c_share_lunch'], ['أعترف بخطئي وأعتذر لصديقي', 'y', 'i5c_s_sorry'],
+  ['أتفاخر بحذائي الجديد أمام زملائي', 'n', 'i5c_s_brag'], ['أرفض الجلوس بجانب زميل فقير', 'n', 'i5c_s_ignore'], ['أضحك على صديقي حين يقع', 'n', 'i5c_s_laugh'], ['أتخطى الطابور وأدفع الآخرين', 'n', 'i5c_s_push']];
+const WHY = { y: T('Yes: that is humility.', 'نعم، هذا تواضع.'), n: T('No: that is arrogance.', 'لا، هذا تكبّر.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i5c_share_lunch');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Humble ✓', 'تواضع ✓'), value: 'y', c: 0 }, { label: T('Arrogant ✗', 'تكبّر ✗'), value: 'n', c: 2 }],
+    ask: T('Humility or arrogance?', 'تواضع أم تكبّر؟'),
+    intro: T('Speed Round! Humility or arrogance?', P('جولة السرعة! تواضع أم تكبّر؟ اختر بسرعة!', 'جولة السرعة! تواضع أم تكبّر؟ اختاري بسرعة!')),
+    think: T('Does he respect everyone?', 'هل يحترم الجميع، أم يتعالى عليهم؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Humility: the revelation of the Quran, Surat Al-Muddaththir, the conditions and manners of fasting, Khaybar, Sa'd ibn Abi Waqqas and humility.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب التواضع: نزول القرآن، وسورة المدثر، وشروط الصوم وآدابه، وغزوة خيبر، وسعد بن أبي وقاص، والتواضع.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب التواضع: نزول القرآن، وسورة المدثر، وشروط الصوم وآدابه، وغزوة خيبر، وسعد بن أبي وقاص، والتواضع.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know how the Quran came down, Surat Al-Muddaththir, the conditions and manners of fasting, Khaybar, Sa’d ibn Abi Waqqas and humility. Next, try the questions of this unit.',
+      P('أصبحت تعرف نزول القرآن، وسورة المدثر، وشروط الصوم وآدابه، وغزوة خيبر، وسعد بن أبي وقاص، وخلق التواضع. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين نزول القرآن، وسورة المدثر، وشروط الصوم وآدابه، وغزوة خيبر، وسعد بن أبي وقاص، وخلق التواضع. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
