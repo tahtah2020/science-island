@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Fellowship · Brotherhood in Faith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t105220">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Fellowship.</noscript>
+<script src="firebase-config.js?v=20261211t105220"></script>
+<script src="chapters.js?v=20261211t105220"></script>
+<script src="common.js?v=20261211t105220"></script>
+<script src="game_kit.js?v=20261211t105220"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Fellowship «درب الإخاء» · the game of «الأخوة في الدين» (Islamic Education g6, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-Haqqa: a picture (storm, rock city, ship on waves, high garden, night sky, mushaf); the child completes the verse (lesson 2)
+   Stage 2 (Missions): 1 resurrection · 2 Surat Al-Haqqa · 3 mim sakina · 4 pillars of Hajj · 5 siege of Taif · 6 Imam Abu Hanifa · 7 striving for knowledge
+   Stage 3 (Speed Round): does a seeker of knowledge do this? (lesson 7; pictures shared with the g5 game)
+   EVERY question has a generated picture (islamic/assets/i6b_*.webp and some i5/i6 pictures, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any companion, Abu Hanifa, the angels, any battle with people (places and things only; ordinary children). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i6b_storm' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#c9dcf0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e2ecf8" stroke="#b3c8e2" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e6eefa"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig6u2', logo: '🤝', title: ['Path of Fellowship', 'درب الإخاء'], sub: ['Unit 2 · Brotherhood in Faith', 'الوحدة 2 · الأخوة في الدين'],
+  bg: 'islamic/assets/bg_ig6u2.svg', bgc: '#e6eefa', label: ['Path of Fellowship', 'درب الإخاء'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: Surat Al-Haqqa */
+const WARM = [['i6b_storm', 'وَأَمَّا عَادٌ فَأُهْلِكُوا بِرِيحٍ ___ عَاتِيَةٍ', 'صَرْصَرٍ', ['هَادِئَةٍ', 'دَافِئَةٍ']],
+  ['i6b_rock_city', 'فَأَمَّا ثَمُودُ فَأُهْلِكُوا ___', 'بِالطَّاغِيَةِ', ['بِالْمَاءِ', 'بِالْجَرَادِ']],
+  ['i6b_ark', 'إِنَّا لَمَّا طَغَى الْمَاءُ حَمَلْنَاكُمْ فِي ___', 'الْجَارِيَةِ', ['الْحَاقَّةِ', 'الْقَارِعَةِ']],
+  ['i6b_garden', 'فِي جَنَّةٍ عَالِيَةٍ (٢٢) قُطُوفُهَا ___', 'دَانِيَةٌ', ['وَاهِيَةٌ', 'خَافِيَةٌ']],
+  ['i6_starry_hills', 'وَانشَقَّتِ السَّمَاءُ فَهِيَ يَوْمَئِذٍ ___', 'وَاهِيَةٌ', ['عَالِيَةٌ', 'رَاضِيَةٌ']],
+  ['i5_mushaf', 'فَسَبِّحْ بِاسْمِ رَبِّكَ ___', 'الْعَظِيمِ', ['الْأَعْلَى', 'الْكَرِيمِ']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-Haqqa: ﴿${verse}﴾`, P(`أهلًا بك في درب الإخاء! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة الحاقة: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الإخاء! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة الحاقة: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from its start.', P('ردّد السورة من أولها.', 'ردّدي السورة من أولها.')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · resurrection */
+  await ask('i6b_cemetery', 'Mission 1: «al-Ba\'th» (resurrection) means…', 'المهمة ١: البعث هو:', ['إحياء الله الموتى يوم القيامة وإخراجهم من قبورهم', 'النوم الطويل', 'الموت'], 'Out of the graves.', 'إعادة الأرواح إلى الأجساد.', 'صح! ﴿وَأَنَّ اللَّهَ يَبْعَثُ مَن فِي الْقُبُورِ﴾', 'point');
+  await ask('i6b_plain', 'People will be gathered on the Day of Judgement…', '«يُحْشَرُ النَّاسُ يَوْمَ الْقِيَامَةِ ___ عُرَاةً غُرْلًا»', ['حُفَاةً', 'مُلُوكًا', 'جُلُوسًا'], 'Without shoes.', 'بلا نعال.', 'برافو! (متفق عليه)');
+  await ask('i6b_family_weekend', 'Belief in resurrection makes the Muslim…', 'الإيمان بالبعث يجعل المسلم:', ['أكثر التزامًا بأوامر الله', 'لا يهتم بأفعاله', 'يظلم الناس'], 'He will be asked.', 'سيحاسب على كل عمل.', 'صح!');
+
+  /* Mission 2 · Surat Al-Haqqa */
+  await ask('i6_starry_hills', 'Mission 2: Surat Al-Haqqa is…', 'المهمة ٢: سورة الحاقة:', ['مكية، وآياتها ٥٢', 'مدنية، وآياتها ٥٢', 'مكية، وآياتها ٤٤'], 'Before the Hijra.', 'نزلت قبل الهجرة.', 'صح! و«الحاقة» من أسماء يوم القيامة.', 'point');
+  await ask('i6b_garden', 'What happens to whoever is given his book in his right hand?', 'ما مصير من أوتي كتابه بيمينه؟', ['في عيشة راضية في جنة عالية', 'في النار', 'يقول: يا ليتني لم أوت كتابيه'], 'The happy ones.', 'أصحاب اليمين.', 'برافو!');
+  await ask('i5b_boy_quran', 'The Quran is the word of a noble messenger, not the word of…', 'القرآن قول رسول كريم، وليس قول:', ['شاعر ولا كاهن', 'نبي', 'رسول'], 'Verses 41–42.', 'الآيتان ٤١–٤٢.', 'صح! ﴿تَنزِيلٌ مِّن رَّبِّ الْعَالَمِينَ﴾');
+
+  /* Mission 3 · mim sakina */
+  await ask('i6b_sheikh_kids', 'Mission 3: the ruling of the mim in ﴿كَم مِّن فِئَةٍ﴾:', 'المهمة ٣: حكم الميم الساكنة في ﴿كَم مِّن فِئَةٍ﴾:', ['إدغام شفوي', 'إظهار شفوي', 'إخفاء شفوي'], 'A mim after it.', 'بعدها ميم.', 'صح! ميمان مشددتان مع الغنة.', 'point');
+  await ask('i5_mushaf', 'The ruling of the mim in ﴿تَرْمِيهِم بِحِجَارَةٍ﴾:', 'حكم الميم الساكنة في ﴿تَرْمِيهِم بِحِجَارَةٍ﴾:', ['إخفاء شفوي', 'إظهار شفوي', 'إدغام شفوي'], 'A ba after it.', 'بعدها باء.', 'برافو! مع بقاء الغنة.');
+  await ask('i5b_boy_quran', 'The ruling of the mim in ﴿لَعَلَّكُمْ تَتَّقُونَ﴾:', 'حكم الميم الساكنة في ﴿لَعَلَّكُمْ تَتَّقُونَ﴾:', ['إظهار شفوي', 'إخفاء شفوي', 'إدغام شفوي'], 'Not mim or ba.', 'ليس بعدها ميم ولا باء.', 'صح!');
+
+  /* Mission 4 · pillars of Hajj */
+  await ask('i6_arafat', 'Mission 4: the greatest pillar of Hajj:', 'المهمة ٤: أعظم أركان الحج:', ['الوقوف بعرفة', 'طواف الإفاضة', 'الإحرام'], '«Hajj is Arafa».', '«الحج عرفة».', 'صح! في التاسع من ذي الحجة.', 'point');
+  await ask('i6b_masaa', 'How many rounds between Safa and Marwa?', 'عدد أشواط السعي بين الصفا والمروة:', ['سبعة', 'خمسة', 'ثلاثة'], 'Like Hajar.', 'اقتداءً بالسيدة هاجر.', 'برافو!');
+  await ask('i6_ihram', 'Ihram is the intention to start Hajj together with…', 'الإحرام هو نية الدخول في الحج مقرونة بـ:', ['التلبية', 'الطواف', 'السعي'], 'Labbayk.', 'لبيك اللهم لبيك.', 'صح! «إنما الأعمال بالنيات».');
+
+  /* Mission 5 · siege of Taif (no people drawn) */
+  await ask('i6b_taif_walls', 'Mission 5: why did the Muslims besiege Taif?', 'المهمة ٥: لماذا حاصر المسلمون الطائف؟', ['تحصّن فيها جنود هوازن وثقيف بعد حنين', 'لأخذ كنوزها', 'للتجارة'], 'After Hunayn.', 'فرّوا إليها بعد حنين.', 'صح! في شوال سنة ٨ هـ.', 'point');
+  await ask('i6_camp', 'The siege lasted about…', 'استمر حصار الطائف قرابة:', ['أربعين يومًا', 'عشرة أيام', 'سنة'], 'Forty.', 'أربعون.', 'برافو!');
+  await ask('i6b_taif_orchards', 'When the companions asked him to pray against Thaqif, he said…', 'لما طلب الصحابة الدعاء على ثقيف قال النبي ' + PBUH + ':', ['«اللهم اهد ثقيفًا»', '«اللهم أهلكهم»', 'لم يقل شيئًا'], 'Guidance.', 'جاء للهداية لا للانتقام.', 'صح! (الترمذي) ثم أسلموا.');
+
+  /* Mission 6 · Abu Hanifa (no person drawn) */
+  await ask('i6b_cloth_market', 'Mission 6: Imam Abu Hanifa was born in…', 'المهمة ٦: وُلد الإمام أبو حنيفة في:', ['الكوفة', 'مكة', 'المدينة'], 'In Iraq.', 'بالعراق سنة ٨٠ هـ.', 'صح! في بيت تاجر أقمشة.', 'point');
+  await ask('i6b_study_circle', 'His teacher in fiqh was…', 'أستاذه الذي تعلم منه الفقه:', ['حماد بن أبي سليمان', 'الإمام مالك', 'الإمام الشافعي'], 'From Kufa.', 'من فقهاء الكوفة.', 'برافو!');
+  await ask('i6b_old_books', 'He taught by…', 'اعتمد أبو حنيفة في دروسه على:', ['الحوار والنقاش', 'الحفظ فقط', 'الصمت'], 'Discussion.', 'يستمع إلى طلابه.', 'صح! وأسس المذهب الحنفي.');
+
+  /* Mission 7 · striving for knowledge */
+  await ask('i5b_kids_library', 'Mission 7: «Say: are those who know and those who do not know…»', 'المهمة ٧: أكمل: ﴿قُلْ هَلْ ___ الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾', ['يَسْتَوِي', 'يَسْمَعُ', 'يَرَى'], 'Equal?', 'الزمر: ٩.', 'صح!', 'point');
+  await ask('i6b_two_seas', 'The prophet who travelled to learn from a righteous servant:', 'النبي الذي طلب العلم من العبد الصالح:', ['موسى (عليه السلام)', 'يوسف (عليه السلام)', 'سليمان (عليه السلام)'], 'Al-Khidr.', 'الخضر.', 'برافو! ﴿هَلْ أَتَّبِعُكَ عَلَىٰ أَن تُعَلِّمَنِ﴾');
+  await ask('i5b_graduate', '«And say: my Lord, increase me in…»', 'أكمل: ﴿وَقُل رَّبِّ زِدْنِي ___﴾', ['عِلْمًا', 'مَالًا', 'قُوَّةً'], 'Knowledge.', 'طه: ١١٤.', 'صح!');
+}
+/* Speed Round: does a seeker of knowledge do this? */
+const AD = [['أذاكر دروسي وأحل واجبي', 'y', 'i5b_s_homework'], ['أرفع يدي لأسأل المعلم', 'y', 'i5b_s_raise_hand'], ['أشرح الدرس لصديقي', 'y', 'i4c_s_teach'], ['أقرأ كتابًا مفيدًا في المكتبة', 'y', 'i5b_kids_library'],
+  ['ألعب بالهاتف في أثناء الدرس', 'n', 'i5b_s_phone_class'], ['أنام في الفصل والمعلم يشرح', 'n', 'i5b_s_sleep_class'], ['أسهر على الألعاب وأترك المذاكرة', 'n', 'i5b_s_games'], ['أرمي حقيبتي وأهرب من المذاكرة', 'n', 'i5b_s_skip']];
+const WHY = { y: T('Yes: that is striving for knowledge.', 'نعم، هذا من الاجتهاد في العلم.'), n: T('No: a seeker of knowledge does not do that.', 'لا، ليس هذا من سلوك طالب العلم.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i5b_kids_library');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Striving ✓', 'اجتهاد ✓'), value: 'y', c: 0 }, { label: T('Not that ✗', 'ليس منه ✗'), value: 'n', c: 2 }],
+    ask: T('Does a seeker of knowledge do this?', 'هل يفعل هذا طالب العلم؟'),
+    intro: T('Speed Round! Is this striving for knowledge?', P('جولة السرعة! هل هذا من الاجتهاد في العلم؟ اختر بسرعة!', 'جولة السرعة! هل هذا من الاجتهاد في العلم؟ اختاري بسرعة!')),
+    think: T('Does it help him learn?', 'هل يساعده هذا على التعلم؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Fellowship: resurrection, Surat Al-Haqqa, the mim sakina, the pillars of Hajj, the siege of Taif, Imam Abu Hanifa and striving for knowledge.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الإخاء: الإيمان بالبعث، وسورة الحاقة، وأحكام الميم الساكنة، وأركان الحج، وحصار الطائف، والإمام أبو حنيفة، والاجتهاد في العلم.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الإخاء: الإيمان بالبعث، وسورة الحاقة، وأحكام الميم الساكنة، وأركان الحج، وحصار الطائف، والإمام أبو حنيفة، والاجتهاد في العلم.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know resurrection, Surat Al-Haqqa, the mim sakina, the pillars of Hajj, the siege of Taif, Imam Abu Hanifa and striving for knowledge. Next, try the questions of this unit.',
+      P('أصبحت تعرف الإيمان بالبعث، وسورة الحاقة، وأحكام الميم الساكنة، وأركان الحج، وحصار الطائف، والإمام أبا حنيفة، والاجتهاد في العلم. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الإيمان بالبعث، وسورة الحاقة، وأحكام الميم الساكنة، وأركان الحج، وحصار الطائف، والإمام أبا حنيفة، والاجتهاد في العلم. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

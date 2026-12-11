@@ -978,6 +978,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig6u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig6u1.svg', quizBg: 'islamic/assets/bg_ig6u1.svg',
     questionsAr: 'islamic/questions_ig6u1_ar.js', art: 'islamic/i6u1_art.js' },
+  { id: 'ig6u2', subject: 'islamic', grade: 'g6', n: 2, title: 'Brotherhood in Faith', titleAr: 'الأخوة في الدين', icon: '🤝', tint: '#e6eefa', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Belief in the resurrection', 'Surat Al-Haqqa', 'Rules of the mim sakina', 'Pillars of Hajj', 'The siege of Taif', 'Imam Abu Hanifa', 'Striving for knowledge'],
+    lessonsAr: ['الإيمان بالبعث والنشور', 'سورة الحاقة', 'أحكام الميم الساكنة', 'أركان الحج', 'حصار الطائف', 'الإمام أبو حنيفة النعمان', 'الاجتهاد في العلم'],
+    game: { href: 'islamic-fellowship.html', name: 'Path of Fellowship', nameAr: 'درب الإخاء', icon: '🤝', hint: 'Resurrection, Surat Al-Haqqa, the mim sakina, the pillars of Hajj, the siege of Taif, Imam Abu Hanifa and striving for knowledge!', hintAr: 'البعث والنشور، وسورة الحاقة، وأحكام الميم الساكنة، وأركان الحج، وحصار الطائف، والإمام أبو حنيفة، والاجتهاد في العلم!' },
+    map: { img: 'islamic/assets/map_ig6u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig6u2.svg', quizBg: 'islamic/assets/bg_ig6u2.svg',
+    questionsAr: 'islamic/questions_ig6u2_ar.js', art: 'islamic/i6u2_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

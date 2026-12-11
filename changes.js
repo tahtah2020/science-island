@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'التربية الإسلامية للصف السادس: الوحدة الثانية «الأخوة في الدين»',
+    items: [
+      { text: 'أسئلة الوحدة الثانية بدروسها السبعة: البعث والنشور، سورة الحاقة، أحكام الميم الساكنة، أركان الحج، حصار الطائف، الإمام أبو حنيفة، الاجتهاد في العلم' },
+      { text: 'لعبة جديدة «درب الإخاء» بصور مرسومة لكل سؤال' }
+    ] },
   { date: '2026-12-11', title: 'التربية الإسلامية للصف السادس: الوحدة الأولى «الرحمة والرفق»',
     items: [
       { text: '١٨٣ سؤالًا من كتاب الوزارة (ص ٦–٣٨): اليوم الآخر، سورة المعارج، الاستعاذة والبسملة، الحج، غزوة حنين، أبو هريرة، الرفق بالحيوان' },
