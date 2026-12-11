@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t110021">
+<link rel="stylesheet" href="game_kit.css?v=20261211t142306">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>من فضلك شغّل JavaScript لتلعب رحلة كنوز مصر.</noscript>
-<script src="firebase-config.js?v=20261211t110021"></script>
-<script src="chapters.js?v=20261211t110021"></script>
-<script src="common.js?v=20261211t110021"></script>
-<script src="studies/g5_art.js?v=20261211t110021"></script>
-<script src="game_kit.js?v=20261211t110021"></script>
+<script src="firebase-config.js?v=20261211t142306"></script>
+<script src="chapters.js?v=20261211t142306"></script>
+<script src="common.js?v=20261211t142306"></script>
+<script src="studies/g5_art.js?v=20261211t142306"></script>
+<script src="game_kit.js?v=20261211t142306"></script>
 <script>
 (() => {
 'use strict';
@@ -97,7 +97,7 @@ async function mission1() {                 // lesson 1: the minerals (pages 68-
   set('card', { lines: ['الثروة المعدنية', 'تتوزع بشكل غير متساوٍ'] });
   g.say(T('Mission 1: Egypt has huge amounts of mineral wealth, spread unevenly. Mining means taking minerals and energy sources out of the ground.', 'المهمة ١: مصر عندها كميات هائلة من الثروة المعدنية، متوزعة بشكل غير متساوٍ. والتعدين هو استخراج المعادن ومصادر الطاقة من باطن الأرض.'), 'point');
   await g.next();
-  await spotSet('trEnergy', 'iron', 'Iron is the base of modern industry, used in railways and heavy machines. Tap the iron ore.', 'الحديد أساس الصناعة الحديثة، وبيدخل في السكك الحديدية والآلات الثقيلة. اضغط على خام الحديد.', 'A red-brown rock.', 'صخرة بني مائلة للأحمر.', 'Iron comes from the Bahariya Oasis.', `الحديد بيُستخرج من ${kw('الواحات البحرية')}.`);
+  await spotSet('trEnergy', 'iron', 'Iron is the base of modern industry, used in railways and heavy machines. Tap the iron ore.', 'الحديد أساس الصناعة الحديثة، وبيدخل في السكك الحديدية والآلات الثقيلة. اضغط على خام الحديد.', 'A red-brown rock.', 'صخرة بُنّية مائلة للأحمر.', 'Iron comes from the Bahariya Oasis.', `الحديد بيُستخرج من ${kw('الواحات البحرية')}.`);
   set('photo', { sub: 'iron' });
   await ask('Where is iron taken out in Egypt?', 'الحديد بيُستخرج منين في مصر؟', [op('الواحات البحرية', 'The Bahariya Oasis'), op('واحة سيوة', 'The Siwa Oasis'), op('منجم السكري', 'The Sukari mine')], op('الواحات البحرية', 'The Bahariya Oasis'),
     'An oasis in the Western Desert, not Siwa.', 'واحة في الصحراء الغربية، مش سيوة.', 'The Bahariya Oasis in the Western Desert.', `${kw('الواحات البحرية')} بالصحراء الغربية.`);
@@ -110,7 +110,7 @@ async function mission1() {                 // lesson 1: the minerals (pages 68-
     ['أسلاك الكهرباء والسبائك', 'c', ['Copper makes electric wires and alloys.', 'النحاس في أسلاك الكهرباء والسبائك.']], ['محافظة البحر الأحمر', 'c', ['Copper comes from the Red Sea Governorate.', 'النحاس من محافظة البحر الأحمر.']],
     [['الأسمدة الكيماوية', 'والمبيدات الحشرية'], 'p', ['Phosphate makes fertilizers and pesticides.', 'الفوسفات في الأسمدة والمبيدات.']], ['منطقة أبو طرطور', 'p', ['Phosphate comes from Abu Tartur.', 'الفوسفات من أبو طرطور.']],
     ['الصلب والدهانات', 'm', ['Manganese is used in steel and paints.', 'المنجنيز في الصلب والدهانات.']], ['أم بجمة بسيناء', 'm', ['Manganese comes from Umm Bogma.', 'المنجنيز من أم بجمة.']]],
-    T('Which mineral?', 'ده أي معدن؟'));
+    T('Which mineral is this card about?', 'البطاقة دي عن أي معدن؟'));
   set('card', { lines: ['ترشيد استهلاك المعادن', 'حق للأجيال القادمة'] });
   await ask('Why should we save minerals for the coming generations?', 'ليه لازم نرشّد استهلاك المعادن للأجيال الجاية؟', [op('لأنها موارد غير متجددة', 'They are non-renewable'), op('لأنها لا تنفد', 'They never run out'), op('لأنها رخيصة', 'They are cheap')], op('لأنها موارد غير متجددة', 'They are non-renewable'),
     'Can minerals grow back?', 'المعادن بتتجدد؟', 'Minerals are non-renewable.', `لأنها ${kw('موارد غير متجددة')}.`);
