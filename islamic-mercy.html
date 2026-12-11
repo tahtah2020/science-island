@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t144747">
+<link rel="stylesheet" href="game_kit.css?v=20261211t145420">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Path of Mercy.</noscript>
-<script src="firebase-config.js?v=20261211t144747"></script>
-<script src="chapters.js?v=20261211t144747"></script>
-<script src="common.js?v=20261211t144747"></script>
-<script src="game_kit.js?v=20261211t144747"></script>
+<script src="firebase-config.js?v=20261211t145420"></script>
+<script src="chapters.js?v=20261211t145420"></script>
+<script src="common.js?v=20261211t145420"></script>
+<script src="game_kit.js?v=20261211t145420"></script>
 <script>
 (() => {
 'use strict';
@@ -26,7 +26,7 @@
    Never drawn: the Prophet ﷺ, any companion, the angels, any battle with people (places and things only; ordinary children and animals). */
 const T = SI.T, G = SI.G;
 const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
-const sc = { img: 'i6_wool' };
+const sc = { img: 'i3c_stars' };
 const VW = 420, VH = 280;
 const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
 function render() {
@@ -39,12 +39,12 @@ const kw = w => `<b>${w}</b>`;
 const PBUH = '(صلى الله عليه وسلم)';
 
 /* Warm Up: Surat Al-Ma'arij */
-const WARM = [['i6_molten', 'يَوْمَ تَكُونُ السَّمَاءُ ___', 'كَالْمُهْلِ', ['كَالْعِهْنِ', 'كَالْجِبَالِ']],
-  ['i6_wool', 'وَتَكُونُ الْجِبَالُ ___', 'كَالْعِهْنِ', ['كَالْمُهْلِ', 'كَالْمَاءِ']],
+const WARM = [['i3c_stars', 'يَوْمَ تَكُونُ السَّمَاءُ ___', 'كَالْمُهْلِ', ['كَالْعِهْنِ', 'كَالْجِبَالِ']],
+  ['i3_mountains', 'وَتَكُونُ الْجِبَالُ ___', 'كَالْعِهْنِ', ['كَالْمُهْلِ', 'كَالْمَاءِ']],
   ['i6_starry_hills', 'مِّنَ اللَّهِ ذِي ___', 'الْمَعَارِجِ', ['الْمَشَارِقِ', 'الْجِبَالِ']],
-  ['i6_coin_chest', 'وَجَمَعَ ___', 'فَأَوْعَىٰ', ['فَأَعْطَىٰ', 'فَأَنفَقَ']],
-  ['i6_prayer_row', 'إِلَّا ___', 'الْمُصَلِّينَ', ['الصَّائِمِينَ', 'الْمُسَافِرِينَ']],
-  ['i6_charity_box', 'وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَّعْلُومٌ (٢٤) لِّلسَّائِلِ وَ___', 'الْمَحْرُومِ', ['الْغَنِيِّ', 'الْقَوِيِّ']]];
+  ['i5a_mushaf_open', 'وَجَمَعَ ___', 'فَأَوْعَىٰ', ['فَأَعْطَىٰ', 'فَأَنفَقَ']],
+  ['i4_mushaf_stand', 'إِلَّا ___', 'الْمُصَلِّينَ', ['الصَّائِمِينَ', 'الْمُسَافِرِينَ']],
+  ['i5c_mushaf_light', 'وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَّعْلُومٌ (٢٤) لِّلسَّائِلِ وَ___', 'الْمَحْرُومِ', ['الْغَنِيِّ', 'الْقَوِيِّ']]];
 async function stage1() {
   for (let i = 0; i < WARM.length; i++) {
     const [img, verse, right, wrongs] = WARM[i];
@@ -62,14 +62,14 @@ async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
 }
 async function stage2() {
   /* Mission 1 · the Last Day */
-  await ask('i6_scale', 'Mission 1: belief in the Last Day is one of the pillars of…', 'المهمة ١: الإيمان باليوم الآخر من أركان:', ['الإيمان', 'الإسلام', 'الإحسان'], 'Six pillars.', 'أركانه ستة.', 'صح! وسُمّي بالآخر؛ لأنه لا يوم بعده.', 'point');
-  await ask('i6_horizon', 'The Last Day begins with…', 'يبدأ اليوم الآخر بـ:', ['النفخ في الصور', 'طلوع الشمس', 'نزول المطر'], 'Then the resurrection.', 'ثم البعث.', 'برافو!');
-  await ask('i6_lunch_family', 'The first thing a servant is asked about on the Day of Judgement:', 'أول ما يحاسب عليه العبد يوم القيامة:', ['الصلاة', 'الصيام', 'الزكاة'], 'Five times a day.', 'خمس مرات في اليوم.', 'صح! (أخرجه أبو داود)');
+  await ask('i5a_night_mosque', 'Mission 1: belief in the Last Day is one of the pillars of…', 'المهمة ١: الإيمان باليوم الآخر من أركان:', ['الإيمان', 'الإسلام', 'الإحسان'], 'Six pillars.', 'أركانه ستة.', 'صح! وسُمّي بالآخر؛ لأنه لا يوم بعده.', 'point');
+  await ask('i5c_night_sky', 'The Last Day begins with…', 'يبدأ اليوم الآخر بـ:', ['النفخ في الصور', 'طلوع الشمس', 'نزول المطر'], 'Then the resurrection.', 'ثم البعث.', 'برافو!');
+  await ask('i4b_dark_night', 'The first thing a servant is asked about on the Day of Judgement:', 'أول ما يحاسب عليه العبد يوم القيامة:', ['الصلاة', 'الصيام', 'الزكاة'], 'Five times a day.', 'خمس مرات في اليوم.', 'صح! (أخرجه أبو داود)');
 
   /* Mission 2 · Surat Al-Ma'arij */
   await ask('i6_starry_hills', 'Mission 2: «al-Ma\'arij» means…', 'المهمة ٢: معنى ﴿الْمَعَارِجِ﴾:', ['الدرجات التي تصعد بها الملائكة', 'الجبال الشاهقة', 'الطرق المستقيمة'], 'Ascending.', 'من العروج: الصعود.', 'صح! والسورة مكية، وآياتها ٤٤.', 'point');
   await ask('i5b_boy_quran', '«Indeed man was created…»', 'أكمل: ﴿إِنَّ الْإِنسَانَ خُلِقَ ___﴾', ['هَلُوعًا', 'ضَعِيفًا', 'عَجُولًا'], 'Verse 19.', 'الآية ١٩.', 'برافو! ﴿إِذَا مَسَّهُ الشَّرُّ جَزُوعًا﴾');
-  await ask('i6_horizon', 'The reward in the Hereafter is according to…', 'الجزاء في الآخرة يكون بحسب:', ['الأعمال التي قام بها الإنسان', 'المال والثروة', 'النسب والعائلة'], 'Deeds.', 'المحسن يُكرَّم.', 'صح!');
+  await ask('i5a_mushaf_open', 'The reward in the Hereafter is according to…', 'الجزاء في الآخرة يكون بحسب:', ['الأعمال التي قام بها الإنسان', 'المال والثروة', 'النسب والعائلة'], 'Deeds.', 'المحسن يُكرَّم.', 'صح!');
 
   /* Mission 3 · isti'adha and basmala */
   await ask('i5_mushaf', 'Mission 3: reading from the middle of a surah, the isti\'adha is…', 'المهمة ٣: حكم قول الاستعاذة عند القراءة من منتصف السورة:', ['يُستحب قولها', 'يُستحب تركها', 'لا بد من تركها'], 'At the start of reciting.', 'في بداية التلاوة.', 'صح! أعوذ بالله من الشيطان الرجيم.', 'point');
@@ -91,7 +91,7 @@ async function stage2() {
 
   /* Mission 7 · kindness to animals */
   await ask('i6_well', 'Mission 7: what did the man who gave water to the thirsty dog get?', 'المهمة ٧: ماذا كان جزاء الرجل الذي سقى الكلب العطشان؟', ['شكر الله له فغفر له', 'لا شيء', 'عوقب'], 'Forgiveness.', 'في كل كبد رطبة أجر.', 'صح!', 'point');
-  await ask('i6_kittens', 'Why did the woman enter the Fire because of the cat?', 'لماذا دخلت المرأة النار بسبب القطة؟', ['حبستها حتى ماتت دون طعام', 'أطعمتها', 'كانت تحبها'], 'She locked it up.', 'سجنتها.', 'برافو! (متفق عليه)');
+  await ask('i4c_parchment', 'Why did the woman enter the Fire because of the cat?', 'لماذا دخلت المرأة النار بسبب القطة؟', ['حبستها حتى ماتت دون طعام', 'أطعمتها', 'كانت تحبها'], 'She locked it up.', 'سجنتها.', 'برافو! (متفق عليه)');
   await ask('i6_birds', 'Animals and birds are «communities…»', 'أكمل: ﴿وَمَا مِن دَابَّةٍ فِي الْأَرْضِ وَلَا طَائِرٍ يَطِيرُ بِجَنَاحَيْهِ إِلَّا ___ أَمْثَالُكُمْ﴾', ['أُمَمٌ', 'جُنُودٌ', 'أَشْيَاءُ'], 'Like us.', 'أمم منظمة.', 'صح! (الأنعام: ٣٨)');
 }
 /* Speed Round: kindness or cruelty? */

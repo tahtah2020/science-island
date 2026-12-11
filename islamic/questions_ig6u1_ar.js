@@ -374,8 +374,9 @@ window.IDEAS = [
 
 /* صور مولّدة (Cloudflare Workers AI، job ig6u1 على فرع images). لا صورة حيث تكشف الإجابة. لا صورة للنبي ولا لصحابي ولا الملائكة ولا مشاهد قتال. */
 const SCENE = {
-  market: ['ميزان بائع في سوق خضار', 'i6_scale'],
-  family: ['أسرة تتناول الغداء معًا', 'i6_lunch_family'],
+  mosque: ['مسجد في الليل ومئذنته مضيئة', 'i5a_night_mosque'],
+  night: ['سماء ليلية فيها هلال فوق الصحراء', 'i4b_dark_night'],
+  rows: ['أولاد يجلسون في صفوف في المسجد يستمعون', 'i3_rows_listen'],
   sunrise: ['أفق واسع عند الفجر وضوء قوي', 'i6_horizon'],
   helping: ['ولد يساعد جاره في حمل الأكياس', 'i4_boy_helps'],
   stars: ['سماء ليلية مليئة بالنجوم فوق جبال', 'i6_starry_hills'],
@@ -397,7 +398,7 @@ const SCENE = {
   donkey: ['حمار يحمل حملًا خفيفًا في الريف', 'i6_donkey']
 };
 const ADD = {
-  A1: { 1: 'market', 5: 'family' }, A2: { 3: 'sunrise' }, A4: { 3: 'helping', 5: 'family' },
+  A1: { 1: 'mosque', 5: 'night' }, A2: { 3: 'sunrise' }, A4: { 3: 'helping', 5: 'rows' },
   B1: { 1: 'stars', 5: 'stars' }, B7: { 2: 'quran', 6: 'stars' },
   C1: { 3: 'quran', 6: 'mushaf' }, C2: { 1: 'mushaf', 4: 'quran' }, C3: { 1: 'quran' },
   D1: { 1: 'kaaba', 2: 'kaaba' }, D2: { 1: 'arafat', 4: 'kaaba' }, D3: { 1: 'kaaba' }, D4: { 3: 'ihram' },
