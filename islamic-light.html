@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t151709">
+<link rel="stylesheet" href="game_kit.css?v=20261211t155617">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Path of Light.</noscript>
-<script src="firebase-config.js?v=20261211t151709"></script>
-<script src="chapters.js?v=20261211t151709"></script>
-<script src="common.js?v=20261211t151709"></script>
-<script src="game_kit.js?v=20261211t151709"></script>
+<script src="firebase-config.js?v=20261211t155617"></script>
+<script src="chapters.js?v=20261211t155617"></script>
+<script src="common.js?v=20261211t155617"></script>
+<script src="game_kit.js?v=20261211t155617"></script>
 <script>
 (() => {
 'use strict';
@@ -76,7 +76,7 @@ async function stage2() {
   await ask('i5b_boy_quran', 'The khayshum is…', 'الخيشوم هو:', ['التجويف الأنفي، ويخرج منه صوت الغنة', 'وسط اللسان', 'أقصى الحلق'], 'The nose.', 'الغنة في النون والميم.', 'صح!');
 
   /* Mission 4 · fasting */
-  await ask('i5b_sunrise', 'Mission 4: fasting is refraining from what breaks the fast from dawn until…', 'المهمة ٤: الصوم هو الامتناع عن المفطرات من طلوع الفجر إلى:', ['غروب الشمس', 'الظهر', 'منتصف الليل'], 'Maghrib.', 'وقت المغرب.', 'صح!', 'point');
+  await ask('i5b_fajr', 'Mission 4: fasting is refraining from what breaks the fast from dawn until…', 'المهمة ٤: الصوم هو الامتناع عن المفطرات من طلوع الفجر إلى:', ['غروب الشمس', 'الظهر', 'منتصف الليل'], 'Maghrib.', 'وقت المغرب.', 'صح!', 'point');
   await ask('i5b_crescent', 'Fasting was made a duty so that we…', 'فرض الله الصيام علينا لـ:', ['تحقيق التقوى', 'عقاب المخطئين', 'توفير الطعام'], '«…that you may be mindful».', 'لعلكم تتقون.', 'برافو! (البقرة: ١٨٣)');
   await ask('i5_iftar', '«The fasting person has two joys: one when he breaks his fast and one when…»', '«لِلصَّائِمِ فَرْحَتَانِ: فَرْحَةٌ عِنْدَ فِطْرِهِ، وَفَرْحَةٌ عِنْدَ ___»', ['لِقَاءِ رَبِّهِ', 'أَكْلِهِ', 'نَوْمِهِ'], 'The greatest joy.', 'الفرحة العظمى.', 'صح! (رواه مسلم)');
 
@@ -91,7 +91,7 @@ async function stage2() {
   await ask('i5_parchment', 'Zayd collected the Quran in the time of the caliph…', 'جمع زيد بن ثابت القرآن في عهد الخليفة:', ['أبي بكر الصديق', 'عمر بن الخطاب', 'علي بن أبي طالب'], 'The first caliph.', 'الخليفة الأول.', 'صح! بعد معركة اليمامة.');
 
   /* Mission 7 · seeking knowledge */
-  await ask('i5b_sunrise', 'Mission 7: the first command revealed in the Quran was…', 'المهمة ٧: أول أمر إلهي نزل في القرآن الكريم:', ['اقرأ', 'توضأ', 'اعبد'], 'Surat Al-Alaq.', 'سورة العلق.', 'صح! ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾', 'point');
+  await ask('i5b_hira', 'Mission 7: the first command revealed in the Quran was…', 'المهمة ٧: أول أمر إلهي نزل في القرآن الكريم:', ['اقرأ', 'توضأ', 'اعبد'], 'Surat Al-Alaq.', 'سورة العلق.', 'صح! ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾', 'point');
   await ask('i5b_graduate', '«Allah raises those who believe and those given knowledge in…»', 'أكمل: ﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ ___﴾', ['دَرَجَاتٍ', 'أَمْوَالًا', 'قُصُورًا'], 'Ranks.', 'منازل عالية.', 'برافو! (المجادلة: ١١)');
   await ask('i5b_classroom', '«The scholars are the … of the prophets.»', '«إِنَّ الْعُلَمَاءَ هُمْ ___ الْأَنْبِيَاءِ»', ['وَرَثَةُ', 'أَبْنَاءُ', 'أَصْحَابُ'], 'They inherit knowledge.', 'ورّثوا العلم.', 'صح! (رواه ابن ماجه)');
 }

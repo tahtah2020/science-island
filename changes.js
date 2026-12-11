@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'تصحيح أسئلة وصور التربية الإسلامية للصف الخامس',
+    items: [
+      { text: 'تصحيح صياغة ٩ أسئلة (المدثر، الإظهار الحلقي، خيبر، مخارج الحروف، حروف المد، الاختيار المتعدد، الصوم)' },
+      { text: '٤ صور جديدة في درب التواضع: السحور، الضحك على صديق يقع، تخطي الطابور، رفض الجلوس مع زميل فقير' },
+      { text: 'صورتان جديدتان في درب النور (الفجر، جبل وغار) وصورة المصحف لسؤال سلسبيلا', links: [{ label: 'درب التواضع', href: 'islamic-humility.html', ch: 'ig5u3' }] }
+    ] },
   { date: '2026-12-11', title: 'صفحات جوجل للتربية الإسلامية وعلوم سادسة',
     items: [
       { text: 'صفحات دروس التربية الإسلامية للصفوف الرابع والخامس والسادس (٩ وحدات)' },

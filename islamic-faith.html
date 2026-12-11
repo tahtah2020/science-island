@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t151709">
+<link rel="stylesheet" href="game_kit.css?v=20261211t155617">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Path of Faith.</noscript>
-<script src="firebase-config.js?v=20261211t151709"></script>
-<script src="chapters.js?v=20261211t151709"></script>
-<script src="common.js?v=20261211t151709"></script>
-<script src="game_kit.js?v=20261211t151709"></script>
+<script src="firebase-config.js?v=20261211t155617"></script>
+<script src="chapters.js?v=20261211t155617"></script>
+<script src="common.js?v=20261211t155617"></script>
+<script src="game_kit.js?v=20261211t155617"></script>
 <script>
 (() => {
 'use strict';
@@ -73,7 +73,7 @@ async function stage2() {
   /* Mission 2 · Surat Al-Insan */
   await ask('i5a_garden', 'Mission 2: Surat Al-Insan is…', 'المهمة ٢: سورة الإنسان سورة:', ['مدنية', 'مكية'], 'Revealed after the Hijra.', 'نزلت بعد الهجرة.', 'صح! وآياتها ٣١ آية.', 'point');
   await ask('i5a_feeding', 'The righteous feed the poor «for the sake of Allah; we want from you no…»', 'الأبرار يقولون: ﴿إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ اللَّهِ لَا نُرِيدُ مِنكُمْ جَزَاءً وَلَا ___﴾', ['شُكُورًا', 'مَالًا', 'طَعَامًا'], 'Thanks.', 'لا يريدون الشكر.', 'برافو! هذا هو الإخلاص.');
-  await ask('i5a_green_silk', 'What does «Salsabila» mean?', 'معنى ﴿سَلْسَبِيلًا﴾:', ['عين ماء في الجنة ماؤها طيب', 'نبات طيب الرائحة', 'الأسرّة المزينة'], 'Water.', 'عين ماء.', 'صح!');
+  await ask('i5a_mushaf_open', 'What does «Salsabila» mean?', 'معنى ﴿سَلْسَبِيلًا﴾:', ['عين ماء في الجنة ماؤها طيب', 'نبات طيب الرائحة', 'الأسرّة المزينة'], 'Water.', 'عين ماء.', 'صح!');
 
   /* Mission 3 · the silent nun and tanween */
   await ask('i5a_boy_recite', 'Mission 3: the rule in «samee\'un baseer» is…', 'المهمة ٣: حكم التنوين في ﴿سَمِيعٌ بَصِيرٌ﴾:', ['الإقلاب', 'الإظهار الحلقي', 'الإخفاء'], 'The letter after it is ba.', 'بعد التنوين حرف الباء.', 'صح! نقلبه ميمًا مخفاة مع الغنة.', 'point');
