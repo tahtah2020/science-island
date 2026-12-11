@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i6b_family_weekend",
+   "prompt": "A GROWN-UP father about forty with a short beard and his son about eleven sit together on a living-room sofa on a weekend evening talking warmly. Only these two people, no women, no girls. NO animals at all. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9990,
+   "ref": null
+  },
+  {
+   "file": "i6b_sheikh_kids",
+   "prompt": "An old GROWN-UP sheikh with a white beard, in a long dark Azhari robe and an ALL-WHITE Azhari turban (white cap wrapped in white cloth, no red), sits on a carpet holding an open Quran and teaching two boys about eleven sitting in front of him. Only boys, no girls. NO animals at all. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 9991,
+   "ref": null
+  }
+ ]
+}
