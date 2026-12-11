@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t163748">
+<link rel="stylesheet" href="game_kit.css?v=20261211t192056">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Atom Lab.</noscript>
-<script src="firebase-config.js?v=20261211t163748"></script>
-<script src="chapters.js?v=20261211t163748"></script>
-<script src="common.js?v=20261211t163748"></script>
-<script src="science/p1_art.js?v=20261211t163748"></script>
-<script src="game_kit.js?v=20261211t163748"></script>
+<script src="firebase-config.js?v=20261211t192056"></script>
+<script src="chapters.js?v=20261211t192056"></script>
+<script src="common.js?v=20261211t192056"></script>
+<script src="science/p1_art.js?v=20261211t192056"></script>
+<script src="game_kit.js?v=20261211t192056"></script>
 <script>
 (() => {
 'use strict';
@@ -33,7 +33,7 @@
    Symbols, formulas and electron configurations stay left to right (ltr) inside Arabic sentences. */
 const A = window.P1ART, at = A.at, f1 = A.f1, T = SI.T, G = SI.G;
 const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
-const ltr = s => '⁦' + s + '⁩';
+const ltr = s => '⁦' + String(s).replace(/ /g, '\u00a0') + '⁩';   // no-break spaces: a line break inside an isolate reversed «(2n², n = 1)» on phones
 const L = (x, y, s, o) => A.ltrText(x, y, s, o);
 const W = (x, y, s, o) => A.label(x, y, s, o);
 const rr = (x, y, w, h, rx = 10) => `<rect class="ring" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}"/>`;
@@ -129,9 +129,11 @@ function ionicScene() {
   s += at(NAX, BY, 1, sc.ions ? atomG([2, 8], ONA, { rings: 2 }) : atomG([2, 8, 1], ONA, { omit: k > 0 ? [[2, 0]] : null }));
   s += at(CLX, BY, 1, atomG([2, 8, 8], OCL, { omit: sc.ions ? null : [[2, 0]], seat: sc.ions || k > 0 ? null : [2, 0] }));
   if (k > 0 && !sc.ions) s += at(x1 + (x2 - x1) * k, y1 + (y2 - y1) * k - Math.sin(k * Math.PI) * 34, 1, A.electron(5.5));
-  const nm = sc.ions ? ['Na⁺  (2,8)', 'Cl⁻  (2,8,8)'] : ['Na  (2,8,1)', 'Cl  (2,8,7)'];
+  const c = sc.chg || 0;   // charges are shown only after the child has answered them (0 none, 1 Na⁺, 2 both)
+  const nm = sc.ions ? [(c > 0 ? 'Na⁺' : 'Na') + '  (2,8)', (c > 1 ? 'Cl⁻' : 'Cl') + '  (2,8,8)'] : ['Na  (2,8,1)', 'Cl  (2,8,7)'];
   s += L(NAX, 252, nm[0], { fs: 15 }) + L(CLX, 252, nm[1], { fs: 15 });
-  if (sc.ions) {
+  if (sc.ions && c === 1) s += `<circle cx="${NAX + 46}" cy="${BY - 50}" r="15" fill="#ef6b57"/>${L(NAX + 46, BY - 44, '+', { fs: 20, fill: '#fff' })}`;
+  if (sc.ions && c > 1) {
     s += `<circle cx="${NAX + 46}" cy="${BY - 50}" r="15" fill="#ef6b57"/>${L(NAX + 46, BY - 44, '+', { fs: 20, fill: '#fff' })}<circle cx="${CLX + 76}" cy="${BY - 78}" r="15" fill="#3f93db"/>${L(CLX + 76, BY - 72, '−', { fs: 22, fill: '#fff' })}
       <path d="M176 ${BY + 4}l14 -8v16z M246 ${BY + 4}l-14 -8v16z" fill="#c4483a"/><path d="M188 ${BY + 4}H232" stroke="#c4483a" stroke-width="3" stroke-dasharray="4 4"/>
       ${L(210, 24, '[Na]⁺ [Cl]⁻', { fs: 17 })}`;
@@ -312,24 +314,24 @@ async function mission1() {
 }
 async function mission2() {
   await g.banner(T('Mission 2', 'المهمة ٢'), T('How do atoms bond?', 'إزاي الذرات بترتبط؟'));
-  Object.assign(sc, { mode: 'ionic', move: 0, ions: false }); g.paint();
+  Object.assign(sc, { mode: 'ionic', move: 0, ions: false, chg: 0 }); g.paint();
   g.say(T(`Sodium ${ltr('(2,8,1)')} meets chlorine ${ltr('(2,8,7)')}. The nearest noble gas to sodium is neon ${ltr('(2,8)')}. What does the sodium atom do to reach it?`,
     `الصوديوم ${ltr('(2,8,1)')} قابل الكلور ${ltr('(2,8,7)')}. أقرب غاز نبيل للصوديوم هو النيون ${ltr('(2,8)')}. ذرة الصوديوم تعمل إيه علشان توصل لتوزيعه؟`), 'think');
   await g.choice({
     options: [T('It loses 1 electron', 'تفقد إلكترونًا واحدًا'), T('It gains 7 electrons', 'تكتسب 7 إلكترونات'), T('It gains 1 electron', 'تكتسب إلكترونًا واحدًا')], correct: T('It loses 1 electron', 'تفقد إلكترونًا واحدًا'),
     hint: T('Losing one electron is easier than gaining seven.', 'إنها تفقد إلكترون واحد أسهل بكتير من إنها تكسب 7.'),
     ok: T(`Sodium ${kw('loses')} its electron, and chlorine ${kw('gains')} it. Now both have the stable configuration of the nearest noble gas.`, `تفقد ذرة الصوديوم إلكترونها و${kw('تكتسبه')} ذرة الكلور، فتصل كل منهما إلى التوزيع الإلكتروني المستقر لأقرب غاز نبيل.`),
-    reveal: () => g.tween(1400, k => { sc.move = k; }).then(() => { sc.ions = true; g.paint(); }) });
+    reveal: () => g.tween(1400, k => { sc.move = k; }).then(() => { sc.ions = true; sc.chg = 0; g.paint(); }) });
   g.say(T('Now sodium has 11 protons and only 10 electrons. What is its charge?', 'دلوقتي الصوديوم فيه 11 بروتونًا و10 إلكترونات بس. شحنته كام؟'), 'think');
   await g.choice({
     options: [ltr('+1'), ltr('−1'), ltr('0')], correct: ltr('+1'),
     hint: T('There is one more proton than electrons.', 'البروتونات زيادة واحد عن الإلكترونات.'),
-    ok: T(`${kw('+1')}: an atom that loses electrons becomes a ${kw('positive ion')} (cation): ${ltr('Na⁺')}.`, `${kw(ltr('+1'))}: الذرة التي تفقد إلكترونات تتحول إلى ${kw('أيون موجب')} (كاتيون): ${ltr('Na⁺')}.`) });
+    ok: T(`${kw('+1')}: an atom that loses electrons becomes a ${kw('positive ion')} (cation): ${ltr('Na⁺')}.`, `${kw(ltr('+1'))}: الذرة التي تفقد إلكترونات تتحول إلى ${kw('أيون موجب')} (كاتيون): ${ltr('Na⁺')}.`), reveal: () => { sc.chg = 1; g.paint(); } });
   g.say(T('Chlorine now has 17 protons and 18 electrons. What did it become?', 'الكلور دلوقتي فيه 17 بروتونًا و18 إلكترونًا. بقى إيه؟'), 'think');
   await g.choice({
     options: [T('A negative ion (anion)', 'أيون سالب (أنيون)'), T('A positive ion (cation)', 'أيون موجب (كاتيون)'), T('A neutral atom', 'ذرة متعادلة')], correct: T('A negative ion (anion)', 'أيون سالب (أنيون)'),
     hint: T('It has one more electron than protons.', 'الإلكترونات زيادة واحد عن البروتونات.'),
-    ok: T(`An atom that gains electrons becomes a ${kw('negative ion')} (anion): ${ltr('Cl⁻')}.`, `الذرة التي تكتسب إلكترونات تتحول إلى ${kw('أيون سالب')} (أنيون): ${ltr('Cl⁻')}.`) });
+    ok: T(`An atom that gains electrons becomes a ${kw('negative ion')} (anion): ${ltr('Cl⁻')}.`, `الذرة التي تكتسب إلكترونات تتحول إلى ${kw('أيون سالب')} (أنيون): ${ltr('Cl⁻')}.`), reveal: () => { sc.chg = 2; g.paint(); } });
   g.say(T('The positive ion and the negative ion attract each other. What is this bond called?', 'الأيون الموجب والأيون السالب بيتجاذبوا. الترابط ده اسمه إيه؟'), 'think');
   await g.choice({
     options: [T('Ionic bonding', 'الترابط الأيوني'), T('Covalent bonding', 'الترابط التساهمي'), T('A double bond', 'رابطة ثنائية')], correct: T('Ionic bonding', 'الترابط الأيوني'),

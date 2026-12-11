@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'مراجعة علوم أولى إعدادي – الوحدة الأولى «المادة»',
+    items: [
+      { text: 'تلميح في كل سؤال من أسئلة الوحدة (٢٠٠ سؤال في كل مسار)' },
+      { text: '١٥ سؤالًا جديدًا من أسئلة تقييم الكتاب' },
+      { text: 'معمل الذرة: علامات شحنة الأيونات تظهر بعد الإجابة، وتصحيح عرض «(2n², n = 1)» على الموبايل', links: [{ label: 'معمل الذرة', href: 'atomlab.html', ch: 'p1u1' }] }
+    ] },
   { date: '2026-12-11', title: 'جولة السرعة + صور درب الإخاء',
     items: [
       { text: 'جولة السرعة: صورة السؤال تفضل ظاهرة وقت الإجابة بدل تكرار صورة المرحلة' },
