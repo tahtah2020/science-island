@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Piety · Piety and Good Deeds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t110021">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Piety.</noscript>
+<script src="firebase-config.js?v=20261211t110021"></script>
+<script src="chapters.js?v=20261211t110021"></script>
+<script src="common.js?v=20261211t110021"></script>
+<script src="game_kit.js?v=20261211t110021"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Piety «درب التقوى» · the game of «التقوى والعمل الصالح» (Islamic Education g6, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-Qalam: a picture (pen, orchard, burnt orchard, sea, Quran); the child completes the verse (lesson 2)
+   Stage 2 (Missions): 1 reckoning · 2 Al-Qalam · 3 manners of Hajj · 4 Tabuk · 5 Imam Malik · 6 piety
+   Stage 3 (Speed Round): a trait of the pious? (lesson 6; pictures shared with earlier games)
+   Pictures islamic/assets/i6c_*.webp and earlier ones (11 Dec 2026), chosen so they never show the answer.
+   Never drawn: the Prophet ﷺ, any companion, Imam Malik, any battle. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i6c_pen' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#c9dcf0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e2ecf8" stroke="#b3c8e2" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e8f3e6"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig6u3', logo: '🌿', title: ['Path of Piety', 'درب التقوى'], sub: ['Unit 3 · Piety and Good Deeds', 'الوحدة 3 · التقوى والعمل الصالح'],
+  bg: 'islamic/assets/bg_ig6u3.svg', bgc: '#e8f3e6', label: ['Path of Piety', 'درب التقوى'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+const RA = '(رضي الله عنه)';
+
+/* Warm Up: Surat Al-Qalam */
+const WARM = [['i6c_pen', 'ن ۚ وَالْقَلَمِ وَمَا ___', 'يَسْطُرُونَ', ['يَكْتُمُونَ', 'يَعْلَمُونَ']],
+  ['i5b_boy_quran', 'وَإِنَّكَ لَعَلَىٰ خُلُقٍ ___', 'عَظِيمٍ', ['قَلِيلٍ', 'صَغِيرٍ']],
+  ['i6c_orchard', 'إِنَّا بَلَوْنَاهُمْ كَمَا بَلَوْنَا أَصْحَابَ ___', 'الْجَنَّةِ', ['الْكَهْفِ', 'الْفِيلِ']],
+  ['i6c_burnt_orchard', 'فَأَصْبَحَتْ ___', 'كَالصَّرِيمِ', ['كَالْعِهْنِ', 'كَالْجِبَالِ']],
+  ['i6b_two_seas', 'وَلَا تَكُن كَصَاحِبِ ___ إِذْ نَادَىٰ وَهُوَ مَكْظُومٌ', 'الْحُوتِ', ['الْجَنَّةِ', 'الْكَهْفِ']],
+  ['i5_mushaf', 'وَمَا هُوَ إِلَّا ذِكْرٌ ___', 'لِّلْعَالَمِينَ', ['لِلْأَغْنِيَاءِ', 'لِلْمُلُوكِ']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-Qalam: ﴿${verse}﴾`, P(`أهلًا بك في درب التقوى! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة القلم: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب التقوى! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة القلم: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from its start.', P('ردّد السورة من أولها.', 'ردّدي السورة من أولها.')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · reckoning */
+  await ask('i6_horizon', 'Mission 1: whoever is given his book in his right hand…', 'المهمة ١: من أوتي كتابه بيمينه:', ['يحاسب حسابًا يسيرًا ويعود إلى أهله مسرورًا', 'يحاسب حسابًا شديدًا', 'لا يحاسب أبدًا'], 'The winners.', 'الانشقاق ٧–٩.', 'صح!', 'point');
+  await ask('i6_scale', 'Even the weight of a mustard seed…', 'أكمل: ﴿وَنَضَعُ الْمَوَازِينَ ___ لِيَوْمِ الْقِيَامَةِ﴾', ['الْقِسْطَ', 'الْكَبِيرَةَ', 'الثَّقِيلَةَ'], 'Justice.', 'العدل.', 'برافو! فلا تظلم نفس شيئًا.');
+  await ask('i6c_scrolls', 'A servant will be asked about his life…', 'يُسأل العبد يوم القيامة عن عمره:', ['فيما أفناه', 'كم كان طوله', 'أين ولد'], 'How he spent it.', 'رواه الترمذي.', 'صح!');
+
+  /* Mission 2 · Al-Qalam */
+  await ask('i6c_pen', 'Mission 2: Surat Al-Qalam is…', 'المهمة ٢: سورة القلم:', ['مكية، وآياتها ٥٢', 'مدنية، وآياتها ٥٢', 'مكية، وآياتها ٢٩'], 'Before the Hijra.', 'نزلت قبل الهجرة.', 'صح! وسميت بالقلم لأن الله أقسم به.', 'point');
+  await ask('i6c_orchard', 'The owners of the orchard wanted to deprive…', 'أراد أصحاب الجنة أن يحرموا من ثمار بستانهم:', ['الفقراء', 'أبناءهم', 'أنفسهم'], 'The poor.', 'لا يدخلنها اليوم عليكم مسكين.', 'صح! فاحترق البستان.');
+  await ask('i6c_burnt_orchard', 'What does their story teach us?', 'ماذا نتعلم من قصة أصحاب الجنة؟', ['أهمية الصدقة وعدم البخل', 'أن البخل يزيد الرزق', 'أن نقطع الثمار ليلًا'], 'Charity.', 'البخل سبب للحرمان.', 'برافو!');
+
+  /* Mission 3 · manners of Hajj */
+  await ask('i6_kaaba', 'Mission 3: one of the most important manners of Hajj:', 'المهمة ٣: من أهم آداب الحج:', ['التواضع', 'الجدال', 'الغضب'], 'All are equal.', 'الجميع أمام الله سواسية.', 'صح!', 'point');
+  await ask('i6_ihram', '«…no arguing during Hajj»', 'أكمل: ﴿فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا ___ فِي الْحَجِّ﴾', ['جِدَالَ', 'صَلَاةَ', 'طَوَافَ'], 'Quarrelling.', 'البقرة: ١٩٧.', 'برافو!');
+  await ask('i6c_clean', 'Keeping the place clean during Hajj shows…', 'الحرص على النظافة في أثناء الحج يعكس:', ['أخلاق المسلم', 'ثروة الحاج', 'قوة الحاج'], 'Good manners.', 'من آداب الحج.', 'صح!');
+
+  /* Mission 4 · Tabuk (no people drawn) */
+  await ask('i6c_supplies', 'Mission 4: Tabuk was called «the expedition of hardship» because of…', 'المهمة ٤: سميت تبوك «غزوة العسرة» بسبب:', ['الحر الشديد وقلة المؤن', 'كثرة عدد الجيش', 'قربها من المدينة'], 'Heat and little food.', 'العسرة: الشدة.', 'صح! في السنة التاسعة للهجرة.', 'point');
+  await ask('i6_coin_chest', 'Who spent a great deal of money equipping the army?', 'الصحابي الذي أنفق أموالًا كثيرة في تجهيز جيش العسرة:', ['عثمان بن عفان ' + RA, 'سعد بن أبي وقاص ' + RA, 'عبد الله بن مسعود ' + RA], 'Uthman.', 'ذو النورين.', 'برافو! وأبو بكر قدّم كل ماله.');
+  await ask('i6c_hot_desert', 'When the Prophet reached Tabuk, the Romans…', 'عندما وصل النبي ' + PBUH + ' إلى تبوك وجد الروم:', ['تراجعوا ولم يواجهوه', 'مستعدين للحرب', 'أرسلوا وفدًا للصلح'], 'They were afraid.', 'خافوا من المواجهة.', 'صح! وعاد المسلمون دون قتال.');
+
+  /* Mission 5 · Imam Malik (no person drawn) */
+  await ask('i6c_madinah', 'Mission 5: Imam Malik was born in…', 'المهمة ٥: وُلد الإمام مالك في:', ['المدينة المنورة', 'الكوفة', 'بغداد'], 'The Prophet\'s city.', 'سنة ٩٣ هـ.', 'صح! ودرّس في المسجد النبوي.', 'point');
+  await ask('i6b_old_books', 'His most famous book:', 'أشهر مؤلفات الإمام مالك:', ['الموطأ', 'صحيح البخاري', 'الرسالة'], 'Al-Muwatta.', 'جمع فيه الأحاديث وأقوال الصحابة.', 'برافو!');
+  await ask('i6b_study_circle', 'If he was not sure, he would say…', 'إذا لم يكن الإمام مالك على يقين كان يقول:', ['«لا أدري»', '«أنا أعلم»', 'يجيب بأي شيء'], 'Honesty.', 'الأمانة العلمية.', 'صح! ومن تلاميذه الإمام الشافعي.');
+
+  /* Mission 6 · piety */
+  await ask('i6c_boy_dua', 'Mission 6: «The most honoured of you with Allah is…»', 'المهمة ٦: أكمل: ﴿إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ ___﴾', ['أَتْقَاكُمْ', 'أَغْنَاكُمْ', 'أَقْوَاكُمْ'], 'Piety.', 'الحجرات: ١٣.', 'صح!', 'point');
+  await ask('i6c_boy_wudu', '«Fear Allah wherever you are…»', 'أكمل: «اتَّقِ اللَّهَ ___ كُنْتَ»', ['حَيْثُمَا', 'إِذَا', 'مَتَى'], 'Everywhere.', 'رواه الترمذي.', 'برافو!');
+  await ask('i4_boy_helps', 'A trait of the pious:', 'من صفات المتقين:', ['الصدق والأمانة ومساعدة المحتاجين', 'الكذب والغش', 'سوء الظن بالناس'], 'Good traits.', 'صفات المتقين.', 'صح!');
+}
+/* Speed Round: a trait of the pious? */
+const AD = [['أحمل أغراض جاري المسن', 'y', 'i5a_s_carry'], ['أتصدق على المحتاج', 'y', 'i4c_s_donate'], ['أعترف بخطئي وأعتذر', 'y', 'i5c_s_sorry'], ['أقرض صديقي وأتعاون معه', 'y', 'i4c_s_lend'],
+  ['أضحك على صديقي حين يقع', 'n', 'i5c_s_laugh'], ['أترك القمامة أمام باب جاري', 'n', 'i5a_s_trash'], ['أتجسس على بيوت الناس', 'n', 'i5a_s_peek'], ['أدفع الآخرين وأتخطى الطابور', 'n', 'i5c_s_push']];
+const WHY = { y: T('Yes: that is a trait of the pious.', 'نعم، هذا من صفات المتقين.'), n: T('No: the pious do not do that.', 'لا، ليس هذا من صفات المتقين.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i6c_boy_dua');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Pious ✓', 'من التقوى ✓'), value: 'y', c: 0 }, { label: T('Not that ✗', 'ليس منها ✗'), value: 'n', c: 2 }],
+    ask: T('Is this a trait of the pious?', 'هل هذا من صفات المتقين؟'),
+    intro: T('Speed Round! Is this a trait of the pious?', P('جولة السرعة! هل هذا من صفات المتقين؟ اختر بسرعة!', 'جولة السرعة! هل هذا من صفات المتقين؟ اختاري بسرعة!')),
+    think: T('Would Allah be pleased with it?', 'هل يرضي هذا الله (تعالى)؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Piety: the reckoning, Surat Al-Qalam, the manners of Hajj, Tabuk, Imam Malik and piety.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب التقوى: الحساب والجزاء، وسورة القلم، وآداب الحج، وغزوة تبوك، والإمام مالك، والتقوى.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب التقوى: الحساب والجزاء، وسورة القلم، وآداب الحج، وغزوة تبوك، والإمام مالك، والتقوى.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the reckoning, Surat Al-Qalam, the manners of Hajj, Tabuk, Imam Malik and piety. Next, try the questions of this unit.',
+      P('أصبحت تعرف الحساب والجزاء، وسورة القلم، وآداب الحج، وغزوة تبوك، والإمام مالكًا، والتقوى. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الحساب والجزاء، وسورة القلم، وآداب الحج، وغزوة تبوك، والإمام مالكًا، والتقوى. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -985,6 +985,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig6u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig6u2.svg', quizBg: 'islamic/assets/bg_ig6u2.svg',
     questionsAr: 'islamic/questions_ig6u2_ar.js', art: 'islamic/i6u2_art.js' },
+  { id: 'ig6u3', subject: 'islamic', grade: 'g6', n: 3, title: 'Piety and Good Deeds', titleAr: 'التقوى والعمل الصالح', icon: '🌿', tint: '#e8f3e6', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Belief in the reckoning and reward', 'Surat Al-Qalam', 'Manners of Hajj', 'The expedition of Tabuk', 'Imam Malik ibn Anas', 'Piety'],
+    lessonsAr: ['الإيمان بالحساب والجزاء', 'سورة القلم', 'آداب الحج', 'غزوة تبوك', 'الإمام مالك بن أنس', 'التقوى'],
+    game: { href: 'islamic-piety.html', name: 'Path of Piety', nameAr: 'درب التقوى', icon: '🌿', hint: 'The reckoning, Surat Al-Qalam, the manners of Hajj, Tabuk, Imam Malik and piety!', hintAr: 'الحساب والجزاء، وسورة القلم، وآداب الحج، وغزوة تبوك، والإمام مالك، والتقوى!' },
+    map: { img: 'islamic/assets/map_ig6u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig6u3.svg', quizBg: 'islamic/assets/bg_ig6u3.svg',
+    questionsAr: 'islamic/questions_ig6u3_ar.js', art: 'islamic/i6u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.
