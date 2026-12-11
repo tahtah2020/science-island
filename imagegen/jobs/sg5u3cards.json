@@ -1,0 +1,228 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark navy outlines, soft clean pastel colours, simple shapes, bright friendly look, square picture, the subject centred on a plain soft pastel background. Modern everyday Egypt: no pyramids, no ancient statues, no hieroglyphs, no domes. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object, the sun has no face. No people unless the prompt asks for them, no animals unless asked. Absolutely no text, no letters, no numbers, no writing, no labels, no flags, no logos, no arrows, no symbols anywhere in the picture.",
+ "images": [
+  {
+   "file": "tr_petrol",
+   "prompt": "An oil pump jack (nodding donkey) working in a sandy desert, a few metal oil barrels beside it, clear sky.",
+   "seed": 500,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_gas",
+   "prompt": "A kitchen gas stove burner with a ring of blue flames, a cooking pot beside it on the counter, plain kitchen wall.",
+   "seed": 507,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_mining",
+   "prompt": "An open-pit mine in a desert: stepped terraces cut into the rocky ground, a big yellow dump truck and a yellow excavator on the terraces.",
+   "seed": 514,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_wires",
+   "prompt": "Coils of shiny copper electric wire on a wooden reel, a few loose copper wires with stripped ends, on a workshop table.",
+   "seed": 521,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_redsea",
+   "prompt": "Rugged reddish-brown mountains of Egypt's Eastern Desert standing right beside a calm turquoise sea coast, sandy shore, clear sky.",
+   "seed": 528,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_fertilizer",
+   "prompt": "Three plain sacks of white fertilizer granules standing at the edge of a green crop field, and a garden pesticide sprayer tank beside them. The sacks are blank, no printing.",
+   "seed": 535,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_tartur",
+   "prompt": "A flat-topped desert plateau with pale cliffs in Egypt's Western Desert, a small mine entrance and a short conveyor belt at the foot of the cliff, sand all around.",
+   "seed": 542,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_steel",
+   "prompt": "A stack of grey steel I-beams and steel bars, and next to them three closed paint cans and one open paint can with blue paint and a paint brush. The cans are blank.",
+   "seed": 549,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_bogma",
+   "prompt": "Dark rocky mountains of South Sinai with a small mine tunnel entrance supported by wooden beams, a little mine cart on rails coming out of it.",
+   "seed": 556,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_recycle",
+   "prompt": "A hand dropping an empty metal can into a blue recycling bin full of metal cans and old metal parts, plain background. Only the hand and forearm are shown.",
+   "seed": 563,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_fuel",
+   "prompt": "A fuel station pump with its nozzle and hose, and beside it a small pile of plastic bottles, plastic buckets and plastic toys. Everything plain, no printing.",
+   "seed": 570,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_law",
+   "prompt": "A wooden judge's gavel lying on its round sound block, next to a thick closed book with a dark red cover. Plain wall behind.",
+   "seed": 577,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_lab",
+   "prompt": "A laboratory table with a microscope, a few rock and mineral samples in small dishes, test tubes in a rack and a magnifying glass. No people.",
+   "seed": 584,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_switch",
+   "prompt": "A hand switching OFF a white light switch on a wall, next to it a lamp that is turned off. Only the hand and forearm are shown.",
+   "seed": 591,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_roofsolar",
+   "prompt": "Plain flat-roofed beige Egyptian apartment building with blue solar panels and a solar water heater on its roof, a palm tree beside it, clear sky.",
+   "seed": 598,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_water",
+   "prompt": "A clear glass of fresh water with a few drops splashing, beside a green plant sprouting from soil.",
+   "seed": 605,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_nile",
+   "prompt": "The wide Nile river flowing through green fields with palm trees on both banks, a white felucca sail far away, clear sky.",
+   "seed": 612,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_nasser",
+   "prompt": "A huge calm blue lake surrounded by dry golden desert hills and rocks, no buildings, no trees, clear sky.",
+   "seed": 619,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_rain",
+   "prompt": "Winter rain falling from grey clouds over a green wheat field and a small Egyptian farmhouse with a flat roof, puddles on a dirt path.",
+   "seed": 626,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_reef",
+   "prompt": "A clear turquoise sea with a colourful coral reef under the water and small fish, rocky reddish mountains on the far shore.",
+   "seed": 633,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_bardawil",
+   "prompt": "A long shallow blue lagoon separated from the open sea by a thin strip of white sand, seen from slightly above, a few small fishing boats.",
+   "seed": 640,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_manzala",
+   "prompt": "A wide shallow lake with green reed beds and small wooden fishing boats with nets, flat land far away, calm water.",
+   "seed": 647,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_tap",
+   "prompt": "A kitchen water tap running, filling a clear glass with water, a sink below, plain tiled wall.",
+   "seed": 654,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_dryland",
+   "prompt": "Cracked dry brown farmland with a few wilted plants, an empty dry irrigation ditch, hot hazy sky.",
+   "seed": 661,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_murky",
+   "prompt": "A clear glass held up by a hand, filled with murky brown dirty water with small particles floating in it. Only the hand is shown.",
+   "seed": 668,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_sokhna",
+   "prompt": "A coastline with calm blue sea and tall rocky mountains rising behind the shore, a quiet sandy beach, clear sky, no buildings.",
+   "seed": 675,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_treatment",
+   "prompt": "A modern water treatment plant on green farmland: several big round concrete tanks with clean water, pipes and a pump building, no sea anywhere.",
+   "seed": 682,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_vision",
+   "prompt": "A clean modern Egyptian city: tall modern towers, wide streets with trees, green parks, solar panels on some roofs, clear sky.",
+   "seed": 689,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_newdelta",
+   "prompt": "Green circular farm fields seen from above in the middle of a yellow desert, a straight new irrigation canal running beside them.",
+   "seed": 696,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "tr_capital",
+   "prompt": "A modern skyline with one very tall slim glass tower rising above other modern buildings, wide palm-lined avenues, clear sky.",
+   "seed": 703,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "tr_canal",
+   "prompt": "A wide straight canal of blue water cutting through flat yellow desert, seen from high above, sandy banks, no ships, no boats.",
+   "seed": 710,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
