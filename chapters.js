@@ -32,7 +32,7 @@ window.SUBJECTS = [
   { id: 'arabic', title: 'Arabic', titleAr: 'اللغة العربية', icon: '📖', tint: '#fbe3e3', dir: 'arabic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6'] },
   { id: 'english', title: 'English', titleAr: 'اللغة الإنجليزية', icon: '🔤', tint: '#efe3fb', dir: 'english', lang: { lang: 'en', ar: 'en' } },
   { id: 'discover', title: 'Discover', titleAr: 'اكتشف', icon: '🧭', tint: '#fff3c4', dir: 'discover', grades: ['g1', 'g2', 'g3'] },
-  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5'] },   // 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
+  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6'] },   // 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
 ];
 
 window.CHAPTERS = [
@@ -971,6 +971,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig5u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig5u3.svg', quizBg: 'islamic/assets/bg_ig5u3.svg',
     questionsAr: 'islamic/questions_ig5u3_ar.js', art: 'islamic/i5u3_art.js' },
+  { id: 'ig6u1', subject: 'islamic', grade: 'g6', n: 1, title: 'Mercy and Kindness', titleAr: 'الرحمة والرفق', icon: '🤲', tint: '#eaf4e4', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Belief in the Last Day', 'Surat Al-Ma\'arij', 'Isti\'adha and basmala', 'Hajj', 'The expedition of Hunayn', 'Abu Hurayra', 'Kindness to animals'],
+    lessonsAr: ['الإيمان باليوم الآخر', 'سورة المعارج', 'أحكام الاستعاذة والبسملة', 'الحج', 'غزوة حنين', 'الصحابي الجليل أبو هريرة رضي الله عنه', 'الرفق بالحيوان'],
+    game: { href: 'islamic-mercy.html', name: 'Path of Mercy', nameAr: 'درب الرحمة', icon: '🤲', hint: 'The Last Day, Surat Al-Ma\'arij, the isti\'adha and basmala, Hajj, Hunayn, Abu Hurayra and kindness to animals!', hintAr: 'اليوم الآخر، وسورة المعارج، والاستعاذة والبسملة، والحج، وغزوة حنين، وأبو هريرة، والرفق بالحيوان!' },
+    map: { img: 'islamic/assets/map_ig6u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig6u1.svg', quizBg: 'islamic/assets/bg_ig6u1.svg',
+    questionsAr: 'islamic/questions_ig6u1_ar.js', art: 'islamic/i6u1_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

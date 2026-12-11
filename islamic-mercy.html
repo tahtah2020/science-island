@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Mercy · Mercy and Kindness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t074742">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Mercy.</noscript>
+<script src="firebase-config.js?v=20261211t074742"></script>
+<script src="chapters.js?v=20261211t074742"></script>
+<script src="common.js?v=20261211t074742"></script>
+<script src="game_kit.js?v=20261211t074742"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Mercy «درب الرحمة» · the game of «الرحمة والرفق» (Islamic Education g6, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-Ma'arij: a picture (wool, molten metal, sky, a locked chest of coins, a row of worshippers, a charity box); the child completes the verse (lesson 2)
+   Stage 2 (Missions): 1 the Last Day · 2 Surat Al-Ma'arij · 3 isti'adha and basmala · 4 Hajj · 5 Hunayn · 6 Abu Hurayra · 7 kindness to animals
+   Stage 3 (Speed Round): kindness or cruelty to animals? (lesson 7)
+   EVERY question has a generated picture (islamic/assets/i6_*.webp and some i4/i5 pictures, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any companion, the angels, any battle with people (places and things only; ordinary children and animals). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i6_wool' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig6u1', logo: '🤲', title: ['Path of Mercy', 'درب الرحمة'], sub: ['Unit 1 · Mercy and Kindness', 'الوحدة 1 · الرحمة والرفق'],
+  bg: 'islamic/assets/bg_ig6u1.svg', bgc: '#eaf4e4', label: ['Path of Mercy', 'درب الرحمة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: Surat Al-Ma'arij */
+const WARM = [['i6_molten', 'يَوْمَ تَكُونُ السَّمَاءُ ___', 'كَالْمُهْلِ', ['كَالْعِهْنِ', 'كَالْجِبَالِ']],
+  ['i6_wool', 'وَتَكُونُ الْجِبَالُ ___', 'كَالْعِهْنِ', ['كَالْمُهْلِ', 'كَالْمَاءِ']],
+  ['i6_starry_hills', 'مِّنَ اللَّهِ ذِي ___', 'الْمَعَارِجِ', ['الْمَشَارِقِ', 'الْجِبَالِ']],
+  ['i6_coin_chest', 'وَجَمَعَ ___', 'فَأَوْعَىٰ', ['فَأَعْطَىٰ', 'فَأَنفَقَ']],
+  ['i6_prayer_row', 'إِلَّا ___', 'الْمُصَلِّينَ', ['الصَّائِمِينَ', 'الْمُسَافِرِينَ']],
+  ['i6_charity_box', 'وَالَّذِينَ فِي أَمْوَالِهِمْ حَقٌّ مَّعْلُومٌ (٢٤) لِّلسَّائِلِ وَ___', 'الْمَحْرُومِ', ['الْغَنِيِّ', 'الْقَوِيِّ']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-Ma'arij: ﴿${verse}﴾`, P(`أهلًا بك في درب الرحمة! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة المعارج: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الرحمة! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة المعارج: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Recite the surah from its start.', P('ردّد السورة من أولها.', 'ردّدي السورة من أولها.')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · the Last Day */
+  await ask('i6_scale', 'Mission 1: belief in the Last Day is one of the pillars of…', 'المهمة ١: الإيمان باليوم الآخر من أركان:', ['الإيمان', 'الإسلام', 'الإحسان'], 'Six pillars.', 'أركانه ستة.', 'صح! وسُمّي بالآخر؛ لأنه لا يوم بعده.', 'point');
+  await ask('i6_horizon', 'The Last Day begins with…', 'يبدأ اليوم الآخر بـ:', ['النفخ في الصور', 'طلوع الشمس', 'نزول المطر'], 'Then the resurrection.', 'ثم البعث.', 'برافو!');
+  await ask('i6_lunch_family', 'The first thing a servant is asked about on the Day of Judgement:', 'أول ما يحاسب عليه العبد يوم القيامة:', ['الصلاة', 'الصيام', 'الزكاة'], 'Five times a day.', 'خمس مرات في اليوم.', 'صح! (أخرجه أبو داود)');
+
+  /* Mission 2 · Surat Al-Ma'arij */
+  await ask('i6_starry_hills', 'Mission 2: «al-Ma\'arij» means…', 'المهمة ٢: معنى ﴿الْمَعَارِجِ﴾:', ['الدرجات التي تصعد بها الملائكة', 'الجبال الشاهقة', 'الطرق المستقيمة'], 'Ascending.', 'من العروج: الصعود.', 'صح! والسورة مكية، وآياتها ٤٤.', 'point');
+  await ask('i5b_boy_quran', '«Indeed man was created…»', 'أكمل: ﴿إِنَّ الْإِنسَانَ خُلِقَ ___﴾', ['هَلُوعًا', 'ضَعِيفًا', 'عَجُولًا'], 'Verse 19.', 'الآية ١٩.', 'برافو! ﴿إِذَا مَسَّهُ الشَّرُّ جَزُوعًا﴾');
+  await ask('i6_horizon', 'The reward in the Hereafter is according to…', 'الجزاء في الآخرة يكون بحسب:', ['الأعمال التي قام بها الإنسان', 'المال والثروة', 'النسب والعائلة'], 'Deeds.', 'المحسن يُكرَّم.', 'صح!');
+
+  /* Mission 3 · isti'adha and basmala */
+  await ask('i5_mushaf', 'Mission 3: reading from the middle of a surah, the isti\'adha is…', 'المهمة ٣: حكم قول الاستعاذة عند القراءة من منتصف السورة:', ['يُستحب قولها', 'يُستحب تركها', 'لا بد من تركها'], 'At the start of reciting.', 'في بداية التلاوة.', 'صح! أعوذ بالله من الشيطان الرجيم.', 'point');
+  await ask('i5b_boy_quran', 'We do not read the basmala at the start of Surat…', 'لا نقرأ البسملة في أول سورة:', ['التوبة', 'البقرة', 'الفاتحة'], 'After Al-Anfal.', 'بعد الأنفال.', 'برافو!');
+
+  /* Mission 4 · Hajj */
+  await ask('i6_kaaba', 'Mission 4: Hajj is required of the able Muslim…', 'المهمة ٤: يجب الحج على المسلم القادر:', ['مرة واحدة في العمر', 'كل عام', 'مرتين'], 'Once.', 'من استطاع إليه سبيلًا.', 'صح!', 'point');
+  await ask('i6_ihram', 'All pilgrims wear the same clothes; this teaches…', 'يلبس الحجاج ملابس متشابهة؛ وهذا يعلّمنا:', ['المساواة والتواضع', 'التفاخر', 'الإسراف'], 'No difference.', 'لا فرق بين غني وفقير.', 'برافو!');
+  await ask('i6_arafat', '«Whoever performs Hajj and avoids obscenity and sin returns like the day…»', '«مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ، رَجَعَ كَيَوْمِ ___ أُمُّهُ»', ['وَلَدَتْهُ', 'رَأَتْهُ', 'دَعَتْهُ'], 'Pure of sins.', 'نقيًّا من الذنوب.', 'صح! (متفق عليه)');
+
+  /* Mission 5 · Hunayn (no people drawn) */
+  await ask('i6_camp', 'Mission 5: the expedition of Hunayn was in the year…', 'المهمة ٥: وقعت غزوة حنين في السنة:', ['الثامنة للهجرة', 'السادسة للهجرة', 'السابعة للهجرة'], 'After the conquest of Makkah.', 'بعد فتح مكة.', 'صح! ضد هوازن وثقيف.', 'point');
+  await ask('i6_valley', 'Why was the Muslim army shaken at first?', 'لماذا اضطرب جيش المسلمين في أول الغزوة؟', ['اغترارهم بكثرتهم والهجوم المفاجئ', 'قلة عددهم', 'عدم وجود قائد'], '«Your numbers pleased you».', 'إذ أعجبتكم كثرتكم.', 'برافو! ثم ثبت النبي ' + PBUH + ' فعادوا وانتصروا.');
+
+  /* Mission 6 · Abu Hurayra (no person drawn) */
+  await ask('i6_yemen', 'Mission 6: he was called Abu Hurayra because of…', 'المهمة ٦: كُنّي أبو هريرة بهذه الكنية بسبب:', ['حبه للقطط الصغيرة', 'عمله في التجارة', 'اسم أبيه'], 'Hurayra: little cat.', 'الهرة: القطة.', 'صح! واسمه عبد الرحمن بن صخر.', 'point');
+  await ask('i6_suffa', 'Abu Hurayra was one of the people of…', 'كان أبو هريرة من فقراء أهل:', ['الصفة', 'البحرين', 'مكة'], 'At the back of the mosque.', 'مكان مسقوف في مؤخرة المسجد النبوي.', 'برافو!');
+  await ask('i4c_parchment', 'The companion who narrated the most hadith:', 'أكثر الصحابة رواية للحديث:', ['أبو هريرة', 'عمر بن الخطاب', 'علي بن أبي طالب'], '5374 hadith.', '٥٣٧٤ حديثًا.', 'صح! دعا له النبي ' + PBUH + ' فما نسي شيئًا.');
+
+  /* Mission 7 · kindness to animals */
+  await ask('i6_well', 'Mission 7: what did the man who gave water to the thirsty dog get?', 'المهمة ٧: ماذا كان جزاء الرجل الذي سقى الكلب العطشان؟', ['شكر الله له فغفر له', 'لا شيء', 'عوقب'], 'Forgiveness.', 'في كل كبد رطبة أجر.', 'صح!', 'point');
+  await ask('i6_kittens', 'Why did the woman enter the Fire because of the cat?', 'لماذا دخلت المرأة النار بسبب القطة؟', ['حبستها حتى ماتت دون طعام', 'أطعمتها', 'كانت تحبها'], 'She locked it up.', 'سجنتها.', 'برافو! (متفق عليه)');
+  await ask('i6_birds', 'Animals and birds are «communities…»', 'أكمل: ﴿وَمَا مِن دَابَّةٍ فِي الْأَرْضِ وَلَا طَائِرٍ يَطِيرُ بِجَنَاحَيْهِ إِلَّا ___ أَمْثَالُكُمْ﴾', ['أُمَمٌ', 'جُنُودٌ', 'أَشْيَاءُ'], 'Like us.', 'أمم منظمة.', 'صح! (الأنعام: ٣٨)');
+}
+/* Speed Round: kindness or cruelty? */
+const AD = [['أضع ماءً لقطة عطشى', 'y', 'i6_cat_water'], ['أطعم الطيور', 'y', 'i6_s_feed_birds'], ['أعالج جروًا مصابًا', 'y', 'i6_s_vet_puppy'], ['أحمّل الحمار حملًا خفيفًا', 'y', 'i6_donkey'],
+  ['أرمي كلبًا بالحجارة', 'n', 'i6_s_stone'], ['أحمّل الحمار فوق طاقته', 'n', 'i6_s_overload'], ['أشد ذيل القطة', 'n', 'i6_s_tail'], ['أترك العصفور في القفص بلا ماء', 'n', 'i6_s_cage']];
+const WHY = { y: T('Yes: that is kindness.', 'نعم، هذا رفق بالحيوان.'), n: T('No: that is cruelty.', 'لا، هذه قسوة على الحيوان.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i6_cat_water');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Kind ✓', 'رفق ✓'), value: 'y', c: 0 }, { label: T('Cruel ✗', 'قسوة ✗'), value: 'n', c: 2 }],
+    ask: T('Kindness or cruelty?', 'رفق أم قسوة؟'),
+    intro: T('Speed Round! Kindness or cruelty to animals?', P('جولة السرعة! رفق أم قسوة على الحيوان؟ اختر بسرعة!', 'جولة السرعة! رفق أم قسوة على الحيوان؟ اختاري بسرعة!')),
+    think: T('Is he merciful to the animal?', 'هل يرحم الحيوان، أم يؤذيه؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Mercy: the Last Day, Surat Al-Ma'arij, the isti'adha and basmala, Hajj, Hunayn, Abu Hurayra and kindness to animals.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الرحمة: الإيمان باليوم الآخر، وسورة المعارج، والاستعاذة والبسملة، والحج، وغزوة حنين، وأبو هريرة، والرفق بالحيوان.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الرحمة: الإيمان باليوم الآخر، وسورة المعارج، والاستعاذة والبسملة، والحج، وغزوة حنين، وأبو هريرة، والرفق بالحيوان.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the Last Day, Surat Al-Ma’arij, the isti’adha and basmala, Hajj, Hunayn, Abu Hurayra and kindness to animals. Next, try the questions of this unit.',
+      P('أصبحت تعرف الإيمان باليوم الآخر، وسورة المعارج، وأحكام الاستعاذة والبسملة، والحج، وغزوة حنين، وأبا هريرة، والرفق بالحيوان. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الإيمان باليوم الآخر، وسورة المعارج، وأحكام الاستعاذة والبسملة، والحج، وغزوة حنين، وأبا هريرة، والرفق بالحيوان. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
