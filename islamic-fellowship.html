@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261211t162518">
+<link rel="stylesheet" href="game_kit.css?v=20261211t163748">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Path of Fellowship.</noscript>
-<script src="firebase-config.js?v=20261211t162518"></script>
-<script src="chapters.js?v=20261211t162518"></script>
-<script src="common.js?v=20261211t162518"></script>
-<script src="game_kit.js?v=20261211t162518"></script>
+<script src="firebase-config.js?v=20261211t163748"></script>
+<script src="chapters.js?v=20261211t163748"></script>
+<script src="common.js?v=20261211t163748"></script>
+<script src="game_kit.js?v=20261211t163748"></script>
 <script>
 (() => {
 'use strict';
@@ -41,7 +41,7 @@ const PBUH = '(صلى الله عليه وسلم)';
 /* Warm Up: Surat Al-Haqqa */
 const WARM = [['i6b_storm', 'وَأَمَّا عَادٌ فَأُهْلِكُوا بِرِيحٍ ___ عَاتِيَةٍ', 'صَرْصَرٍ', ['هَادِئَةٍ', 'دَافِئَةٍ']],
   ['i6b_rock_city', 'فَأَمَّا ثَمُودُ فَأُهْلِكُوا ___', 'بِالطَّاغِيَةِ', ['بِالْمَاءِ', 'بِالْجَرَادِ']],
-  ['i6b_ark', 'إِنَّا لَمَّا طَغَى الْمَاءُ حَمَلْنَاكُمْ فِي ___', 'الْجَارِيَةِ', ['الْحَاقَّةِ', 'الْقَارِعَةِ']],
+  ['i6b_flood', 'إِنَّا لَمَّا طَغَى الْمَاءُ حَمَلْنَاكُمْ فِي ___', 'الْجَارِيَةِ', ['الْحَاقَّةِ', 'الْقَارِعَةِ']],
   ['i6b_garden', 'فِي جَنَّةٍ عَالِيَةٍ (٢٢) قُطُوفُهَا ___', 'دَانِيَةٌ', ['وَاهِيَةٌ', 'خَافِيَةٌ']],
   ['i6_starry_hills', 'وَانشَقَّتِ السَّمَاءُ فَهِيَ يَوْمَئِذٍ ___', 'وَاهِيَةٌ', ['عَالِيَةٌ', 'رَاضِيَةٌ']],
   ['i5_mushaf', 'فَسَبِّحْ بِاسْمِ رَبِّكَ ___', 'الْعَظِيمِ', ['الْأَعْلَى', 'الْكَرِيمِ']]];
@@ -63,12 +63,12 @@ async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
 async function stage2() {
   /* Mission 1 · resurrection */
   await ask('i6b_cemetery', 'Mission 1: «al-Ba\'th» (resurrection) means…', 'المهمة ١: البعث هو:', ['إحياء الله الموتى يوم القيامة وإخراجهم من قبورهم', 'النوم الطويل', 'الموت'], 'Out of the graves.', 'إعادة الأرواح إلى الأجساد.', 'صح! ﴿وَأَنَّ اللَّهَ يَبْعَثُ مَن فِي الْقُبُورِ﴾', 'point');
-  await ask('i6b_plain', 'People will be gathered on the Day of Judgement…', '«يُحْشَرُ النَّاسُ يَوْمَ الْقِيَامَةِ ___ عُرَاةً غُرْلًا»', ['حُفَاةً', 'مُلُوكًا', 'جُلُوسًا'], 'Without shoes.', 'بلا نعال.', 'برافو! (متفق عليه)');
+  await ask('i4b_dark_night', 'People will be gathered on the Day of Judgement…', '«يُحْشَرُ النَّاسُ يَوْمَ الْقِيَامَةِ ___ عُرَاةً غُرْلًا»', ['حُفَاةً', 'مُلُوكًا', 'جُلُوسًا'], 'Without shoes.', 'بلا نعال.', 'برافو! (متفق عليه)');
   await ask('i6b_family_weekend', 'Belief in resurrection makes the Muslim…', 'الإيمان بالبعث يجعل المسلم:', ['أكثر التزامًا بأوامر الله', 'لا يهتم بأفعاله', 'يظلم الناس'], 'He will be asked.', 'سيحاسب على كل عمل.', 'صح!');
 
   /* Mission 2 · Surat Al-Haqqa */
   await ask('i6_starry_hills', 'Mission 2: Surat Al-Haqqa is…', 'المهمة ٢: سورة الحاقة:', ['مكية، وآياتها ٥٢', 'مدنية، وآياتها ٥٢', 'مكية، وآياتها ٤٤'], 'Before the Hijra.', 'نزلت قبل الهجرة.', 'صح! و«الحاقة» من أسماء يوم القيامة.', 'point');
-  await ask('i6b_garden', 'What happens to whoever is given his book in his right hand?', 'ما مصير من أوتي كتابه بيمينه؟', ['في عيشة راضية في جنة عالية', 'في النار', 'يقول: يا ليتني لم أوت كتابيه'], 'The happy ones.', 'أصحاب اليمين.', 'برافو!');
+  await ask('i5c_night_sky', 'What happens to whoever is given his book in his right hand?', 'ما مصير من أوتي كتابه بيمينه؟', ['في عيشة راضية في جنة عالية', 'في النار', 'يقول: يا ليتني لم أوت كتابيه'], 'The happy ones.', 'أصحاب اليمين.', 'برافو!');
   await ask('i5b_boy_quran', 'The Quran is the word of a noble messenger, not the word of…', 'القرآن قول رسول كريم، وليس قول:', ['شاعر ولا كاهن', 'نبي', 'رسول'], 'Verses 41–42.', 'الآيتان ٤١–٤٢.', 'صح! ﴿تَنزِيلٌ مِّن رَّبِّ الْعَالَمِينَ﴾');
 
   /* Mission 3 · mim sakina */
@@ -94,7 +94,7 @@ async function stage2() {
   /* Mission 7 · striving for knowledge */
   await ask('i5b_kids_library', 'Mission 7: «Say: are those who know and those who do not know…»', 'المهمة ٧: أكمل: ﴿قُلْ هَلْ ___ الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾', ['يَسْتَوِي', 'يَسْمَعُ', 'يَرَى'], 'Equal?', 'الزمر: ٩.', 'صح!', 'point');
   await ask('i6b_two_seas', 'The prophet who travelled to learn from a righteous servant:', 'النبي الذي طلب العلم من العبد الصالح:', ['موسى (عليه السلام)', 'يوسف (عليه السلام)', 'سليمان (عليه السلام)'], 'Al-Khidr.', 'الخضر.', 'برافو! ﴿هَلْ أَتَّبِعُكَ عَلَىٰ أَن تُعَلِّمَنِ﴾');
-  await ask('i5b_graduate', '«And say: my Lord, increase me in…»', 'أكمل: ﴿وَقُل رَّبِّ زِدْنِي ___﴾', ['عِلْمًا', 'مَالًا', 'قُوَّةً'], 'Knowledge.', 'طه: ١١٤.', 'صح!');
+  await ask('i5a_mushaf_open', '«And say: my Lord, increase me in…»', 'أكمل: ﴿وَقُل رَّبِّ زِدْنِي ___﴾', ['عِلْمًا', 'مَالًا', 'قُوَّةً'], 'Knowledge.', 'طه: ١١٤.', 'صح!');
 }
 /* Speed Round: does a seeker of knowledge do this? */
 const AD = [['أذاكر دروسي وأحل واجبي', 'y', 'i5b_s_homework'], ['أرفع يدي لأسأل المعلم', 'y', 'i5b_s_raise_hand'], ['أشرح الدرس لصديقي', 'y', 'i4c_s_teach'], ['أقرأ كتابًا مفيدًا في المكتبة', 'y', 'i5b_kids_library'],

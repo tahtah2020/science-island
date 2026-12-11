@@ -230,7 +230,9 @@
         veil(`<small>${T(`Round ${i + 1} of ${list.length}`, `الجولة ${i + 1} من ${list.length}`)}</small>${it.pic ? `<svg viewBox="${it.box || '0 0 120 90'}" aria-hidden="true">${it.pic}</svg>` : ''}<strong>${it.t}</strong><span>${ask}</span>`);
         say(think, 'think');
         const r = await timedPick(buttons, it.ans, ms);
-        veil(null);
+        /* keep THIS item's picture on screen while Reesho gives the verdict; hiding the card showed the stage scene behind it,
+           so the same picture appeared between every two rounds (owner, 11 Dec 2026) */
+        veil(it.pic ? `<small>${T(`Round ${i + 1} of ${list.length}`, `الجولة ${i + 1} من ${list.length}`)}</small><svg viewBox="${it.box || '0 0 120 90'}" aria-hidden="true">${it.pic}</svg><strong>${it.t}</strong>` : null);
         if (reveal) reveal(it);
         const name = (buttons.find(b => b.value === it.ans) || {}).label || '';
         const verdict = `<b>${it.t}</b>: ${kw(name)}. ${it.why || ''}`;
@@ -243,6 +245,7 @@
         }
         await sleep(reduceMotion ? 1200 : 2500);
       }
+      veil(null);
       box.classList.remove('speed');
       setTray(null);
     }

@@ -366,7 +366,7 @@ window.IDEAS = [
 const SCENE = {
   dawn: ['أفق واسع عند الفجر وضوء قوي', 'i6_horizon'],
   graveyard: ['مقبرة هادئة بشواهد بسيطة تحت سماء الغروب', 'i6b_cemetery'],
-  desert: ['أرض واسعة مستوية في الصحراء', 'i6b_plain'],
+  desert: ['سماء ليلية فيها هلال فوق رمال الصحراء', 'i4b_dark_night'],
   family: ['أسرة تجلس معًا في عطلة نهاية الأسبوع', 'i6b_family_weekend'],
   sky: ['سماء ليلية مليئة بالنجوم فوق جبال', 'i6_starry_hills'],
   storm: ['ريح عاصفة شديدة تقتلع النخيل في الصحراء', 'i6b_storm'],
@@ -393,7 +393,7 @@ const SCENE = {
 };
 const ADD = {
   H1: { 1: 'graveyard', 2: 'desert', 5: 'dawn' }, H2: { 3: 'desert', 6: 'desert' }, H3: { 2: 'family', 4: 'family' },
-  I1: { 1: 'sky', 5: 'sky' }, I2: { 8: 'ruins' }, I3: { 6: 'garden' }, I7: { 1: 'sky', 3: 'garden', 4: 'ruins' },
+  I1: { 1: 'sky', 5: 'sky' }, I2: { 8: 'ruins' }, I3: { 6: 'garden' }, I7: { 1: 'sky', 3: 'sky', 4: 'ruins' },
   J1: { 1: 'teacher', 4: 'teacher' }, J2: { 1: 'quran' }, J3: { 5: 'teacher' }, J4: { 4: 'quran' },
   K1: { 1: 'ihram', 4: 'ihram' }, K2: { 1: 'arafat', 2: 'arafat' }, K3: { 3: 'kaaba' }, K4: { 1: 'safa', 5: 'safa' },
   L1: { 1: 'walls', 3: 'walls' }, L2: { 1: 'camp', 2: 'walls', 4: 'walls' }, L3: { 4: 'camp' }, L4: { 2: 'grapes', 4: 'grapes' },

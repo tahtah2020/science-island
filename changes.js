@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'جولة السرعة + صور درب الإخاء',
+    items: [
+      { text: 'جولة السرعة: صورة السؤال تفضل ظاهرة وقت الإجابة بدل تكرار صورة المرحلة' },
+      { text: 'قطوفها دانية: صورة جديدة فيها عناقيد عنب قريبة من الأرض' },
+      { text: '٤ صور كانت بتكشف الإجابة اتغيرت', links: [{ label: 'درب الإخاء', href: 'islamic-fellowship.html', ch: 'ig6u2' }] }
+    ] },
   { date: '2026-12-11', title: 'اللعب بدون إنترنت',
     items: [
       { text: 'لو النت فصل أثناء اللعب، الطالب بيكمّل لعب الوحدة اللي فاتحها كلها: اللعبة وصورها والتحدي والخريطة، والملفات بتتحفظ مرة واحدة على الجهاز مع كل نسخة جديدة' }
