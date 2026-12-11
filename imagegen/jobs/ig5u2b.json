@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "arabic/assets/a3_adam_invites.webp",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i5b_classroom_r",
+   "ref": null,
+   "seed": 9300,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. A classroom seen from the back of the room: four pupils about ten years old sit at desks seen from behind, all facing the board; the male teacher stands beside the board facing the class and explains. The teacher is clearly a GROWN-UP man about forty with a moustache and short hair, wearing a shirt and trousers, much taller than the pupils. Modern Egyptian classroom. The board is completely empty. No text, no letters, no numbers, no writing anywhere."
+  },
+  {
+   "file": "i5b_s_phone_class_r",
+   "ref": null,
+   "seed": 9310,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. In a classroom seen from the side: a boy about ten at his desk in the front of the picture looks down at a mobile phone hidden under his desk and plays a game, not listening; in the background the teacher stands at the board explaining. The teacher is clearly a GROWN-UP man about forty with a moustache and short hair, wearing a shirt and trousers, much taller than the pupils. Modern Egyptian classroom. The board is completely empty. No text, no letters, no numbers, no writing anywhere."
+  },
+  {
+   "file": "i5b_s_raise_hand_r",
+   "ref": null,
+   "seed": 9320,
+   "n": 2,
+   "prompt": "Flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. In a classroom seen from the side: a boy about ten sitting at his desk raises one hand high to ask a question; the teacher stands at the board and turns toward him kindly. The teacher is clearly a GROWN-UP man about forty with a moustache and short hair, wearing a shirt and trousers, much taller than the pupils. Modern Egyptian classroom. The board is completely empty. No text, no letters, no numbers, no writing anywhere."
+  }
+ ]
+}
