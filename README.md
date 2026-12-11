@@ -813,3 +813,7 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 - Page: https://www.facebook.com/profile.php?id=61597109675268 · icon `assets/facebook.svg` (blue circle, white f); in code `SI.FB_URL`, `SI.FB_ICON`.
 - Places: home parents row (button «فيسبوك» beside Telegram; 3+2 buttons at ≤ 640 px), the ☰ menu on every page (row under Telegram), the footer pill of chapters/map/adventures/champions/wardrobe, a card on `contact.html`, a line under the Telegram box on every SEO lesson page (`tools/make_seo_pages.js`), `sameAs` in the JSON-LD of `index.html` and the SEO pages.
 - Links carry `data-fb="place"` → GA `facebook_click` (`from`).
+
+### Speed Round pictures and "too many eyes" (owner, 11 Dec 2026)
+- The Speed Round picture is laid out by `game_kit.css` (`.sceneBox.speed`): the stage grows and the picture fills the space. Do NOT add per-page `.veilCard svg` size rules again.
+- Picture prompts: objects (bags, bottles, cans, toys) have NO faces or eyes; draw at most 3 animals, never a herd or crowd.
