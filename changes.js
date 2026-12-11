@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'صفحات جوجل للتربية الإسلامية وعلوم سادسة',
+    items: [
+      { text: 'صفحات دروس التربية الإسلامية للصفوف الرابع والخامس والسادس (٩ وحدات)' },
+      { text: 'صفحات فصلي السلسلة الغذائية والسلاسل الغذائية في مصر لعلوم سادسة' }
+    ] },
   { date: '2026-12-11', title: 'تصحيح صور درب الرحمة (تربية دينية سادسة)',
     items: [
       { text: 'صور التسخين كانت بتكشف الإجابة: اتغيرت' },
