@@ -36,6 +36,10 @@ const missing = pages.filter(f => /src="(common|chapters)\.js"/.test(fs.readFile
 console.log(`✓ stamp ${[...stamps].join(', ') || '(none)'} → ${stamp}: ${refs} links in ${changed} of ${pages.length} pages`);
 if (missing.length) console.log('! pages loading common.js or chapters.js without a stamp: ' + missing.join(', '));
 
+// 2b) offline lists (sw.js keeps each unit's files for play without internet), stamped with this release
+if (!dry) { try { console.log(String(execFileSync('node', [path.join(__dirname, 'make_offline.js'), stamp], { cwd: ROOT })).trim()); }
+  catch (e) { console.log('✗ make_offline.js failed: ' + (e.stderr || e.message)); process.exit(1); } }
+
 // 3) changes.js entry
 const title = (args[args.indexOf('--title') + 1] && args.includes('--title')) ? args[args.indexOf('--title') + 1] : null;
 if (title) {

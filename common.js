@@ -2036,7 +2036,16 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const hidden = () => { try { return +localStorage.getItem('si.pwaHide') > Date.now(); } catch (e) { return false; } };
     try {
       if (!document.querySelector('link[rel="manifest"]')) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = '/manifest.webmanifest'; document.head.appendChild(l); }
-      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || window.SI_SW_FORCE)) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        /* offline play (11 Dec 2026): ask sw.js to keep the files of the unit the child is in (once per release; not on data saver) */
+        const keepUnit = () => { try {
+          const ch = prof().cur;
+          if (!ch || !player() || !navigator.onLine || (navigator.connection || {}).saveData) return;
+          navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ type: 'unit', ch, v: VER })).catch(() => {});
+        } catch (e) {} };
+        if (document.readyState === 'complete') setTimeout(keepUnit, 2500); else addEventListener('load', () => setTimeout(keepUnit, 2500));
+      }
       addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.querySelectorAll('[data-install]').forEach(b => b.hidden = false); });
       addEventListener('appinstalled', () => { deferred = null; ga('app_installed', {}); document.querySelectorAll('[data-installbox]').forEach(b => b.remove()); });
       if (standalone() && !sessionStorage.getItem('si.appOpen')) { sessionStorage.setItem('si.appOpen', '1'); setTimeout(() => ga('app_open', {}), 0); }
