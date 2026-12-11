@@ -1,0 +1,39 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: high quality 2D cartoon game character art for a children's video game, clean thick dark outlines, soft cel shading, bright cheerful harmonious colours, expressive friendly face, full body, standing, centred, on a plain pure white background. Absolutely no text, no letters, no numbers, no symbols, no writing anywhere.",
+ "images": [
+  {
+   "file": "omar",
+   "prompt": "Omar, a ten-year-old Egyptian boy with light brown skin, short curly black hair, big brown eyes and a big confident smile. He wears a teal t-shirt with a plain yellow star on the chest, blue jeans, red sneakers and a small orange backpack. He gives a thumbs up. One boy only, nothing else.",
+   "seed": 9101,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "salma",
+   "prompt": "Salma, a ten-year-old Egyptian girl with light brown skin, long straight black hair in a ponytail tied with a purple hair band, round glasses and a smart cheerful smile. She wears a lilac long-sleeved shirt, a dark blue skirt over leggings and white sneakers. She holds a small notebook and points up with one finger as if she has an idea. One girl only, nothing else.",
+   "seed": 9111,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "karim",
+   "prompt": "Mr. Karim, a friendly Egyptian maths teacher, a grown-up man about thirty-five years old with light brown skin, short black hair, a short neat black beard and rectangular glasses. He wears a light blue button shirt, a dark navy vest, grey trousers and brown shoes. He smiles warmly and holds a piece of white chalk, one hand open as if explaining. One man only, nothing else.",
+   "seed": 9121,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "felfel",
+   "prompt": "Felfel, a cute playful Egyptian Mau cat cartoon mascot: silvery grey fur with dark spots, big green eyes, long striped tail, a small red collar with a round golden bell. He sits and waves one paw with a cheeky grin. One cat only, nothing else.",
+   "seed": 9131,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
