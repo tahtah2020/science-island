@@ -950,6 +950,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig4u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig4u3.svg', quizBg: 'islamic/assets/bg_ig4u3.svg',
     questionsAr: 'islamic/questions_ig4u3_ar.js', art: 'islamic/i4u3_art.js' },
+  { id: 'ig5u1', subject: 'islamic', grade: 'g5', n: 1, title: 'Faith and Peace', titleAr: 'الإيمان والسلام', icon: '🌙', tint: '#e3f3ec', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Belief in the Revealed Books', 'Surat Al-Insan', 'Rules of the Silent Nun and Tanween', 'Ramadan, the Month of Fasting', 'The Treaty of Hudaybiyyah', 'Abu Dharr Al-Ghifari', 'The Right of the Neighbour'],
+    lessonsAr: ['الإيمان بالكتب السماوية', 'سورة الإنسان', 'أحكام النون الساكنة والتنوين', 'رمضان شهر الصيام', 'صلح الحديبية', 'أبو ذر الغفاري رضي الله عنه', 'حق الجار'],
+    game: { href: 'islamic-faith.html', name: 'Path of Faith', nameAr: 'درب الإيمان', icon: '🌙', hint: 'Revealed books, Surat Al-Insan, the silent nun rules, Ramadan, Hudaybiyyah, Abu Dharr and the right of the neighbour!', hintAr: 'الكتب السماوية، وسورة الإنسان، وأحكام النون الساكنة والتنوين، ورمضان، وصلح الحديبية، وأبو ذر الغفاري، وحق الجار!' },
+    map: { img: 'islamic/assets/map_ig5u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig5u1.svg', quizBg: 'islamic/assets/bg_ig5u1.svg',
+    questionsAr: 'islamic/questions_ig5u1_ar.js', art: 'islamic/i5u1_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

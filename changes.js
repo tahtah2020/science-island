@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'التربية الدينية للصف الخامس: الوحدة الأولى «الإيمان والسلام»',
+    items: [
+      { text: '٧ دروس: الكتب السماوية، سورة الإنسان، أحكام النون الساكنة والتنوين، رمضان، صلح الحديبية، أبو ذر الغفاري، حق الجار' },
+      { text: 'لعبة «درب الإيمان» بصورة لكل سؤال', links: [{ label: 'الوحدة الأولى', href: 'map.html', ch: 'ig5u1' }] }
+    ] },
   { date: '2026-12-11', title: 'صور جولة السرعة أكبر',
     items: [
       { text: 'صورة جولة السرعة صارت كبيرة وتملأ المساحة، والجملة والأزرار ظاهرة' },

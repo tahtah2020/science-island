@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Faith · Faith and Peace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t065502">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Faith.</noscript>
+<script src="firebase-config.js?v=20261211t065502"></script>
+<script src="chapters.js?v=20261211t065502"></script>
+<script src="common.js?v=20261211t065502"></script>
+<script src="game_kit.js?v=20261211t065502"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Faith «درب الإيمان» · the game of «الإيمان والسلام» (Islamic Education g5, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): Surat Al-Insan: a picture of the food given, the couches, ginger, the garden stream, green silk, silver, the night; the child picks the verse's word (lesson 2)
+   Stage 2 (Missions): 1 the revealed books · 2 Surat Al-Insan · 3 the silent nun and tanween · 4 Ramadan · 5 Hudaybiyyah · 6 Abu Dharr · 7 the right of the neighbour
+   Stage 3 (Speed Round): good to the neighbour or harmful? (lesson 7)
+   EVERY question has a generated picture (islamic/assets/i5a_*.webp, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any prophet, Uthman, Abu Dharr or any companion (places and things only; ordinary children and grown-ups). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i5a_garden' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig5u1', logo: '🌙', title: ['Path of Faith', 'درب الإيمان'], sub: ['Unit 1 · Faith and Peace', 'الوحدة 1 · الإيمان والسلام'],
+  bg: 'islamic/assets/bg_ig5u1.svg', bgc: '#e3f3ec', label: ['Path of Faith', 'درب الإيمان'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+
+
+
+/* Warm Up: Surat Al-Insan (verses checked with the Tafsir MCP) */
+const WARM = [['i5a_feeding', 'وَيُطْعِمُونَ ___ عَلَىٰ حُبِّهِ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا', 'الطَّعَامَ', ['الْمَاءَ', 'الْمَالَ']],
+  ['i5a_couches', 'مُّتَّكِئِينَ فِيهَا عَلَى ___', 'الْأَرَائِكِ', ['الْأَرْضِ', 'الْجِبَالِ']],
+  ['i5a_ginger', 'وَيُسْقَوْنَ فِيهَا كَأْسًا كَانَ مِزَاجُهَا ___', 'زَنجَبِيلًا', ['كَافُورًا', 'سَلْسَبِيلًا']],
+  ['i5a_garden', 'عَيْنًا فِيهَا تُسَمَّىٰ ___', 'سَلْسَبِيلًا', ['زَنجَبِيلًا', 'كَافُورًا']],
+  ['i5a_green_silk', 'عَالِيَهُمْ ثِيَابُ سُندُسٍ ___ وَإِسْتَبْرَقٌ', 'خُضْرٌ', ['بِيضٌ', 'حُمْرٌ']],
+  ['i5a_silver_cups', 'وَحُلُّوا أَسَاوِرَ مِن ___', 'فِضَّةٍ', ['ذَهَبٍ', 'حَدِيدٍ']],
+  ['i5a_night_mosque', 'وَمِنَ اللَّيْلِ فَاسْجُدْ لَهُ وَسَبِّحْهُ ___ طَوِيلًا', 'لَيْلًا', ['نَهَارًا', 'صُبْحًا']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, verse, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! Look at the picture and complete the verse of Surat Al-Insan: ﴿${verse}﴾`, P(`أهلًا بك في درب الإيمان! انظر إلى الصورة وأكمل قول الله (تعالى) في سورة الإنسان: ${kw('﴿ ' + verse + ' ﴾')}`, `أهلًا بكِ في درب الإيمان! انظري إلى الصورة وأكملي قول الله (تعالى) في سورة الإنسان: ${kw('﴿ ' + verse + ' ﴾')}`))
+      : T(`And now: ﴿${verse}﴾`, `والآن: ${kw('﴿ ' + verse + ' ﴾')}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Look at the picture and recite the verse.', P('انظر إلى الصورة وردّد الآية.', 'انظري إلى الصورة وردّدي الآية.')),
+      ok: T('Right!', `صح! ﴿ ${verse.replace('___', right)} ﴾`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · the revealed books */
+  await ask('i5a_seminar', 'Mission 1: one of the pillars of faith is belief in…', 'المهمة ١: من أركان الإيمان، الإيمان بـ:', ['الكتب السماوية والرسل', 'حج البيت', 'صوم رمضان'], 'Six pillars of faith.', 'أركان الإيمان ستة.', 'صح! وهو أحد أركان الإيمان الستة.', 'point');
+  await ask('i5a_scrolls', 'The Zabur was revealed to…', 'الزبور كتاب سماوي أُنزل على نبي الله:', ['داود (عليه السلام)', 'موسى (عليه السلام)', 'عيسى (عليه السلام)'], 'After the Torah.', 'بعد التوراة.', 'برافو!');
+  await ask('i5a_mushaf_open', 'The Quran is protected from…', 'القرآن الكريم محفوظ من:', ['التحريف والتغيير', 'القراءة', 'الترجمة'], 'Allah protects it.', '﴿وَإِنَّا لَهُ لَحَافِظُونَ﴾', 'صح! إلى يوم القيامة.');
+
+  /* Mission 2 · Surat Al-Insan */
+  await ask('i5a_garden', 'Mission 2: Surat Al-Insan is…', 'المهمة ٢: سورة الإنسان سورة:', ['مدنية', 'مكية'], 'Revealed after the Hijra.', 'نزلت بعد الهجرة.', 'صح! وآياتها ٣١ آية.', 'point');
+  await ask('i5a_feeding', 'The righteous feed the poor «for the sake of Allah; we want from you no…»', 'الأبرار يقولون: ﴿إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ اللَّهِ لَا نُرِيدُ مِنكُمْ جَزَاءً وَلَا ___﴾', ['شُكُورًا', 'مَالًا', 'طَعَامًا'], 'Thanks.', 'لا يريدون الشكر.', 'برافو! هذا هو الإخلاص.');
+  await ask('i5a_green_silk', 'What does «Salsabila» mean?', 'معنى ﴿سَلْسَبِيلًا﴾:', ['عين ماء في الجنة ماؤها طيب', 'نبات طيب الرائحة', 'الأسرّة المزينة'], 'Water.', 'عين ماء.', 'صح!');
+
+  /* Mission 3 · the silent nun and tanween */
+  await ask('i5a_boy_recite', 'Mission 3: the rule in «samee\'un baseer» is…', 'المهمة ٣: حكم التنوين في ﴿سَمِيعٌ بَصِيرٌ﴾:', ['الإقلاب', 'الإظهار الحلقي', 'الإخفاء'], 'The letter after it is ba.', 'بعد التنوين حرف الباء.', 'صح! نقلبه ميمًا مخفاة مع الغنة.', 'point');
+  await ask('i5a_mushaf_open', 'The idgham letters are gathered in the word…', 'حروف الإدغام مجموعة في كلمة:', ['يَرْمَلُون', 'قُطْب', 'أَنَيْت'], 'Six letters.', 'ستة حروف: ي ر م ل و ن.', 'برافو!');
+  await ask('i5a_kids_quran', 'How many ikhfa letters are there?', 'عدد حروف الإخفاء:', ['خمسة عشر حرفًا', 'ستة أحرف', 'سبعة عشر حرفًا'], 'The first letters of a line of poetry.', 'الحرف الأول من كل كلمة في: صف ذا ثنا كم جاد ...', 'صح!');
+
+  /* Mission 4 · Ramadan */
+  await ask('i5a_crescent', 'Mission 4: Ramadan is which month of the Hijri year?', 'المهمة ٤: شهر رمضان هو الشهر ___ من شهور السنة الهجرية.', ['التاسع', 'الأول', 'الثاني عشر'], 'Shawwal comes after it.', 'بعده شهر شوال.', 'صح!', 'point');
+  await ask('i5a_iftar', 'In Ramadan the devils are…', 'في شهر رمضان ___ الشياطين.', ['تُقيّد', 'تتحرر', 'تسعد'], 'Chained.', 'صُفّدت.', 'برافو! وتُفتح أبواب الجنة وتُغلق أبواب النار.');
+  await ask('i5a_taraweeh', 'Laylat al-Qadr is better than a thousand…', 'أكمل: ﴿لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ ___﴾', ['شَهْرٍ', 'يَوْمٍ', 'سَنَةٍ'], 'Surat Al-Qadr.', 'سورة القدر.', 'صح!');
+
+  /* Mission 5 · Hudaybiyyah (places only) */
+  await ask('i5a_well', 'Mission 5: why did the Muslims set out for Makkah?', 'المهمة ٥: لماذا خرج النبي وأصحابه إلى مكة في السنة السادسة من الهجرة؟', ['لأداء العمرة دون نية القتال', 'لقتال قريش', 'للتجارة'], 'The Prophet\'s dream.', 'رؤيا النبي في المنام.', 'صح!', 'point');
+  await ask('i5a_tree', 'The pledge under the tree was called…', 'سُمّيت البيعة التي بايع فيها الصحابة النبي تحت الشجرة:', ['بيعة الرضوان', 'بيعة الفتح', 'بيعة الصلح'], 'Allah praised them.', 'مدح الله المبايعين.', 'برافو!');
+  await ask('i5a_treaty', 'The treaty stopped fighting for…', 'من بنود الصلح وقف القتال بين الطرفين لمدة:', ['عشر سنوات', 'ثلاثة أيام', 'سنة واحدة'], 'Ten.', 'البند الثالث.', 'صح! وأُتيحت فرصة نشر الدعوة بسلام.');
+
+  /* Mission 6 · Abu Dharr (no person drawn) */
+  await ask('i5a_tribe', 'Mission 6: Abu Dharr was from the tribe of…', 'المهمة ٦: كان أبو ذر من قبيلة:', ['غفار', 'الأوس', 'قريش'], 'His name tells you.', 'اسمه يدل على قبيلته.', 'صح! واسمه جندب بن جنادة.', 'point');
+  await ask('i5a_kaaba_old', 'Abu Dharr was the … person to accept Islam.', 'كان أبو ذر ___ من دخل الإسلام.', ['خامس', 'أول', 'عاشر'], 'After Khadija, Abu Bakr, Ali and Zaid.', 'بعد خديجة وأبي بكر وعلي وزيد.', 'برافو!');
+  await ask('i5a_books_lamp', 'Abu Dharr loved knowledge and was always…', 'كان أبو ذر محبًّا للعلم، كثير ___', ['السؤال', 'النوم', 'السفر للتجارة'], 'He asked a lot.', 'سأل عما لا يعلم.', 'صح! حتى صار من كبار الصحابة في الفقه.');
+
+  /* Mission 7 · the right of the neighbour */
+  await ask('i5a_balconies', 'Mission 7: «Whoever believes in Allah and the Last Day, let him honour his…»', 'المهمة ٧: أكمل: «من كان يؤمن بالله واليوم الآخر فليكرم ___»', ['جاره', 'ماله', 'نفسه'], 'Today\'s lesson.', 'موضوع الدرس.', 'صح! (متفق عليه)', 'point');
+  await ask('i5a_neighbor_plate', 'What does «bawa\'iqahu» mean?', 'في حديث «الذي لا يأمن جاره بوائقه»، معنى (بوائقه):', ['شروره', 'أسراره', 'أمواله'], 'Harm.', 'الأذى.', 'برافو!');
+  await ask('i5a_visit_sick', 'Visiting a sick person is called…', 'زيارة المريض تُسمّى في الإسلام:', ['عيادة المريض', 'صلة الرحم', 'الضيافة'], 'The Prophet advised it.', 'أوصى بها النبي.', 'صح! تخفف عنه وتسعده.');
+}
+/* Speed Round: good to the neighbour, or harmful? */
+const AD = [['أحيّي جاري وأبتسم له', 'y', 'i5a_s_greet'], ['أرفع صوت الموسيقى ليلًا', 'n', 'i5a_s_loud'], ['أحمل أغراض جاري المسن', 'y', 'i5a_s_carry'], ['أترك القمامة أمام باب جاري', 'n', 'i5a_s_trash'],
+  ['أهنئ جاري في المناسبات السعيدة', 'y', 'i5a_s_congrats'], ['أتجسس على بيت جاري', 'n', 'i5a_s_peek'], ['أقدّم لجاري طبق طعام', 'y', 'i5a_neighbor_plate'], ['أكسر زرع جاري بالكرة', 'n', 'i5a_s_ball'], ['أزور جاري المريض', 'y', 'i5a_visit_sick']];
+const WHY = { y: T('Yes: that is kindness to the neighbour.', 'نعم، هذا إحسان إلى الجار.'), n: T('No: that harms the neighbour.', 'لا، هذا إيذاء للجار.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i5a_balconies');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Kind ✓', 'إحسان ✓'), value: 'y', c: 0 }, { label: T('Harm ✗', 'إيذاء ✗'), value: 'n', c: 2 }],
+    ask: T('Kindness or harm?', 'إحسان أم إيذاء؟'),
+    intro: T('Speed Round! Kindness to the neighbour or harm?', P('جولة السرعة! إحسان إلى الجار أم إيذاء؟ اختر بسرعة!', 'جولة السرعة! إحسان إلى الجار أم إيذاء؟ اختاري بسرعة!')),
+    think: T('Does it make the neighbour happy, or bother him?', 'هل يُسعد الجار، أم يضايقه؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Faith: the revealed books, Surat Al-Insan, the silent nun rules, Ramadan, Hudaybiyyah, Abu Dharr and the right of the neighbour.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الإيمان: الكتب السماوية، وسورة الإنسان، وأحكام النون الساكنة والتنوين، ورمضان، وصلح الحديبية، وأبو ذر الغفاري، وحق الجار.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب الإيمان: الكتب السماوية، وسورة الإنسان، وأحكام النون الساكنة والتنوين، ورمضان، وصلح الحديبية، وأبو ذر الغفاري، وحق الجار.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the revealed books, verses of Surat Al-Insan, the silent nun rules, the virtues of Ramadan, the Treaty of Hudaybiyyah, the story of Abu Dharr and the right of the neighbour. Next, try the questions of this unit.',
+      P('أصبحت تعرف الكتب السماوية، وآيات سورة الإنسان، وأحكام النون الساكنة والتنوين، وفضل رمضان، وصلح الحديبية، وقصة أبي ذر الغفاري، وحق الجار. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين الكتب السماوية، وآيات سورة الإنسان، وأحكام النون الساكنة والتنوين، وفضل رمضان، وصلح الحديبية، وقصة أبي ذر الغفاري، وحق الجار. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
