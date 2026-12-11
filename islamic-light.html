@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Light · The Path of Faith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261211t070533">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Light.</noscript>
+<script src="firebase-config.js?v=20261211t070533"></script>
+<script src="chapters.js?v=20261211t070533"></script>
+<script src="common.js?v=20261211t070533"></script>
+<script src="game_kit.js?v=20261211t070533"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Light «درب النور» · the game of «طريق الإيمان» (Islamic Education g5, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the makharij: a picture of a thing (moon, door, grapes, bread, sun, lemon, palm); the child picks where the FIRST letter of its name comes from (lesson 3)
+   Stage 2 (Missions): 1 the Quran, last of the heavenly books · 2 Surat Al-Qiyamah · 3 the makharij · 4 fasting · 5 the Prophet's letters to the kings · 6 Zayd ibn Thabit · 7 seeking knowledge
+   Stage 3 (Speed Round): is this how a seeker of knowledge behaves? (lesson 7)
+   EVERY question has a generated picture (islamic/assets/i5b_*.webp and some i5_/i4 pictures, 11 Dec 2026), chosen so it never shows the answer.
+   Never drawn: the Prophet ﷺ, any prophet, Zayd or any companion, any king or envoy, the angels (places and things only; ordinary children). */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'i5b_w_moon' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#bfe3a0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#dcefc8" stroke="#b5d69a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3f3ec"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ig5u2', logo: '📖', title: ['Path of Light', 'درب النور'], sub: ['Unit 2 · The Path of Faith', 'الوحدة 2 · طريق الإيمان'],
+  bg: 'islamic/assets/bg_ig5u2.svg', bgc: '#e6f0fb', label: ['Path of Light', 'درب النور'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: where does the first letter come from? */
+const WARM = [['i5b_w_moon', 'قَمَر', 'ق', 'أقصى اللسان', ['الشفتان', 'وسط الحلق']], ['i5b_w_door', 'بَاب', 'ب', 'الشفتان', ['أقصى اللسان', 'طرف اللسان']],
+  ['i4c_grapes', 'عِنَب', 'ع', 'وسط الحلق', ['الشفتان', 'حافتا اللسان']], ['i5b_w_bread', 'خُبْز', 'خ', 'أدنى الحلق', ['أقصى اللسان', 'وسط الحلق']],
+  ['i5b_w_sun', 'شَمْس', 'ش', 'وسط اللسان', ['أدنى الحلق', 'الشفتان']], ['i5b_w_lemon', 'لَيْمُون', 'ل', 'حافتا اللسان', ['أقصى الحلق', 'وسط اللسان']],
+  ['i5b_w_palm', 'نَخْلَة', 'ن', 'طرف اللسان', ['وسط الحلق', 'أقصى اللسان']]];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [img, word, letter, right, wrongs] = WARM[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! This is a «${word}». Say its first letter «${letter}» with a sukun after an alif (ا${letter}ْ): where does it come from?`,
+      P(`أهلًا بك في درب النور! هذا ${kw(word)}. انطق أول حرف فيه ${kw('(' + letter + ')')} ساكنًا بعد ألف: ${kw('ا' + letter + 'ْ')}. من أين يخرج؟`, `أهلًا بكِ في درب النور! هذا ${kw(word)}. انطقي أول حرف فيه ${kw('(' + letter + ')')} ساكنًا بعد ألف: ${kw('ا' + letter + 'ْ')}. من أين يخرج؟`))
+      : T(`And «${word}»: where does «${letter}» come from?`, `والآن ${kw(word)}: من أين يخرج حرف ${kw('(' + letter + ')')}؟`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right].concat(wrongs), correct: right, hint: T('Say it slowly: alif, then the letter with a sukun.', P('قلها ببطء: ألف ثم الحرف ساكنًا، وانتبه أين تشعر به.', 'قوليها ببطء: ألف ثم الحرف ساكنًا، وانتبهي أين تشعرين به.')),
+      ok: T('Right!', `صح! حرف (${letter}) يخرج من ${right}.`) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · the Quran, the last heavenly book */
+  await ask('i5_mushaf', 'Mission 1: one of the features of the Quran is that it is…', 'المهمة ١: من خصائص القرآن الكريم أنه:', ['محفوظ من التحريف', 'خاص بزمان معيّن', 'لبلد واحد'], '«We will guard it».', 'إنا له لحافظون.', 'صح! ﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾', 'point');
+  await ask('i5b_old_map', 'The Quran was sent down to be…', 'أنزل الله القرآن الكريم ليكون:', ['هداية للناس جميعًا', 'كتابًا لقوم معيّنين', 'لبلد محدد'], 'For all people.', 'رسالة عالمية.', 'برافو! ﴿وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِّلنَّاسِ﴾');
+  await ask('i5b_lantern', 'The meaning of «muhayminan» over the earlier books:', 'معنى أن القرآن ﴿مُهَيْمِنًا﴾ على الكتب السابقة:', ['رقيبًا وشاهدًا عليها', 'تابعًا لها', 'مخالفًا لها'], 'A witness over them.', 'يشهد عليها.', 'صح!');
+
+  /* Mission 2 · Surat Al-Qiyamah */
+  await ask('i5b_boy_quran', 'Mission 2: Surat Al-Qiyamah is about…', 'المهمة ٢: سورة القيامة تتحدث عن:', ['أهوال يوم القيامة', 'فريضة الحج', 'أحكام الطهارة'], 'Its name tells you.', 'اسمها يدل عليها.', 'صح! وهي مكية، وآياتها ٤٠ آية.', 'point');
+  await ask('i5_mushaf', 'Complete: «And I swear by the self-…»', 'أكمل: ﴿وَلَا أُقْسِمُ بِالنَّفْسِ ___﴾', ['اللَّوَّامَةِ', 'الْمُطْمَئِنَّةِ', 'الْبَصِيرَةِ'], 'It blames its owner.', 'تلوم صاحبها.', 'برافو! النفس التي تلوم صاحبها على تقصيره.');
+  await ask('i5b_family', 'On the Day of Judgement people are…', 'يوم القيامة ينقسم الناس إلى:', ['فريقين: في الجنة وفي النار', 'فريق واحد', 'ثلاثة فرق'], 'Two groups.', 'المؤمنون والكافرون.', 'صح! ﴿وُجُوهٌ يَوْمَئِذٍ نَّاضِرَةٌ﴾ ﴿وَوُجُوهٌ يَوْمَئِذٍ بَاسِرَةٌ﴾');
+
+  /* Mission 3 · the makharij */
+  await ask('i5b_teacher_boy', 'Mission 3: how many main makharij are there?', 'المهمة ٣: عدد المخارج الرئيسة للحروف:', ['خمسة', 'ثلاثة', 'سبعة'], 'Hollow, throat, tongue, lips, nose.', 'الجوف والحلق واللسان والشفتان والخيشوم.', 'صح!', 'point');
+  await ask('i5b_teacher_boy', 'The letters from the jawf (mouth hollow) are…', 'الحروف التي تُنطق من الجوف:', ['ا، و، ي (حروف المد)', 'ف، م، و، ب', 'ر، ن، ت'], 'The madd letters.', 'أحرف المد.', 'برافو!');
+  await ask('i5b_boy_quran', 'The khayshum is…', 'الخيشوم هو:', ['التجويف الأنفي، ويخرج منه صوت الغنة', 'وسط اللسان', 'أقصى الحلق'], 'The nose.', 'الغنة في النون والميم.', 'صح!');
+
+  /* Mission 4 · fasting */
+  await ask('i5b_sunrise', 'Mission 4: fasting is refraining from what breaks the fast from dawn until…', 'المهمة ٤: الصوم هو الامتناع عن المفطرات من طلوع الفجر إلى:', ['غروب الشمس', 'الظهر', 'منتصف الليل'], 'Maghrib.', 'وقت المغرب.', 'صح!', 'point');
+  await ask('i5b_crescent', 'Fasting was made a duty so that we…', 'فرض الله الصيام علينا لـ:', ['تحقيق التقوى', 'عقاب المخطئين', 'توفير الطعام'], '«…that you may be mindful».', 'لعلكم تتقون.', 'برافو! (البقرة: ١٨٣)');
+  await ask('i5_iftar', '«The fasting person has two joys: one when he breaks his fast and one when…»', '«لِلصَّائِمِ فَرْحَتَانِ: فَرْحَةٌ عِنْدَ فِطْرِهِ، وَفَرْحَةٌ عِنْدَ ___»', ['لِقَاءِ رَبِّهِ', 'أَكْلِهِ', 'نَوْمِهِ'], 'The greatest joy.', 'الفرحة العظمى.', 'صح! (رواه مسلم)');
+
+  /* Mission 5 · the letters to the kings (no person drawn) */
+  await ask('i5_letter_seal', 'Mission 5: the Prophet sent his letters to the kings after…', 'المهمة ٥: بعث النبي ' + PBUH + ' رسائله إلى الملوك بعد:', ['صلح الحديبية', 'غزوة بدر', 'فتح مكة'], 'A treaty.', 'صلح.', 'صح!', 'point');
+  await ask('i5b_ruins', 'Which king tore up the letter?', 'الملك الذي مزّق رسالة النبي ' + PBUH + ':', ['كسرى ملك الفرس', 'هرقل ملك الروم', 'المقوقس حاكم مصر'], 'The king of Persia.', 'ملك الفرس.', 'صح! فدعا عليهم النبي: «أن يُمزَّقوا كل ممزَّق».');
+  await ask('i5b_city_gate', 'A king who became Muslim but hid it:', 'الملك الذي أسلم وكتم إسلامه:', ['النجاشي ملك الحبشة', 'المقوقس حاكم مصر', 'هرقل ملك الروم'], 'Abyssinia.', 'ملك الحبشة.', 'برافو!');
+
+  /* Mission 6 · Zayd ibn Thabit (no person drawn) */
+  await ask('i5b_madina_palms', 'Mission 6: Zayd ibn Thabit lost his father on the day of…', 'المهمة ٦: فقد زيد بن ثابت والده في يوم:', ['بُعاث', 'بدر', 'أحد'], 'A battle between Aws and Khazraj.', 'معركة بين الأوس والخزرج.', 'صح! وكان عمره ست سنوات.', 'point');
+  await ask('i5_library', 'Zayd learned Hebrew and…', 'تعلّم زيد بن ثابت العبرية و:', ['السريانية', 'الفارسية', 'اليونانية'], 'Two languages.', 'لغتان.', 'برافو! فصار مترجمًا للرسول ' + PBUH + '.');
+  await ask('i5_parchment', 'Zayd collected the Quran in the time of the caliph…', 'جمع زيد بن ثابت القرآن في عهد الخليفة:', ['أبي بكر الصديق', 'عمر بن الخطاب', 'علي بن أبي طالب'], 'The first caliph.', 'الخليفة الأول.', 'صح! بعد معركة اليمامة.');
+
+  /* Mission 7 · seeking knowledge */
+  await ask('i5b_sunrise', 'Mission 7: the first command revealed in the Quran was…', 'المهمة ٧: أول أمر إلهي نزل في القرآن الكريم:', ['اقرأ', 'توضأ', 'اعبد'], 'Surat Al-Alaq.', 'سورة العلق.', 'صح! ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾', 'point');
+  await ask('i5b_graduate', '«Allah raises those who believe and those given knowledge in…»', 'أكمل: ﴿يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ ___﴾', ['دَرَجَاتٍ', 'أَمْوَالًا', 'قُصُورًا'], 'Ranks.', 'منازل عالية.', 'برافو! (المجادلة: ١١)');
+  await ask('i5b_classroom', '«The scholars are the … of the prophets.»', '«إِنَّ الْعُلَمَاءَ هُمْ ___ الْأَنْبِيَاءِ»', ['وَرَثَةُ', 'أَبْنَاءُ', 'أَصْحَابُ'], 'They inherit knowledge.', 'ورّثوا العلم.', 'صح! (رواه ابن ماجه)');
+}
+/* Speed Round: is this how a seeker of knowledge behaves? */
+const AD = [['أذاكر دروسي وأحل واجبي', 'y', 'i5b_s_homework'], ['أرفع يدي لأسأل المعلم', 'y', 'i5b_s_raise_hand'], ['أشرح الدرس لصديقي', 'y', 'i4c_s_teach'], ['أقرأ كتابًا مفيدًا في المكتبة', 'y', 'i5b_kids_library'],
+  ['ألعب بالهاتف في أثناء الدرس', 'n', 'i5b_s_phone_class'], ['أنام في الفصل والمعلم يشرح', 'n', 'i5b_s_sleep_class'], ['أسهر على الألعاب وأترك المذاكرة', 'n', 'i5b_s_games'], ['أرمي حقيبتي وأهرب من المذاكرة', 'n', 'i5b_s_skip']];
+const WHY = { y: T('Yes: that is how a seeker of knowledge behaves.', 'نعم، هذا من سلوك طالب العلم.'), n: T('No: a seeker of knowledge does not do that.', 'لا، ليس هذا من سلوك طالب العلم.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i5b_kids_library');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Yes ✓', 'نعم ✓'), value: 'y', c: 0 }, { label: T('No ✗', 'لا ✗'), value: 'n', c: 2 }],
+    ask: T('A seeker of knowledge?', 'من سلوك طالب العلم؟'),
+    intro: T('Speed Round! Is this how a seeker of knowledge behaves?', P('جولة السرعة! هل هذا من سلوك طالب العلم؟ اختر بسرعة!', 'جولة السرعة! هل هذا من سلوك طالب العلم؟ اختاري بسرعة!')),
+    think: T('Does it help him learn?', 'هل هذا يساعده على التعلم؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Light: the Quran, Surat Al-Qiyamah, the makharij, fasting, the Prophet's letters to the kings, Zayd ibn Thabit and seeking knowledge.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب النور: القرآن الكريم، وسورة القيامة، ومخارج الحروف، والصوم، ورسائل النبي إلى الملوك، وزيد بن ثابت، وطلب العلم.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب النور: القرآن الكريم، وسورة القيامة، ومخارج الحروف، والصوم، ورسائل النبي إلى الملوك، وزيد بن ثابت، وطلب العلم.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the features of the Quran, Surat Al-Qiyamah, the makharij, the meaning of fasting, the Prophet’s letters to the kings, Zayd ibn Thabit and the value of knowledge. Next, try the questions of this unit.',
+      P('أصبحت تعرف خصائص القرآن الكريم، وسورة القيامة، ومخارج الحروف، ومعنى الصوم، ورسائل النبي إلى الملوك، وزيد بن ثابت، وفضل طلب العلم. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين خصائص القرآن الكريم، وسورة القيامة، ومخارج الحروف، ومعنى الصوم، ورسائل النبي إلى الملوك، وزيد بن ثابت، وفضل طلب العلم. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

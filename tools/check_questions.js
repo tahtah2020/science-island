@@ -70,7 +70,7 @@ const TAPS = { ch1Photo: [], ch2Photo: [], ch7Photo: [], ch8Photo: [], litmus: [
   dress10: ['dDress', 'dCloset', 'dPlayground', 'dCompetition', 'dDrawings', 'dMedal', 'dSign', 'dLetter', 'dAnnounce', 'dWinner'],
   chars4: ['cWanda', 'cPeggy', 'cMaddie', 'cMason'],
   pens3: [], screens2: [],
-  i5Photo: [], i3Photo: [], i4Photo: [], i4bPhoto: [], i4cPhoto: [], i5aPhoto: [], a3Photo: [], s6Photo: [], a3Count: [], a3Face: [], photo: [], prepBox: [], livingRoom: [], prepScene: [], bigNum: [], footprints: [],
+  i5Photo: [], i3Photo: [], i4Photo: [], i4bPhoto: [], i4cPhoto: [], i5aPhoto: [], i5bPhoto: [], a3Photo: [], s6Photo: [], a3Count: [], a3Face: [], photo: [], prepBox: [], livingRoom: [], prepScene: [], bigNum: [], footprints: [],
   helping6: ['plant', 'help', 'collect', 'clean', 'volunteer', 'feed'],
   fvWords: ['wVan', 'wFactory', 'wVest', 'wForest', 'wFrog', 'wFlag', 'wViolin', 'wView'],
   nileLife: ['crocodile', 'weeds', 'insect', 'fish', 'bird', 'river'],

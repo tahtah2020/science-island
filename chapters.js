@@ -957,6 +957,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig5u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig5u1.svg', quizBg: 'islamic/assets/bg_ig5u1.svg',
     questionsAr: 'islamic/questions_ig5u1_ar.js', art: 'islamic/i5u1_art.js' },
+  { id: 'ig5u2', subject: 'islamic', grade: 'g5', n: 2, title: 'The Path of Faith', titleAr: 'طريق الإيمان', icon: '📖', tint: '#e6f0fb', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['The Quran, the last heavenly book', 'Surat Al-Qiyamah', 'The points of articulation (makharij)', 'The meaning of fasting', 'The Prophet\'s letters to the kings', 'Zayd ibn Thabit', 'Seeking knowledge'],
+    lessonsAr: ['القرآن الكريم آخر الكتب السماوية', 'سورة القيامة', 'مخارج الحروف', 'معنى الصوم', 'رسائل النبي ﷺ إلى الملوك', 'زيد بن ثابت رضي الله عنه', 'طلب العلم'],
+    game: { href: 'islamic-light.html', name: 'Path of Light', nameAr: 'درب النور', icon: '📖', hint: 'The Quran, Surat Al-Qiyamah, the makharij, fasting, the letters to the kings, Zayd ibn Thabit and seeking knowledge!', hintAr: 'القرآن الكريم، وسورة القيامة، ومخارج الحروف، والصوم، ورسائل النبي إلى الملوك، وزيد بن ثابت، وطلب العلم!' },
+    map: { img: 'islamic/assets/map_ig5u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ig5u2.svg', quizBg: 'islamic/assets/bg_ig5u2.svg',
+    questionsAr: 'islamic/questions_ig5u2_ar.js', art: 'islamic/i5u2_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

@@ -110,3 +110,5 @@ build('ig4u3', palm(170, 950, 1.6) + book(470, 1170, 1.2) + crescent(1000, 300, 
 /* Grade 5 · Unit 1 «الإيمان والسلام»: a book (the revealed books), lanterns and a crescent (Ramadan), a palm (Hudaybiyyah, Abu Dharr), a mosque, a heart (the neighbour) */
 build('ig5u1', book(180, 950, 1.5) + lantern(470, 1170, 1.2) + crescent(1000, 300, 1.6) + mosque(230, 370, 1.6) + heart(660, 1150, 1.1) + palm(1060, 600, 1.4) + lantern(1060, 930, 1.2),
   `${book(300, 760, 2)}${lantern(600, 760, 2)}${crescent(900, 740, 2)}${mosque(1180, 770, 2.2)}`);
+build('ig5u2', lantern(170, 950, 1.6) + book(470, 1170, 1.2) + crescent(1000, 300, 1.5) + mosque(230, 370, 1.6) + book(660, 1150, 1.1) + palm(1060, 600, 1.4) + lantern(1060, 930, 1.2),
+  `${lantern(300, 770, 2.2)}${book(600, 760, 2)}${mosque(900, 770, 2.2)}${crescent(1180, 760, 2)}`);
