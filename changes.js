@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-11', title: 'صور جولة السرعة أكبر',
+    items: [
+      { text: 'صورة جولة السرعة صارت كبيرة وتملأ المساحة، والجملة والأزرار ظاهرة' },
+      { text: 'صور بدون عيون زائدة: رفوف البقالة بلا وجوه، وثلاثة خيول وثلاثة جمال بدل الزحام' }
+    ] },
   { date: '2026-12-10', title: 'علامة «✅ خلّصتها» على الوحدات المنتهية',
     items: [
       { text: 'الوحدة التي أنهى الطالب أسئلتها ولعبتها تظهر بعلامة خضراء «✅ خلّصتها» بدل «كمّل»، وريشو يهنئه ويدله على الوحدة التالية' },

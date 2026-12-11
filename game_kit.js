@@ -223,6 +223,7 @@
       say(intro, 'point');
       await next(T('Go! ▸', 'يلّا! ◂'));
       const list = shuffle(items).slice(0, rounds); let streak = 0;
+      const box = $('.sceneBox'), big = list.some(it => it.pic); if (big) box.classList.add('speed');
       for (let i = 0; i < list.length; i++) {
         const it = list[i];
         if (show) show(it);
@@ -242,6 +243,7 @@
         }
         await sleep(reduceMotion ? 1200 : 2500);
       }
+      box.classList.remove('speed');
       setTray(null);
     }
 

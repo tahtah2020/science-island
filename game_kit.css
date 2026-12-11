@@ -192,3 +192,17 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
   .stats span{font-size:13.5px;padding:5px 11px}
 }
 @media (max-width:360px){ .panel .btn{font-size:15px;padding:9px 8px} .btn.pick{font-size:14px} }
+/* Speed Round with pictures: the stage grows and the picture fills the space left by the sentence (owner, 11 Dec 2026: the pictures were too small) */
+.sceneBox.speed{min-height:min(480px,max(300px,calc(100svh - 380px)))}
+.sceneBox.speed .veil{padding:8px}
+.sceneBox.speed .veilCard{flex:1;align-self:stretch;margin:0;max-width:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px;justify-items:center}
+.sceneBox.speed .veilCard svg{width:100%;height:100%;max-height:none;min-height:0}
+.sceneBox.speed .veilCard strong{font-size:clamp(17px,3.6vw,24px)}
+@media (max-height:520px) and (orientation:landscape){
+  .sceneBox.speed{min-height:max(200px,calc(100svh - 150px))}
+  .sceneBox.speed .veilCard{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:12px}
+  .sceneBox.speed .veilCard svg{grid-column:1;grid-row:1/-1}
+  .sceneBox.speed .veilCard small{grid-column:2;grid-row:2}
+  .sceneBox.speed .veilCard strong{grid-column:2;grid-row:3}
+  .sceneBox.speed .veilCard span{grid-column:2;grid-row:4}
+}
