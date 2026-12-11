@@ -1,0 +1,26 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  1024,
+  576
+ ],
+ "style": "Style: high quality 2D cartoon background art for a children's video game, soft cel shading, bright cheerful harmonious colours, wide picture. Absolutely no text, no letters, no numbers, no symbols, no writing anywhere.",
+ "images": [
+  {
+   "file": "bg_world",
+   "prompt": "Wide illustrated fantasy adventure game world map seen from above, a long blue river (like the Nile) winding through green fields from bottom to top, with six separate small areas along it: a colourful fruit and vegetable market, a modern school building, a football stadium, a sweet shop, a bakery and juice shop, and a puzzle tower. Little dirt paths connect them. Palm trees, small plain flat-roofed beige houses, no domes, no pyramids. Bright cheerful colours, no people, no text.",
+   "seed": 9141,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "bg_market",
+   "prompt": "Wide scene of a modern Egyptian neighbourhood fruit and vegetable market street in Cairo in the morning: wooden stalls piled with oranges, mangoes, bananas, tomatoes and watermelons under colourful striped cloth shades, a juice shop on the side, plain flat-roofed beige apartment buildings behind with balconies, a few palm trees, blue sky. No domes, no pyramids, no people, no text, a clear empty paved ground strip at the bottom.",
+   "seed": 9151,
+   "n": 1,
+   "ref": null
+  }
+ ],
+ "exact_size": true
+}
