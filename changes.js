@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'مراجعة علوم تانية إعدادي – الوحدة الأولى',
+    items: [
+      { text: 'تلميح في كل سؤال (٢٠٥ سؤالًا في كل مسار)' },
+      { text: 'سؤال جديد من الكتاب: متوسط طاقة حركة الجزيئات في الكوبين' },
+      { text: 'صورة لكل جملة في جولة السرعة في معمل الحرارة', links: [{ label: 'معمل الحرارة', href: 'heatlab.html', ch: 'p2u1' }] }
+    ] },
   { date: '2026-12-12', title: 'علوم أولى إعدادي: الوحدة الثالثة «الكائنات الحية تركيبها وعملياتها» (عربي)',
     items: [
       { text: '١١٢ سؤالًا من الكتاب بالترتيب، وكل سؤال له تلميح' },
