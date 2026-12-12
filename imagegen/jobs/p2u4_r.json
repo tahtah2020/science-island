@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p2g_crater_r",
+   "seed": 4501,
+   "n": 2,
+   "ref": null,
+   "prompt": "A natural meteor impact crater in an empty flat sandy desert, seen from above at an angle: a big round bowl dug INTO the ground, its inside slopes down to a lower sandy floor, and a low raised rim of rough broken natural rock and sand all around the edge, the rim irregular and natural like the ground was pushed up by a blast. NOT built by people: NO bricks, NO stacked stones, NO wall, NO well. Clear blue sky. NO rock in the sky, NO falling object, NO fire, NO meteor, NO smoke. No people, no hands."
+  },
+  {
+   "file": "p2g_galena_r",
+   "seed": 4508,
+   "n": 2,
+   "ref": null,
+   "prompt": "Close-up of a natural lump of the mineral galena: several dark silver-grey cubic crystals grown together, their flat faces strongly reflecting light like polished metal, with bright white shine highlights and mirror-like reflections on every face, on a plain white table. It must clearly look shiny like metal, NOT dull, NOT matte. No people, no hands."
+  },
+  {
+   "file": "p2g_island_r",
+   "seed": 4515,
+   "n": 2,
+   "ref": null,
+   "prompt": "A wide volcanic field on dry land in a rocky desert: a broad plain of dark black and brown cooled lava rock with several small rounded old volcanic cones rising from it, sandy desert ground around, clear blue sky. NO sea, NO ocean, NO water, NO island, NO smoke, NO fire, NO glowing lava, NO buildings. No people, no hands."
+  }
+ ]
+}
