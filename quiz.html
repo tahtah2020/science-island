@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
+.numbox:has(.was){flex-wrap:wrap;align-content:center;row-gap:2px}.numbox .was{display:block;flex-basis:100%;text-align:center;font-size:15px;font-weight:800;color:#b3401f;margin-bottom:2px}.numbox .was s{color:#e2603f}
 :root{
   --navy:#1f3d57; --ink:#3a5c75; --card:rgba(255,250,240,.95);
   --primary:#23799f; --primary-d:#1b6182; --mint:#bfe8d6; --mint-d:#8fd3b8;
@@ -425,9 +426,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t023429"></script>
-<script src="chapters.js?v=20261212t023429"></script>
-<script src="common.js?v=20261212t023429"></script>
+<script src="firebase-config.js?v=20261212t115258"></script>
+<script src="chapters.js?v=20261212t115258"></script>
+<script src="common.js?v=20261212t115258"></script>
 <script>
 (() => {
 'use strict';
@@ -978,7 +979,7 @@ function ask(q) {
     /* a number answer (Math): type it on the number pad. Two tries; the right number is shown after the second.
        q.answer is the number as text ('12.42'); 0.50 equals 0.5 unless q.exact is true (a question about writing zeros) */
     else if (q.type === 'num') {
-      const ans = String(q.answer), maxTries = 2;
+      const ans = String(q.answer), maxTries = q.oneTry ? 1 : 2;   // a test item (oneTry) gets one try, like every other test question (owner, 12 Dec 2026)
       /* Grade 3 Arabic books write numbers in Arabic-Indic digits (٠١٢…): window.CHAPTER.arDigits shows the pad and the box in them (the value stays 0-9) */
       const AD = AR && (window.CHAPTER || {}).arDigits, dg = t => AD ? String(t).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫') : t;
       const same = s => (q.exact ? s === ans : s !== '' && s !== '.' && Math.abs(Number(s) - Number(ans)) < 1e-9);
@@ -1005,7 +1006,11 @@ function ask(q) {
       check.onclick = () => {
         if (finished || check.disabled) return; tries++;
         if (same(val)) { box.classList.add('lock'); lockAll(); finish(true, tries === 1); return; }
-        if (tries >= maxTries) { box.classList.add('bad'); lockAll(); val = ans; paintBox(); box.classList.add('lock'); box.classList.remove('bad'); finish(false, false); return; }
+        if (tries >= maxTries) {   // show the child's own number crossed out above the right one, so it is clear which number was marked wrong (owner, 12 Dec 2026)
+          const was = val; lockAll(); val = ans; paintBox(); box.classList.add('lock');
+          box.insertAdjacentHTML('afterbegin', `<span class="was" dir="${AR ? 'rtl' : 'ltr'}">${T('Your answer', 'إجابتك')}: <bdi dir="ltr"><s>${esc(dg(was))}</s></bdi> ✗ — ${T('the right answer', 'الإجابة الصح')}:</span>`);
+          finish(false, false); return;
+        }
         sfx.bad(); box.classList.add('bad'); val = ''; paintBox(); box.classList.add('bad');
         say(q.hint ? T('Not quite. ', G('قرّبت! ', 'قرّبتي! ')) + hintHTML() : T('Not quite. Check your number and try again!', G('قرّبت! راجع الرقم وجرّب تاني.', 'قرّبتي! راجعي الرقم وجرّبي تاني.')), 'think');
       };
