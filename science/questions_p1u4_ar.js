@@ -267,7 +267,7 @@ const SCENE = {
   ship: ['سفينة شراعية قديمة قرب شاطئ جزيرة في الليل', 'p1s_ship']
 };
 const ADD = {
-  S1: { 4: 'solar' }, S2: { 3: 'saturn' }, S3: { 5: 'mars', 6: 'jupiter' }, S4: { 3: 'uranus', 4: 'mercury' },
+  S2: { 3: 'saturn' }, S3: { 5: 'mars', 6: 'jupiter' }, S4: { 3: 'uranus', 4: 'mercury' },
   S5: { 1: 'earth' }, S6: { 1: 'earth' }, S7: { 1: 'sundial' }, S8: { 3: 'stick', 5: 'stick' }, S9: { 7: 'tree' },
   S11: { 5: 'sunrise' }, S13: { 4: 'melon' },
   O1: { 1: 'fullmoon', 5: 'scope' }, O5: { 3: 'lamp', 7: 'torch' }, O6: { 2: 'redmoon' }, O8: { 1: 'fullmoon' }, W1: { 1: 'ship' }

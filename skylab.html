@@ -218,7 +218,7 @@ async function mission1() {
     hint: T('We breathe one of these two gases.', 'إحنا بنتنفس واحد من الغازين دول.'),
     ok: T(`The Earth’s atmosphere is mainly ${kw('nitrogen and oxygen')}. Venus and Mars have mainly carbon dioxide.`, `غلاف الأرض الجوي أساسه ${kw('النيتروجين والأكسجين')}، أما الزهرة والمريخ فأساس غلافهم ثاني أكسيد الكربون.`) });
 
-  pic1('p1s_solar');
+  pic1('p1s_telescope');
   g.say(T('Look at the table of diameters in your book. Which planet is the biggest of all?', P('افتكر جدول الأقطار في الكتاب. أنهي كوكب هو الأكبر قطرًا في المجموعة الشمسية كلها؟', 'افتكري جدول الأقطار في الكتاب. أنهي كوكب هو الأكبر قطرًا في المجموعة الشمسية كلها؟')), 'think');
   await g.choice({ options: [T('Jupiter', 'المشتري'), T('Saturn', 'زحل'), T('Neptune', 'نبتون')], correct: T('Jupiter', 'المشتري'),
     hint: T('Its diameter is about 143 thousand km.', 'قطره حوالي 143 ألف كيلومتر.'),
