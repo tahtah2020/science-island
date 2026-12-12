@@ -1,0 +1,95 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p2s_spoon_tea",
+   "prompt": "A metal teaspoon standing in a glass cup of hot tea with a little steam, on a saucer, plain light table.",
+   "seed": 1900,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_wax_pins",
+   "prompt": "A science lab: a horizontal copper rod held by a clamp stand, a small flame under one end, and three small metal pins stuck under the rod with drops of wax, one pin falling down near the flame. No people.",
+   "seed": 1907,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_heater_object",
+   "prompt": "A small wooden block resting directly on top of a hot electric heater with glowing orange bars, plain room wall behind. No people.",
+   "seed": 1914,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_pot_handle",
+   "prompt": "A steel cooking pot with a long metal handle on a gas stove flame, steam rising from the pot. No people.",
+   "seed": 1921,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_room_heater",
+   "prompt": "A cosy living room with an oil-filled radiator heater standing on the floor by the wall, curtains, a sofa, warm light. No people.",
+   "seed": 1928,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_sea_breeze",
+   "prompt": "A sunny beach in the daytime: sand and palm trees on the left, calm blue sea on the right, a few light clouds, the palm leaves blown from the sea toward the land. No people.",
+   "seed": 1935,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_eagle",
+   "prompt": "One large brown eagle gliding high in a blue sky with its wings spread wide and still, seen from below, natural bird.",
+   "seed": 1942,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_pot_convection",
+   "prompt": "A glass pot of water on a small flame in a school lab, with tiny pieces of purple colour moving up in the middle of the water and down at the sides. No people.",
+   "seed": 1949,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_sun_earth",
+   "prompt": "The bright Sun on the left and the planet Earth on the right in dark space, with soft yellow light rays going from the Sun to the Earth.",
+   "seed": 1956,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_snake",
+   "prompt": "One brown snake on a rock at night under a dark blue sky with the moon, its head raised, looking toward a small grey field mouse far away in the grass. Natural animals.",
+   "seed": 1963,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_thermal_cat",
+   "prompt": "A thermal camera picture of a sitting cat: the cat glows in red, orange and yellow on a dark blue background, like a heat image.",
+   "seed": 1970,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2s_sunshine",
+   "prompt": "A boy seen from behind sitting on a park bench in bright warm sunshine, the Sun shining in the sky, green trees. The boy's face is not visible.",
+   "seed": 1977,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
