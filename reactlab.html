@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Lab · Matter and Chemical Reactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t215923">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Reaction Lab.</noscript>
+<script src="firebase-config.js?v=20261212t215923"></script>
+<script src="chapters.js?v=20261212t215923"></script>
+<script src="common.js?v=20261212t215923"></script>
+<script src="science/p2_art.js?v=20261212t215923"></script>
+<script src="game_kit.js?v=20261212t215923"></script>
+<script>
+(() => {
+'use strict';
+/* Reaction Lab · the game of Prep 2, Unit 2 "Matter and Chemical Reactions" (Arabic book «اكتشف وتعلم», pages 40-63). Built on the game kit (game_kit.js).
+   Stage 1 (Warm Up): physical or chemical change? (pages 40-41, 46)
+   Stage 2 (Missions): 1) evidence of a chemical reaction: gas, precipitate, colour, light and heat, sugar, soap (pages 41-46)
+                       2) the chemical equation: reactants and products, states, conservation of mass, balancing, Lavoisier (pages 49-56)
+                       3) nutrition chemistry: carbohydrates, sugars, iodine, fats, Sudan 4, proteins, biuret, enzymes (pages 57-63)
+   Stage 3 (Speed Round): a carbohydrate source or a protein source? (pages 57, 61)
+   Pictures: science/assets/p2r_*.webp, made with the site's picture generator (job p2u2 on branch images) and checked one by one;
+   the equations and the balance are drawn in code. Labels that would give an answer appear only after it. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1;
+const L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#f3ecfb';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+
+const sc = { mode: 'photo', img: 'p2r_ice', eq: [], note: '', left: '', right: '', tilt: 0 };
+
+/* ---------- an equation on a lab card, drawn in code (Latin letters, read left to right) ---------- */
+function eqScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/><rect x="18" y="34" width="384" height="212" rx="18" fill="#ffffff" stroke="#9c7fd0" stroke-width="4"/>`;
+  const n = sc.eq.length, top = 140 - (n - 1) * 26;
+  sc.eq.forEach((line, i) => { s += L(210, top + i * 52, line, { fs: n > 1 ? 21 : 24, fill: '#3b2a63' }); });
+  if (sc.note) s += W(210, 230, sc.note, { fs: 14, fill: '#6b4fa3' });
+  return s;
+}
+/* ---------- a two-pan balance (the conservation of mass) ---------- */
+function balanceScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/><rect x="40" y="244" width="340" height="14" rx="6" fill="#b9a3dc"/>`;
+  s += `<path d="M210 244V86" stroke="#6b4fa3" stroke-width="8" stroke-linecap="round"/><path d="M180 244h60l-30 -22z" fill="#6b4fa3"/>`;
+  const t = sc.tilt * 10, yl = 86 + t, yr = 86 - t;
+  s += `<path d="M86 ${yl}L334 ${yr}" stroke="#6b4fa3" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="86" r="8" fill="#ffd54f" stroke="#6b4fa3" stroke-width="3"/>`;
+  [[86, yl, sc.left], [334, yr, sc.right]].forEach(([x, y, tx]) => {
+    s += `<path d="M${x} ${y}L${x - 52} ${y + 70}M${x} ${y}L${x + 52} ${y + 70}" stroke="#9c7fd0" stroke-width="2.5"/>
+      <path d="M${x - 64} ${y + 70}H${x + 64}Q${x + 56} ${y + 100} ${x} ${y + 100}Q${x - 56} ${y + 100} ${x - 64} ${y + 70}Z" fill="#e7dcf7" stroke="#6b4fa3" stroke-width="3"/>`;
+    s += L(x, y + 92, tx, { fs: 15, fill: '#3b2a63' });
+  });
+  return s;
+}
+function render() {
+  clipN = 0;
+  return ({ photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), eq: eqScene, balance: balanceScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p2u2', logo: '⚗️', title: ['Reaction Lab', 'معمل التفاعلات'], sub: ['Unit 2 · Matter and Chemical Reactions', 'الوحدة 2 · المادة والتفاعلات الكيميائية'],
+  bg: 'science/assets/bg_p2u2.svg', bgc: '#efe3fb', label: ['Reaction Lab', 'معمل التفاعلات'], render });
+const kw = g.kw;
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+/* one question with three answers: the right one first (the kit mixes them) */
+const ask = (q, right, wrong, hint, ok, reveal) => { g.say(q, 'think'); return g.choice({ options: [right, ...wrong], correct: right, hint, ok, reveal }); };
+
+/* ---------- Stage 1 · Warm Up: physical or chemical change? ---------- */
+async function stage1() {
+  set({ mode: 'photo', img: 'p2r_ice' });
+  g.say(T('A physical change changes only the state or the shape. A chemical change makes new substances. Look at each picture: which change is it?', 'التغير الفيزيائي بيغيّر الحالة أو الشكل بس. والتغير الكيميائي بيكوّن مواد جديدة. بص على كل صورة: ده تغير إيه؟'), 'point');
+  await g.next();
+  const PH = T('Physical change', 'تغير فيزيائي'), CH = T('Chemical change', 'تغير كيميائي');
+  for (const [img, en, ar, k, wen, war] of [
+    ['p2r_ice', 'Ice melting', 'انصهار الثلج', 'p', 'Only the state changes: solid ice becomes liquid water.', 'الحالة بس اللي اتغيرت: الثلج الصلب بقى ماء سائل.'],
+    ['p2r_wood', 'Wood burning', 'احتراق الخشب', 'c', 'New substances form: ash, smoke and gases.', 'بتتكون مواد جديدة: رماد ودخان وغازات.'],
+    ['p2r_dew', 'Water vapour turning to drops', 'تكثف بخار الماء إلى قطرات', 'p', 'Only the state changes: gas becomes liquid.', 'الحالة بس اللي اتغيرت: غاز بقى سائل.'],
+    ['p2r_apple', 'A cut apple turning brown', 'تلون التفاحة المقطوعة بالبني', 'c', 'The apple reacts with oxygen in the air.', 'التفاحة بتتفاعل مع أكسجين الهوا.'],
+    ['p2r_rust', 'Iron rusting in moist air', 'صدأ الحديد في الهواء الرطب', 'c', 'Rust is a new substance.', 'الصدأ مادة جديدة.'],
+    ['p2r_eggfry', 'Frying an egg', 'قلي البيضة', 'c', 'The egg cannot go back to how it was.', 'البيضة مش بترجع زي ما كانت.']]) {
+    set({ mode: 'photo', img });
+    g.say(T(`${en}: physical or chemical change?`, `${ar}: تغير فيزيائي ولا كيميائي؟`), 'think');
+    await pickT({ buttons: [{ label: PH, value: 'p', c: 0 }, { label: CH, value: 'c', c: 2 }], correct: k,
+      hint: T('Did a new substance form, or did only the state or shape change?', 'اتكونت مادة جديدة، ولا الحالة أو الشكل بس اللي اتغير؟'),
+      ok: T(`${kw(k === 'p' ? 'Physical change' : 'Chemical change')}: ${wen}`, `${kw(k === 'p' ? 'تغير فيزيائي' : 'تغير كيميائي')}: ${war}`) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Chemical reactions', 'التفاعلات الكيميائية'));
+  set({ mode: 'photo', img: 'p2r_balloon' });
+  await ask(T('We put baking soda in the balloon and vinegar in the bottle. When they mix, the balloon blows up. Which gas fills it?', 'حطينا بيكربونات صوديوم في البالونة وخل في الزجاجة. لما اختلطوا البالونة اتنفخت. إيه الغاز اللي ملاها؟'),
+    T('Carbon dioxide', 'ثاني أكسيد الكربون'), [T('Oxygen', 'الأكسجين'), T('Water vapour', 'بخار الماء')],
+    T('It is the gas that puts out a burning splint.', 'هو الغاز اللي بيطفي الشظية المشتعلة.'),
+    T(`${kw('Carbon dioxide')} is given off: a gas is one sign of a chemical reaction.`, `بيتصاعد ${kw('ثاني أكسيد الكربون')}: تصاعد غاز من أدلة حدوث التفاعل الكيميائي.`));
+  set({ mode: 'photo', img: 'p2r_tubes' });
+  await ask(T('We add silver nitrate solution to salt solution. What do we see?', 'ضفنا محلول نترات الفضة على محلول ملح الطعام. هنشوف إيه؟'),
+    T('A white precipitate forms', 'يتكون راسب أبيض'), [T('A blue gas comes off', 'يتصاعد غاز أزرق'), T('Nothing happens', 'مفيش حاجة بتحصل')],
+    T('Silver chloride does not dissolve in water.', 'كلوريد الفضة مش بيدوب في الماء.'),
+    T(`A ${kw('white precipitate')} of silver chloride forms. It turns violet in sunlight.`, `يتكون ${kw('راسب أبيض')} من كلوريد الفضة، وبيتحول للبنفسجي في ضوء الشمس.`));
+  set({ mode: 'photo', img: 'p2r_zinc' });
+  await ask(T('We put zinc pieces in blue copper sulphate solution. What happens to the colour of the solution?', 'حطينا قطع خارصين في محلول كبريتات النحاس الأزرق. لون المحلول بيحصله إيه؟'),
+    T('The blue colour fades until it is colourless', 'اللون الأزرق يختفي ويبقى المحلول عديم اللون'), [T('It turns red', 'يبقى أحمر'), T('It stays blue', 'يفضل أزرق')],
+    T('Zinc sulphate solution has no colour.', 'محلول كبريتات الخارصين ملوش لون.'),
+    T(`The solution becomes ${kw('colourless')} (zinc sulphate) and reddish-brown copper appears.`, `المحلول بيبقى ${kw('عديم اللون')} (كبريتات خارصين) ويظهر نحاس بني محمر.`));
+  set({ mode: 'photo', img: 'p2r_mgacid' });
+  await ask(T('A magnesium ribbon in dilute hydrochloric acid makes bubbles. Which gas is it?', 'شريط الماغنسيوم في حمض الهيدروكلوريك المخفف بيعمل فقاقيع. ده غاز إيه؟'),
+    T('Hydrogen', 'الهيدروجين'), [T('Carbon dioxide', 'ثاني أكسيد الكربون'), T('Chlorine', 'الكلور')],
+    T('The metal takes the place of the hydrogen in the acid.', 'الفلز بياخد مكان الهيدروجين في الحمض.'),
+    T(`${kw('Hydrogen')} gas comes off.`, `بيتصاعد غاز ${kw('الهيدروجين')}.`));
+  set({ mode: 'photo', img: 'p2r_mgribbon' });
+  await ask(T('We will burn this magnesium ribbon. Why must we wear a face shield?', 'هنحرق شريط الماغنسيوم ده. ليه لازم نلبس قناع الوجه؟'),
+    T('It burns with a very bright light', 'لأنه بيشتعل بضوء ساطع جدًا'), [T('It gives off a bad smell', 'لأنه بيطلع ريحة وحشة'), T('It makes a loud sound', 'لأنه بيعمل صوت عالي')],
+    T('Think about what reaches your eyes.', 'فكّر في اللي بيوصل لعينيك.'),
+    T(`It burns with a ${kw('bright light')} and heat, and leaves white magnesium oxide powder.`, `بيشتعل بـ${kw('ضوء ساطع')} وحرارة، ويفضل مسحوق أبيض من أكسيد الماغنسيوم.`));
+  set({ mode: 'photo', img: 'p2r_sugar' });
+  await ask(T('We heat sugar strongly. It smells of caramel and smoke comes off. What black substance is left?', 'سخّنا السكر بشدة. طلعت ريحة كراميل ودخان. إيه المادة السودا اللي فضلت؟'),
+    T('Carbon', 'الكربون'), [T('Iron', 'الحديد'), T('Salt', 'ملح')],
+    T('Sugar is made of carbon, hydrogen and oxygen.', 'السكر مكوّن من كربون وهيدروجين وأكسجين.'),
+    T(`${kw('Carbon')} is left: sugar changed into new substances.`, `بيفضل ${kw('الكربون')}: السكر اتحول لمواد جديدة.`));
+  set({ mode: 'photo', img: 'p2r_soap' });
+  await ask(T('We make soap by heating oil at 40-50°C with the solution of which substance?', 'بنحضّر الصابون بتسخين الزيت عند ٤٠–٥٠ درجة مع محلول مادة إيه؟'),
+    T('Caustic soda', 'الصودا الكاوية'), [T('Sugar', 'السكر'), T('Vinegar', 'الخل')],
+    T('A strong base, also called sodium hydroxide.', 'قلوي قوي اسمه كمان هيدروكسيد الصوديوم.'),
+    T(`Oil + ${kw('caustic soda')} solution → soap.`, `زيت + محلول ${kw('الصودا الكاوية')} ← صابون.`));
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('The chemical equation', 'المعادلة الكيميائية'));
+  set({ mode: 'eq', eq: ['NaHCO₃ + HCl → NaCl + H₂O + CO₂'], note: '' });
+  await ask(T('In a chemical equation, where do we write the reactants?', 'في المعادلة الكيميائية، المتفاعلات بنكتبها فين؟'),
+    T('On the left of the arrow', 'على يسار السهم'), [T('On the right of the arrow', 'على يمين السهم'), T('Above the arrow', 'فوق السهم')],
+    T('The arrow points from the reactants to the products.', 'السهم بيشاور من المتفاعلات للنواتج.'),
+    T(`The ${kw('reactants')} are on the left and the products on the right.`, `${kw('المتفاعلات')} على اليسار والنواتج على اليمين.`), () => set({ note: T('reactants → products', 'متفاعلات ← نواتج') }));
+  set({ mode: 'eq', eq: ['… + H₂O(l) + CO₂(g)'], note: '' });
+  await ask(T('What does (g) after CO₂ mean?', 'الرمز (g) بعد CO₂ معناه إيه؟'),
+    T('A gas', 'غاز'), [T('A solid', 'مادة صلبة'), T('Dissolved in water', 'مذاب في الماء')],
+    T('(s) is a solid, (l) a liquid and (aq) dissolved in water.', '(s) صلب، و(l) سائل، و(aq) مذاب في الماء.'),
+    T(`(g) means a ${kw('gas')}.`, `(g) معناها ${kw('غاز')}.`));
+  set({ mode: 'eq', eq: ['2HgO —Δ→ 2Hg + O₂'], note: '' });
+  await ask(T('What does Δ on the arrow mean?', 'الرمز Δ على السهم معناه إيه؟'),
+    T('The reaction needs heat', 'التفاعل محتاج حرارة'), [T('A catalyst is used', 'بنستخدم عامل حفاز'), T('The acid is dilute', 'الحمض مخفف')],
+    T('A catalyst is written "cat".', 'العامل الحفاز بيتكتب cat.'),
+    T(`Δ means ${kw('heat')}.`, `Δ معناها ${kw('حرارة')}.`));
+
+  set({ mode: 'photo', img: 'p2r_scale' });
+  await ask(T('We mix two solutions in a sealed flask on a balance and a precipitate forms. What happens to the mass?', 'خلطنا محلولين في دورق مقفول على ميزان واتكون راسب. الكتلة بيحصلها إيه؟'),
+    T('It stays the same', 'تفضل زي ما هي'), [T('It increases', 'تزيد'), T('It decreases', 'تقل')],
+    T('Atoms are rearranged, not made or destroyed.', 'الذرات بيتعاد ترتيبها، مش بتتخلق ولا بتفنى.'),
+    T(`The mass ${kw('stays the same')}: the law of conservation of mass.`, `الكتلة ${kw('ثابتة')}: قانون بقاء الكتلة.`));
+  set({ mode: 'balance', left: '4.8 g + 3.2 g', right: '? g', tilt: 0 });
+  await ask(T('4.8 g of magnesium reacts with 3.2 g of oxygen. What is the mass of magnesium oxide?', 'ماغنسيوم كتلته ٤٫٨ جم اتفاعل مع ٣٫٢ جم أكسجين. كتلة أكسيد الماغنسيوم كام؟'),
+    T('8 g', '٨ جم'), [T('1.6 g', '١٫٦ جم'), T('4.8 g', '٤٫٨ جم')],
+    T('Add the masses of the reactants.', 'اجمع كتل المتفاعلات.'),
+    T(`4.8 + 3.2 = ${kw('8 g')}.`, `٤٫٨ + ٣٫٢ = ${kw('٨ جم')}.`), () => set({ right: '8 g' }));
+
+  set({ mode: 'eq', eq: ['2Mg + O₂ → ? MgO'], note: '' });
+  await ask(T('Balance the equation: what number goes before MgO?', 'وزن المعادلة: نكتب كام قبل MgO؟'),
+    T('2', '2'), [T('1', '1'), T('4', '4')],
+    T('Count the oxygen atoms on the left.', 'عُدّ ذرات الأكسجين على الشمال.'),
+    T(`2Mg + O₂ → ${kw('2')}MgO`, `2Mg + O₂ → ${kw('2')}MgO`), () => set({ eq: ['2Mg + O₂ → 2MgO'] }));
+  set({ mode: 'eq', eq: ['H₂ + I₂ → ? HI'], note: '' });
+  await ask(T('Balance it: what number goes before HI?', 'وزنها: نكتب كام قبل HI؟'),
+    T('2', '2'), [T('1', '1'), T('3', '3')],
+    T('There are 2 hydrogen atoms and 2 iodine atoms on the left.', 'على الشمال فيه ذرتين هيدروجين وذرتين يود.'),
+    T(`H₂ + I₂ → ${kw('2')}HI`, `H₂ + I₂ → ${kw('2')}HI`), () => set({ eq: ['H₂ + I₂ → 2HI'] }));
+  set({ mode: 'eq', eq: ['Fe₂O₃', '2Fe₂O₃'], note: '' });
+  await ask(T('When we balance an equation, what are we allowed to change?', 'لما نوزن معادلة، مسموح نغيّر إيه؟'),
+    T('The numbers before the formulas (coefficients)', 'المعاملات (الأرقام قبل الصيغ)'), [T('The small numbers in the formulas', 'الأرقام الصغيرة جوه الصيغ'), T('The symbols of the elements', 'رموز العناصر')],
+    T('Changing a formula makes a different substance.', 'تغيير الصيغة بيعمل مادة تانية.'),
+    T(`Change only the ${kw('coefficients')}, never the subscripts.`, `نغيّر ${kw('المعاملات')} بس، ومنغيرش الأرقام اللي في الصيغة.`));
+  set({ mode: 'eq', eq: ['CH₄ + 2O₂ → CO₂ + 2H₂O'], note: '' });
+  await ask(T('Which scientist first stated the law of conservation of mass and is called the father of modern chemistry?', 'مين العالم اللي صاغ قانون بقاء الكتلة لأول مرة ولقبه أبو الكيمياء الحديثة؟'),
+    T('Lavoisier', 'لافوازييه'), [T('Van Helmont', 'فان هلمونت'), T('Fleming', 'فلمنج')],
+    T('A French scientist who also named oxygen.', 'عالم فرنسي وهو كمان اللي سمّى الأكسجين.'),
+    T(`${kw('Lavoisier')}, who also proved that oxygen is needed for burning.`, `${kw('لافوازييه')}، وهو اللي أثبت إن الأكسجين لازم للاحتراق.`));
+}
+
+async function mission3() {
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('Nutrition chemistry', 'كيمياء التغذية'));
+  set({ mode: 'photo', img: 'p2r_bread' });
+  await ask(T('Bread is rich in carbohydrates. Which elements are carbohydrates made of?', 'العيش غني بالكربوهيدرات. الكربوهيدرات مكونة من عناصر إيه؟'),
+    T('Carbon, hydrogen and oxygen', 'كربون وهيدروجين وأكسجين'), [T('Carbon, hydrogen, oxygen and nitrogen', 'كربون وهيدروجين وأكسجين ونيتروجين'), T('Iron and calcium', 'حديد وكالسيوم')],
+    T('Nitrogen is in proteins.', 'النيتروجين موجود في البروتينات.'),
+    T(`Carbohydrates are made of ${kw('carbon, hydrogen and oxygen')}.`, `الكربوهيدرات مكونة من ${kw('الكربون والهيدروجين والأكسجين')}.`));
+  set({ mode: 'photo', img: 'p2r_grapes' });
+  await ask(T('Grape sugar is the simplest sugar. What is it called?', 'سكر العنب هو أبسط سكر. اسمه إيه؟'),
+    T('Glucose', 'الجلوكوز'), [T('Sucrose', 'السكروز'), T('Starch', 'النشا')],
+    T('It is a monosaccharide.', 'هو سكر أحادي.'),
+    T(`Grape sugar is ${kw('glucose')}, a monosaccharide.`, `سكر العنب هو ${kw('الجلوكوز')}، سكر أحادي.`));
+  set({ mode: 'photo', img: 'p2r_potato' });
+  await ask(T('We put iodine solution on a potato slice. What colour shows that it has starch?', 'حطينا محلول اليود على شريحة بطاطس. لون إيه يدل إن فيها نشا؟'),
+    T('Dark blue', 'أزرق داكن'), [T('Violet', 'بنفسجي'), T('Red', 'أحمر')],
+    T('Iodine is yellowish-brown before it meets starch.', 'اليود لونه أصفر بني قبل ما يقابل النشا.'),
+    T(`Iodine turns ${kw('dark blue')} with starch.`, `اليود بيتحول لـ${kw('أزرق داكن')} مع النشا.`));
+  set({ mode: 'photo', img: 'p2r_eggwhite' });
+  await ask(T('We add biuret solution to egg white. What colour shows protein?', 'ضفنا محلول البيوريت على زلال البيض. لون إيه يدل على البروتين؟'),
+    T('Violet', 'بنفسجي'), [T('Dark blue', 'أزرق داكن'), T('Orange-red', 'أحمر برتقالي')],
+    T('Biuret solution is blue at first.', 'محلول البيوريت لونه أزرق في الأول.'),
+    T(`Biuret turns ${kw('violet')} with protein.`, `البيوريت بيتحول لـ${kw('البنفسجي')} مع البروتين.`));
+  set({ mode: 'photo', img: 'p2r_yolk' });
+  await ask(T('Which solution makes a red layer on the surface when it meets fats in egg yolk?', 'محلول إيه بيعمل طبقة حمرا على السطح لما يقابل الدهون في صفار البيض؟'),
+    T('Sudan 4', 'سودان ٤'), [T('Iodine', 'اليود'), T('Benedict', 'بندكت')],
+    T('Benedict is for glucose and iodine is for starch.', 'بندكت للجلوكوز واليود للنشا.'),
+    T(`${kw('Sudan 4')} detects fats.`, `${kw('سودان ٤')} بيكشف عن الدهون.`));
+  set({ mode: 'photo', img: 'p2r_butter' });
+  await ask(T('Butter is rich in fats. Compared with carbohydrates, fats give…', 'الزبدة غنية بالدهون. بالمقارنة بالكربوهيدرات، الدهون بتدي…'),
+    T('More energy', 'طاقة أكبر'), [T('Less energy', 'طاقة أقل'), T('No energy', 'مفيش طاقة')],
+    T('Fats and carbohydrates are made of the same elements: carbon, hydrogen and oxygen.', 'الدهون والكربوهيدرات مكونة من نفس العناصر: كربون وهيدروجين وأكسجين.'),
+    T(`Fats give ${kw('more energy')} than carbohydrates.`, `الدهون بتدي ${kw('طاقة أكبر')} من الكربوهيدرات.`));
+  set({ mode: 'photo', img: 'p2r_meat' });
+  await ask(T('Meat is rich in proteins. What are the units that build proteins?', 'اللحوم غنية بالبروتينات. إيه الوحدات اللي بتبني البروتين؟'),
+    T('Amino acids', 'الأحماض الأمينية'), [T('Glucose', 'الجلوكوز'), T('Starch grains', 'حبيبات النشا')],
+    T('They contain nitrogen and dissolve in water.', 'فيها نيتروجين وبتدوب في الماء.'),
+    T(`Proteins are built of ${kw('amino acids')}, linked by enzymes.`, `البروتينات مبنية من ${kw('الأحماض الأمينية')}، والإنزيمات بتربطها ببعض.`));
+  set({ mode: 'photo', img: 'p2r_detergent' });
+  await ask(T('Some washing powders remove food stains with proteins that speed up reactions. What are they?', 'فيه مساحيق غسيل بتشيل بقع الأكل ببروتينات بتسرّع التفاعلات. اسمها إيه؟'),
+    T('Enzymes', 'الإنزيمات'), [T('Antibodies', 'الأجسام المضادة'), T('Fats', 'الدهون')],
+    T('They act as catalysts.', 'بتشتغل كعوامل حفازة.'),
+    T(`${kw('Enzymes')} are proteins that act as catalysts.`, `${kw('الإنزيمات')} بروتينات بتشتغل كعوامل حفازة.`));
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); }
+
+/* ---------- Stage 3 · Speed Round: carbohydrate or protein? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p2r_rice' });
+  const CA = T('Carbohydrate', 'كربوهيدرات'), PR = T('Protein', 'بروتين');
+  const it = (n, en, ar, ans, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
+  const items = [
+    it('p2r_loaf', 'Bread', 'العيش', 'c', 'Bread is rich in carbohydrates.', 'العيش غني بالكربوهيدرات.'),
+    it('p2r_rice', 'Rice', 'الأرز', 'c', 'Rice is rich in carbohydrates.', 'الأرز غني بالكربوهيدرات.'),
+    it('p2r_potato', 'Potatoes', 'البطاطس', 'c', 'Potatoes are rich in starch.', 'البطاطس غنية بالنشا.'),
+    it('p2r_grapes', 'Grapes', 'العنب', 'c', 'Grapes have glucose.', 'العنب فيه جلوكوز.'),
+    it('p2r_fish', 'Fish', 'السمك', 'p', 'Fish is an animal source of protein.', 'السمك مصدر حيواني للبروتين.'),
+    it('p2r_beans', 'Beans and lentils', 'البقوليات', 'p', 'Legumes are a plant source of protein.', 'البقوليات مصدر نباتي للبروتين.'),
+    it('p2r_eggwhite', 'Eggs', 'البيض', 'p', 'Eggs are rich in protein.', 'البيض غني بالبروتين.'),
+    it('p2r_meat', 'Meat', 'اللحوم', 'p', 'Meat is an animal source of protein.', 'اللحوم مصدر حيواني للبروتين.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: CA, value: 'c', c: 0 }, { label: PR, value: 'p', c: 2 }],
+    ask: T('Mainly carbohydrate or protein?', 'غني بالكربوهيدرات ولا بالبروتين؟'),
+    intro: T('Speed Round! Is each food mainly a source of carbohydrates or of proteins?', 'جولة السرعة! كل أكلة دي مصدر أساسي للكربوهيدرات ولا للبروتين؟'),
+    think: T('Carbohydrate or protein?', 'كربوهيدرات ولا بروتين؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Reaction Lab. We will spot chemical changes, write and balance equations and test our food.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في معمل التفاعلات. هنكتشف التغيرات الكيميائية، ونكتب المعادلات ونوزنها، ونختبر أكلنا.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في معمل التفاعلات. هنكتشف التغيرات الكيميائية، ونكتب المعادلات ونوزنها، ونختبر أكلنا.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('A chemical reaction breaks bonds and makes new ones. Mass is conserved, so equations must be balanced. Carbohydrates, fats and proteins are the chemistry of our food.',
+      'التفاعل الكيميائي بيكسر روابط ويكوّن روابط جديدة. والكتلة محفوظة، علشان كده لازم نوزن المعادلات. والكربوهيدرات والدهون والبروتينات هي كيمياء أكلنا.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

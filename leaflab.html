@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Energy Lab · Energy Flow in Photosynthesis and Cellular Respiration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t215923">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Green Energy Lab.</noscript>
+<script src="firebase-config.js?v=20261212t215923"></script>
+<script src="chapters.js?v=20261212t215923"></script>
+<script src="common.js?v=20261212t215923"></script>
+<script src="science/p2_art.js?v=20261212t215923"></script>
+<script src="game_kit.js?v=20261212t215923"></script>
+<script>
+(() => {
+'use strict';
+/* Green Energy Lab · the game of Prep 2, Unit 3 "Energy Flow in Photosynthesis and Cellular Respiration" (Arabic book «اكتشف وتعلم», pages 64-81). Built on the game kit (game_kit.js).
+   Stage 1 (Warm Up): green, coloured or colourless plastids? (page 67)
+   Stage 2 (Missions): 1) photosynthesis: Van Helmont, the chloroplast, chlorophyll and light, the equation, the variegated leaf, vertical farming (pages 65-74)
+                       2) cellular respiration: the bell jar, day and night, the mitochondrion, muscle cells, the equation, building up and breaking down (pages 75-81)
+   Stage 3 (Speed Round): photosynthesis or cellular respiration? (pages 65-81)
+   Pictures: science/assets/p2p_*.webp, made with the site's picture generator (job p2u3 on branch images) and checked one by one;
+   the chloroplast, the mitochondrion, the light spectrum and the equations are drawn in code. Labels that would give an answer appear only after it. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1, at = A.at;
+const L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#eaf6e6';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+const line = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#1f3d57" stroke-width="1.6"/>`;
+
+const sc = { mode: 'photo', img: 'p2p_spinachleaf', eq: [], named: 0 };
+
+/* ---------- the chloroplast, drawn in code (page 66) ---------- */
+function chloroScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>
+    <ellipse cx="200" cy="140" rx="160" ry="92" fill="#cdeec0" stroke="#2f7d3a" stroke-width="5"/>
+    <ellipse cx="200" cy="140" rx="150" ry="83" fill="#e4f7da" stroke="#5aa64a" stroke-width="2.5"/>`;
+  const stacks = [[110, 150], [170, 118], [230, 160], [290, 126]];
+  stacks.forEach(([x, y], i) => {
+    for (let k = 0; k < 5; k++) s += `<rect x="${x - 20}" y="${y - 22 + k * 9}" width="40" height="7" rx="3.5" fill="#3fa34d" stroke="#1f6b2c" stroke-width="1.4"/>`;
+    if (i < stacks.length - 1) { const [x2, y2] = stacks[i + 1]; s += `<path d="M${x + 20} ${y}L${x2 - 20} ${y2}" stroke="#3fa34d" stroke-width="3"/>`; }
+  });
+  if (sc.named > 0) s += W(110, 98, T('Grana (stacks of discs)', 'جرانا (أقراص)'), { fs: 12.5 }) + line(110, 102, 110, 126);
+  if (sc.named > 1) s += W(200, 214, T('Stroma', 'الحشوة'), { fs: 13 });
+  return s;
+}
+/* ---------- the light spectrum through a prism (page 67) ---------- */
+const SPEC = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#3949ab', '#8e24aa'];
+function specScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#24313f"/><path d="M20 128L150 136" stroke="#ffffff" stroke-width="8"/>
+    <path d="M150 70L200 200H100Z" fill="rgba(220,240,255,.55)" stroke="#e8f4ff" stroke-width="3"/>`;
+  SPEC.forEach((c, i) => { s += `<path d="M165 ${128 + i * 2}L400 ${60 + i * 26}L400 ${84 + i * 26}L165 ${130 + i * 2}Z" fill="${c}" opacity=".92"/>`; });
+  return s;
+}
+/* ---------- the mitochondrion, drawn in code (page 76) ---------- */
+function mitoScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#fbefe6"/>
+    <path d="M70 140C70 70 160 52 220 64C300 50 360 90 352 146C346 210 270 222 210 214C140 226 70 206 70 140Z" fill="#f7c9a8" stroke="#b5562b" stroke-width="5"/>
+    <path d="M86 140C86 84 160 72 220 80C292 70 338 100 334 146C330 196 268 202 210 198C150 208 86 192 86 140Z" fill="#fde3d2" stroke="#d07a4a" stroke-width="2"/>`;
+  let d = 'M96 140';
+  for (let x = 110; x <= 320; x += 30) d += `L${x} 100L${x + 8} 100L${x + 8} 140L${x + 15} 140L${x + 15} 180L${x + 23} 180L${x + 23} 140`;
+  s += `<path d="${d}" fill="none" stroke="#b5562b" stroke-width="3.5" stroke-linejoin="round"/>`;
+  if (sc.named > 0) s += W(210, 40, T('Cristae', 'الأعراف'), { fs: 14 }) + line(210, 44, 210, 98);
+  return s;
+}
+/* ---------- an equation on a lab card ---------- */
+function eqScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/><rect x="18" y="54" width="384" height="172" rx="18" fill="#ffffff" stroke="#4f9a3a" stroke-width="4"/>`;
+  const n = sc.eq.length, top = 146 - (n - 1) * 24;
+  sc.eq.forEach((l, i) => { s += (/[A-Za-z]/.test(l) ? L : W)(210, top + i * 48, l, { fs: n > 1 ? 19 : 22, fill: '#1f4d2a' }); });
+  return s;
+}
+function render() {
+  clipN = 0;
+  return ({ photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), chloro: chloroScene, spec: specScene, mito: mitoScene, eq: eqScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p2u3', logo: '🌿', title: ['Green Energy Lab', 'معمل الطاقة الخضراء'], sub: ['Unit 3 · Photosynthesis and Respiration', 'الوحدة 3 · البناء الضوئي والتنفس الخلوي'],
+  bg: 'science/assets/bg_p2u3.svg', bgc: '#e3f4dc', label: ['Green Energy Lab', 'معمل الطاقة الخضراء'], render });
+const kw = g.kw;
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+const ask = (q, right, wrong, hint, ok, reveal) => { g.say(q, 'think'); return g.choice({ options: [right, ...wrong], correct: right, hint, ok, reveal }); };
+
+/* ---------- Stage 1 · Warm Up: which plastids? ---------- */
+async function stage1() {
+  set({ mode: 'photo', img: 'p2p_spinachleaf' });
+  g.say(T('Plants have three kinds of plastids: green, coloured and colourless. Look at each plant part: which plastids does it have?', 'النبات فيه ٣ أنواع من البلاستيدات: خضراء وملونة وعديمة اللون. بص على كل جزء من النبات: فيه بلاستيدات إيه؟'), 'point');
+  await g.next();
+  const GR = T('Green', 'خضراء'), CO = T('Coloured', 'ملونة'), NO = T('Colourless', 'عديمة اللون');
+  for (const [img, en, ar, k] of [['p2p_spinachleaf', 'Spinach leaves', 'أوراق السبانخ', 'g'], ['p2p_plums', 'Plum fruits', 'ثمار البرقوق', 'c'], ['p2p_tuber', 'Potato tubers', 'درنات البطاطس', 'n'],
+    ['p2p_petals', 'Flower petals', 'بتلات الأزهار', 'c'], ['p2p_molokhia', 'Molokhia stems and leaves', 'سيقان وأوراق الملوخية', 'g'], ['p2p_sweetpotato', 'Sweet potato roots', 'جذور البطاطا', 'n']]) {
+    set({ mode: 'photo', img });
+    g.say(T(`${en}: which plastids?`, `${ar}: فيها بلاستيدات إيه؟`), 'think');
+    await pickT({ buttons: [{ label: GR, value: 'g', c: 0 }, { label: CO, value: 'c', c: 1 }, { label: NO, value: 'n', c: 2 }], correct: k,
+      hint: T('Green parts make food in the light; parts under the soil have no colour.', 'الأجزاء الخضراء بتصنع الغذاء في الضوء، والأجزاء اللي تحت التربة ملهاش لون.'),
+      ok: T(`${kw(en)}: ${k === 'g' ? 'green plastids (chloroplasts)' : k === 'c' ? 'coloured plastids' : 'colourless plastids'}.`, `${kw(ar)}: ${k === 'g' ? 'بلاستيدات خضراء' : k === 'c' ? 'بلاستيدات ملونة' : 'بلاستيدات عديمة اللون'}.`) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Photosynthesis', 'عملية البناء الضوئي'));
+  set({ mode: 'photo', img: 'p2p_willow' });
+  await ask(T('Van Helmont grew a willow for 5 years. The tree gained about 73 kg, but the soil lost only 55 g. What was the main factor in its growth?', 'فان هلمونت زرع شجرة صفصاف ٥ سنين. الشجرة زادت حوالي ٧٣ كجم، والتربة نقصت ٥٥ جرام بس. إيه العامل الرئيسي في نموها؟'),
+    T('Water', 'الماء'), [T('The soil', 'التربة'), T('Fertiliser', 'السماد')],
+    T('What was the only thing he added to the pot?', 'إيه الحاجة الوحيدة اللي كان بيضيفها للأصيص؟'),
+    T(`He gave it only ${kw('water')}: growth does not come mainly from the soil.`, `كان بيرويها بـ${kw('الماء')} بس: النمو مش جاي أساسًا من التربة.`));
+  set({ mode: 'chloro', named: 0 });
+  await ask(T('This is a chloroplast. On which part do the light reactions happen?', 'دي بلاستيدة خضراء. التفاعلات الضوئية بتحصل على أي جزء؟'),
+    T('The membranes of the discs (grana)', 'أغشية الأقراص (الجرانا)'), [T('The stroma', 'الحشوة'), T('The outer membrane', 'الغشاء الخارجي')],
+    T('The green chlorophyll is on these membranes.', 'الكلوروفيل الأخضر موجود على الأغشية دي.'),
+    T(`On the ${kw('membranes of the grana discs')}, where chlorophyll absorbs light.`, `على ${kw('أغشية أقراص الجرانا')}، حيث يمتص الكلوروفيل الضوء.`), () => set({ named: 1 }));
+  await ask(T('And where do the light-independent reactions make glucose?', 'والتفاعلات اللاضوئية بتكوّن الجلوكوز فين؟'),
+    T('In the stroma', 'في الحشوة'), [T('On the grana', 'على الجرانا'), T('In the nucleus', 'في النواة')],
+    T('The part with most of the enzymes.', 'الجزء اللي فيه معظم الإنزيمات.'),
+    T(`In the ${kw('stroma')}: hydrogen joins carbon dioxide with the help of enzymes.`, `في ${kw('الحشوة')}: الهيدروجين بيتحد مع ثاني أكسيد الكربون بمساعدة الإنزيمات.`), () => set({ named: 2 }));
+  set({ mode: 'photo', img: 'p2p_spinach' });
+  await ask(T('We ground spinach leaves with ethanol and got a green solution. Which light passes through it?', 'طحنّا أوراق السبانخ مع الإيثانول وطلع محلول أخضر. ضوء إيه اللي بيعدي منه؟'),
+    T('Green light only', 'الضوء الأخضر بس'), [T('Red light only', 'الضوء الأحمر بس'), T('Blue light only', 'الضوء الأزرق بس')],
+    T('It is the colour we see in the leaves.', 'هو اللون اللي بنشوفه في الأوراق.'),
+    T(`Only ${kw('green light')} passes: chlorophyll does not use it.`, `${kw('الضوء الأخضر')} بس اللي بيعدي، لأن الكلوروفيل مش بيستخدمه.`));
+  set({ mode: 'spec' });
+  await ask(T('White light splits into seven colours. Which colours does chlorophyll absorb and use?', 'الضوء الأبيض بيتحلل لسبع ألوان. الكلوروفيل بيمتص ويستخدم ألوان إيه؟'),
+    T('Red and blue', 'الأحمر والأزرق'), [T('Green and yellow', 'الأخضر والأصفر'), T('Orange only', 'البرتقالي بس')],
+    T('Not the colour that passed through the spinach solution.', 'مش اللون اللي عدّى من محلول السبانخ.'),
+    T(`Chlorophyll absorbs ${kw('red and blue')} light and uses their energy.`, `الكلوروفيل بيمتص الضوء ${kw('الأحمر والأزرق')} ويستخدم طاقتهم.`));
+  set({ mode: 'eq', eq: ['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6 ?'] });
+  await ask(T('Complete the photosynthesis equation. What comes out with the glucose?', 'كمّل معادلة البناء الضوئي. إيه اللي بيطلع مع الجلوكوز؟'),
+    T('Oxygen O₂', 'الأكسجين O₂'), [T('Carbon dioxide CO₂', 'ثاني أكسيد الكربون CO₂'), T('Hydrogen H₂', 'الهيدروجين H₂')],
+    T('It comes from splitting water, and goes out to the air.', 'بيطلع من تحليل الماء ويخرج للهوا.'),
+    T(`6CO₂ + 6H₂O → C₆H₁₂O₆ + 6${kw('O₂')}`, `6CO₂ + 6H₂O → C₆H₁₂O₆ + 6${kw('O₂')}`), () => set({ eq: ['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂'] }));
+  set({ mode: 'photo', img: 'p2p_leaf' });
+  await ask(T('We removed the chlorophyll from this leaf and added iodine. Which parts turn dark blue?', 'شلنا الكلوروفيل من الورقة دي وضفنا اليود. أجزاء إيه اللي هتبقى زرقا داكنة؟'),
+    T('The parts that were green', 'الأجزاء اللي كانت خضراء'), [T('The white parts', 'الأجزاء البيضاء'), T('The whole leaf', 'الورقة كلها')],
+    T('Starch forms only where there was chlorophyll.', 'النشا بيتكون بس مكان ما كان فيه كلوروفيل.'),
+    T(`The ${kw('green parts')}: chlorophyll is needed to make starch.`, `${kw('الأجزاء الخضراء')}: الكلوروفيل لازم لتكوين النشا.`));
+  set({ mode: 'photo', img: 'p2p_farm' });
+  await ask(T('Vegetables grow on many floors of a building, with artificial light and nutrient solutions. Which problem does this help to solve?', 'خضار بيتزرع في أدوار كتير جوه مبنى، بضوء صناعي ومحاليل مغذية. ده بيساعد يحل مشكلة إيه؟'),
+    T('The shortage of farmland', 'نقص الأراضي الصالحة للزراعة'), [T('Too much rain', 'كثرة الأمطار'), T('Too much sunlight', 'كثرة ضوء الشمس')],
+    T('The floors are stacked one above the other.', 'الأدوار فوق بعض بدل مساحة واسعة.'),
+    T(`${kw('Vertical farming')} is a sustainable answer to the shortage of farmland.`, `${kw('الزراعة الرأسية')} حل مستدام لمشكلة نقص الأراضي الصالحة للزراعة.`));
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('Cellular respiration', 'عملية التنفس الخلوي'));
+  set({ mode: 'photo', img: 'p2p_belljar' });
+  await ask(T('A plant stays under a dark bell jar with limewater. After a while the limewater turns milky. Which gas did the plant give out?', 'نبات تحت ناقوس معتم ومعاه ماء جير. بعد شوية ماء الجير اتعكر. النبات طلّع غاز إيه؟'),
+    T('Carbon dioxide', 'ثاني أكسيد الكربون'), [T('Oxygen', 'الأكسجين'), T('Nitrogen', 'النيتروجين')],
+    T('This gas makes limewater milky.', 'الغاز ده بيعكّر ماء الجير.'),
+    T(`${kw('Carbon dioxide')}: the plant respires even in the dark.`, `${kw('ثاني أكسيد الكربون')}: النبات بيتنفس حتى في الضلمة.`));
+  set({ mode: 'photo', img: 'p2p_night' });
+  await ask(T('When does a plant respire?', 'النبات بيتنفس إمتى؟'),
+    T('Day and night', 'بالليل والنهار'), [T('Only in the day', 'بالنهار بس'), T('Only at night', 'بالليل بس')],
+    T('Every living cell needs energy all the time.', 'كل خلية حية محتاجة طاقة طول الوقت.'),
+    T(`It respires ${kw('day and night')}, but it makes food only in the light.`, `بيتنفس ${kw('ليلًا ونهارًا')}، لكن بيصنع غذاءه في الضوء بس.`));
+  set({ mode: 'mito', named: 0 });
+  await ask(T('This is a mitochondrion, the power station of the cell. What are the folds of its inner membrane called?', 'دي ميتوكوندريا، محطة الطاقة في الخلية. انثناءات الغشاء الداخلي اسمها إيه؟'),
+    T('Cristae', 'الأعراف'), [T('Grana', 'الجرانا'), T('Stomata', 'الثغور')],
+    T('Grana are in the chloroplast and stomata are in the leaf.', 'الجرانا في البلاستيدة والثغور في الورقة.'),
+    T(`The ${kw('cristae')} make the surface bigger, so more energy is made.`, `${kw('الأعراف')} بتكبّر المساحة فبيتنتج طاقة أكتر.`), () => set({ named: 1 }));
+  set({ mode: 'photo', img: 'p2p_runner' });
+  await ask(T('When we run, our muscle cells need a lot of energy. What do muscle cells have many of?', 'لما بنجري، خلايا العضلات بتحتاج طاقة كبيرة. خلايا العضلات فيها عدد كبير من إيه؟'),
+    T('Mitochondria', 'الميتوكوندريا'), [T('Chloroplasts', 'البلاستيدات الخضراء'), T('Stomata', 'الثغور')],
+    T('The organelle where most respiration happens.', 'العضية اللي بيحصل فيها معظم التنفس.'),
+    T(`Muscle and liver cells have many ${kw('mitochondria')}.`, `خلايا العضلات والكبد فيها ميتوكوندريا كتير، ${kw('محطات الطاقة')}.`));
+  set({ mode: 'eq', eq: [T('glucose + oxygen →', 'جلوكوز + أكسجين ←'), T('carbon dioxide + water + ?', 'ثاني أكسيد الكربون + ماء + ؟')] });
+  await ask(T('Complete the respiration equation.', 'كمّل معادلة التنفس الخلوي.'),
+    T('Energy', 'طاقة'), [T('Starch', 'نشا'), T('Oxygen', 'أكسجين')],
+    T('This is why the cell respires.', 'ده سبب إن الخلية بتتنفس.'),
+    T(`Respiration releases ${kw('energy')}.`, `التنفس الخلوي بيطلّع ${kw('طاقة')}.`));
+  set({ mode: 'photo', img: 'p2p_wound' });
+  const BU = T('Building up', 'بناء'), BD = T('Breaking down', 'هدم');
+  g.say(T('A small wound on the knee heals. Is healing building up or breaking down?', 'جرح صغير في الركبة بيلتئم. التئام الجرح بناء ولا هدم؟'), 'think');
+  await pickT({ buttons: [{ label: BU, value: 'u', c: 0 }, { label: BD, value: 'd', c: 2 }], correct: 'u',
+    hint: T('New cells and tissues are made.', 'بتتكون خلايا وأنسجة جديدة.'),
+    ok: T(`Healing is ${kw('building up')} (anabolism): it uses energy.`, `التئام الجروح عملية ${kw('بناء')}: بتستهلك طاقة.`) });
+}
+async function stage2() { await mission1(); await mission2(); }
+
+/* ---------- Stage 3 · Speed Round: photosynthesis or respiration? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p2p_sunleaf' });
+  const PS = T('Photosynthesis', 'البناء الضوئي'), RE = T('Respiration', 'التنفس الخلوي');
+  const it = (n, en, ar, ans, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
+  const items = [
+    it('p2p_sunleaf', 'Gives oxygen to the air', 'يطلق الأكسجين للهواء', 'p', 'Oxygen comes from splitting water.', 'الأكسجين ناتج من تحليل الماء.'),
+    it('p2p_limewater', 'Gives out carbon dioxide', 'يطلق ثاني أكسيد الكربون', 'r', 'Glucose is broken down to carbon dioxide and water.', 'الجلوكوز بيتكسر لثاني أكسيد كربون وماء.'),
+    it('p2p_night', 'Happens day and night', 'يحدث ليلًا ونهارًا', 'r', 'Cells need energy all the time.', 'الخلايا محتاجة طاقة طول الوقت.'),
+    it('p2p_spinachleaf', 'Needs chlorophyll', 'يحتاج الكلوروفيل', 'p', 'Chlorophyll absorbs the light.', 'الكلوروفيل بيمتص الضوء.'),
+    it('p2p_runner', 'Mostly in the mitochondria', 'يحدث معظمه في الميتوكوندريا', 'r', 'The mitochondria are the power stations.', 'الميتوكوندريا محطات الطاقة.'),
+    it('p2p_molokhia', 'Makes glucose', 'يكوّن الجلوكوز', 'p', 'Glucose is made in the stroma.', 'الجلوكوز بيتكون في الحشوة.'),
+    it('p2p_tuber', 'Its food is stored as starch', 'يُخزن ناتجه في صورة نشا', 'p', 'Glucose is stored as starch grains.', 'الجلوكوز بيتخزن حبيبات نشا.'),
+    it('p2p_wound', 'Releases energy for the cell', 'يطلق الطاقة للخلية', 'r', 'It is a breaking-down process.', 'هو عملية هدم.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: PS, value: 'p', c: 0 }, { label: RE, value: 'r', c: 2 }],
+    ask: T('Photosynthesis or respiration?', 'بناء ضوئي ولا تنفس خلوي؟'),
+    intro: T('Speed Round! Does each sentence describe photosynthesis or cellular respiration?', 'جولة السرعة! كل جملة بتوصف البناء الضوئي ولا التنفس الخلوي؟'),
+    think: T('Photosynthesis or respiration?', 'بناء ضوئي ولا تنفس خلوي؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Green Energy Lab. We will follow energy from sunlight into glucose, and from glucose into the energy of our cells.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في معمل الطاقة الخضراء. هنتابع الطاقة من ضوء الشمس للجلوكوز، ومن الجلوكوز لطاقة خلايانا.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في معمل الطاقة الخضراء. هنتابع الطاقة من ضوء الشمس للجلوكوز، ومن الجلوكوز لطاقة خلايانا.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('Photosynthesis stores light energy in glucose in the chloroplasts. Cellular respiration releases that energy in the mitochondria, day and night.',
+      'البناء الضوئي بيخزن طاقة الضوء في الجلوكوز جوه البلاستيدات الخضراء، والتنفس الخلوي بيطلّع الطاقة دي في الميتوكوندريا ليلًا ونهارًا.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'Prep 2 Science units 2-4 · علوم تانية إعدادي الوحدات ٢-٤',
+    items: [
+      { text: 'Unit 2 Matter and Chemical Reactions, Arabic and English, 132 phrasings, game Reaction Lab · الوحدة الثانية المادة والتفاعلات الكيميائية، عربي ولغات، ١٣٢ صيغة، لعبة معمل التفاعلات' },
+      { text: 'Unit 3 Photosynthesis and Cellular Respiration, Arabic and English, 87 phrasings, game Green Energy Lab · الوحدة الثالثة البناء الضوئي والتنفس الخلوي، ٨٧ صيغة، لعبة معمل الطاقة الخضراء' },
+      { text: 'Unit 4 Geological Processes, Arabic and English, 79 phrasings, game Earth Lab · الوحدة الرابعة العمليات الجيولوجية، ٧٩ صيغة، لعبة معمل الأرض' }
+    ] },
   { date: '2026-12-12', title: 'صفحات دروس علوم أولى إعدادي للوحدات ٢-٤',
     items: [
       { text: '٩ صفحات دروس و٣ صفحات اختبار للوحدات مجالات القوى، الكائنات الحية، نظام الأرض والشمس والقمر' },

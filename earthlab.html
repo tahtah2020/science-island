@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Lab · Geological Processes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t215923">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Earth Lab.</noscript>
+<script src="firebase-config.js?v=20261212t215923"></script>
+<script src="chapters.js?v=20261212t215923"></script>
+<script src="common.js?v=20261212t215923"></script>
+<script src="science/p2_art.js?v=20261212t215923"></script>
+<script src="game_kit.js?v=20261212t215923"></script>
+<script>
+(() => {
+'use strict';
+/* Earth Lab · the game of Prep 2, Unit 4 "Geological Processes" (Arabic book «اكتشف وتعلم», pages 83-97). Built on the game kit (game_kit.js).
+   Stage 1 (Warm Up): divergent, convergent or transform movement? (pages 85-87)
+   Stage 2 (Missions): 1) changing the Earth's surface: Pangaea, the asthenosphere, convection currents, sinking plates, plate boundaries, volcanoes, meteors (pages 83-90)
+                       2) minerals and soil: element minerals, colour, lustre, minerals and mineraloids, hydrothermal vents, soil types, weathering, sustainability (pages 91-97)
+   Stage 3 (Speed Round): renewable or non-renewable resource? (pages 96-97)
+   Pictures: science/assets/p2g_*.webp (and p2r_coal.webp), made with the site's picture generator (job p2u4 on branch images) and checked one by one;
+   Pangaea and the Earth's layers are drawn in code. Labels that would give an answer appear only after it. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P2ART;
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#eaf1fb';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+const sc = { mode: 'photo', img: 'p2g_redsea', named: 0 };
+
+/* ---------- Pangaea: one giant continent in one ocean (page 83) ---------- */
+function pangaeaScene() {
+  return `<rect width="${VW}" height="${VH}" fill="#5aa3d8"/>
+    <path d="M150 40C190 26 250 30 282 52C312 72 300 96 318 112C340 132 330 160 300 170C276 178 268 204 250 226C232 248 196 252 184 230C172 208 186 190 170 176C150 160 116 172 104 150C92 128 112 112 108 92C104 68 118 52 150 40Z" fill="#c9b27a" stroke="#6b5530" stroke-width="4"/>
+    <path d="M170 70C186 64 206 68 214 82M232 120C246 116 260 124 262 136M150 128C162 122 176 126 180 138" fill="none" stroke="#8a7a48" stroke-width="3" stroke-linecap="round"/>`;
+}
+/* ---------- the Earth's layers, a slice of the globe (page 84) ---------- */
+function layersScene() {
+  const cx = 210, cy = 300;
+  const ring = (r, f) => `<path d="M${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}Z" fill="${f}" stroke="#ffffff" stroke-width="2"/>`;
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + ring(280, '#8d6e63') + ring(264, '#e8743b') + ring(236, '#f2a65a') + ring(160, '#f6c35b') + ring(80, '#fbe38b');
+  s += W(210, 34, T('Lithosphere (crust + upper mantle)', 'الغلاف الصخري (القشرة + الوشاح العلوي)'), { fs: 12 });
+  s += W(210, 64, sc.named ? T('Asthenosphere', 'الغلاف المائع') : '؟', { fs: 13 });
+  s += W(210, 120, T('Lower mantle', 'الوشاح السفلي'), { fs: 12 });
+  s += W(210, 188, T('Outer core', 'اللب الخارجي'), { fs: 12 });
+  s += W(210, 258, T('Inner core', 'اللب الداخلي'), { fs: 12 });
+  return s;
+}
+function render() {
+  clipN = 0;
+  return ({ photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), pangaea: pangaeaScene, layers: layersScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p2u4', logo: '🏔️', title: ['Earth Lab', 'معمل الأرض'], sub: ['Unit 4 · Geological Processes', 'الوحدة 4 · العمليات الجيولوجية'],
+  bg: 'science/assets/bg_p2u4.svg', bgc: '#e3ecfb', label: ['Earth Lab', 'معمل الأرض'], render });
+const kw = g.kw;
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+const ask = (q, right, wrong, hint, ok, reveal) => { g.say(q, 'think'); return g.choice({ options: [right, ...wrong], correct: right, hint, ok, reveal }); };
+
+/* ---------- Stage 1 · Warm Up: which plate movement? ---------- */
+async function stage1() {
+  set({ mode: 'photo', img: 'p2g_redsea' });
+  g.say(T('Tectonic plates move in three ways: apart (divergent), towards each other (convergent), or side by side (transform). Which movement made each place?', 'الصفائح التكتونية بتتحرك ٣ أنواع: بعيد عن بعض (تباعدية)، ناحية بعض (تقاربية)، أو جنب بعض (تحويلية). كل مكان من دول اتكون من أي حركة؟'), 'point');
+  await g.next();
+  const DV = T('Divergent', 'تباعدية'), CV = T('Convergent', 'تقاربية'), TR = T('Transform', 'تحويلية');
+  const NAME = { d: ['divergent', 'تباعدية'], c: ['convergent', 'تقاربية'], t: ['transform', 'تحويلية'] };
+  for (const [img, en, ar, k, hen, har] of [
+    ['p2g_redsea', 'The Red Sea', 'البحر الأحمر', 'd', 'New oceanic crust formed between two continental plates.', 'قشرة محيطية جديدة اتكونت بين صفيحتين قاريتين.'],
+    ['p2g_himalaya', 'The Himalayas', 'جبال الهيمالايا', 'c', 'Two continental plates pushed into each other.', 'صفيحتين قاريتين اتصادموا في بعض.'],
+    ['p2g_fault', 'The San Andreas Fault', 'صدع سان أندرياس', 't', 'The two sides of the long crack slide past each other.', 'جانبين الشق الطويل بيتزحلقوا جنب بعض.'],
+    ['p2g_japan', 'The islands of Japan', 'جزر اليابان', 'c', 'Two oceanic plates met, and volcanic islands formed.', 'صفيحتين محيطيتين اتقابلوا واتكونت جزر بركانية.'],
+    ['p2g_andes', 'The Andes Mountains', 'جبال الأنديز', 'c', 'An oceanic plate met a continental plate.', 'صفيحة محيطية قابلت صفيحة قارية.']]) {
+    set({ mode: 'photo', img });
+    g.say(T(`${en}: which movement?`, `${ar}: حركة إيه؟`), 'think');
+    await pickT({ buttons: [{ label: DV, value: 'd', c: 0 }, { label: CV, value: 'c', c: 1 }, { label: TR, value: 't', c: 2 }], correct: k,
+      hint: T(hen, har),
+      ok: T(`${kw(en)}: ${NAME[k][0]} movement.`, `${kw(ar)}: حركة ${NAME[k][1]}.`) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Changing the Earth’s surface', 'تغير سطح الأرض'));
+  set({ mode: 'pangaea' });
+  await ask(T('In 1912 Alfred Wegener said that 200 million years ago all the continents were one giant continent. What did he call it?', 'سنة ١٩١٢ قال ألفريد فيجنر إن القارات من ٢٠٠ مليون سنة كانت قارة واحدة عملاقة. سمّاها إيه؟'),
+    T('Pangaea', 'بانجيا'), [T('The lithosphere', 'الغلاف الصخري'), T('The asthenosphere', 'الغلاف المائع')],
+    T('It is the name of a continent, not a layer of the Earth.', 'ده اسم قارة، مش طبقة من طبقات الأرض.'),
+    T(`${kw('Pangaea')}: then its parts drifted apart.`, `${kw('بانجيا')}: وبعدين أجزاؤها تباعدت.`));
+  set({ mode: 'layers', named: 0 });
+  await ask(T('The plates move slowly over a layer of molten rock (magma). Which layer is marked with the question mark?', 'الصفائح بتتحرك ببطء فوق طبقة من الصخور المنصهرة (الماجما). الطبقة اللي عليها علامة الاستفهام اسمها إيه؟'),
+    T('The asthenosphere', 'الغلاف المائع'), [T('The inner core', 'اللب الداخلي'), T('The crust', 'القشرة')],
+    T('It lies right under the lithosphere.', 'هي تحت الغلاف الصخري على طول.'),
+    T(`The ${kw('asthenosphere')}: the plates float over it.`, `${kw('الغلاف المائع')}: الصفائح بتتحرك فوقه.`), () => set({ named: 1 }));
+  await ask(T('What makes the plates move over the asthenosphere?', 'إيه اللي بيخلي الصفائح تتحرك فوق الغلاف المائع؟'),
+    T('Convection currents in it', 'تيارات الحمل فيه'), [T('The wind', 'الرياح'), T('The ocean waves', 'أمواج المحيط')],
+    T('Hot molten rock rises and cooler rock sinks.', 'الصخر المنصهر السخن بيطلع لفوق والأبرد بينزل.'),
+    T(`${kw('Convection currents')} in the asthenosphere move the plates.`, `${kw('تيارات الحمل')} في الغلاف المائع هي اللي بتحرك الصفائح.`));
+  set({ mode: 'photo', img: 'p2g_andes' });
+  await ask(T('At the Andes, an oceanic plate meets a continental plate. Which one sinks under the other?', 'عند جبال الأنديز صفيحة محيطية بتقابل صفيحة قارية. أي واحدة بتنزل تحت التانية؟'),
+    T('The oceanic plate, because it is denser', 'المحيطية، لأنها أعلى كثافة'), [T('The continental plate, because it is thicker', 'القارية، لأنها أسمك'), T('Neither of them sinks', 'ولا واحدة بتنزل')],
+    T('Compare the density of the two plates.', 'قارن كثافة الصفيحتين.'),
+    T(`The ${kw('oceanic plate')} sinks: it is thinner and denser.`, `${kw('الصفيحة المحيطية')} بتهبط لأنها أرق وأعلى كثافة.`));
+  set({ mode: 'photo', img: 'p2g_quake' });
+  await ask(T('Earthquakes and volcanoes are not random. Where are most of them?', 'الزلازل والبراكين مش عشوائية. معظمها بيبقى فين؟'),
+    T('Along the boundaries of the plates', 'على امتداد حدود الصفائح'), [T('In the middle of the plates', 'في نص الصفائح'), T('Near the poles only', 'قرب القطبين بس')],
+    T('Think where the rocks break as the plates move.', 'فكّر الصخور بتتكسر فين لما الصفائح تتحرك.'),
+    T(`They gather along the ${kw('plate boundaries')}.`, `بتتركز على امتداد ${kw('حدود الصفائح التكتونية')}.`));
+  set({ mode: 'photo', img: 'p2g_island' });
+  await ask(T('Volcanoes build mountains and islands. Harrat Rahat is a volcanic mountain area. Where is it?', 'البراكين بتكوّن جبال وجزر. حرة رهط منطقة جبال بركانية. هي فين؟'),
+    T('In Saudi Arabia', 'في السعودية'), [T('In Japan', 'في اليابان'), T('In the Western Desert of Egypt', 'في الصحراء الغربية بمصر')],
+    T('It is in an Arab country near Egypt.', 'في دولة عربية قريبة من مصر.'),
+    T(`Harrat Rahat is in ${kw('Saudi Arabia')}.`, `حرة رهط في ${kw('السعودية')}.`));
+  set({ mode: 'photo', img: 'p2g_crater' });
+  await ask(T('A huge round crater like Gebel Kamil crater in the New Valley. What made it?', 'فوهة دائرية ضخمة زي فوهة جبل كامل في الوادي الجديد. إيه اللي كوّنها؟'),
+    T('A meteor', 'نيزك'), [T('A volcano', 'بركان'), T('An earthquake', 'زلزال')],
+    T('Something came from space and pierced the atmosphere.', 'حاجة جت من الفضاء واخترقت الغلاف الجوي.'),
+    T(`A ${kw('meteor')}: a rocky mass that fell on the Earth.`, `${kw('نيزك')}: كتلة صخرية سقطت على الأرض.`));
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('Minerals and soil', 'تكوين المعادن والتربة'));
+  set({ mode: 'photo', img: 'p2g_sulfur' });
+  await ask(T('This is sulfur, a mineral. What form is it in?', 'ده الكبريت، وهو معدن. في صورة إيه؟'),
+    T('An element', 'عنصر'), [T('A compound', 'مركب'), T('A mixture', 'مخلوط')],
+    T('Hematite is a compound of iron and oxygen. Sulfur is not.', 'الهيماتيت مركب من حديد وأكسجين، والكبريت مش كده.'),
+    T(`Sulfur is a mineral in the form of an ${kw('element')}.`, `الكبريت معدن في صورة ${kw('عنصر')}.`));
+  set({ mode: 'photo', img: 'p2g_quartz' });
+  await ask(T('Quartz can be colourless, pink or violet. Why does its colour change?', 'الكوارتز ممكن يبقى عديم اللون أو وردي أو بنفسجي. لونه بيتغير ليه؟'),
+    T('Because of impurities', 'بسبب الشوائب'), [T('Because of the light', 'بسبب الضوء'), T('Because of its age', 'بسبب عمره')],
+    T('Small amounts of other substances mix with it.', 'كميات صغيرة من مواد تانية بتختلط بيه.'),
+    T(`Its colour changes because of ${kw('impurities')}; sulfur’s colour is fixed.`, `لونه متغير بسبب ${kw('الشوائب')}، أما الكبريت فلونه ثابت.`));
+  set({ mode: 'photo', img: 'p2g_galena' });
+  await ask(T('The ancient Egyptians made kohl from galena. Which property shows clearly in it?', 'المصريين القدماء عملوا الكحل من الجالينا. أي خاصية واضحة فيها؟'),
+    T('Metallic lustre', 'البريق الفلزي'), [T('Transparency', 'الشفافية'), T('Yellow colour', 'اللون الأصفر')],
+    T('Look how it shines.', 'بص لمعانها عامل إزاي.'),
+    T(`Galena has a ${kw('metallic lustre')}, like a metal.`, `الجالينا ليها ${kw('بريق فلزي')} زي الفلزات.`));
+  set({ mode: 'photo', img: 'p2g_halite' });
+  const MI = T('Mineral', 'معدن'), MO = T('Mineraloid', 'شبه معدن');
+  g.say(T('Halite crystals are table salt. Is halite a mineral or a mineraloid?', 'بلورات الهاليت هي ملح الطعام. الهاليت معدن ولا شبه معدن؟'), 'think');
+  await pickT({ buttons: [{ label: MI, value: 'm', c: 0 }, { label: MO, value: 'o', c: 2 }], correct: 'm',
+    hint: T('Look at its cube-shaped crystals.', 'بص على بلوراته اللي شكلها مكعبات.'),
+    ok: T(`Halite is a ${kw('mineral')}: it has a crystal system.`, `الهاليت ${kw('معدن')}: له نظام بلوري.`) });
+  set({ mode: 'photo', img: 'p2g_opal' });
+  await ask(T('Opal has lustre and a definite chemical composition, but it is a mineraloid. Why?', 'الأوبال له بريق وتركيب كيميائي محدد، لكنه شبه معدن. ليه؟'),
+    T('It is not crystalline', 'لأنه ليس بلوريًا'), [T('It is not natural', 'لأنه مش طبيعي'), T('It has no colour', 'لأنه ملوش لون')],
+    T('Compare it with the cube crystals of halite.', 'قارنه ببلورات الهاليت المكعبة.'),
+    T(`Opal is ${kw('not crystalline')}, so it is a mineraloid.`, `الأوبال ${kw('ليس بلوريًا')}، علشان كده شبه معدن.`));
+  set({ mode: 'photo', img: 'p2g_vent' });
+  await ask(T('Near active volcanoes, ocean water seeps into cracks and becomes very hot. What heats it?', 'قرب البراكين النشطة ماء المحيط بيتسرب في الشقوق ويسخن جدًا. إيه اللي بيسخنه؟'),
+    T('The magma', 'الماجما'), [T('The sun', 'الشمس'), T('The cold ocean water', 'ماء المحيط البارد')],
+    T('Sunlight does not reach so deep.', 'ضوء الشمس مش بيوصل للعمق ده.'),
+    T(`The ${kw('magma')} heats it, and the water dissolves minerals.`, `${kw('الماجما')} بتسخنه، والماء بيذيب المعادن.`));
+  await ask(T('The hot water (400 degrees) rises and meets cold ocean water (2 degrees). What happens?', 'الماء السخن (٤٠٠ درجة) بيطلع ويقابل ماء المحيط البارد (٢ درجة). إيه اللي بيحصل؟'),
+    T('Minerals such as calcite crystallise', 'تتبلور معادن زي الكالسيت'), [T('All the water evaporates', 'الماء كله بيتبخر'), T('Soil forms', 'تتكون تربة')],
+    T('Hot water holds dissolved minerals; cooling makes them come out.', 'الماء السخن شايل معادن ذائبة، والتبريد بيخليها تطلع.'),
+    T(`Minerals such as ${kw('apatite and calcite')} crystallise.`, `بتتبلور معادن زي ${kw('الأباتيت والكالسيت')}.`));
+  const TS = T('Transported', 'منقولة'), LO = T('Local', 'محلية');
+  for (const [img, en, ar, k, hen, har] of [
+    ['p2g_delta', 'The soil of the Nile Delta was carried by the Nile from the Ethiopian plateau.', 'تربة دلتا النيل حملها النيل من هضبة الحبشة.', 't', 'Something carried it from far away.', 'حاجة نقلتها من مكان بعيد.'],
+    ['p2g_oasis', 'The soil of the oases formed in place from sandstone and limestone.', 'تربة الواحات اتكونت في مكانها من الحجر الرملي والجيري.', 'l', 'It stayed where it formed.', 'فضلت في المكان اللي اتكونت فيه.']]) {
+    set({ mode: 'photo', img });
+    g.say(T(`${en} What type of soil is it?`, `${ar} دي تربة إيه؟`), 'think');
+    await pickT({ buttons: [{ label: TS, value: 't', c: 0 }, { label: LO, value: 'l', c: 2 }], correct: k, hint: T(hen, har),
+      ok: k === 't' ? T(`${kw('Transported soil')}: most of Egypt’s soil is like this.`, `${kw('تربة منقولة')}: ومعظم تربة مصر منقولة.`)
+        : T(`${kw('Local (residual) soil')}: it looks like the rock it came from.`, `${kw('تربة محلية (أصلية)')}: بتشبه الصخر اللي اتكونت منه.`) });
+  }
+  set({ mode: 'photo', img: 'p2g_roots' });
+  await ask(T('Tree roots grow into the cracks of a rock and break it. What is this?', 'جذور الشجرة بتنمو في شقوق الصخر وتكسّره. ده إيه؟'),
+    T('Mechanical weathering', 'تجوية ميكانيكية'), [T('Chemical weathering', 'تجوية كيميائية'), T('Erosion', 'تعرية')],
+    T('The rock breaks without a new substance forming, and nothing carries it away.', 'الصخر بيتكسر من غير ما تتكون مادة جديدة، ومحدش بينقله.'),
+    T(`${kw('Mechanical weathering')}: it helps to form soil.`, `${kw('تجوية ميكانيكية')}: وبتساعد في تكوين التربة.`));
+  set({ mode: 'photo', img: 'p2g_oil' });
+  await ask(T('Oil and minerals take millions of years to form. Which action helps them last longer?', 'البترول والمعادن بياخدوا ملايين السنين علشان يتكونوا. أي تصرف يساعدهم يكفّوا مدة أطول؟'),
+    T('Recycling minerals instead of new mining', 'إعادة تدوير المعادن بدل التعدين الجديد'), [T('Using more oil every year', 'استهلاك بترول أكتر كل سنة'), T('Mining more minerals', 'تعدين معادن أكتر')],
+    T('Use less and use again.', 'قلّل الاستهلاك واستخدم تاني.'),
+    T(`${kw('Recycling')} and renewable energy are ways to sustainability.`, `${kw('إعادة التدوير')} والطاقة المتجددة من حلول الاستدامة.`));
+}
+async function stage2() { await mission1(); await mission2(); }
+
+/* ---------- Stage 3 · Speed Round: renewable or non-renewable? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p2g_solar' });
+  const RN = T('Renewable', 'متجدد'), NR = T('Non-renewable', 'غير متجدد');
+  const it = (n, en, ar, ans, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
+  const items = [
+    it('p2g_solar', 'Solar energy', 'الطاقة الشمسية', 'r', 'The sun shines every day.', 'الشمس بتطلع كل يوم.'),
+    it('p2g_oil', 'Oil', 'البترول', 'n', 'A fossil fuel that takes millions of years to form.', 'وقود أحفوري بياخد ملايين السنين علشان يتكون.'),
+    it('p2g_wind', 'Wind energy', 'طاقة الرياح', 'r', 'The wind keeps blowing.', 'الرياح مستمرة.'),
+    it('p2r_coal', 'Coal', 'الفحم', 'n', 'A fossil fuel from the Earth’s layers.', 'وقود أحفوري من طبقات الأرض.'),
+    it('p2g_ore', 'Iron ore', 'خام الحديد', 'n', 'Minerals cannot be replaced.', 'المعادن مش ممكن تتعوض.'),
+    it('p2g_dam', 'Hydroelectric energy', 'الطاقة الكهرومائية', 'r', 'The river water keeps flowing.', 'مياه النهر مستمرة في الجريان.'),
+    it('p2g_galena', 'Galena', 'الجالينا', 'n', 'A mineral: it took millions of years to form.', 'معدن اتكون في ملايين السنين.'),
+    it('p2g_sulfur', 'Sulfur', 'الكبريت', 'n', 'A mineral from the Earth’s layers.', 'معدن من طبقات الأرض.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: RN, value: 'r', c: 0 }, { label: NR, value: 'n', c: 2 }],
+    ask: T('Renewable or non-renewable?', 'متجدد ولا غير متجدد؟'),
+    intro: T('Speed Round! Is each resource renewable or non-renewable?', 'جولة السرعة! كل مورد من دول متجدد ولا غير متجدد؟'),
+    think: T('Renewable or non-renewable?', 'متجدد ولا غير متجدد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Earth Lab. We will see how moving plates, volcanoes and meteors change the Earth’s surface, and how minerals and soil form.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في معمل الأرض. هنشوف إزاي الصفائح والبراكين والنيازك بتغير سطح الأرض، وإزاي بتتكون المعادن والتربة.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في معمل الأرض. هنشوف إزاي الصفائح والبراكين والنيازك بتغير سطح الأرض، وإزاي بتتكون المعادن والتربة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('Tectonic plates move over the asthenosphere and shape mountains, seas and islands. Minerals form from magma and hot solutions, and weathering turns rocks into soil.',
+      'الصفائح التكتونية بتتحرك فوق الغلاف المائع وبتكوّن الجبال والبحار والجزر. والمعادن بتتكون من الماجما والمحاليل الساخنة، والتجوية بتحوّل الصخور لتربة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

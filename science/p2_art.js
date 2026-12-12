@@ -6,6 +6,7 @@
      Unit 1: particleStates (solid | liquid | gas) · syringes (air | water | sand) · stateCycle (melt | freeze | evap | cond | subl | depo)
              heatingCurve (solid | melting | liquid | boiling | gas) · systems3 (open | closed | isolated) · spoons (metal | wood | plastic)
              heatPot (rad | cond | conv) · mixGraphs (mixA | mixB | mixC | mixD)
+     Units 2-4: p2Photo (a generated picture for one question, no tap targets)
    The names read by screen readers describe what is drawn, never the answer. */
 (function () {
   'use strict';
@@ -301,6 +302,21 @@
     return s + '</svg>';
   }
 
+  /* p2Photo (Units 2-4): a generated picture (science/assets/p2r_*, p2p_*, p2g_*.webp) for one question; q.pic = { src: ['p2r_balloon'], label }.
+     The label (screen readers) describes the picture, never the answer. */
+  let pid = 0;
+  function p2Photo(q) {
+    const src = (q && q.pic && q.pic.src) || [], w = 340, h = 210, size = 190;
+    let defs = '', s = `<rect width="${w}" height="${h}" rx="14" fill="#eef3fb"/>`;
+    src.slice(0, 1).forEach(f => {
+      const id = 'p2ph' + (++pid), x = (w - size) / 2, y = (h - size) / 2;
+      defs += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20"/></clipPath>`;
+      s += `<image href="science/assets/${f}.webp" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="none" stroke="#b8c9e6" stroke-width="2"/>`;
+    });
+    const inner = `<defs>${defs}</defs>${s}`;
+    return (q && q.pic && q.pic.plain) ? inner : `<svg class="diagram" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc((q && q.pic && q.pic.label) || T('A picture for the question', 'صورة للسؤال'))}">${inner}</svg>`;
+  }
+
   window.P2ART = { at, f1, esc, ltrText, label, COL, rng, dot, particlePlaces, particles, lens, beaker, steam, burner, thermometer, syringe, potOnFire, spoon, thermos, canInIce, boilingPot, cY, CURVE };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { particleStates, syringes, stateCycle, heatingCurve, systems3, spoons, heatPot, mixGraphs });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { particleStates, syringes, stateCycle, heatingCurve, systems3, spoons, heatPot, mixGraphs, p2Photo });
 })();

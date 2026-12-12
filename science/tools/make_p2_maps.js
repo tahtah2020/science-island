@@ -65,7 +65,7 @@ function save(name, s) { s = s.replace(/\n\s+/g, '\n'); fs.writeFileSync(path.jo
   /* 2 a beaker of boiling water on a burner, with a big thermometer */
   s += at(1000, 950, 1.9, P.burner(true)) + at(1000, 956, 1.9, P.beaker({ fill: '#a9dcf5', level: .55, bubbles: 8, steam: 3 })) + at(1110, 960, 1.5, P.thermometer(100, { min: -20, max: 120, len: 130 }));
   /* 3 the three states, as a sign */
-  s += board(230, 610, 300, 130, ['solid', 'liquid', 'gas'].map((k, i) => at(-96 + i * 96, -6, 1, P.lens(k, 38, { r: 4.2, k: 'm' + i }))).join(''));
+  s += board(200, 560, 260, 110, ['solid', 'liquid', 'gas'].map((k, i) => at(-96 + i * 96, -6, 1, P.lens(k, 38, { r: 4.2, k: 'm' + i }))).join(''));
   /* 4 a pot on a campfire (conduction, convection, radiation) */
   s += at(1000, 400, 1.15, P.potOnFire());
   /* the warm sun sends its rays (radiation) */
@@ -86,4 +86,63 @@ ${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
   b += at(1220, 600, 2.4, P.lens('gas', 60, { r: 6, k: 'bg1' })) + at(380, 420, 1.8, P.lens('solid', 60, { r: 6, k: 'bg2' }));
   b += sunAt(1450, 150, 2.6) + wave(1300, 180, 1.8, '#f0a43a') + '</svg>';
   save('bg_p2u1.svg', b);
+})();
+
+/* shared page background of Units 2-4: sky, ground and a few drawings on it */
+function bg(name, sky, ground, extra) {
+  const b = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".5" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
+<path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802V1000H0Z" fill="${ground}"/>${extra}</svg>`;
+  save(name, b);
+}
+const crystal = (x, y, k, c, e) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0V-46L0 -64L14 -46V0Z" fill="${c}" stroke="${e}" stroke-width="3" stroke-linejoin="round"/><path d="M-30 0V-30L-21 -42L-12 -30V0ZM12 0V-34L22 -48L32 -34V0Z" fill="${c}" stroke="${e}" stroke-width="3" stroke-linejoin="round" opacity=".85"/></g>`;
+const mountain = (x, y, k, snow = true) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-120 0L-40 -120L-10 -90L30 -150L120 0Z" fill="#9c8a74" stroke="#6d5c48" stroke-width="5" stroke-linejoin="round"/>${snow ? '<path d="M-40 -120L-24 -96L-10 -104L-6 -90L-10 -90ZM30 -150L54 -110L38 -116L26 -102L12 -118Z" fill="#ffffff"/>' : ''}</g>`;
+const volcano = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-110 0L-24 -110H24L110 0Z" fill="#8a6f5a" stroke="#5c4636" stroke-width="5" stroke-linejoin="round"/><path d="M-24 -110L-12 -80L0 -100L12 -78L24 -110Z" fill="#e8743b"/><ellipse cx="0" cy="-140" rx="30" ry="16" fill="#cfcfcf" opacity=".8"/><ellipse cx="22" cy="-166" rx="24" ry="13" fill="#dedede" opacity=".7"/></g>`;
+const leafAt = (x, y, k, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 0C30 -40 90 -40 120 0C90 40 30 40 0 0Z" fill="#6fbf5a" stroke="#2f7d3a" stroke-width="4"/><path d="M4 0H112" stroke="#2f7d3a" stroke-width="3"/></g>`;
+
+/* ---------- Unit 2 · Chemical Reactions: a lab shore of beakers, flames and food ---------- */
+(function () {
+  seed = 41;
+  let inside = `<ellipse cx="320" cy="1000" rx="260" ry="150" fill="#fde6f0" opacity=".7"/><ellipse cx="920" cy="360" rx="270" ry="190" fill="#e6f0fd" opacity=".7"/>`;
+  for (let i = 0; i < 30; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#7cbf8a');
+  let s = island([[0, '#f3dff0'], [.5, '#e3f0dc'], [1, '#e2ecfb']], ['#f3e6b8', '#ecebdc'], inside);
+  s += at(170, 980, 1.8, P.burner(true)) + at(170, 986, 1.8, P.beaker({ fill: '#f6b0c8', level: .5, bubbles: 6, steam: 2 }));
+  s += at(1010, 960, 1.9, P.beaker({ fill: '#b8e6a8', level: .6, bubbles: 5 })) + at(1120, 980, 1.4, P.beaker({ fill: '#f9e08a', level: .45 }));
+  s += board(200, 560, 260, 110, `<text x="0" y="12" text-anchor="middle" font-family="Nunito, Arial" font-weight="900" font-size="27" fill="#7a3d6b">2H₂ + O₂ → 2H₂O</text>`);
+  s += at(1000, 414, 1.7, P.burner(true)) + at(1000, 420, 1.7, P.beaker({ fill: '#c9b6f2', level: .55, bubbles: 7, steam: 3 }));
+  s += tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(330, 330, .7, ['#f4b6c8', '#d97a96']) + tree(470, 830, .75);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p2u2.svg', s);
+  bg('bg_p2u2.svg', ['#f6e1ee', '#f2f2fb', '#e1ecfb'], '#d9c3e6',
+    at(380, 840, 2, P.beaker({ fill: '#f6b0c8', level: .5, bubbles: 6 })) + at(700, 840, 2, P.beaker({ fill: '#b8e6a8', level: .6, bubbles: 4 })) + at(1020, 840, 2, P.burner(true)) + at(1020, 846, 2, P.beaker({ fill: '#c9b6f2', level: .45, bubbles: 7, steam: 3 })));
+})();
+
+/* ---------- Unit 3 · Energy flow: a green island of leaves under a bright sun ---------- */
+(function () {
+  seed = 53;
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#fff3c4" opacity=".7"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#d6f2c8" opacity=".8"/>`;
+  for (let i = 0; i < 40; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#5aa64a');
+  let s = island([[0, '#cdeec0'], [.5, '#e4f5d2'], [1, '#fbf2c8']], ['#f3e6b8', '#e8efd2'], inside, ['#c9d79a', '#f4f8e2', '#b4c47e']);
+  s += sunAt(1060, 200, 2.6) + leafAt(150, 990, 1.4, -20) + leafAt(980, 980, 1.3, 15) + leafAt(260, 560, 1.2, -35);
+  s += tree(1050, 520, 1, ['#7cc86e', '#4f9f52']) + tree(160, 760, .9) + tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(330, 330, .7) + tree(470, 830, .75);
+  s += at(620, 1180, 1.3, P.beaker({ fill: '#9fd88a', level: .55 }));
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p2u3.svg', s);
+  bg('bg_p2u3.svg', ['#e3f4dc', '#f2f9e8', '#fff4cf'], '#b9dc9a', sunAt(1420, 160, 2.6) + leafAt(260, 820, 2, -20) + leafAt(1100, 820, 1.8, 10) + tree(700, 830, 1.6));
+})();
+
+/* ---------- Unit 4 · Geological processes: mountains, a volcano and crystals ---------- */
+(function () {
+  seed = 67;
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#efe2cf" opacity=".8"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#e8dcc8" opacity=".8"/>`;
+  for (let i = 0; i < 26; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#8fb46a');
+  let s = island([[0, '#e8d8bf'], [.5, '#e6ecd6'], [1, '#dfe7f4']], ['#f3e6b8', '#e9e2cf'], inside, ['#cdb48a', '#f8efdc', '#b89d6e']);
+  s += mountain(880, 400, 1.4) + mountain(1010, 430, .9) + volcano(190, 1020, 1.2);
+  s += crystal(1000, 1010, 1.6, '#d9c3f2', '#8a62b8') + crystal(1110, 1000, 1.1, '#fff27a', '#b8a020') + crystal(250, 640, 1.3, '#f6d0dc', '#c06a88');
+  s += at(470, 820, .8, A.palm()) + tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(330, 330, .7);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p2u4.svg', s);
+  bg('bg_p2u4.svg', ['#dfe9f8', '#eef2f8', '#f6ead8'], '#cdb48a', mountain(300, 820, 2.2) + volcano(1250, 820, 2) + crystal(760, 830, 2, '#d9c3f2', '#8a62b8'));
 })();

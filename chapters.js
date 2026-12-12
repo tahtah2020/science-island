@@ -293,16 +293,28 @@ window.CHAPTERS = [
     map: { img: 'science/assets/map_p2u1.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p2u1.svg', quizBg: 'science/assets/bg_p2u1.svg' },
 
-  { id: 'p2u2', grade: 'p2', n: 2, title: 'Matter and Chemical Reactions', titleAr: 'المادة والتفاعلات الكيميائية', icon: '⚗️', tint: '#efe3fb', ready: false,
+  { id: 'p2u2', grade: 'p2', n: 2, title: 'Matter and Chemical Reactions', titleAr: 'المادة والتفاعلات الكيميائية', icon: '⚗️', tint: '#efe3fb', ready: true,
     lessons: ['Chemical Reactions', 'The Chemical Equation', 'Nutrition Chemistry'],
+    questions: 'science/questions_p2u2.js', questionsAr: 'science/questions_p2u2_ar.js', art: 'science/p2_art.js', questMax: 24,
+    game: { href: 'reactlab.html', name: "Reaction Lab", nameAr: "معمل التفاعلات", icon: '⚗️', hint: 'Spot chemical changes, balance equations and test food', hintAr: 'اكتشف التفاعلات ووزن المعادلات واختبر الغذاء' },
+    map: { img: 'science/assets/map_p2u2.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p2u2.svg', quizBg: 'science/assets/bg_p2u2.svg',
     lessonsAr: ['التفاعلات الكيميائية', 'المعادلة الكيميائية', 'كيمياء التغذية'] },
 
-  { id: 'p2u3', grade: 'p2', n: 3, title: 'Energy Flow in Photosynthesis and Cellular Respiration', titleAr: 'تدفق الطاقة في عمليتي البناء الضوئي والتنفس الخلوي', icon: '🌿', tint: '#e2f4dc', ready: false,
+  { id: 'p2u3', grade: 'p2', n: 3, title: 'Energy Flow in Photosynthesis and Cellular Respiration', titleAr: 'تدفق الطاقة في عمليتي البناء الضوئي والتنفس الخلوي', icon: '🌿', tint: '#e2f4dc', ready: true,
     lessons: ['Photosynthesis', 'Cellular Respiration'],
+    questions: 'science/questions_p2u3.js', questionsAr: 'science/questions_p2u3_ar.js', art: 'science/p2_art.js', questMax: 24,
+    game: { href: 'leaflab.html', name: "Green Energy Lab", nameAr: "معمل الطاقة الخضراء", icon: '🌿', hint: 'Follow energy from sunlight to the cell', hintAr: 'تابع الطاقة من ضوء الشمس إلى الخلية' },
+    map: { img: 'science/assets/map_p2u3.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p2u3.svg', quizBg: 'science/assets/bg_p2u3.svg',
     lessonsAr: ['عملية البناء الضوئي', 'عملية التنفس الخلوي'] },
 
-  { id: 'p2u4', grade: 'p2', n: 4, title: 'Geological Processes', titleAr: 'العمليات الجيولوجية', icon: '🏔️', tint: '#e3ecfb', ready: false,
-    lessons: ['Changing the Earth’s Surface', 'Formation of Minerals and Soil'],
+  { id: 'p2u4', grade: 'p2', n: 4, title: 'Geological Processes', titleAr: 'العمليات الجيولوجية', icon: '🏔️', tint: '#e3ecfb', ready: true,
+    lessons: ['Changes in Earth’s Surface', 'Formation of Minerals and Soil'],
+    questions: 'science/questions_p2u4.js', questionsAr: 'science/questions_p2u4_ar.js', art: 'science/p2_art.js', questMax: 24,
+    game: { href: 'earthlab.html', name: "Earth Lab", nameAr: "معمل الأرض", icon: '🏔️', hint: 'Sort plate movements, minerals and soils', hintAr: 'صنّف حركة الصفائح والمعادن والتربة' },
+    map: { img: 'science/assets/map_p2u4.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p2u4.svg', quizBg: 'science/assets/bg_p2u4.svg',
     lessonsAr: ['تغير سطح الأرض', 'تكوين المعادن والتربة'] },
 
   /* ---------- Math (school book 2026/2027, first term). Units, like the preparatory books (SI.isUnits: every Math chapter is a unit) ----------
