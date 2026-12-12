@@ -1,0 +1,20 @@
+{
+ "model": "flux-2-klein-9b",
+ "ref": "imagegen/refs/fix/i5c_dua_hands.png",
+ "size": [768, 768],
+ "style": "Style: flat cartoon children's-book illustration like image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere.",
+ "images": [
+  {
+   "file": "i5c_dua_hands_s",
+   "prompt": "Use image 0 ONLY for the drawing style, the sunset sky and the boy's face, brown hair and white polo shirt with navy collar. New picture: the boy about ten sits at a wooden table at sunset. On the table a small white plate with a few brown dried dates and a glass of water. His two forearms stretch forward over the table and his two open hands are held side by side but SEPARATED by a clear gap of about ten centimetres, both palms turned UP towards the sky, fingers straight and together, exactly as if he holds a big invisible open book lying flat on his two palms. We clearly see the insides of both palms facing up. The hands do NOT touch each other, are NOT pressed together, NOT clasped, NOT raised beside the head. His head is slightly bowed, eyes looking down at his open palms, calm thankful face. No text, no letters, no numbers.",
+   "n": 2,
+   "seed": 6201
+  },
+  {
+   "file": "i5c_dua_hands_c",
+   "prompt": "Use image 0 ONLY for the drawing style and the warm sunset colours. New picture, close-up: two child's hands seen from the front, held side by side with a small gap between them, both palms open and facing UP to the sky, fingers together and slightly curved like a shallow bowl, the sleeves of a white shirt at the wrists. Below the hands, on a wooden table, a small white plate of brown dried dates and a glass of water. Warm orange sunset light behind. Only the hands and lower arms of the child are visible, no face. The hands do NOT touch each other and are NOT pressed together. No text, no letters, no numbers.",
+   "n": 2,
+   "seed": 6202
+  }
+ ]
+}
