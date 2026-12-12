@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261212t124524">
+<link rel="stylesheet" href="game_kit.css?v=20261212t152131">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play the Sky Observatory.</noscript>
-<script src="firebase-config.js?v=20261212t124524"></script>
-<script src="chapters.js?v=20261212t124524"></script>
-<script src="common.js?v=20261212t124524"></script>
-<script src="science/p1_art.js?v=20261212t124524"></script>
-<script src="game_kit.js?v=20261212t124524"></script>
+<script src="firebase-config.js?v=20261212t152131"></script>
+<script src="chapters.js?v=20261212t152131"></script>
+<script src="common.js?v=20261212t152131"></script>
+<script src="science/p1_art.js?v=20261212t152131"></script>
+<script src="game_kit.js?v=20261212t152131"></script>
 <script>
 (() => {
 'use strict';
@@ -75,7 +75,7 @@ function tiltScene() {
   const a = 23.5 * Math.PI / 180, dx = Math.sin(a) * 118, dy = Math.cos(a) * 118;
   s += `<path d="M${f1(cx - dx)} ${f1(cy + dy)}L${f1(cx + dx)} ${f1(cy - dy)}" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 5"/><path d="M${cx} ${cy - 120}V${cy + 120}" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>`;
   s += W(cx + dx + 4, cy - dy - 8, T('Axis', 'المحور'), { fs: 14, fill: '#ffffff' });
-  if (sc.rays) s += W(95, 146, T('Vertical rays', 'أشعة عمودية'), { fs: 14, fill: '#ffe08a' }) + W(95, 62, T('Oblique rays', 'أشعة مائلة'), { fs: 14, fill: '#ffe08a' }) + `<circle cx="${cx - r}" cy="${cy}" r="12" fill="none" stroke="#7be0a6" stroke-width="4"/>`;
+  if (sc.rays) s += W(95, 146, T('Vertical rays', 'أشعة عمودية'), { fs: 14, fill: '#ffe08a' }) + W(95, 62, T('Inclined rays', 'أشعة مائلة'), { fs: 14, fill: '#ffe08a' }) + `<circle cx="${cx - r}" cy="${cy}" r="12" fill="none" stroke="#7be0a6" stroke-width="4"/>`;
   return s;
 }
 const tiltSpots = () => [{ id: 'v', name: T('The point in the middle facing the Sun', 'النقطة اللي في النص قصاد الشمس'), ring: circ(182, 140, 20) },
@@ -121,7 +121,7 @@ function orbitScene() {
 const orbSpots = () => ORB.map(o => ({ id: o.id, name: T(`The Earth at the ${{ jun: 'right', dec: 'left', mar: 'top', sep: 'bottom' }[o.id]}`, `الأرض ${{ jun: 'اللي على اليمين', dec: 'اللي على الشمال', mar: 'اللي فوق', sep: 'اللي تحت' }[o.id]}`), ring: circ(o.x, o.y, 28) }));
 
 /* the phases: the Sun on the left, eight moons around the Earth, each lit on its left half */
-const PH = [['new', 120, 140, 'المحاق', 'New moon'], ['c1', 147, 77, 'الهلال', 'Crescent'], ['q1', 210, 50, 'التربيع', 'Quarter'], ['g1', 273, 77, 'الأحدب', 'Gibbous'], ['full', 300, 140, 'البدر', 'Full moon'], ['g2', 273, 203, 'الأحدب', 'Gibbous'], ['q2', 210, 230, 'التربيع', 'Quarter'], ['c2', 147, 203, 'الهلال', 'Crescent']];
+const PH = [['new', 120, 140, 'المحاق', 'New Moon'], ['c1', 147, 77, 'الهلال', 'Waxing Crescent'], ['q1', 210, 50, 'التربيع', 'First Quarter'], ['g1', 273, 77, 'الأحدب', 'Waxing Gibbous'], ['full', 300, 140, 'البدر', 'Full Moon'], ['g2', 273, 203, 'الأحدب', 'Waning Gibbous'], ['q2', 210, 230, 'التربيع', 'Last Quarter'], ['c2', 147, 203, 'الهلال', 'Waning Crescent']];
 function phasesScene() {
   let s = `<rect width="${VW}" height="${VH}" fill="${NIGHT}"/>` + stars();
   s += `<circle cx="-30" cy="140" r="70" fill="#ffc83d"/><circle cx="-30" cy="140" r="84" fill="#ffd34d" opacity=".25"/>`;
@@ -154,7 +154,7 @@ function eclipseScene() {
   s += `<path d="M230 112L420 128L420 152L230 168" fill="none"/>`;
   s += earthBall(210, 140, 30);
   ECL.forEach(([id, x, y]) => { s += `<circle cx="${x}" cy="${y}" r="13" fill="#b9bfcc" stroke="#e6e9f0" stroke-width="1.2"/>`; });
-  if (sc.eclLab) s += W(300, 210, T('Penumbra of the Earth', 'منطقة شبه ظل الأرض'), { fs: 12.5, fill: '#ffe08a' }) + W(262, 146, T('Umbra', 'الظل'), { fs: 12.5, fill: '#ffe08a' });
+  if (sc.eclLab) s += W(300, 210, T('Penumbra of the Earth', 'منطقة شبه ظل الأرض'), { fs: 12.5, fill: '#ffe08a' }) + W(262, 146, T('Shadow', 'الظل'), { fs: 12.5, fill: '#ffe08a' });
   return s;
 }
 const eclSpots = () => ECL.map(([id, x, y]) => ({ id, name: T('A moon near the Earth’s shadow', 'قمر قريب من ظل الأرض'), ring: circ(x, y, 19) }));
@@ -176,7 +176,7 @@ const PLANETS = [['p1s_mercury', 'Mercury', 'عطارد', 'i'], ['p1s_jupiter', 
   ['p1s_earth', 'The Earth', 'الأرض', 'i'], ['p1s_uranus', 'Uranus', 'أورانوس', 'o'], ['p1s_mars', 'Mars', 'المريخ', 'i'], ['p1s_neptune', 'Neptune', 'نبتون', 'o']];
 async function stage1() {
   pic1('p1s_solar');
-  g.say(T('The solar system: one star, the Sun, and 8 planets on oval orbits. Let us sort the planets into the inner group and the outer group.', 'المجموعة الشمسية: نجم واحد هو الشمس، و8 كواكب بتلف حواليه في مدارات بيضاوية. تعالَ نقسّم الكواكب لمجموعة داخلية ومجموعة خارجية.'), 'point');
+  g.say(T('The solar system: one star, the Sun, and 8 planets on elliptical orbits. Let us sort the planets into the inner group and the outer group.', 'المجموعة الشمسية: نجم واحد هو الشمس، و8 كواكب بتلف حواليه في مدارات بيضاوية. تعالَ نقسّم الكواكب لمجموعة داخلية ومجموعة خارجية.'), 'point');
   await g.next();
   const IN = T('Inner group', 'المجموعة الداخلية'), OUT = T('Outer group', 'المجموعة الخارجية');
   for (const [img, en, ar, grp] of PLANETS) {
@@ -331,14 +331,14 @@ async function mission4() {
     ok: T(`In the ${kw('new moon')} (end of the Arabic month) the lit half faces the Sun, so we cannot see the Moon.`, `في ${kw('المحاق')} (آخر الشهر العربي) النص المنوّر ناحية الشمس، فمش بنشوف القمر.`), reveal: () => set({ phLab: true }) });
 
   set({ mode: 'phases', phLab: false });
-  g.say(T('Which phase comes right after the first gibbous moon (day 11)?', 'إيه الطور اللي بييجي بعد الأحدب الأول (اليوم الحادي عشر) على طول؟'), 'think');
+  g.say(T('Which phase comes right after the Waxing Gibbous (day 11)?', 'إيه الطور اللي بييجي بعد الأحدب الأول (اليوم الحادي عشر) على طول؟'), 'think');
   await g.choice({ options: [T('The full moon', 'البدر'), T('The new moon', 'المحاق'), T('The first quarter', 'التربيع الأول')], correct: T('The full moon', 'البدر'),
     hint: T('The full moon comes after 14 days.', 'البدر بعد 14 يوم.'),
     ok: T(`After the first gibbous comes the ${kw('full moon')}: the Moon has gone about half of its trip around the Earth.`, `بعد الأحدب الأول ييجي ${kw('البدر')}: القمر يكون قطع حوالي نص دورته حوالين الأرض.`) });
 
   pic1('p1s_crescent');
-  g.say(T('This thin crescent is the first crescent. When do we see it?', 'الهلال الرفيع ده هو الهلال الأول. بنشوفه إمتى؟'), 'think');
-  await g.choice({ options: [T('At the start of the Arabic month', 'في أول الشهر العربي'), T('In the middle of the month', 'في نص الشهر'), T('After 21 days', 'بعد 21 يوم')], correct: T('At the start of the Arabic month', 'في أول الشهر العربي'),
+  g.say(T('This thin crescent is the Waxing Crescent. When do we see it?', 'الهلال الرفيع ده هو الهلال الأول. بنشوفه إمتى؟'), 'think');
+  await g.choice({ options: [T('At the start of the lunar (Arabic) month', 'في أول الشهر العربي'), T('In the middle of the month', 'في نص الشهر'), T('After 21 days', 'بعد 21 يوم')], correct: T('At the start of the lunar (Arabic) month', 'في أول الشهر العربي'),
     hint: T('People look for it to know when Ramadan starts.', 'الناس بتدوّر عليه عشان تعرف بداية رمضان.'),
     ok: T(`The ${kw('first crescent')} shows at the start of the Arabic month. The Moon itself does not change: we see a different part of its lit side.`, `${kw('الهلال الأول')} بيظهر في أول الشهر العربي. القمر نفسه مبيتغيرش: إحنا بنشوف جزء مختلف من نصه المنوّر.`) });
 
@@ -379,7 +379,7 @@ async function mission5() {
   set({ mode: 'eclipse', eclLab: true });
   g.say(T('And which Moon has a partial eclipse (it looks incomplete)?', P('وأنهي قمر حصله خسوف جزئي (بيبان ناقص)؟ اضغط عليه.', 'وأنهي قمر حصله خسوف جزئي (بيبان ناقص)؟ اضغطي عليه.')), 'think');
   await g.spot(eclSpots(), 'par', {
-    hint: T('Part of it is in the umbra and part in the penumbra.', 'جزء منه في الظل وجزء في شبه الظل.'),
+    hint: T('Part of it is in the shadow and part in the penumbra.', 'جزء منه في الظل وجزء في شبه الظل.'),
     ok: T(`A ${kw('partial eclipse')}: the Moon is in the umbra and the penumbra. A Moon only in the penumbra looks faint red: that is not an eclipse.`, `${kw('خسوف جزئي')}: القمر في منطقتي الظل وشبه الظل. أما القمر اللي في شبه الظل بس فبيبان قرص أحمر خافت، وده مش خسوف.`) });
 
   pic1('p1s_redmoon');

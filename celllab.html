@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261212t124524">
+<link rel="stylesheet" href="game_kit.css?v=20261212t152131">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Life Lab.</noscript>
-<script src="firebase-config.js?v=20261212t124524"></script>
-<script src="chapters.js?v=20261212t124524"></script>
-<script src="common.js?v=20261212t124524"></script>
-<script src="science/p1_art.js?v=20261212t124524"></script>
-<script src="game_kit.js?v=20261212t124524"></script>
+<script src="firebase-config.js?v=20261212t152131"></script>
+<script src="chapters.js?v=20261212t152131"></script>
+<script src="common.js?v=20261212t152131"></script>
+<script src="science/p1_art.js?v=20261212t152131"></script>
+<script src="game_kit.js?v=20261212t152131"></script>
 <script>
 (() => {
 'use strict';
@@ -54,7 +54,7 @@ function plantCell(named) {
     <rect x="150" y="110" width="120" height="100" rx="40" fill="#cfe9f7" stroke="#6aa9cc" stroke-width="2.5"/>
     <circle cx="170" cy="82" r="20" fill="#9a7fd6" stroke="#5e45a3" stroke-width="2.5"/><circle cx="174" cy="80" r="7" fill="#5e45a3"/>`;
   [[250, 70, 20], [282, 120, 70], [138, 150, -60], [236, 222, 0], [140, 214, 30]].forEach(([x, y, r]) => { s += at(x, y, 1, `<ellipse rx="14" ry="8" fill="#3fa34d" stroke="#25763a" stroke-width="2"/><path d="M-8 0h16" stroke="#9fe0a2" stroke-width="2"/>`, r); });
-  if (named) s += W(210, 168, T('Vacuole', 'فجوة'), { fs: 13 }) + W(355, 58, T('Cell wall', 'جدار خلوي'), { fs: 13 }) + W(355, 130, T('Green plastid', 'بلاستيدة خضراء'), { fs: 12.5 }) + `<path d="M330 128L296 122" stroke="#1f3d57" stroke-width="1.6"/><path d="M325 62L314 62" stroke="#1f3d57" stroke-width="1.6"/>`;
+  if (named) s += W(210, 168, T('Vacuole', 'فجوة'), { fs: 13 }) + W(355, 58, T('Cell wall', 'جدار خلوي'), { fs: 13 }) + W(355, 130, T('Chloroplast', 'بلاستيدة خضراء'), { fs: 12.5 }) + `<path d="M330 128L296 122" stroke="#1f3d57" stroke-width="1.6"/><path d="M325 62L314 62" stroke="#1f3d57" stroke-width="1.6"/>`;
   return s;
 }
 function animalCell(named) {
@@ -124,9 +124,9 @@ async function stage1() {
     set({ mode: 'cell', kind, named: false });
     g.say(T('Plant cell or animal cell?', 'خلية نباتية ولا حيوانية؟'), 'think');
     await pickT({ buttons: [{ label: PL, value: 'plant', c: 0 }, { label: AN, value: 'animal', c: 2 }], correct: kind,
-      hint: T('Look for a thick wall around the cell and green plastids.', 'دوّر على جدار سميك حوالين الخلية وبلاستيدات خضراء.'),
-      ok: kind === 'plant' ? T(`A ${kw('plant cell')}: it has a cell wall, green plastids and a big vacuole.`, `${kw('خلية نباتية')}: فيها جدار خلوي وبلاستيدات خضراء وفجوة كبيرة.`)
-        : T(`An ${kw('animal cell')}: no cell wall and no green plastids, but it has a centrosome.`, `${kw('خلية حيوانية')}: مفيهاش جدار خلوي ولا بلاستيدات خضراء، وفيها جسم مركزي.`),
+      hint: T('Look for a thick wall around the cell and chloroplasts.', 'دوّر على جدار سميك حوالين الخلية وبلاستيدات خضراء.'),
+      ok: kind === 'plant' ? T(`A ${kw('plant cell')}: it has a cell wall, chloroplasts and a big vacuole.`, `${kw('خلية نباتية')}: فيها جدار خلوي وبلاستيدات خضراء وفجوة كبيرة.`)
+        : T(`An ${kw('animal cell')}: no cell wall and no chloroplasts, but it has a centrosome.`, `${kw('خلية حيوانية')}: مفيهاش جدار خلوي ولا بلاستيدات خضراء، وفيها جسم مركزي.`),
       reveal: () => set({ named: true }) });
   }
 }
@@ -178,9 +178,9 @@ async function mission2() {
     T('It is the gas we need to breathe.', 'هو الغاز اللي إحنا محتاجينه علشان نتنفس.'),
     T(`Carbon dioxide + water → glucose + ${kw('oxygen')}.`, `ثاني أكسيد الكربون + ماء ← جلوكوز + ${kw('أكسجين')}.`), () => set({ gas: 3 }));
   await ask(T('Where in the plant cell does photosynthesis happen?', 'البناء الضوئي بيحصل في أنهي جزء من خلية النبات؟'),
-    T('In the green plastids', 'في البلاستيدات الخضراء'), [T('In the mitochondria', 'في الميتوكوندريا'), T('In the vacuole', 'في الفجوة')],
+    T('In the chloroplasts', 'في البلاستيدات الخضراء'), [T('In the mitochondria', 'في الميتوكوندريا'), T('In the vacuole', 'في الفجوة')],
     T('They contain the green chlorophyll.', 'فيها مادة الكلوروفيل الخضراء.'),
-    T(`In the ${kw('green plastids')}, where chlorophyll turns light energy into chemical energy stored in glucose.`, `في ${kw('البلاستيدات الخضراء')}، والكلوروفيل بيحول الطاقة الضوئية لطاقة كيميائية مختزنة في الجلوكوز.`));
+    T(`In the ${kw('chloroplasts')}, where chlorophyll turns light energy into chemical energy stored in glucose.`, `في ${kw('البلاستيدات الخضراء')}، والكلوروفيل بيحول الطاقة الضوئية لطاقة كيميائية مختزنة في الجلوكوز.`));
 
   for (const [img, en, ar, right, w1, w2, why] of [
     ['p1c_fish', 'a fish', 'السمكة', T('Gills', 'الخياشيم'), T('Lungs', 'الرئتين'), T('Air tubes (tracheae)', 'القصيبات الهوائية'), T('It takes oxygen from the water.', 'بتاخد الأكسجين من المية.')],

@@ -3,6 +3,13 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'علوم أولى إعدادي لغات: الوحدات ٢ و٣ و٤',
+    items: [
+      { text: 'أسئلة الوحدة ٢ مجالات القوى بالإنجليزي (١٣١ صيغة) من كتاب اللغات' },
+      { text: 'أسئلة الوحدة ٣ الكائنات الحية بالإنجليزي (١١٢ صيغة)' },
+      { text: 'أسئلة الوحدة ٤ نظام الأرض والشمس والقمر بالإنجليزي (١٢٦ صيغة)' },
+      { text: 'مصطلحات إنجليزي في لعبتي معمل الحياة ومرصد السماء زي الكتاب' }
+    ] },
   { date: '2026-12-12', title: 'Prep 1 Science Unit 4: The (Earth - Sun - Moon) System',
     items: [
       { text: 'Unit 4 «نظام (الأرض - الشمس - القمر)»: 126 questions from the Arabic book (pages 80-93), a hint on every one' },

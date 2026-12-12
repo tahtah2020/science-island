@@ -261,7 +261,7 @@ window.CHAPTERS = [
 
   { id: 'p1u2', grade: 'p1', n: 2, title: 'Force Fields', titleAr: 'مجالات القوى', icon: '🧲', tint: '#ece3fb', ready: true, bookOrder: true,
     lessons: ['Electric Forces', 'Magnetic Forces', 'Gravitational Forces'],
-    questionsAr: 'science/questions_p1u2_ar.js', art: 'science/p1_art.js', questMax: 24,
+    questions: 'science/questions_p1u2.js', questionsAr: 'science/questions_p1u2_ar.js', art: 'science/p1_art.js', questMax: 24,
     game: { href: 'fieldlab.html', name: 'Field Lab', nameAr: 'معمل المجالات', icon: '🧲', hint: 'Test magnets, charge rods by rubbing and weigh a body on the Moon!', hintAr: 'جرّب المغناطيسات، واشحن السيقان بالدلك، واوزن جسم على القمر!' },
     map: { img: 'science/assets/map_p1u2.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p1u2.svg', quizBg: 'science/assets/bg_p1u2.svg',
@@ -269,7 +269,7 @@ window.CHAPTERS = [
 
   { id: 'p1u3', grade: 'p1', n: 3, title: 'Living Organisms, Their Structure and Processes', titleAr: 'الكائنات الحية تركيبها وعملياتها', icon: '🦠', tint: '#e2f4dc', ready: true, bookOrder: true,
     lessons: ['Cells and Life', 'General Characteristics of Living Organisms', 'Microbes'],
-    questionsAr: 'science/questions_p1u3_ar.js', art: 'science/p1_art.js', questMax: 24,
+    questions: 'science/questions_p1u3.js', questionsAr: 'science/questions_p1u3_ar.js', art: 'science/p1_art.js', questMax: 24,
     game: { href: 'celllab.html', name: 'Life Lab', nameAr: 'معمل الحياة', icon: '🔬', hint: 'Sort cells, follow photosynthesis and meet useful and harmful microbes!', hintAr: 'ميّز الخلايا، وتابع البناء الضوئي، واتعرف على الميكروبات النافعة والضارة!' },
     map: { img: 'science/assets/map_p1u3.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p1u3.svg', quizBg: 'science/assets/bg_p1u3.svg',
@@ -277,7 +277,7 @@ window.CHAPTERS = [
 
   { id: 'p1u4', grade: 'p1', n: 4, title: 'The (Earth - Sun - Moon) System', titleAr: 'نظام (الأرض - الشمس - القمر)', icon: '🌍', tint: '#e3ecfb', ready: true, bookOrder: true,
     lessons: ['The Earth and the Solar System', 'Lunar Eclipse'],
-    questionsAr: 'science/questions_p1u4_ar.js', art: 'science/p1_art.js', questMax: 22,
+    questions: 'science/questions_p1u4.js', questionsAr: 'science/questions_p1u4_ar.js', art: 'science/p1_art.js', questMax: 22,
     game: { href: 'skylab.html', name: 'Sky Observatory', nameAr: 'مرصد السماء', icon: '🔭', hint: 'Meet the planets, follow the Sun’s shadow through the seasons and watch the Moon’s phases and eclipse!', hintAr: 'اتعرّف على الكواكب، وتابع ظل الشمس في الفصول، وشوف أطوار القمر وخسوفه!' },
     map: { img: 'science/assets/map_p1u4.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p1u4.svg', quizBg: 'science/assets/bg_p1u4.svg',
