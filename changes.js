@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'المراجعة النهائية + أسئلة جديدة للدراسات السادس',
+    items: [
+      { text: 'إخفاء امتحانات شهر نوفمبر في كل الصفوف' },
+      { text: 'المراجعة النهائية: اختبارات قصيرة (١٠ درجات) لكل وحدة وللمنهج كله في كل الصفوف والمواد' },
+      { text: 'دراسات الصف السادس: ٩ أسئلة جديدة من مقارنة ملخص أ. سارة بيصار (ذي المجاز، أبو لؤلؤة، فتح الفتوح، ابن ملجم، البحرية، السند، الطوب الحراري…)' }
+    ] },
   { date: '2026-12-12', title: 'علوم أولى إعدادي: الوحدة الثانية «مجالات القوى» (عربي)',
     items: [
       { text: '١٣١ سؤالًا من الكتاب بالترتيب، وكل سؤال له تلميح' },

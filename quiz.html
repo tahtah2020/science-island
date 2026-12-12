@@ -425,9 +425,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t015918"></script>
-<script src="chapters.js?v=20261212t015918"></script>
-<script src="common.js?v=20261212t015918"></script>
+<script src="firebase-config.js?v=20261212t021326"></script>
+<script src="chapters.js?v=20261212t021326"></script>
+<script src="common.js?v=20261212t021326"></script>
 <script>
 (() => {
 'use strict';
@@ -1702,7 +1702,14 @@ const G6_MATH_EN_LAYOUT = [
    { part: 'B', m: 2.5, want: 1, t: c => c.v.sec === 'answer' && (c.I.lesson === 3 || c.I.id === 'W2'), l: ['Answer the following questions:', 'أجب عن الأسئلة الآتية:'] },
    { part: 'B', m: 3, want: 2, t: c => c.v.sec === 'answer' && c.I.id === 'W3', l: ['Answer the following questions:', 'أجب عن الأسئلة الآتية:'] }]
 ];
-const PAPER_LAYOUTS = { school: SCHOOL_LAYOUT, g3math: G3_MATH_LAYOUT, g4sci: G4_SCI_LAYOUT, g4math: G4_MATH_LAYOUT, g4studies: G4_STUDIES_LAYOUT, g6sci: G6_SCI_LAYOUT, g6sciEn: G6_SCI_EN_LAYOUT, g6mathEn: G6_MATH_EN_LAYOUT };
+/* layout 'short' (owner, 12 Dec 2026): the final review is a set of SHORT tests that together cover the whole term (chapters.js builds one per
+   unit and one on the whole term). 10 items, 1 mark each, one try: question 1 «أسئلة سريعة» (5 short items, easy first), question 2 «فكّر وأجب»
+   (5 longer items: why, what if, compare, choose all, problems). Only the last item may be hard. Items spread over the units of the test. */
+const SHORT_LAYOUT = [
+  g4slots(5, [0, 0, 0, 1, 1], c => !!c.a && !['multi', 'order'].includes(c.v.type), ['Quick questions:', 'أسئلة سريعة:'], 1, 'A'),
+  g4slots(5, [1, 1, 1, 1, 2], c => !!c.b || ['multi', 'order', 'num'].includes(c.v.type), ['Think and answer:', 'فكّر وأجب:'], 1, 'B')
+];
+const PAPER_LAYOUTS = { short: SHORT_LAYOUT, school: SCHOOL_LAYOUT, g3math: G3_MATH_LAYOUT, g4sci: G4_SCI_LAYOUT, g4math: G4_MATH_LAYOUT, g4studies: G4_STUDIES_LAYOUT, g6sci: G6_SCI_LAYOUT, g6sciEn: G6_SCI_EN_LAYOUT, g6mathEn: G6_MATH_EN_LAYOUT };
 function buildPaper(pool, caps, last, layout) {
   const cands = [], used = new Set(), perCh = {};
   pool.forEach(I => I.variants.forEach((v, vi) => { const a = EXAM_A(v), b = EXAM_B(v); if (a || b) cands.push({ I, v, vi, a, b }); }));
@@ -1712,12 +1719,13 @@ function buildPaper(pool, caps, last, layout) {
   const LV = { easy: 0, medium: 1, hard: 2 }, WANT = [[0, 0, 0], [0, 1, 1], [1, 1, 1], [1, 1, 2]];
   const lvOf = c => (LV[c.v.level] == null ? 1 : LV[c.v.level]) + (c.v.mode === 'boss' ? .5 : 0);
   const gap = (c, want) => { const d = lvOf(c) - want; return d > 0 ? d * 3 : -d; };
-  const take = (test, want = 1, limit = 99) => {
-    const list = shuffle(cands.filter(c => !used.has(c.I.id) && test(c) && (perCh[c.I.ch] || 0) < (caps[c.I.ch] == null ? 99 : caps[c.I.ch])));
+  const usedV = new Set();   // a short test on a small unit (fewer ideas than items) may ask a second phrasing of an idea, never the same one twice
+  const take = (test, want = 1, limit = 99, reuse = false) => {
+    const list = shuffle(cands.filter(c => (reuse ? !usedV.has(c.I.ch + c.I.id + '.' + c.vi) : !used.has(c.I.id)) && test(c) && (perCh[c.I.ch] || 0) < (caps[c.I.ch] == null ? 99 : caps[c.I.ch])));
     if (!list.length) return null;
     list.sort((x, y) => (gap(x, want) - gap(y, want)) || ((perCh[x.I.ch] || 0) - (perCh[y.I.ch] || 0)) || ((last[x.I.id] === x.vi) - (last[y.I.id] === y.vi)));   // the right level first, then spread over the chapters, new phrasings first
     if (gap(list[0], want) > limit) return null;   // a kind or family whose items are all too hard for this slot: try another kind
-    const c = list[0]; used.add(c.I.id); perCh[c.I.ch] = (perCh[c.I.ch] || 0) + 1; return c;
+    const c = list[0]; used.add(c.I.id); usedV.add(c.I.ch + c.I.id + '.' + c.vi); perCh[c.I.ch] = (perCh[c.I.ch] || 0) + 1; return c;
   };
   const kinds = shuffle(['tf', 'mc', 'fill', 'term', 'multi', 'order', 'num']), fams = shuffle(['say', 'why', 'whatif', 'compare', 'figure', 'story']);
   const make = (c, n, part, marks) => c && Object.assign({ id: c.I.id, ch: c.I.ch, lesson: c.I.lesson, concept: c.I.concept, explain: c.I.explain, vi: c.vi }, c.v, c.v.explain ? { explain: c.v.explain, _ownEx: true } : {},
@@ -1726,9 +1734,9 @@ function buildPaper(pool, caps, last, layout) {
   if (PAPER_LAYOUTS[layout]) {
     PAPER_LAYOUTS[layout].forEach((slots, qi) => paper.push(slots.map(s => {
       const anyOf = (layout === 'g3math' || layout === 'g4math') ? (c => s.part === 'A' ? c.v.type === 'mc' : c.v.type === 'num') : (c => s.part === 'A' ? c.a : (c.b || c.v.type === 'term'));
-      const c = take(c => s.t(c), s.want, 1) || take(c => s.t(c), s.want) || take(anyOf, s.want, 1) || take(anyOf, s.want) || take(c => c.a || c.b, s.want);
+      const c = take(c => s.t(c), s.want, 1) || take(c => s.t(c), s.want) || take(anyOf, s.want, 1) || take(anyOf, s.want) || take(c => c.a || c.b, s.want) || (layout === 'short' ? take(c => s.t(c), s.want, 99, true) || take(c => c.a || c.b, s.want, 99, true) : null);
       const q = make(c, qi + 1, s.part, s.m || (s.part === 'A' ? 1 : 2));
-      if (q) { q.exam.label = s.l; if (['g3math', 'g4math', 'g4studies', 'g6mathEn'].includes(layout)) q.exam.plain = true; }
+      if (q) { q.exam.label = s.l; if (['g3math', 'g4math', 'g4studies', 'g6mathEn', 'short'].includes(layout)) q.exam.plain = true; }
       return q;
     }).filter(Boolean)));
     return paper;
@@ -1912,7 +1920,9 @@ async function examMain() {
       G(`زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!`, `زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!`))
     + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة ليك')}: <b>${prev.best} / ${prev.of || total}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
   else await introExam(hall, `${title} · ${SI.examScope(EX, parts)}`,
-    (EX.layout === 'g6sciEn' ? T('Like the November model tests: 3 questions, <b>15 marks</b> (5 each): short items (A), longer answers (B) and (C). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
+    (EX.layout === 'short' ? T('A short final-review test: 2 questions, <b>10 marks</b>. Question 1: quick questions (5 items), question 2: think and answer (5 items). Every item is 1 mark and you get <b>one try</b>. Every time you come back, Reesho writes a new test!',
+      G('اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّر وأجب (٥ بنود). كل بند بدرجة وليك <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك اختبار جديد!', 'اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّري وأجيبي (٥ بنود). كل بند بدرجة وليكي <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك اختبار جديد!')) :
+    EX.layout === 'g6sciEn' ? T('Like the November model tests: 3 questions, <b>15 marks</b> (5 each): short items (A), longer answers (B) and (C). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
       G('زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!')) :
     EX.layout === 'g6mathEn' ? T('Like the November model tests: 2 groups, <b>15 marks</b>. First group: choose (3 items, 1.5 marks each). Second group: answer (4 problems, 2.5 or 3 marks). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
       'زي نماذج امتحان نوفمبر: مجموعتين، <b>١٥ درجة</b>. الأولى «اختر» (٣ بنود، كل بند درجة ونص)، والثانية «أجب» (٤ مسائل). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!') :

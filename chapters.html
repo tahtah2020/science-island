@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261212t015918">
+<link rel="stylesheet" href="common.css?v=20261212t021326">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -94,6 +94,19 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
 .ch.exam .k{color:#8a5a00}
 .ch.exam .best{background:#1f3d57;color:#fff;border-radius:99px;padding:2px 10px;font-size:13px}
 .ch.exam .go{color:#8a5a00}
+.final{border:2px solid #f2b134;border-radius:18px;background:linear-gradient(135deg,#fff8e0,#ffe9b3);overflow:hidden}
+.final>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.final>summary::-webkit-details-marker{display:none}
+.final>summary .tile{width:56px;height:56px;border-radius:14px;background:#1f3d57;display:grid;place-items:center;font-size:34px;flex:none}
+.final>summary .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.final>summary .k{color:#8a5a00;font-size:13px;font-weight:800}
+.final>summary b{font-size:19px;color:#1f3d57}
+.final>summary .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#3a5c75}
+.final>summary .go{color:#8a5a00;font-size:26px;transition:transform .2s}
+.final[open]>summary .go{transform:rotate(180deg)}
+.final[open]>summary .soon{display:none}
+.finalList{display:grid;gap:10px;padding:0 10px 12px}
+.finalList .ch.exam{background:#fffdf6}
 @media (max-width:520px){
   .intro img{height:84px}
   .list{grid-template-columns:1fr;gap:10px}
@@ -168,9 +181,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261212t015918"></script>
-<script src="chapters.js?v=20261212t015918"></script>
-<script src="common.js?v=20261212t015918"></script>
+<script src="firebase-config.js?v=20261212t021326"></script>
+<script src="chapters.js?v=20261212t021326"></script>
+<script src="common.js?v=20261212t021326"></script>
 <script>
 (() => {
   'use strict';
@@ -295,6 +308,15 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
 
   /* Reesho's Exam Hall: one card for each monthly test that has at least two chapters ready in the player's language
      (a test on part of one unit says so with minParts: 1 in chapters.js) */
+  /* final review (owner, 12 Dec 2026): its short tests sit together in one folding box «المراجعة النهائية» above the other tests:
+     the whole-term test first, then one short test per unit */
+  let finalBox = null, finalN = 0;
+  const finalList = () => {
+    if (finalBox) return finalBox.querySelector('.finalList');
+    const d = document.createElement('details'); d.className = 'final'; d.id = 'finalReview';
+    d.innerHTML = `<summary><span class="tile" aria-hidden="true">🎯</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${T('Final Review', 'المراجعة النهائية')}</b><span class="meta"><span class="fn"></span><span class="soon">${T('New', 'جديد')}</span></span></span><span class="go" aria-hidden="true">⌄</span></summary><div class="finalList"></div>`;
+    $('#exams').prepend(d); finalBox = d; return d.querySelector('.finalList');
+  };
   SI.exams().forEach(ex => {
     const parts = SI.examParts(ex).filter(p => p.max == null && SI.chReady(p.c)); if (parts.length < (ex.minParts || 2)) return;
     const E = (SI.prof().exams || {})[ex.id], title = T(ex.title, ex.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
@@ -306,8 +328,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
       <span class="meta"><span>${names} · ${exOf(ex) ? T(`${exOf(ex)} marks`, `${exOf(ex)} درجة`) : ex.layout === 'school' ? T('17 marks', '١٧ درجة') : T('20 marks', '٢٠ درجة')}</span>${E && E.plays ? `<span class="best">${T('Best', 'أعلى درجة')}: ${E.best} / ${E.of || ex.of || (ex.layout === 'school' ? 17 : 20)}</span>` : `<span class="soon">${T('New', 'جديد')}</span>`}</span></span>
       <span class="go" aria-hidden="true">›</span>`;
     a.onclick = () => SI.sfx.tick();
-    $('#exams').appendChild(a);
+    if (ex.final) { finalList().appendChild(a); finalN++; } else $('#exams').appendChild(a);
   });
+  if (finalBox) finalBox.querySelector('.fn').textContent = T(`${finalN} short tests · the whole term`, `${finalN} اختبارات قصيرة تغطي المنهج كله`);
   }
   render();
 

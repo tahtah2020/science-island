@@ -1033,31 +1033,31 @@ window.EXAMS = [
   /* November tests (owner, 23 Nov 2026; school scope 29 Nov - 3 Dec 2026, Grade 5). Old tests are kept with off: true (hidden). Arabic and ICT are not on the site. */
   /* nov: shaped like the directorate's November 2026 model papers (owner, 26 Nov 2026): layout 'school' (quiz.html SCHOOL_LAYOUT, 3 questions, 17 marks);
      the models also ask once about the bean cotyledons (chapter 3, lesson 1): at most one item, in about half the papers */
-  { id: 'nov', grade: 'g5', minParts: 1, layout: 'school', title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'nov', off: true, grade: 'g5', minParts: 1, layout: 'school', title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'ch4' }, { ch: 'ch5' }, { ch: 'ch6' }, { ch: 'ch3', lessons: [1], max: 1, chance: 0.5 }] },
-  { id: 'mg5nov', subject: 'math', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'mg5nov', off: true, subject: 'math', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'm5c2' }, { ch: 'm5c3' }, { ch: 'm5c4' }, { ch: 'm5c5', lessons: [1, 2, 3, 4, 5, 6] }] },
-  { id: 'sg5nov', subject: 'studies', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'sg5nov', off: true, subject: 'studies', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'sg5u2' }] },
-  { id: 'eg5nov', subject: 'english', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'eg5nov', off: true, subject: 'english', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'eg5u3', lessons: [4, 5] }, { ch: 'eg5u4' }, { ch: 'eg5u5' }],
     /* the school-paper shape of the directorate's November papers (owner's photos, 26 Nov 2026): model A has a text with a box, model B word order */
     layouts: [[{ sec: 'choose', n: 4 }, { sec: 'box', n: 1 }, { sec: 'form', n: 2 }, { sec: 'punct', n: 1 }],
               [{ sec: 'choose', n: 4 }, { sec: 'form', n: 2 }, { sec: 'order', n: 2 }, { sec: 'punct', n: 1 }]] },
-  { id: 'eg4nov', subject: 'english', grade: 'g4', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'eg4nov', off: true, subject: 'english', grade: 'g4', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'eg4u3' }, { ch: 'eg4u4' }, { ch: 'eg4u5' }],
     layouts: [[{ sec: 'choose', n: 4 }, { sec: 'form', n: 3 }, { sec: 'punct', n: 2 }],
               [{ sec: 'choose', n: 4 }, { sec: 'box', n: 1 }, { sec: 'punct', n: 2 }]] },
   /* mg6nov (owner, 27 Nov 2026): Grade 6 Math November test (units 3-6) from the «سندباد» November review: «اختبارات مراجعة منهج شهر نوفمبر» shape,
      choose ×10, complete ×10, answer ×5 = 25 marks; bank mg6b (Arabic track only until units 3-6 are built) */
-  { id: 'mg6nov', subject: 'math', grade: 'g6', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', lang: { layouts: null, layout: 'g6mathEn', of: 15 },
+  { id: 'mg6nov', off: true, subject: 'math', grade: 'g6', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', lang: { layouts: null, layout: 'g6mathEn', of: 15 },
     parts: [{ ch: 'mg6b', track: 'ar' }, { ch: 'mg6e', track: 'lang' }],
     layouts: [[{ sec: 'choose', n: 10, title: ['Choose the correct answer', 'اختر الإجابة الصحيحة من بين الإجابات المعطاة'] },
                { sec: 'complete', n: 10, title: ['Complete', 'أكمل الجمل التالية'] },
                { sec: 'answer', n: 5, title: ['Answer the following', 'أجب عما يلي'] }]] },
   /* sg6nov (owner, 27 Nov 2026): Grade 6 Social Studies November test from the «سندباد» November review (Islamic history: the Prophet ﷺ to the Abbasids),
      complete ×5, choose ×5, true/false ×5, term ×3, why ×3, answer ×4 = 25 marks; bank sg6b (both tracks study the Arabic book) */
-  { id: 'sg6nov', subject: 'studies', grade: 'g6', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', parts: [{ ch: 'sg6b' }],
+  { id: 'sg6nov', off: true, subject: 'studies', grade: 'g6', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', parts: [{ ch: 'sg6b' }],
     layouts: [[{ sec: 'complete', n: 5, title: ['Complete', 'أكمل العبارات الآتية بكلمات مناسبة'] },
                { sec: 'choose', n: 5, title: ['Choose the correct answer', 'اختر الإجابة الصحيحة مما بين القوسين'] },
                { sec: 'tf', n: 5, title: ['True or false', 'اكتب (صواب) أو (خطأ)'] },
@@ -1069,38 +1069,57 @@ window.EXAMS = [
      layout 'g6sci' = 3 questions × (A) 2 + (B) 3 items = 15 marks. Both tracks (the chapters have English and Arabic files). */
   /* Languages track (owner, 27 Nov 2026, El-Moasser models): chapters 5-7 only, paper 'g6sciEn' (3 × 5 marks); `lang` overrides the paper for that track,
      part `track` limits a part to one track */
-  { id: 'g6nov', grade: 'g6', minParts: 1, layout: 'g6sci', of: 15, lang: { layout: 'g6sciEn', of: 15 }, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'g6nov', off: true, grade: 'g6', minParts: 1, layout: 'g6sci', of: 15, lang: { layout: 'g6sciEn', of: 15 }, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'g6c4', track: 'ar' }, { ch: 'g6c5' }, { ch: 'g6c6' }, { ch: 'g6c7' }, { ch: 'g6c2', lessons: [1], max: 1, chance: 0.5, track: 'ar' }] },
   /* sg4nov (owner, 27 Nov 2026): Grade 4 Social Studies November test from the «سندباد» November review: unit 2 «مدينتنا وحياتنا اليومية» (all 5 lessons);
      layout 'g4studies' = complete ×4, choose ×4, true/false ×4 (1 mark), explain why ×2, answer ×2 (2 marks) = 20 marks. One Arabic book for both tracks. */
-  { id: 'sg4nov', subject: 'studies', grade: 'g4', minParts: 1, layout: 'g4studies', of: 20, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'sg4nov', off: true, subject: 'studies', grade: 'g4', minParts: 1, layout: 'g4studies', of: 20, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'sg4u2' }] },
   /* mg4nov (owner, 26 Nov 2026): Grade 4 Math November test from the «سندباد» November review (scope: unit 4 «المساحة والمحيط» to unit 7 «عمليتا الضرب والقسمة»);
      layout 'g4math' = the review's «اختبار لمراجعة منهج شهر نوفمبر»: choose ×10, complete ×10, answer ×5 (2 marks) = 30 marks */
-  { id: 'mg4nov', subject: 'math', grade: 'g4', minParts: 1, layout: 'g4math', of: 30, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'mg4nov', off: true, subject: 'math', grade: 'g4', minParts: 1, layout: 'g4math', of: 30, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'mg4u4' }, { ch: 'mg4u5' }, { ch: 'mg4u6' }, { ch: 'mg4u7' }] },
   /* g4nov (owner, 26 Nov 2026): Grade 4 Science November test from the «سندباد» November review tests: chapter 4 (light) and chapter 5 (sound),
      and once in about half the papers the plant parts (chapter 3 lesson 4); layout 'g4sci' = 3 questions × (A) 2 + (B) 3 items = 15 marks */
-  { id: 'g4nov', grade: 'g4', minParts: 1, layout: 'g4sci', of: 15, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'g4nov', off: true, grade: 'g4', minParts: 1, layout: 'g4sci', of: 15, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'g4c4' }, { ch: 'g4c5' }, { ch: 'g4c3', lessons: [4], max: 1, chance: 0.5 }] },
   /* mg3nov (owner, 26 Nov 2026): Grade 3 Math November test, scope «من الفصل ٤ الدرس ١ إلى الفصل ٨ الدرس ٤» (the «المعاصر» November models the owner sent);
      layout 'g3math' = the models' paper: Q1 choose (3 × 1.5), Q2 answer (3 + 2.5 + 2.5 + 2.5) = 15 marks */
-  { id: 'mg3nov', subject: 'math', grade: 'g3', minParts: 1, layout: 'g3math', of: 15, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'mg3nov', off: true, subject: 'math', grade: 'g3', minParts: 1, layout: 'g3math', of: 15, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'mg3u4' }, { ch: 'mg3u5' }, { ch: 'mg3u6' }, { ch: 'mg3u7' }, { ch: 'mg3u8', lessons: [1, 2, 3, 4] }] },
-  { id: 'ag3nov', subject: 'arabic', grade: 'g3', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'ag3nov', off: true, subject: 'arabic', grade: 'g3', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'ag3u1' }, { ch: 'ag3u2' }],
     /* shaped like «التقييم الأول / الثاني» of the owner's November review booklet (26 Nov 2026); writing, handwriting and dictation are not asked */
     layouts: [[{ sec: 'listen', n: 3, same: true }, { sec: 'read', n: 5, same: true }, { sec: 'poem', n: 3, ids: ['D1', 'J1', 'J4'] }, { sec: 'style', n: 6 }, { sec: 'spell', n: 3 }],
               [{ sec: 'listen', n: 3, same: true }, { sec: 'read', n: 5, same: true }, { sec: 'poem', n: 3, ids: ['D1', 'J1', 'J4'] }, { sec: 'style', n: 5 }, { sec: 'spell', n: 4 }]] },
-  { id: 'eg3nov', subject: 'english', grade: 'g3', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
+  { id: 'eg3nov', off: true, subject: 'english', grade: 'g3', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝',
     parts: [{ ch: 'eg3u4' }, { ch: 'eg3u5' }],
     layouts: [[{ sec: 'choose', n: 5 }, { sec: 'order', n: 3 }, { sec: 'punct', n: 2 }],
               [{ sec: 'choose', n: 5 }, { sec: 'box', n: 1 }, { sec: 'punct', n: 2 }]] },
   /* Islamic Education Grade 5 November (27 Nov 2026), from the owner's review booklet (أ/ إسلام خميس): 4 sections, 20 marks, every item 1 mark */
-  { id: 'ig5nov', subject: 'islamic', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', parts: [{ ch: 'ig5b' }],
+  { id: 'ig5nov', off: true, subject: 'islamic', grade: 'g5', minParts: 1, title: 'November Monthly Test', titleAr: 'امتحان شهر نوفمبر', icon: '📝', parts: [{ ch: 'ig5b' }],
     layouts: [[{ sec: 'verse', n: 4 }, { sec: 'hadith', n: 3 }, { sec: 'tf', n: 6 }, { sec: 'choose', n: 7 }],
               [{ sec: 'verse', n: 3 }, { sec: 'hadith', n: 3 }, { sec: 'tf', n: 7 }, { sec: 'choose', n: 7 }]] },
 ];
+
+/* Final review «المراجعة النهائية» (owner, 12 Dec 2026): short tests that together cover the whole term, for every grade and subject.
+   Built here from window.CHAPTERS, so a unit that opens later gets its test by itself: one short test per unit («fr_<unit id>») and one on
+   the whole term («fr_<grade><subject>», when the subject has two units or more). layout 'short' (quiz.html): 10 items, 1 mark each.
+   A test card shows only once its unit is ready in the player's language (minParts). The November tests are off since this date. */
+(function () {
+  const groups = {};
+  (window.CHAPTERS || []).forEach(c => {
+    if (c.examOnly || c.hidden) return;
+    const k = (c.grade || 'g5') + '|' + (c.subject || 'science');
+    (groups[k] = groups[k] || []).push(c);
+  });
+  Object.keys(groups).forEach(k => {
+    const [grade, subject] = k.split('|'), list = groups[k];
+    const base = { final: true, subject, grade, layout: 'short', of: 10 };
+    if (list.length > 1) window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + grade + subject, minParts: 2, title: 'Final Review · The Whole Term', titleAr: 'المراجعة النهائية · المنهج كله', icon: '🏁', parts: list.map(c => ({ ch: c.id })) }));
+    list.forEach(c => window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + c.id, minParts: 1, title: 'Short test: ' + c.title, titleAr: 'اختبار قصير: ' + (c.titleAr || c.title), icon: '🎯', parts: [{ ch: c.id }] })));
+  });
+})();
 
 /* Adventures: story games beside the units (owner, Oct 2026). Each one shows as a big card on chapters.html (for its subject and grade,
    once its unit is open) and on the map of its unit. Progress is kept in SI.chProf(ch)[id]. Add one line per new adventure. */
