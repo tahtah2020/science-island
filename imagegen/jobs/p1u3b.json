@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures anywhere. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p1c_yogurt_r",
+   "prompt": "Three small clear glass cups filled with thick white yogurt on a clean light wooden kitchen table, one metal spoon beside them, nothing else on the table.",
+   "seed": 1700,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1c_sunflower_r",
+   "prompt": "A field of tall yellow sunflowers all turned toward the bright morning sun low in a clear blue sky, green leaves, nothing else.",
+   "seed": 1710,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1c_mimosa_r",
+   "prompt": "A mimosa plant (sensitive plant) in a clay pot on a plain light background: on the left branch the small leaflets are open and spread flat, on the right branch a fingertip touches it and its leaflets are folded closed and drooping down. Only one fingertip visible.",
+   "seed": 1720,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
