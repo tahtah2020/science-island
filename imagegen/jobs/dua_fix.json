@@ -1,0 +1,20 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": "imagegen/refs/fix/i5c_dua_hands.png",
+ "size": [768, 768],
+ "style": "Style: flat cartoon children's-book illustration exactly like the drawing style of image 0: thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "i5c_dua_hands_r",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same boy, his face, hair, white polo shirt, the chair, the wooden table, the glass of water, the sunset sky behind him. Change ONLY two things. 1) The boy's arms and hands: he is making the Muslim prayer of supplication (dua): his two hands are held APART in front of his chest, slightly lower than his chin, elbows bent and close to his body, both palms open and facing UP to the sky like an open book or a bowl, fingers together and not touching the other hand; his eyes look down gently at his palms, calm thankful face, mouth softly closed. His hands are NOT raised beside his head, NOT waving, NOT showing the palms to the viewer, NOT pressed together. 2) The red round fruit on the plate becomes a small pile of brown dried dates (oval, wrinkled, dark brown), NOT tomatoes, NOT cherries, NOT red. No text, no letters, no numbers.",
+   "n": 2,
+   "seed": 5101
+  },
+  {
+   "file": "i5c_dua_hands_n",
+   "prompt": "Use image 0 ONLY for the drawing style and for the boy's face, brown hair and white polo shirt with navy collar. New picture: the boy about ten sits at a wooden table at sunset time at iftar, seen from the front. On the table a small white plate with a few brown dried dates (oval, wrinkled, dark brown) and a glass of water. He is making the Muslim prayer of supplication (dua) before eating: two hands held APART in front of his chest, palms open and facing UP to the sky, fingers together, elbows bent close to his body, his eyes looking gently down at his palms, calm thankful face. Hands NOT raised beside the head, NOT waving, NOT pressed together. Behind him a window shows an orange sunset sky over plain flat-roofed beige buildings, no domes. Modern everyday setting; no pyramids, no hieroglyphs. Ordinary realistic objects: NO faces, NO eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 5102
+  }
+ ]
+}
