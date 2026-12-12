@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'Prep 1 Science Unit 4: The (Earth - Sun - Moon) System',
+    items: [
+      { text: 'Unit 4 «نظام (الأرض - الشمس - القمر)»: 126 questions from the Arabic book (pages 80-93), a hint on every one' },
+      { text: 'New game «مرصد السماء» (skylab.html): planets, shadows, seasons, Moon phases and eclipse' },
+      { text: '27 generated pictures, each checked against its question', links: [{ label: 'مرصد السماء', href: 'skylab.html', ch: 'p1u4' }] }
+    ] },
   { date: '2026-12-12', title: 'استراحات جديدة في تحدي الوحدة',
     items: [
       { text: 'الاستراحة بعد كل ٥ أسئلة بقت بتتغير: البالونات، امسح الضباب، فرقع الفشار، لوّن الصورة (بدون نقاط)' }

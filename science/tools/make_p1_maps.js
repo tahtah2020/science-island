@@ -154,3 +154,32 @@ ${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
   b += microbe(520, 300, '#9a7fd6', 20) + microbe(1050, 300, '#f08a5d', -30) + microbe(420, 760, '#4fa3e0', 50) + microbe(1460, 800, '#f48fb1', -10) + '</svg>';
   save('bg_p1u3.svg', b);
 })();
+
+/* ---------- Unit 4 · The (Earth - Sun - Moon) System: an observatory hill with a domed observatory, a sundial, planet models and the phases of the Moon ---------- */
+(function () {
+  seed = 59;
+  const planet = (x, y, r, c, ring) => `<g transform="translate(${x} ${y})"><path d="M0 ${r}v34" stroke="#8e98a3" stroke-width="7"/><ellipse cx="0" cy="${r + 36}" rx="26" ry="8" fill="#8e98a3"/><circle r="${r}" fill="${c}" stroke="#fff" stroke-width="4"/>${ring ? `<ellipse rx="${r * 1.7}" ry="${r * .45}" fill="none" stroke="#e9d9a6" stroke-width="6" transform="rotate(-15)"/>` : ''}</g>`;
+  const dome = k => `<g transform="scale(${k})"><rect x="-90" y="0" width="180" height="90" rx="10" fill="#e9eef5" stroke="#8e98a3" stroke-width="5"/><path d="M-96 4A96 96 0 0 1 96 4Z" fill="#cfd8e6" stroke="#8e98a3" stroke-width="5"/>
+    <path d="M-14 -88L14 -88L14 4L-14 4Z" fill="#46597a"/><g transform="rotate(-30)"><rect x="-10" y="-150" width="22" height="80" rx="6" fill="#f6f8fb" stroke="#5b6472" stroke-width="4"/></g><rect x="-24" y="34" width="48" height="56" rx="8" fill="#a8834f"/></g>`;
+  const sundial = k => `<g transform="scale(${k})"><rect x="-22" y="0" width="44" height="70" rx="6" fill="#cbbf9f" stroke="#9b8c69" stroke-width="4"/><ellipse cx="0" cy="0" rx="60" ry="20" fill="#e6dcc0" stroke="#9b8c69" stroke-width="4"/><path d="M0 0L30 -46L30 0Z" fill="#8e98a3"/><path d="M0 0L-52 10" stroke="#6b6b6b" stroke-width="5" opacity=".5"/></g>`;
+  let mid = 0;
+  const moonPhase = (x, y, r, lit) => { const id = 'mp' + (++mid), dx = f(2 * r * lit); return `<g transform="translate(${x} ${y})"><defs><clipPath id="${id}"><circle r="${r}"/></clipPath></defs><circle r="${r}" fill="#f4f1e6"/><circle cx="${dx}" r="${r}" fill="#46506a" clip-path="url(#${id})"/><circle r="${r}" fill="none" stroke="#a8834f" stroke-width="3"/></g>`; };
+  let inside = `<ellipse cx="300" cy="1010" rx="260" ry="150" fill="#cfe0f3" opacity=".6"/><ellipse cx="920" cy="1010" rx="250" ry="150" fill="#e8e2c8" opacity=".6"/><ellipse cx="930" cy="330" rx="280" ry="200" fill="#d6dcf3" opacity=".6"/><ellipse cx="290" cy="320" rx="230" ry="160" fill="#d4ecc8" opacity=".6"/>`;
+  for (let i = 0; i < 40; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#7aa96a');
+  let s = island([[0, '#c9e3b6'], [.5, '#d8e8d0'], [1, '#dde3f3']], ['#f3e6b8', '#ecebdc'], inside);
+  s += at(180, 860, 1, dome(1)) + at(1000, 880, 1, sundial(1.3));
+  s += planet(240, 560, 34, '#f0a35a', false) + planet(1000, 560, 30, '#e9cf8a', true) + planet(330, 330, 26, '#3f93db', false) + planet(920, 300, 22, '#d9603b', false);
+  s += board(600, 470, 260, 110, [[-90, .35], [-30, .7], [30, 1.2], [90, 0]].map(([x, l]) => moonPhase(x, 0, 24, l)).join(''));
+  s += tree(420, 1195, .8, ['#96d47c', '#5fae58']) + tree(800, 1190, .8) + tree(1060, 440, .8, ['#96d47c', '#5fae58']) + tree(150, 640, .7);
+  s += sunAt(1090, 140, 2.2) + cloud(140, 110, .8, .85) + cloud(930, 70, .7, .85) + '</svg>';
+  save('map_p1u4.svg', s);
+
+  let b = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4def3"/><stop offset=".55" stop-color="#eef2fb"/><stop offset=".56" stop-color="#dfe8d4"/><stop offset="1" stop-color="#cfdcbf"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
+<path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802V1000H0Z" fill="#bcd6a4"/><path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802" fill="none" stroke="#7aa96a" stroke-width="6" opacity=".5"/>`;
+  b += at(260, 560, 1, dome(1.5)) + at(1320, 640, 1, sundial(1.6));
+  b += planet(760, 540, 50, '#f0a35a', false) + planet(1060, 360, 36, '#e9cf8a', true) + planet(520, 300, 30, '#3f93db', false) + '</svg>';
+  save('bg_p1u4.svg', b);
+})();

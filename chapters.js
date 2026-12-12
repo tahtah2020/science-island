@@ -275,8 +275,12 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p1u3.svg', quizBg: 'science/assets/bg_p1u3.svg',
     lessonsAr: ['الخلايا والحياة', 'الصفات العامة للكائنات الحية', 'الميكروبات'] },
 
-  { id: 'p1u4', grade: 'p1', n: 4, title: 'The (Earth - Sun - Moon) System', titleAr: 'نظام (الأرض - الشمس - القمر)', icon: '🌍', tint: '#e3ecfb', ready: false,
+  { id: 'p1u4', grade: 'p1', n: 4, title: 'The (Earth - Sun - Moon) System', titleAr: 'نظام (الأرض - الشمس - القمر)', icon: '🌍', tint: '#e3ecfb', ready: true, bookOrder: true,
     lessons: ['The Earth and the Solar System', 'Lunar Eclipse'],
+    questionsAr: 'science/questions_p1u4_ar.js', art: 'science/p1_art.js', questMax: 22,
+    game: { href: 'skylab.html', name: 'Sky Observatory', nameAr: 'مرصد السماء', icon: '🔭', hint: 'Meet the planets, follow the Sun’s shadow through the seasons and watch the Moon’s phases and eclipse!', hintAr: 'اتعرّف على الكواكب، وتابع ظل الشمس في الفصول، وشوف أطوار القمر وخسوفه!' },
+    map: { img: 'science/assets/map_p1u4.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p1u4.svg', quizBg: 'science/assets/bg_p1u4.svg',
     lessonsAr: ['الأرض والنظام الشمسي', 'خسوف القمر'] },
 
   /* ---------- Prep 2 (second preparatory, school book "Discover and Learn", 4 units in the first term) ----------

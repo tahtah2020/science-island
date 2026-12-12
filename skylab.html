@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Observatory · The (Earth - Sun - Moon) System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t124524">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play the Sky Observatory.</noscript>
+<script src="firebase-config.js?v=20261212t124524"></script>
+<script src="chapters.js?v=20261212t124524"></script>
+<script src="common.js?v=20261212t124524"></script>
+<script src="science/p1_art.js?v=20261212t124524"></script>
+<script src="game_kit.js?v=20261212t124524"></script>
+<script>
+(() => {
+'use strict';
+/* Sky Observatory «مرصد السماء» · the game of Prep 1, Unit 4 "The (Earth - Sun - Moon) System" (Arabic book «اكتشف وتعلم», pages 80-93). Built on the game kit.
+   Stage 1 (Warm Up): the eight planets one by one: inner group or outer group? (page 81)
+   Stage 2 (Missions): 1) the planets: volcanoes, crust, atmosphere, diameters (page 81)
+                       2) the Earth and the Sun: rotation, the tilted axis, vertical and oblique rays, the apparent motion of the Sun, the shadow of a stick, the sundial (pages 82-84)
+                       3) the seasons: the tilt of the axis on the four dates, the length of the day, why the seasons follow each other (pages 84-86)
+                       4) the Moon and its phases: the full moon, the new moon, the order of the phases (pages 88-90)
+                       5) shadow and lunar eclipse: lamp, ball and screen, the penumbra, total and partial eclipse, why not every full moon (pages 90-91)
+   Stage 3 (Speed Round): summer crop or winter crop? (page 86)
+   The difficulty rises little by little: each mission starts with a question the child can answer from the picture or the story, then one that needs the rule.
+   Pictures: science/assets/p1s_*.webp (job p1u4 on branch images), each checked against its question; the diagrams (tilted Earth, sky path, orbit,
+   phases, lamp and ball, eclipse cones) are drawn in code. Labels, dates and shadows appear only after the child answers. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P1ART, f1 = A.f1;
+const ltr = s => '⁦' + String(s) + '⁩';
+const L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#eaf0fb', NIGHT = '#16264a';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+const circ = (x, y, r) => `<circle class="ring" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>`;
+const rr = (x, y, w, h, rx = 12) => `<rect class="ring" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}"/>`;
+const stars = () => [[30, 30], [80, 70], [140, 22], [380, 40], [330, 90], [395, 230], [40, 240], [250, 30], [300, 255], [110, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#ffffff" opacity=".8"/>`).join('');
+const sunBall = (x, y, r) => `<defs><radialGradient id="sg${++clipN}"><stop offset="0" stop-color="#fff6c2"/><stop offset=".6" stop-color="#ffc83d"/><stop offset="1" stop-color="#f08a24"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r + 10}" fill="#ffd34d" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#sg${clipN})"/>`;
+const earthBall = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3f93db"/><path d="M${f1(x - r * .5)} ${f1(y - r * .55)}q${f1(r * .4)} ${f1(-r * .2)} ${f1(r * .6)} ${f1(r * .15)}q${f1(-r * .1)} ${f1(r * .4)} ${f1(-r * .45)} ${f1(r * .35)}z M${f1(x + r * .1)} ${f1(y + r * .1)}q${f1(r * .45)} ${f1(-r * .1)} ${f1(r * .55)} ${f1(r * .3)}q${f1(-r * .25)} ${f1(r * .4)} ${f1(-r * .5)} ${f1(r * .3)}z" fill="#5fbf6b"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1f5d99" stroke-width="2"/>`;
+/* a moon lit from the left (the Sun is on the left): the dark half on the right */
+function moonLit(x, y, r, side = 'left') {
+  const d = side === 'left' ? 1 : -1;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#3b4256" stroke="#cfd6e6" stroke-width="1.2"/><path d="M${x} ${y - r}A${r} ${r} 0 0 ${d > 0 ? 0 : 1} ${x} ${y + r}z" fill="#f4f1e6"/>`;
+}
+
+/* ---------- the scene state ---------- */
+const sc = { mode: 'photo', img: null,
+  rays: false,                       // tilt: show the labels of the rays
+  shadow: null, paths: false,        // sky: which sun shows its shadow; the summer/winter paths; labels after the answer
+  pathLab: false,
+  orbLab: false, hl: null,           // orbit: the dates; a green ring on one Earth
+  phLab: false,                      // phases: the names
+  ball: 0, shade: false, pen: false, // lamp: ball moves towards the lamp (0..1), shadow drawn, penumbra drawn
+  eclLab: false };                   // eclipse: labels
+
+function tiltScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${NIGHT}"/>` + stars();
+  const cx = 270, cy = 140, r = 88;
+  for (let i = 0; i < 6; i++) { const y = 70 + i * 28; s += `<path d="M20 ${y}H${f1(cx - Math.sqrt(Math.max(0, r * r - (y - cy) * (y - cy))) - 4)}" stroke="#ffc83d" stroke-width="5" stroke-linecap="round" opacity=".85"/>`; }
+  s += earthBall(cx, cy, r);
+  /* the axis, tilted 23.5° */
+  const a = 23.5 * Math.PI / 180, dx = Math.sin(a) * 118, dy = Math.cos(a) * 118;
+  s += `<path d="M${f1(cx - dx)} ${f1(cy + dy)}L${f1(cx + dx)} ${f1(cy - dy)}" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 5"/><path d="M${cx} ${cy - 120}V${cy + 120}" stroke="#ffffff" stroke-width="1.5" opacity=".45"/>`;
+  s += W(cx + dx + 4, cy - dy - 8, T('Axis', 'المحور'), { fs: 14, fill: '#ffffff' });
+  if (sc.rays) s += W(95, 146, T('Vertical rays', 'أشعة عمودية'), { fs: 14, fill: '#ffe08a' }) + W(95, 62, T('Oblique rays', 'أشعة مائلة'), { fs: 14, fill: '#ffe08a' }) + `<circle cx="${cx - r}" cy="${cy}" r="12" fill="none" stroke="#7be0a6" stroke-width="4"/>`;
+  return s;
+}
+const tiltSpots = () => [{ id: 'v', name: T('The point in the middle facing the Sun', 'النقطة اللي في النص قصاد الشمس'), ring: circ(182, 140, 20) },
+  { id: 'o', name: T('The point near the top', 'النقطة اللي قريبة من فوق'), ring: circ(205, 80, 20) }];
+
+const SUNS = [{ id: 'rise', x: 360, y: 196 }, { id: 'noon', x: 210, y: 46 }, { id: 'set', x: 60, y: 196 }];
+function skyScene() {
+  let s = `<defs><linearGradient id="sky${++clipN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8f2"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs><rect width="${VW}" height="${VH}" fill="url(#sky${clipN})"/>`;
+  s += `<rect y="226" width="${VW}" height="54" fill="#cfe7a6"/><path d="M0 226H${VW}" stroke="#7fb05a" stroke-width="3"/>`;
+  s += W(392, 260, T('East', 'الشرق'), { fs: 14 }) + W(28, 260, T('West', 'الغرب'), { fs: 14 });
+  if (sc.paths) {
+    s += `<path d="M380 226Q210 -110 40 226" fill="none" stroke="#e2603f" stroke-width="3" stroke-dasharray="6 6"/><path d="M380 226Q210 20 40 226" fill="none" stroke="#3f93db" stroke-width="3" stroke-dasharray="6 6"/>`;
+    s += sunBall(210, 58, 14) + sunBall(210, 124, 14);
+    if (sc.pathLab) s += W(290, 50, T('Summer', 'الصيف'), { fs: 15, fill: '#c2410c' }) + W(290, 132, T('Winter', 'الشتاء'), { fs: 15, fill: '#1d5fa0' });
+    return s;
+  }
+  /* the stick */
+  s += `<rect x="207" y="168" width="6" height="58" rx="2" fill="#8a5a2b"/>`;
+  SUNS.forEach(p => { s += sunBall(p.x, p.y, 16); });
+  const len = { rise: 150, noon: 10, set: 150 };
+  (sc.shadow || []).forEach(id => {
+    const L2 = len[id], dir = id === 'rise' ? -1 : id === 'set' ? 1 : 1;
+    s += `<path d="M210 226L${210 + dir * L2} 226" stroke="#2c3e50" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;
+  });
+  return s;
+}
+const sunSpots = () => SUNS.map(p => ({ id: p.id, name: { rise: T('The Sun near the east', 'الشمس ناحية الشرق'), noon: T('The Sun high in the sky', 'الشمس عالية في السما'), set: T('The Sun near the west', 'الشمس ناحية الغرب') }[p.id], ring: circ(p.x, p.y, 26) }));
+const pathSpots = () => [{ id: 'hi', name: T('The higher path', 'المسار العالي'), ring: circ(210, 58, 24) }, { id: 'lo', name: T('The lower path', 'المسار الواطي'), ring: circ(210, 124, 24) }];
+
+/* the orbit: the axis keeps the same direction (its north end leans to the left), so it leans towards the Sun on the right-hand Earth */
+const ORB = [{ id: 'jun', x: 340, y: 140, ar: '21 يونيو', en: '21 June' }, { id: 'dec', x: 80, y: 140, ar: '22 ديسمبر', en: '22 December' }, { id: 'mar', x: 210, y: 40, ar: '21 مارس', en: '21 March' }, { id: 'sep', x: 210, y: 240, ar: '23 سبتمبر', en: '23 September' }];
+function orbitScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${NIGHT}"/>` + stars();
+  s += `<ellipse cx="210" cy="140" rx="130" ry="100" fill="none" stroke="#9fb3d9" stroke-width="2" stroke-dasharray="6 6"/>` + sunBall(210, 140, 32);
+  const a = 23.5 * Math.PI / 180, dx = Math.sin(a) * 34, dy = Math.cos(a) * 34;
+  ORB.forEach(o => {
+    s += earthBall(o.x, o.y, 22) + `<path d="M${f1(o.x + dx)} ${f1(o.y + dy)}L${f1(o.x - dx)} ${f1(o.y - dy)}" stroke="#ffffff" stroke-width="2.5"/><circle cx="${f1(o.x - dx)}" cy="${f1(o.y - dy)}" r="3.5" fill="#ffe08a"/>`;
+    if (sc.hl === o.id) s += `<circle cx="${o.x}" cy="${o.y}" r="30" fill="none" stroke="#7be0a6" stroke-width="4"/>`;
+    if (sc.orbLab) s += W(o.x, o.y + (o.y > 200 ? -32 : o.y < 80 ? 44 : 48), T(o.en, o.ar), { fs: 13, fill: '#ffe08a' });
+  });
+  return s;
+}
+const orbSpots = () => ORB.map(o => ({ id: o.id, name: T(`The Earth at the ${{ jun: 'right', dec: 'left', mar: 'top', sep: 'bottom' }[o.id]}`, `الأرض ${{ jun: 'اللي على اليمين', dec: 'اللي على الشمال', mar: 'اللي فوق', sep: 'اللي تحت' }[o.id]}`), ring: circ(o.x, o.y, 28) }));
+
+/* the phases: the Sun on the left, eight moons around the Earth, each lit on its left half */
+const PH = [['new', 120, 140, 'المحاق', 'New moon'], ['c1', 147, 77, 'الهلال', 'Crescent'], ['q1', 210, 50, 'التربيع', 'Quarter'], ['g1', 273, 77, 'الأحدب', 'Gibbous'], ['full', 300, 140, 'البدر', 'Full moon'], ['g2', 273, 203, 'الأحدب', 'Gibbous'], ['q2', 210, 230, 'التربيع', 'Quarter'], ['c2', 147, 203, 'الهلال', 'Crescent']];
+function phasesScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${NIGHT}"/>` + stars();
+  s += `<circle cx="-30" cy="140" r="70" fill="#ffc83d"/><circle cx="-30" cy="140" r="84" fill="#ffd34d" opacity=".25"/>`;
+  s += `<circle cx="210" cy="140" r="90" fill="none" stroke="#9fb3d9" stroke-width="1.6" stroke-dasharray="5 6"/>` + earthBall(210, 140, 30);
+  PH.forEach(([id, x, y, ar, en]) => { s += moonLit(x, y, 15); if (sc.phLab) s += W(x, y + (y > 180 ? 34 : y < 100 ? -22 : 34), T(en, ar), { fs: 12, fill: '#ffe08a' }); });
+  return s;
+}
+const phSpots = () => PH.map(([id, x, y]) => ({ id, name: T('A moon on its orbit', 'قمر على مداره'), ring: circ(x, y, 21) }));
+
+function lampScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#1d2a3f"/>`;
+  const lx = 60, ly = 130, bx = 220 - sc.ball * 70, br = 20, sx = 360;
+  s += `<path d="M${lx} ${ly}L${sx} 30L${sx} 230z" fill="#fff6c2" opacity=".12"/>`;
+  s += `<path d="M${sx - 14} 46L${sx + 30} 22V238L${sx - 14} 214Z" fill="#f4efe2" stroke="#b8ad95" stroke-width="2"/>`;
+  /* shadow size grows as the ball comes near the lamp (similar triangles) */
+  const k = (sx - lx) / (bx - lx), R = br * k;
+  if (sc.pen) s += `<ellipse cx="${sx + 8}" cy="${ly}" rx="17" ry="${f1(R * 1.25)}" fill="#8a8f99" opacity=".7" transform="translate(${sx + 8} ${ly}) scale(1 .78) translate(${-sx - 8} ${-ly})"/>`;
+  if (sc.shade) s += `<ellipse cx="${sx + 8}" cy="${ly}" rx="14" ry="${f1(R * .78)}" fill="#2c3442"/>`;
+  s += `<circle cx="${lx}" cy="${ly}" r="26" fill="#fff1a6"/><circle cx="${lx}" cy="${ly}" r="40" fill="#ffe36d" opacity=".25"/><rect x="${lx - 12}" y="${ly + 24}" width="24" height="30" rx="5" fill="#c9a35a"/>`;
+  s += `<rect x="${f1(bx - 3)}" y="${ly + br}" width="6" height="70" fill="#c2c7cf"/><circle cx="${f1(bx)}" cy="${ly}" r="${br}" fill="#e2603f"/>`;
+  return s;
+}
+
+/* the eclipse: the Sun on the left, the Earth, its shadow (umbra) and penumbra, three moons */
+const ECL = [['tot', 380, 140], ['par', 330, 118], ['pen', 372, 72]];
+function eclipseScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${NIGHT}"/>` + stars();
+  s += `<circle cx="-20" cy="140" r="90" fill="#ffc83d"/><circle cx="-20" cy="140" r="104" fill="#ffd34d" opacity=".22"/>`;
+  s += `<path d="M230 112L420 20L420 260L230 168z" fill="#7d6a8f" opacity=".45"/><path d="M230 112L410 128L410 152L230 168z" fill="#0b1222" opacity=".85"/>`;
+  s += `<path d="M230 112L420 128L420 152L230 168" fill="none"/>`;
+  s += earthBall(210, 140, 30);
+  ECL.forEach(([id, x, y]) => { s += `<circle cx="${x}" cy="${y}" r="13" fill="#b9bfcc" stroke="#e6e9f0" stroke-width="1.2"/>`; });
+  if (sc.eclLab) s += W(300, 210, T('Penumbra of the Earth', 'منطقة شبه ظل الأرض'), { fs: 12.5, fill: '#ffe08a' }) + W(262, 146, T('Umbra', 'الظل'), { fs: 12.5, fill: '#ffe08a' });
+  return s;
+}
+const eclSpots = () => ECL.map(([id, x, y]) => ({ id, name: T('A moon near the Earth’s shadow', 'قمر قريب من ظل الأرض'), ring: circ(x, y, 19) }));
+
+function render() {
+  clipN = 0;
+  return ({ photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), tilt: tiltScene, sky: skyScene, orbit: orbitScene,
+    phases: phasesScene, lamp: lampScene, eclipse: eclipseScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p1u4', logo: '🔭', title: ['Sky Observatory', 'مرصد السماء'], sub: ['Unit 4 · The (Earth - Sun - Moon) System', 'الوحدة 4 · نظام (الأرض - الشمس - القمر)'],
+  bg: 'science/assets/bg_p1u4.svg', bgc: '#e3ecfb', label: ['Sky Observatory', 'مرصد السماء'], render });
+const kw = g.kw;
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+const pic1 = name => set({ mode: 'photo', img: name });
+
+/* ---------- Stage 1 · Warm Up: inner or outer planet? ---------- */
+const PLANETS = [['p1s_mercury', 'Mercury', 'عطارد', 'i'], ['p1s_jupiter', 'Jupiter', 'المشتري', 'o'], ['p1s_venus', 'Venus', 'الزهرة', 'i'], ['p1s_saturn', 'Saturn', 'زحل', 'o'],
+  ['p1s_earth', 'The Earth', 'الأرض', 'i'], ['p1s_uranus', 'Uranus', 'أورانوس', 'o'], ['p1s_mars', 'Mars', 'المريخ', 'i'], ['p1s_neptune', 'Neptune', 'نبتون', 'o']];
+async function stage1() {
+  pic1('p1s_solar');
+  g.say(T('The solar system: one star, the Sun, and 8 planets on oval orbits. Let us sort the planets into the inner group and the outer group.', 'المجموعة الشمسية: نجم واحد هو الشمس، و8 كواكب بتلف حواليه في مدارات بيضاوية. تعالَ نقسّم الكواكب لمجموعة داخلية ومجموعة خارجية.'), 'point');
+  await g.next();
+  const IN = T('Inner group', 'المجموعة الداخلية'), OUT = T('Outer group', 'المجموعة الخارجية');
+  for (const [img, en, ar, grp] of PLANETS) {
+    pic1(img);
+    g.say(T(`This is <b>${en}</b>. Which group is it in?`, `ده كوكب <b>${ar}</b>. من أنهي مجموعة؟`), 'think');
+    await pickT({ buttons: [{ label: IN, value: 'i', c: 0 }, { label: OUT, value: 'o', c: 2 }], correct: grp,
+      hint: T('The inner group: Mercury, Venus, the Earth and Mars.', 'المجموعة الداخلية: عطارد والزهرة والأرض والمريخ.'),
+      ok: grp === 'i' ? T(`${kw(en)} is in the inner group: a rocky planet with a crust.`, `${kw(ar)} من المجموعة الداخلية: كوكب صخري له قشرة.`)
+        : T(`${kw(en)} is in the outer group: a big gas planet.`, `${kw(ar)} من المجموعة الخارجية: كوكب غازي كبير.`) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('The planets up close', 'الكواكب عن قرب'));
+  pic1('p1s_mars');
+  g.say(T('This is Mars. Does it have active volcanoes today?', 'ده كوكب المريخ. هل فيه دلوقتي براكين نشطة؟'), 'think');
+  await g.choice({ options: [T('No: only traces of huge volcanoes', 'لأ: فيه آثار براكين ضخمة بس'), T('Yes: many active volcanoes', 'أيوه: فيه براكين نشطة كتير'), T('There was never any volcano on it', 'عمره ما كان فيه براكين')],
+    correct: T('No: only traces of huge volcanoes', 'لأ: فيه آثار براكين ضخمة بس'),
+    hint: T('Only two planets have many active volcanoes: Venus and the Earth.', 'كوكبين بس فيهم براكين نشطة كتير: الزهرة والأرض.'),
+    ok: T(`Mars has ${kw('traces of huge volcanoes')} but no volcanic activity today. It is called the red planet.`, `المريخ فيه ${kw('آثار براكين ضخمة')} لكن مفيهوش نشاط بركاني حاليًا، وبيتعرف بالكوكب الأحمر.`) });
+
+  pic1('p1s_jupiter');
+  g.say(T('This is Jupiter. What is its crust like?', 'ده كوكب المشتري. قشرته عاملة إزاي؟'), 'think');
+  await g.choice({ options: [T('A gas planet with no crust', 'كوكب غازي ملوش قشرة'), T('A thin crust full of craters', 'قشرة رقيقة مليانة حفر'), T('A thick crust like the Earth', 'قشرة سميكة زي الأرض')],
+    correct: T('A gas planet with no crust', 'كوكب غازي ملوش قشرة'),
+    hint: T('Jupiter is in the outer group.', 'المشتري من المجموعة الخارجية.'),
+    ok: T(`Jupiter is a ${kw('gas planet with no crust')}: only gases, mainly hydrogen and helium.`, `المشتري ${kw('كوكب غازي ملوش قشرة')}: غازات بس، أغلبها هيدروجين وهيليوم.`) });
+
+  pic1('p1s_uranus');
+  g.say(T('Uranus looks greenish blue. Which gas in its atmosphere gives it this colour?', 'أورانوس لونه أزرق مخضر. إيه الغاز اللي في غلافه الجوي بيدّيله اللون ده؟'), 'think');
+  await g.choice({ options: [T('Methane', 'الميثان'), T('Oxygen', 'الأكسجين'), T('Carbon dioxide', 'ثاني أكسيد الكربون')], correct: T('Methane', 'الميثان'),
+    hint: T('Its atmosphere has hydrogen and helium, plus one more gas.', 'غلافه فيه هيدروجين وهيليوم، وغاز تالت زيادة.'),
+    ok: T(`${kw('Methane')} colours Uranus greenish blue. Neptune has the same atmosphere and is called the blue planet.`, `${kw('غاز الميثان')} بيلوّن أورانوس بلون أزرق مخضر. ونبتون له نفس مكونات الغلاف الجوي وبيتعرف بالكوكب الأزرق.`) });
+
+  pic1('p1s_earth');
+  g.say(T('The Earth is the planet of life. Its atmosphere is made mainly of which gases?', 'الأرض كوكب الحياة. غلافها الجوي مكوّن أساسًا من أنهي غازات؟'), 'think');
+  await g.choice({ options: [T('Nitrogen and oxygen', 'النيتروجين والأكسجين'), T('Hydrogen and helium', 'الهيدروجين والهيليوم'), T('Carbon dioxide only', 'ثاني أكسيد الكربون بس')], correct: T('Nitrogen and oxygen', 'النيتروجين والأكسجين'),
+    hint: T('We breathe one of these two gases.', 'إحنا بنتنفس واحد من الغازين دول.'),
+    ok: T(`The Earth’s atmosphere is mainly ${kw('nitrogen and oxygen')}. Venus and Mars have mainly carbon dioxide.`, `غلاف الأرض الجوي أساسه ${kw('النيتروجين والأكسجين')}، أما الزهرة والمريخ فأساس غلافهم ثاني أكسيد الكربون.`) });
+
+  pic1('p1s_solar');
+  g.say(T('Look at the table of diameters in your book. Which planet is the biggest of all?', P('افتكر جدول الأقطار في الكتاب. أنهي كوكب هو الأكبر قطرًا في المجموعة الشمسية كلها؟', 'افتكري جدول الأقطار في الكتاب. أنهي كوكب هو الأكبر قطرًا في المجموعة الشمسية كلها؟')), 'think');
+  await g.choice({ options: [T('Jupiter', 'المشتري'), T('Saturn', 'زحل'), T('Neptune', 'نبتون')], correct: T('Jupiter', 'المشتري'),
+    hint: T('Its diameter is about 143 thousand km.', 'قطره حوالي 143 ألف كيلومتر.'),
+    ok: T(`${kw('Jupiter')} is the biggest (${ltr('142948 km')}) and Mercury the smallest (${ltr('4878 km')}).`, `${kw('المشتري')} أكبر الكواكب (${ltr('142948 km')})، وعطارد أصغرها (${ltr('4878 km')}).`) });
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('The Earth and the Sun', 'الأرض والشمس'));
+  set({ mode: 'tilt', rays: false });
+  g.say(T('The Earth spins around its axis, an imaginary line from the North Pole to the South Pole. How long is one full turn?', 'الأرض بتلف حوالين محورها، خط وهمي من القطب الشمالي للقطب الجنوبي. اللفة الكاملة بتاخد قد إيه؟'), 'think');
+  await g.choice({ options: [T('About 24 hours', 'حوالي 24 ساعة'), T('365¼ days', '365¼ يوم'), T('29.5 days', '29.5 يوم')], correct: T('About 24 hours', 'حوالي 24 ساعة'),
+    hint: T('One full day and night.', 'يوم كامل بليله ونهاره.'),
+    ok: T(`One turn takes ${kw('about 24 hours')}. Spinning in front of the Sun gives day and night.`, `اللفة الكاملة ${kw('حوالي 24 ساعة')}، ودوران الأرض قدام الشمس بيعمل تتابع الليل والنهار.`) });
+
+  set({ mode: 'tilt', rays: false });
+  g.say(T('The dashed line is the Earth’s axis. It leans away from the upright line. By how many degrees?', 'الخط المتقطع ده محور الأرض، ومايل عن الخط العمودي. مايل بزاوية قد إيه؟'), 'think');
+  await g.choice({ options: [ltr('23.5°'), ltr('5°'), ltr('90°')], correct: ltr('23.5°'),
+    hint: T('A little more than 20 degrees.', 'زاوية أكبر شوية من 20 درجة.'),
+    ok: T(`The axis leans ${kw('23.5°')}. So the Sun’s rays fall on different places at different angles.`, `المحور مايل ${kw('23.5°')}، فأشعة الشمس بتقع على الأماكن المختلفة بزوايا مختلفة.`) });
+
+  set({ mode: 'tilt', rays: false });
+  g.say(T('Rays from the Sun reach the Earth. Tap the place where they fall vertically (straight on).', P('أشعة الشمس واصلة للأرض. اضغط على المكان اللي الأشعة بتقع عليه عمودية (على طول).', 'أشعة الشمس واصلة للأرض. اضغطي على المكان اللي الأشعة بتقع عليه عمودية (على طول).')), 'think');
+  await g.spot(tiltSpots(), 'v', {
+    hint: T('Vertical rays hit the part of the Earth that faces the Sun straight on.', 'الأشعة العمودية بتقع على الجزء اللي قصاد الشمس على طول.'),
+    ok: T(`There the rays are ${kw('vertical')}; near the top they are oblique, so the light there is spread over a bigger area.`, `هنا الأشعة ${kw('عمودية')}، وقرب القطب الأشعة مائلة، فالضوء بيتوزع على مساحة أكبر.`), reveal: () => set({ rays: true }) });
+
+  set({ mode: 'sky', shadow: [], paths: false });
+  g.say(T('During the day the Sun seems to move across the sky from east to west. What is this called?', 'طول النهار الشمس بتبان كأنها ماشية في السما من الشرق للغرب. ده اسمه إيه؟'), 'think');
+  await g.choice({ options: [T('The apparent motion of the Sun', 'الحركة الظاهرية للشمس'), T('The succession of the seasons', 'تعاقب الفصول'), T('Lunar eclipse', 'خسوف القمر')], correct: T('The apparent motion of the Sun', 'الحركة الظاهرية للشمس'),
+    hint: T('The Sun only seems to move: it is the Earth that turns from west to east.', 'الشمس بس «بتبان» إنها بتتحرك: الأرض هي اللي بتلف من الغرب للشرق.'),
+    ok: T(`This is the ${kw('apparent motion of the Sun')}, caused by the Earth spinning from west to east.`, `دي ${kw('الحركة الظاهرية للشمس')}، وسببها دوران الأرض حوالين محورها من الغرب للشرق.`) });
+
+  set({ mode: 'sky', shadow: [], paths: false });
+  g.say(T('A stick stands in the ground. Tap the Sun position that gives the stick its shortest shadow.', P('عصاية مثبّتة في الأرض. اضغط على مكان الشمس اللي ظل العصاية معاه أقصر ما يمكن.', 'عصاية مثبّتة في الأرض. اضغطي على مكان الشمس اللي ظل العصاية معاه أقصر ما يمكن.')), 'think');
+  await g.spot(sunSpots(), 'noon', {
+    hint: T('The higher the Sun, the shorter the shadow.', 'كل ما الشمس تعلى، الظل يقصر.'),
+    ok: T(`At ${kw('noon')} the Sun is highest, so the shadow is shortest.`, `وقت ${kw('الظهيرة')} الشمس بتكون في أعلى ارتفاع ظاهري، فالظل بيكون أقصر ما يمكن.`), reveal: () => set({ shadow: ['noon'] }) });
+
+  set({ mode: 'sky', shadow: ['noon'], paths: false });
+  g.say(T('And when is the shadow of the stick long?', 'وإمتى ظل العصاية بيكون طويل؟'), 'think');
+  await g.choice({ options: [T('At sunrise and at sunset', 'وقت الشروق ووقت الغروب'), T('At noon', 'وقت الظهيرة'), T('It is always the same', 'هو هو طول اليوم')], correct: T('At sunrise and at sunset', 'وقت الشروق ووقت الغروب'),
+    hint: T('When is the Sun lowest in the sky?', 'إمتى الشمس بتكون واطية قريبة من الأفق؟'),
+    ok: T(`At ${kw('sunrise and sunset')} the Sun is low, so the shadow is long.`, `وقت ${kw('الشروق والغروب')} الشمس واطية، فالظل بيكون طويل.`), reveal: () => set({ shadow: ['noon', 'rise', 'set'] }) });
+
+  set({ mode: 'sky', paths: true, pathLab: false });
+  g.say(T('These are the Sun’s paths on a summer day and on a winter day. Tap the summer path.', P('دول مسارين للشمس: واحد في يوم صيف وواحد في يوم شتا. اضغط على مسار الصيف.', 'دول مسارين للشمس: واحد في يوم صيف وواحد في يوم شتا. اضغطي على مسار الصيف.')), 'think');
+  await g.spot(pathSpots(), 'hi', {
+    hint: T('In summer the apparent height of the Sun is bigger.', 'في الصيف الارتفاع الظاهري للشمس بيكون أكبر.'),
+    ok: T(`In ${kw('summer')} the Sun climbs higher; in winter it stays lower.`, `في ${kw('الصيف')} الشمس بتعلى أكتر، وفي الشتا بتفضل أوطى.`), reveal: () => set({ pathLab: true }) });
+
+  pic1('p1s_sundial');
+  g.say(T('People used this old clock before watches. It tells the time from the length and direction of a shadow. What is it called?', 'الناس كانت بتستعمل الساعة القديمة دي قبل الساعات. بتعرّف الوقت من طول واتجاه الظل. اسمها إيه؟'), 'think');
+  await g.choice({ options: [T('The sundial', 'المزولة'), T('The compass', 'البوصلة'), T('The telescope', 'التلسكوب')], correct: T('The sundial', 'المزولة'),
+    hint: T('A sun clock, from the technology box in your book.', 'ساعة شمسية من «تطبيق تكنولوجي» في الكتاب.'),
+    ok: T(`The ${kw('sundial')} uses the shadow made by the apparent motion of the Sun.`, `${kw('المزولة')} بتعتمد على الظل الناتج عن الحركة الظاهرية للشمس.`) });
+}
+
+async function mission3() {
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('The four seasons', 'فصول السنة'));
+  set({ mode: 'orbit', orbLab: false, hl: null });
+  g.say(T('The Earth goes around the Sun once every 365¼ days, and its axis keeps the same tilt. Tap the Earth whose north end leans towards the Sun.', P('الأرض بتلف حوالين الشمس مرة كل 365¼ يوم، ومحورها مايل نفس الميل. اضغط على الأرض اللي الطرف الشمالي لمحورها (النقطة الصفرا) مايل ناحية الشمس.', 'الأرض بتلف حوالين الشمس مرة كل 365¼ يوم، ومحورها مايل نفس الميل. اضغطي على الأرض اللي الطرف الشمالي لمحورها (النقطة الصفرا) مايل ناحية الشمس.')), 'think');
+  await g.spot(orbSpots(), 'jun', {
+    hint: T('Follow each axis to its yellow end: which one points to the Sun in the middle?', 'تابع كل محور لحد طرفه الأصفر: أنهي واحد بيشاور على الشمس اللي في النص؟'),
+    ok: T(`Here the north end leans ${kw('towards the Sun')}.`, `هنا الطرف الشمالي مايل ${kw('ناحية الشمس')}.`), reveal: () => set({ hl: 'jun' }) });
+
+  set({ mode: 'orbit', orbLab: false, hl: 'jun' });
+  g.say(T('On which date is the Earth in this position (summer solstice)?', 'الأرض بتكون في المكان ده يوم كام (الانقلاب الصيفي)؟'), 'think');
+  await g.choice({ options: [T('21 June', '21 يونيو'), T('22 December', '22 ديسمبر'), T('21 March', '21 مارس')], correct: T('21 June', '21 يونيو'),
+    hint: T('Summer starts in the middle of the year.', 'الصيف بيبدأ في نص السنة.'),
+    ok: T(`On ${kw('21 June')} the summer solstice begins. In winter (22 December) the north end leans away from the Sun.`, `يوم ${kw('21 يونيو')} بيبدأ الانقلاب الصيفي، وفي الشتا (22 ديسمبر) الطرف الشمالي بيبقى مايل بعيد عن الشمس.`), reveal: () => set({ orbLab: true }) });
+
+  set({ mode: 'orbit', orbLab: true, hl: null });
+  g.say(T('In spring and autumn the north end leans neither towards the Sun nor away from it. What about day and night then?', 'في الربيع والخريف الطرف الشمالي مش مايل ناحية الشمس ولا بعيد عنها. النهار والليل بيبقوا عاملين إزاي؟'), 'think');
+  await g.choice({ options: [T('Almost equal', 'متساويين تقريبًا'), T('The day is much longer', 'النهار أطول بكتير'), T('There is no night', 'مفيش ليل')], correct: T('Almost equal', 'متساويين تقريبًا'),
+    hint: T('The word equinox means equal.', 'كلمة «اعتدال» معناها تساوي.'),
+    ok: T(`In spring and autumn the day is ${kw('almost equal')} to the night.`, `في الربيع والخريف طول النهار ${kw('يساوي تقريبًا')} طول الليل.`) });
+
+  pic1('p1s_sunrise');
+  g.say(T('On 22/12/2024 in Egypt the Sun rose at 6:47 am and set at 5:00 pm (17:00). How long was the day?', 'يوم 22/12/2024 في مصر الشمس شرقت الساعة 6:47 الصبح وغربت الساعة 5:00 العصر (17:00). النهار كان كام ساعة؟'), 'think');
+  await g.choice({ options: [T('10 hours 13 minutes', '10 ساعات و13 دقيقة'), T('11 hours 47 minutes', '11 ساعة و47 دقيقة'), T('13 hours 55 minutes', '13 ساعة و55 دقيقة')], correct: T('10 hours 13 minutes', '10 ساعات و13 دقيقة'),
+    hint: T('From 6:47 to 7:00 is 13 minutes; then count the hours from 7:00 to 17:00.', 'من 6:47 لـ 7:00 فيه 13 دقيقة، وبعدين عدّ الساعات من 7:00 لـ 17:00.'),
+    ok: T(`The day was ${kw('10 hours 13 minutes')}: shorter than the night. In winter the day is shorter than the night.`, `النهار كان ${kw('10 ساعات و13 دقيقة')}: أقصر من الليل. في الشتا النهار أقصر من الليل.`) });
+
+  pic1('p1s_tree4');
+  g.say(T('The same tree in four seasons. Why do the seasons follow each other?', 'نفس الشجرة في الأربع فصول. ليه الفصول بتتعاقب؟'), 'think');
+  await g.choice({ options: [T('The tilt of the Earth’s axis and its motion around the Sun', 'ميل محور الأرض ودورانها حوالين الشمس'), T('Only the Earth spinning around its axis', 'دوران الأرض حوالين محورها بس'), T('The Moon going around the Earth', 'دوران القمر حوالين الأرض')],
+    correct: T('The tilt of the Earth’s axis and its motion around the Sun', 'ميل محور الأرض ودورانها حوالين الشمس'),
+    hint: T('Spinning around the axis gives day and night, not seasons.', 'الدوران حوالين المحور بيعمل الليل والنهار، مش الفصول.'),
+    ok: T(`${kw('The tilted axis and the yearly trip around the Sun')} make the rays fall at different angles, so the seasons follow each other.`, `${kw('ميل محور الأرض ودورانها حوالين الشمس')} بيخلّوا الأشعة تقع بزوايا مختلفة، فتتعاقب فصول السنة.`) });
+}
+
+async function mission4() {
+  await g.banner(T('Mission 4', 'المهمة ٤'), T('The Moon and its phases', 'القمر وأطواره'));
+  pic1('p1s_fullmoon');
+  g.say(T('The Moon is a dark (opaque) body. Why does it shine at night?', 'القمر جسم معتم. ليه بنشوفه منوّر بالليل؟'), 'think');
+  await g.choice({ options: [T('It reflects the light of the Sun', 'لأنه بيعكس ضوء الشمس'), T('It is a star that makes its own light', 'لأنه نجم بينوّر لوحده'), T('It has active volcanoes', 'لأن فيه براكين نشطة')], correct: T('It reflects the light of the Sun', 'لأنه بيعكس ضوء الشمس'),
+    hint: T('An opaque body makes no light of its own.', 'الجسم المعتم مبيطلّعش ضوء من نفسه.'),
+    ok: T(`The Moon ${kw('reflects the Sun’s light')}. It is the nearest space body to the Earth.`, `القمر ${kw('بيعكس ضوء الشمس')}، وهو أقرب جسم فضائي للأرض.`) });
+
+  set({ mode: 'phases', phLab: false });
+  g.say(T('The Sun is on the left. The Moon goes around the Earth and its left half is always lit. Tap the Moon we see as a full moon.', P('الشمس على الشمال، والقمر بيلف حوالين الأرض ونصّه اللي ناحية الشمس منوّر دايمًا. اضغط على القمر اللي هنشوفه بدر.', 'الشمس على الشمال، والقمر بيلف حوالين الأرض ونصّه اللي ناحية الشمس منوّر دايمًا. اضغطي على القمر اللي هنشوفه بدر.')), 'think');
+  await g.spot(phSpots(), 'full', {
+    hint: T('To see all of its lit half, the Earth must be between the Moon and the Sun.', 'عشان نشوف نصه المنوّر كله، لازم الأرض تبقى بين القمر والشمس.'),
+    ok: T(`When the ${kw('Earth is between the Moon and the Sun')} we see a full disc: the full moon, in the middle of the Arabic month.`, `لما ${kw('الأرض تبقى بين القمر والشمس')} بنشوف قرص كامل: البدر، في نص الشهر العربي.`) });
+
+  set({ mode: 'phases', phLab: false });
+  g.say(T('Now tap the Moon in the new-moon phase (we cannot see it at all).', P('دلوقتي اضغط على القمر في طور المحاق (مش بنشوفه خالص).', 'دلوقتي اضغطي على القمر في طور المحاق (مش بنشوفه خالص).')), 'think');
+  await g.spot(phSpots(), 'new', {
+    hint: T('Its lit half faces away from us, towards the Sun.', 'نصه المنوّر بيكون ناحية الشمس، ضهره لينا.'),
+    ok: T(`In the ${kw('new moon')} (end of the Arabic month) the lit half faces the Sun, so we cannot see the Moon.`, `في ${kw('المحاق')} (آخر الشهر العربي) النص المنوّر ناحية الشمس، فمش بنشوف القمر.`), reveal: () => set({ phLab: true }) });
+
+  set({ mode: 'phases', phLab: false });
+  g.say(T('Which phase comes right after the first gibbous moon (day 11)?', 'إيه الطور اللي بييجي بعد الأحدب الأول (اليوم الحادي عشر) على طول؟'), 'think');
+  await g.choice({ options: [T('The full moon', 'البدر'), T('The new moon', 'المحاق'), T('The first quarter', 'التربيع الأول')], correct: T('The full moon', 'البدر'),
+    hint: T('The full moon comes after 14 days.', 'البدر بعد 14 يوم.'),
+    ok: T(`After the first gibbous comes the ${kw('full moon')}: the Moon has gone about half of its trip around the Earth.`, `بعد الأحدب الأول ييجي ${kw('البدر')}: القمر يكون قطع حوالي نص دورته حوالين الأرض.`) });
+
+  pic1('p1s_crescent');
+  g.say(T('This thin crescent is the first crescent. When do we see it?', 'الهلال الرفيع ده هو الهلال الأول. بنشوفه إمتى؟'), 'think');
+  await g.choice({ options: [T('At the start of the Arabic month', 'في أول الشهر العربي'), T('In the middle of the month', 'في نص الشهر'), T('After 21 days', 'بعد 21 يوم')], correct: T('At the start of the Arabic month', 'في أول الشهر العربي'),
+    hint: T('People look for it to know when Ramadan starts.', 'الناس بتدوّر عليه عشان تعرف بداية رمضان.'),
+    ok: T(`The ${kw('first crescent')} shows at the start of the Arabic month. The Moon itself does not change: we see a different part of its lit side.`, `${kw('الهلال الأول')} بيظهر في أول الشهر العربي. القمر نفسه مبيتغيرش: إحنا بنشوف جزء مختلف من نصه المنوّر.`) });
+
+  pic1('p1s_telescope');
+  g.say(T('Through the telescope we always see the same face of the Moon. Why?', 'بالتلسكوب بنشوف دايمًا نفس وش القمر. ليه؟'), 'think');
+  await g.choice({ options: [T('It turns around its axis in the same time it goes around the Earth (29.5 days)', 'لأنه بيلف حوالين محوره في نفس زمن دورته حوالين الأرض (29.5 يوم)'), T('It does not move', 'لأنه مبيتحركش'), T('The Earth hides the other face', 'لأن الأرض بتخبّي الوش التاني')],
+    correct: T('It turns around its axis in the same time it goes around the Earth (29.5 days)', 'لأنه بيلف حوالين محوره في نفس زمن دورته حوالين الأرض (29.5 يوم)'),
+    hint: T('Compare the time of its turn around itself with the time of its trip around the Earth.', 'قارن زمن لفته حوالين نفسه بزمن دورته حوالين الأرض.'),
+    ok: T(`Both take ${kw('29.5 days')}, so we see only one face of the Moon.`, `الاتنين بياخدوا ${kw('29.5 يوم')}، فبنشوف وش واحد بس للقمر.`) });
+}
+
+async function mission5() {
+  await g.banner(T('Mission 5', 'المهمة ٥'), T('Shadow and lunar eclipse', 'الظل وخسوف القمر'));
+  set({ mode: 'lamp', ball: 0, shade: false, pen: false });
+  g.say(T('A lamp, an opaque ball and a white board in a dark room. What forms on the board?', 'مصباح، وكورة معتمة، ولوح أبيض في أوضة ضلمة. إيه اللي هيتكوّن على اللوح؟'), 'think');
+  await g.choice({ options: [T('A dark shadow of the ball', 'ظل غامق للكورة'), T('Nothing', 'مفيش حاجة'), T('A brighter light', 'ضوء أقوى')], correct: T('A dark shadow of the ball', 'ظل غامق للكورة'),
+    hint: T('An opaque body does not let light pass through it.', 'الجسم المعتم مبيسيبش الضوء يعدّي منه.'),
+    ok: T(`An opaque body in the path of light makes a ${kw('shadow')}. A transparent body makes none.`, `الجسم المعتم في طريق الضوء بيكوّن ${kw('ظل')}، والجسم الشفاف مبيكوّنش ظل.`), reveal: () => set({ shade: true }) });
+
+  set({ mode: 'lamp', ball: 0, shade: true, pen: false });
+  g.say(T('We move the ball nearer to the lamp. What happens to its shadow?', 'هنقرّب الكورة من المصباح. ظلها هيحصله إيه؟'), 'think');
+  await g.choice({ options: [T('It gets bigger', 'يكبر'), T('It gets smaller', 'يصغر'), T('It disappears', 'يختفي')], correct: T('It gets bigger', 'يكبر'),
+    hint: T('Try it with your hand in front of a torch.', 'جرّب بإيدك قدام كشاف.'),
+    ok: T(`The nearer the ball to the lamp, the ${kw('bigger')} its shadow.`, `كل ما الكورة تقرب من المصباح، ظلها ${kw('يكبر')}.`), reveal: () => g.tween(900, k => { sc.ball = k; }) });
+
+  set({ mode: 'lamp', ball: 1, shade: true, pen: true });
+  g.say(T('Around the dark shadow there is a grey ring that gets part of the light. What is it called?', 'حوالين الظل الغامق فيه حلقة رمادي بيوصلها جزء من الضوء. اسمها إيه؟'), 'think');
+  await g.choice({ options: [T('The penumbra', 'شبه الظل'), T('The shadow', 'الظل'), T('The new moon', 'المحاق')], correct: T('The penumbra', 'شبه الظل'),
+    hint: T('It is half lit, half dark.', 'نص منوّرة ونص ضلمة.'),
+    ok: T(`This half-lit area is the ${kw('penumbra')}.`, `المنطقة شبه المضيئة دي اسمها ${kw('شبه الظل')}.`) });
+
+  set({ mode: 'eclipse', eclLab: false });
+  g.say(T('Now the lamp is the Sun, the ball is the Earth and the board is the full moon. Tap the Moon that has a total eclipse.', P('دلوقتي المصباح هو الشمس، والكورة هي الأرض، واللوح هو القمر وهو بدر. اضغط على القمر اللي حصله خسوف كلي.', 'دلوقتي المصباح هو الشمس، والكورة هي الأرض، واللوح هو القمر وهو بدر. اضغطي على القمر اللي حصله خسوف كلي.')), 'think');
+  await g.spot(eclSpots(), 'tot', {
+    hint: T('In a total eclipse no sunlight reaches the Moon at all.', 'في الخسوف الكلي مفيش أي ضوء شمس بيوصل للقمر.'),
+    ok: T(`In the ${kw('Earth’s umbra')} the Moon looks like a dark disc: a total eclipse.`, `في ${kw('منطقة ظل الأرض')} القمر بيبان قرص معتم: خسوف كلي.`), reveal: () => set({ eclLab: true }) });
+
+  set({ mode: 'eclipse', eclLab: true });
+  g.say(T('And which Moon has a partial eclipse (it looks incomplete)?', P('وأنهي قمر حصله خسوف جزئي (بيبان ناقص)؟ اضغط عليه.', 'وأنهي قمر حصله خسوف جزئي (بيبان ناقص)؟ اضغطي عليه.')), 'think');
+  await g.spot(eclSpots(), 'par', {
+    hint: T('Part of it is in the umbra and part in the penumbra.', 'جزء منه في الظل وجزء في شبه الظل.'),
+    ok: T(`A ${kw('partial eclipse')}: the Moon is in the umbra and the penumbra. A Moon only in the penumbra looks faint red: that is not an eclipse.`, `${kw('خسوف جزئي')}: القمر في منطقتي الظل وشبه الظل. أما القمر اللي في شبه الظل بس فبيبان قرص أحمر خافت، وده مش خسوف.`) });
+
+  pic1('p1s_redmoon');
+  g.say(T('This is the Moon during an eclipse. What is the main cause of a lunar eclipse?', 'ده القمر وقت الخسوف. إيه السبب الرئيسي لخسوف القمر؟'), 'think');
+  await g.choice({ options: [T('The Earth is between the Sun and the Moon', 'الأرض بتبقى بين الشمس والقمر'), T('The Moon is between the Sun and the Earth', 'القمر بيبقى بين الشمس والأرض'), T('The Moon turns around its axis', 'القمر بيلف حوالين محوره')],
+    correct: T('The Earth is between the Sun and the Moon', 'الأرض بتبقى بين الشمس والقمر'),
+    hint: T('Which body blocks the sunlight from the Moon?', 'مين اللي بيحجب ضوء الشمس عن القمر؟'),
+    ok: T(`A lunar eclipse happens when ${kw('the Earth is between the Sun and the Moon')} and blocks the sunlight from it.`, `خسوف القمر بيحصل لما ${kw('الأرض تقع بين الشمس والقمر')} وتحجب ضوء الشمس عنه.`) });
+
+  pic1('p1s_fullmoon');
+  g.say(T('There is a full moon every month, but an eclipse only once or twice a year. Why?', 'البدر بييجي كل شهر، لكن الخسوف مرة أو مرتين بس في السنة. ليه؟'), 'think');
+  await g.choice({ options: [T('The Moon’s orbit is tilted 5° from the Earth’s orbit', 'مدار القمر مايل 5 درجات عن مدار الأرض'), T('The Moon is a star', 'القمر نجم'), T('The Earth stops turning', 'الأرض بتقف عن الدوران')],
+    correct: T('The Moon’s orbit is tilted 5° from the Earth’s orbit', 'مدار القمر مايل 5 درجات عن مدار الأرض'),
+    hint: T('The two orbits are not on the same flat plane.', 'المدارين مش في نفس المستوى.'),
+    ok: T(`The Moon’s orbit is tilted ${kw('5°')}, so at most full moons the Moon is not exactly on the line of the Sun and the Earth.`, `مستوى مدار القمر مايل ${kw('5 درجات')}، فالقمر مش دايمًا بيقع على الخط الواصل بين الشمس والأرض في كل بدر.`) });
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); await mission5(); }
+
+/* ---------- Stage 3 · Speed Round: summer crop or winter crop? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  pic1('p1s_tree4');
+  const SUM = T('Summer crop', 'محصول صيفي'), WIN = T('Winter crop', 'محصول شتوي');
+  const it = (n, en, ar, ans) => ({ t: T(en, ar), ans, why: ans === 's' ? T(`${en} is a summer crop in Egypt.`, `${ar}: محصول صيفي في مصر.`) : T(`${en} is a winter crop in Egypt.`, `${ar}: محصول شتوي في مصر.`), box: '0 0 100 100', pic: pic(n) });
+  const items = [it('p1s_c_watermelon', 'Watermelon', 'البطيخ', 's'), it('p1s_c_wheat', 'Wheat', 'القمح', 'w'), it('p1s_c_cucumber', 'Cucumber', 'الخيار', 's'),
+    it('p1s_c_orange', 'Oranges', 'البرتقال', 'w'), it('p1s_c_zucchini', 'Zucchini', 'الكوسة', 's'), it('p1s_c_lettuce', 'Lettuce', 'الخس', 'w')];
+  await g.speedRound({ items, rounds: 6, buttons: [{ label: SUM, value: 's', c: 0 }, { label: WIN, value: 'w', c: 2 }],
+    ask: T('Summer crop or winter crop?', 'محصول صيفي ولا شتوي؟'),
+    intro: T('Speed Round! The seasons change the crops we grow in Egypt. Summer crop or winter crop?', 'جولة السرعة! الفصول بتغيّر المحاصيل اللي بنزرعها في مصر. محصول صيفي ولا شتوي؟'),
+    think: T('Summer or winter?', 'صيفي ولا شتوي؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Sky Observatory. We will visit the planets, follow the Sun’s shadow through the seasons, and watch the Moon’s phases and its eclipse.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في مرصد السماء. هنزور الكواكب، ونتابع ظل الشمس في الفصول، ونتفرج على أطوار القمر وخسوفه.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في مرصد السماء. هنزور الكواكب، ونتابع ظل الشمس في الفصول، ونتفرج على أطوار القمر وخسوفه.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('The Earth spins every 24 hours (day and night) and goes around the Sun every 365¼ days with a tilted axis (the seasons). The Moon reflects sunlight; when the Earth is between the Sun and the Moon, a lunar eclipse happens.',
+      'الأرض بتلف حوالين محورها كل 24 ساعة (الليل والنهار)، وحوالين الشمس كل 365¼ يوم ومحورها مايل (فصول السنة). والقمر بيعكس ضوء الشمس، ولما الأرض تقع بين الشمس والقمر بيحصل خسوف القمر.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
