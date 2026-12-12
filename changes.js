@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'محاولتين في المراجعة النهائية',
+    items: [
+      { text: 'كل سؤال في اختبارات المراجعة النهائية له محاولتين، والإجابة الصح في المحاولة التانية تاخد الدرجة كاملة' },
+      { text: 'باقي الاختبارات زي ما هي: محاولة واحدة' }
+    ] },
   { date: '2026-12-12', title: 'إصلاح أسئلة الأرقام في الاختبارات',
     items: [
       { text: 'سؤال كتابة الرقم في الاختبار صار له محاولة واحدة زي باقي الأسئلة (كان بياخد محاولتين)' },

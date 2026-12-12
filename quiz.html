@@ -426,9 +426,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t115258"></script>
-<script src="chapters.js?v=20261212t115258"></script>
-<script src="common.js?v=20261212t115258"></script>
+<script src="firebase-config.js?v=20261212t115645"></script>
+<script src="chapters.js?v=20261212t115645"></script>
+<script src="common.js?v=20261212t115645"></script>
 <script>
 (() => {
 'use strict';
@@ -701,7 +701,9 @@ function ask(q) {
     stopReeshoVoice();
     const timed = q.mode === 'timed';
     let finished = false, tries = 0, stopTimer = null;
-    const retry = !timed && !q.oneTry;   // practice: a wrong answer means "try again" until it is right (not the timed ones, not the exam)
+    /* practice: a wrong answer means "try again" until it is right (not the timed ones, not the exam). q.tries: a test item with more than one try
+       (the final review gives 2, owner 12 Dec 2026); canRetry() is asked after tries++ */
+    const retry = !timed && !q.oneTry, allowed = retry ? Infinity : timed ? 1 : (q.tries || 1), canRetry = () => tries < allowed;
     /* q.hint (optional): a clue that never gives the answer. A «💡 Hint» button shows it, and it is shown by itself after a wrong try */
     const hintHTML = () => `💡 <b>${T('Hint', 'تلميح')}:</b> ${esc(q.hint)}`;
     const tryAgain = () => say(q.hint ? T('Not quite. ', G('قرّبت! ', 'قرّبتي! ')) + hintHTML() : T('Not quite. Try again!', G('قرّبت! جرّب تاني.', 'قرّبتي! جرّبي تاني.')), 'think');
@@ -724,7 +726,7 @@ function ask(q) {
       const ansI = q.type === 'term' ? 0 : q.answer;
       const order = q.type === 'tf' ? [0, 1] : shuffle(opts.map((_, i) => i));
       const wrap = mk('div', 'choices' + (q.type === 'tf' ? ' two tf' : q.type === 'fill' ? ' two' : ''));
-      const maxTries = retry ? Infinity : 1;   // practice: until right; timed and exam: one try
+      const maxTries = allowed;   // practice: until right; timed and exam: one try (final review: q.tries)
       const btns = order.map((oi, k) => {
         const b = optBtn(q.type === 'tf' ? (oi === 0 ? T('✓ True', '✓ صح') : T('✗ False', '✗ خطأ')) : signHtml(esc(opts[oi])), q.type === 'tf' ? '' : T('ABCD', 'أبجد')[k]);
         b.dataset.oi = oi;
@@ -779,7 +781,7 @@ function ask(q) {
         const ok = picked.every((v, i) => v === q.answer[i]); tries++;
         btns.forEach(b => { const pos = picked.indexOf(+b.dataset.ii); b.classList.remove('sel'); b.classList.add(q.answer[pos] === +b.dataset.ii ? 'good' : 'bad'); b.disabled = true; });
         undo.disabled = check.disabled = true; tools.hidden = true;
-        if (!ok && retry) {   // show what is out of place, then let them order it again
+        if (!ok && canRetry()) {   // show what is out of place, then let them order it again
           sfx.bad(); tryAgain();
           setTimeout(() => { if (finished) return; picked.length = 0; btns.forEach(b => { b.classList.remove('good', 'bad'); b.disabled = false; }); tools.hidden = false; check.disabled = true; paint(); }, 1400);
           return;
@@ -827,7 +829,7 @@ function ask(q) {
         let ok = true; lb.forEach(b => b.classList.remove('sel'));
         q.left.forEach((_, i) => { const good = pairs[i] === q.answer[i]; ok = ok && good; lb[i].classList.add(good ? 'good' : 'bad'); rb[pairs[i]].classList.add(good ? 'good' : 'bad'); });
         tools.hidden = true; tries++;
-        if (!ok && retry) {   // keep the right pairs, undo the wrong ones, try again
+        if (!ok && canRetry()) {   // keep the right pairs, undo the wrong ones, try again
           sfx.bad(); tryAgain();
           setTimeout(() => {
             if (finished) return;
@@ -856,7 +858,7 @@ function ask(q) {
         if (finished) return;
         const ok = h.dataset.id === q.answer; tries++;
         h.classList.add(ok ? 'good' : 'bad');
-        if (!ok && retry) { sfx.bad(); tryAgain(); h.style.pointerEvents = 'none'; h.setAttribute('tabindex', '-1'); return; }   // try another place
+        if (!ok && canRetry()) { sfx.bad(); tryAgain(); h.style.pointerEvents = 'none'; h.setAttribute('tabindex', '-1'); return; }   // try another place
         if (!ok) reveal(); else hots.forEach(x => x.setAttribute('tabindex', '-1'));
         finish(ok, ok && tries === 1);
       };
@@ -889,7 +891,7 @@ function ask(q) {
       check.onclick = () => {
         if (finished) return; tries++;
         const ok = picked.size === q.answer.length && q.answer.every(a => picked.has(a));
-        if (!ok && retry) {   // flash the wrong picks and drop them; a missing right one just needs another pick
+        if (!ok && canRetry()) {   // flash the wrong picks and drop them; a missing right one just needs another pick
           sfx.bad();
           const wrongs = btns.filter(b => picked.has(+b.dataset.oi) && !q.answer.includes(+b.dataset.oi));
           say(wrongs.length ? T('Some of these are not right. Try again!', G('في اختيارات مش صح. جرّب تاني!', 'في اختيارات مش صح. جرّبي تاني!'))
@@ -959,7 +961,7 @@ function ask(q) {
       check.onclick = () => {
         if (finished) return; tries++;
         const ok = mark();
-        if (!ok && retry) {   // wrong cards go back to the pile, right ones stay; place them again
+        if (!ok && canRetry()) {   // wrong cards go back to the pile, right ones stay; place them again
           sfx.bad(); tryAgain();
           setTimeout(() => {
             if (finished) return;
@@ -979,7 +981,7 @@ function ask(q) {
     /* a number answer (Math): type it on the number pad. Two tries; the right number is shown after the second.
        q.answer is the number as text ('12.42'); 0.50 equals 0.5 unless q.exact is true (a question about writing zeros) */
     else if (q.type === 'num') {
-      const ans = String(q.answer), maxTries = q.oneTry ? 1 : 2;   // a test item (oneTry) gets one try, like every other test question (owner, 12 Dec 2026)
+      const ans = String(q.answer), maxTries = q.oneTry ? (q.tries || 1) : 2;   // a test item (oneTry) gets one try like every other test question, two in the final review (owner, 12 Dec 2026)
       /* Grade 3 Arabic books write numbers in Arabic-Indic digits (٠١٢…): window.CHAPTER.arDigits shows the pad and the box in them (the value stays 0-9) */
       const AD = AR && (window.CHAPTER || {}).arDigits, dg = t => AD ? String(t).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]).replace('.', '٫') : t;
       const same = s => (q.exact ? s === ans : s !== '' && s !== '.' && Math.abs(Number(s) - Number(ans)) < 1e-9);
@@ -1809,6 +1811,7 @@ function buildSecPaper(pool, EX, last) {
   return paper;
 }
 async function playExam(paper) {
+  if (EX && EX.final) paper.flat().forEach(q => { q.tries = 2; });   // final review: two tries per item (owner, 12 Dec 2026)
   const flat = paper.flat(), dots = [], perQ = paper.map(() => 0), perCh = {}, wrong = [];
   const qMarks = paper.map(qs => qs.reduce((n, q) => n + q.exam.marks, 0));
   let marks = 0;
@@ -1827,7 +1830,7 @@ async function playExam(paper) {
     const r = await ask(q);
     hideTimer();
     recordCard(q.id, r.firstTry, q.ch); trackAnswer(q, r, 'exam'); SI.noteAnswer && SI.noteAnswer({ ch: q.ch, id: q.id, vi: q.vi, ok: r.firstTry, src: 'exam', ex: EXAM_ID });
-    const got = r.firstTry ? full : (r.correct && full > 1 ? 1 : 0);
+    const got = r.firstTry || (r.correct && q.tries > 1) ? full : (r.correct && full > 1 ? 1 : 0);   // final review: right on the 2nd try = the full mark
     marks += got; perQ[q.exam.q - 1] += got; dots[i] = got === full;
     const pc = perCh[q.ch] = perCh[q.ch] || { got: 0, of: 0 }; pc.got += got; pc.of += full;
     const ex = $('#explain');
@@ -1925,8 +1928,8 @@ async function examMain() {
       G(`زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!`, `زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!`))
     + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة ليك')}: <b>${prev.best} / ${prev.of || total}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
   else await introExam(hall, `${title} · ${SI.examScope(EX, parts)}`,
-    (EX.layout === 'short' ? T('A short final-review test: 2 questions, <b>10 marks</b>. Question 1: quick questions (5 items), question 2: think and answer (5 items). Every item is 1 mark and you get <b>one try</b>. Every time you come back, Reesho writes a new test!',
-      G('اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّر وأجب (٥ بنود). كل بند بدرجة وليك <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك اختبار جديد!', 'اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّري وأجيبي (٥ بنود). كل بند بدرجة وليكي <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك اختبار جديد!')) :
+    (EX.layout === 'short' ? T('A short final-review test: 2 questions, <b>10 marks</b>. Question 1: quick questions (5 items), question 2: think and answer (5 items). Every item is 1 mark and you get <b>two tries</b>. Every time you come back, Reesho writes a new test!',
+      G('اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّر وأجب (٥ بنود). كل بند بدرجة وليك <b>محاولتين</b>. وكل مرة ترجع، ريشو بيكتب لك اختبار جديد!', 'اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّري وأجيبي (٥ بنود). كل بند بدرجة وليكي <b>محاولتين</b>. وكل مرة ترجعي، ريشو بيكتب لك اختبار جديد!')) :
     EX.layout === 'g6sciEn' ? T('Like the November model tests: 3 questions, <b>15 marks</b> (5 each): short items (A), longer answers (B) and (C). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
       G('زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!')) :
     EX.layout === 'g6mathEn' ? T('Like the November model tests: 2 groups, <b>15 marks</b>. First group: choose (3 items, 1.5 marks each). Second group: answer (4 problems, 2.5 or 3 marks). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
