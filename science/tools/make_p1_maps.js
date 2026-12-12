@@ -84,3 +84,42 @@ ${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
   b += at(1260, 900, 2, P.carbonGroup([[0, 0], [26, 0], [52, 0], [78, 0]], [[0, 1], [1, 2], [2, 3]])) + '</svg>';
   save('bg_p1u1.svg', b);
 })();
+
+/* ---------- Unit 2 · Force Fields: a field park with a horseshoe magnet, an electroscope, a lightning rod and a planet with its gravity lines ---------- */
+(function () {
+  seed = 29;
+  const horse = (k) => `<g transform="scale(${k})"><path d="M-60 -70V20a60 60 0 0 0 120 0V-70" fill="none" stroke="#1f3d57" stroke-width="44" stroke-linecap="butt"/>
+    <path d="M-60 -70V20a60 60 0 0 0 120 0V-70" fill="none" stroke="#e2483a" stroke-width="36" stroke-dasharray="1000" stroke-dashoffset="0"/>
+    <path d="M-60 -70V-30M60 -70V-30" stroke="#f2f2f2" stroke-width="36"/><path d="M-60 -30V20a60 60 0 0 0 60 60" fill="none" stroke="#e2483a" stroke-width="36"/><path d="M0 80a60 60 0 0 0 60 -60V-30" fill="none" stroke="#3f7fd8" stroke-width="36"/></g>`;
+  const scope = k => `<g transform="scale(${k})"><path d="M-60 0h120v110a14 14 0 0 1-14 14h-92a14 14 0 0 1-14-14z" fill="#dff3fb" stroke="#6aa9cc" stroke-width="5"/><rect x="-24" y="-16" width="48" height="20" rx="4" fill="#3b3f4a"/>
+    <path d="M0 -44V66" stroke="#c98a3a" stroke-width="6"/><ellipse cx="0" cy="-46" rx="46" ry="10" fill="#e8873c" stroke="#a8561f" stroke-width="3"/><path d="M0 66l-22 36M0 66l22 36" stroke="#e6b422" stroke-width="8" stroke-linecap="round"/></g>`;
+  const planet = k => { let p = `<g transform="scale(${k})"><circle r="60" fill="#6fb6e8" stroke="#2f7fb8" stroke-width="5"/><path d="M-40 -20q20 -24 40 -6t36 -4q6 30-20 40t-40 6z" fill="#7cc38b"/>`;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x1 = Math.cos(a) * 110, y1 = Math.sin(a) * 110, x2 = Math.cos(a) * 74, y2 = Math.sin(a) * 74;
+      p += `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" stroke="#7a4fc4" stroke-width="5"/><path d="M${f(x2)} ${f(y2)}l${f(Math.cos(a + 2.6) * 14)} ${f(Math.sin(a + 2.6) * 14)}M${f(x2)} ${f(y2)}l${f(Math.cos(a - 2.6) * 14)} ${f(Math.sin(a - 2.6) * 14)}" stroke="#7a4fc4" stroke-width="5" stroke-linecap="round"/>`; }
+    return p + '</g>'; };
+  const bar = (k, r = 0) => `<g transform="scale(${k}) rotate(${r})"><rect x="-80" y="-22" width="80" height="44" rx="6" fill="#e2483a" stroke="#1f3d57" stroke-width="4"/><rect x="0" y="-22" width="80" height="44" rx="6" fill="#3f7fd8" stroke="#1f3d57" stroke-width="4"/></g>`;
+  const charge = (x, y, plus) => `<circle cx="${x}" cy="${y}" r="26" fill="${plus ? '#ef6b57' : '#3f93db'}" stroke="#fff" stroke-width="5"/><path d="M${x - 13} ${y}h26${plus ? `M${x} ${y - 13}v26` : ''}" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+  let inside = `<ellipse cx="300" cy="1010" rx="260" ry="150" fill="#e3d8f6" opacity=".6"/><ellipse cx="920" cy="1010" rx="250" ry="150" fill="#d8eaf6" opacity=".6"/><ellipse cx="930" cy="330" rx="280" ry="200" fill="#efe1f7" opacity=".6"/><ellipse cx="290" cy="320" rx="230" ry="160" fill="#d6ecc4" opacity=".6"/>`;
+  for (let i = 0; i < 40; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#8fb77a');
+  let s = island([[0, '#cfe7b5'], [.5, '#dde9cf'], [1, '#e6def4']], ['#f3e6b8', '#ecebdc'], inside);
+  s += at(170, 900, 1, horse(1.05));                         // 1 the horseshoe magnet
+  s += at(1010, 860, 1, scope(1.15));                        // 2 the electroscope
+  s += at(250, 640, 1, `<path d="M-50 90h100V-40h-100z" fill="#f3e3c9" stroke="#a8834f" stroke-width="5"/><path d="M0 -40V-110" stroke="#5b6472" stroke-width="7"/><path d="M-10 -108l10 -22 10 22z" fill="#5b6472"/>
+    <path d="M-26 -10h16v16h-16zM10 -10h16v16h-16zM-26 30h16v16h-16zM10 30h16v16h-16z" fill="#a9dcf5"/>`);   // a building with its lightning rod
+  s += at(930, 320, 1, planet(1.05));                        // the planet and its gravity field lines
+  s += at(560, 470, 1, bar(1.1, -20)) + at(1060, 590, 1, bar(.9, 30));
+  s += charge(600, 900, true) + charge(700, 1160, false) + charge(400, 420, false) + charge(1080, 1090, true);
+  s += tree(330, 850, .85) + tree(420, 1195, .8, ['#96d47c', '#5fae58']) + tree(800, 1190, .8) + tree(250, 330, .7);
+  s += at(150, 150, 1, `<g fill="#9aa3b5"><ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-30" cy="-18" rx="36" ry="26"/><ellipse cx="26" cy="-24" rx="40" ry="30"/></g><path d="M-6 24l-18 40h20l-14 40" fill="none" stroke="#f2c230" stroke-width="7" stroke-linejoin="round"/>`);
+  s += at(1090, 140, 1, `<circle r="46" fill="#e9e6dc" stroke="#c8c3b2" stroke-width="4"/><circle cx="-14" cy="-10" r="9" fill="#d3cebd"/><circle cx="16" cy="14" r="7" fill="#d3cebd"/>`) + cloud(930, 70, .7, .85) + '</svg>';
+  save('map_p1u2.svg', s);
+
+  let b = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2d8f6"/><stop offset=".55" stop-color="#efeaf9"/><stop offset=".56" stop-color="#e2dcee"/><stop offset="1" stop-color="#d4cce4"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
+<path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802V1000H0Z" fill="#c9b6e2"/><path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802" fill="none" stroke="#9b7fd6" stroke-width="6" opacity=".5"/>`;
+  b += at(230, 520, 1, horse(1.6)) + at(1300, 420, 1, planet(1.5)) + at(760, 600, 1, scope(1.5));
+  b += at(520, 300, 1, bar(1.4, -15)) + at(1050, 780, 1, bar(1.2, 10)) + charge(980, 300, true) + charge(420, 760, false) + charge(1460, 780, false) + '</svg>';
+  save('bg_p1u2.svg', b);
+})();

@@ -213,5 +213,19 @@
   }
 
   window.P1ART = { at, f1, esc, ltrText, label, COL, ball, nucleus, nucleusR, electron, atom, electronAt, diatomic, beaker, ptCells, BLOCK_COL, GROUPS, GROUP_ROWS, GROUP_COL, bondCard, carbonGroup, cBall };
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { atomParts, energyLevels, ptBlocks, ptGroups, particleBoxes, mixBeakers, bondTypes, carbonShapes });
+  /* p1Photo (Unit 2): a generated picture (science/assets/p1f_*.webp) for one question; q.pic = { src: ['p1f_compass'], label }.
+     The screen-reader label describes the picture and never says the answer. q.pic.plain gives the inner markup only (games). */
+  let pid = 0;
+  function p1Photo(q) {
+    const src = (q && q.pic && q.pic.src) || [], w = 340, h = 210, size = 190;
+    let defs = '', s = `<rect width="${w}" height="${h}" rx="14" fill="#f3effb"/>`;
+    src.slice(0, 1).forEach(f => {
+      const id = 'p1ph' + (++pid), x = (w - size) / 2, y = (h - size) / 2;
+      defs += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20"/></clipPath>`;
+      s += `<image href="science/assets/${f}.webp" x="${x}" y="${y}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="20" fill="none" stroke="#c7b8e6" stroke-width="2"/>`;
+    });
+    const inner = `<defs>${defs}</defs>${s}`;
+    return (q && q.pic && q.pic.plain) ? inner : `<svg class="diagram" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc((q && q.pic && q.pic.label) || T('A picture for the question', 'صورة للسؤال'))}">${inner}</svg>`;
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { atomParts, energyLevels, ptBlocks, ptGroups, particleBoxes, mixBeakers, bondTypes, carbonShapes, p1Photo });
 })();

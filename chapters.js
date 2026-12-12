@@ -259,8 +259,12 @@ window.CHAPTERS = [
     map: { img: 'science/assets/map_p1u1.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p1u1.svg', quizBg: 'science/assets/bg_p1u1.svg' },
 
-  { id: 'p1u2', grade: 'p1', n: 2, title: 'Force Fields', titleAr: 'مجالات القوى', icon: '🧲', tint: '#ece3fb', ready: false,
+  { id: 'p1u2', grade: 'p1', n: 2, title: 'Force Fields', titleAr: 'مجالات القوى', icon: '🧲', tint: '#ece3fb', ready: true, bookOrder: true,
     lessons: ['Electric Forces', 'Magnetic Forces', 'Gravitational Forces'],
+    questionsAr: 'science/questions_p1u2_ar.js', art: 'science/p1_art.js', questMax: 24,
+    game: { href: 'fieldlab.html', name: 'Field Lab', nameAr: 'معمل المجالات', icon: '🧲', hint: 'Test magnets, charge rods by rubbing and weigh a body on the Moon!', hintAr: 'جرّب المغناطيسات، واشحن السيقان بالدلك، واوزن جسم على القمر!' },
+    map: { img: 'science/assets/map_p1u2.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p1u2.svg', quizBg: 'science/assets/bg_p1u2.svg',
     lessonsAr: ['القوى الكهربية', 'القوى المغناطيسية', 'قوى الجاذبية'] },
 
   { id: 'p1u3', grade: 'p1', n: 3, title: 'Living Organisms, Their Structure and Processes', titleAr: 'الكائنات الحية تركيبها وعملياتها', icon: '🦠', tint: '#e2f4dc', ready: false,

@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'علوم أولى إعدادي: الوحدة الثانية «مجالات القوى» (عربي)',
+    items: [
+      { text: '١٣١ سؤالًا من الكتاب بالترتيب، وكل سؤال له تلميح' },
+      { text: 'لعبة «معمل المجالات»: المغناطيسات والشحن بالدلك والمجال الكهربي والوزن على الأرض والقمر', links: [{ label: 'معمل المجالات', href: 'fieldlab.html', ch: 'p1u2' }] }
+    ] },
   { date: '2026-12-11', title: 'مراجعة علوم أولى إعدادي – الوحدة الأولى «المادة»',
     items: [
       { text: 'تلميح في كل سؤال من أسئلة الوحدة (٢٠٠ سؤال في كل مسار)' },

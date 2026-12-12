@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Lab · Force Fields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t015918">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Field Lab.</noscript>
+<script src="firebase-config.js?v=20261212t015918"></script>
+<script src="chapters.js?v=20261212t015918"></script>
+<script src="common.js?v=20261212t015918"></script>
+<script src="science/p1_art.js?v=20261212t015918"></script>
+<script src="game_kit.js?v=20261212t015918"></script>
+<script>
+(() => {
+'use strict';
+/* Field Lab · the game of Prep 1, Unit 2 "Force Fields" (Arabic book «اكتشف وتعلم», pages 33-54). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): magnetic or non-magnetic? six materials meet a magnet one by one (page 42)
+   Stage 2 (Missions): 1) charges by rubbing: the comb, ebonite and wool, the electrostatic series, like and unlike charges, the fuel truck (pages 34-36)
+                       2) the electric field and its lines, a charged particle between two plates, the electroscope, the lightning rod and electrostatic painting (pages 36-39)
+                       3) magnets: the lodestone, the poles, the law of attraction and repulsion, a broken magnet, the magnetic field lines, the compass (pages 42-45)
+                       4) gravity: the sand dune, the mass and the weight of 6 kg on the Earth, the Moon and in outer space, two bodies pulling each other, the tides (pages 48-52)
+   Stage 3 (Speed Round): contact force or field force? (page 48)
+   The difficulty rises little by little: each mission starts with a question the child can answer from the picture, then one that needs the rule.
+   Pictures: science/assets/p1f_*.webp, made with the site's picture generator (job p1u2 on branch images) and checked one by one; the
+   scientific drawings (charges, field lines, electroscope, magnets, spring balance) are drawn in code. No scene shows the answer before it is given:
+   arrows on field lines, charge signs and the balance reading appear only after the child answers. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P1ART, f1 = A.f1, at = A.at;
+const ltr = s => '⁦' + String(s).replace(/ /g, ' ') + '⁩';
+const L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#f3effb';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+/* a picture in a rounded frame */
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+const rr = (x, y, w, h, rx = 12) => `<rect class="ring" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${rx}"/>`;
+const circ = (x, y, r) => `<circle class="ring" cx="${f1(x)}" cy="${f1(y)}" r="${r}"/>`;
+const plus = (x, y, r = 9, c = '#e2603f') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"/><path d="M${f1(x - r * .5)} ${f1(y)}h${f1(r)}M${f1(x)} ${f1(y - r * .5)}v${f1(r)}" stroke="#fff" stroke-width="${f1(r * .3)}" stroke-linecap="round"/>`;
+const minus = (x, y, r = 9, c = '#3f93db') => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}"/><path d="M${f1(x - r * .5)} ${f1(y)}h${f1(r)}" stroke="#fff" stroke-width="${f1(r * .3)}" stroke-linecap="round"/>`;
+const arrowHead = (x, y, ang, c = '#7a4fc4', s = 8) => at(x, y, 1, `<path d="M${s} 0L${-s * .7} ${-s * .6}L${-s * .7} ${s * .6}z" fill="${c}"/>`, ang);
+
+/* ---------- the scene state ---------- */
+const sc = { mode: 'mat',
+  mat: 0, stuck: false, moving: 0,                // Warm Up: the material that meets the magnet
+  img: null,                                      // a picture
+  rub: 0, chg: false,                             // ebonite rubbed with wool
+  hl: [],                                         // electrostatic series: highlighted materials
+  hang: 'ebo', near: 'ebo', swing: 0,             // hanging rod and the rod brought near it; swing −1 repel … +1 attract
+  arrows: false,                                  // field lines: arrows shown after the answer
+  scopeOpen: 0, scopeChg: '', rodChg: '',         // electroscope
+  poles: ['N', 'S'], gap: 0,                      // two magnets: facing poles, the gap moves −1 (attract) … +1 (repel)
+  cut: 0,                                         // a magnet cut in parts
+  place: 'earth', reading: null, massQ: false,    // the spring balance; massQ hides the mass while it is asked
+  pull: false                                     // two bodies pulling each other
+};
+
+/* ---------- Warm Up: materials ---------- */
+const MATS = [
+  { img: 'p1f_iron', en: 'Iron', ar: 'حديد', mag: true },
+  { img: 'p1f_copper', en: 'Copper', ar: 'نحاس', mag: false },
+  { img: 'p1f_nickel', en: 'Nickel', ar: 'نيكل', mag: true },
+  { img: 'p1f_gold', en: 'Gold', ar: 'ذهب', mag: false },
+  { img: 'p1f_cobalt', en: 'Cobalt', ar: 'كوبلت', mag: true },
+  { img: 'p1f_aluminium', en: 'Aluminium', ar: 'ألومنيوم', mag: false }
+];
+function barMagnet(x, y, w = 150, h = 40, left = 'N', rot = 0) {
+  const cN = '#e2483a', cS = '#3f7fd8', a = left === 'N' ? cN : cS, b = left === 'N' ? cS : cN;
+  return at(x, y, 1, `<rect x="${-w / 2}" y="${-h / 2}" width="${w / 2}" height="${h}" rx="6" fill="${a}"/><rect x="0" y="${-h / 2}" width="${w / 2}" height="${h}" rx="6" fill="${b}"/>
+    <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="none" stroke="#1f3d57" stroke-width="2.5"/>
+    ${L(-w / 4, 7, left, { fs: 20, fill: '#fff' })}${L(w / 4, 7, left === 'N' ? 'S' : 'N', { fs: 20, fill: '#fff' })}`, rot);
+}
+function matScene() {
+  const m = MATS[sc.mat], k = sc.moving;
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const x = 50 + (m.mag ? 105 * k : -20 * k);   // a magnetic material slides until it touches the magnet
+  s += photo(m.img, x, 62, 150, 150);
+  s += W(x + 75, 240, T(m.en, m.ar), { fs: 20 });
+  s += barMagnet(332, 137, 150, 46, 'S', 90);
+  return s;
+}
+
+/* ---------- Mission 1: rubbing ---------- */
+const MAT_COL = { ebo: '#3b3f4a', glass: 'rgba(160,210,236,.85)' };
+function rod(x, y, len, kind, signs, rot = 0) {
+  const c = MAT_COL[kind], line = kind === 'glass' ? '#4a8db3' : '#1b1d22';
+  let s = `<rect x="${-len / 2}" y="-11" width="${len}" height="22" rx="11" fill="${c}" stroke="${line}" stroke-width="2.5"/>`;
+  if (signs) for (let i = 0; i < 4; i++) s += (signs === '+' ? plus : minus)(-len / 2 + 22 + i * 22, 0, 7.5);
+  return at(x, y, 1, s, rot);
+}
+function wool(x, y, signs) {
+  let s = `<path d="M-46 -8c-6-22 18-34 30-22c8-18 34-14 36 4c18-6 34 10 24 26c14 10 4 34-14 30c-4 18-30 20-38 6c-14 12-38 2-34-16c-16-4-18-26-4-28z" fill="#f6efe1" stroke="#b79f74" stroke-width="2.5"/>`;
+  if (signs) for (let i = 0; i < 4; i++) s += plus(-27 + i * 18, 6 + (i % 2) * 12, 7);
+  return at(x, y, 1, s);
+}
+function rubScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const dx = Math.sin(sc.rub * Math.PI * 6) * 14;
+  s += rod(230, 90, 250, 'ebo', sc.chg ? '-' : '');
+  s += sc.chg ? wool(150, 190, true) : wool(160 + dx, 92, false);   // after rubbing the wool is put down below the rod, so both charges show
+  s += W(290, 134, T('Ebonite rod', 'ساق من الأبونيت'), { fs: 16 }) + W(sc.chg ? 150 : 160, sc.chg ? 262 : 160, T('Wool', 'صوف'), { fs: 16 });
+  return s;
+}
+const SERIES = [['Glass', 'زجاج'], ['Hair', 'الشعر'], ['Wood', 'خشب'], ['Synthetic leather', 'جلد صناعي'], ['Silk', 'حرير'], ['Wool', 'صوف'], ['Cotton', 'قطن'], ['Paper', 'ورق'], ['Ebonite', 'أبونيت']];
+function seriesScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  SERIES.forEach((m, i) => {
+    const y = 18 + i * 27, on = sc.hl.includes(i);
+    s += `<rect x="130" y="${y}" width="160" height="23" rx="7" fill="${on ? '#ffe9a8' : '#ffffff'}" stroke="${on ? '#e6a93c' : '#c7b8e6'}" stroke-width="${on ? 3 : 1.5}"/>` + W(210, y + 17, T(m[0], m[1]), { fs: 14 });
+  });
+  s += `<path d="M330 30V250" stroke="#7a4fc4" stroke-width="3"/>` + arrowHead(330, 252, 90);
+  s += W(372, 120, T('Loses', 'تفقد'), { fs: 12.5 }) + W(372, 136, T('electrons', 'الإلكترونات'), { fs: 12.5 }) + W(372, 152, T('less easily', 'بصعوبة أكبر'), { fs: 12.5 });
+  return s;
+}
+function hangScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const sign = k => (k === 'glass' ? '+' : '-');
+  const ang = -sc.swing * 16;
+  s += `<path d="M120 0V8" stroke="#6b5b8f" stroke-width="3"/><rect x="40" y="0" width="160" height="8" fill="#b9a8dc"/>`;
+  s += at(120, 8, 1, `<path d="M0 0V96" stroke="#6b5b8f" stroke-width="2" stroke-dasharray="3 3"/>${rod(0, 104, 170, sc.hang, sign(sc.hang))}`, ang);
+  s += rod(320, 196, 150, sc.near, sign(sc.near), -18);
+  s += `<path d="M380 220c18 4 28 20 24 36" stroke="#e8b98f" stroke-width="22" stroke-linecap="round" fill="none"/>`;
+  s += W(110, 150, T(sc.hang === 'glass' ? 'Glass (rubbed with silk)' : 'Ebonite (rubbed with silk)', sc.hang === 'glass' ? 'زجاج (مدلوك بالحرير)' : 'أبونيت (مدلوك بالحرير)'), { fs: 13 });
+  s += W(300, 250, T(sc.near === 'glass' ? 'Glass (rubbed with silk)' : 'Ebonite (rubbed with silk)', sc.near === 'glass' ? 'زجاج (مدلوك بالحرير)' : 'أبونيت (مدلوك بالحرير)'), { fs: 13 });
+  return s;
+}
+
+/* ---------- Mission 2: fields and the electroscope ---------- */
+function fieldScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const ax = 125, bx = 295, y = 140;
+  for (let k = -3; k <= 3; k++) {
+    const cy = y + k * 46;
+    s += `<path d="M${ax + 16} ${y}Q210 ${cy} ${bx - 16} ${y}" fill="none" stroke="#9b7fd6" stroke-width="2.4"/>`;
+    if (sc.arrows) { const my = (y + cy) / 2; s += arrowHead(210, my, 0); }
+  }
+  for (const k of [-1, 0, 1]) {
+    const a = (180 + k * 35) * Math.PI / 180;
+    s += `<path d="M${f1(ax + Math.cos(a) * 18)} ${f1(y + Math.sin(a) * 18)}L${f1(ax + Math.cos(a) * 95)} ${f1(y + Math.sin(a) * 95)}" stroke="#9b7fd6" stroke-width="2.4"/>`;
+    if (sc.arrows) s += arrowHead(ax + Math.cos(a) * 70, y + Math.sin(a) * 70, k * 35 + 180);
+    const b = (k * 35) * Math.PI / 180;
+    s += `<path d="M${f1(bx + Math.cos(b) * 95)} ${f1(y + Math.sin(b) * 95)}L${f1(bx + Math.cos(b) * 18)} ${f1(y + Math.sin(b) * 18)}" stroke="#9b7fd6" stroke-width="2.4"/>`;
+    if (sc.arrows) s += arrowHead(bx + Math.cos(b) * 60, y + Math.sin(b) * 60, k * 35 + 180);
+  }
+  s += plus(ax, y, 16) + minus(bx, y, 16);
+  return s;
+}
+function platesScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  s += `<rect x="60" y="30" width="34" height="220" rx="6" fill="#fde3dc" stroke="#e2603f" stroke-width="2.5"/><rect x="326" y="30" width="34" height="220" rx="6" fill="#dbeafb" stroke="#3f93db" stroke-width="2.5"/>`;
+  for (let i = 0; i < 5; i++) s += L(77, 66 + i * 40, '−', { fs: 26, fill: '#e2603f' }) + L(343, 68 + i * 40, '+', { fs: 26, fill: '#3f93db' });
+  const ar = (x2, y2, n) => `<path d="M210 140L${x2} ${y2}" stroke="#1f3d57" stroke-width="2.5"/>` + L(x2 + (x2 > 210 ? 14 : x2 < 210 ? -14 : 0), y2 + (y2 > 140 ? 22 : y2 < 140 ? -8 : 6), n, { fs: 17 });
+  s += ar(290, 140, 'B') + ar(130, 140, 'D') + ar(210, 60, 'A') + ar(210, 220, 'C');
+  s += arrowHead(290, 140, 0, '#1f3d57') + arrowHead(130, 140, 180, '#1f3d57') + arrowHead(210, 60, -90, '#1f3d57') + arrowHead(210, 220, 90, '#1f3d57');
+  s += `<circle cx="210" cy="140" r="17" fill="#d9f2e3" stroke="#2e9e6b" stroke-width="2.5"/>` + L(210, 146, 'X', { fs: 16 });
+  if (sc.arrows) s += `<circle cx="300" cy="140" r="22" fill="none" stroke="#2e9e6b" stroke-width="4"/>`;
+  return s;
+}
+const plateSpots = () => [['B', 300, 140], ['D', 120, 140], ['A', 210, 52], ['C', 210, 230]].map(([id, x, y]) => ({ id, name: T(`Arrow ${id}`, `السهم ${id}`), ring: circ(x, y, 24) }));
+function scopeScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const cx = 210, a = 6 + sc.scopeOpen * 34;
+  s += `<path d="M150 112h120v120a14 14 0 0 1-14 14h-92a14 14 0 0 1-14-14z" fill="rgba(196,232,248,.45)" stroke="#6aa9cc" stroke-width="3"/>`;
+  s += `<rect x="186" y="96" width="48" height="20" rx="4" fill="#3b3f4a"/><path d="M${cx} 68V178" stroke="#c98a3a" stroke-width="5"/>`;
+  s += `<ellipse cx="${cx}" cy="66" rx="46" ry="9" fill="#e8873c" stroke="#a8561f" stroke-width="2.5"/>`;
+  s += at(cx, 178, 1, `<path d="M0 0l${f1(-Math.sin(a * Math.PI / 180) * 44)} ${f1(Math.cos(a * Math.PI / 180) * 44)}" stroke="#e6b422" stroke-width="7" stroke-linecap="round"/><path d="M0 0l${f1(Math.sin(a * Math.PI / 180) * 44)} ${f1(Math.cos(a * Math.PI / 180) * 44)}" stroke="#e6b422" stroke-width="7" stroke-linecap="round"/>`);
+  if (sc.scopeChg) s += (sc.scopeChg === '+' ? plus : minus)(cx - 26, 64, 7) + (sc.scopeChg === '+' ? plus : minus)(cx + 26, 64, 7);
+  if (sc.rodChg) s += rod(cx + 30, 30, 150, sc.rodChg === '+' ? 'glass' : 'ebo', sc.rodChg === '?' ? '' : sc.rodChg, -8);
+  s += W(cx, 270, T('Electroscope', 'الكاشف الكهربي'), { fs: 15 });
+  return s;
+}
+
+/* ---------- Mission 3: magnets ---------- */
+function filingsScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  s += barMagnet(210, 140, 220, 50, 'N');
+  if (sc.arrows) {   // filings shown only after the answer
+    for (let i = 0; i < 60; i++) { const side = i % 2 ? 1 : -1, a = (i * 47) % 360 * Math.PI / 180, r = 10 + (i * 13) % 26; s += `<path d="M${f1(210 + side * 112 + Math.cos(a) * r)} ${f1(140 + Math.sin(a) * r)}l${f1(Math.cos(a) * 6)} ${f1(Math.sin(a) * 6)}" stroke="#4b4f57" stroke-width="2.4"/>`; }
+  }
+  return s;
+}
+const filingSpots = () => [
+  { id: 'ends', name: T('The two ends', 'الطرفان'), ring: rr(84, 104, 56, 72) + rr(280, 104, 56, 72) },
+  { id: 'mid', name: T('The middle', 'المنتصف'), ring: rr(178, 104, 64, 72) }];
+function pairScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  const g = 60 + sc.gap * 40;
+  const [p1, p2] = sc.poles;
+  s += barMagnet(210 - g / 2 - 75, 140, 150, 46, p1 === 'N' ? 'S' : 'N');
+  s += barMagnet(210 + g / 2 + 75, 140, 150, 46, p2);
+  return s;
+}
+function cutScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  if (!sc.cut) { s += barMagnet(210, 120, 260, 50, 'S'); s += `<path d="M210 70V170" stroke="#1f3d57" stroke-width="3" stroke-dasharray="6 5"/>` + W(210, 205, T('Cut here', 'نقطعه هنا'), { fs: 15 }); }
+  else s += barMagnet(130, 140, 140, 46, 'S') + barMagnet(290, 140, 140, 46, 'S');
+  return s;
+}
+function linesScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  for (let k = 1; k <= 4; k++) {
+    const h = 26 + k * 24;
+    s += `<path d="M120 ${140 - 8}C${120 - k * 22} ${140 - h} ${300 + k * 22} ${140 - h} 300 ${140 - 8}" fill="none" stroke="#9b7fd6" stroke-width="2.3"/>`;
+    s += `<path d="M120 ${140 + 8}C${120 - k * 22} ${140 + h} ${300 + k * 22} ${140 + h} 300 ${140 + 8}" fill="none" stroke="#9b7fd6" stroke-width="2.3"/>`;
+    if (sc.arrows) s += arrowHead(210, 140 - 8 - h * .75, 0) + arrowHead(210, 140 + 8 + h * .75, 0);
+  }
+  s += barMagnet(210, 140, 180, 40, 'N');
+  return s;
+}
+const poleSpots = () => [
+  { id: 'N', name: T('Pole N', 'القطب N'), ring: rr(118, 116, 92, 48) },
+  { id: 'S', name: T('Pole S', 'القطب S'), ring: rr(210, 116, 92, 48) }];
+
+/* ---------- Mission 4: gravity ---------- */
+const PLACE = {
+  earth: { bg: '#cfe8f7', g: 10, en: 'The Earth', ar: 'الأرض' },
+  moon: { bg: '#e4e4ea', g: 10 / 6, en: 'The Moon', ar: 'القمر' },
+  space: { bg: '#1f2340', g: 0, en: 'Outer space', ar: 'الفضاء الخارجي' }
+};
+function scaleScene() {
+  const p = PLACE[sc.place], dark = sc.place === 'space';
+  let s = `<rect width="${VW}" height="${VH}" fill="${p.bg}"/>`;
+  if (dark) for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 97) % VW}" cy="${(i * 53) % VH}" r="${i % 3 ? 1 : 1.8}" fill="#fff" opacity=".8"/>`;
+  if (sc.place === 'earth') s += `<path d="M0 250Q210 200 420 250V280H0z" fill="#7cc38b"/>`;
+  if (sc.place === 'moon') s += `<path d="M0 250Q210 215 420 250V280H0z" fill="#b9b9c4"/><circle cx="90" cy="262" r="9" fill="#a3a3b0"/><circle cx="320" cy="258" r="6" fill="#a3a3b0"/>`;
+  const ext = sc.reading == null ? .5 : Math.min(1, (p.g * 6) / 60);
+  s += `<circle cx="150" cy="26" r="10" fill="none" stroke="${dark ? '#dfe6f2' : '#5b6472'}" stroke-width="4"/>`;
+  s += `<rect x="134" y="36" width="32" height="104" rx="8" fill="#e9eef5" stroke="#5b6472" stroke-width="2.5"/>`;
+  for (let i = 0; i < 9; i++) s += `<path d="M138 ${48 + i * 10}h10" stroke="#5b6472" stroke-width="1.6"/>`;
+  const hookY = 110 + ext * 26;
+  s += `<path d="M150 ${f1(hookY - 50)}V${f1(hookY)}" stroke="#c0392b" stroke-width="4"/>`;
+  s += `<path d="M150 ${f1(hookY)}v14a8 8 0 1 1-8 8" fill="none" stroke="#5b6472" stroke-width="3"/>`;
+  s += `<rect x="112" y="${f1(hookY + 30)}" width="76" height="58" rx="8" fill="#f3b7c9" stroke="#b5577a" stroke-width="2.5"/>` + L(150, hookY + 66, sc.massQ ? '? kg' : '6 kg', { fs: 19 });
+  s += `<rect x="232" y="96" width="150" height="62" rx="12" fill="#ffffff" stroke="#7a4fc4" stroke-width="3"/>`;
+  s += L(307, 138, sc.reading == null ? '? N' : `${sc.reading} N`, { fs: 26 });
+  s += W(307, 200, T(p.en, p.ar), { fs: 20, fill: dark ? '#ffffff' : '#1f3d57' });
+  return s;
+}
+function pullScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  s += `<circle cx="110" cy="140" r="34" fill="#7cc38b" stroke="#2e7d4f" stroke-width="3"/><circle cx="310" cy="140" r="58" fill="#7cc38b" stroke="#2e7d4f" stroke-width="3"/>`;
+  s += L(110, 147, '5 kg', { fs: 16 }) + L(310, 147, '20 kg', { fs: 18 });
+  if (sc.pull) s += `<path d="M148 140H200" stroke="#e2603f" stroke-width="4"/>` + arrowHead(204, 140, 0, '#e2603f') + `<path d="M248 140H220" stroke="#e2603f" stroke-width="4"/>` + arrowHead(216, 140, 180, '#e2603f') + L(176, 128, 'F', { fs: 16, fill: '#e2603f' }) + L(236, 128, 'F', { fs: 16, fill: '#e2603f' });
+  return s;
+}
+
+function render() {
+  clipN = 0;
+  return ({ mat: matScene, photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), rub: rubScene, series: seriesScene, hang: hangScene,
+    field: fieldScene, plates: platesScene, scope: scopeScene, filings: filingsScene, pair: pairScene, cut: cutScene, lines: linesScene,
+    scale: scaleScene, pull: pullScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p1u2', logo: '🧲', title: ['Field Lab', 'معمل المجالات'], sub: ['Unit 2 · Force Fields', 'الوحدة 2 · مجالات القوى'],
+  bg: 'science/assets/bg_p1u2.svg', bgc: '#ece3fb', label: ['Field Lab', 'معمل المجالات'], render });
+const kw = g.kw;
+/* a pick, then the tray of buttons is taken away (it stayed under the next questions) */
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+const C = (en, ar) => T(en, ar);
+
+/* ---------- Stage 1 · Warm Up: magnetic or not? ---------- */
+async function stage1() {
+  set({ mode: 'mat', mat: 0, moving: 0 });
+  g.say(T('A magnet does not attract every metal. Let us test six materials, one by one.', 'المغناطيس مش بيجذب كل المعادن. تعالَ نجرّب ست مواد، واحدة واحدة.'), 'point');
+  await g.next();
+  const MAG = T('Magnetic', 'مغناطيسية'), NON = T('Non-magnetic', 'غير مغناطيسية');
+  for (let i = 0; i < MATS.length; i++) {
+    const m = MATS[i];
+    set({ mode: 'mat', mat: i, moving: 0 });
+    g.say(T(`<b>${m.en}</b> meets the magnet. Is it a magnetic substance?`, P(`<b>${m.ar}</b> قرّب من المغناطيس. هل هو مادة مغناطيسية؟`, `<b>${m.ar}</b> قرّب من المغناطيس. هل هو مادة مغناطيسية؟`)), 'think');
+    await pickT({ buttons: [{ label: MAG, value: 'm', c: 0 }, { label: NON, value: 'n', c: 2 }], correct: m.mag ? 'm' : 'n',
+      hint: T('Magnetic substances: nickel, iron, cobalt and soft iron.', 'المواد المغناطيسية: النيكل والحديد والكوبلت والحديد المطاوع.'),
+      ok: m.mag ? T(`${kw(m.en)} is attracted to the magnet: a magnetic substance.`, `${kw(m.ar)} ينجذب إلى المغناطيس: مادة مغناطيسية.`)
+        : T(`${kw(m.en)} is not attracted to the magnet: a non-magnetic substance.`, `${kw(m.ar)} لا ينجذب إلى المغناطيس: مادة غير مغناطيسية.`),
+      reveal: () => g.tween(700, k => { sc.moving = k; }) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Charges by rubbing', 'الشحن بالدلك'));
+  set({ mode: 'photo', img: 'p1f_comb' });
+  g.say(T('We rubbed this plastic comb with dry hair, then brought it near small pieces of paper. What happens?', 'دلكنا المشط البلاستيك ده في شعر ناشف، وبعدين قرّبناه من قصاصات ورق صغيرة. يحصل إيه؟'), 'think');
+  await g.choice({ options: [T('The pieces of paper are attracted to the comb', 'قصاصات الورق تنجذب إلى المشط'), T('The pieces of paper move away', 'قصاصات الورق تبتعد'), T('Nothing happens', 'مفيش حاجة تحصل')],
+    correct: T('The pieces of paper are attracted to the comb', 'قصاصات الورق تنجذب إلى المشط'),
+    hint: T('Rubbing gives the comb electric charges.', 'الدلك بيدّي المشط شحنات كهربية.'),
+    ok: T(`The rubbed comb gets ${kw('static electric charges')} and can attract light objects.`, `المشط المدلوك يُشحن بـ${kw('شحنات كهربية ساكنة')}، فيكتسب القدرة على جذب الأجسام الخفيفة.`) });
+
+  set({ mode: 'rub', rub: 0, chg: false });
+  g.say(T('Now we rub an ebonite rod with wool. Watch!', 'دلوقتي هندلك ساق أبونيت بقطعة صوف. بص!'), 'point');
+  await g.tween(1600, k => { sc.rub = k; });
+  g.say(T('Electrons moved from the wool to the ebonite. What is the charge of the ebonite now?', 'الإلكترونات انتقلت من الصوف إلى الأبونيت. شحنة الأبونيت بقت إيه؟'), 'think');
+  await g.choice({ options: [T('Negative', 'سالبة'), T('Positive', 'موجبة'), T('No charge', 'متعادلة')], correct: T('Negative', 'سالبة'),
+    hint: T('The electron is negative. The ebonite gained electrons.', 'الإلكترون سالب، والأبونيت اكتسب إلكترونات.'),
+    ok: T(`The body that ${kw('gains')} electrons gets a negative charge; the wool that lost them gets an equal positive charge.`, `الجسم اللي ${kw('يكتسب')} إلكترونات يُشحن بشحنة سالبة، والصوف اللي فقدها يُشحن بشحنة موجبة مساوية لها.`),
+    reveal: () => set({ chg: true }) });
+
+  set({ mode: 'series', hl: [0, 4] });
+  g.say(T('This is the electrostatic series. We rub glass with silk. Which one gets a positive charge?', 'دي السلسلة الكهروستاتيكية. هندلك الزجاج بالحرير. مين فيهم يُشحن بشحنة موجبة؟'), 'think');
+  await g.choice({ options: [T('The glass', 'الزجاج'), T('The silk', 'الحرير'), T('Neither', 'ولا واحد فيهم')], correct: T('The glass', 'الزجاج'),
+    hint: T('The material higher in the series loses its electrons more easily.', 'المادة المتقدمة في السلسلة بتفقد إلكتروناتها بسهولة أكبر.'),
+    ok: T(`Glass comes before silk, so the glass gets a ${kw('positive')} charge and the silk a negative one.`, `الزجاج قبل الحرير في السلسلة، فيُشحن الزجاج بشحنة ${kw('موجبة')} والحرير بشحنة سالبة.`) });
+
+  const ATT = T('Attract', 'تجاذب'), REP = T('Repel', 'تنافر');
+  set({ mode: 'hang', hang: 'ebo', near: 'ebo', swing: 0 });
+  g.say(T('Two ebonite rods, both rubbed with silk. One hangs freely and we bring the other near it. Attract or repel?', 'ساقان من الأبونيت، الاتنين مدلوكين بالحرير. واحدة متعلقة وبنقرّب منها التانية. تجاذب ولا تنافر؟'), 'think');
+  await pickT({ buttons: [{ label: ATT, value: 'a', c: 0 }, { label: REP, value: 'r', c: 2 }], correct: 'r',
+    hint: T('Same material, same rubbing: the same kind of charge.', 'نفس المادة ونفس الدالك: نفس نوع الشحنة.'),
+    ok: T(`Like charges ${kw('repel')}.`, `الشحنات المتشابهة ${kw('تتنافر')}.`), reveal: () => g.tween(600, k => { sc.swing = -k; }) });
+  set({ mode: 'hang', hang: 'ebo', near: 'glass', swing: 0 });
+  g.say(T('Now a glass rod rubbed with silk comes near the hanging ebonite rod. Attract or repel?', 'دلوقتي ساق زجاج مدلوكة بالحرير قرّبت من ساق الأبونيت المتعلقة. تجاذب ولا تنافر؟'), 'think');
+  await pickT({ buttons: [{ label: ATT, value: 'a', c: 0 }, { label: REP, value: 'r', c: 2 }], correct: 'a',
+    hint: T('Glass is at the top of the series and ebonite at the bottom.', 'الزجاج في أول السلسلة والأبونيت في آخرها.'),
+    ok: T(`Unlike charges ${kw('attract')}.`, `الشحنات المختلفة ${kw('تتجاذب')}.`), reveal: () => g.tween(600, k => { sc.swing = k; }) });
+
+  set({ mode: 'photo', img: 'p1f_fuel_truck' });
+  g.say(T('Why does a metal chain hang from this fuel truck and touch the ground?', 'ليه بيتدلى من عربية نقل الوقود دي سلسلة معدنية ملامسة للأرض؟'), 'think');
+  await g.choice({ options: [T('To discharge the static charges into the ground', 'لتفريغ الشحنات الكهربية الساكنة في الأرض'), T('To decorate the truck', 'لتجميل العربية'), T('To slow the truck down', 'لتقليل سرعة العربية')],
+    correct: T('To discharge the static charges into the ground', 'لتفريغ الشحنات الكهربية الساكنة في الأرض'),
+    hint: T('Metal conducts electricity, and fuel catches fire from a small spark.', 'المعدن بيوصّل الكهرباء، والوقود ممكن يولّع من شرارة صغيرة.'),
+    ok: T(`The chain carries the ${kw('static charges')} into the ground, so no spark forms.`, `السلسلة بتوصّل ${kw('الشحنات الساكنة')} للأرض، فمفيش شرارة تتكوّن.`) });
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('The electric field', 'المجال الكهربي'));
+  set({ mode: 'field', arrows: false });
+  g.say(T('These are the electric field lines between two unlike charges. Tap the charge where the lines start.', P('دي خطوط القوى الكهربية بين شحنتين مختلفتين. اضغط على الشحنة اللي الخطوط بتبدأ منها.', 'دي خطوط القوى الكهربية بين شحنتين مختلفتين. اضغطي على الشحنة اللي الخطوط بتبدأ منها.')), 'think');
+  await g.spot([{ id: 'pos', name: T('The positive charge', 'الشحنة الموجبة'), ring: circ(125, 140, 26) }, { id: 'neg', name: T('The negative charge', 'الشحنة السالبة'), ring: circ(295, 140, 26) }], 'pos', {
+    hint: T('The lines show the path of a small positive charge: it runs away from the positive charge.', 'الخطوط بتوضح مسار شحنة موجبة صغيرة: بتهرب من الشحنة الموجبة.'),
+    ok: T(`Field lines ${kw('start at the positive charge')} and end at the negative charge. They never cross.`, `خطوط القوى ${kw('تبدأ من الشحنة الموجبة')} وتنتهي عند الشحنة السالبة، ولا تتقاطع.`),
+    reveal: () => set({ arrows: true }) });
+
+  set({ mode: 'plates', arrows: false });
+  g.say(T('Particle X has a negative charge and moves freely between two plates. Tap the arrow it moves along.', P('الجسيم X شحنته سالبة وحر الحركة بين لوحين. اضغط على السهم اللي هيتحرك في اتجاهه.', 'الجسيم X شحنته سالبة وحر الحركة بين لوحين. اضغطي على السهم اللي هيتحرك في اتجاهه.')), 'think');
+  await g.spot(plateSpots(), 'B', {
+    hint: T('Unlike charges attract. Which plate is positive?', 'الشحنات المختلفة تتجاذب. أنهي لوح موجب؟'),
+    ok: T(`The negative particle moves ${kw('towards the positive plate')}.`, `الجسيم السالب يتحرك ${kw('نحو اللوح الموجب')}.`), reveal: () => set({ arrows: true }) });
+
+  set({ mode: 'scope', scopeOpen: 0, scopeChg: '', rodChg: '?' });
+  g.say(T('This is an electroscope (the electric detector). A body touches its disc and the leaves open. What do we learn?', 'ده الإلكتروسكوب (الكاشف الكهربي). جسم لمس القرص بتاعه والورقتين انفرجوا. نستنتج إيه؟'), 'think');
+  await g.tween(700, k => { sc.scopeOpen = k; });
+  await g.choice({ options: [T('The body is charged', 'الجسم مشحون'), T('The body is not charged', 'الجسم غير مشحون'), T('The body is made of iron', 'الجسم مصنوع من الحديد')], correct: T('The body is charged', 'الجسم مشحون'),
+    hint: T('The leaves open when charges of the same kind reach them.', 'الورقتين بينفرجوا لما توصلهم شحنات من نفس النوع.'),
+    ok: T(`The leaves open, so the body is ${kw('charged')}. If they stay closed, the body is not charged.`, `انفراج الورقتين معناه إن الجسم ${kw('مشحون')}، ولو ما انفرجوش يبقى غير مشحون.`) });
+  set({ mode: 'scope', scopeOpen: .8, scopeChg: '+', rodChg: '-' });
+  g.say(T('This electroscope has a positive charge. We bring a negative rod near its disc. What happens to the leaves?', 'الكاشف ده مشحون بشحنة موجبة، وقرّبنا من قرصه ساق سالبة. يحصل إيه للورقتين؟'), 'think');
+  await g.choice({ options: [T('They close a little', 'الانفراج يقل'), T('They open more', 'الانفراج يزيد'), T('No change', 'مفيش تغيير')], correct: T('They close a little', 'الانفراج يقل'),
+    hint: T('The charges are unlike.', 'الشحنتين مختلفتين.'),
+    ok: T(`Unlike charges: the opening ${kw('decreases')}. Like charges: it increases. So the electroscope tells the kind of charge.`, `شحنتان مختلفتان: الانفراج ${kw('يقل')}، وشحنتان متشابهتان: الانفراج يزيد. كده الكاشف بيحدد نوع الشحنة.`),
+    reveal: () => g.tween(600, k => { sc.scopeOpen = .8 - .5 * k; }) });
+
+  set({ mode: 'photo', img: 'p1f_lightning_rod' });
+  g.say(T('A pointed metal rod stands on the roof and is joined to a metal plate buried in the soil. What is its job?', 'ساق معدنية مدببة فوق السطح ومتوصلة بلوح معدني مدفون في التربة. وظيفتها إيه؟'), 'think');
+  await g.choice({ options: [T('It protects the building from lightning strikes', 'تحمي المبنى من ضربات الصواعق'), T('It receives television signals', 'تستقبل إشارات التليفزيون'), T('It attracts rain to the roof', 'تجذب المطر للسطح')],
+    correct: T('It protects the building from lightning strikes', 'تحمي المبنى من ضربات الصواعق'),
+    hint: T('Clouds in a storm carry many charges. Where should they go?', 'السحب في العاصفة عليها شحنات كتير. المفروض تروح فين؟'),
+    ok: T(`It is a ${kw('lightning rod')}: the charges of the clouds pass through it into the ground without harming the building.`, `دي ${kw('مانعة الصواعق')}: الشحنات المتراكمة على السحب تمر من خلالها إلى الأرض دون أضرار للمبنى.`) });
+
+  set({ mode: 'photo', img: 'p1f_spray_paint' });
+  g.say(T('Electrostatic painting: the bicycle frame has a negative charge. What charge do we give the paint spray?', 'الطلاء الإلكتروستاتيكي: إطار العجلة مشحون بشحنة سالبة. نشحن رذاذ الطلاء بشحنة إيه؟'), 'think');
+  await g.choice({ options: [T('Positive', 'موجبة'), T('Negative', 'سالبة'), T('No charge', 'من غير شحنة')], correct: T('Positive', 'موجبة'),
+    hint: T('We want the spray to be pulled onto the frame.', 'عايزين الرذاذ ينجذب للإطار.'),
+    ok: T(`Unlike charges attract, so the paint layer is ${kw('even')} and less paint is wasted.`, `الشحنات المختلفة تتجاذب، فتكون طبقة الطلاء ${kw('منتظمة')} ويقل إهدار الطلاء.`) });
+}
+
+async function mission3() {
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('Magnets', 'المغناطيسات'));
+  set({ mode: 'photo', img: 'p1f_lodestone' });
+  g.say(T('This rock is found in nature and attracts iron filings. What is it called?', 'الصخرة دي موجودة في الطبيعة وبتجذب برادة الحديد. اسمها إيه؟'), 'think');
+  await g.choice({ options: [T('Lodestone (a natural magnet)', 'حجر المغناطيس (مغناطيس طبيعي)'), T('A horseshoe magnet', 'مغناطيس حدوة حصان'), T('A compass', 'بوصلة')], correct: T('Lodestone (a natural magnet)', 'حجر المغناطيس (مغناطيس طبيعي)'),
+    hint: T('It was not made by people.', 'الإنسان ما صنعهاش.'),
+    ok: T(`The ${kw('lodestone')} is a natural magnet, thought to be found in Magnesia in ancient Greece.`, `${kw('حجر المغناطيس')} مغناطيس طبيعي، يُعتقد أنه اكتُشف في منطقة مغنيسيا باليونان القديمة.`) });
+
+  set({ mode: 'filings', arrows: false });
+  g.say(T('We dip this bar magnet in iron filings. Where does most of the iron cling? Tap it.', P('هنغمس القضيب المغناطيسي ده في برادة الحديد. البرادة هتتعلق أكتر فين؟ اضغط على المكان.', 'هنغمس القضيب المغناطيسي ده في برادة الحديد. البرادة هتتعلق أكتر فين؟ اضغطي على المكان.')), 'think');
+  await g.spot(filingSpots(), 'ends', {
+    hint: T('The pull of a magnet is not the same everywhere along it.', 'قوة جذب المغناطيس مش واحدة على طوله كله.'),
+    ok: T(`The pull is strongest at the two ends, the ${kw('poles')}, and weakest near the middle.`, `قوة الجذب أكبر ما يمكن عند الطرفين، وهما ${kw('قطبا المغناطيس')}، وتقل بالاقتراب من المنتصف.`), reveal: () => set({ arrows: true }) });
+
+  const ATT = T('Attract', 'تجاذب'), REP = T('Repel', 'تنافر');
+  set({ mode: 'pair', poles: ['N', 'S'], gap: 0 });
+  g.say(T('A north pole N faces a south pole S. Attract or repel?', 'قطب شمالي N قدام قطب جنوبي S. تجاذب ولا تنافر؟'), 'think');
+  await pickT({ buttons: [{ label: ATT, value: 'a', c: 0 }, { label: REP, value: 'r', c: 2 }], correct: 'a',
+    hint: T('The two poles are different.', 'القطبين مختلفين.'), ok: T(`Unlike poles ${kw('attract')}.`, `الأقطاب المختلفة ${kw('تتجاذب')}.`),
+    reveal: () => g.tween(600, k => { sc.gap = -k * .9; }) });
+  set({ mode: 'pair', poles: ['S', 'S'], gap: 0 });
+  g.say(T('Now a south pole S faces another south pole S. Attract or repel?', 'دلوقتي قطب جنوبي S قدام قطب جنوبي S. تجاذب ولا تنافر؟'), 'think');
+  await pickT({ buttons: [{ label: ATT, value: 'a', c: 0 }, { label: REP, value: 'r', c: 2 }], correct: 'r',
+    hint: T('The two poles are the same.', 'القطبين متشابهين.'), ok: T(`Like poles ${kw('repel')}.`, `الأقطاب المتشابهة ${kw('تتنافر')}.`),
+    reveal: () => g.tween(600, k => { sc.gap = k; }) });
+
+  set({ mode: 'cut', cut: 0 });
+  g.say(T('We cut this magnet into two parts. What do we get?', 'هنقسم المغناطيس ده نصين. هنحصل على إيه؟'), 'think');
+  await g.choice({ options: [T('Two new magnets, each with N and S', 'مغناطيسين جداد، كل واحد له قطب N وقطب S'), T('A north pole alone and a south pole alone', 'قطب شمالي لوحده وقطب جنوبي لوحده'), T('Two pieces that are not magnets', 'قطعتين مش مغناطيس')],
+    correct: T('Two new magnets, each with N and S', 'مغناطيسين جداد، كل واحد له قطب N وقطب S'),
+    hint: T('Look at Figure 10 on page 43 of your book.', 'افتكر شكل (١٠) في صفحة ٤٣ من الكتاب.'),
+    ok: T(`Each part is a new magnet with two poles: we can ${kw('never')} get a single magnetic pole.`, `كل جزء يكوّن مغناطيسًا جديدًا له قطبان، أي أنه ${kw('لا يمكن')} الحصول على قطب مغناطيسي منفرد.`),
+    reveal: () => set({ cut: 1 }) });
+
+  set({ mode: 'lines', arrows: false });
+  g.say(T('These are the magnetic field lines of a bar magnet. Tap the pole where they start.', P('دي خطوط المجال المغناطيسي لقضيب مغناطيسي. اضغط على القطب اللي بتبدأ منه.', 'دي خطوط المجال المغناطيسي لقضيب مغناطيسي. اضغطي على القطب اللي بتبدأ منه.')), 'think');
+  await g.spot(poleSpots(), 'N', {
+    hint: T('They go from one pole to the other, in the order of the letters N then S.', 'بتمشي من قطب للتاني، بترتيب الحرفين N ثم S.'),
+    ok: T(`Magnetic field lines ${kw('start at the north pole N')} and end at the south pole S. They crowd at the poles and never cross.`, `خطوط المجال المغناطيسي ${kw('تبدأ من القطب الشمالي N')} وتنتهي عند القطب الجنوبي S، وتتزاحم عند القطبين ولا تتقاطع.`),
+    reveal: () => set({ arrows: true }) });
+
+  set({ mode: 'photo', img: 'p1f_compass' });
+  g.say(T('A compass needle is a small magnet. Why is it put inside a box of copper or plastic?', 'إبرة البوصلة مغناطيس صغير. ليه بتتحط جوه علبة من النحاس أو البلاستيك؟'), 'think');
+  await g.choice({ options: [T('They are non-magnetic, so they do not affect the needle', 'لأنهما مواد غير مغناطيسية فلا تؤثران على الإبرة'), T('They attract the needle to the north', 'لأنهما يجذبان الإبرة للشمال'), T('They are heavier than iron', 'لأنهما أثقل من الحديد')],
+    correct: T('They are non-magnetic, so they do not affect the needle', 'لأنهما مواد غير مغناطيسية فلا تؤثران على الإبرة'),
+    hint: T('Remember the warm-up: was copper attracted to the magnet?', 'افتكر التسخين: النحاس انجذب للمغناطيس؟'),
+    ok: T(`Copper and plastic are ${kw('non-magnetic')}, so the needle turns freely and points north.`, `النحاس والبلاستيك ${kw('مواد غير مغناطيسية')}، فالإبرة تتحرك بحرية وتشير إلى الشمال.`) });
+}
+
+async function mission4() {
+  await g.banner(T('Mission 4', 'المهمة ٤'), T('Gravity, mass and weight', 'الجاذبية والكتلة والوزن'));
+  set({ mode: 'photo', img: 'p1f_sandboard' });
+  g.say(T('Sandboarding on the dunes of Wadi El Rayan in Fayoum. Which force pulls the sandboarder down the dune?', 'التزلج على الرمال في وادي الريان بالفيوم. أنهي قوة بتشد المتزلج لتحت من فوق الكثبان؟'), 'think');
+  await g.choice({ options: [T('The Earth’s gravity', 'الجاذبية الأرضية'), T('Magnetic force', 'القوة المغناطيسية'), T('Electrostatic force', 'القوة الكهروستاتيكية')], correct: T('The Earth’s gravity', 'الجاذبية الأرضية'),
+    hint: T('It pulls every body down towards the centre of the Earth.', 'بتشد كل الأجسام لتحت ناحية مركز الأرض.'),
+    ok: T(`${kw('Gravity')} pulls all bodies down towards the centre of the Earth, without touching them: a field force.`, `${kw('الجاذبية الأرضية')} تسحب كل الأجسام لأسفل باتجاه مركز الأرض من غير تلامس: قوة مجال.`) });
+
+  set({ mode: 'scale', place: 'earth', reading: null });
+  g.say(T(`A spring balance holds a mass of 6 kg on the Earth (g = 10 N/kg). What does it read?`, `ميزان زنبركي شايل كتلة ${ltr('6 kg')} على الأرض ${ltr('(g = 10 N/kg)')}. هيقرا كام؟`), 'think');
+  await g.choice({ options: [ltr('60 N'), ltr('6 N'), ltr('16 N')], correct: ltr('60 N'),
+    hint: T('Weight = mass × gravitational field intensity.', 'الوزن = الكتلة × شدة مجال الجاذبية.'),
+    ok: T(`w = m × g = 6 × 10 = ${kw('60 N')}.`, `${ltr('w = m × g = 6 × 10')} = ${kw(ltr('60 N'))}.`), reveal: () => set({ reading: 60 }) });
+  set({ mode: 'scale', place: 'moon', reading: null });
+  g.say(T('The same 6 kg on the Moon, where gravity is 1/6 of the Earth’s. What does the balance read?', `نفس الـ ${ltr('6 kg')} على القمر، وشدة جاذبيته ${ltr('1/6')} جاذبية الأرض. الميزان هيقرا كام؟`), 'think');
+  await g.choice({ options: [ltr('10 N'), ltr('60 N'), ltr('360 N')], correct: ltr('10 N'),
+    hint: T('Divide the weight on the Earth by 6.', 'اقسم الوزن على الأرض على 6.'),
+    ok: T(`60 ÷ 6 = ${kw('10 N')}. The weight changes from one place to another.`, `${ltr('60 ÷ 6')} = ${kw(ltr('10 N'))}. الوزن يتغير من مكان لمكان.`), reveal: () => set({ reading: 10 }) });
+  set({ mode: 'scale', place: 'space', reading: 0, massQ: true });   // the mass is hidden while it is asked
+  g.say(T('In outer space the balance reads 0 N. What is the mass of the body there?', `في الفضاء الخارجي الميزان قرا ${ltr('0 N')}. كتلة الجسم هناك كام؟`), 'think');
+  await g.choice({ options: [ltr('6 kg'), ltr('0 kg'), ltr('1 kg')], correct: ltr('6 kg'),
+    hint: T('Mass is the amount of matter in the body. Did any matter leave it?', 'الكتلة هي مقدار ما في الجسم من مادة. هل خرج منه حاجة؟'),
+    ok: T(`The ${kw('mass')} stays 6 kg everywhere; only the ${kw('weight')} changes with the gravitational field.`, `${kw('الكتلة')} تفضل ${ltr('6 kg')} في كل مكان، والذي يتغير هو ${kw('الوزن')} مع شدة مجال الجاذبية.`), reveal: () => set({ massQ: false }) });
+
+  set({ mode: 'pull', pull: false });
+  g.say(T('Two bodies of 5 kg and 20 kg attract each other. Which one pulls the other harder?', 'جسمان كتلتهما 5 و20 كيلوجرام بيتجاذبوا. مين فيهم بيشد التاني أقوى؟'), 'think');
+  await g.choice({ options: [T('Both pull with the same force', 'الاتنين بنفس القوة'), T('The 20 kg body', 'الجسم الـ 20 كيلوجرام'), T('The 5 kg body', 'الجسم الـ 5 كيلوجرام')], correct: T('Both pull with the same force', 'الاتنين بنفس القوة'),
+    hint: T('Gravity is a mutual force between the two bodies.', 'الجاذبية قوة متبادلة بين الجسمين.'),
+    ok: T(`Gravity acts with the ${kw('same size')} on each body, in opposite directions. It grows with the masses and gets smaller with the distance.`, `قوة الجاذبية تؤثر ${kw('بنفس المقدار')} على كل جسم في اتجاهين متضادين، وتزداد بزيادة الكتلتين وتقل بزيادة المسافة.`),
+    reveal: () => set({ pull: true }) });
+
+  set({ mode: 'photo', img: 'p1f_tides' });
+  g.say(T('High water and low water at the same coast. This is the tide. It comes from the attraction between which two bodies?', 'المية عالية والمية واطية على نفس الشاطئ: ده المد والجزر. بيحصل بسبب التجاذب بين أنهي جسمين؟'), 'think');
+  await g.choice({ options: [T('The Moon and the Earth', 'القمر والأرض'), T('Two magnets', 'مغناطيسين'), T('The Sun and Mars', 'الشمس والمريخ')], correct: T('The Moon and the Earth', 'القمر والأرض'),
+    hint: T('The body that turns around the Earth.', 'الجسم اللي بيدور حوالين الأرض.'),
+    ok: T(`The ${kw('tide')} comes from the gravity between the Moon and the Earth. It happens twice a day, once every 12 hours.`, `${kw('المد والجزر')} نتيجة قوة التجاذب بين القمر والأرض، ويحدث مرتين كل يوم: مرة كل 12 ساعة.`) });
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: contact force or field force? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p1f_magnet_clips' });
+  const CON = T('Contact force', 'قوة تلامس'), FLD = T('Field force', 'قوة مجال');
+  const items = [
+    { t: T('Two cars bump into each other', 'تصادم سيارتين'), ans: 'c', why: T('Collision forces act when bodies touch.', 'قوى التصادم تؤثر عند التلامس.'), box: '0 0 100 100', pic: pic('p1f_cars') },
+    { t: T('Stretching a spring', 'شد زنبرك'), ans: 'c', why: T('Elastic forces act when bodies touch.', 'قوى المرونة تؤثر عند التلامس.'), box: '0 0 100 100', pic: pic('p1f_spring') },
+    { t: T('An eraser rubbing on paper', 'ممحاة بتحتك بالورقة'), ans: 'c', why: T('Friction acts when bodies touch.', 'قوى الاحتكاك تؤثر عند التلامس.'), box: '0 0 100 100', pic: pic('p1f_eraser') },
+    { t: T('An apple falls from the tree', 'تفاحة بتقع من الشجرة'), ans: 'f', why: T('Gravity acts from a distance.', 'الجاذبية تؤثر عن بُعد.'), box: '0 0 100 100', pic: pic('p1f_apple_tree') },
+    { t: T('A magnet pulls an iron nail', 'مغناطيس بيشد مسمار حديد'), ans: 'f', why: T('Magnetic force acts from a distance.', 'القوة المغناطيسية تؤثر عن بُعد.'), box: '0 0 100 100', pic: pic('p1f_magnet_nail') },
+    { t: T('A rubbed comb pulls pieces of paper', 'مشط مدلوك بيشد قصاصات ورق'), ans: 'f', why: T('Electrostatic force acts from a distance.', 'القوة الكهروستاتيكية تؤثر عن بُعد.'), box: '0 0 100 100', pic: pic('p1f_comb') },
+    { t: T('A satellite moves around the Earth', 'قمر صناعي بيدور حوالين الأرض'), ans: 'f', why: T('Its orbital motion depends on the Earth’s gravity.', 'حركته المدارية تعتمد على الجاذبية الأرضية.'), box: '0 0 100 100', pic: pic('p1f_satellite') }
+  ];
+  await g.speedRound({ items, rounds: 7, buttons: [{ label: CON, value: 'c', c: 0 }, { label: FLD, value: 'f', c: 2 }],
+    ask: T('Contact force or field force?', 'قوة تلامس ولا قوة مجال؟'),
+    intro: T('Speed Round! Contact forces act when bodies touch; field forces act from a distance.', 'جولة السرعة! قوى التلامس بتأثر لما الأجسام تلمس بعض، وقوى المجال بتأثر عن بُعد.'),
+    think: T('Contact or field?', 'تلامس ولا مجال؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Field Lab. We will test magnets, charge rods by rubbing, and weigh a body on the Earth, the Moon and in space.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في معمل المجالات. هنجرّب المغناطيسات، ونشحن السيقان بالدلك، ونوزن جسم على الأرض والقمر وفي الفضاء.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في معمل المجالات. هنجرّب المغناطيسات، ونشحن السيقان بالدلك، ونوزن جسم على الأرض والقمر وفي الفضاء.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('Electric, magnetic and gravitational forces all act from a distance: they are field forces. Collision, elastic and friction forces need contact.',
+      'القوى الكهربية والمغناطيسية والجاذبية كلها تؤثر عن بُعد: قوى مجال. أما قوى التصادم والمرونة والاحتكاك فتحتاج إلى تلامس.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
