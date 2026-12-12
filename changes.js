@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'صفحات دروس علوم أولى إعدادي للوحدات ٢-٤',
+    items: [
+      { text: '٩ صفحات دروس و٣ صفحات اختبار للوحدات مجالات القوى، الكائنات الحية، نظام الأرض والشمس والقمر' },
+      { text: 'روابطها أضيفت لصفحة علوم أولى إعدادي' }
+    ] },
   { date: '2026-12-12', title: 'تصحيح صورة المجموعة الشمسية',
     items: [
       { text: 'صورة جديدة مرسومة: الشمس في المركز ولكل كوكب من الثمانية مداره بالترتيب' },
