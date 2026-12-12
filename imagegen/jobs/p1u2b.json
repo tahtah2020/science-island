@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+ "images": [
+  {
+   "file": "p1f_cars_crash_r",
+   "prompt": "Two small cars, one red and one blue, gently bumping into each other front to front on an empty city street, small comic bump lines where the bumpers touch. No people, no toys, no animals. The cars are ordinary cars with no faces and no eyes.",
+   "seed": 1300,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1f_eraser",
+   "prompt": "Close-up of a hand rubbing a pink rubber eraser back and forth on a sheet of white paper on a desk, small motion lines, tiny eraser crumbs. Only the hand visible. The paper is blank with no writing.",
+   "seed": 1310,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1f_magnet_nail_r",
+   "prompt": "A flat rectangular bar magnet shaped like a long brick, one half red and the other half blue, lying on a table, and a grey iron nail sliding across the table toward its red end, small motion lines behind the nail. The magnet has sharp square corners, it is NOT a capsule or a pill.",
+   "seed": 1320,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
