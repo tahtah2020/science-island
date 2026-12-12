@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'علوم أولى إعدادي: الوحدة الثالثة «الكائنات الحية تركيبها وعملياتها» (عربي)',
+    items: [
+      { text: '١١٢ سؤالًا من الكتاب بالترتيب، وكل سؤال له تلميح' },
+      { text: 'لعبة «معمل الحياة»: الخلايا والبناء الضوئي والتنفس والميكروبات النافعة والضارة', links: [{ label: 'معمل الحياة', href: 'celllab.html', ch: 'p1u3' }] }
+    ] },
   { date: '2026-12-12', title: 'المراجعة النهائية + أسئلة جديدة للدراسات السادس',
     items: [
       { text: 'إخفاء امتحانات شهر نوفمبر في كل الصفوف' },
