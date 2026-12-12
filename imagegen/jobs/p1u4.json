@@ -1,0 +1,200 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+ "images": [
+  {
+   "file": "p1s_mercury",
+   "prompt": "A small grey rocky planet covered with many round craters of different sizes, with a thin crust, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1200,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_venus",
+   "prompt": "A pale creamy-yellow planet completely wrapped in thick swirling yellow-white clouds, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1207,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_earth",
+   "prompt": "Planet Earth seen from space: blue oceans, green and brown continents, white swirling clouds, a thin glowing blue atmosphere edge, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1214,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_mars",
+   "prompt": "A rusty red-orange rocky planet with darker red patches, a few large old volcano craters and a small white polar ice cap, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1221,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_jupiter",
+   "prompt": "A huge gas planet with horizontal bands of cream, orange and brown and one big oval red-brown storm spot, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1228,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_saturn",
+   "prompt": "A pale golden-beige gas planet with soft horizontal bands and wide flat thin rings around it, tilted slightly, in deep dark-navy outer space with a few small white stars, no other planets, no moons, . One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1235,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_uranus",
+   "prompt": "A smooth pale greenish-blue (cyan) gas planet with almost no markings, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1242,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_neptune",
+   "prompt": "A smooth deep bright blue gas planet with faint darker blue bands and one small dark storm spot, in deep dark-navy outer space with a few small white stars, no other planets, no moons, no rings unless stated. One single planet, centred, filling about two thirds of the picture. The planet is a plain round ball: NO face, NO eyes, NO mouth.",
+   "seed": 1249,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_solar",
+   "prompt": "The solar system: a big glowing yellow-orange sun on the left edge and eight small round planets of different sizes and colours each sitting on its own thin white oval orbit line around the sun, on a dark navy starry space background. The sun and planets are plain balls: NO faces, NO eyes, NO mouths.",
+   "seed": 1256,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_volcano",
+   "prompt": "A tall cone volcano erupting with bright orange lava flowing down its sides and a grey ash cloud, rocky ground, dusk sky. No people, no houses.",
+   "seed": 1263,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_sundial",
+   "prompt": "An old round stone sundial on a short stone pillar in a sunny garden with green grass, a triangular metal pointer standing on its round dial, casting a clear dark shadow line on the dial. The dial has only plain short tick marks, no numbers, no letters, no Roman numerals.",
+   "seed": 1270,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_stick",
+   "prompt": "One straight wooden stick standing upright fixed in flat yellow sand on a sunny day, casting one dark shadow on the sand, plain blue sky, a few palm trees far away. No people.",
+   "seed": 1277,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_sunrise",
+   "prompt": "The sun low on the horizon over flat green Egyptian farm fields with a few palm trees and a calm canal, warm orange sky. The sun is a plain glowing disc: NO face. No people, no buildings.",
+   "seed": 1284,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_tree4",
+   "prompt": "One single tree split into four vertical quarter sections side by side showing the same tree in the four seasons: pink spring blossoms, full green summer leaves, orange autumn leaves falling, bare winter branches with light snow. Plain light background.",
+   "seed": 1291,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_fullmoon",
+   "prompt": "A big round full moon, bright white-grey with darker grey patches, in a dark night sky with a few stars, above the black silhouettes of palm trees. The moon is a plain disc: NO face, NO eyes.",
+   "seed": 1298,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_crescent",
+   "prompt": "A thin new crescent moon low in a deep blue evening sky over the silhouette of a simple mosque minaret and palm trees, a few stars. The moon has NO face.",
+   "seed": 1305,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_redmoon",
+   "prompt": "A round moon glowing dull dark copper-red in a black night sky with stars, during a total lunar eclipse. The moon is a plain disc: NO face, NO eyes.",
+   "seed": 1312,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_flashlight",
+   "prompt": "Inside a dark room: a metal flashlight lying on a table on the left shining a cone of light on three small stacked wooden cubes in the middle, and a plain white wall on the right with the dark shadow of the cubes on it.",
+   "seed": 1319,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_lamp_ball",
+   "prompt": "A science experiment in a dark room: a glowing light bulb in a lamp holder on the left, a small red ball on a thin stand in the middle, and a white board on the right with a round dark grey shadow of the ball on it. Plain table, no people.",
+   "seed": 1326,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1s_ship",
+   "prompt": "An old wooden sailing ship with three masts and white sails anchored near a tropical island beach with palm trees at night, a round full moon in the sky. No people visible. The moon has NO face.",
+   "seed": 1333,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_telescope",
+   "prompt": "A white telescope on a tripod on a flat Cairo rooftop at night pointing at a starry sky. No people.",
+   "seed": 1340,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_watermelon",
+   "prompt": "Two big striped green watermelons and one cut slice with red flesh and black seeds, lying on green leaves in a sunny field.",
+   "seed": 1347,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_cucumber",
+   "prompt": "A few fresh green cucumbers hanging on a climbing cucumber plant with yellow flowers and green leaves.",
+   "seed": 1354,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_zucchini",
+   "prompt": "A few fresh green zucchini (courgettes) on a large-leaved zucchini plant with one yellow flower, in soil.",
+   "seed": 1361,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_orange",
+   "prompt": "A branch of an orange tree with several ripe round orange fruits and dark green leaves.",
+   "seed": 1368,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_wheat",
+   "prompt": "A field of tall green and golden wheat with full ears of grain under a clear sky.",
+   "seed": 1375,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p1s_c_lettuce",
+   "prompt": "A few big fresh green lettuce heads growing in rows in brown soil.",
+   "seed": 1382,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
