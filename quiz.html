@@ -17,6 +17,13 @@
 .bbB{position:absolute;left:0;top:0;width:56px;height:88px;padding:0;border:0;background:none;cursor:pointer;will-change:transform}
 .bbB svg{width:100%;height:100%;display:block}.bbB.gold svg{filter:drop-shadow(0 0 6px #f2b134)}
 .bbB.pop{pointer-events:none}.bbPlus{display:block;font-weight:900;font-size:22px;color:#e2603f;padding-top:20px}
+.fogPic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fogSun{background:radial-gradient(circle at 70% 30%,#ffe08a 0 12%,transparent 13%),linear-gradient(#8ecae6,#d6f0fa 60%,#a7d8a0 61%)}
+.fogCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}.fogCv.gone{opacity:0}
+.cornPot{position:absolute;left:50%;bottom:6px;width:min(300px,80%);transform:translateX(-50%)}
+.cornK{position:absolute;left:0;top:0;width:28px;height:30px;padding:0;border:0;background:none;cursor:pointer;will-change:transform;z-index:1}.cornK svg{width:100%;height:100%}.cornK.puff{width:54px;height:48px;transition:opacity .25s}
+.paint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fffdf6}
+.paintPic{width:100%;flex:1;min-height:0}.paintPic .pp{fill:#fff;stroke:#1f3d57;stroke-width:3;stroke-linejoin:round;cursor:pointer}.paintPic .pp.line{fill:none;stroke-width:6;stroke:#c8d3da}
+.paintCols{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 4px 8px}.pc{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c8d3da;cursor:pointer}.pc.on{box-shadow:0 0 0 3px #1f3d57;transform:scale(1.12)}
 .bbB:focus-visible{outline:3px solid #23799f;border-radius:50%}
 @media (max-height:520px) and (orientation:landscape){.bbSky{height:46vh}.bbPanel h2{font-size:18px}}
 .numbox:has(.was){flex-wrap:wrap;align-content:center;row-gap:2px}.numbox .was{display:block;flex-basis:100%;text-align:center;font-size:15px;font-weight:800;color:#b3401f;margin-bottom:2px}.numbox .was s{color:#e2603f}
@@ -436,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t122613"></script>
-<script src="chapters.js?v=20261212t122613"></script>
-<script src="common.js?v=20261212t122613"></script>
+<script src="firebase-config.js?v=20261212t123132"></script>
+<script src="chapters.js?v=20261212t123132"></script>
+<script src="common.js?v=20261212t123132"></script>
 <script>
 (() => {
 'use strict';
@@ -1210,6 +1217,150 @@ async function balloonBreak(round = 1) {
   });
 }
 
+/* More quest breaks (owner, 12 Dec 2026): the breaks take turns so a Quest does not repeat one. No points in any of them.
+   breakShell(): one panel for every break = title, help line, optional time bar, play area (.bbSky), «تخطّي» then «كمّل الأسئلة».
+   api.done(html) ends the break (time up, picture finished, skip); start(api) returns a stop() function. */
+function breakShell({ name, title, help, secs, start }) {
+  return new Promise(res => {
+    const o = mk('div', 'overlay bb', `<div class="panel bbPanel">
+      <h2>${title}</h2><p class="bbHelp">${help}</p>
+      ${secs ? '<div class="bbBar"><i></i></div>' : ''}
+      <div class="bbSky ${name}"></div>
+      <div class="row acts"><button class="btn bbSkip" type="button">${T('Skip ▸', 'تخطّي ◂')}</button><button class="btn primary bbGo" type="button" hidden>${T('Back to the questions ▸', 'كمّل الأسئلة ◂')}</button></div></div>`);
+    document.body.appendChild(o);
+    const sky = $('.bbSky', o), go = $('.bbGo', o), skip = $('.bbSkip', o), bar = $('.bbBar i', o);
+    let over = false, stop = () => {}, raf = 0;
+    const api = {
+      sky,
+      done(html) {
+        if (over) return; over = true; cancelAnimationFrame(raf); try { stop(); } catch (e) {}
+        skip.hidden = true; go.hidden = false;
+        if (html) { $('.bbHelp', o).innerHTML = html; sfx.win(); confetti(20); }
+        track('break_game', { chapter: CH.id || '', game: name });
+        go.focus();
+      },
+      get over() { return over; }
+    };
+    stop = start(api) || (() => {});
+    if (secs) { const t0 = performance.now(); const tick = now => { if (over) return; const el = (now - t0) / 1000; bar.style.width = Math.max(0, 100 - el / secs * 100) + '%'; if (el >= secs) api.done(api.endText ? api.endText() : ''); else raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); }
+    skip.onclick = () => { sfx.tick(); api.done(''); };
+    go.onclick = () => { sfx.tick(); o.remove(); res(); };
+  });
+}
+
+/* «امسح الضباب»: misty glass over the unit's island picture; wipe it with a finger. Ends when about 70% is clear (or after 25 s). */
+function fogBreak() {
+  const pic = (CH.map && CH.map.img) || CH.cover || '';
+  return breakShell({ name: 'fog', secs: 25,
+    title: T('Wipe the fog!', 'امسح الضباب!') + ' 🌫️',
+    help: T('Rub the misty glass with your finger. What is behind it?', G('امسح الزجاج بصباعك. إيه اللي وراه؟', 'امسحي الزجاج بصباعك. إيه اللي وراه؟')),
+    start(api) {
+      const sky = api.sky;
+      sky.innerHTML = `${pic ? `<img class="fogPic" src="${pic}" alt="">` : '<div class="fogPic fogSun"></div>'}<canvas class="fogCv" aria-label="${T('Misty glass', 'زجاج عليه ضباب')}"></canvas>`;
+      const cv = $('.fogCv', sky), cx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = sky.clientWidth, H = sky.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.scale(dpr, dpr);
+      const g = cx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#eef3f6'); g.addColorStop(1, '#d9e4ea');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      for (let k = 0; k < 90; k++) { cx.fillStyle = `rgba(255,255,255,${.35 + Math.random() * .4})`; cx.beginPath(); cx.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 3.5, 0, 7); cx.fill(); }   // droplets
+      cx.globalCompositeOperation = 'destination-out'; cx.lineCap = cx.lineJoin = 'round'; cx.lineWidth = Math.max(34, W / 9);
+      let last = null, down = false, lastCheck = 0, sounds = 0;
+      const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      const clear = () => {   // share of the glass already wiped (a coarse grid of alpha samples)
+        const d = cx.getImageData(0, 0, cv.width, cv.height).data, stepX = Math.floor(cv.width / 30), stepY = Math.floor(cv.height / 20); let n = 0, c = 0;
+        for (let y = stepY >> 1; y < cv.height; y += stepY) for (let x = stepX >> 1; x < cv.width; x += stepX) { n++; if (d[(y * cv.width + x) * 4 + 3] < 40) c++; }
+        return c / n;
+      };
+      const rub = e => {
+        if (!down || api.over) return; e.preventDefault();
+        const p = pt(e); cx.beginPath(); cx.moveTo(...(last || p)); cx.lineTo(...p); cx.stroke(); last = p;
+        if (++sounds % 12 === 0) sfx.tick();
+        const now = performance.now();
+        if (now - lastCheck > 250) { lastCheck = now; if (clear() > .7) { cv.classList.add('gone'); api.done(T('Wonderful! The picture is clear.', 'رائع! الصورة ظهرت.') + ' ✨'); } }
+      };
+      cv.onpointerdown = e => { down = true; last = null; cv.setPointerCapture(e.pointerId); rub(e); };
+      cv.onpointermove = rub;
+      cv.onpointerup = cv.onpointercancel = () => { down = false; last = null; };
+      api.endText = () => clear() > .3 ? T('Nice wiping!', 'مسح حلو!') : '';
+      return () => { cv.onpointerdown = cv.onpointermove = null; };
+    } });
+}
+
+/* «فرقع الفشار»: corn kernels jump into the pot; tap one and it pops into popcorn that flies up and lands on the pile. A kernel left alone pops by itself after 3 s. 15 s. */
+function popcornBreak() {
+  let popped = 0;
+  return breakShell({ name: 'corn', secs: 15,
+    title: T('Pop the popcorn!', 'فرقع الفشار!') + ' 🍿',
+    help: T('Tap the yellow corn before it pops by itself!', G('اضغط على حبة الدرة الصفرا قبل ما تفرقع لوحدها!', 'اضغطي على حبة الدرة الصفرا قبل ما تفرقع لوحدها!')),
+    start(api) {
+      const sky = api.sky;
+      sky.innerHTML = `<b class="bbScore" aria-live="polite">0</b><svg class="cornPot" viewBox="0 0 200 90" aria-hidden="true"><rect x="8" y="10" width="184" height="12" rx="6" fill="#9aa9b3"/><path d="M18 20h164l-12 62a10 10 0 0 1-10 8H40a10 10 0 0 1-10-8z" fill="#c7d3da" stroke="#5d7280" stroke-width="3"/><rect x="0" y="26" width="20" height="9" rx="4" fill="#5d7280"/><rect x="180" y="26" width="20" height="9" rx="4" fill="#5d7280"/></svg>`;
+      const sc = $('.bbScore', sky); let alive = [], raf = 0, lastSpawn = 0, prev = performance.now();
+      const W = () => sky.clientWidth, H = () => sky.clientHeight;
+      const KERNEL = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1c5 0 8 6 8 12s-4 10-8 10-8-4-8-10 3-12 8-12z" fill="#f6c443" stroke="#b9861a" stroke-width="1.5"/><ellipse cx="7" cy="9" rx="2" ry="4" fill="#fff" opacity=".5"/></svg>';
+      const PUFF = '<svg viewBox="0 0 40 36" aria-hidden="true"><g fill="#fffaf0" stroke="#d9c79f" stroke-width="1.5"><circle cx="12" cy="20" r="9"/><circle cx="28" cy="20" r="9"/><circle cx="20" cy="12" r="10"/><circle cx="20" cy="24" r="9"/></g><circle cx="20" cy="26" r="3" fill="#f6c443"/></svg>';
+      const spawn = () => {
+        const b = mk('button', 'cornK'); b.type = 'button'; b.innerHTML = KERNEL; b.setAttribute('aria-label', T('Corn', 'حبة درة'));
+        const it = { b, x: W() * .25 + Math.random() * W() * .5, y: H() - 70 - Math.random() * 20, born: performance.now(), kernel: true, vx: 0, vy: 0 };
+        b.onpointerdown = e => { e.preventDefault(); pop(it, true); }; b.onclick = () => pop(it, true);
+        sky.appendChild(b); alive.push(it);
+      };
+      const pop = (it, byHand) => {
+        if (api.over || !it.kernel) return; it.kernel = false;
+        if (byHand) { popped++; sc.textContent = popped; }
+        it.b.innerHTML = PUFF; it.b.classList.add('puff'); it.b.disabled = true; sfx.tick();
+        it.vx = (Math.random() - .5) * 160; it.vy = -(380 + Math.random() * 180);
+      };
+      const step = now => {
+        if (api.over) return;
+        const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+        if (now - lastSpawn > 480 && alive.filter(a => a.kernel).length < 6) { lastSpawn = now; spawn(); }
+        alive = alive.filter(it => {
+          if (it.kernel) { if (now - it.born > 3000) pop(it, false); it.y += Math.sin(now / 90 + it.x) * .4; }   // kernels shiver in the hot pot
+          else { it.vy += 900 * dt; it.x += it.vx * dt; it.y += it.vy * dt; if (it.y > H() - 40 && it.vy > 0) { it.b.style.opacity = .0; setTimeout(() => it.b.remove(), 250); return false; } }
+          it.b.style.transform = `translate(${it.x - (it.kernel ? 14 : 27)}px,${it.y - (it.kernel ? 15 : 24)}px)`; return true;
+        });
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+      api.endText = () => popped ? T(`You popped <b>${popped}</b>! Back to the questions.`, G(`فرقعت ${popped} حباية! يلّا نكمّل الأسئلة.`, `فرقعتي ${popped} حباية! يلّا نكمّل الأسئلة.`)) : '';
+      return () => cancelAnimationFrame(raf);
+    } });
+}
+
+/* «لوّن الصورة»: a simple drawing in code (fish, flower, house or lantern, in turn); pick a colour, tap a part. Ends when every part is coloured (or «تخطّي»). No timer. */
+const COLOR_PICS = [
+  { n: ['the fish', 'السمكة'], vb: '0 0 300 200', parts: [
+    'M70 100c30-55 120-60 160 0-40 60-130 55-160 0z', 'M70 100 20 60v80z', 'M130 62c15-25 45-25 55-8z', 'M130 138c15 25 45 25 55 8z',
+    'M120 72c10 18 10 38 0 56', 'M150 66c12 22 12 46 0 68'],
+    deco: '<circle cx="200" cy="92" r="8" fill="#fff" stroke="#1f3d57" stroke-width="3"/><circle cx="202" cy="92" r="3.5" fill="#1f3d57"/><circle cx="255" cy="60" r="6" fill="none" stroke="#8ecae6" stroke-width="2"/><circle cx="270" cy="40" r="4" fill="none" stroke="#8ecae6" stroke-width="2"/>', thin: [4, 5] },
+  { n: ['the flower', 'الزهرة'], vb: '0 0 300 220', parts: [
+    'M150 70c-12-30 12-50 0-55-12 5 12 25 0 55z', 'M150 70c25-20 50-5 48 12-10 8-30-8-48-12z', 'M150 70c25 20 15 45 0 48-12-4-5-30 0-48z', 'M150 70c-25 20-15 45 0 48 12-4 5-30 0-48z', 'M150 70c-25-20-50-5-48 12 10 8 30-8 48-12z',
+    'M150 70m-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0', 'M146 116h8v60h-8z', 'M150 150c20-25 45-20 50-12-15 15-35 15-50 12z', 'M150 160c-20-25-45-20-50-12 15 15 35 15 50 12z', 'M110 176h80l-10 38h-60z'] },
+  { n: ['the house', 'البيت'], vb: '0 0 300 220', parts: [
+    'M60 100h180v105H60z', 'M45 104 150 30l105 74z', 'M130 140h40v65h-40z', 'M80 120h35v30H80z', 'M185 120h35v30h-35z', 'M250 30m-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0', 'M0 205h300v15H0z'] },
+  { n: ['the lantern', 'الفانوس'], vb: '0 0 300 230', parts: [
+    'M125 40h50l10 25h-70z', 'M115 65h70l-8 100h-54z', 'M138 85h24v55h-24z', 'M120 165h60l-10 25h-40z', 'M150 40m-10-8a10 10 0 1 0 20 0a10 10 0 1 0-20 0'],
+    deco: '<path d="M150 12v12" stroke="#1f3d57" stroke-width="4" stroke-linecap="round"/>' }];
+let colorTurn = Math.floor(Math.random() * COLOR_PICS.length);
+function colorBreak() {
+  const P = COLOR_PICS[colorTurn++ % COLOR_PICS.length], COLS = ['#f28b82', '#fbbc04', '#a7d8a0', '#8ecae6', '#cdb4f5', '#ff9fc4', '#e2a26b', '#2e9e6b'];
+  return breakShell({ name: 'paint', secs: 0,
+    title: T('Colour the picture!', 'لوّن الصورة!') + ' 🎨',
+    help: T(`Pick a colour, then tap a part of ${P.n[0]}.`, G(`اختار لون، واضغط على أي جزء في ${P.n[1]}.`, `اختاري لون، واضغطي على أي جزء في ${P.n[1]}.`)),
+    start(api) {
+      const sky = api.sky; let cur = COLS[0];
+      sky.innerHTML = `<svg class="paintPic" viewBox="${P.vb}" role="img" aria-label="${T('Drawing to colour', 'رسمة للتلوين')}">${P.parts.map((d, k) => `<path class="pp${(P.thin || []).includes(k) ? ' line' : ''}" data-k="${k}" d="${d}"/>`).join('')}${P.deco || ''}</svg>
+        <div class="paintCols" role="group" aria-label="${T('Colours', 'الألوان')}">${COLS.map((c, k) => `<button type="button" class="pc${k ? '' : ' on'}" data-c="${c}" style="background:${c}" aria-label="${T('Colour', 'لون')} ${k + 1}"></button>`).join('')}</div>`;
+      sky.querySelectorAll('.pc').forEach(b => b.onclick = () => { cur = b.dataset.c; sky.querySelectorAll('.pc').forEach(x => x.classList.toggle('on', x === b)); sfx.tick(); });
+      const parts = [...sky.querySelectorAll('.pp')], done = new Set();
+      parts.forEach(p => { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button');
+        const fill = () => { if (api.over) return; if (p.classList.contains('line')) p.style.stroke = cur; else p.style.fill = cur; done.add(p.dataset.k); sfx.tick();
+          if (done.size === parts.length) setTimeout(() => api.done(T('Beautiful colours! 👏', G('ألوان تحفة! 👏', 'ألوان تحفة! 👏'))), 350); };
+        p.onclick = fill; p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fill(); } }; });
+      return () => {};
+    } });
+}
+
 async function mysteryBox() {
   return new Promise(res => {
     const prize = [20, 30, 30, 50][Math.floor(Math.random() * 4)];
@@ -1342,7 +1493,9 @@ function loadRun() {
   return { list, run: { i: r.i, results: r.results.map(x => x === 1 ? true : x === 0 ? false : undefined), missed: r.missed, firstRight: r.firstRight, score: r.score, bk: r.bk || 0, streak: r.streak, best: r.best } };
 }
 const clearRun = () => SI.updateChProf(p => { p.run = null; });
+const BREAKS = [balloonBreak, fogBreak, popcornBreak, colorBreak];   // the Quest breaks take turns (owner, 12 Dec 2026)
 async function playList(list, label, resume) {
+  const brk0 = Math.floor(Math.random() * BREAKS.length);
   const results = resume ? resume.results.slice() : [], missed = resume ? list.filter(q => resume.missed.includes(q.id)) : [];
   let firstRight = resume ? resume.firstRight : 0;
   for (let i = resume ? resume.i : 0; i < list.length; i++) {
@@ -1391,7 +1544,7 @@ async function playList(list, label, resume) {
     if (label === 'quest') saveRun(list, i + 1, results, missed, firstRight);   // leave now and the Quest continues from the next question
     await nextBtn(i === list.length - 1 ? T('Finish ▸', 'إنهاء ◂') : T('Next ▸', 'التالي ◂'));
     if (r.firstTry && streak > 0 && streak % 5 === 0) await mysteryBox();
-    if (label === 'quest' && (i + 1) % 5 === 0 && i < list.length - 1) await balloonBreak((i + 1) / 5);   // no more than 5 questions in a row (owner, 12 Dec 2026)
+    if (label === 'quest' && (i + 1) % 5 === 0 && i < list.length - 1) await BREAKS[(brk0 + (i + 1) / 5 - 1) % BREAKS.length]((i + 1) / 5);   // no more than 5 questions in a row (owner, 12 Dec 2026)
     if (label === 'rescue' && RESCUE.left() <= 0) break;
   }
   return { results, missed, firstRight };
@@ -2194,7 +2347,7 @@ else if (SI.requirePlayer() && ((/^#preview/.test(location.hash) && SI.isOwner()
     notice(T('Not ready yet', 'لسه مش جاهز'), T('The questions could not be loaded. Check your connection and try again.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.'), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', 'جرّب تاني')}</button>`);
   });
 }
-window.__quiz = { balloonBreak, addScore: n => addScore(n), get banked() { return banked; }, ask: q => ask(q), termOpts, DIAGRAMS, variantOf, mysteryBox, notice, buildPaper, buildSecPaper, answerText, examResults, results: (kind, res, total, extra, sc) => { if (sc != null) score = sc; return results(kind, res, total, extra); } };
+window.__quiz = { balloonBreak, fogBreak, popcornBreak, colorBreak, addScore: n => addScore(n), get banked() { return banked; }, ask: q => ask(q), termOpts, DIAGRAMS, variantOf, mysteryBox, notice, buildPaper, buildSecPaper, answerText, examResults, results: (kind, res, total, extra, sc) => { if (sc != null) score = sc; return results(kind, res, total, extra); } };
 })();
 </script>
 </body>

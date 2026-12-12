@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'استراحات جديدة في تحدي الوحدة',
+    items: [
+      { text: 'الاستراحة بعد كل ٥ أسئلة بقت بتتغير: البالونات، امسح الضباب، فرقع الفشار، لوّن الصورة (بدون نقاط)' }
+    ] },
   { date: '2026-12-12', title: 'استراحة البالونات بدون نقاط',
     items: [
       { text: 'لعبة البالونات في تحدي الوحدة بقت استراحة بس: العداد بيعد البالونات، ومفيش نقاط بتتضاف' }
