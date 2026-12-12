@@ -1,0 +1,172 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p2r_mgribbon_r2",
+   "prompt": "A single long thin flat strip of shiny silver-grey metal ribbon, loosely coiled in a spiral, lying on a white laboratory table. Next to it, lying separately on the table, a pair of steel laboratory tongs and an unlit small Bunsen burner. The metal ribbon is the biggest and most visible object in the picture, close up. NO flame, NO glow, NO light rays, NO sparks, NO smoke. No people, no hands.",
+   "seed": 4400,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p2g_redsea",
+   "prompt": "View from high above of a long narrow blue sea lying between two dry brown desert coastlines, the two sides look like they are slowly pulling apart. Natural shoreline, cartoon map style but with NO text, no borders, no lines drawn. No people, no hands.",
+   "seed": 4407,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_himalaya",
+   "prompt": "Very high jagged snowy mountain range with sharp white peaks, the tallest mountains in the world, blue sky, small clouds below the peaks. No people, no hands.",
+   "seed": 4414,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_fault",
+   "prompt": "Dry flat grassland seen from above with one long straight crack running across the whole land, and a road and a fence that are cut by the crack and shifted sideways, the two halves no longer line up. No people, no hands.",
+   "seed": 4421,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_japan",
+   "prompt": "A curved chain of green islands in a deep blue ocean, a few cone-shaped volcanic mountains on the islands, seen from high above. No people, no hands.",
+   "seed": 4428,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_andes",
+   "prompt": "A long chain of tall brown and snowy mountains running along a coast, deep blue ocean on the left side, seen from high above. No people, no hands.",
+   "seed": 4435,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_quake",
+   "prompt": "An empty city street after an earthquake: a long crack across the road, a few fallen bricks from a broken wall, a tilted street lamp. Plain flat-roofed beige apartment buildings, no domes, no fire. No people, no hands.",
+   "seed": 4442,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_island",
+   "prompt": "A young volcanic island rising out of a blue ocean, a cone-shaped volcano with a little grey smoke at the top, dark rocky shores, no other land around. No people, no hands.",
+   "seed": 4449,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_crater",
+   "prompt": "A huge round bowl-shaped crater in a flat sandy desert, with a raised rocky rim all around it, seen from above at an angle. Clear blue sky. NO rock in the sky, NO falling object, NO fire, NO meteor, NO smoke. No people, no hands.",
+   "seed": 4456,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_sulfur",
+   "prompt": "A close-up of a lump of bright yellow natural sulfur crystals on a grey rock, on a plain white table. No people, no hands.",
+   "seed": 4463,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_quartz",
+   "prompt": "Close-up of three natural quartz crystal clusters side by side on a white table: one completely clear and colourless, one pink, one purple. Each crystal is a six-sided pointed column. No people, no hands.",
+   "seed": 4470,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_galena",
+   "prompt": "Close-up of a natural mineral made of shiny metallic dark grey cubes stacked together, with a bright metallic shine, on a plain white table. No people, no hands.",
+   "seed": 4477,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_opal",
+   "prompt": "Close-up of a smooth polished milky white oval stone that shows small patches of rainbow colours inside it, on a plain white table. No crystals. No people, no hands.",
+   "seed": 4484,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_halite",
+   "prompt": "Close-up of natural white and transparent cube-shaped salt crystals on a plain dark blue table. No people, no hands.",
+   "seed": 4491,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_vent",
+   "prompt": "Deep dark ocean floor with a tall chimney of dark rock giving out a cloud of black smoke-like water. No fish faces, at most two plain shrimps without faces. NO lava, NO red glow, NO fire. No people, no hands.",
+   "seed": 4498,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_delta",
+   "prompt": "View from high above of a big river that splits into many small branches as it reaches the sea, making a green fan-shaped piece of farmland between the branches. No people, no hands.",
+   "seed": 4505,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_oasis",
+   "prompt": "A small oasis in a sandy desert: a few palm trees around a small blue pond of water, golden sand dunes all around. No people, no hands.",
+   "seed": 4512,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_roots",
+   "prompt": "Close-up of a big grey rock that is split by a crack, with the thick roots of a small tree growing down into the crack and widening it. No people, no hands.",
+   "seed": 4519,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_oil",
+   "prompt": "An oil pump jack machine standing in a sandy desert, with a pipe and a small metal tank beside it. Ordinary machine with no face. No people, no hands.",
+   "seed": 4526,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_solar",
+   "prompt": "A large field of blue solar panels in rows in a sunny desert, blue sky, the sun drawn as a plain yellow circle with NO face. No people, no hands.",
+   "seed": 4533,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_wind",
+   "prompt": "Exactly three tall white wind turbines with three blades each standing on a green hill, blue sky, spaced apart. No people, no hands.",
+   "seed": 4540,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_dam",
+   "prompt": "A very large concrete dam across a wide river, a big lake of water behind it on one side and the river on the other side, desert hills around. No people, no hands.",
+   "seed": 4547,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p2g_ore",
+   "prompt": "Close-up of a pile of reddish-brown iron ore rocks on the ground at a mine, a small yellow digger far in the background with no face. No people, no hands.",
+   "seed": 4554,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
