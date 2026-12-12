@@ -281,20 +281,21 @@ const WHY = {
   conv: T('Heat moves with the moving particles of a fluid: warm rises, cold sinks.', 'تنتقل الحرارة مع حركة جسيمات المائع: الدافئ يرتفع والبارد يهبط.'),
   rad: T('Electromagnetic waves (infrared rays), even through empty space.', 'موجات كهرومغناطيسية (أشعة تحت حمراء) تنتقل حتى في الفراغ.')
 };
+const spic = n => `<defs><clipPath id="sp_${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="science/assets/${n}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp_${n})"/>`;
 const SPEED = [
-  { t: T('A metal spoon in a cup of hot tea gets hot', 'ملعقة معدنية في كوب شاي ساخن تسخن'), ans: 'cond' },
-  { t: T('The wax pins fall off a copper rod heated at one end', 'سقوط الدبابيس المثبتة بالشمع على ساق نحاس يُسخن طرفها'), ans: 'cond' },
-  { t: T('An object lying on a hot heater', 'جسم موضوع على سخان ساخن يلامسه'), ans: 'cond' },
-  { t: T('The metal handle of a pot gets hot', 'تسخن يد الإناء المعدنية'), ans: 'cond' },
-  { t: T('A heater on the floor warms the whole room', 'المدفأة على أرضية الغرفة تدفئ الغرفة كلها'), ans: 'conv' },
-  { t: T('The sea breeze in the daytime', 'نسيم البحر أثناء النهار'), ans: 'conv' },
-  { t: T('An eagle soars without flapping its wings', 'نسر يحلّق دون أن يرفّ بجناحيه'), ans: 'conv' },
-  { t: T('Hot water rises and cold water sinks in a pot on a fire', 'الماء الساخن يرتفع والبارد يهبط في إناء على النار'), ans: 'conv' },
-  { t: T('The heat of the Sun reaches the Earth through space', 'وصول حرارة الشمس إلى الأرض عبر الفراغ'), ans: 'rad' },
-  { t: T('A snake senses the warmth of its prey at night', 'الثعبان يستشعر حرارة جسم فريسته ليلًا'), ans: 'rad' },
-  { t: T('A thermographic camera takes pictures in the dark', 'الترموجراف يصوّر الأجسام في الظلام'), ans: 'rad' },
-  { t: T('You feel warm sitting in the sunshine', 'الإحساس بالدفء عند الجلوس في الشمس'), ans: 'rad' }
-].map(s => Object.assign(s, { why: WHY[s.ans] }));
+  { t: T('A metal spoon in a cup of hot tea gets hot', 'ملعقة معدنية في كوب شاي ساخن تسخن'), ans: 'cond', pic: 'p2s_spoon_tea' },
+  { t: T('The wax pins fall off a copper rod heated at one end', 'سقوط الدبابيس المثبتة بالشمع على ساق نحاس يُسخن طرفها'), ans: 'cond', pic: 'p2s_wax_pins' },
+  { t: T('An object lying on a hot heater', 'جسم موضوع على سخان ساخن يلامسه'), ans: 'cond', pic: 'p2s_heater_object' },
+  { t: T('The metal handle of a pot gets hot', 'تسخن يد الإناء المعدنية'), ans: 'cond', pic: 'p2s_pot_handle' },
+  { t: T('A heater on the floor warms the whole room', 'المدفأة على أرضية الغرفة تدفئ الغرفة كلها'), ans: 'conv', pic: 'p2s_room_heater' },
+  { t: T('The sea breeze in the daytime', 'نسيم البحر أثناء النهار'), ans: 'conv', pic: 'p2s_sea_breeze' },
+  { t: T('An eagle soars without flapping its wings', 'نسر يحلّق دون أن يرفّ بجناحيه'), ans: 'conv', pic: 'p2s_eagle' },
+  { t: T('Hot water rises and cold water sinks in a pot on a fire', 'الماء الساخن يرتفع والبارد يهبط في إناء على النار'), ans: 'conv', pic: 'p2s_pot_convection' },
+  { t: T('The heat of the Sun reaches the Earth through space', 'وصول حرارة الشمس إلى الأرض عبر الفراغ'), ans: 'rad', pic: 'p2s_sun_earth' },
+  { t: T('A snake senses the warmth of its prey at night', 'الثعبان يستشعر حرارة جسم فريسته ليلًا'), ans: 'rad', pic: 'p2s_snake' },
+  { t: T('A thermographic camera takes pictures in the dark', 'الترموجراف يصوّر الأجسام في الظلام'), ans: 'rad', pic: 'p2s_thermal_cat' },
+  { t: T('You feel warm sitting in the sunshine', 'الإحساس بالدفء عند الجلوس في الشمس'), ans: 'rad', pic: 'p2s_sunshine' }
+].map(s => Object.assign(s, { why: WHY[s.ans], box: '0 0 100 100', pic: spic(s.pic) }));
 const WAY = ['cond', 'conv', 'rad'], WAY_NAME = { cond: T('Conduction', 'توصيل'), conv: T('Convection', 'حمل'), rad: T('Radiation', 'إشعاع') };
 async function stage3() {
   Object.assign(sc, { mode: 'pot', handle: 0 }); g.paint();
