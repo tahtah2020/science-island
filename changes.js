@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-12', title: 'مراجعة صور وأسئلة علوم أولى إعدادي',
+    items: [
+      { text: 'تصحيح رسم أطوار القمر في مرصد السماء ليطابق الكتاب' },
+      { text: 'صور جديدة: المجموعة الشمسية، المزولة، المستحية، التزلج على الرمال، القمر الصناعي' },
+      { text: 'تصحيح سؤال ترتيب المواد في السلسلة الكهروستاتيكية (الوحدة الثانية)' }
+    ] },
   { date: '2026-12-12', title: 'علوم أولى إعدادي لغات: الوحدات ٢ و٣ و٤',
     items: [
       { text: 'أسئلة الوحدة ٢ مجالات القوى بالإنجليزي (١٣١ صيغة) من كتاب اللغات' },

@@ -257,7 +257,7 @@ const SCENE = {
   uranus: ['A pale greenish blue planet', 'p1s_uranus'],
   mercury: ['A small grey planet full of craters', 'p1s_mercury'],
   earth: ['The globe in space', 'p1s_earth'],
-  sundial: ['An old stone clock in a sunny garden with the shadow of a metal pointer', 'p1s_sundial'],
+  sundial: ['A stone disc in a sunny garden with the shadow of an upright pointer', 'p1s_sundial'],
   stick: ['A wooden stick fixed in sand on a sunny day, with its shadow', 'p1s_stick'],
   tree: ['One tree drawn four times in different colours', 'p1s_tree4'],
   sunrise: ['The Sun close to the horizon over fields and palm trees', 'p1s_sunrise'],
