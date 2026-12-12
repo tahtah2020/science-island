@@ -436,9 +436,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t122304"></script>
-<script src="chapters.js?v=20261212t122304"></script>
-<script src="common.js?v=20261212t122304"></script>
+<script src="firebase-config.js?v=20261212t122613"></script>
+<script src="chapters.js?v=20261212t122613"></script>
+<script src="common.js?v=20261212t122613"></script>
 <script>
 (() => {
 'use strict';
@@ -1148,20 +1148,20 @@ const PRAISE = AR ? ['شغل عظيم!', 'ممتاز!', G('صح عليك!', 'ص�
 let streak = 0, best = 0;
 
 /* «فاصل البالونات» (owner, 12 Dec 2026): in a unit Quest no more than 5 questions in a row without a break. After every 5th question (not after
-   the last one) a 15-second mini-game: balloons float up, tap to pop them (+2 each, a gold one +5, at most 40 points). Moved by JS (requestAnimationFrame)
+   the last one) a 15-second mini-game: balloons float up, tap to pop them. No points (owner, 12 Dec 2026): it is only a rest; the counter shows balloons popped, a gold one counts 1 too. Moved by JS (requestAnimationFrame)
    so it also works where the page turns CSS animation off. «تخطّي» ends it at once. Test hook: window.__quiz.balloonBreak(). */
 async function balloonBreak(round = 1) {
   return new Promise(res => {
     const SECS = 15, COLS = ['#f28b82', '#fbbc04', '#a7d8a0', '#8ecae6', '#cdb4f5', '#ff9fc4'];
     const o = mk('div', 'overlay bb', `<div class="panel bbPanel">
       <h2>${T('Balloon break!', 'استراحة البالونات!')} 🎈</h2>
-      <p class="bbHelp">${T('Pop as many balloons as you can. A gold one is worth more!', G('فرقع أكتر عدد بالونات تقدر عليه. الدهبي بنقط أكتر!', 'فرقعي أكتر عدد بالونات تقدري عليه. الدهبي بنقط أكتر!'))}</p>
+      <p class="bbHelp">${T('A little rest! Pop as many balloons as you can.', G('استراحة صغيرة! فرقع أكتر عدد بالونات تقدر عليه.', 'استراحة صغيرة! فرقعي أكتر عدد بالونات تقدري عليه.'))}</p>
       <div class="bbBar"><i></i></div>
       <div class="bbSky" role="group" aria-label="${T('Balloons', 'بالونات')}"><b class="bbScore" aria-live="polite">0</b></div>
       <div class="row acts"><button class="btn bbSkip" type="button">${T('Skip ▸', 'تخطّي ◂')}</button><button class="btn primary bbGo" type="button" hidden>${T('Back to the questions ▸', 'كمّل الأسئلة ◂')}</button></div></div>`);
     document.body.appendChild(o);
     const sky = $('.bbSky', o), bar = $('.bbBar i', o), sc = $('.bbScore', o), go = $('.bbGo', o), skip = $('.bbSkip', o);
-    let pts = 0, popped = 0, alive = [], over = false, t0 = performance.now(), lastSpawn = -1e9, raf = 0;
+    let popped = 0, alive = [], over = false, t0 = performance.now(), lastSpawn = -1e9, raf = 0;
     const balloon = gold => {
       const b = mk('button', 'bbB' + (gold ? ' gold' : ''));
       b.type = 'button'; b.setAttribute('aria-label', gold ? T('Gold balloon', 'بالونة دهبي') : T('Balloon', 'بالونة'));
@@ -1175,8 +1175,8 @@ async function balloonBreak(round = 1) {
     };
     const pop = it => {
       if (over || it.dead) return; it.dead = true; popped++;
-      const add = it.gold ? 5 : 2; pts = Math.min(40, pts + add); sc.textContent = pts;
-      it.b.classList.add('pop'); it.b.innerHTML = `<span class="bbPlus" dir="ltr">+${add}</span>`; sfx.tick(); if (it.gold) sfx.ok();
+      sc.textContent = popped;
+      it.b.classList.add('pop'); it.b.innerHTML = '<span class="bbPlus">💥</span>'; sfx.tick(); if (it.gold) sfx.ok();
       setTimeout(() => it.b.remove(), 380);
     };
     const bbN = n => n === 1 ? 'بالونة واحدة' : n === 2 ? 'بالونتين' : n <= 10 ? `<b>${n}</b> بالونات` : `<b>${n}</b> بالونة`;
@@ -1184,9 +1184,9 @@ async function balloonBreak(round = 1) {
       if (over) return; over = true; cancelAnimationFrame(raf);
       alive.forEach(it => { if (!it.dead) it.b.remove(); });
       skip.hidden = true; go.hidden = false;
-      if (pts) { addScore(pts); sfx.win(); confetti(24); }
-      $('.bbHelp', o).innerHTML = popped ? T(`You popped <b>${popped}</b> balloons: <b>+${pts}</b> points!`, G(`فرقعت ${bbN(popped)}: <b dir="ltr">+${pts}</b> نقطة!`, `فرقعتي ${bbN(popped)}: <b dir="ltr">+${pts}</b> نقطة!`)) : T('Ready for the next questions?', G('جاهز للأسئلة الجاية؟', 'جاهزة للأسئلة الجاية؟'));
-      track('break_game', { chapter: CH.id || '', stage: round, score: pts });
+      if (popped) { sfx.win(); confetti(24); }
+      $('.bbHelp', o).innerHTML = popped ? T(`You popped <b>${popped}</b> balloons! Back to the questions.`, G(`فرقعت ${bbN(popped)}! يلّا نكمّل الأسئلة.`, `فرقعتي ${bbN(popped)}! يلّا نكمّل الأسئلة.`)) : T('Ready for the next questions?', G('جاهز للأسئلة الجاية؟', 'جاهزة للأسئلة الجاية؟'));
+      track('break_game', { chapter: CH.id || '', stage: round, score: popped });
       go.focus();
     };
     const step = now => {
@@ -1206,7 +1206,7 @@ async function balloonBreak(round = 1) {
     };
     raf = requestAnimationFrame(step);
     skip.onclick = () => { sfx.tick(); end(); };
-    go.onclick = () => { sfx.tick(); o.remove(); res({ pts, popped }); };
+    go.onclick = () => { sfx.tick(); o.remove(); res({ popped }); };
   });
 }
 
