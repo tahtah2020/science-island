@@ -267,8 +267,12 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p1u2.svg', quizBg: 'science/assets/bg_p1u2.svg',
     lessonsAr: ['القوى الكهربية', 'القوى المغناطيسية', 'قوى الجاذبية'] },
 
-  { id: 'p1u3', grade: 'p1', n: 3, title: 'Living Organisms, Their Structure and Processes', titleAr: 'الكائنات الحية تركيبها وعملياتها', icon: '🦠', tint: '#e2f4dc', ready: false,
+  { id: 'p1u3', grade: 'p1', n: 3, title: 'Living Organisms, Their Structure and Processes', titleAr: 'الكائنات الحية تركيبها وعملياتها', icon: '🦠', tint: '#e2f4dc', ready: true, bookOrder: true,
     lessons: ['Cells and Life', 'General Characteristics of Living Organisms', 'Microbes'],
+    questionsAr: 'science/questions_p1u3_ar.js', art: 'science/p1_art.js', questMax: 24,
+    game: { href: 'celllab.html', name: 'Life Lab', nameAr: 'معمل الحياة', icon: '🔬', hint: 'Sort cells, follow photosynthesis and meet useful and harmful microbes!', hintAr: 'ميّز الخلايا، وتابع البناء الضوئي، واتعرف على الميكروبات النافعة والضارة!' },
+    map: { img: 'science/assets/map_p1u3.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p1u3.svg', quizBg: 'science/assets/bg_p1u3.svg',
     lessonsAr: ['الخلايا والحياة', 'الصفات العامة للكائنات الحية', 'الميكروبات'] },
 
   { id: 'p1u4', grade: 'p1', n: 4, title: 'The (Earth - Sun - Moon) System', titleAr: 'نظام (الأرض - الشمس - القمر)', icon: '🌍', tint: '#e3ecfb', ready: false,

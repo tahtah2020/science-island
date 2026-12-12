@@ -123,3 +123,34 @@ ${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
   b += at(520, 300, 1, bar(1.4, -15)) + at(1050, 780, 1, bar(1.2, 10)) + charge(980, 300, true) + charge(420, 760, false) + charge(1460, 780, false) + '</svg>';
   save('bg_p1u2.svg', b);
 })();
+
+/* ---------- Unit 3 · Living Organisms: a garden with a giant cell, a microscope, a sunflower, bean plants and a yogurt stand ---------- */
+(function () {
+  seed = 41;
+  const cell = k => `<g transform="scale(${k})"><rect x="-80" y="-70" width="160" height="140" rx="22" fill="#cfeec0" stroke="#4f9a3a" stroke-width="7"/><rect x="-30" y="-10" width="80" height="56" rx="24" fill="#cfe9f7" stroke="#6aa9cc" stroke-width="3"/>
+    <circle cx="-38" cy="-30" r="20" fill="#9a7fd6" stroke="#5e45a3" stroke-width="3"/><ellipse cx="40" cy="-42" rx="16" ry="9" fill="#3fa34d"/><ellipse cx="-52" cy="34" rx="16" ry="9" fill="#3fa34d"/></g>`;
+  const scope = k => `<g transform="scale(${k})"><rect x="-50" y="80" width="100" height="18" rx="6" fill="#5b6472"/><path d="M20 80V-10" stroke="#5b6472" stroke-width="14"/><rect x="-30" y="30" width="70" height="10" rx="4" fill="#5b6472"/>
+    <g transform="rotate(-25)"><rect x="-26" y="-90" width="30" height="80" rx="8" fill="#e9eef5" stroke="#5b6472" stroke-width="5"/><rect x="-22" y="-104" width="22" height="18" rx="4" fill="#5b6472"/></g></g>`;
+  const sunflower = k => `<g transform="scale(${k})"><path d="M0 0V120" stroke="#3d8b3d" stroke-width="9"/><ellipse cx="-24" cy="70" rx="26" ry="11" fill="#5cb85c" transform="rotate(-30 -24 70)"/>
+    ${[...Array(12)].map((_, i) => `<ellipse cx="0" cy="-34" rx="11" ry="24" fill="#f7c948" transform="rotate(${i * 30})"/>`).join('')}<circle r="22" fill="#8a5a2b"/></g>`;
+  const cup = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-22 -26h44l-6 52h-32z" fill="#ffffff" stroke="#9aa7b5" stroke-width="4"/><ellipse cx="0" cy="-26" rx="22" ry="6" fill="#f6f2e8" stroke="#9aa7b5" stroke-width="3"/></g>`;
+  const microbe = (x, y, c, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="${c}" stroke="#fff" stroke-width="4"/></g>`;
+  let inside = `<ellipse cx="300" cy="1010" rx="260" ry="150" fill="#d6efc8" opacity=".65"/><ellipse cx="920" cy="1010" rx="250" ry="150" fill="#f6e6c8" opacity=".6"/><ellipse cx="930" cy="330" rx="280" ry="200" fill="#e0f1d4" opacity=".6"/><ellipse cx="290" cy="320" rx="230" ry="160" fill="#cfe8d8" opacity=".6"/>`;
+  for (let i = 0; i < 50; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#6fb46a');
+  let s = island([[0, '#bfe3a6'], [.5, '#cfeab8'], [1, '#e2efcf']], ['#f3e6b8', '#ecebdc'], inside);
+  s += at(180, 900, 1, cell(1.05)) + at(1010, 860, 1, scope(1.15)) + at(250, 600, 1, sunflower(1.1)) + at(930, 300, 1, cell(.8));
+  s += bench(560, 470, 200) + cup(520, 450) + cup(600, 450);
+  s += microbe(600, 900, '#9a7fd6', 20) + microbe(700, 1160, '#f08a5d', -30) + microbe(400, 420, '#5cb85c', 60) + microbe(1080, 1090, '#4fa3e0', 10) + microbe(1060, 590, '#f48fb1', -50);
+  s += tree(330, 850, .85) + tree(420, 1195, .8, ['#96d47c', '#5fae58']) + tree(800, 1190, .8) + tree(250, 330, .7) + tree(1060, 440, .8, ['#96d47c', '#5fae58']);
+  s += sunAt(1090, 140, 2.2) + cloud(140, 110, .8, .85) + cloud(930, 70, .7, .85) + '</svg>';
+  save('map_p1u3.svg', s);
+
+  let b = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0d0"/><stop offset=".55" stop-color="#eef8e8"/><stop offset=".56" stop-color="#dcebcf"/><stop offset="1" stop-color="#cbe0bb"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#g)"/>
+${cloud(260, 170, 1.5, .9)}${cloud(820, 110, 1.1, .8)}${cloud(1300, 200, 1, .7)}
+<path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802V1000H0Z" fill="#b5d89a"/><path d="M0 820C300 790 620 840 900 812C1180 784 1400 810 1600 802" fill="none" stroke="#6fb46a" stroke-width="6" opacity=".5"/>`;
+  b += at(230, 500, 1, cell(1.6)) + at(1300, 520, 1, scope(1.6)) + at(780, 640, 1, sunflower(1.6));
+  b += microbe(520, 300, '#9a7fd6', 20) + microbe(1050, 300, '#f08a5d', -30) + microbe(420, 760, '#4fa3e0', 50) + microbe(1460, 800, '#f48fb1', -10) + '</svg>';
+  save('bg_p1u3.svg', b);
+})();

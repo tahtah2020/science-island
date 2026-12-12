@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Lab · Living Organisms, Their Structure and Processes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261212t015918">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Life Lab.</noscript>
+<script src="firebase-config.js?v=20261212t015918"></script>
+<script src="chapters.js?v=20261212t015918"></script>
+<script src="common.js?v=20261212t015918"></script>
+<script src="science/p1_art.js?v=20261212t015918"></script>
+<script src="game_kit.js?v=20261212t015918"></script>
+<script>
+(() => {
+'use strict';
+/* Life Lab · the game of Prep 1, Unit 3 "Living Organisms, Their Structure and Processes" (Arabic book «اكتشف وتعلم», pages 56-78). Built on the game kit (game_kit.js).
+   Stage 1 (Warm Up): plant cell or animal cell? (page 59)
+   Stage 2 (Missions): 1) cells and life: organism, system, organ, tissue, cell; one cell or many; prokaryote or eukaryote; stem cells (pages 57-62)
+                       2) life processes: photosynthesis, breathing organs, circulation, plant movement (pages 65-70)
+                       3) microbes: root nodules, making yogurt, penicillin, dysentery and typhoid (pages 73-77)
+   Stage 3 (Speed Round): a useful or a harmful microbe? (pages 73-77)
+   Pictures: science/assets/p1c_*.webp, made with the site's picture generator (job p1u3 on branch images) and checked one by one;
+   the cells, the photosynthesis plant and the circulation cycle are drawn in code. Labels that would give an answer appear only after it. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);
+const A = window.P1ART, f1 = A.f1, at = A.at;
+const ltr = s => '⁦' + String(s).replace(/ /g, ' ') + '⁩';
+const L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const W = (x, y, s, o) => A.label(x, y, s, o);
+const VW = 420, VH = 280, BG = '#eef7ec';
+const IMG = n => `science/assets/${n}.webp`;
+let clipN = 0;
+function photo(name, x = 70, y = 8, w = 280, h = 264) {
+  const id = 'pc' + (++clipN);
+  return `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath></defs>
+    <image href="${IMG(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="#ffffff" stroke-width="5"/>`;
+}
+const arrow = (x1, y1, x2, y2, c = '#2e7d4f') => { const a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` + at(x2, y2, 1, `<path d="M8 0L-6 -6L-6 6z" fill="${c}"/>`, a); };
+
+const sc = { mode: 'cell', kind: 'plant', named: false, img: null, gas: 0, step: 0, veins: false };
+
+/* ---------- cells drawn in code ---------- */
+function plantCell(named) {
+  let s = `<rect x="110" y="40" width="200" height="200" rx="18" fill="#cfeec0" stroke="#4f9a3a" stroke-width="7"/>
+    <rect x="120" y="50" width="180" height="180" rx="12" fill="#e9f8df" stroke="#7cbf63" stroke-width="2.5"/>
+    <rect x="150" y="110" width="120" height="100" rx="40" fill="#cfe9f7" stroke="#6aa9cc" stroke-width="2.5"/>
+    <circle cx="170" cy="82" r="20" fill="#9a7fd6" stroke="#5e45a3" stroke-width="2.5"/><circle cx="174" cy="80" r="7" fill="#5e45a3"/>`;
+  [[250, 70, 20], [282, 120, 70], [138, 150, -60], [236, 222, 0], [140, 214, 30]].forEach(([x, y, r]) => { s += at(x, y, 1, `<ellipse rx="14" ry="8" fill="#3fa34d" stroke="#25763a" stroke-width="2"/><path d="M-8 0h16" stroke="#9fe0a2" stroke-width="2"/>`, r); });
+  if (named) s += W(210, 168, T('Vacuole', 'فجوة'), { fs: 13 }) + W(355, 58, T('Cell wall', 'جدار خلوي'), { fs: 13 }) + W(355, 130, T('Green plastid', 'بلاستيدة خضراء'), { fs: 12.5 }) + `<path d="M330 128L296 122" stroke="#1f3d57" stroke-width="1.6"/><path d="M325 62L314 62" stroke="#1f3d57" stroke-width="1.6"/>`;
+  return s;
+}
+function animalCell(named) {
+  let s = `<path d="M210 40C290 36 330 100 318 160C306 226 250 248 196 242C130 236 96 190 100 130C104 76 146 44 210 40Z" fill="#fbe3d0" stroke="#c9895a" stroke-width="3"/>
+    <circle cx="205" cy="140" r="34" fill="#9a7fd6" stroke="#5e45a3" stroke-width="2.5"/><circle cx="210" cy="136" r="11" fill="#5e45a3"/>`;
+  [[150, 100, 30], [270, 120, -20], [250, 205, 60], [150, 190, 0]].forEach(([x, y, r]) => { s += at(x, y, 1, `<ellipse rx="17" ry="9" fill="#f08a5d" stroke="#b9572f" stroke-width="2"/><path d="M-11 0q4 -6 7 0t7 0t7 0" fill="none" stroke="#fff" stroke-width="1.6"/>`, r); });
+  s += at(280, 172, 1, `<rect x="-9" y="-3" width="18" height="6" rx="2" fill="#7a6a5a"/><rect x="-3" y="-9" width="6" height="18" rx="2" fill="#7a6a5a"/>`);
+  if (named) s += W(355, 172, T('Centrosome', 'جسم مركزي'), { fs: 12.5 }) + `<path d="M322 170L292 172" stroke="#1f3d57" stroke-width="1.6"/>` + W(205, 196, T('Nucleus', 'نواة'), { fs: 13 });
+  return s;
+}
+function cellScene() { return `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + (sc.kind === 'plant' ? plantCell(sc.named) : animalCell(sc.named)); }
+
+/* ---------- the levels of a living organism ---------- */
+const LEVELS = [['Organism', 'كائن حي'], ['System', 'جهاز'], ['Organ', 'عضو'], ['Tissue', 'نسيج'], ['Cell', 'خلية']];
+function levelsScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="${BG}"/>`;
+  LEVELS.forEach((l, i) => {
+    const w = 260 - i * 34, x = 210 - w / 2, y = 24 + i * 48, shown = i < sc.step || i === 0;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="38" rx="12" fill="${shown ? '#cfeec0' : '#ffffff'}" stroke="#4f9a3a" stroke-width="2.5"${shown ? '' : ' stroke-dasharray="6 5"'}/>`;
+    s += shown ? W(210, y + 26, T(l[0], l[1]), { fs: 16 }) : L(210, y + 26, '?', { fs: 18, fill: '#4f9a3a' });
+  });
+  return s;
+}
+
+/* ---------- photosynthesis ---------- */
+function plantScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><rect y="214" width="${VW}" height="66" fill="#b98b5c"/>`;
+  s += `<circle cx="60" cy="50" r="30" fill="#f7c948"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<path d="M${f1(60 + Math.cos(a) * 38)} ${f1(50 + Math.sin(a) * 38)}L${f1(60 + Math.cos(a) * 50)} ${f1(50 + Math.sin(a) * 50)}" stroke="#f7c948" stroke-width="4" stroke-linecap="round"/>`; }).join('');
+  s += `<path d="M210 214V110" stroke="#3d8b3d" stroke-width="7"/><path d="M210 214l-26 40M210 214l22 44M210 222l-6 46" stroke="#8a5a2b" stroke-width="4" fill="none"/>`;
+  [[176, 150, -30], [244, 132, 30], [180, 112, -20], [238, 168, 25]].forEach(([x, y, r]) => { s += at(x, y, 1, '<ellipse rx="30" ry="13" fill="#5cb85c" stroke="#2e7d32" stroke-width="2.5"/>', r); });
+  s += `<circle cx="210" cy="96" r="14" fill="#f48fb1"/>`;
+  s += arrow(110, 120, 156, 132, '#5b6472') + (sc.gas > 0 ? W(80, 104, T('Carbon dioxide', 'ثاني أكسيد الكربون'), { fs: 13 }) : L(96, 112, '?', { fs: 20 }));
+  s += arrow(268, 104, 316, 84, '#1e88e5') + (sc.gas > 1 ? W(350, 72, T('Oxygen', 'أكسجين'), { fs: 14 }) : L(330, 74, '?', { fs: 20 }));
+  s += arrow(170, 262, 196, 230, '#1e88e5') + W(120, 268, T('Water + salts', 'ماء + أملاح'), { fs: 13, fill: '#ffffff' });
+  if (sc.gas > 2) s += W(300, 200, T('Glucose sugar', 'سكر جلوكوز'), { fs: 14 });
+  return s;
+}
+
+/* ---------- circulation ---------- */
+function circleScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#fdf1ef"/>`;
+  const nodes = [[210, 34, T('Heart', 'القلب'), '#ef5350'], [326, 96, T('Arteries', 'شرايين'), '#f48fb1'], [306, 210, T('Capillaries', 'شعيرات دموية'), '#f8bbd0'], [210, 250, T('Body cells', 'خلايا الجسم'), '#ffe0b2'], [114, 210, T('Capillaries', 'شعيرات دموية'), '#cfe8f7'], [94, 96, sc.veins ? T('Veins', 'أوردة') : '?', '#bbdefb']];
+  for (let i = 0; i < nodes.length; i++) { const [x1, y1] = nodes[i], [x2, y2] = nodes[(i + 1) % nodes.length]; const k = .62; s += arrow(f1(x1 + (x2 - x1) * .24), f1(y1 + (y2 - y1) * .24), f1(x1 + (x2 - x1) * k), f1(y1 + (y2 - y1) * k), '#c0392b'); }
+  nodes.forEach(([x, y, t, c]) => { s += `<ellipse cx="${x}" cy="${y}" rx="58" ry="22" fill="${c}" stroke="#ffffff" stroke-width="3"/>` + (t === '?' ? L(x, y + 7, '?', { fs: 20 }) : W(x, y + 6, t, { fs: 14 })); });
+  return s;
+}
+
+function render() {
+  clipN = 0;
+  return ({ cell: cellScene, levels: levelsScene, photo: () => `<rect width="${VW}" height="${VH}" fill="${BG}"/>` + photo(sc.img), plant: plantScene, circle: circleScene })[sc.mode]();
+}
+const set = o => { Object.assign(sc, o); g.paint(); };
+const g = G4Game({ ch: 'p1u3', logo: '🔬', title: ['Life Lab', 'معمل الحياة'], sub: ['Unit 3 · Living Organisms', 'الوحدة 3 · الكائنات الحية'],
+  bg: 'science/assets/bg_p1u3.svg', bgc: '#e2f4dc', label: ['Life Lab', 'معمل الحياة'], render });
+const kw = g.kw;
+const pickT = async o => { const r = await g.pick(o); g.setTray(null); return r; };
+/* one question with three answers: the right one first (the kit mixes them) */
+const ask = (q, right, wrong, hint, ok, reveal) => { g.say(q, 'think'); return g.choice({ options: [right, ...wrong], correct: right, hint, ok, reveal }); };
+
+/* ---------- Stage 1 · Warm Up: plant cell or animal cell? ---------- */
+async function stage1() {
+  set({ mode: 'cell', kind: 'plant', named: false });
+  g.say(T('Every living thing is made of cells. Look at each cell: is it a plant cell or an animal cell?', 'كل كائن حي مكوّن من خلايا. بص على كل خلية: نباتية ولا حيوانية؟'), 'point');
+  await g.next();
+  const PL = T('Plant cell', 'خلية نباتية'), AN = T('Animal cell', 'خلية حيوانية');
+  for (const kind of ['plant', 'animal', 'animal', 'plant']) {
+    set({ mode: 'cell', kind, named: false });
+    g.say(T('Plant cell or animal cell?', 'خلية نباتية ولا حيوانية؟'), 'think');
+    await pickT({ buttons: [{ label: PL, value: 'plant', c: 0 }, { label: AN, value: 'animal', c: 2 }], correct: kind,
+      hint: T('Look for a thick wall around the cell and green plastids.', 'دوّر على جدار سميك حوالين الخلية وبلاستيدات خضراء.'),
+      ok: kind === 'plant' ? T(`A ${kw('plant cell')}: it has a cell wall, green plastids and a big vacuole.`, `${kw('خلية نباتية')}: فيها جدار خلوي وبلاستيدات خضراء وفجوة كبيرة.`)
+        : T(`An ${kw('animal cell')}: no cell wall and no green plastids, but it has a centrosome.`, `${kw('خلية حيوانية')}: مفيهاش جدار خلوي ولا بلاستيدات خضراء، وفيها جسم مركزي.`),
+      reveal: () => set({ named: true }) });
+  }
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  await g.banner(T('Mission 1', 'المهمة ١'), T('Cells and life', 'الخلايا والحياة'));
+  set({ mode: 'levels', step: 1 });
+  await ask(T('A living organism is made of systems. What is a system made of?', 'الكائن الحي بيتكون من أجهزة. الجهاز بيتكون من إيه؟'),
+    T('Organs', 'أعضاء'), [T('Organisms', 'كائنات حية'), T('Atoms only', 'ذرات بس')],
+    T('The digestive system has the stomach, the intestines and more.', 'الجهاز الهضمي فيه المعدة والأمعاء وغيرهم.'),
+    T(`A system is made of ${kw('organs')}.`, `الجهاز يتكون من عدة ${kw('أعضاء')}.`), () => set({ step: 3 }));
+  await ask(T('An organ such as the stomach is made of tissues. What are tissues made of?', 'العضو زي المعدة بيتكون من أنسجة. الأنسجة بتتكون من إيه؟'),
+    T('Cells', 'خلايا'), [T('Systems', 'أجهزة'), T('Organs', 'أعضاء')],
+    T('The smallest unit of building in a living thing.', 'أصغر وحدة بناء في الكائن الحي.'),
+    T(`Tissues are made of ${kw('cells')}: the cell is the unit of structure and function of life.`, `الأنسجة تتكون من ${kw('خلايا')}: الخلية وحدة البناء والوظيفة في الكائن الحي.`), () => set({ step: 5 }));
+
+  const ONE = T('One cell', 'وحيد الخلية'), MANY = T('Many cells', 'عديد الخلايا');
+  for (const [img, en, ar, one] of [['p1c_bacteria', 'Bacteria', 'البكتيريا', true], ['p1c_amoeba', 'Amoeba', 'الأميبا', true], ['p1c_mushroom', 'Mushroom', 'فطر عيش الغراب', false], ['p1c_bean', 'Bean plant', 'نبات الفول', false]]) {
+    set({ mode: 'photo', img });
+    g.say(T(`${en}: one cell or many cells?`, `${ar}: وحيد الخلية ولا عديد الخلايا؟`), 'think');
+    await pickT({ buttons: [{ label: ONE, value: 'o', c: 0 }, { label: MANY, value: 'm', c: 2 }], correct: one ? 'o' : 'm',
+      hint: T('Can you see it with the naked eye, or only with a microscope?', 'بنشوفه بعينينا ولا بالميكروسكوب بس؟'),
+      ok: one ? T(`${kw(en)} is a microscopic one-celled organism.`, `${kw(ar)} كائن مجهري وحيد الخلية.`) : T(`${kw(en)} is made of many cells that share the work.`, `${kw(ar)} كائن عديد الخلايا، خلاياه متخصصة في عملها.`) });
+  }
+  set({ mode: 'photo', img: 'p1c_amoeba' });
+  await ask(T('Bacteria and the amoeba both have one cell. What is the difference between them?', 'البكتيريا والأميبا الاتنين وحيدي الخلية. إيه الفرق بينهم؟'),
+    T('Bacteria are prokaryotes, the amoeba is a eukaryote', 'البكتيريا أولية النواة، والأميبا حقيقية النواة'),
+    [T('Bacteria are eukaryotes, the amoeba is a prokaryote', 'البكتيريا حقيقية النواة، والأميبا أولية النواة'), T('There is no difference', 'مفيش فرق')],
+    T('Where is the genetic material of bacteria? Is it surrounded by a nuclear membrane?', 'المادة الوراثية في البكتيريا فين؟ محاطة بغشاء نووي؟'),
+    T(`Bacteria have no true nucleus: they are ${kw('prokaryotes')}. The amoeba has a nucleus with a nuclear membrane: a ${kw('eukaryote')}.`, `البكتيريا مادتها الوراثية في السيتوبلازم من غير غشاء نووي: ${kw('أوليات النواة')}. والأميبا لها نواة حقيقية: ${kw('حقيقيات النواة')}.`));
+
+  set({ mode: 'photo', img: 'p1c_pottery' });
+  await ask(T('Clay can become many shapes of pottery. Some cells in your body can become many kinds of cells. What are they called?', 'زي ما طين الصلصال بيتحول لأشكال كتير من الفخار، فيه خلايا في جسمك بتتحول لأنواع كتير من الخلايا. اسمها إيه؟'),
+    T('Stem cells', 'الخلايا الجذعية'), [T('Muscle cells', 'الخلايا العضلية'), T('Bacteria', 'البكتيريا')],
+    T('They are not yet differentiated.', 'هي خلايا لسه غير متمايزة.'),
+    T(`${kw('Stem cells')} renew themselves and can become nerve, intestine, liver or muscle cells.`, `${kw('الخلايا الجذعية')} تجدد نفسها بالانقسام، وتتمايز إلى خلايا عصبية ومعوية وكبدية وعضلية.`));
+}
+
+async function mission2() {
+  await g.banner(T('Mission 2', 'المهمة ٢'), T('Life processes', 'الصفات العامة للكائنات الحية'));
+  set({ mode: 'plant', gas: 0 });
+  await ask(T('In sunlight the plant makes its food. Which gas does it take from the air?', 'في ضوء الشمس النبات بيصنع غذاءه. بياخد غاز إيه من الهوا؟'),
+    T('Carbon dioxide', 'ثاني أكسيد الكربون'), [T('Oxygen', 'الأكسجين'), T('Hydrogen', 'الهيدروجين')],
+    T('It is the gas we breathe out.', 'هو الغاز اللي إحنا بنطلعه في الزفير.'),
+    T(`The plant takes ${kw('carbon dioxide')} from the air and water from the soil.`, `النبات بياخد ${kw('ثاني أكسيد الكربون')} من الهوا والماء من التربة.`), () => set({ gas: 1 }));
+  await ask(T('Which gas comes out of the leaves in photosynthesis?', 'وإيه الغاز اللي بيخرج من الأوراق في البناء الضوئي؟'),
+    T('Oxygen', 'الأكسجين'), [T('Carbon dioxide', 'ثاني أكسيد الكربون'), T('Nitrogen', 'النيتروجين')],
+    T('It is the gas we need to breathe.', 'هو الغاز اللي إحنا محتاجينه علشان نتنفس.'),
+    T(`Carbon dioxide + water → glucose + ${kw('oxygen')}.`, `ثاني أكسيد الكربون + ماء ← جلوكوز + ${kw('أكسجين')}.`), () => set({ gas: 3 }));
+  await ask(T('Where in the plant cell does photosynthesis happen?', 'البناء الضوئي بيحصل في أنهي جزء من خلية النبات؟'),
+    T('In the green plastids', 'في البلاستيدات الخضراء'), [T('In the mitochondria', 'في الميتوكوندريا'), T('In the vacuole', 'في الفجوة')],
+    T('They contain the green chlorophyll.', 'فيها مادة الكلوروفيل الخضراء.'),
+    T(`In the ${kw('green plastids')}, where chlorophyll turns light energy into chemical energy stored in glucose.`, `في ${kw('البلاستيدات الخضراء')}، والكلوروفيل بيحول الطاقة الضوئية لطاقة كيميائية مختزنة في الجلوكوز.`));
+
+  for (const [img, en, ar, right, w1, w2, why] of [
+    ['p1c_fish', 'a fish', 'السمكة', T('Gills', 'الخياشيم'), T('Lungs', 'الرئتين'), T('Air tubes (tracheae)', 'القصيبات الهوائية'), T('It takes oxygen from the water.', 'بتاخد الأكسجين من المية.')],
+    ['p1c_grasshopper', 'an insect', 'الحشرة', T('Air tubes (tracheae)', 'القصيبات الهوائية'), T('Gills', 'الخياشيم'), T('Stomata', 'الثغور'), T('Insects breathe through a net of small tubes.', 'الحشرات بتتنفس من أنابيب صغيرة جوه جسمها.')],
+    ['p1c_frog', 'an adult frog', 'الضفدع البالغ', T('Lungs and skin', 'الرئتين والجلد'), T('Gills only', 'الخياشيم بس'), T('Stomata', 'الثغور'), T('Amphibians live in water and on land.', 'البرمائيات بتعيش في المية وعلى الأرض.')]]) {
+    set({ mode: 'photo', img });
+    await ask(T(`How does ${en} breathe?`, `${ar} بيتنفس بإيه؟`), right, [w1, w2], why, T(`${kw(right)}.`, `${kw(right)}.`));
+  }
+
+  set({ mode: 'circle', veins: false });
+  await ask(T('This is the circulation of the blood. Through which vessels does the blood go back to the heart?', 'ده الدوران في الجهاز الدوري. الدم بيرجع للقلب من خلال إيه؟'),
+    T('Veins', 'الأوردة'), [T('Arteries', 'الشرايين'), T('The stomach', 'المعدة')],
+    T('The blood leaves the heart in the arteries.', 'الدم بيخرج من القلب في الشرايين.'),
+    T(`The blood goes back to the heart in the ${kw('veins')}: a closed cycle.`, `الدم يرجع للقلب في ${kw('الأوردة')}: دورة مغلقة.`), () => set({ veins: true }));
+
+  set({ mode: 'photo', img: 'p1c_mimosa' });
+  await ask(T('The leaflets of this plant droop when we touch them. What is it called?', 'وريقات النبات ده بتتدلى لما نلمسها. اسمه إيه؟'),
+    T('Mimosa (the sensitive plant)', 'المستحية'), [T('Sunflower', 'دوار الشمس'), T('Bean plant', 'الفول')],
+    T('Its Arabic name means it is shy when touched.', 'اسمه معناه إنه بيتكسف لما حد يلمسه.'),
+    T(`The ${kw('mimosa')}: plants move only a little; they do not move from place to place.`, `${kw('المستحية')}: حركة النبات محدودة ومش انتقالية زي الحيوانات.`));
+}
+
+async function mission3() {
+  await g.banner(T('Mission 3', 'المهمة ٣'), T('Microbes', 'الميكروبات'));
+  set({ mode: 'photo', img: 'p1c_nodules' });
+  await ask(T('These small balls are on the roots of a bean plant. Which microbes live in them?', 'الكرات الصغيرة دي على جذور نبات الفول. أنهي ميكروب عايش جواها؟'),
+    T('Root nodule bacteria', 'البكتيريا العقدية'), [T('Yeast', 'فطر الخميرة'), T('Entamoeba', 'الإنتاميبا')],
+    T('They give the plant nitrogen.', 'بتمد النبات بالنيتروجين.'),
+    T(`${kw('Root nodule bacteria')} give legumes the nitrogen they need to make proteins.`, `${kw('البكتيريا العقدية')} بتمد النباتات البقولية بالنيتروجين اللازم لتكوين البروتينات.`));
+
+  set({ mode: 'photo', img: 'p1c_yogurt' });
+  await ask(T('We boiled the milk and let it cool until warm (42°C). What do we add to make yogurt?', `غلينا اللبن وسبناه يبرد لحد ما بقى دافي ${ltr('(42°C)')}. نضيف إيه علشان يبقى زبادي؟`),
+    T('Half a cup of old yogurt', 'نص كوب زبادي سابق التحضير'), [T('A spoon of salt', 'معلقة ملح'), T('Penicillin', 'بنسيلين')],
+    T('Old yogurt has the useful bacteria in it.', 'الزبادي القديم فيه البكتيريا المفيدة.'),
+    T(`Old yogurt contains ${kw('yogurt bacteria')}.`, `الزبادي القديم فيه ${kw('بكتيريا اللبن الزبادي')}.`));
+  await ask(T('What do the bacteria turn milk sugar (lactose) into?', 'البكتيريا بتحول سكر اللبن (اللاكتوز) لإيه؟'),
+    T('Lactic acid', 'حمض اللاكتيك'), [T('Ethyl alcohol', 'كحول إيثيلي'), T('Oxygen', 'أكسجين')],
+    T('It gives yogurt its sour taste.', 'هو اللي بيدي الزبادي طعمه الحامض.'),
+    T(`${kw('Lactic acid')} gives yogurt its taste and texture. In the fridge the bacteria slow down.`, `${kw('حمض اللاكتيك')} بيدي الزبادي مذاقه وقوامه، والتلاجة بتهدّي نشاط البكتيريا.`));
+
+  set({ mode: 'photo', img: 'p1c_penicillium' });
+  await ask(T('Fleming found that a green mould like this stops bacteria. What did he take from it?', 'فلمنج لاحظ إن فطر أخضر زي ده بيوقف نمو البكتيريا. استخلص منه إيه؟'),
+    T('Penicillin, the first antibiotic', 'البنسيلين، أول مضاد حيوي'), [T('Yogurt', 'الزبادي'), T('Vitamin B', 'فيتامين B')],
+    T('A medicine against bacteria.', 'دوا ضد البكتيريا.'),
+    T(`${kw('Penicillin')} from Penicillium notatum (1928). It fights bacteria that cause diphtheria and tonsillitis.`, `${kw('البنسيلين')} من فطر بنسيليوم نوتاتم سنة 1928، وبيقاوم البكتيريا اللي بتسبب الدفتريا والتهاب اللوزتين.`));
+
+  set({ mode: 'photo', img: 'p1c_salmonella' });
+  await ask(T('Salmonella typhi bacteria cause typhoid. How is typhoid treated?', 'بكتيريا السالمونيلا التيفية بتسبب التيفويد. بيتعالج بإيه؟'),
+    T('Antibiotics', 'المضادات الحيوية'), [T('Antiparasitics', 'مضادات الطفيليات'), T('Kidney dialysis', 'الغسيل الكلوي')],
+    T('Typhoid is caused by bacteria.', 'التيفويد سببه بكتيريا.'),
+    T(`Typhoid is treated with ${kw('antibiotics')}. It spreads through polluted food and water.`, `التيفويد يتعالج بـ${kw('المضادات الحيوية')}، وبينتقل عن طريق الأكل والمية الملوثة.`));
+  set({ mode: 'photo', img: 'p1c_entamoeba' });
+  await ask(T('Entamoeba histolytica, a protozoan, causes dysentery. How is dysentery treated?', 'الإنتاميبا هستولوتيكا من البروتوزوا وبتسبب الدوسنتاريا. بتتعالج بإيه؟'),
+    T('Antiparasitics', 'مضادات الطفيليات'), [T('Antibiotics', 'المضادات الحيوية'), T('Yogurt', 'الزبادي')],
+    T('The cause is not bacteria; it is a parasite from the protozoa.', 'السبب مش بكتيريا؛ ده طفيل من البروتوزوا.'),
+    T(`Dysentery is treated with ${kw('antiparasitics')}. Washing food and hands protects us.`, `الدوسنتاريا تتعالج بـ${kw('مضادات الطفيليات')}، وغسل الأكل والإيدين بيحمينا.`));
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); }
+
+/* ---------- Stage 3 · Speed Round: useful or harmful? ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p1c_yeast' });
+  const GOOD = T('Useful', 'نافع'), BAD = T('Harmful', 'ضار');
+  const it = (n, en, ar, ans, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
+  const items = [
+    it('p1c_yogurt', 'Yogurt bacteria', 'بكتيريا اللبن الزبادي', 'g', 'They turn lactose into lactic acid.', 'بتحول اللاكتوز لحمض اللاكتيك.'),
+    it('p1c_bread', 'Yeast', 'فطر الخميرة', 'g', 'It is used to make bread.', 'بيستخدم في صناعة الخبز.'),
+    it('p1c_cheese', 'Penicillium roqueforti', 'بنسيليوم ريكفورتي', 'g', 'It gives Roquefort cheese its taste.', 'بيدي جبن الريكفورت طعمه المميز.'),
+    it('p1c_nodules', 'Root nodule bacteria', 'البكتيريا العقدية', 'g', 'They give plants nitrogen.', 'بتمد النبات بالنيتروجين.'),
+    it('p1c_salmonella', 'Salmonella typhi', 'السالمونيلا التيفية', 'b', 'It causes typhoid.', 'بتسبب التيفويد.'),
+    it('p1c_entamoeba', 'Entamoeba histolytica', 'إنتاميبا هستولوتيكا', 'b', 'It causes dysentery.', 'بتسبب الدوسنتاريا.')
+  ];
+  await g.speedRound({ items, rounds: 6, buttons: [{ label: GOOD, value: 'g', c: 0 }, { label: BAD, value: 'b', c: 2 }],
+    ask: T('Useful or harmful?', 'نافع ولا ضار؟'),
+    intro: T('Speed Round! Some microbes help us and some make us ill.', 'جولة السرعة! فيه ميكروبات بتنفعنا وميكروبات بتمرّضنا.'),
+    think: T('Useful or harmful?', 'نافع ولا ضار؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Life Lab. We will look at cells, follow life processes and meet useful and harmful microbes.`,
+    P(`أهلًا يا <b>${g.name()}</b>! أهلًا بيك في معمل الحياة. هنتفرج على الخلايا، ونتابع العمليات الحيوية، ونتعرف على الميكروبات النافعة والضارة.`, `أهلًا يا <b>${g.name()}</b>! أهلًا بيكي في معمل الحياة. هنتفرج على الخلايا، ونتابع العمليات الحيوية، ونتعرف على الميكروبات النافعة والضارة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('The cell is the unit of life. All living things feed, breathe, transport, excrete and move. Microbes can be useful or harmful.',
+      'الخلية وحدة بناء ووظيفة الكائن الحي. وكل الكائنات الحية بتتغذى وتتنفس وتنقل المواد وتتخلص من الفضلات وتتحرك. والميكروبات منها النافع ومنها الضار.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
