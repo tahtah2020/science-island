@@ -1,0 +1,39 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs.",
+ "images": [
+  {
+   "file": "p1s_sundial_r",
+   "prompt": "An old garden sundial seen from above at an angle: a flat round grey stone plate lying horizontally on top of a short stone pillar, with a thin triangular metal fin standing upright in its centre. Bright sunshine from the left makes the fin cast one long dark shadow line across the flat stone plate. The plate has only small plain tick marks around its edge. It is NOT a clock: NO clock hands, NO hands, NO numbers, NO Roman numerals, no clock face. Green grass around the pillar.",
+   "seed": 2101,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1c_mimosa_r",
+   "prompt": "Close-up of one branch of a mimosa pudica (sensitive plant): thin reddish-green stems carrying feathery compound leaves, each leaf made of two rows of many tiny narrow oval leaflets like a fern or a feather, and one small fluffy round pink pom-pom flower. On the right side, one fingertip touches a leaf and that leaf's tiny leaflets are folded closed together and drooping down, while the other leaves stay open and flat. NOT clover, NOT shamrock, no three-lobed leaves, no round leaves. Only one fingertip visible. Plain soft green background.",
+   "seed": 2111,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1f_sandboard_r",
+   "prompt": "Golden sand dunes of Wadi El Rayan in Egypt under a clear blue sky. In the middle of the picture, a teenage boy in a cap, t-shirt and trousers stands sideways on a long wooden sandboard and slides fast down the steep slope of a tall sand dune, knees bent, arms out for balance, a spray of sand flying up behind the board. The boy and the board are clearly visible, medium size. No pyramids, no other people.",
+   "seed": 2121,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p1f_satellite_r",
+   "prompt": "Planet Earth as a big blue and green globe in the lower left of the picture, in dark starry space. A small satellite with a box body and two flat blue solar panel wings flies high above the Earth in the upper right, clearly far away from the Earth's surface with lots of empty space between them; a thin dashed curved orbit line goes around the Earth through the satellite. The satellite is much smaller than the Earth.",
+   "seed": 2131,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
