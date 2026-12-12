@@ -9,6 +9,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
+.bbPanel{width:min(560px,94vw);text-align:center}
+.bbPanel h2{margin:0 0 4px}.bbHelp{margin:0 0 8px;font-weight:700}
+.bbBar{height:8px;border-radius:99px;background:#e3eef4;overflow:hidden;margin:0 0 8px}.bbBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2e9e6b,#f2b134)}
+.bbSky{position:relative;height:min(52vh,360px);border-radius:16px;overflow:hidden;background:linear-gradient(#bfe6f7,#eaf7fd);touch-action:manipulation;user-select:none}
+.bbScore{position:absolute;top:8px;inset-inline-start:10px;z-index:2;background:#fff;border-radius:99px;padding:2px 12px;font-size:20px;color:#1f3d57;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bbB{position:absolute;left:0;top:0;width:56px;height:88px;padding:0;border:0;background:none;cursor:pointer;will-change:transform}
+.bbB svg{width:100%;height:100%;display:block}.bbB.gold svg{filter:drop-shadow(0 0 6px #f2b134)}
+.bbB.pop{pointer-events:none}.bbPlus{display:block;font-weight:900;font-size:22px;color:#e2603f;padding-top:20px}
+.bbB:focus-visible{outline:3px solid #23799f;border-radius:50%}
+@media (max-height:520px) and (orientation:landscape){.bbSky{height:46vh}.bbPanel h2{font-size:18px}}
 .numbox:has(.was){flex-wrap:wrap;align-content:center;row-gap:2px}.numbox .was{display:block;flex-basis:100%;text-align:center;font-size:15px;font-weight:800;color:#b3401f;margin-bottom:2px}.numbox .was s{color:#e2603f}
 :root{
   --navy:#1f3d57; --ink:#3a5c75; --card:rgba(255,250,240,.95);
@@ -426,9 +436,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261212t115645"></script>
-<script src="chapters.js?v=20261212t115645"></script>
-<script src="common.js?v=20261212t115645"></script>
+<script src="firebase-config.js?v=20261212t121653"></script>
+<script src="chapters.js?v=20261212t121653"></script>
+<script src="common.js?v=20261212t121653"></script>
 <script>
 (() => {
 'use strict';
@@ -1137,6 +1147,69 @@ function ask(q) {
 const PRAISE = AR ? ['شغل عظيم!', 'ممتاز!', G('صح عليك!', 'صح عليكي!'), 'رائع!', 'أحسنت!', 'برافو!', 'جامد!'] : ['Great job!', 'Super!', 'You got it!', 'Brilliant!', 'Well done!', 'Fantastic!', 'Awesome!'];
 let streak = 0, best = 0;
 
+/* «فاصل البالونات» (owner, 12 Dec 2026): in a unit Quest no more than 5 questions in a row without a break. After every 5th question (not after
+   the last one) a 15-second mini-game: balloons float up, tap to pop them (+2 each, a gold one +5, at most 40 points). Moved by JS (requestAnimationFrame)
+   so it also works where the page turns CSS animation off. «تخطّي» ends it at once. Test hook: window.__quiz.balloonBreak(). */
+async function balloonBreak(round = 1) {
+  return new Promise(res => {
+    const SECS = 15, COLS = ['#f28b82', '#fbbc04', '#a7d8a0', '#8ecae6', '#cdb4f5', '#ff9fc4'];
+    const o = mk('div', 'overlay bb', `<div class="panel bbPanel">
+      <h2>${T('Balloon break!', 'استراحة البالونات!')} 🎈</h2>
+      <p class="bbHelp">${T('Pop as many balloons as you can. A gold one is worth more!', G('فرقع أكتر عدد بالونات تقدر عليه. الدهبي بنقط أكتر!', 'فرقعي أكتر عدد بالونات تقدري عليه. الدهبي بنقط أكتر!'))}</p>
+      <div class="bbBar"><i></i></div>
+      <div class="bbSky" role="group" aria-label="${T('Balloons', 'بالونات')}"><b class="bbScore" aria-live="polite">0</b></div>
+      <div class="row acts"><button class="btn bbSkip" type="button">${T('Skip ▸', 'تخطّي ◂')}</button><button class="btn primary bbGo" type="button" hidden>${T('Back to the questions ▸', 'كمّل الأسئلة ◂')}</button></div></div>`);
+    document.body.appendChild(o);
+    const sky = $('.bbSky', o), bar = $('.bbBar i', o), sc = $('.bbScore', o), go = $('.bbGo', o), skip = $('.bbSkip', o);
+    let pts = 0, popped = 0, alive = [], over = false, t0 = performance.now(), lastSpawn = -1e9, raf = 0;
+    const balloon = gold => {
+      const b = mk('button', 'bbB' + (gold ? ' gold' : ''));
+      b.type = 'button'; b.setAttribute('aria-label', gold ? T('Gold balloon', 'بالونة دهبي') : T('Balloon', 'بالونة'));
+      const c = gold ? '#f2b134' : COLS[Math.floor(Math.random() * COLS.length)];
+      b.innerHTML = `<svg viewBox="0 0 40 64" aria-hidden="true"><path d="M20 44c-1 4 2 7-1 11s1 7 0 9" fill="none" stroke="#8aa1b1" stroke-width="1.2"/><ellipse cx="20" cy="22" rx="16" ry="20" fill="${c}" stroke="rgba(31,61,87,.35)" stroke-width="1.5"/><path d="M17 42h6l-3 4z" fill="${c}"/><ellipse cx="13" cy="14" rx="4" ry="6" fill="#fff" opacity=".45"/>${gold ? '<path d="M20 15l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="#fff" opacity=".85"/>' : ''}</svg>`;
+      const w = sky.clientWidth, h = sky.clientHeight;
+      const it = { b, x: 6 + Math.random() * Math.max(10, w - 62), y: h + 10, v: (h + 80) / (3.2 + Math.random() * 1.6), wob: Math.random() * 6, gold };
+      b.onpointerdown = e => { e.preventDefault(); pop(it); };
+      b.onclick = () => pop(it);   // keyboard
+      sky.appendChild(b); alive.push(it);
+    };
+    const pop = it => {
+      if (over || it.dead) return; it.dead = true; popped++;
+      const add = it.gold ? 5 : 2; pts = Math.min(40, pts + add); sc.textContent = pts;
+      it.b.classList.add('pop'); it.b.innerHTML = `<span class="bbPlus" dir="ltr">+${add}</span>`; sfx.tick(); if (it.gold) sfx.ok();
+      setTimeout(() => it.b.remove(), 380);
+    };
+    const bbN = n => n === 1 ? 'بالونة واحدة' : n === 2 ? 'بالونتين' : n <= 10 ? `<b>${n}</b> بالونات` : `<b>${n}</b> بالونة`;
+    const end = () => {
+      if (over) return; over = true; cancelAnimationFrame(raf);
+      alive.forEach(it => { if (!it.dead) it.b.remove(); });
+      skip.hidden = true; go.hidden = false;
+      if (pts) { addScore(pts); sfx.win(); confetti(24); }
+      $('.bbHelp', o).innerHTML = popped ? T(`You popped <b>${popped}</b> balloons: <b>+${pts}</b> points!`, G(`فرقعت ${bbN(popped)}: <b dir="ltr">+${pts}</b> نقطة!`, `فرقعتي ${bbN(popped)}: <b dir="ltr">+${pts}</b> نقطة!`)) : T('Ready for the next questions?', G('جاهز للأسئلة الجاية؟', 'جاهزة للأسئلة الجاية؟'));
+      track('break_game', { chapter: CH.id || '', stage: round, score: pts });
+      go.focus();
+    };
+    const step = now => {
+      if (over) return;
+      const el = (now - t0) / 1000;
+      bar.style.width = Math.max(0, 100 - el / SECS * 100) + '%';
+      if (el >= SECS) { end(); return; }
+      if (now - lastSpawn > 520) { lastSpawn = now; balloon(Math.random() < .12); }
+      const dt = Math.min(.05, (now - (step.last || now)) / 1000); step.last = now;
+      alive = alive.filter(it => {
+        if (it.dead) return false;
+        it.y -= it.v * dt; it.wob += dt * 2.2;
+        if (it.y < -80) { it.b.remove(); return false; }
+        it.b.style.transform = `translate(${it.x + Math.sin(it.wob) * 6}px,${it.y}px)`; return true;
+      });
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    skip.onclick = () => { sfx.tick(); end(); };
+    go.onclick = () => { sfx.tick(); o.remove(); res({ pts, popped }); };
+  });
+}
+
 async function mysteryBox() {
   return new Promise(res => {
     const prize = [20, 30, 30, 50][Math.floor(Math.random() * 4)];
@@ -1318,6 +1391,7 @@ async function playList(list, label, resume) {
     if (label === 'quest') saveRun(list, i + 1, results, missed, firstRight);   // leave now and the Quest continues from the next question
     await nextBtn(i === list.length - 1 ? T('Finish ▸', 'إنهاء ◂') : T('Next ▸', 'التالي ◂'));
     if (r.firstTry && streak > 0 && streak % 5 === 0) await mysteryBox();
+    if (label === 'quest' && (i + 1) % 5 === 0 && i < list.length - 1) await balloonBreak((i + 1) / 5);   // no more than 5 questions in a row (owner, 12 Dec 2026)
     if (label === 'rescue' && RESCUE.left() <= 0) break;
   }
   return { results, missed, firstRight };
@@ -2120,7 +2194,7 @@ else if (SI.requirePlayer() && ((/^#preview/.test(location.hash) && SI.isOwner()
     notice(T('Not ready yet', 'لسه مش جاهز'), T('The questions could not be loaded. Check your connection and try again.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.'), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', 'جرّب تاني')}</button>`);
   });
 }
-window.__quiz = { addScore: n => addScore(n), get banked() { return banked; }, ask: q => ask(q), termOpts, DIAGRAMS, variantOf, mysteryBox, notice, buildPaper, buildSecPaper, answerText, examResults, results: (kind, res, total, extra, sc) => { if (sc != null) score = sc; return results(kind, res, total, extra); } };
+window.__quiz = { balloonBreak, addScore: n => addScore(n), get banked() { return banked; }, ask: q => ask(q), termOpts, DIAGRAMS, variantOf, mysteryBox, notice, buildPaper, buildSecPaper, answerText, examResults, results: (kind, res, total, extra, sc) => { if (sc != null) score = sc; return results(kind, res, total, extra); } };
 })();
 </script>
 </body>
