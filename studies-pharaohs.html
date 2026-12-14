@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261214t232657">
+<link rel="stylesheet" href="game_kit.css?v=20261214t234024">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Journey Through the Ages of Egypt.</noscript>
-<script src="firebase-config.js?v=20261214t232657"></script>
-<script src="chapters.js?v=20261214t232657"></script>
-<script src="common.js?v=20261214t232657"></script>
-<script src="studies/sp1u2_art.js?v=20261214t232657"></script>
-<script src="game_kit.js?v=20261214t232657"></script>
+<script src="firebase-config.js?v=20261214t234024"></script>
+<script src="chapters.js?v=20261214t234024"></script>
+<script src="common.js?v=20261214t234024"></script>
+<script src="studies/sp1u2_art.js?v=20261214t234024"></script>
+<script src="game_kit.js?v=20261214t234024"></script>
 <script>
 (() => {
 'use strict';
@@ -123,7 +123,7 @@ async function stage2() {
     ['إياح حتب', 'حتشبسوت', 'سبك نفرو'], ['The wife of Seqenenre II.', 'زوجة سقنن رع التاني.'], ['Right.', 'صح! وحكمت نيابة عنهم لحد ما رجعوا منتصرين.']);
 
   /* Mission 4 · the New Kingdom */
-  await q('sp1b_aten', 'Mission 4: Akhenaten called for the worship of one god. Which one?', 'المهمة ٤: إخناتون دعا لعبادة إله واحد. مين هو؟',
+  await q('sp1b_amarna', 'Mission 4: Akhenaten called for the worship of one god. Which one?', 'المهمة ٤: إخناتون دعا لعبادة إله واحد. مين هو؟',
     ['آتون', 'آمون', 'رع'], ['Its symbol is the sun disk.', 'رمزه قرص الشمس.'], ['Right.', 'صح! دي الثورة الدينية.'], 'point');
   await q('sp1b_valley', 'Who chose the Valley of the Kings for the tomb of Thutmose I?', 'مين اختار وادي الملوك لمقبرة تحتمس الأول؟',
     ['المهندس إنيني', 'الوزير إيمحوتب', 'الملك أحمس'], ['The king’s engineer.', 'مهندس الملك.'], ['Right.', 'برافو! مكان خفي ومنعزل.']);
@@ -139,7 +139,7 @@ async function stage2() {
     ['رمسيس الثالث', 'رمسيس الثاني', 'تحتمس الأول'], ['The real founder of the 20th dynasty.', 'المؤسس الحقيقي للأسرة العشرين.'], ['Right.', 'صح! وتصدى لليبيين كمان.']);
 
   /* Mission 5 · Egypt and Africa */
-  await q('sp1b_falcon', 'Mission 5: in the Old Kingdom, an Egyptian sacred bird spread to Uganda. Which one?', 'المهمة ٥: في الدولة القديمة انتشر معبود مصري على شكل طائر في أوغندا. إيه هو؟',
+  await q('sp1b_uganda', 'Mission 5: in the Old Kingdom, an Egyptian sacred bird spread to Uganda. Which one?', 'المهمة ٥: في الدولة القديمة انتشر معبود مصري على شكل طائر في أوغندا. إيه هو؟',
     ['الصقر', 'الحمامة', 'النسر الأمريكي'], ['A bird of prey.', 'طائر جارح.'], ['Right.', 'صح! وانتشر التحنيط في الكونغو.'], 'point');
   await q('sp1b_music', 'Egyptian musical instruments spread to…', 'الآلات الموسيقية المصرية انتشرت في:',
     ['غرب إفريقيا', 'شمال أوروبا', 'آسيا الوسطى'], ['Part of our continent.', 'جزء من قارتنا.'], ['Right.', 'برافو!']);
