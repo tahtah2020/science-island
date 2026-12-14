@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Africa Explorer · Africa: Natural Features and Ancient Civilizations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261214t225131">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Africa Explorer.</noscript>
+<script src="firebase-config.js?v=20261214t225131"></script>
+<script src="chapters.js?v=20261214t225131"></script>
+<script src="common.js?v=20261214t225131"></script>
+<script src="studies/sp1u1_art.js?v=20261214t225131"></script>
+<script src="game_kit.js?v=20261214t225131"></script>
+<script>
+(() => {
+'use strict';
+/* Africa Explorer · the game of Unit 1, «الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة» (Social Studies, Prep 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the location of Africa on the map: seas and oceans, straits, latitude lines (lesson 1, pages 8-10).
+   Stage 2 (Missions): 1 the explorers and the political map (lesson 1) · 2 the plateaus (lesson 2) · 3 mountains, plains and islands (lesson 2)
+                       · 4 the Nile, its sources and Egypt's role (lesson 3) · 5 the ancient civilizations (lesson 3).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps are drawn in code (studies/sp1u1_art.js, window.CH_DIAGRAMS + window.AF1); pictures are generated (studies/assets/sp1_*.webp, 15 Dec 2026),
+   chosen so they never show the answer. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.AF1;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'map', map: 'afPlain', img: 'sp1_globe' };
+const PL = { pic: { plain: true } };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else s += `<clipPath id="ph"><rect x="20" y="20" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="20" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="20" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp1u1', logo: '🧭', title: ['Africa Explorer', 'مستكشف إفريقيا'], sub: ['Unit 1 · Africa: Natural Features and Ancient Civilizations', 'الوحدة 1 · الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة'],
+  bg: 'studies/assets/bg_sp1u1.svg', bgc: '#e2f4dc', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => { const r = R[id]; const ring = map === 'afLines' ? `<rect class="ring" x="8" y="${(r[1] - 9).toFixed(1)}" width="${VW - 16}" height="18" rx="9"/>` : `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`; return { id, name: A.NAME[id], ring }; }); };
+/* tap a place on a map */
+async function tapQ(map, ids, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ids), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture: options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question over a map (no tapping) */
+async function qMap(map, en, ar, options, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+const SEAS = ['afMed', 'afRed', 'afAtl', 'afInd'], STR = ['afGib', 'afMandeb', 'afMoz', 'afSuez'];
+
+/* ---------- Stage 1 · Warm Up: where is Africa? ---------- */
+async function stage1() {
+  await tapQ('afSeas', SEAS, 'afMed', 'Welcome, explorer! Africa is the second largest continent. Tap the sea that bounds it in the north and separates it from Europe.',
+    P('أهلًا يا مستكشف! إفريقيا ثاني أكبر قارات العالم. اضغط على البحر اللي بيحدها من الشمال ويفصلها عن أوروبا.', 'أهلًا يا مستكشفة! إفريقيا ثاني أكبر قارات العالم. اضغطي على البحر اللي بيحدها من الشمال ويفصلها عن أوروبا.'),
+    ['North is at the top.', 'الشمال فوق.'], ['Right, the Mediterranean.', 'صح! البحر المتوسط.']);
+  await tapQ('afSeas', SEAS, 'afAtl', 'Now tap the ocean in the west that separates Africa from the two Americas.', P('دلوقتي اضغط على المحيط اللي في الغرب ويفصلها عن الأمريكتين.', 'دلوقتي اضغطي على المحيط اللي في الغرب ويفصلها عن الأمريكتين.'),
+    ['West is on the left.', 'الغرب على الشمال (يسار الخريطة).'], ['Right, the Atlantic Ocean.', 'برافو! المحيط الأطلنطي.']);
+  await tapQ('afSeas', SEAS, 'afRed', 'Tap the long narrow sea that separates Africa from Asia in the north-east.', P('اضغط على البحر الطويل الضيق اللي بيفصل إفريقيا عن آسيا في الشمال الشرقي.', 'اضغطي على البحر الطويل الضيق اللي بيفصل إفريقيا عن آسيا في الشمال الشرقي.'),
+    ['Between Africa and the Arabian Peninsula.', 'بين إفريقيا وشبه الجزيرة العربية.'], ['Right, the Red Sea.', 'صح! البحر الأحمر، ومعاه المحيط الهندي.']);
+  await tapQ('afStraits', STR, 'afGib', 'Africa comes close to Europe at a strait. Tap it.', P('إفريقيا بتقرب من أوروبا عند مضيق. اضغط عليه.', 'إفريقيا بتقرب من أوروبا عند مضيق. اضغطي عليه.'),
+    ['The far north-west.', 'في أقصى الشمال الغربي.'], ['Right, the Strait of Gibraltar.', 'برافو! مضيق جبل طارق.']);
+  await tapQ('afStraits', STR, 'afMandeb', 'And it comes close to Asia at another strait. Tap it.', P('وبتقرب من آسيا عند مضيق تاني. اضغط عليه.', 'وبتقرب من آسيا عند مضيق تاني. اضغطي عليه.'),
+    ['The south end of the Red Sea.', 'عند الطرف الجنوبي للبحر الأحمر.'], ['Right, Bab el-Mandeb.', 'صح! مضيق باب المندب.']);
+  await tapQ('afLines', ['afEq', 'afCancer', 'afCapr'], 'afEq', 'Three main latitude lines cross Africa. Tap the Equator.', P('تلات دواير عرض رئيسية بتمر بإفريقيا. اضغط على دائرة الاستواء.', 'تلات دواير عرض رئيسية بتمر بإفريقيا. اضغطي على دائرة الاستواء.'),
+    ['It crosses the middle of the continent.', 'بتمر بوسط القارة.'], ['Right! About two thirds of Africa lie north of it.', 'برافو! ونحو ثلثي مساحة إفريقيا شمالها.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · explorers and the political map (lesson 1) */
+  await qMap('afPlain', 'Mission 1: how many countries does Africa have?', 'المهمة ١: كم دولة تضم قارة إفريقيا؟',
+    ['٥٤ دولة', '٢٢ دولة', '١١ دولة'], ['More than fifty.', 'أكتر من خمسين.'], ['Right.', 'صح! وأكبرها مساحة الجزائر.'], 'point');
+  await q('sp1_old_ship', 'King Necho II sent a mission that sailed for three years. What did it do?', 'الملك نخاو التاني بعت بعثة استمرت رحلتها تلات سنين. عملت إيه؟',
+    ['دارت حول إفريقيا', 'بنت الأهرامات', 'اكتشفت أمريكا'], ['It started from the Red Sea and came back through Gibraltar.', 'بدأت من البحر الأحمر ورجعت من جبل طارق.'], ['Right.', 'برافو! ومن قبلها قام حرخوف بأربع رحلات نحو الجنوب.']);
+  await q('sp1_caravan', 'Which Arab traveller crossed the Great Sahara from north to south until Mali?', 'مين الرحالة العربي اللي اخترق الصحراء الكبرى من الشمال للجنوب لحد مالي؟',
+    ['ابن بطوطة', 'المسعودي', 'جون سبيك'], ['A famous traveller in North and West Africa.', 'رحالة مشهور في شمال وغرب إفريقيا.'], ['Right.', 'صح! والمسعودي من أوائل الرحالة العرب اللي كتبوا عن إفريقيا.']);
+  await q('sp1_caravel', 'The Portuguese began exploring Africa in the 15th century in the time of…', 'البرتغاليون بدأوا يكتشفوا إفريقيا في القرن ١٥ في عهد:',
+    ['الأمير هنري الملاح', 'محمد علي باشا', 'الملك نخاو الثاني'], ['A prince known for the sea.', 'أمير لقبه له علاقة بالبحر.'], ['Right.', 'برافو! واستفادوا مما كتبه العرب عن إفريقيا.']);
+  await q('sp1_cape', 'Who was the first European to sail around the southern tip of Africa?', 'مين أول أوروبي أبحر حول الطرف الجنوبي لإفريقيا؟',
+    ['بارتولوميو دياز', 'فاسكو دي جاما', 'هنري الملاح'], ['The other sailor reached India after him.', 'التاني وصل للهند بعده.'], ['Right.', 'صح! والطرف ده اسمه رأس الرجاء الصالح.']);
+  await q('sp1_lake', 'Who first called Lake Victoria the source of the Nile?', 'مين أول واحد سمّى بحيرة فيكتوريا منبع النيل؟',
+    ['جون سبيك', 'ابن بطوطة', 'بارتولوميو دياز'], ['A European traveller of the 19th century.', 'رحالة أوروبي.'], ['Right.', 'برافو! جون سبيك.']);
+
+  /* Mission 2 · the plateaus (lesson 2) */
+  await tapQ('afPlat', ['afPNorth', 'afPHab', 'afPLakes', 'afPSouth'], 'afPNorth', 'Mission 2: most of Africa is wide plateaus. Tap the plateau that Egypt belongs to.', P('المهمة ٢: أغلب سطح إفريقيا هضاب واسعة. اضغط على الهضبة اللي مصر جزء منها.', 'المهمة ٢: أغلب سطح إفريقيا هضاب واسعة. اضغطي على الهضبة اللي مصر جزء منها.'),
+    ['The widest one, in the north.', 'أوسع واحدة، في الشمال.'], ['Right, the North African plateau.', 'صح! هضبة شمال إفريقيا، وعليها الصحراء الكبرى.']);
+  await q('sp1_siwa', 'This oasis on the North African plateau is in Egypt. What is its name?', 'الواحة دي فوق هضبة شمال إفريقيا وموجودة في مصر. اسمها إيه؟',
+    ['واحة سيوة', 'واحة الجوف', 'منخفض القطارة'], ['Al-Jouf is in Libya.', 'الجوف في ليبيا.'], ['Right.', 'برافو! واحة سيوة.']);
+  await tapQ('afPlat', ['afPNorth', 'afPHab', 'afPLakes', 'afPSouth'], 'afPHab', 'Tap the highest plateau of Africa.', P('اضغط على أعلى هضبة في إفريقيا.', 'اضغطي على أعلى هضبة في إفريقيا.'),
+    ['In the east, near the Red Sea.', 'في الشرق قريب من البحر الأحمر.'], ['Right, the Abyssinian plateau.', 'صح! هضبة الحبشة.']);
+  await q('sp1_habasha', 'Why is the soil of the Abyssinian plateau so fertile?', 'ليه تربة هضبة الحبشة خصبة؟',
+    ['بسبب الطفوح البركانية', 'بسبب الرمال', 'بسبب الجليد'], ['Something that comes out of volcanoes.', 'حاجة بتخرج من البراكين.'], ['Right.', 'برافو! وده ساعد على الزراعة ونشأة الحضارات.']);
+  await tapQ('afPlat', ['afPNorth', 'afPHab', 'afPLakes', 'afPSouth'], 'afPLakes', 'Tap the plateau that the Equator crosses, full of fresh lakes.', P('اضغط على الهضبة اللي بتمر بيها دائرة الاستواء وفيها بحيرات عذبة كتير.', 'اضغطي على الهضبة اللي بتمر بيها دائرة الاستواء وفيها بحيرات عذبة كتير.'),
+    ['In the middle of the continent.', 'في وسط القارة.'], ['Right, the Equatorial Lakes plateau.', 'صح! هضبة البحيرات الاستوائية.']);
+  await q('sp1_rift', 'In the east of the southern plateau there is a long chain of cracks running south to north. What is it?', 'في شرق الهضبة الجنوبية سلسلة انكسارات طولية من الجنوب للشمال. اسمها إيه؟',
+    ['الأخدود الإفريقي العظيم', 'هضبة الشطوط', 'منخفض القطارة'], ['The Red Sea is part of it.', 'البحر الأحمر جزء منه.'], ['Right.', 'برافو! ومعاه خليجا عدن والعقبة.']);
+
+  /* Mission 3 · mountains, plains and islands (lesson 2) */
+  await tapQ('afMounts', ['afAtlas', 'afRedMts', 'afKili', 'afDrak'], 'afAtlas', 'Mission 3: tap the Atlas mountains.', P('المهمة ٣: اضغط على جبال أطلس.', 'المهمة ٣: اضغطي على جبال أطلس.'),
+    ['Two parallel chains in the north-west.', 'سلسلتين متوازيتين في الشمال الغربي.'], ['Right! Folded mountains; their top is Mount Toubkal.', 'صح! جبال التوائية، وأعلى قمة فيها جبل توبقال.']);
+  await q('sp1_redsea_mts', 'The Red Sea mountains are which kind of mountains?', 'جبال البحر الأحمر من أي نوع؟',
+    ['انكسارية', 'التوائية', 'بركانية'], ['They belong to the Great Rift.', 'جزء من الأخدود الإفريقي.'], ['Right.', 'برافو! وأعلى قمة فيها جبل شايب البنات في مصر.']);
+  await tapQ('afMounts', ['afAtlas', 'afRedMts', 'afKili', 'afDrak'], 'afKili', 'Tap the place of Mount Kilimanjaro, the highest peak in Africa.', P('اضغط على مكان جبل كلمنجارو، أعلى قمة في إفريقيا.', 'اضغطي على مكان جبل كلمنجارو، أعلى قمة في إفريقيا.'),
+    ['Near Lake Victoria.', 'جنب بحيرة فيكتوريا.'], ['Right.', 'صح! جبل بركاني جنب جبل كينيا.']);
+  await q('sp1_kili', 'Why is there ice on top of Kilimanjaro although it is near the Equator?', 'ليه فيه جليد فوق قمة كلمنجارو مع إنه في المنطقة الاستوائية الحارة؟',
+    ['لأنه أعلى قمة جبلية في إفريقيا', 'لأنه جنب القطب', 'لأنه في الصحراء'], ['The higher you go, the colder.', 'كل ما نطلع لفوق الجو بيبرد.'], ['Right.', 'برافو! وده بيجذب السياح.']);
+  await q('sp1_nile_fields', 'The fertile soil of the Nile valley plains came from silt carried from…', 'تربة سهول وادي النيل الخصبة اتكونت من طمي جاي من:',
+    ['هضبة الحبشة', 'جبال أطلس', 'الصحراء الكبرى'], ['The highest plateau.', 'أعلى هضبة.'], ['Right.', 'صح! السهول الفيضية صالحة للزراعة.']);
+  await q('sp1_med_coast', 'The coastal plains of the Mediterranean are narrow in the Arab Maghreb because…', 'سهول البحر المتوسط بتضيق في بلاد المغرب العربي بسبب:',
+    ['قرب جبال أطلس من الساحل', 'قرب نهر النيل', 'كثرة الواحات'], ['Mountains near the coast make plains narrow.', 'الجبال القريبة من الساحل بتضيّق السهل.'], ['Right.', 'برافو! أما في شمال مصر فهي واسعة.']);
+  await q('sp1_island', 'The largest island of Africa, in the Indian Ocean, is…', 'أكبر جزر إفريقيا، في المحيط الهندي، هي:',
+    ['مدغشقر', 'جزر القُمر', 'سيناء'], ['The Mozambique Channel separates it from the coast.', 'مضيق موزمبيق بيفصلها عن الساحل.'], ['Right.', 'صح! وجزر القُمر في شمالها الغربي.']);
+
+  /* Mission 4 · the Nile (lesson 3) */
+  await tapQ('afNile', ['afVic', 'afBlueN', 'afWhiteN', 'afAtbara'], 'afVic', 'Mission 4: the Nile has two sources. Tap the big lake of the permanent sources.', P('المهمة ٤: النيل ثنائي المنبع. اضغط على البحيرة الكبيرة بتاعة المنابع الدائمة.', 'المهمة ٤: النيل ثنائي المنبع. اضغطي على البحيرة الكبيرة بتاعة المنابع الدائمة.'),
+    ['In the south of the basin.', 'في جنوب الحوض.'], ['Right, Lake Victoria.', 'صح! بحيرة فيكتوريا، ونهر كاجيرا بيصب فيها من الغرب.']);
+  await tapQ('afNile', ['afVic', 'afBlueN', 'afWhiteN', 'afAtbara'], 'afBlueN', 'Now tap the Blue Nile, which comes from the Abyssinian plateau.', P('دلوقتي اضغط على النيل الأزرق اللي جاي من هضبة الحبشة.', 'دلوقتي اضغطي على النيل الأزرق اللي جاي من هضبة الحبشة.'),
+    ['The dark blue branch.', 'الفرع الأزرق الغامق.'], ['Right.', 'برافو! بيمد النيل بالمية والطمي.']);
+  await q('sp1_rain_flood', 'Heavy rains fall on the Abyssinian plateau in which season?', 'الأمطار الغزيرة بتنزل على هضبة الحبشة في أي فصل؟',
+    ['الصيف', 'الشتاء', 'الربيع'], ['They are the seasonal sources.', 'دي المنابع الموسمية.'], ['Right.', 'صح! أمطار صيفية غزيرة.']);
+  await q('sp1_dam', 'Egypt built the Sennar reservoir on the Blue Nile for…', 'مصر أنشأت خزان سنار على النيل الأزرق لصالح:',
+    ['السودان', 'إثيوبيا', 'أوغندا'], ['Egypt’s southern neighbour.', 'جارة مصر الجنوبية.'], ['Right.', 'برافو! وأنشأت سد أوين في أوغندا.']);
+  await q('sp1_well', 'In which country did Egypt dig dozens of wells?', 'في أي دولة حفرت مصر عشرات الآبار؟',
+    ['كينيا', 'تونس', 'ليبيا'], ['A country in East Africa.', 'دولة في شرق إفريقيا.'], ['Right.', 'صح! وأنشأت مركز بحوث مائية في تنزانيا.']);
+  await q('sp1_meeting', 'The Nile basin countries formed a group in 1983 called «Undugu». What does the word mean?', 'دول حوض النيل كوّنت تجمع سنة ١٩٨٣ اسمه «الأندوجو». معناه إيه؟',
+    ['الإخاء', 'المحبة', 'العهد'], ['A word in Swahili about brothers.', 'كلمة سواحلية عن الإخوة.'], ['Right.', 'برافو! ومصر صاحبة الفكرة.']);
+
+  /* Mission 5 · ancient civilizations (lesson 3) */
+  await tapQ('afCivs', ['afEgy', 'afKush', 'afAksum', 'afCarth'], 'afKush', 'Mission 5: tap the place of the Kush civilization.', P('المهمة ٥: اضغط على مكان حضارة كوش.', 'المهمة ٥: اضغطي على مكان حضارة كوش.'),
+    ['On the Nile, in the north of Sudan.', 'على النيل في شمال السودان.'], ['Right.', 'صح! عاصمتها نبتة ثم مروي.']);
+  await q('sp1_meroe', 'UNESCO declared the pyramids of Meroe a World Heritage Site in…', 'اليونسكو أعلنت أهرامات مروي موقعًا للتراث العالمي سنة:',
+    ['٢٠١١م', '١٩٨٣م', '٢٠١٩م'], ['In the 21st century, before 2015.', 'في القرن الواحد والعشرين، قبل ٢٠١٥.'], ['Right.', 'برافو! والكوشيون تأثروا بالحضارة المصرية.']);
+  await q('sp1_aksum', 'The Aksum civilization appeared in…', 'حضارة أكسوم ظهرت في:',
+    ['إريتريا وإثيوبيا حاليًا', 'تونس حاليًا', 'غرب إفريقيا'], ['East Africa.', 'شرق إفريقيا.'], ['Right.', 'صح! وكانت ملتقى طرق تجارية.']);
+  await tapQ('afCivs', ['afEgy', 'afKush', 'afAksum', 'afCarth'], 'afCarth', 'Tap the civilization that was not linked to the Nile and lived on trade.', P('اضغط على الحضارة اللي ماارتبطتش بالنيل وقامت على التجارة.', 'اضغطي على الحضارة اللي ماارتبطتش بالنيل وقامت على التجارة.'),
+    ['On the Mediterranean coast.', 'على ساحل البحر المتوسط.'], ['Right, Carthage.', 'صح! قرطاج في تونس حاليًا.']);
+  await q('sp1_trade_ship', 'Who founded the city of Carthage?', 'مين أسس مدينة قرطاج؟',
+    ['الفينيقيون', 'الكوشيون', 'البرتغاليون'], ['Traders who sailed from Phoenicia to Spain.', 'تجار كانوا بيبحروا من فينيقيا لإسبانيا.'], ['Right.', 'برافو! لتأمين رحلاتهم التجارية.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['إفريقيا أكبر قارات العالم.', 'f', 'sp1_globe'], ['أسس الفينيقيون مدينة قرطاج.', 't', 'sp1_carthage'], ['كلمنجارو أعلى قمة جبلية في إفريقيا.', 't', 'sp1_kili'],
+  ['تقع جزيرة مدغشقر في المحيط الأطلنطي.', 'f', 'sp1_island'], ['أنشأت مصر خزان سنار لصالح السودان.', 't', 'sp1_dam'], ['ظهرت حضارة أكسوم في غرب إفريقيا.', 'f', 'sp1_aksum'],
+  ['المنابع الدائمة للنيل في هضبة البحيرات الاستوائية.', 't', 'sp1_lake'], ['سهول البحر الأحمر سهول واسعة جدًا.', 'f', 'sp1_redsea_mts'], ['تقع مصر في الركن الشمالي الشرقي لإفريقيا.', 't', 'sp1_pyramids'],
+  ['الصحراء الكبرى أصغر صحاري العالم.', 'f', 'sp1_sahara']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp1_globe');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Explore Africa: its seas and straits, its explorers, its plateaus and mountains, the Nile and its sources, and its ancient civilizations.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نستكشف إفريقيا: بحارها ومضايقها، ومستكشفيها، وهضابها وجبالها، ونهر النيل ومنابعه، وحضاراتها القديمة.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نستكشف إفريقيا: بحارها ومضايقها، ومستكشفيها، وهضابها وجبالها، ونهر النيل ومنابعه، وحضاراتها القديمة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know where Africa lies, who explored it, its plateaus, mountains, plains and islands, the sources of the Nile and its ancient civilizations. Next, try the questions of this unit.',
+      P('أصبحت تعرف موقع إفريقيا ومين اكتشفها، وهضابها وجبالها وسهولها وجزرها، ومنابع النيل، وحضاراتها القديمة. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين موقع إفريقيا ومين اكتشفها، وهضابها وجبالها وسهولها وجزرها، ومنابع النيل، وحضاراتها القديمة. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

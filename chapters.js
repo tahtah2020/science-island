@@ -730,6 +730,26 @@ window.CHAPTERS = [
     cover: 'studies/assets/map_sg6u3.svg', quizBg: 'studies/assets/bg_sg6u3.svg',
     lessonsAr: ['النشاط الزراعي في وطننا العربي', 'الثروة الحيوانية والسمكية في وطننا العربي', 'المعادن ومصادر الطاقة في وطننا العربي', 'النشاط السياحي في وطننا العربي'] },
 
+  /* Social Studies · Prep 1 · Term 1 (ministry book «إفريقيا ومصر معًا على طريق التنمية والحضارة», one Arabic book for both tracks: only questionsAr).
+     Unit 1 (book pages 8-27): idea letters A (lesson 1), B (lesson 2), C (lesson 3); later units start at D. Maps drawn in code in studies/sp1u1_art.js. */
+  { id: 'sp1u1', subject: 'studies', grade: 'p1', n: 1, title: 'Africa: Natural Features and Ancient Civilizations', titleAr: 'الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة', icon: '🌍', tint: '#e2f4dc', ready: true,
+    lessons: ['Africa: Location and Geographical Discoveries', 'The Landforms of Africa', 'The Nile and the Ancient Civilizations of Africa'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp1u1_ar.js', art: 'studies/sp1u1_art.js', questMax: 24,
+    game: { href: 'studies-africa.html', name: 'Africa Explorer', nameAr: 'مستكشف إفريقيا', icon: '🧭', hint: 'Find the seas, straits and lines around Africa, follow the explorers, climb its plateaus and mountains, trace the Nile to its sources and visit its ancient civilizations.', hintAr: 'حدّد البحار والمضايق والخطوط حول إفريقيا، وتابع المستكشفين، واصعد هضابها وجبالها، وتتبّع النيل إلى منابعه، وزُر حضاراتها القديمة.' },
+    map: { img: 'studies/assets/map_sp1u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp1u1.svg', quizBg: 'studies/assets/bg_sp1u1.svg',
+    lessonsAr: ['قارة إفريقيا (الموقع والكشوف الجغرافية)', 'مظاهر سطح قارة إفريقيا', 'نهر النيل والحضارات القديمة في إفريقيا'] },
+  { id: 'sp1u2', subject: 'studies', grade: 'p1', n: 2, title: 'Ancient Egyptian Civilization and Its Ties with African Civilizations', titleAr: 'الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا', icon: '🏺', tint: '#e2f4dc', ready: false,
+    lessons: ['The Old Kingdom (Age of the Pyramid Builders)', 'The Middle Kingdom (Age of Economic Prosperity)', 'The New Kingdom (Age of Military Glory)'],
+    lessonsAr: ['عصر الدولة القديمة (عصر بناة الأهرام)', 'عصر الدولة الوسطى (عصر الرخاء الاقتصادي)', 'عصر الدولة الحديثة (عصر المجد الحربي)'] },
+  { id: 'sp1u3', subject: 'studies', grade: 'p1', n: 3, title: 'Ecosystems in Africa', titleAr: 'النظم البيئية في قارة إفريقيا', icon: '🦒', tint: '#e2f4dc', ready: false,
+    lessons: ['Forest Systems in Africa', 'Grasslands and Hot Deserts in Africa', 'Water Ecosystems in Africa'],
+    lessonsAr: ['نظم الغابات في إفريقيا (الغابات المدارية المطيرة وغابات البحر المتوسط)', 'نظم الحشائش (الحارة والمعتدلة) والصحاري الحارة في إفريقيا', 'النظم البيئية المائية في إفريقيا'] },
+  { id: 'sp1u4', subject: 'studies', grade: 'p1', n: 4, title: 'Egypt and Africa in the Middle Ages', titleAr: 'علاقة مصر بإفريقيا خلال العصور الوسطى', icon: '🕌', tint: '#e2f4dc', ready: false,
+    lessons: ['The Spread of Islam in Africa', 'Egypt’s Civilizational Role in Africa'],
+    lessonsAr: ['انتشار الإسلام في إفريقيا', 'دور مصر الحضاري في قارة إفريقيا'] },
+
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).
      Unit 1 "The Five Senses" (book pages 7-22). Idea letters: A-E (one per lesson). */

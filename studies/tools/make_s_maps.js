@@ -93,3 +93,6 @@ build('sg6u2', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'market') + bld(1000, 
 /* Grade 6 Unit 3 «وطننا العربي والتنمية الاقتصادية»: farms, factories, a market and a museum (tourism) */
 build('sg6u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'factory') + bld(1000, 280, 1.6, 'museum') + bld(250, 330, 1.6, 'house') + bld(660, 1140, 1.5, 'market') + bld(1060, 480, 1.4, 'factory') + bld(130, 560, 1.4, 'mosque'),
   `${bld(300, 760, 2.4, 'factory')}${bld(1180, 770, 2.2, 'museum')}${bld(760, 770, 2, 'market')}`);
+/* Prep 1 Unit 1 «الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة»: a compass rose for the explorers, a museum for the ancient civilizations, a market for trade */
+build('sp1u1', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'market') + bld(250, 330, 1.6, 'house') + bld(660, 1140, 1.5, 'museum') + bld(1060, 480, 1.4, 'school'),
+  `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'museum')}${bld(760, 770, 2, 'market')}`);
