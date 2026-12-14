@@ -1799,11 +1799,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const ch = chapter(), items = [
       ['index.html', '🏠', T('Home page', 'الصفحة الرئيسية'), T('Change player', 'تغيير اللاعب')],
       ['chapters.html', '📚', T('All units and subjects', 'كل الوحدات والمواد'), ''],
-      ch ? ['map.html', '🗺️', T('This unit’s map', 'خريطة الوحدة'), `${chWord(ch)} ${ch.n || ''} · ${chTitle(ch)}`] : null,
-      ['adventures.html', '🎮', T('Reesho’s adventures', 'مغامرات ريشو'), ''],
       ['aquarium.html', '🐠', T('Motafawek aquarium', 'حوض متفوّق'), fishLine()],
-      ['champions.html', '⭐', T('Motafawek Stars', 'نجوم متفوّق'), ''],
-      ['champions.html#rules', '📜', T('How points and the race work', 'قواعد النقاط والسباق'), '']
+      ['champions.html', '⭐', T('Motafawek Stars', 'نجوم متفوّق'), '']   // 15 Dec 2026 (owner): unit map, adventures and rules left the menu; they are reached from their pages
     ].filter(Boolean);
     const btn = document.createElement('button');
     btn.id = 'si-nav'; btn.type = 'button'; btn.innerHTML = `☰ <span>${T('Menu', 'القائمة')}</span>`;

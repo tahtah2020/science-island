@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-14', title: 'القائمة أبسط',
+    items: [
+      { text: 'اتشالت من «☰ القائمة»: خريطة الوحدة، مغامرات ريشو، قواعد النقاط والسباق (موجودين في أماكنهم)' }
+    ] },
   { date: '2026-12-14', title: 'قواعد اللعب: إيه اللي بيحصل لو غبت',
     items: [
       { text: 'سطرين في سباق الأسبوع: يوم الغياب ما بيتحسبش ومينفعش يتعوّض كله في يوم، والغياب ما بيمسحش النقاط ولا المستوى ولا الشهادات', links: [{ label: 'قواعد اللعب', href: 'champions.html#rules' }] }
