@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Journey Through the Ages of Egypt · Ancient Egyptian Civilization and Its Ties with African Civilizations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261214t232657">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Journey Through the Ages of Egypt.</noscript>
+<script src="firebase-config.js?v=20261214t232657"></script>
+<script src="chapters.js?v=20261214t232657"></script>
+<script src="common.js?v=20261214t232657"></script>
+<script src="studies/sp1u2_art.js?v=20261214t232657"></script>
+<script src="game_kit.js?v=20261214t232657"></script>
+<script>
+(() => {
+'use strict';
+/* Journey Through the Ages of Egypt · the game of Unit 2, «الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا» (Social Studies, Prep 1). Built on the shared game kit.
+   Stage 1 (Warm Up): the ages on the time line and the tombs from mastaba to pyramid (lessons 1-3).
+   Stage 2 (Missions): 1 the kings of the Old Kingdom · 2 the kings of the Middle Kingdom · 3 the Hyksos and the struggle against them
+                       · 4 the kings of the New Kingdom · 5 Egypt and Africa.
+   Stage 3 (Speed Round): Old, Middle or New Kingdom? one picture of a monument per king.
+   Drawings in studies/sp1u2_art.js (eraLine, tombShapes, window.SP1B); pictures generated (studies/assets/sp1b_*.webp, 15 Dec 2026): monuments, places and things only,
+   no king or queen is drawn. The scene is set before EVERY question and never shows the answer. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, B = window.SP1B;
+const P = (m, f) => G(m, f || m);
+const VW = 340, VH = 300;
+const sc = { mode: 'photo', img: 'sp1b_great' };
+const PL = { pic: { plain: true } };
+const OY = { eraLine: 75, tombShapes: 65 };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'eraLine' || sc.mode === 'tombShapes') s += `<g transform="translate(0 ${OY[sc.mode]})">${D[sc.mode](PL)}</g>`;
+  else s += `<clipPath id="ph"><rect x="35" y="15" width="270" height="270" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="35" y="15" width="270" height="270" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="35" y="15" width="270" height="270" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp1u2', logo: '🏺', title: ['Journey Through the Ages of Egypt', 'رحلة عبر عصور مصر'], sub: ['Unit 2 · Ancient Egyptian Civilization', 'الوحدة 2 · الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا'],
+  bg: 'studies/assets/bg_sp1u2.svg', bgc: '#e2f4dc', label: ['A time line, the tombs or a picture of a monument for each question', 'خط زمني أو مقابر أو صورة أثر لكل سؤال'], render, view: [VW, VH] });
+const setMode = mode => { sc.mode = mode; g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const eraRings = ids => B.eraRects().filter(r => ids.includes(r.id)).map(r => ({ id: r.id, name: B.ER_NAME[r.id], ring: `<rect class="ring" x="${r.x - 2}" y="${34 + OY.eraLine}" width="${r.w + 4}" height="68" rx="10"/>` }));
+const TX = { tsPyr: 62, tsStep: 170, tsMastaba: 278 };
+const tombRings = () => Object.keys(TX).map(id => ({ id, name: B.TS_NAME[id], ring: `<rect class="ring" x="${TX[id] - 54}" y="${44 + OY.tombShapes}" width="108" height="108" rx="14"/>` }));
+const ALL_ERAS = ['erArch', 'erOld', 'erFirst', 'erMid', 'erSecond', 'erNew'];
+async function tapEra(correct, en, ar, hint, ok) {
+  setMode('eraLine'); g.say(T(en, ar), 'point');
+  await g.spot(eraRings(ALL_ERAS), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+async function tapTomb(correct, en, ar, hint, ok) {
+  setMode('tombShapes'); g.say(T(en, ar), 'point');
+  await g.spot(tombRings(), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img); g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: the ages and the tombs ---------- */
+async function stage1() {
+  await tapEra('erArch', 'Welcome, time traveller! The time line goes from the oldest (left) to the newest (right). Tap the Archaic Age, the age of building and founding.',
+    P('أهلًا يا مسافر عبر الزمن! الخط الزمني من الأقدم (يسار الصورة) للأحدث (يمينها). اضغط على العصر العتيق، عصر البناء والتأسيس.', 'أهلًا يا مسافرة عبر الزمن! الخط الزمني من الأقدم (يسار الصورة) للأحدث (يمينها). اضغطي على العصر العتيق، عصر البناء والتأسيس.'),
+    ['It is the very first age.', 'هو أول العصور.'], ['Right! It began when Narmer (Mena) united the land.', 'صح! بدأ بتوحيد نعرمر (مينا) للبلاد.']);
+  await tapEra('erOld', 'Now tap the Age of the Pyramid Builders.', P('دلوقتي اضغط على عصر بناة الأهرام.', 'دلوقتي اضغطي على عصر بناة الأهرام.'),
+    ['Right after the Archaic Age.', 'بعد العصر العتيق مباشرة.'], ['Right, the Old Kingdom.', 'برافو! عصر الدولة القديمة.']);
+  await tapEra('erMid', 'Tap the Age of Economic Prosperity.', P('اضغط على عصر الرخاء الاقتصادي.', 'اضغطي على عصر الرخاء الاقتصادي.'),
+    ['After the first weak age.', 'بعد عصر الضعف الأول.'], ['Right, the Middle Kingdom.', 'صح! عصر الدولة الوسطى.']);
+  await tapEra('erNew', 'Tap the Age of Military Glory.', P('اضغط على عصر المجد الحربي.', 'اضغطي على عصر المجد الحربي.'),
+    ['It came after the Hyksos were driven out.', 'جه بعد طرد الهكسوس.'], ['Right, the New Kingdom.', 'برافو! عصر الدولة الحديثة.']);
+  await tapTomb('tsMastaba', 'The royal tomb changed shape. Tap the oldest shape, the mastaba.', P('شكل المقبرة الملكية اتطور. اضغط على أقدم شكل: المصطبة.', 'شكل المقبرة الملكية اتطور. اضغطي على أقدم شكل: المصطبة.'),
+    ['Low with a flat top.', 'منخفضة وسطحها مستوي.'], ['Right.', 'صح!']);
+  await tapTomb('tsStep', 'Several mastabas, one on top of the other, made a new shape. Tap it.', P('كذا مصطبة فوق بعض عملوا شكل جديد. اضغط عليه.', 'كذا مصطبة فوق بعض عملوا شكل جديد. اضغطي عليه.'),
+    ['Look for steps.', 'دوّر على الدرجات.'], ['Right! The step pyramid of Djoser at Saqqara.', 'برافو! زي هرم زوسر المدرج في سقارة.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · the Old Kingdom */
+  await q('sp1b_step', 'Mission 1: who built the step pyramid at Saqqara for King Djoser?', 'المهمة ١: مين اللي شيّد الهرم المدرج في سقارة للملك زوسر؟',
+    ['الوزير إيمحوتب', 'المهندس إنيني', 'الرحالة حرخوف'], ['Djoser’s vizier.', 'وزير زوسر.'], ['Right.', 'صح! وده أول بناء حجري ضخم في التاريخ.'], 'point');
+  await q('sp1b_cedar', 'King Sneferu sent forty ships to Phoenicia. What did they bring back?', 'الملك سنفرو بعت أربعين سفينة لفينيقيا. رجعت بإيه؟',
+    ['أخشاب شجر الأرز', 'الذهب والعاج', 'البخور'], ['A wood that does not grow in Egypt.', 'خشب مابيطلعش في مصر.'], ['Right.', 'برافو! واتلقب بالملك المحسن المحبوب.']);
+  await q('sp1b_great', 'Which king built the Great Pyramid at Giza?', 'أنهي ملك شيّد الهرم الأكبر في الجيزة؟',
+    ['خوفو', 'خفرع', 'زوسر'], ['The second king of the 4th dynasty.', 'تاني ملوك الأسرة الرابعة.'], ['Right.', 'صح! خوفو.']);
+  await q('sp1b_sphinx', 'In the Sphinx, the lion’s body shows strength. What does the human head show?', 'في تمثال أبو الهول جسم الأسد بيدل على القوة. ورأس الإنسان بيدل على إيه؟',
+    ['العقل والحكمة', 'السرعة', 'الخوف'], ['What makes people different from animals?', 'إيه اللي بيميز الإنسان؟'], ['Right.', 'برافو! والتمثال أمر بنحته الملك خفرع.']);
+  await q('sp1b_sun_temple', 'The chief priest of Ra became king and founded the 5th dynasty. Who was he?', 'كبير كهنة رع وصل للحكم وأسس الأسرة الخامسة. مين هو؟',
+    ['أوسر كاف', 'أوناس', 'سنفرو'], ['He built the sun temples at Abusir.', 'شيّد معابد الشمس في أبي صير.'], ['Right.', 'صح! أوسر كاف.']);
+  await q('sp1b_texts', 'Which king was the first to write the Pyramid Texts inside his pyramid?', 'مين أول ملك كتب نصوص الأهرام جوه هرمه؟',
+    ['أوناس', 'خوفو', 'زوسر'], ['The last king of the 5th dynasty.', 'آخر ملوك الأسرة الخامسة.'], ['Right.', 'برافو! عشان يحمي الملك في الحياة الآخرة.']);
+  await q('sp1b_chaos', 'Chaos spread at the end of the reign of which king?', 'الفوضى عمّت في أواخر عهد أنهي ملك؟',
+    ['بيبي الثاني', 'خفرع', 'سنفرو'], ['A king of the 6th dynasty.', 'ملك من الأسرة السادسة.'], ['Right.', 'صح! وقامت ثورة وانتهت الدولة القديمة.']);
+
+  /* Mission 2 · the Middle Kingdom */
+  await q('sp1b_fort', 'Mission 2: who built the forts of Semna and Kumma at the Second Cataract?', 'المهمة ٢: مين بنى حصني سمنة وقمنة عند الجندل التاني؟',
+    ['سنوسرت الثالث', 'أمنمحات الثالث', 'منتوحتب الثاني'], ['He cared most about the southern border.', 'اهتم جدًا بالحدود الجنوبية.'], ['Right.', 'صح! وكتب لوحة الحدود.'], 'point');
+  await q('sp1b_canal', 'Senusret’s canal linked the Red Sea to the Mediterranean through…', 'قناة سيزوستريس ربطت البحر الأحمر بالبحر المتوسط عن طريق:',
+    ['نهر النيل', 'بحيرة موريس', 'خليج العقبة'], ['That is the difference from the Suez Canal of today.', 'ده الفرق بينها وبين قناة السويس الحالية.'], ['Right.', 'برافو! وزادت التجارة مع الجيران.']);
+  await q('sp1b_lahun', 'Who built the Lahun dam at the entrance of Lake Moeris?', 'مين أقام سد اللاهون عند مدخل بحيرة موريس؟',
+    ['أمنمحات الثالث', 'أمنمحات الأول', 'سنوسرت الثالث'], ['His reign was peace and development.', 'عهده كان سلام وتنمية.'], ['Right.', 'صح! وحمى البلاد من المجاعة.']);
+  await q('sp1b_men_nefer', 'Amenemhat I moved the capital from Thebes to «Itjtawy». What does the name mean?', 'أمنمحات الأول نقل العاصمة من طيبة لـ«إثيت تاوي». معنى الاسم إيه؟',
+    ['القابضة على الأرضين', 'مدينة الشمس', 'بيت الذهب'], ['The two lands are Upper and Lower Egypt.', 'الأرضين هما الوجه البحري والقبلي.'], ['Right.', 'برافو! وهي حاليًا قرية اللشت.']);
+  await q('sp1b_hawara', 'Queen Sobekneferu completed her father’s pyramid at…', 'الملكة سبك نفرو استكملت هرم والدها في:',
+    ['هوارة', 'الجيزة', 'سقارة'], ['Near the Fayoum.', 'قريب من الفيوم.'], ['Right.', 'صح! وهي آخر حكام الأسرة الثانية عشرة.']);
+
+  /* Mission 3 · the Hyksos */
+  await q('sp1b_avaris', 'Mission 3: the Hyksos settled in the east of the Delta. What was their capital?', 'المهمة ٣: الهكسوس استقروا في شرق الدلتا. كانت عاصمتهم إيه؟',
+    ['أواريس', 'طيبة', 'من-نفر'], ['A city in the north-east.', 'مدينة في الشمال الشرقي.'], ['Right.', 'صح! وحكموا الوجه البحري.'], 'point');
+  await q('sp1b_avaris', 'Why did the Hyksos succeed in invading Egypt?', 'ليه نجح الهكسوس في غزو مصر؟',
+    ['ضعف الملوك وصراعات حكام الأقاليم', 'قوة الجيش المصري', 'كثرة الحصون'], ['A weak country attracts invaders.', 'البلد الضعيفة بتطمّع الغزاة.'], ['Right.', 'برافو!']);
+  await q('sp1b_kushgoods', 'Why did King Kamose make a surprise attack on Kush?', 'ليه الملك كامس عمل حملة مفاجئة على كوش؟',
+    ['ليقطع الإمدادات عن الهكسوس', 'ليتاجر في العاج', 'ليبني الأهرامات'], ['Supplies reached the Hyksos along the Nile.', 'الإمدادات كانت بتوصل للهكسوس عن طريق النيل.'], ['Right.', 'صح! وبعدين حرر أجزاء كبيرة من مصر الوسطى.']);
+  await q('sp1b_chariot', 'Who besieged Avaris and drove the Hyksos out to Palestine?', 'مين حاصر أواريس وطرد الهكسوس لفلسطين؟',
+    ['أحمس الأول', 'سقنن رع الثاني', 'تحتمس الثالث'], ['Kamose’s brother.', 'أخو كامس.'], ['Right.', 'برافو! وأسس الدولة الحديثة.']);
+  await q('sp1b_luxor', 'Which queen encouraged her sons Kamose and Ahmose to keep fighting?', 'مين الملكة اللي شجعت ابنيها كامس وأحمس يكملوا الكفاح؟',
+    ['إياح حتب', 'حتشبسوت', 'سبك نفرو'], ['The wife of Seqenenre II.', 'زوجة سقنن رع التاني.'], ['Right.', 'صح! وحكمت نيابة عنهم لحد ما رجعوا منتصرين.']);
+
+  /* Mission 4 · the New Kingdom */
+  await q('sp1b_aten', 'Mission 4: Akhenaten called for the worship of one god. Which one?', 'المهمة ٤: إخناتون دعا لعبادة إله واحد. مين هو؟',
+    ['آتون', 'آمون', 'رع'], ['Its symbol is the sun disk.', 'رمزه قرص الشمس.'], ['Right.', 'صح! دي الثورة الدينية.'], 'point');
+  await q('sp1b_valley', 'Who chose the Valley of the Kings for the tomb of Thutmose I?', 'مين اختار وادي الملوك لمقبرة تحتمس الأول؟',
+    ['المهندس إنيني', 'الوزير إيمحوتب', 'الملك أحمس'], ['The king’s engineer.', 'مهندس الملك.'], ['Right.', 'برافو! مكان خفي ومنعزل.']);
+  await q('sp1b_megiddo', 'At Megiddo, Thutmose III fought the princes of Asia. Who led them?', 'في مجدو حارب تحتمس التالت أمراء آسيا. مين كان قائدهم؟',
+    ['أمير قادش', 'ملك الحيثيين', 'أمير كوش'], ['A prince of a city in Syria.', 'أمير مدينة في سوريا.'], ['Right.', 'صح! وحاصرهم لحد ما استسلموا.']);
+  await q('sp1b_treasure', 'Why is Tutankhamun so famous?', 'ليه توت عنخ آمون مشهور جدًا؟',
+    ['لاكتشاف مقبرته كاملة بكنوزها عام ١٩٢٢م', 'لأنه بنى الهرم الأكبر', 'لأنه طرد الهكسوس'], ['Think of the Valley of the Kings.', 'افتكر وادي الملوك.'], ['Right.', 'برافو! كنوز تعبر عن تقدم الفنون.']);
+  await q('sp1b_abusimbel', 'Ramses II carved two temples here, one for himself and one for his wife. Who was she?', 'رمسيس التاني نحت معبدين هنا، واحد له وواحد لزوجته. مين هي؟',
+    ['نفرتاري', 'نفرتيتي', 'حتشبسوت'], ['Not Akhenaten’s wife.', 'مش زوجة إخناتون.'], ['Right.', 'صح! معابد أبو سمبل.']);
+  await q('sp1b_treaty', 'After the battle of Kadesh against the Hittites, what was signed?', 'بعد معركة قادش ضد الحيثيين، اتوقّع إيه؟',
+    ['أول معاهدة سلام دولية مسجلة في التاريخ', 'اتفاقية لتقسيم مصر', 'معاهدة مع الهكسوس'], ['The Hittite king asked for peace.', 'ملك الحيثيين طلب الصلح.'], ['Right.', 'برافو! عدم اعتداء ومساعدة متبادلة.']);
+  await q('sp1b_seaships', 'Who defeated the Sea Peoples of the Mediterranean?', 'مين هزم شعوب البحر المتوسط؟',
+    ['رمسيس الثالث', 'رمسيس الثاني', 'تحتمس الأول'], ['The real founder of the 20th dynasty.', 'المؤسس الحقيقي للأسرة العشرين.'], ['Right.', 'صح! وتصدى لليبيين كمان.']);
+
+  /* Mission 5 · Egypt and Africa */
+  await q('sp1b_falcon', 'Mission 5: in the Old Kingdom, an Egyptian sacred bird spread to Uganda. Which one?', 'المهمة ٥: في الدولة القديمة انتشر معبود مصري على شكل طائر في أوغندا. إيه هو؟',
+    ['الصقر', 'الحمامة', 'النسر الأمريكي'], ['A bird of prey.', 'طائر جارح.'], ['Right.', 'صح! وانتشر التحنيط في الكونغو.'], 'point');
+  await q('sp1b_music', 'Egyptian musical instruments spread to…', 'الآلات الموسيقية المصرية انتشرت في:',
+    ['غرب إفريقيا', 'شمال أوروبا', 'آسيا الوسطى'], ['Part of our continent.', 'جزء من قارتنا.'], ['Right.', 'برافو!']);
+  await q('sp1b_oil', 'In the Middle Kingdom, what did Egypt give Kush for its ivory and spices?', 'في الدولة الوسطى، مصر كانت بتدي كوش إيه مقابل العاج والتوابل؟',
+    ['الزيوت كزيت الزيتون والنخيل', 'الذهب', 'خشب الأرز'], ['Products of Egyptian farms.', 'منتجات زراعية.'], ['Right.', 'صح! وعملوا محطات تجارية على النيل.']);
+  await q('sp1b_punt', 'Queen Hatshepsut recorded her mission to Punt on the walls of…', 'الملكة حتشبسوت سجلت رحلتها لبلاد بونت على جدران معبد:',
+    ['الدير البحري', 'الكرنك', 'أبيدوس'], ['A temple of terraces under a cliff.', 'معبد مدرج تحت الجبل.'], ['Right.', 'برافو!']);
+  await q('sp1b_temple_kush', 'How did the nobles of Kush dress in the New Kingdom?', 'نبلاء مملكة كوش في الدولة الحديثة كانوا بيلبسوا إزاي؟',
+    ['مثل النخبة المصرية', 'مثل الحيثيين', 'مثل الفينيقيين'], ['They were influenced by Egypt.', 'اتأثروا بجارتهم الشمالية.'], ['Right.', 'صح! واتبنت معابد على الطراز المصري.']);
+}
+
+/* ---------- Stage 3 · Speed Round: which kingdom? ---------- */
+const KINGS = [['الملك زوسر', 'o', 'sp1b_step'], ['الملك خوفو', 'o', 'sp1b_great'], ['الملك خفرع', 'o', 'sp1b_sphinx'], ['الملك أوناس', 'o', 'sp1b_texts'],
+  ['الملك سنوسرت الثالث', 'm', 'sp1b_fort'], ['الملك أمنمحات الثالث', 'm', 'sp1b_lahun'], ['الملكة سبك نفرو', 'm', 'sp1b_hawara'],
+  ['الملكة حتشبسوت', 'n', 'sp1b_deir'], ['الملك توت عنخ آمون', 'n', 'sp1b_treasure'], ['الملك رمسيس الثاني', 'n', 'sp1b_abusimbel'], ['الملك تحتمس الأول', 'n', 'sp1b_valley']];
+const WHY = { o: T('Old Kingdom.', 'الدولة القديمة.'), m: T('Middle Kingdom.', 'الدولة الوسطى.'), n: T('New Kingdom.', 'الدولة الحديثة.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp1b_great');
+  await g.speedRound({ items: KINGS.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Old', 'القديمة'), value: 'o', c: 0 }, { label: T('Middle', 'الوسطى'), value: 'm', c: 1 }, { label: T('New', 'الحديثة'), value: 'n', c: 2 }],
+    ask: T('This ruler belongs to the…', 'الحاكم ده من عصر الدولة:'),
+    intro: T('Speed Round! A ruler and a monument appear. Old, Middle or New Kingdom?', P('جولة السرعة! هيظهر حاكم وأثر من آثاره. من الدولة القديمة ولا الوسطى ولا الحديثة؟ اختار بسرعة!', 'جولة السرعة! هيظهر حاكم وأثر من آثاره. من الدولة القديمة ولا الوسطى ولا الحديثة؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Travel through the ages of ancient Egypt: the pyramid builders, the age of prosperity, the struggle against the Hyksos and the age of military glory, and see how Egypt was linked to Africa.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نسافر عبر عصور مصر القديمة: بناة الأهرام، وعصر الرخاء، والكفاح ضد الهكسوس، وعصر المجد الحربي، ونشوف علاقة مصر بإفريقيا.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نسافر عبر عصور مصر القديمة: بناة الأهرام، وعصر الرخاء، والكفاح ضد الهكسوس، وعصر المجد الحربي، ونشوف علاقة مصر بإفريقيا.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the ages of ancient Egypt, their famous kings and queens, the struggle against the Hyksos and Egypt’s ties with Africa. Next, try the questions of this unit.',
+      P('أصبحت تعرف عصور مصر القديمة وأشهر ملوكها وملكاتها، والكفاح ضد الهكسوس، وعلاقة مصر بإفريقيا. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين عصور مصر القديمة وأشهر ملوكها وملكاتها، والكفاح ضد الهكسوس، وعلاقة مصر بإفريقيا. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
