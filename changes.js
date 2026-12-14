@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-14', title: 'مراجعة وحدة إفريقيا للصف الأول الإعدادي',
+    items: [
+      { text: 'إصلاح ١٩ تلميحًا كانت تكشف الإجابة في الأسئلة واللعبة', links: [{ label: 'مستكشف إفريقيا', href: 'studies-africa.html', ch: 'sp1u1' }] }
+    ] },
   { date: '2026-12-14', title: 'الدراسات الاجتماعية للصف الأول الإعدادي: الوحدة الأولى',
     items: [
       { text: 'وحدة «الملامح الطبيعية لقارة إفريقيا وحضاراتها القديمة»: 268 سؤالًا بتلميح لكل سؤال، وخرائط لإفريقيا تضغط عليها' },

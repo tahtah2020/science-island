@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261214t225131">
+<link rel="stylesheet" href="game_kit.css?v=20261214t230808">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Africa Explorer.</noscript>
-<script src="firebase-config.js?v=20261214t225131"></script>
-<script src="chapters.js?v=20261214t225131"></script>
-<script src="common.js?v=20261214t225131"></script>
-<script src="studies/sp1u1_art.js?v=20261214t225131"></script>
-<script src="game_kit.js?v=20261214t225131"></script>
+<script src="firebase-config.js?v=20261214t230808"></script>
+<script src="chapters.js?v=20261214t230808"></script>
+<script src="common.js?v=20261214t230808"></script>
+<script src="studies/sp1u1_art.js?v=20261214t230808"></script>
+<script src="game_kit.js?v=20261214t230808"></script>
 <script>
 (() => {
 'use strict';
@@ -72,7 +72,7 @@ async function stage1() {
     P('أهلًا يا مستكشف! إفريقيا ثاني أكبر قارات العالم. اضغط على البحر اللي بيحدها من الشمال ويفصلها عن أوروبا.', 'أهلًا يا مستكشفة! إفريقيا ثاني أكبر قارات العالم. اضغطي على البحر اللي بيحدها من الشمال ويفصلها عن أوروبا.'),
     ['North is at the top.', 'الشمال فوق.'], ['Right, the Mediterranean.', 'صح! البحر المتوسط.']);
   await tapQ('afSeas', SEAS, 'afAtl', 'Now tap the ocean in the west that separates Africa from the two Americas.', P('دلوقتي اضغط على المحيط اللي في الغرب ويفصلها عن الأمريكتين.', 'دلوقتي اضغطي على المحيط اللي في الغرب ويفصلها عن الأمريكتين.'),
-    ['West is on the left.', 'الغرب على الشمال (يسار الخريطة).'], ['Right, the Atlantic Ocean.', 'برافو! المحيط الأطلنطي.']);
+    ['West is on the left.', 'الغرب على يسار الخريطة.'], ['Right, the Atlantic Ocean.', 'برافو! المحيط الأطلنطي.']);
   await tapQ('afSeas', SEAS, 'afRed', 'Tap the long narrow sea that separates Africa from Asia in the north-east.', P('اضغط على البحر الطويل الضيق اللي بيفصل إفريقيا عن آسيا في الشمال الشرقي.', 'اضغطي على البحر الطويل الضيق اللي بيفصل إفريقيا عن آسيا في الشمال الشرقي.'),
     ['Between Africa and the Arabian Peninsula.', 'بين إفريقيا وشبه الجزيرة العربية.'], ['Right, the Red Sea.', 'صح! البحر الأحمر، ومعاه المحيط الهندي.']);
   await tapQ('afStraits', STR, 'afGib', 'Africa comes close to Europe at a strait. Tap it.', P('إفريقيا بتقرب من أوروبا عند مضيق. اضغط عليه.', 'إفريقيا بتقرب من أوروبا عند مضيق. اضغطي عليه.'),
@@ -123,9 +123,9 @@ async function stage2() {
   await q('sp1_kili', 'Why is there ice on top of Kilimanjaro although it is near the Equator?', 'ليه فيه جليد فوق قمة كلمنجارو مع إنه في المنطقة الاستوائية الحارة؟',
     ['لأنه أعلى قمة جبلية في إفريقيا', 'لأنه جنب القطب', 'لأنه في الصحراء'], ['The higher you go, the colder.', 'كل ما نطلع لفوق الجو بيبرد.'], ['Right.', 'برافو! وده بيجذب السياح.']);
   await q('sp1_nile_fields', 'The fertile soil of the Nile valley plains came from silt carried from…', 'تربة سهول وادي النيل الخصبة اتكونت من طمي جاي من:',
-    ['هضبة الحبشة', 'جبال أطلس', 'الصحراء الكبرى'], ['The highest plateau.', 'أعلى هضبة.'], ['Right.', 'صح! السهول الفيضية صالحة للزراعة.']);
+    ['هضبة الحبشة', 'جبال أطلس', 'الصحراء الكبرى'], ['Heavy summer rains fall on it.', 'عليها أمطار صيفية غزيرة.'], ['Right.', 'صح! السهول الفيضية صالحة للزراعة.']);
   await q('sp1_med_coast', 'The coastal plains of the Mediterranean are narrow in the Arab Maghreb because…', 'سهول البحر المتوسط بتضيق في بلاد المغرب العربي بسبب:',
-    ['قرب جبال أطلس من الساحل', 'قرب نهر النيل', 'كثرة الواحات'], ['Mountains near the coast make plains narrow.', 'الجبال القريبة من الساحل بتضيّق السهل.'], ['Right.', 'برافو! أما في شمال مصر فهي واسعة.']);
+    ['قرب جبال أطلس من الساحل', 'قرب نهر النيل', 'كثرة الواحات'], ['Think of the landforms of the north-west.', 'السبب في تضاريس الشمال الغربي.'], ['Right.', 'برافو! أما في شمال مصر فهي واسعة.']);
   await q('sp1_island', 'The largest island of Africa, in the Indian Ocean, is…', 'أكبر جزر إفريقيا، في المحيط الهندي، هي:',
     ['مدغشقر', 'جزر القُمر', 'سيناء'], ['The Mozambique Channel separates it from the coast.', 'مضيق موزمبيق بيفصلها عن الساحل.'], ['Right.', 'صح! وجزر القُمر في شمالها الغربي.']);
 
@@ -141,7 +141,7 @@ async function stage2() {
   await q('sp1_well', 'In which country did Egypt dig dozens of wells?', 'في أي دولة حفرت مصر عشرات الآبار؟',
     ['كينيا', 'تونس', 'ليبيا'], ['A country in East Africa.', 'دولة في شرق إفريقيا.'], ['Right.', 'صح! وأنشأت مركز بحوث مائية في تنزانيا.']);
   await q('sp1_meeting', 'The Nile basin countries formed a group in 1983 called «Undugu». What does the word mean?', 'دول حوض النيل كوّنت تجمع سنة ١٩٨٣ اسمه «الأندوجو». معناه إيه؟',
-    ['الإخاء', 'المحبة', 'العهد'], ['A word in Swahili about brothers.', 'كلمة سواحلية عن الإخوة.'], ['Right.', 'برافو! ومصر صاحبة الفكرة.']);
+    ['الإخاء', 'المحبة', 'العهد'], ['A Swahili word about cooperation between countries.', 'كلمة سواحلية عن التعاون والقرب بين الدول.'], ['Right.', 'برافو! ومصر صاحبة الفكرة.']);
 
   /* Mission 5 · ancient civilizations (lesson 3) */
   await tapQ('afCivs', ['afEgy', 'afKush', 'afAksum', 'afCarth'], 'afKush', 'Mission 5: tap the place of the Kush civilization.', P('المهمة ٥: اضغط على مكان حضارة كوش.', 'المهمة ٥: اضغطي على مكان حضارة كوش.'),
@@ -153,7 +153,7 @@ async function stage2() {
   await tapQ('afCivs', ['afEgy', 'afKush', 'afAksum', 'afCarth'], 'afCarth', 'Tap the civilization that was not linked to the Nile and lived on trade.', P('اضغط على الحضارة اللي ماارتبطتش بالنيل وقامت على التجارة.', 'اضغطي على الحضارة اللي ماارتبطتش بالنيل وقامت على التجارة.'),
     ['On the Mediterranean coast.', 'على ساحل البحر المتوسط.'], ['Right, Carthage.', 'صح! قرطاج في تونس حاليًا.']);
   await q('sp1_trade_ship', 'Who founded the city of Carthage?', 'مين أسس مدينة قرطاج؟',
-    ['الفينيقيون', 'الكوشيون', 'البرتغاليون'], ['Traders who sailed from Phoenicia to Spain.', 'تجار كانوا بيبحروا من فينيقيا لإسبانيا.'], ['Right.', 'برافو! لتأمين رحلاتهم التجارية.']);
+    ['الفينيقيون', 'الكوشيون', 'البرتغاليون'], ['Traders from the east of the Mediterranean.', 'تجار من شرق البحر المتوسط كانوا بيأمّنوا رحلاتهم لإسبانيا.'], ['Right.', 'برافو! لتأمين رحلاتهم التجارية.']);
 }
 
 /* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
