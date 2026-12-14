@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261214t223914">
+<link rel="stylesheet" href="common.css?v=20261214t224442">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -258,10 +258,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261214t223914"></script>
-<script src="chapters.js?v=20261214t223914"></script>
-<script src="wardrobe_items.js?v=20261214t223914"></script>
-<script src="common.js?v=20261214t223914"></script>
+<script src="firebase-config.js?v=20261214t224442"></script>
+<script src="chapters.js?v=20261214t224442"></script>
+<script src="wardrobe_items.js?v=20261214t224442"></script>
+<script src="common.js?v=20261214t224442"></script>
 <script>
 (async () => {
   'use strict';
@@ -541,6 +541,8 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
       + sec(T('🏁 The weekly race', '🏁 سباق الأسبوع'), [
         T('It starts from zero every Saturday.', 'بيبدأ من الصفر كل سبت.'),
         T(`The first ${D} points of the day count fully. Then each point counts half (up to 1000 points that day), a fifth (up to 2000), a tenth (up to 2500). So at most ${SI.RACE_MAX} race points a day. Every point still raises your level and the Hall of fame.`, SI.G(`أول ${D} نقطة في اليوم بتتحسب كاملة. بعدها النقطة بتتحسب بنص قيمتها لحد 1000 نقطة، وبخُمس قيمتها لحد 2000، وبعُشر قيمتها لحد 2500. يعني أقصى حاجة ${SI.RACE_MAX} نقطة سباق في اليوم. وكل نقطة بتعلّي مستواك ولوحة الشرف.`, `أول ${D} نقطة في اليوم بتتحسب كاملة. بعدها النقطة بتتحسب بنص قيمتها لحد 1000 نقطة، وبخُمس قيمتها لحد 2000، وبعُشر قيمتها لحد 2500. يعني أقصى حاجة ${SI.RACE_MAX} نقطة سباق في اليوم. وكل نقطة بتعلّي مستواكي ولوحة الشرف.`)),
+        T('A day you do not play adds nothing to the race, and you cannot make it all up in one day.', SI.G('اليوم اللي ما تلعبش فيه ما بيتحسبلكش فيه نقاط في السباق، ومينفعش تعوّضه كله في يوم واحد.', 'اليوم اللي ما تلعبيش فيه ما بيتحسبلكيش فيه نقاط في السباق، ومينفعش تعوّضيه كله في يوم واحد.')),
+        T('Being away never deletes your points, level or certificates.', SI.G('الغياب عمره ما بيمسح نقاطك ولا مستواك ولا شهاداتك.', 'الغياب عمره ما بيمسح نقاطك ولا مستواكي ولا شهاداتك.')),
         T('«My grade»: students of your grade. «Everyone»: all grades.', SI.G('«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.', '«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.'))])
       + sec(T('🏆 Hall of fame', '🏆 لوحة الشرف'), [
         T('All your points since your first day. They are never deleted.', SI.G('كل نقاطك من أول يوم، وما بتتمسحش أبدًا.', 'كل نقاطك من أول يوم، وما بتتمسحش أبدًا.')),

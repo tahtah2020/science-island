@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-14', title: 'قواعد اللعب: إيه اللي بيحصل لو غبت',
+    items: [
+      { text: 'سطرين في سباق الأسبوع: يوم الغياب ما بيتحسبش ومينفعش يتعوّض كله في يوم، والغياب ما بيمسحش النقاط ولا المستوى ولا الشهادات', links: [{ label: 'قواعد اللعب', href: 'champions.html#rules' }] }
+    ] },
   { date: '2026-12-14', title: 'سباق الأسبوع: النقاط بعد ٥٠٠ بتتحسب بقيمة أقل، والتعادل والتكرار في نجوم متفوّق',
     items: [
       { text: 'أول ٥٠٠ نقطة في اليوم كاملة، بعدها النص لحد ١٠٠٠، الخُمس لحد ٢٠٠٠، العُشر لحد ٢٥٠٠ (أقصى ١٠٠٠ نقطة سباق في اليوم)' },
