@@ -323,7 +323,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     else if (p.wr == null) p.wr = Math.min(Math.max(0, before - (p.wkB || 0)), RACE_DAY * weekDaysIn());   // first gain after the 6 Dec change
     const d = today(); if (p.wrD !== d) { p.wrD = d; p.wrN = 0; p.dx = 0; }
     p.dx = (p.dx || 0) + n;   // all the points won today (11 Dec 2026: shown beside the race so the child sees points above the daily limit)
-    const add = Math.min(n, Math.max(0, RACE_DAY - (p.wrN || 0))); p.wrN = (p.wrN || 0) + add; p.wr = (p.wr || 0) + add;
+    const add = Math.max(0, raceOfDay(p.dx) - (p.wrN || 0)); p.wrN = (p.wrN || 0) + add; p.wr = (p.wr || 0) + add;   // 15 Dec 2026: points above RACE_DAY count less (RACE_TIERS)
     p.lx = today();   // the last day the player earned points (the aquarium: a fish eats only on days its student plays)
     let s = 'science'; try { s = subjectId() || 'science'; } catch (e) {}
     p.sx = p.sx || {}; p.sx[s] = (p.sx[s] || 0) + n;
@@ -334,20 +334,33 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
      goes to the child's total XP, level and the Hall of fame. Before the change a child's race points = this week's XP, at most
      RACE_DAY for each day of the week so far. */
   const RACE_DAY = 500;
+  /* 15 Dec 2026 (owner): above RACE_DAY a point still counts in the race, but less and less, so fewer children tie on 500 and
+     the gaps stay small: 0-500 full, 500-1000 half, 1000-2000 a fifth, 2000-2500 a tenth, then nothing (at most RACE_MAX a day).
+     Each tier: [points won today where it ends, share of a point]. «⭐ نقاطي» always gets every point. */
+  const RACE_TIERS = [[500, 1], [1000, .5], [2000, .2], [2500, .1]];
+  function raceOfDay(dx) {
+    let r = 0, from = 0; dx = Math.max(0, dx || 0);
+    for (const [to, k] of RACE_TIERS) { if (dx <= from) break; r += (Math.min(dx, to) - from) * k; from = to; }
+    return r;
+  }
+  const RACE_MAX = raceOfDay(1e9);
+  const raceRate = dx => { for (const [to, k] of RACE_TIERS) if ((dx || 0) < to) return k; return 0; };
   const weekDaysIn = () => Math.floor((Date.now() - new Date(weekKey() + 'T00:00:00')) / 864e5) + 1;
   const raceXP = () => { const p = prof(); if (p.wkK !== weekKey()) return 0; return Math.floor(p.wr != null ? p.wr : Math.min(weekXP(), RACE_DAY * weekDaysIn())); };
   const raceToday = () => { const p = prof(); return p.wrD === today() ? Math.floor(p.wrN || 0) : 0; };
   const pointsToday = () => { const p = prof(); return p.wrD === today() ? Math.floor(Math.max(p.dx || 0, p.wrN || 0)) : 0; };
   /* the child's two scores with the same names on every page (owner, 11 Dec 2026): «⭐ نقاطي» = all points (level, Hall of fame),
      «🏁 سباق الأسبوع» = at most RACE_DAY a day; «📅 النهارده» shows how today's points split between the two */
+  const rateTxt = (k, l) => l === 'en' ? ({ .5: 'half', .2: 'a fifth', .1: 'a tenth' }[k] || 'in full') : ({ .5: 'بنص قيمتها', .2: 'بخُمس قيمتها', .1: 'بعُشر قيمتها' }[k] || 'كاملة');
   function scoreLines() {
     const all = xp(), race = raceXP(), day = pointsToday(), dr = raceToday(), extra = Math.max(0, day - dr);
     return {
       mine: T(`⭐ My points: ${all}`, `⭐ نقاطي: ${all}`),
       race: T(`🏁 Week race: ${race}`, `🏁 سباق الأسبوع: ${race}`),
-      today: !day ? T(`📅 Today: no points yet (up to ${RACE_DAY} count in the race)`, `📅 النهارده: لسه مفيش نقاط (لحد ${RACE_DAY} بتتحسب في السباق)`)
-        : extra ? T(`📅 Today: ${day} points = ${dr} in the race (full) + ${extra} more to My points`, `📅 النهارده: ${day} نقطة = ${dr} في السباق (اكتمل) + ${extra} زيادة في نقاطي`)
-        : T(`📅 Today: ${day} points, ${dr} of ${RACE_DAY} in the race`, `📅 النهارده: ${day} نقطة، ${dr} من ${RACE_DAY} في السباق`)
+      today: !day ? T(`📅 Today: no points yet (the first ${RACE_DAY} count fully in the race)`, `📅 النهارده: لسه مفيش نقاط (أول ${RACE_DAY} بتتحسب كاملة في السباق)`)
+        : day <= RACE_DAY ? T(`📅 Today: ${day} points, ${dr} of ${RACE_DAY} in the race`, `📅 النهارده: ${day} نقطة، ${dr} من ${RACE_DAY} في السباق`)
+        : dr >= RACE_MAX ? T(`📅 Today: ${day} points, ${dr} in the race (today's most) + the rest in My points`, `📅 النهارده: ${day} نقطة، منها ${dr} في السباق (أقصى النهارده) والباقي في «⭐ نقاطي»`)
+        : T(`📅 Today: ${day} points, ${dr} in the race (now each point counts ${rateTxt(raceRate(day), 'en')})`, `📅 النهارده: ${day} نقطة، منها ${dr} في السباق (النقطة دلوقتي بتتحسب ${rateTxt(raceRate(day), 'ar')})`)
     };
   }
   /* the race boards moved to a new key on 6 Dec 2026 (the Friday that ends the week, still a date for the Firestore rules), so
@@ -490,8 +503,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const k = 'si.racecap.' + p.id; try { if (localStorage.getItem(k) === today()) return; localStorage.setItem(k, today()); } catch (e) { return; }
     const t = document.createElement('div');
     t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(31,61,87,.25)';
-    t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points. Keep playing: every point still goes to ⭐ My points (your level and the Hall of fame), and the race goes on tomorrow ⭐`,
-      G(`يوم رائع! وصلت لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّل لعب: كل نقطة بتروح لـ «⭐ نقاطي» (مستواك ولوحة الشرف)، والسباق يكمل بكرة ⭐`, `يوم رائع! وصلتي لـ ${RACE_DAY} نقطة في سباق الأسبوع النهارده. كمّلي لعب: كل نقطة بتروح لـ «⭐ نقاطي» (مستواكي ولوحة الشرف)، والسباق يكمل بكرة ⭐`));
+    t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points 🎯 Keep playing: from now on each point counts half in the race, and fully in ⭐ My points.`,
+      G(`برافو! كمّلت هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّل لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`, `برافو! كمّلتي هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّلي لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`));
     document.body.appendChild(t); setTimeout(() => t.remove(), 8000);
   }
 
@@ -856,13 +869,32 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         return { rows: rows.filter(r => (cards[r.id] || {}).grade === g), fallback: true };
       } catch (e) { console.warn(e); return null; }
     },
+    /* 15 Dec 2026 (owner's screenshot: «Bassil» and «Toti» twice): one child can have two entries, the old device id (before he
+       got a recovery code, or a second device without a code) and the code id (32 hex). The rules forbid deleting, so the list
+       hides them: a device-id row whose name matches a code-id row with at least its score, and a second row with the same name
+       AND the same score. Equal scores: who reached it first ranks higher. */
+    tidy(rows) {
+      const ms = r => { const a = r.at; return a && a.toMillis ? a.toMillis() : a && a.seconds ? a.seconds * 1e3 : +a || 0; };
+      const nm = r => String(r.name || '').trim().toLowerCase(), isCode = id => /^[0-9a-f]{32}$/.test(id || '');
+      const out = [], best = {};
+      rows.slice().sort((a, b) => b.score - a.score || ms(a) - ms(b)).forEach(r => { if (isCode(r.id)) best[nm(r)] = Math.max(best[nm(r)] || 0, r.score); });
+      const seen = new Set();
+      rows.slice().sort((a, b) => b.score - a.score || ms(a) - ms(b)).forEach(r => {
+        const k = nm(r);
+        if (!isCode(r.id) && best[k] != null && r.score <= best[k] && r.id !== this._myId) return;
+        if (seen.has(k + '|' + r.score)) return;
+        seen.add(k + '|' + r.score); out.push(r);
+      });
+      return out;
+    },
     async topOf(kind = 'all', n = 10) {
       if (kind === 'all') return this.top(n);
-      if (kind === 'wgrade') { const r = await this.wgradeRows(); return r ? { online: true, rows: r.rows.slice(0, n), fallback: r.fallback } : { online: false, rows: [] }; }
+      this._myId = await this.myId();
+      if (kind === 'wgrade') { const r = await this.wgradeRows(); return r ? { online: true, rows: this.tidy(r.rows).slice(0, n), fallback: r.fallback } : { online: false, rows: [] }; }
       const db = await this.ready(); if (!db) return { online: false, rows: [] };
       try {
-        const fs = this._fs, ss = await fs.getDocs(fs.query(this.col(kind), fs.orderBy('score', 'desc'), fs.limit(n)));
-        return { online: true, rows: ss.docs.map(d => Object.assign({ id: d.id }, d.data())) };
+        const fs = this._fs, ss = await fs.getDocs(fs.query(this.col(kind), fs.orderBy('score', 'desc'), fs.limit(n + 15)));
+        return { online: true, rows: this.tidy(ss.docs.map(d => Object.assign({ id: d.id }, d.data()))).slice(0, n) };
       } catch (e) { console.warn(e); return { online: true, rows: [], failed: true }; }
     },
     /* my place on a board, and the child just above me (to say how many points to pass him) */
@@ -987,11 +1019,12 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     async top(n = 10) {
       const db = await this.ready();
       if (db) {
-        const a = await this.activeRows(); if (a) return { online: true, rows: a.rows.slice(0, n) };
+        this._myId = await this.myId();
+        const a = await this.activeRows(); if (a) return { online: true, rows: this.tidy(a.rows).slice(0, n) };
         try {
-          const fs = this._fs, q = fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.orderBy('score', 'desc'), fs.limit(n));
+          const fs = this._fs, q = fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.orderBy('score', 'desc'), fs.limit(n + 15));
           const ss = await fs.getDocs(q);
-          return { online: true, rows: ss.docs.map(d => Object.assign({ id: d.id }, d.data())) };
+          return { online: true, rows: this.tidy(ss.docs.map(d => Object.assign({ id: d.id }, d.data()))).slice(0, n) };
         } catch (e) { console.warn(e); }
       }
       return { online: false, rows: this.localRows().slice(0, n) };
@@ -2083,7 +2116,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
-    weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
+    weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}

@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-14', title: 'سباق الأسبوع: النقاط بعد ٥٠٠ بتتحسب بقيمة أقل، والتعادل والتكرار في نجوم متفوّق',
+    items: [
+      { text: 'أول ٥٠٠ نقطة في اليوم كاملة، بعدها النص لحد ١٠٠٠، الخُمس لحد ٢٠٠٠، العُشر لحد ٢٥٠٠ (أقصى ١٠٠٠ نقطة سباق في اليوم)' },
+      { text: 'المتساويين في النقاط بياخدوا نفس المركز ومكتوب «متعادل»، والفرق بيتكتب حقيقي' },
+      { text: 'الطالب اللي له سجلين (قبل وبعد رمز الاستعادة) بيظهر مرة واحدة', links: [{ label: 'نجوم متفوّق', href: 'champions.html' }] }
+    ] },
   { date: '2026-12-12', title: 'Prep 2 Science units 2-4 · علوم تانية إعدادي الوحدات ٢-٤',
     items: [
       { text: 'Unit 2 Matter and Chemical Reactions, Arabic and English, 132 phrasings, game Reaction Lab · الوحدة الثانية المادة والتفاعلات الكيميائية، عربي ولغات، ١٣٢ صيغة، لعبة معمل التفاعلات' },

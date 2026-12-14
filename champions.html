@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261212t215923">
+<link rel="stylesheet" href="common.css?v=20261214t223914">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -258,10 +258,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261212t215923"></script>
-<script src="chapters.js?v=20261212t215923"></script>
-<script src="wardrobe_items.js?v=20261212t215923"></script>
-<script src="common.js?v=20261212t215923"></script>
+<script src="firebase-config.js?v=20261214t223914"></script>
+<script src="chapters.js?v=20261214t223914"></script>
+<script src="wardrobe_items.js?v=20261214t223914"></script>
+<script src="common.js?v=20261214t223914"></script>
 <script>
 (async () => {
   'use strict';
@@ -278,9 +278,9 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   const paintScores = () => { const sc = SI.scoreLines(); $('#msMine').textContent = sc.mine; $('#msRace').textContent = sc.race; $('#msToday').textContent = sc.today; };
   paintScores();
   const INFO = {
-    wgrade: T(`This week’s points, ${SI.gradeName()} only, up to ${SI.RACE_DAY} a day: playing every day wins. A new race starts every Saturday: all your points are always kept in ⭐ My points and the Hall of fame.`,
-      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس، وبيتحسب منها ${SI.RACE_DAY} نقطة بس في اليوم، فاللي يلعب كل يوم يكسب. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في «⭐ نقاطي» ولوحة الشرف.`),
-    week: T(`This week’s points, all grades, up to ${SI.RACE_DAY} a day. A new race every Saturday.`, `نقاط الأسبوع ده لكل الصفوف، لحد ${SI.RACE_DAY} نقطة في اليوم. سباق جديد كل سبت.`),
+    wgrade: T(`This week’s points, ${SI.gradeName()} only. The first ${SI.RACE_DAY} a day count fully, more count less (at most ${SI.RACE_MAX} a day): playing every day wins. A new race starts every Saturday: all your points are always kept in ⭐ My points and the Hall of fame.`,
+      `نقاط الأسبوع ده لطلاب ${SI.gradeName()} بس. أول ${SI.RACE_DAY} نقطة في اليوم بتتحسب كاملة، واللي بعدها بقيمة أقل (أقصى حاجة ${SI.RACE_MAX} في اليوم)، فاللي يلعب كل يوم يكسب. السباق بيبدأ من جديد كل سبت، ونقاطك كلها محفوظة في «⭐ نقاطي» ولوحة الشرف.`),
+    week: T(`This week’s points, all grades. The first ${SI.RACE_DAY} a day count fully, more count less. A new race every Saturday.`, `نقاط الأسبوع ده لكل الصفوف. أول ${SI.RACE_DAY} نقطة في اليوم كاملة، واللي بعدها بقيمة أقل. سباق جديد كل سبت.`),
     all: T(`⭐ My points: all the points since the start, never deleted. Only students who played in the last ${LB.ACTIVE_DAYS} days are listed.`, `«⭐ نقاطي»: كل النقاط من أول يوم، وما بتتمسحش أبدًا. القائمة بتعرض اللي لعبوا في آخر ${LB.ACTIVE_DAYS} أيام بس.`)
   };
   const youTxt = T('YOU', SI.G('أنت', 'أنتِ'));
@@ -320,6 +320,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   /* podium (owner, 7 Nov 2026: back from the pyramid, which did not fit phones): top 3 on steps, #1 in the middle with the crown,
      Reesho the explorer flies beside it; 4-10 as rows with the gap to the child above. Tap anyone = details sheet. */
   let shown = [];
+  /* 15 Dec 2026: equal scores share a place («متعادل»), and the gap is the real difference (not difference + 1) */
+  const rankOf = (rows, i) => { let k = i; while (k > 0 && rows[k - 1].score === rows[i].score) k--; return k + 1; };
+  const gapTxt = (rows, i) => { const up = rows[i - 1], gap = up.score - rows[i].score, ur = rankOf(rows, i - 1);
+    return gap ? T(`${gap} behind #${ur}`, `ناقص ${gap} عن #${ur}`) : T(`Tied with #${ur}`, `متعادل مع #${ur}`); };
   function draw(rows, k) {
     const pod = $('#podium'), list = $('#list'); pod.style.opacity = '';
     shown = rows;
@@ -341,9 +345,9 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
     list.hidden = !rest.length;
     list.innerHTML = rest.map((r, j) => {
       const i = j + 3, up = rows[i - 1], gap = up.score - r.score;
-      return `<li class="row${r.id === myId ? ' me' : ''}" data-i="${i}" tabindex="0" role="button"><span class="r">${i + 1}</span>${avatar(r)}
+      return `<li class="row${r.id === myId ? ' me' : ''}" data-i="${i}" tabindex="0" role="button"><span class="r">${rankOf(rows, i)}</span>${avatar(r)}
         <div class="who"><div class="nm" data-you="${youTxt}">${esc(r.name)}</div>${badgesOf(r, k, i)}</div>
-        <div class="sc">${r.score}<span class="gap">${T(`${gap + 1} to pass #${i}`, `ناقص ${gap + 1} عن #${i}`)}</span><div class="bar"><i style="width:${Math.max(6, Math.round(100 * r.score / Math.max(1, up.score)))}%"></i></div></div></li>`;
+        <div class="sc">${r.score}<span class="gap">${gapTxt(rows, i)}</span><div class="bar"><i style="width:${Math.max(6, Math.round(100 * r.score / Math.max(1, up.score)))}%"></i></div></div></li>`;
     }).join('');
     document.querySelectorAll('#podium [data-i], #list [data-i]').forEach(el => {
       el.onclick = () => details(+el.dataset.i, k);
@@ -354,11 +358,11 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   function details(i, k) {
     const r = shown[i]; if (!r) return;
     $('#detAv').innerHTML = avatar(r);
-    $('#detH').textContent = `#${i + 1} · ${r.name}`;
+    $('#detH').textContent = `#${rankOf(shown, i)} · ${r.name}`;
     $('#detSc').textContent = `${r.score} ⭐`;
     $('#detBdg').innerHTML = badgesOf(r, k, i) || '';
     const up = shown[i - 1];
-    $('#detGap').textContent = i === 0 ? T('On the golden capstone! 👑', 'فوق القمة الذهبية! 👑') : T(`${up.score - r.score + 1} points from #${i}`, `ناقص ${up.score - r.score + 1} نقطة ويطلع مكان #${i}`);
+    $('#detGap').textContent = i === 0 ? T('On the golden capstone! 👑', 'فوق القمة الذهبية! 👑') : up.score === r.score ? T(`Tied with #${rankOf(shown, i - 1)}: one more point and you pass!`, `متعادل مع #${rankOf(shown, i - 1)}: نقطة واحدة ويعدّيه!`) : T(`${up.score - r.score} points behind #${rankOf(shown, i - 1)}`, `ناقص ${up.score - r.score} نقطة عن #${rankOf(shown, i - 1)}`);
     $('#detVeil').hidden = false; $('#detClose').focus();
   }
   $('#detClose').onclick = () => { $('#detVeil').hidden = true; };
@@ -386,6 +390,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
       return;
     }
     $('#meT2').innerHTML = m.rank === 1 ? T('👑 You are number 1!', SI.G('👑 إنت رقم ١!', '👑 إنتي رقم ١!'))
+      : m.above && m.above.score === m.score ? T(`Tied with <b>${esc(m.above.name)}</b>: 1 more point and you pass!`, `متعادل مع <b>${esc(m.above.name)}</b>: نقطة واحدة وتسبقه!`)
       : m.above ? T(`${m.above.score - m.score + 1} more points to pass <b>${esc(m.above.name)}</b>!`, `باقي لك ${m.above.score - m.score + 1} نقطة وتسبق <b>${esc(m.above.name)}</b>!`) : '';
     $('#meRk').innerHTML = `#${m.rank}<small>${T('rank', 'ترتيبك')}</small>`;
     if (k === 'all') celebrate(m.rank);
@@ -535,7 +540,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
         T('A new lesson or an adventure gives full points again.', SI.G('درس جديد أو مغامرة بيدّوك نقاط كاملة من تاني.', 'درس جديد أو مغامرة بيدّوكي نقاط كاملة من تاني.'))])
       + sec(T('🏁 The weekly race', '🏁 سباق الأسبوع'), [
         T('It starts from zero every Saturday.', 'بيبدأ من الصفر كل سبت.'),
-        T(`Up to ${D} points a day count in the race. Points above that still raise your level and the Hall of fame.`, SI.G(`بيتحسب فيه لحد ${D} نقطة في اليوم بس. النقاط الزيادة بتعلّي مستواك ولوحة الشرف.`, `بيتحسب فيه لحد ${D} نقطة في اليوم بس. النقاط الزيادة بتعلّي مستواكي ولوحة الشرف.`)),
+        T(`The first ${D} points of the day count fully. Then each point counts half (up to 1000 points that day), a fifth (up to 2000), a tenth (up to 2500). So at most ${SI.RACE_MAX} race points a day. Every point still raises your level and the Hall of fame.`, SI.G(`أول ${D} نقطة في اليوم بتتحسب كاملة. بعدها النقطة بتتحسب بنص قيمتها لحد 1000 نقطة، وبخُمس قيمتها لحد 2000، وبعُشر قيمتها لحد 2500. يعني أقصى حاجة ${SI.RACE_MAX} نقطة سباق في اليوم. وكل نقطة بتعلّي مستواك ولوحة الشرف.`, `أول ${D} نقطة في اليوم بتتحسب كاملة. بعدها النقطة بتتحسب بنص قيمتها لحد 1000 نقطة، وبخُمس قيمتها لحد 2000، وبعُشر قيمتها لحد 2500. يعني أقصى حاجة ${SI.RACE_MAX} نقطة سباق في اليوم. وكل نقطة بتعلّي مستواكي ولوحة الشرف.`)),
         T('«My grade»: students of your grade. «Everyone»: all grades.', SI.G('«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.', '«أسبوع صفّي»: طلاب صفك بس. «أسبوع الكل»: كل الصفوف.'))])
       + sec(T('🏆 Hall of fame', '🏆 لوحة الشرف'), [
         T('All your points since your first day. They are never deleted.', SI.G('كل نقاطك من أول يوم، وما بتتمسحش أبدًا.', 'كل نقاطك من أول يوم، وما بتتمسحش أبدًا.')),
