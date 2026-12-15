@@ -443,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261214t234024"></script>
-<script src="chapters.js?v=20261214t234024"></script>
-<script src="common.js?v=20261214t234024"></script>
+<script src="firebase-config.js?v=20261215t094203"></script>
+<script src="chapters.js?v=20261215t094203"></script>
+<script src="common.js?v=20261215t094203"></script>
 <script>
 (() => {
 'use strict';
@@ -2037,7 +2037,7 @@ function buildSecPaper(pool, EX, last) {
   });
   return paper;
 }
-async function playExam(paper) {
+async function playExam(paper, EX) {   // EX = the test from examMain (it was read here without being passed: «EX is not defined», 12-15 Dec 2026)
   if (EX && EX.final) paper.flat().forEach(q => { q.tries = 2; });   // final review: two tries per item (owner, 12 Dec 2026)
   const flat = paper.flat(), dots = [], perQ = paper.map(() => 0), perCh = {}, wrong = [];
   const qMarks = paper.map(qs => qs.reduce((n, q) => n + q.exam.marks, 0));
@@ -2176,7 +2176,7 @@ async function examMain() {
     + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة ليك')}: <b>${prev.best} / ${prev.of || EX.of || (EX.layout === 'school' ? 17 : 20)}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
   SI.voice('boss');
   track('quiz_start', { mode: 'exam', exam: EX.id });
-  const res = await playExam(paper);
+  const res = await playExam(paper, EX);
   examResults(EX, res, total);
 }
 

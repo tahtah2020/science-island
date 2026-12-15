@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-15', title: 'Final review opens again',
+    items: [
+      { text: 'Final review and Exam Hall tests stopped after the start button since 12 Dec (EX is not defined in playExam); playExam now gets the test' }
+    ] },
   { date: '2026-12-14', title: 'Prep 1 Studies unit 2: picture fixes',
     items: [
       { text: 'Remade 4 pictures (Memphis, Megiddo, Hawara, the Great Pyramid) and added 3 neutral ones so no picture shows its answer', links: [{ label: 'رحلة عبر عصور مصر', href: 'studies-pharaohs.html', ch: 'sp1u2' }] }
