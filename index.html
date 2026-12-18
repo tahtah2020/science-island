@@ -388,7 +388,7 @@ details.about>*:not(summary){margin-inline:18px}
   if (list.length) {
     const sb = $('#starsBtn'); sb.hidden = false; $('#aqTile').classList.add('full');   // 3 tiles: the aquarium takes the whole row
     sb.onclick = e => { const cur = SI.player && SI.player(); if (!cur) { e.preventDefault(); show('stepWho'); $('#stepWho').scrollIntoView({ behavior: 'smooth' }); } };
-    SI.LB.top(1).then(async t => {
+    SI.LB.leader().then(async t => {
       const r = (t.rows || [])[0]; if (!r) return;
       $('#starsSub').innerHTML = `👑 في القمة: <bdi>${SI.esc(r.name)}</bdi>`;
       const face = $('#topAv .face'); face.textContent = [...String(r.name)][0] || '⭐';   // the top student's initial until a photo is found

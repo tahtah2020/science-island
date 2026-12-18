@@ -826,7 +826,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const fs = this._fs, ref = fs.doc(db, 'boards', this.board(), 'scores', id);
       try {
         const snap = await fs.getDoc(ref);
-        if (!snap.exists() || snap.data().score < score) { await fs.setDoc(ref, { name: p.name, score, at: fs.serverTimestamp() }); this._act = null; }
+        if (!snap.exists() || snap.data().score < score) { await fs.setDoc(ref, { name: p.name, score, at: fs.serverTimestamp() }); this._actPatch(id, p.name, score); }
         await this.extras(id, p, score).catch(e => console.warn('Stars extras:', e));
         return { saved: true, online: true };
       } catch (e) { console.warn(e); return { saved: true, online: false }; }
@@ -1006,21 +1006,58 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
        back at once when he plays (`at` changes only when the score goes up). Ranks count active students only. */
     ACTIVE_DAYS: 3, _act: null,
     cutoff() { return Date.now() - this.ACTIVE_DAYS * 864e5; },
-    async activeRows() {
-      if (this._act && Date.now() - this._act.t < 120000) return this._act.r;
+    /* 18 Dec 2026 (reads): one call reads up to 400 files and the memory cache died on every page change, so each home visit, map visit and
+       finished game cost hundreds of reads (184,000 in 24 h against the free 50,000). The rows are now kept in localStorage and shared by all
+       pages for `maxAge` (15 min by default; the Stars page asks for 5 min). A child's own new score is patched into the kept rows. */
+    _actLoad(maxAge) {
+      try {
+        const c = JSON.parse(localStorage.getItem('si.act.v1') || 'null');
+        if (c && c.b === this.board() && c.rows && Date.now() - c.t < maxAge) return c;
+      } catch (e) {}
+      return null;
+    },
+    _actSave(r) {
+      try { localStorage.setItem('si.act.v1', JSON.stringify({ b: this.board(), t: Date.now(), rows: r.rows.map(x => ({ id: x.id, name: x.name, score: x.score, at: this._ms(x.at) })), full: r.full })); } catch (e) {}
+    },
+    _ms(a) { return a && a.toMillis ? a.toMillis() : a && a.seconds ? a.seconds * 1e3 : +a || 0; },
+    _actPatch(id, name, score) {
+      try {
+        const c = JSON.parse(localStorage.getItem('si.act.v1') || 'null'); if (!c || !c.rows) return;
+        const now = Date.now(), i = c.rows.findIndex(x => x.id === id);
+        if (i >= 0) { c.rows[i].score = score; c.rows[i].at = now; c.rows[i].name = name; } else c.rows.push({ id, name, score, at: now });
+        localStorage.setItem('si.act.v1', JSON.stringify(c));
+      } catch (e) {}
+      this._act = null;
+    },
+    async activeRows(maxAge = 15 * 60e3) {
+      if (this._act && Date.now() - this._act.t < Math.min(maxAge, 120000)) return this._act.r;
+      const kept = this._actLoad(maxAge);
+      if (kept) { const r = { rows: kept.rows.slice().sort((a, b) => b.score - a.score), full: kept.full }; this._act = { t: kept.t, r }; return r; }
       const db = await this.ready(); if (!db) return null;
       try {
         const fs = this._fs, N = 400;
         const ss = await fs.getDocs(fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.where('at', '>=', fs.Timestamp.fromMillis(this.cutoff())), fs.orderBy('at', 'desc'), fs.limit(N)));
         const r = { rows: ss.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.score - a.score), full: ss.size < N };
-        this._act = { t: Date.now(), r }; return r;
+        this._act = { t: Date.now(), r }; this._actSave(r); return r;
       } catch (e) { console.warn(e); return null; }
     },
-    async top(n = 10) {
+    /* the home page needs the leader only: the first few files by score, not the whole active list (5 reads instead of 400) */
+    async leader() {
+      const kept = this._actLoad(15 * 60e3);
+      if (kept) { const t = this.tidy(kept.rows.slice().sort((a, b) => b.score - a.score)); return { online: true, rows: t.slice(0, 1) }; }
+      const db = await this.ready(); if (!db) return { online: false, rows: [] };
+      try {
+        const fs = this._fs, ss = await fs.getDocs(fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.orderBy('score', 'desc'), fs.limit(5)));
+        const rows = ss.docs.map(d => Object.assign({ id: d.id }, d.data())), cut = this.cutoff();
+        const act = rows.filter(r => this._ms(r.at) >= cut);
+        return { online: true, rows: (act.length ? act : rows).slice(0, 1) };
+      } catch (e) { console.warn(e); return { online: false, rows: [] }; }
+    },
+    async top(n = 10, maxAge) {
       const db = await this.ready();
       if (db) {
         this._myId = await this.myId();
-        const a = await this.activeRows(); if (a) return { online: true, rows: this.tidy(a.rows).slice(0, n) };
+        const a = await this.activeRows(maxAge); if (a) return { online: true, rows: this.tidy(a.rows).slice(0, n) };
         try {
           const fs = this._fs, q = fs.query(fs.collection(db, 'boards', this.board(), 'scores'), fs.orderBy('score', 'desc'), fs.limit(n + 15));
           const ss = await fs.getDocs(q);
@@ -1029,7 +1066,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       }
       return { online: false, rows: this.localRows().slice(0, n) };
     },
-    async show(n = 10) { await this.submitWeek().catch(() => {}); return Object.assign(await this.top(n), { last: false, myId: await this.myId() }); },   // post my total first, so I see myself
+    async show(n = 10) { await this.submitWeek().catch(() => {}); return Object.assign(await this.top(n, 5 * 60e3), { last: false, myId: await this.myId() }); },   // post my total first, so I see myself
     async me() {
       const p = player(); if (!p || !this.counts()) return null;
       const db = await this.ready();

@@ -98,10 +98,11 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <div class="bar"><button class="btn primary" type="button" id="kidsLoad">عرض الطلاب</button>
         <button class="btn" type="button" id="kidsFull" title="يقرأ كل الملفات من جديد">قراءة كاملة</button>
         <select id="kidsGrade" aria-label="الصف"><option value="">كل الصفوف</option></select>
+        <select id="kidsDay" aria-label="اليوم"><option value="">كل الأيام</option></select>
         <input id="kidsFind" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم" style="font:inherit;font-weight:800;border:3px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px">
         <select id="kidsSort" aria-label="الترتيب"><option value="at">آخر نشاط</option><option value="xp">النقاط</option><option value="certs">الشهادات</option><option value="name">الاسم</option></select></div>
       <p class="sum" id="kidsSum"></p>
-      <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
       <p class="msg" id="kidsMsg" role="status"></p>
     </section>
     <section class="card" id="starsAdmin">
@@ -190,13 +191,21 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   const GR_AR = { g1: 'الأول', g2: 'الثاني', g3: 'الثالث', g4: 'الرابع', g5: 'الخامس', g6: 'السادس', p1: 'أولى إعدادي', p2: 'تانية إعدادي', p3: 'تالتة إعدادي' };
   let kids = [];
   const kidDay = t => t ? new Date(t).toLocaleDateString('ar-EG', new Date(t).getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : '—';
+  const dayKey = t => { if (!t) return ''; const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function fillDays() {   // 18 Dec 2026 (owner): see only the children who played on one day (the last day, or a day picked from the list)
+    const keep = $('#kidsDay').value, days = [...new Set(kids.map(k => dayKey(k.at)).filter(Boolean))].sort().reverse().slice(0, 14);
+    const lab = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); };
+    $('#kidsDay').innerHTML = '<option value="">كل الأيام</option><option value="last">آخر يوم نشاط فقط</option>' + days.map(k => `<option value="${k}">${esc(lab(k))}</option>`).join('');
+    $('#kidsDay').value = keep === 'last' || days.includes(keep) ? keep : '';
+  }
   function drawKids() {
     const g = $('#kidsGrade').value, q = $('#kidsFind').value.trim().toLowerCase(), by = $('#kidsSort').value;
-    const L = kids.filter(k => (!g || k.grade === g) && (!q || k.name.toLowerCase().includes(q)));
+    let dy = $('#kidsDay').value; if (dy === 'last') dy = dayKey(Math.max(0, ...kids.map(k => k.at)));
+    const L = kids.filter(k => (!g || k.grade === g) && (!dy || dayKey(k.at) === dy) && (!q || k.name.toLowerCase().includes(q)));
     L.sort((a, b) => by === 'name' ? a.name.localeCompare(b.name, 'ar') : by === 'xp' ? b.xp - a.xp : by === 'certs' ? b.certs.length - a.certs.length || b.at - a.at : b.at - a.at);
     const wk = Date.now() - 7 * 864e5;
     $('#kidsSum').textContent = `${L.length} طالب · نشطين آخر ٧ أيام: ${L.filter(k => k.at > wk).length} · شهادات: ${L.reduce((n, k) => n + k.certs.length, 0)}`;
-    $('#kidsTable tbody').innerHTML = L.map(k => `<tr><td><b>${esc(k.name)}</b> ${k.g === 'f' ? '👧' : k.g === 'm' ? '👦' : ''}</td><td>${esc(GR_AR[k.grade] || k.grade)}</td><td>${k.track === 'ar' ? 'عربي' : 'لغات'}</td><td>${k.lv}</td><td>${k.xp}</td><td>${kidDay(k.at)}</td><td>${k.certs.filter(c => c.lv === 'gold').length ? '🥇' + k.certs.filter(c => c.lv === 'gold').length + ' ' : ''}${k.certs.filter(c => c.lv !== 'gold').length ? '🥈' + k.certs.filter(c => c.lv !== 'gold').length : ''}${k.certs.length ? '' : '—'}</td><td>${k.open || '—'}</td><td><a href="parent.html#id=${k.id}" target="_blank" rel="noopener">التفاصيل ↗</a></td></tr>`).join('');
+    $('#kidsTable tbody').innerHTML = L.map((k, i) => `<tr><td>${i + 1}</td><td><b>${esc(k.name)}</b> ${k.g === 'f' ? '👧' : k.g === 'm' ? '👦' : ''}</td><td>${esc(GR_AR[k.grade] || k.grade)}</td><td>${k.track === 'ar' ? 'عربي' : 'لغات'}</td><td>${k.lv}</td><td>${k.xp}</td><td>${kidDay(k.at)}</td><td>${k.certs.filter(c => c.lv === 'gold').length ? '🥇' + k.certs.filter(c => c.lv === 'gold').length + ' ' : ''}${k.certs.filter(c => c.lv !== 'gold').length ? '🥈' + k.certs.filter(c => c.lv !== 'gold').length : ''}${k.certs.length ? '' : '—'}</td><td>${k.open || '—'}</td><td><a href="parent.html#id=${k.id}" target="_blank" rel="noopener">التفاصيل ↗</a></td></tr>`).join('');
     $('#kidsTable').hidden = !L.length;
   }
   let readNote = '';
@@ -230,7 +239,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       const keepG = $('#kidsGrade').value;
       $('#kidsGrade').innerHTML = '<option value="">كل الصفوف</option>' + gs.map(g => `<option value="${esc(g)}">${esc(GR_AR[g] || g)}</option>`).join('');
       $('#kidsGrade').value = gs.includes(keepG) ? keepG : '';
-      msg(readNote); drawKids();
+      fillDays(); msg(readNote); drawKids();
     } catch (e) {
       console.warn(e);
       msg(e && e.code === 'permission-denied' ? 'قواعد قاعدة البيانات لا تسمح بقراءة تقدّم الطلاب.' : 'تعذّر التحميل. أعد المحاولة.');
@@ -239,7 +248,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   };
   $('#kidsLoad').onclick = () => loadKids(false);
   $('#kidsFull').onclick = () => { if (confirm('القراءة الكاملة تقرأ كل ملفات الطلاب (نحو ٨٧٠ قراءة من الحصة اليومية المجانية ٥٠ ألفاً). تكمل؟')) loadKids(true); };
-  ['kidsGrade', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
+  ['kidsGrade', 'kidsDay', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
 
   /* ---------- «نجوم متفوّق»: put every child's saved points on the board (needs `allow list: if isOwner()` on progress) ---------- */
   $('#starsFill').onclick = async () => {
