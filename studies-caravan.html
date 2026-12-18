@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>The Light of Islam in Africa · Egypt and Africa in the Middle Ages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t043422">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Light of Islam in Africa.</noscript>
+<script src="firebase-config.js?v=20261218t043422"></script>
+<script src="chapters.js?v=20261218t043422"></script>
+<script src="common.js?v=20261218t043422"></script>
+<script src="studies/sp1u4_art.js?v=20261218t043422"></script>
+<script src="game_kit.js?v=20261218t043422"></script>
+<script>
+(() => {
+'use strict';
+/* The Light of Islam in Africa · the game of Unit 4, «علاقة مصر بإفريقيا خلال العصور الوسطى» (Social Studies, Prep 1). Built on the shared game kit.
+   Stage 1 (Warm Up): tap the crossings of Islam into Africa, the cities of the conquest from Egypt to Tunisia, and four African countries (lessons 1).
+   Stage 2 (Missions): 1 the crossings · 2 the ways Islam spread · 3 the conquests · 4 the effects of Islam · 5 Egypt's political and religious role
+                       · 6 Al-Azhar and the schools · 7 trade and the caravans (lessons 1-2).
+   Stage 3 (Speed Round): political, cultural or economic? one picture per item (lesson 2).
+   Maps drawn in code (studies/sp1u4_art.js, window.CH_DIAGRAMS + window.AF4); pictures generated (studies/assets/sp1d_*.webp, 18 Dec 2026): buildings, places and things only,
+   no people at all (no companions, no preachers, no rulers). The scene is set before EVERY question and never shows the answer. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.AF4;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'photo', img: 'sp1d_caravan', show: [] };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map]({ pic: { plain: true } });
+  else s += `<clipPath id="ph"><rect x="20" y="20" width="${VW - 40}" height="${VH - 40}" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="20" width="${VW - 40}" height="${VH - 40}" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="20" width="${VW - 40}" height="${VH - 40}" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp1u4', logo: '🕌', title: ['The Light of Islam in Africa', 'قافلة النور إلى إفريقيا'], sub: ['Unit 4 · Egypt and Africa in the Middle Ages', 'الوحدة 4 · علاقة مصر بإفريقيا خلال العصور الوسطى'],
+  bg: 'studies/assets/bg_sp1u4.svg', bgc: '#e2f4dc', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => ({ id, name: A.RN[map][id], ring: R[id].map(r => `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`).join('') })); };
+const ALL = { isEntry: ['enBab', 'enSinai', 'enRed', 'enHabasha'], isConquest: ['cqBab', 'cqAlex', 'cqBarqa', 'cqTripoli', 'cqSbeitla'], isCountries: ['ctMaur', 'ctMali', 'ctNig', 'ctEth', 'ctSom', 'ctSud'] };
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map); g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ALL[map]), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img); g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: crossings, conquests and countries ---------- */
+async function stage1() {
+  await tapQ('isEntry', 'enHabasha', 'Welcome, traveller! The numbered pins are the ways into Africa. Tap the land of Abyssinia (al-Habasha) in the east, where the first Muslims migrated.',
+    P('أهلًا يا مسافر! الدبابيس المرقمة هي مداخل إفريقيا. اضغط على بلاد الحبشة في الشرق، حيث هاجر أوائل المسلمين.', 'أهلًا يا مسافرة! الدبابيس المرقمة هي مداخل إفريقيا. اضغطي على بلاد الحبشة في الشرق، حيث هاجر أوائل المسلمين.'),
+    ['Highlands in the east of the continent.', 'مرتفعات في شرق القارة.'], ['Right! The first station of Islam outside Arabia.', 'صح! أولى محطات الإسلام خارج شبه الجزيرة العربية.']);
+  await tapQ('isEntry', 'enBab', 'Tap Bab al-Mandab, the strait at the southern gate of the Red Sea.', P('اضغط على مضيق باب المندب، عند المدخل الجنوبي للبحر الأحمر.', 'اضغطي على مضيق باب المندب، عند المدخل الجنوبي للبحر الأحمر.'),
+    ['The narrowest point in the south.', 'أضيق نقطة في الجنوب.'], ['Right.', 'صح!']);
+  await tapQ('isEntry', 'enSinai', 'Tap the only land crossing between Arabia and Africa.', P('اضغط على المعبر البري الوحيد بين شبه الجزيرة العربية وإفريقيا.', 'اضغطي على المعبر البري الوحيد بين شبه الجزيرة العربية وإفريقيا.'),
+    ['A peninsula next to Egypt.', 'شبه جزيرة ملاصقة لمصر.'], ['Right! The armies of the Muslims crossed it.', 'برافو! عبرت منه جيوش المسلمين.']);
+  await tapQ('isConquest', 'cqBarqa', 'The conquest marched west from Egypt. Tap Barqa, the first region west of Egypt.', P('الفتح سار غربًا من مصر. اضغط على برقة، أول إقليم غرب مصر.', 'الفتح سار غربًا من مصر. اضغطي على برقة، أول إقليم غرب مصر.'),
+    ['The pins are numbered from east to west.', 'الدبابيس مرقمة من الشرق للغرب.'], ['Right.', 'صح!']);
+  await tapQ('isConquest', 'cqTripoli', 'Amr then went on to Tripoli. Tap it.', P('بعدين كمل عمرو لطرابلس. اضغط عليها.', 'بعدين كمل عمرو لطرابلس. اضغطي عليها.'),
+    ['Further west than Barqa.', 'أبعد غربًا من برقة.'], ['Right, a walled city beside the sea.', 'برافو! مدينة ذات أسوار بجوار البحر.']);
+  await tapQ('isConquest', 'cqSbeitla', 'Abdullah ibn Abi Sarh conquered Sbeitla in Ifriqiya (Tunisia). Tap it.', P('عبد الله بن أبي السرح فتح سبيطلة في إفريقية (تونس). اضغط عليها.', 'عبد الله بن أبي السرح فتح سبيطلة في إفريقية (تونس). اضغطي عليها.'),
+    ['The last pin in the far west.', 'آخر دبوس في أقصى الغرب.'], ['Right! It opened the way to the Maghreb.', 'صح! مهدت الطريق لفتح بلاد المغرب.']);
+  await tapQ('isCountries', 'ctMali', 'Islam reached West Africa. Tap Mali, where Timbuktu stands.', P('وصل الإسلام لغرب إفريقيا. اضغط على مالي حيث تقع تمبكتو.', 'وصل الإسلام لغرب إفريقيا. اضغطي على مالي حيث تقع تمبكتو.'),
+    ['South of Mauritania, in the Sahel.', 'جنوب موريتانيا في الساحل.'], ['Right.', 'برافو!']);
+  await tapQ('isCountries', 'ctSom', 'Arabic is an official language in Somalia. Tap it.', P('العربية لغة رسمية في الصومال. اضغط عليه.', 'العربية لغة رسمية في الصومال. اضغطي عليه.'),
+    ['The Horn on the Indian Ocean.', 'القرن الإفريقي على المحيط الهندي.'], ['Right.', 'صح!']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · the crossings */
+  await q('sp1d_strait', 'Mission 1: why did the Arabs trade with East Africa even before Islam?', 'المهمة ١: ليه العرب كانوا بيتاجروا مع شرق إفريقيا حتى قبل الإسلام؟',
+    ['لأن شبه الجزيرة العربية قريبة جغرافيًا من شرق إفريقيا', 'لأن الأنهار بتجمعهم', 'لأن الغابات بينهم'], ['Look at how close the two coasts are.', 'بُص على قرب الساحلين.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_dhows', 'What did the Arabs build on the east coast of Africa?', 'إيه اللي أقامه العرب على الساحل الشرقي لإفريقيا؟',
+    ['محطات تجارية', 'مصانع حديد', 'مزارع قطن'], ['Places for buying and selling.', 'أماكن للبيع والشراء.'], ['Right.', 'برافو! واختلطوا بالأهالي وتزوجوا منهم.']);
+  await q('sp1d_desert_road', 'Which crossing is the only one by land?', 'أنهي معبر هو المعبر البري الوحيد؟',
+    ['سيناء', 'باب المندب', 'المحيط الهندي'], ['No sea water at all.', 'من غير ماء خالص.'], ['Right.', 'صح! عبرت منه جيوش المسلمين.']);
+  await q('sp1d_canal_desert', 'What was the canal dug after the conquest of Egypt called?', 'إيه اسم القناة اللي اتحفرت بعد فتح مصر؟',
+    ['خليج أمير المؤمنين', 'قناة السويس', 'ترعة الإسماعيلية'], ['Its name begins with a gulf.', 'اسمها بيبدأ بكلمة خليج.'], ['Right.', 'برافو! وربطت النيل بالبحر الأحمر.']);
+
+  /* Mission 2 · the ways Islam spread */
+  await q('sp1d_manuscripts', 'Mission 2: how did Islam spread in Africa?', 'المهمة ٢: إزاي انتشر الإسلام في إفريقيا؟',
+    ['بالأساليب السلمية', 'بالإجبار', 'بالحرب فقط'], ['It was welcomed out of love.', 'اتقبلوه عن حب وطواعية.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_manuscripts', 'Preachers were people who had learned…', 'الدعاة هم الأفراد الذين تلقوا قدرًا من:',
+    ['العلوم الدينية', 'الفنون الحربية', 'التجارة'], ['What qualified them to call to Islam.', 'اللي أهّلهم لنشر الإسلام.'], ['Right.', 'صح!']);
+  await q('sp1d_market_stall', 'The role of Muslim merchants in spreading Islam was…', 'كان دور التجار المسلمين في نشر الإسلام:',
+    ['غير مباشر بالقدوة وحسن الأخلاق', 'عسكريًا', 'سياسيًا'], ['Through their behaviour.', 'من خلال سلوكهم.'], ['Right.', 'برافو! الصدق والأمانة ورفض الربا والغش.']);
+  await q('sp1d_market_stall', 'Which cities became cultural centres thanks to trade?', 'أنهي مدن اتحولت لمراكز ثقافية بفضل التجارة؟',
+    ['كانو وتمبكتو', 'مكة والمدينة', 'القاهرة والإسكندرية'], ['In West Africa.', 'في غرب إفريقيا.'], ['Right.', 'صح!']);
+  await q('sp1d_desert_road', 'The Umayyads fled to Sudan after…', 'فر بنو أمية إلى السودان بعد:',
+    ['سقوط الدولة الأموية وقيام العباسية', 'فتح مصر', 'قيام دولة المماليك'], ['The rulers of the Muslim world changed.', 'تغير الحكام في العالم الإسلامي.'], ['Right.', 'برافو!']);
+
+  /* Mission 3 · the conquests */
+  await q('sp1d_fortress_nile', 'Mission 3: who conquered Egypt, the first African country opened by the Muslims?', 'المهمة ٣: مين فتح مصر، أولى الدول الإفريقية اللي فتحها المسلمون؟',
+    ['عمرو بن العاص', 'عقبة بن نافع', 'موسى بن نصير'], ['In the age of Umar ibn al-Khattab.', 'في عهد عمر بن الخطاب.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_desert_road', 'Why did Amr march west to Barqa?', 'ليه سار عمرو غربًا لبرقة؟',
+    ['لتأمين حدود مصر الغربية ونشر الإسلام', 'للصيد', 'للتجارة في العاج'], ['He wanted Egypt safe.', 'عايز يطمّن مصر.'], ['Right.', 'برافو! ورحب به أهلها.']);
+  await q('sp1d_walled_city', 'How was Tripoli conquered despite its strong walls?', 'إزاي فُتحت طرابلس رغم قوة أسوارها؟',
+    ['فوجئ الروم من جهة الساحل بعد انحسار المياه', 'هدموا الأسوار', 'دفع الروم فدية'], ['The city had no wall facing the sea.', 'المدينة من غير سور ناحية البحر.'], ['Right.', 'صح! وهرب الروم إلى سفنهم.']);
+  await q('sp1d_med_ships', 'Who took the coastal road to conquer Sbeitla in the age of Uthman?', 'مين أخد الطريق الساحلي لفتح سبيطلة في عهد عثمان؟',
+    ['عبد الله بن أبي السرح', 'عمرو بن العاص', 'عبد الملك بن مروان'], ['He had sent scouts first.', 'بعت جواسيس الأول.'], ['Right.', 'برافو!']);
+  await q('sp1d_med_ships', 'What did the conquest of Sbeitla lead to?', 'إيه اللي أدت إليه فتح سبيطلة؟',
+    ['تمهيد فتح بلاد المغرب وإحكام السيطرة على الشمال', 'سقوط الدولة العباسية', 'بناء الأزهر'], ['Other cities and forts followed.', 'تبعتها مدن وحصون تانية.'], ['Right.', 'صح! على يد عقبة بن نافع وموسى بن نصير.']);
+
+  /* Mission 4 · the effects of Islam */
+  await q('sp1d_gold_salt', 'Mission 4: which Islamic kingdoms appeared in West Africa?', 'المهمة ٤: أنهي ممالك إسلامية ظهرت في غرب إفريقيا؟',
+    ['غانة ومالي', 'بونت وكوش', 'سبأ وحمير'], ['They grew rich from gold and salt.', 'ازدهرت بالذهب والملح.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_school_mats', 'Why did the African tribes learn Arabic?', 'ليه تعلمت القبائل الإفريقية العربية؟',
+    ['لإقامة الشعائر الإسلامية', 'للتجارة مع أوروبا', 'للرحلات البحرية'], ['It is the language of the Qur’an.', 'هي لغة القرآن الكريم.'], ['Right.', 'برافو! وأصبحت رسمية في الصومال وموريتانيا.']);
+  await q('sp1d_sankore', 'Where does the Sankore mosque stand?', 'فين يقع جامع سنكوري؟',
+    ['تمبكتو', 'كانو', 'القاهرة'], ['In a city of Mali.', 'في مدينة في مالي.'], ['Right.', 'صح! ودروس العلوم الإسلامية كلها اتدرّست فيه.']);
+  await q('sp1d_school_mats', 'Islam changed some negative habits. Which one did it forbid?', 'الإسلام غيّر بعض العادات السلبية. أنهي واحدة حرّمها؟',
+    ['شرب الخمر', 'إكرام الضيف', 'مساعدة المحتاج'], ['It protects the family and society.', 'بيحمي الأسرة والمجتمع.'], ['Right.', 'صح!']);
+
+  /* Mission 5 · Egypt's political and religious role */
+  await q('sp1d_manuscripts', 'Mission 5: where did the Abbasid caliphate move after the fall of Baghdad?', 'المهمة ٥: لحد فين انتقلت الخلافة العباسية بعد سقوط بغداد؟',
+    ['القاهرة', 'دمشق', 'مكة'], ['The seat of the Mamluk sultans.', 'مقر سلاطين المماليك.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_cairo_old', 'Why did African rulers want the support of Egypt?', 'ليه حكام إفريقيا كانوا عايزين تأييد مصر؟',
+    ['للاعتراف بشرعية حكمهم', 'لشراء السلاح فقط', 'للهرب من الضرائب'], ['So that people would accept them.', 'علشان الناس تقبلهم.'], ['Right.', 'صح!']);
+  await q('sp1d_rock_church', 'Which church of Abyssinia depended on the Egyptian church?', 'أنهي كنيسة في الحبشة كانت تابعة للكنيسة المصرية؟',
+    ['الكنيسة الحبشية (الإثيوبية)', 'الكنيسة الشامية', 'الكنيسة الرومانية'], ['A metropolitan from Alexandria led it.', 'مطران من الإسكندرية كان بيقودها.'], ['Right.', 'برافو!']);
+  await q('sp1d_cairo_old', 'What did the Mamluks teach the people of Abyssinia?', 'إيه اللي علّمه المماليك لأهل الحبشة؟',
+    ['فنون الحرب وتصنيع الأسلحة وتنظيم جباية الأموال', 'بناء الأهرام', 'الزراعة بالمطر'], ['Military and administrative skills.', 'مهارات عسكرية وإدارية.'], ['Right.', 'صح!']);
+
+  /* Mission 6 · Al-Azhar and the schools */
+  await q('sp1d_azhar_court', 'Mission 6: what were the places set aside for students at Al-Azhar called?', 'المهمة ٦: إيه اسم الأماكن اللي اتخصصت للطلاب في الأزهر؟',
+    ['الأروقة', 'الأسواق', 'الحصون'], ['They gave study and full lodging.', 'للدراسة والإقامة الكاملة.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_azhar_court', 'The Jabarta riwaq was for students coming from…', 'رواق الجبرتية خُصص للطلاب القادمين من:',
+    ['الحبشة وسواحل البحر الأحمر', 'بلاد المغرب', 'غرب إفريقيا'], ['The east of Africa.', 'شرق إفريقيا.'], ['Right.', 'برافو! ورواق المغاربة لشمال إفريقيا والمغرب العربي.']);
+  await q('sp1d_madrasa', 'Which rulers built schools, mosques and kuttabs for the students of Africa?', 'مين اللي اهتم ببناء المدارس والمساجد والكتاتيب للطلاب الأفارقة؟',
+    ['المماليك', 'الفراعنة', 'الرومان'], ['They ruled Egypt in the 15th century CE.', 'حكموا مصر في القرن ١٥ الميلادي.'], ['Right.', 'صح!']);
+  await q('sp1d_school_mats', 'What did the students do after returning home?', 'إيه اللي عملوه الطلاب بعد رجوعهم لبلادهم؟',
+    ['أقاموا المدارس والمساجد وحلقات العلم', 'أغلقوا المدارس', 'سافروا للتجارة فقط'], ['They imitated Al-Azhar.', 'قلّدوا الأزهر.'], ['Right.', 'برافو!']);
+  await q('sp1d_desert_road', 'Why did Hajj strengthen cultural ties with Egypt?', 'ليه الحج قوّى العلاقات الثقافية مع مصر؟',
+    ['لأن حجاج إفريقيا يمرون عبر مصر ويتعلمون من علمائها', 'لأن الحج بيتم في مصر', 'لأن مصر بتمنع الحجاج'], ['On the way to the Holy Places.', 'في طريقهم للأراضي المقدسة.'], ['Right.', 'صح!']);
+
+  /* Mission 7 · trade and the caravans */
+  await q('sp1d_caravan', 'Mission 7: through which desert did the great trade routes pass?', 'المهمة ٧: عبر أنهي صحراء مرّت الطرق التجارية الكبرى؟',
+    ['الصحراء الكبرى', 'صحراء كلهاري', 'صحراء ناميبيا'], ['The largest hot desert.', 'أكبر صحراء حارة.'], ['Right.', 'صح!'], 'point');
+  await q('sp1d_caravan', 'Egypt carried fine goods to the kings of Africa. Which of these?', 'مصر حملت مصنوعات راقية لملوك إفريقيا. أنهي دي منها؟',
+    ['الأواني النحاسية والزجاج', 'العاج وريش النعام', 'الصمغ والجلود'], ['Things made by craftsmen.', 'حاجات صنعها الصنايعية.'], ['Right.', 'برافو!']);
+  await q('sp1d_caravan', 'Which goods did Egypt import from Africa?', 'أنهي سلع كانت مصر تستوردها من إفريقيا؟',
+    ['العاج وريش النعام والصمغ', 'الأقمشة والسجاد', 'الأواني الفضية'], ['Natural products of the continent.', 'منتجات طبيعية من القارة.'], ['Right.', 'صح!']);
+  await q('sp1d_textiles', 'Egyptian products were preferred in Africa because of their…', 'المنتجات المصرية كانت مفضلة في إفريقيا بسبب:',
+    ['الجودة والدقة الفنية', 'رخص ثمنها', 'قلتها'], ['The kings were impressed.', 'الملوك اتبهروا بيها.'], ['Right.', 'صح!']);
+  await q('sp1d_market_stall', 'What proves that Egypt traded with the West African coast?', 'إيه اللي يثبت أن مصر تاجرت مع الساحل الغربي لإفريقيا؟',
+    ['أوانٍ وعملات مصرية وُجدت هناك', 'أسماء المدن فقط', 'كثرة الأمطار'], ['Things found by archaeologists.', 'حاجات لقاها علماء الآثار.'], ['Right.', 'برافو!']);
+}
+
+/* ---------- Stage 3 · Speed Round: political, cultural or economic? ---------- */
+const ITEMS = [['الاعتراف بشرعية الحكام', 'p', 'sp1d_cairo_old'], ['تعليم فنون الحرب للحبشة', 'p', 'sp1d_cairo_old'], ['أروقة الأزهر', 'c', 'sp1d_azhar_court'], ['مطران مصري للكنيسة الحبشية', 'c', 'sp1d_rock_church'],
+  ['مدارس المماليك وكتاتيبهم', 'c', 'sp1d_madrasa'], ['كتب التواريخ والموسوعات', 'c', 'sp1d_manuscripts'], ['قوافل الصحراء الكبرى', 'e', 'sp1d_caravan'], ['الأواني النحاسية والزجاج', 'e', 'sp1d_glass_copper'],
+  ['العاج وريش النعام', 'e', 'sp1d_ivory_feathers'], ['الأقمشة والمنسوجات', 'e', 'sp1d_textiles'], ['الأواني والعملات الأثرية', 'e', 'sp1d_coins_pots']];
+const WHY = { p: T('A political relation.', 'علاقة سياسية.'), c: T('A cultural and scientific relation.', 'علاقة ثقافية وعلمية.'), e: T('An economic relation.', 'علاقة اقتصادية.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp1d_caravan');
+  await g.speedRound({ items: ITEMS.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Political', 'سياسية'), value: 'p', c: 0 }, { label: T('Cultural', 'ثقافية وعلمية'), value: 'c', c: 1 }, { label: T('Economic', 'اقتصادية'), value: 'e', c: 2 }],
+    ask: T('This is a ... relation between Egypt and Africa.', 'ده من العلاقات المصرية الإفريقية:'),
+    intro: T('Speed Round! A topic and a picture appear. Is it a political, cultural or economic relation?', P('جولة السرعة! هيظهر موضوع وصورة. علاقة سياسية ولا ثقافية وعلمية ولا اقتصادية؟ اختار بسرعة!', 'جولة السرعة! هيظهر موضوع وصورة. علاقة سياسية ولا ثقافية وعلمية ولا اقتصادية؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Follow the light of Islam into Africa: the crossings, the conquests, the preachers and merchants, and Egypt’s role in politics, learning and trade.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نتتبع نور الإسلام إلى إفريقيا: المعابر والفتوحات والدعاة والتجار، ودور مصر في السياسة والعلم والتجارة.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نتتبع نور الإسلام إلى إفريقيا: المعابر والفتوحات والدعاة والتجار، ودور مصر في السياسة والعلم والتجارة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know how Islam spread in Africa and the role of Egypt in the Middle Ages. Next, try the questions of this unit.',
+      P('أصبحت تعرف كيف انتشر الإسلام في إفريقيا ودور مصر في العصور الوسطى. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين كيف انتشر الإسلام في إفريقيا ودور مصر في العصور الوسطى. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -756,8 +756,13 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sp1u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sp1u3.svg', quizBg: 'studies/assets/bg_sp1u3.svg',
     lessonsAr: ['نظم الغابات في إفريقيا (الغابات المدارية المطيرة وغابات البحر المتوسط)', 'نظم الحشائش (الحارة والمعتدلة) والصحاري الحارة في إفريقيا', 'النظم البيئية المائية في إفريقيا'] },
-  { id: 'sp1u4', subject: 'studies', grade: 'p1', n: 4, title: 'Egypt and Africa in the Middle Ages', titleAr: 'علاقة مصر بإفريقيا خلال العصور الوسطى', icon: '🕌', tint: '#e2f4dc', ready: false,
+  { id: 'sp1u4', subject: 'studies', grade: 'p1', n: 4, title: 'Egypt and Africa in the Middle Ages', titleAr: 'علاقة مصر بإفريقيا خلال العصور الوسطى', icon: '🕌', tint: '#e2f4dc', ready: true,
     lessons: ['The Spread of Islam in Africa', 'Egypt’s Civilizational Role in Africa'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp1u4_ar.js', art: 'studies/sp1u4_art.js', questMax: 24,
+    game: { href: 'studies-caravan.html', name: 'The Light of Islam in Africa', nameAr: 'قافلة النور إلى إفريقيا', icon: '🕌', hint: 'Follow the crossings of Islam into Africa, march with the conquests from Egypt to Tunisia, meet the preachers, merchants and scholars, travel with the caravans, then race the Speed Round!', hintAr: 'تتبّع معابر الإسلام إلى إفريقيا، وسِر مع الفتوحات من مصر إلى تونس، وقابل الدعاة والتجار والعلماء، وسافر مع القوافل، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'studies/assets/map_sp1u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp1u4.svg', quizBg: 'studies/assets/bg_sp1u4.svg',
     lessonsAr: ['انتشار الإسلام في إفريقيا', 'دور مصر الحضاري في قارة إفريقيا'] },
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
