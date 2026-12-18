@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Europe Explorer · Ancient Civilizations of Europe and Egypt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t093034">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Europe Explorer.</noscript>
+<script src="firebase-config.js?v=20261218t093034"></script>
+<script src="chapters.js?v=20261218t093034"></script>
+<script src="common.js?v=20261218t093034"></script>
+<script src="studies/sp2u4_art.js?v=20261218t093034"></script>
+<script src="game_kit.js?v=20261218t093034"></script>
+<script>
+(() => {
+'use strict';
+/* Europe Explorer · the game of Unit 4, «الحضارات القديمة في قارة أوروبا وعلاقتها بمصر» (Social Studies, Prep 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): where are the places? (tap on the map).
+   Stage 2 (Missions): 1 Greek life · 2 Alexander and the Ptolemies · 3 Rome · 4 Emperors and Egypt · 5 The Coptic era.
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps are drawn in code (studies/sp2u4_art.js, window.CH_DIAGRAMS + window.GR4); pictures are generated (studies/assets/sp4_*.webp, Dec 2026),
+   chosen so they never show the answer. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.GR4;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'map', map: 'grPlain', img: 'sp4_aegean', mark: 'grEgypt', show: [] };
+function render() {
+  const H2 = sc.mode === 'photo' ? 300 : VH, sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${VW} ${H2}`);
+  let s = `<rect width="${VW}" height="${H2}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map]({ pic: { plain: true, show: sc.show || [] } });
+  else if (sc.mode === 'mark') s += D.grMark({ pic: { plain: true, mark: sc.mark, show: sc.show || [] } });
+  else s += `<clipPath id="ph"><rect x="${(VW - 280) / 2}" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="${(VW - 280) / 2}" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="${(VW - 280) / 2}" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp2u4', logo: '🏛️', title: ['Europe Explorer', 'رحلة حضارات أوروبا'], sub: ['Unit 4 · Ancient Civilizations of Europe and Egypt', 'الوحدة 4 · الحضارات القديمة في قارة أوروبا وعلاقتها بمصر'],
+  bg: 'studies/assets/bg_sp2u4.svg', bgc: '#f3e6d0', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = (map, show) => { Object.assign(sc, { mode: 'map', map, show: show || [] }); g.paint(); };
+const setMark = (mark, show) => { Object.assign(sc, { mode: 'mark', mark, show: show || [] }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => { const r = R[id]; const ring = `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`; return { id, name: A.NAME[id], ring }; }); };
+/* tap a place on a map */
+async function tapQ(map, ids, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ids), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture: options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question over a map (no tapping) */
+async function qMap(map, en, ar, options, hint, ok, pose, show) {
+  setMap(map, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+
+/* a question over a map with one marked place */
+async function qMark(mark, show, en, ar, options, hint, ok, pose) {
+  setMark(mark, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+const GRG = ['grMacedon', 'grTroy', 'grAthens', 'grSparta', 'grCrete'], ROM = ['grRome', 'grCarthage', 'grAlex', 'grCyprus', 'grByz'], SEA = ['grBlack', 'grAegean', 'grIonian', 'grAtlantic', 'grMedSea'], EVT = ['grAlexE', 'grSiwa', 'grActium'];
+
+/* ---------- Stage 1 · Warm Up: where are the places? ---------- */
+async function stage1() {
+  await tapQ('grGreece', GRG, 'grAthens', 'Welcome, traveller! Tap Athens, the Greek city where democracy began and the Parthenon stands.', tp('أهلًا أيها المسافر! اضغط على مدينة أثينا، مدينة الديمقراطية ومعبد البارثينون.'),
+    ['On the east coast of southern Greece.', 'على الساحل الشرقي لجنوب بلاد اليونان.'], ['Right, Athens.', 'صح! أثينا.']);
+  await tapQ('grGreece', GRG, 'grCrete', 'Tap the island of Crete, whose people traded by sea with Egypt.', tp('اضغط على جزيرة كريت التي تاجر أهلها بالبحر مع مصر.'),
+    ['The southern island.', 'الجزيرة الجنوبية.'], ['Right, Crete.', 'برافو! كريت.']);
+  await tapQ('grGreece', GRG, 'grSparta', 'Tap Sparta, the city of strict military training.', tp('اضغط على إسبرطة، مدينة التدريب العسكري الصارم.'),
+    ['South-west of Athens.', 'جنوب غرب أثينا.'], ['Right, Sparta.', 'صح! إسبرطة.']);
+  await tapQ('grGreece', GRG, 'grMacedon', 'Tap Macedonia in the north, the homeland of Philip II and Alexander.', tp('اضغط على مقدونيا في الشمال، موطن فيليب الثاني والإسكندر.'),
+    ['The northern circle west of the Aegean Sea.', 'الدايرة الشمالية غرب بحر إيجة.'], ['Right, Macedonia.', 'برافو! مقدونيا.']);
+  await tapQ('grRome', ROM, 'grRome', 'Tap Rome, on the west coast of the Italian peninsula.', tp('اضغط على روما على الساحل الغربي لشبه جزيرة إيطاليا.'),
+    ['In the middle of the map, on the coast.', 'في وسط الخريطة على الساحل.'], ['Right, Rome.', 'صح! روما.']);
+  await tapQ('grRome', ROM, 'grCarthage', 'Tap Carthage in North Africa, the city that Rome defeated.', tp('اضغط على قرطاج في شمال أفريقيا، المدينة التي هزمتها روما.'),
+    ['Across the sea from Italy.', 'على الجهة المقابلة من البحر لإيطاليا.'], ['Right, Carthage.', 'برافو! قرطاج.']);
+  await tapQ('grRome', ROM, 'grAlex', 'Tap Alexandria, the Egyptian city that Alexander founded.', tp('اضغط على الإسكندرية، المدينة المصرية التي أسسها الإسكندر.'),
+    ['On the coast of Egypt.', 'على ساحل مصر.'], ['Right, Alexandria.', 'صح! الإسكندرية.']);
+  await tapQ('grRome', ROM, 'grByz', 'Tap Constantinople (Istanbul today), the new capital of Constantine.', tp('اضغط على القسطنطينية (إسطنبول حاليًا)، عاصمة قسطنطين الجديدة.'),
+    ['In the north-east, by a strait.', 'في الشمال الشرقي عند مضيق.'], ['Right, Constantinople.', 'برافو! القسطنطينية.']);
+  await tapQ('grSeas', SEA, 'grMedSea', 'Tap the Mediterranean Sea, which the Romans called their lake.', tp('اضغط على البحر المتوسط الذي سماه الرومان بحيرتهم.'),
+    ['The big sea in the middle of the map.', 'البحر الكبير في وسط الخريطة.'], ['Right, the Mediterranean.', 'صح! البحر المتوسط.']);
+  await tapQ('grSeas', SEA, 'grAegean', 'Tap the Aegean Sea between Greece and Asia Minor.', tp('اضغط على بحر إيجة بين بلاد اليونان وآسيا الصغرى.'),
+    ['Between two lands to the east.', 'بين يابستين في الشرق.'], ['Right, the Aegean.', 'برافو! بحر إيجة.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · Greek civilization (lesson 1) */
+  await q('sp4_aegean', 'Mission 1, Greece: Greece lies on several seas. What did this help the Greeks do?', 'المهمة ١، اليونان: بلاد اليونان تطل على بحار عدة. إيه اللي ساعدهم عليه ده؟',
+    ['التجارة بالسفن مع مصر وفينيقيا', 'الزراعة في الصحراء', 'العزلة عن العالم'], ['Think of what ships are used for.', 'فكّر في استخدامات السفن.'], ['Right.', 'صح! ازدهرت تجارتهم البحرية.']);
+  await q('sp4_helmet', 'Which Greek city trained its children as soldiers from the day they were born?', 'أنهي مدينة يونانية كانت بتدرب أطفالها على القتال من يوم ولادتهم؟',
+    ['إسبرطة', 'أثينا', 'كريت'], ['Its army was always ready for war.', 'جيشها دايمًا مستعد للحرب.'], ['Right, Sparta.', 'صح! إسبرطة.']);
+  await qMap('grPlain', 'Which Greek city had income from farming, industry and trade, so its classes were balanced?', 'أنهي مدينة يونانية دخلها من الزراعة والصناعة والتجارة وطبقاتها متوازنة؟',
+    ['أثينا', 'إسبرطة', 'طروادة'], ['The city of democracy.', 'مدينة الديمقراطية.'], ['Right, Athens.', 'برافو! أثينا.']);
+  await q('sp4_pottery', 'Look at the picture. Which famous Greek industry made these jars?', 'انظر إلى الصورة. أنهي صناعة يونانية مشهورة صنعت الجرار دي؟',
+    ['صناعة الفخار', 'صناعة الزجاج', 'صناعة الورق'], ['The jars are made of baked clay.', 'الجرار مصنوعة من طين مشوي.'], ['Right.', 'صح! الفخار.']);
+  await q('sp4_theater', 'Look at the picture. Which Greek art was performed in places like this?', 'انظر إلى الصورة. أنهي فن يوناني كان بيتقدم في أماكن زي دي؟',
+    ['المسرح', 'الطب', 'الفلك'], ['Rows of seats face an empty stage.', 'صفوف مقاعد قدام ساحة العرض.'], ['Right, theatre.', 'صح! المسرح.']);
+  await q('sp4_parthenon', 'Look at the picture. In which city is the most famous Greek temple of this kind, the Parthenon?', 'انظر إلى الصورة. في أنهي مدينة معبد البارثينون، أشهر معبد يوناني من النوع ده؟',
+    ['أثينا', 'إسبرطة', 'كريت'], ['The city of democracy.', 'مدينة الديمقراطية.'], ['Right, Athens.', 'صح! أثينا.']);
+  await qMap('grPlain', 'What does democracy mean?', 'إيه معنى الديمقراطية؟',
+    ['نظام حكم يختار فيه الشعب حكامه ويشارك في وضع القوانين', 'نظام يرث فيه الأبناء الحكم', 'نظام تحكمه فئة عسكرية'], ['The people have a say.', 'الشعب له رأي.'], ['Right.', 'صح!']);
+  await q('sp4_bookscroll', 'Who was the philosopher who taught Alexander the Great?', 'مين الفيلسوف اللي علّم الإسكندر الأكبر؟',
+    ['أرسطو', 'سقراط', 'أبقراط'], ['He was the pupil of Plato.', 'كان تلميذ أفلاطون.'], ['Right, Aristotle.', 'صح! أرسطو.']);
+
+  /* Mission 2 · Alexander and the Ptolemies (lesson 1) */
+  await qMap('grPlain', 'Mission 2, Alexander: in which year did Alexander the Great enter Egypt?', 'المهمة ٢، الإسكندر: في أنهي سنة دخل الإسكندر الأكبر مصر؟',
+    ['332 ق.م', '31 ق.م', '313 م'], ['More than three centuries before the Christian era.', 'قبل الميلاد بأكتر من ثلاثة قرون.'], ['Right.', 'صح! 332 ق.م.']);
+  await q('sp4_harbor', 'On the site of which village did Alexander found Alexandria?', 'على موقع أنهي قرية أسس الإسكندر مدينة الإسكندرية؟',
+    ['راقودة', 'سيوة', 'طروادة'], ['A village on the coast.', 'قرية على الساحل.'], ['Right, Rhakotis.', 'صح! راقودة.']);
+  await tapQ('grEvents', EVT, 'grSiwa', 'Tap the Siwa Oasis in the western desert, which Alexander visited.', tp('اضغط على واحة سيوة في الصحراء الغربية التي زارها الإسكندر.'),
+    ['Inland, south-west of the coast.', 'في الداخل جنوب غرب الساحل.'], ['Right, Siwa.', 'صح! سيوة.']);
+  await q('sp4_oasis', 'Why did Alexander visit the temple of Amun in Siwa?', 'ليه زار الإسكندر معبد آمون في سيوة؟',
+    ['ليكسب حب المصريين ويثبت حكمه', 'ليبني الإسكندرية', 'ليتاجر في القمح'], ['Think of how Egyptians saw the god.', 'فكّر في نظرة المصريين للإله.'], ['Right.', 'صح!']);
+  await qMap('grPlain', 'Who ruled Egypt after Alexander, for about three centuries?', 'مين حكم مصر بعد الإسكندر لنحو ثلاثة قرون؟',
+    ['البطالمة', 'الفرس', 'الرومان'], ['Their founder was the son of Lagus.', 'مؤسسهم هو ابن لاغوس.'], ['Right, the Ptolemies.', 'صح! البطالمة.']);
+  await q('sp4_scrolls', 'Which Ptolemaic king completed the Library of Alexandria?', 'أنهي ملوك البطالمة أكمل مكتبة الإسكندرية؟',
+    ['بطلميوس الثاني', 'بطلميوس الأول', 'بطلميوس الثالث'], ['He loved culture and gathered scholars.', 'كان يحب الثقافة ويجمع العلماء.'], ['Right.', 'صح! بطلميوس الثاني.']);
+  await qMap('grPlain', 'Which Ptolemaic king added a day every four years to the calendar?', 'أنهي ملوك البطالمة أضاف يومًا كل أربع سنوات للتقويم؟',
+    ['بطلميوس الثالث', 'بطلميوس الأول', 'كليوباترا السابعة'], ['He made the year match the solar year.', 'جعل السنة موافقة للسنة الشمسية.'], ['Right.', 'برافو! بطلميوس الثالث.']);
+  await tapQ('grEvents', EVT, 'grActium', 'Tap the place of the battle of Actium (31 BC), where Cleopatra VII was defeated.', tp('اضغط على مكان معركة أكتيوم (31 ق.م) التي هُزمت فيها كليوباترا السابعة.'),
+    ['Far in the west, on the Greek coast.', 'بعيدًا في الغرب على ساحل اليونان.'], ['Right, Actium.', 'صح! أكتيوم.']);
+
+  /* Mission 3 · Roman civilization (lesson 2) */
+  await qMap('grPlain', 'Mission 3, Rome: which country was the last to join the Roman Empire, in 30 BC?', 'المهمة ٣، روما: أنهي دولة كانت آخر دولة انضمت لروما عام 30 ق.م؟',
+    ['مصر', 'سوريا', 'مقدونيا'], ['A land along the Nile.', 'بلد على النيل.'], ['Right, Egypt.', 'صح! مصر.']);
+  await tapQ('grSeas', SEA, 'grMedSea', 'Tap the sea that the Romans called the Roman lake.', tp('اضغط على البحر اللي سماه الرومان البحيرة الرومانية.'),
+    ['The sea between Europe and Africa.', 'البحر بين أوروبا وإفريقيا.'], ['Right, the Mediterranean.', 'صح! المتوسط.']);
+  await qMap('grPlain', 'What was the first system of government in Rome?', 'إيه أول نظام حكم في روما؟',
+    ['الملكي', 'الجمهوري', 'الإمبراطوري'], ['One ruler, before the people objected.', 'حاكم واحد قبل اعتراض الشعب.'], ['Right.', 'صح! الملكي.']);
+  await q('sp4_cargoship', 'Why did Rome import wheat from Egypt?', 'ليه استوردت روما القمح من مصر؟',
+    ['لأن الحروب خرّبت أراضيها الزراعية', 'لأنها بلا سفن', 'لأنها لا تحتاج الغذاء'], ['What do wars do to fields?', 'إيه اللي بتعمله الحروب في الحقول؟'], ['Right.', 'صح!']);
+  await q('sp4_glass', 'Look at the picture. Which Roman industry makes the blue and green bottles?', 'انظر إلى الصورة. أنهي صناعة رومانية بتصنع القوارير الزرقاء والخضراء؟',
+    ['الزجاج', 'الأسلحة', 'الورق'], ['The bottles are clear and shiny.', 'القوارير شفافة ولامعة.'], ['Right.', 'صح! الزجاج.']);
+  await q('sp4_colosseum', 'Look at the picture. In which city is this huge Roman amphitheatre, the Colosseum?', 'انظر إلى الصورة. في أنهي مدينة المدرج الروماني الضخم ده، الكولوسيوم؟',
+    ['روما', 'أثينا', 'الإسكندرية'], ['The capital of the empire.', 'عاصمة الإمبراطورية.'], ['Right, Rome.', 'صح! روما.']);
+  await q('sp4_forum', 'Look at the ruins. What do such buildings show about the Roman emperors?', 'انظر إلى الأطلال. إيه اللي بتدل عليه مباني زي دي عن الأباطرة الرومان؟',
+    ['اهتمامهم بتشييد المباني العامة', 'إهمالهم للعمران', 'اعتمادهم على الزراعة فقط'], ['Think of stone columns and an arch.', 'فكّر في أعمدة وقوس من الحجر.'], ['Right.', 'صح!']);
+  await qMap('grPlain', 'What was the official language of the Roman state?', 'إيه اللغة الرسمية للدولة الرومانية؟',
+    ['اللاتينية', 'اليونانية', 'القبطية'], ['The language of Rome itself.', 'لغة روما نفسها.'], ['Right.', 'صح! اللاتينية.']);
+
+  /* Mission 4 · Egypt under Roman rule (lesson 2) */
+  await qMap('grPlain', 'Mission 4, emperors: who was the first Roman emperor?', 'المهمة ٤، الأباطرة: مين أول إمبراطور روماني؟',
+    ['أوكتافيوس', 'دقلديانوس', 'تراجان'], ['Also called Augustus.', 'ويلقب أغسطس.'], ['Right.', 'صح! أوكتافيوس.']);
+  await q('sp4_coins', 'Which emperor wanted Egypt to have its own local currency?', 'أنهي إمبراطور حرص على أن تكون لمصر عملة محلية؟',
+    ['أوكتافيوس', 'تراجان', 'قسطنطين'], ['The first emperor.', 'أول الأباطرة.'], ['Right.', 'صح! أوكتافيوس.']);
+  await q('sp4_canal', 'Which emperor re-dug the canal that links the Nile with the Red Sea?', 'أنهي إمبراطور أعاد حفر القناة اللي بتربط النيل بالبحر الأحمر؟',
+    ['تراجان', 'أوكتافيوس', 'دقلديانوس'], ['The canal bears his name.', 'القناة بتحمل اسمه.'], ['Right, Trajan.', 'صح! تراجان.']);
+  await qMap('grPlain', 'Why did Trajan send wheat back to Egypt?', 'ليه أعاد تراجان القمح إلى مصر؟',
+    ['لأن مصر أصابتها مجاعة', 'لأن روما لا تحتاجه', 'لأنه فاسد'], ['The Nile level was low.', 'منسوب النيل كان منخفضًا.'], ['Right.', 'صح!']);
+  await qMap('grPlain', 'Which emperor persecuted the Christians so hard that his era was called the era of martyrs?', 'أنهي إمبراطور اضطهد المسيحيين حتى سُمّي عصره عصر الشهداء؟',
+    ['دقلديانوس', 'قسطنطين الأول', 'تراجان'], ['He burned holy books and destroyed churches.', 'أحرق الكتب المقدسة وهدم الكنائس.'], ['Right.', 'صح! دقلديانوس.']);
+  await qMap('grPlain', 'In which year does the Coptic calendar begin?', 'في أنهي سنة بدأ التقويم القبطي؟',
+    ['284م', '313م', '330م'], ['It began in the era of the martyrs.', 'بدأ في عصر الشهداء.'], ['Right.', 'صح! 284م.']);
+  await qMap('grPlain', 'What did Constantine\u2019s Edict of Milan (313) give to the Christians?', 'إيه اللي منحه مرسوم ميلان (313م) للمسيحيين؟',
+    ['الحرية الدينية', 'حكم مصر', 'إعفاء من الضرائب'], ['After centuries of persecution.', 'بعد قرون من الاضطهاد.'], ['Right.', 'صح!']);
+
+  /* Mission 5 · The Coptic era (lesson 2) */
+  await qMap('grPlain', 'Mission 5, Coptic era: which saint brought Christianity to Egypt in the first century?', 'المهمة ٥، الحقبة القبطية: أنهي قديس جاء بالمسيحية إلى مصر في القرن الأول؟',
+    ['القديس مرقس', 'القديس أنطونيوس', 'قسطنطين'], ['He taught in Alexandria.', 'علّم في الإسكندرية.'], ['Right, St Mark.', 'صح! القديس مرقس.']);
+  await qMap('grPlain', 'The School of Alexandria taught many sciences. Who could join it?', 'مدرسة الإسكندرية بتعلم علوم كتير. مين اللي كان يقدر يلتحق بيها؟',
+    ['الجميع بغض النظر عن الدين', 'المسيحيون فقط', 'الرومان فقط'], ['Its door was open.', 'بابها كان مفتوحًا.'], ['Right.', 'صح!']);
+  await q('sp4_monastery', 'Look at the picture. Monasticism began in Egypt at the hands of which saint?', 'انظر إلى الصورة. الرهبنة بدأت في مصر على يد أنهي قديس؟',
+    ['القديس أنطونيوس', 'القديس مرقس', 'الإمبراطور تراجان'], ['He went to the eastern desert.', 'اتجه للصحراء الشرقية.'], ['Right, St Anthony.', 'صح! القديس أنطونيوس.']);
+  await qMap('grPlain', 'What is monasticism?', 'إيه هي الرهبنة؟',
+    ['ترك متاع الدنيا والعيش في أماكن منعزلة للتقرب إلى الله', 'الاشتغال بالتجارة في المدن', 'الخدمة في الجيش'], ['A life of simplicity and prayer.', 'حياة بسيطة وصلاة.'], ['Right.', 'صح!']);
+  await qMap('grPlain', 'The Coptic language was written with letters from which language, plus Demotic signs?', 'اتكتبت اللغة القبطية بحروف أنهي لغة مع رموز ديموطيقية؟',
+    ['اليونانية', 'اللاتينية', 'الفارسية'], ['The language of the Ptolemies.', 'لغة البطالمة.'], ['Right.', 'صح! اليونانية.']);
+  await q('sp4_textile', 'Look at the picture. Grapes and birds from nature are typical of which kind of Coptic art?', 'انظر إلى الصورة. العنب والطيور من الطبيعة بتميّز أنهي نوع من الفن القبطي؟',
+    ['الفن الشعبي', 'الفن الديني'], ['Think of scenes from daily life.', 'فكّر في مشاهد الحياة اليومية.'], ['Right.', 'صح! الفن الشعبي.']);
+  await qMap('grPlain', 'Where did Coptic religious art appear?', 'فين ظهر الفن القبطي الديني؟',
+    ['في الأديرة والكنائس', 'في الأسواق', 'في الموانئ'], ['Places of worship.', 'أماكن العبادة.'], ['Right.', 'صح!']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['معبد البارثينون في مدينة إسبرطة.', 'f', 'sp4_parthenon'], ['أسس الإسكندر الأكبر مدينة الإسكندرية.', 't', 'sp4_harbor'], ['اشتهرت إسبرطة بنظامها العسكري الصارم.', 't', 'sp4_helmet'],
+  ['أكمل بطلميوس الثاني مكتبة الإسكندرية.', 't', 'sp4_scrolls'], ['اعتمدت بلاد اليونان على الزراعة وحدها.', 'f', 'sp4_trireme'], ['يقع الكولوسيوم في مدينة أثينا.', 'f', 'sp4_colosseum'],
+  ['استخدم الرومان العملات المعدنية في التجارة.', 't', 'sp4_coins'], ['استوردت روما القمح من مصر.', 't', 'sp4_cargoship'], ['أعاد تراجان حفر قناة تربط النيل بالبحر الأحمر.', 't', 'sp4_canal'],
+  ['أصدر قسطنطين الأول مرسوم ميلان.', 't', 'sp4_forum'], ['بدأت الرهبنة في مصر على يد القديس أنطونيوس.', 't', 'sp4_monastery'], ['كُتبت القبطية بحروف لاتينية.', 'f', 'sp4_bookscroll'],
+  ['زار الإسكندر واحة سيوة.', 't', 'sp4_oasis'], ['استوردت مصر زيت الزيتون من اليونان.', 't', 'sp4_olive'], ['صنع الرومان الزجاج والأسلحة والمنسوجات.', 't', 'sp4_glass'],
+  ['اشتهر اليونانيون بصناعة الفخار.', 't', 'sp4_pottery'], ['كانت اللغة الرسمية للدولة الرومانية هي اليونانية.', 'f', 'sp4_forum']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp4_coins');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Travel from Greece to Rome and Egypt, and meet Alexander, the Ptolemies and the emperors.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نسافر من اليونان إلى روما ومصر ونقابل الإسكندر والبطالمة والأباطرة.`, `أهلًا يا <b>${g.name()}</b>! يلا نسافر من اليونان إلى روما ومصر ونقابل الإسكندر والبطالمة والأباطرة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the Greek and Roman civilizations and how they met Egypt. Next, try the questions of this unit.',
+      P('أصبحت تعرف الحضارتين اليونانية والرومانية وكيف التقتا بمصر. جرّب دلوقتي أسئلة الوحدة.', 'أصبحتِ تعرفين الحضارتين اليونانية والرومانية وكيف التقتا بمصر. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

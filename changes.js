@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'الوحدة الرابعة للصف الثاني الإعدادي: الحضارات القديمة في قارة أوروبا',
+    items: [
+      { text: 'لعبة رحلة حضارات أوروبا وأسئلة الحضارة اليونانية والرومانية والحقبة القبطية (٢٦٣ صيغة)' }
+    ] },
   { date: '2026-12-18', title: 'الوحدة ٣ للصف الثاني الإعدادي: النظم البيئية في آسيا وأوروبا',
     items: [
       { text: 'لعبة رحلة النظم البيئية و٣٣١ سؤالًا' },

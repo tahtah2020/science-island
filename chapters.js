@@ -798,6 +798,18 @@ window.CHAPTERS = [
     lessonsAr: ['نظم الغابات', 'نظم الحشائش ونظم الصحاري', 'النظم البيئية المائية'] },
 
 
+  /* Prep 2 · Social Studies · Unit 4 «الحضارات القديمة في قارة أوروبا وعلاقتها بمصر» (book pp 80-95). Idea letters J (lesson 1), K (lesson 2); next unit starts at L.
+     Game: studies-europe.html. Art: studies/sp2u4_art.js. */
+  { id: 'sp2u4', subject: 'studies', grade: 'p2', n: 4, title: 'Ancient Civilizations of Europe and Egypt', titleAr: 'الحضارات القديمة في قارة أوروبا وعلاقتها بمصر', icon: '🏛️', tint: '#f3e6d0', ready: true,
+    lessons: ['Greek Civilization', 'Roman Civilization and the Coptic Era'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp2u4_ar.js', art: 'studies/sp2u4_art.js', questMax: 24,
+    game: { href: 'studies-europe.html', name: 'Europe Explorer', nameAr: 'رحلة حضارات أوروبا', icon: '🏛️', hint: 'Travel from Greece to Rome and Egypt, meet Alexander, the Ptolemies and the emperors, then race the Speed Round!', hintAr: 'سافر من اليونان إلى روما ومصر، وقابل الإسكندر والبطالمة والأباطرة، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'studies/assets/map_sp2u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp2u4.svg', quizBg: 'studies/assets/bg_sp2u4.svg',
+    lessonsAr: ['الحضارة اليونانية', 'الحضارة الرومانية والحقبة القبطية'] },
+
+
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).
      Unit 1 "The Five Senses" (book pages 7-22). Idea letters: A-E (one per lesson). */
