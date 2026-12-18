@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'Prep 2 Studies: small review fixes',
+    items: [
+      { text: 'صورة الإناء الصيني في قافلة الحضارات، وإعادة صياغة سؤال سد مأرب، وتصحيح «تنتج» في سؤال الفحم' }
+    ] },
   { date: '2026-12-18', title: 'Civilization Caravan: ziggurat and cedar pictures',
     items: [
       { text: 'سؤالا الزقورة والأرز في قافلة الحضارات بقى فيهم صورة بدل الخريطة' }

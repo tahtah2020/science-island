@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261218t214658">
+<link rel="stylesheet" href="game_kit.css?v=20261218t215117">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Civilization Caravan.</noscript>
-<script src="firebase-config.js?v=20261218t214658"></script>
-<script src="chapters.js?v=20261218t214658"></script>
-<script src="common.js?v=20261218t214658"></script>
-<script src="studies/sp2u2_art.js?v=20261218t214658"></script>
-<script src="game_kit.js?v=20261218t214658"></script>
+<script src="firebase-config.js?v=20261218t215117"></script>
+<script src="chapters.js?v=20261218t215117"></script>
+<script src="common.js?v=20261218t215117"></script>
+<script src="studies/sp2u2_art.js?v=20261218t215117"></script>
+<script src="game_kit.js?v=20261218t215117"></script>
 <script>
 (() => {
 'use strict';
@@ -154,7 +154,7 @@ async function stage2() {
     ['هوانج هو (النهر الأصفر)', 'السند', 'دجلة'], ['The yellow river.', 'نهر كبير في شرق آسيا.'], ['Right.', 'صح! هوانج هو.']);
   await q('sp2_silk', 'China was famous for silk. Which insect did the Chinese raise to get silk threads?', 'الصين اشتهرت بالحرير. أنهي حشرة ربّاها الصينيون علشان خيوط الحرير؟',
     ['دودة القز', 'النحلة', 'النملة'], ['It makes its cocoon from a thread.', 'بتصنع شرنقتها من خيط.'], ['Right.', 'صح! دودة القز.']);
-  await qMap('acPlain', 'Which craft is this blue and white vessel an example of, a craft the Chinese were famous for?', 'الإناء الأزرق والأبيض ده مثال على صناعة اشتهر بيها الصينيون. إيه هي؟',
+  await q('sp2_porcelain', 'Which craft is this blue and white vessel an example of, a craft the Chinese were famous for?', 'الإناء الأزرق والأبيض ده مثال على صناعة اشتهر بيها الصينيون. إيه هي؟',
     ['الخزف', 'الزجاج الملون', 'السجاد'], ['Made of fired clay and glazed.', 'بتتعمل من الطين المحروق والمطلي.'], ['Right.', 'صح! الخزف الصيني.']);
   await q('sp2_greatwall', 'Why was the Great Wall of China built?', 'ليه اتبنى سور الصين العظيم؟',
     ['لحماية الحدود الشمالية من الأعداء', 'لتنظيم الري', 'لتخزين المحاصيل'], ['Walls protect.', 'الأسوار بتحمي.'], ['Right.', 'برافو! وهو من مواقع التراث العالمي.']);
