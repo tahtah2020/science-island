@@ -192,12 +192,14 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   let kids = [];
   const kidDay = t => t ? new Date(t).toLocaleDateString('ar-EG', new Date(t).getFullYear() === new Date().getFullYear() ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' + new Date(t).toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }) : '—';
   const dayKey = t => { if (!t) return ''; const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  function fillDays() {   // 18 Dec 2026 (owner): see only the children who played on one day (the last day, or a day picked from the list)
-    const keep = $('#kidsDay').value, days = [...new Set(kids.map(k => dayKey(k.at)).filter(Boolean))].sort().reverse().slice(0, 14);
-    const lab = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); };
-    $('#kidsDay').innerHTML = '<option value="">كل الأيام</option><option value="last">آخر يوم نشاط فقط</option>' + days.map(k => `<option value="${k}">${esc(lab(k))}</option>`).join('');
+  function fillDays() {   // 18 Dec 2026 (owner): see only the children who played on one day; the list is the last 14 calendar days, shown before the students are loaded
+    const keep = $('#kidsDay').value, days = [];
+    for (let i = 0; i < 14; i++) { const d = new Date(); d.setDate(d.getDate() - i); days.push(dayKey(d.getTime())); }
+    const lab = (k, i) => { const [y, m, d] = k.split('-').map(Number); return (i === 0 ? 'اليوم · ' : i === 1 ? 'أمس · ' : '') + new Date(y, m - 1, d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); };
+    $('#kidsDay').innerHTML = '<option value="">كل الأيام</option><option value="last">آخر يوم نشاط فقط</option>' + days.map((k, i) => `<option value="${k}">${esc(lab(k, i))}</option>`).join('');
     $('#kidsDay').value = keep === 'last' || days.includes(keep) ? keep : '';
   }
+  fillDays();
   function drawKids() {
     const g = $('#kidsGrade').value, q = $('#kidsFind').value.trim().toLowerCase(), by = $('#kidsSort').value;
     let dy = $('#kidsDay').value; if (dy === 'last') dy = dayKey(Math.max(0, ...kids.map(k => k.at)));
