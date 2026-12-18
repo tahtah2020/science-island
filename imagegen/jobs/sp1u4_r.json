@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "sp1d_sankore",
+   "seed": 3100,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. a West African Sahelian mud-brick mosque built of clay, with thick sloping pyramid-shaped tower walls and rows of wooden beams sticking out of the walls, flat clay roof, no domes, no pointed castle spires, dry sandy town square in front. Natural realistic scene. NO cartoon faces or eyes on buildings, objects, plants, sun, clouds or water. No living people at all, no human figures, no silhouettes of people."
+  },
+  {
+   "file": "sp1d_school_mats",
+   "seed": 3101,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. the inside of an old Islamic school: straw mats on a stone floor, low wooden reading stands holding open books, shelves of books, arched windows with soft light, no chairs, no desks, no blackboard, empty. Natural realistic scene. NO cartoon faces or eyes on buildings, objects, plants, sun, clouds or water. No living people at all, no human figures, no silhouettes of people."
+  },
+  {
+   "file": "sp1d_glass_copper",
+   "seed": 3102,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. a wooden table with shiny hammered copper jugs and plates, silver bowls and old glass bottles with long necks, no lamps, no light bulbs, no electric lamps. Natural realistic scene. NO cartoon faces or eyes on buildings, objects, plants, sun, clouds or water. No living people at all, no human figures, no silhouettes of people."
+  }
+ ]
+}
