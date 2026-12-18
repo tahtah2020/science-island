@@ -1,0 +1,34 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. People are Egyptian teenagers or children with dark hair, and nobody wears a headscarf.",
+ "images": [
+  {
+   "file": "p2f_t_gear",
+   "seed": 7000,
+   "n": 2,
+   "prompt": "two flat gear wheels, one big grey and one small blue, meshing together, plain mechanical objects with no faces, no eyes, no people, plain light background."
+  },
+  {
+   "file": "p2f_t_update",
+   "seed": 7001,
+   "n": 2,
+   "prompt": "a smartphone lying flat on a plain light background, its screen shows only a large circular arrow icon and a short green progress bar, no hand, no person."
+  },
+  {
+   "file": "p2f_t_steps",
+   "seed": 7002,
+   "n": 2,
+   "prompt": "four glowing blue footprints in a row on a plain light floor, nothing else, no people."
+  },
+  {
+   "file": "p2f_s_copy",
+   "seed": 7003,
+   "n": 2,
+   "prompt": "two boys sit at neighbouring school desks in a classroom; the boy on the left leans sideways, peeks at the open notebook of the boy on the right and copies from it with a sneaky look; the boy on the right looks the other way."
+  }
+ ]
+}
