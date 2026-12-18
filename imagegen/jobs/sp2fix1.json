@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "sp2_tablet_r",
+   "seed": 8201,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: an ancient Sumerian clay tablet lying flat on a wooden table, rectangular, light brown clay, covered with neat rows of small wedge-shaped triangular impressions pressed into the clay (cuneiform, like tiny nail heads, NOT letters). Beside it lies a thin reed stylus with a slanted tip. NO pencil, NO pen, NO modern objects. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No people at all. No pyramids, no hieroglyphs, no text anywhere."
+  },
+  {
+   "file": "sp2_indus_seal",
+   "seed": 8202,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: an ancient Indus Valley stamp seal on a wooden table: a small flat SQUARE stone seal with a carved bull with one horn, next to a small square clay piece showing its impression. Square shape, NOT a cylinder, NOT a roll. No writing symbols, only the animal. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No people at all. No pyramids, no hieroglyphs, no text anywhere."
+  },
+  {
+   "file": "sp4_scrolls_r",
+   "seed": 8203,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: the inside of an ancient Greek library hall in Alexandria: tall stone columns, wooden shelves with many rolled papyrus scrolls stored in small square compartments, a stone table with one unrolled scroll. NO bound books, NO book spines, NO chairs, NO modern windows. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No people at all. No pyramids, no hieroglyphs, no text anywhere."
+  }
+ ]
+}
