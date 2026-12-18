@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "sp2_ziggurat_r",
+   "seed": 6100,
+   "n": 3,
+   "ref": null,
+   "prompt": "New picture: No people at all. the Great Ziggurat of Ur in ancient Iraq: three huge rectangular sand-coloured mud-brick terraces, each smaller than the one below it, with three long straight ramps climbing the front and meeting at a gate on the first terrace, a small blue-roofed shrine on the very top, flat dry plain, clear sky, seen from the front at a slight angle. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths. No hieroglyphs, no text anywhere."
+  },
+  {
+   "file": "sp2_cedar_r",
+   "seed": 6200,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. an old Lebanese cedar tree with a thick trunk and wide, flat, horizontal layered branches like green plates spreading sideways, a few more cedars behind, snowy mountains far away, blue sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths. No hieroglyphs, no text anywhere."
+  }
+ ]
+}
