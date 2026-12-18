@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Asia and Europe Explorer · Natural Features of Asia and Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t050452">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Asia and Europe Explorer.</noscript>
+<script src="firebase-config.js?v=20261218t050452"></script>
+<script src="chapters.js?v=20261218t050452"></script>
+<script src="common.js?v=20261218t050452"></script>
+<script src="studies/sp2u1_art.js?v=20261218t050452"></script>
+<script src="game_kit.js?v=20261218t050452"></script>
+<script>
+(() => {
+'use strict';
+/* Asia and Europe Explorer · the game of Unit 1, «الملامح الطبيعية لقارتي آسيا وأوروبا» (Social Studies, Prep 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the location of Asia and Europe: oceans, seas, straits, latitude lines (lesson 1).
+   Stage 2 (Missions): 1 location and its importance · 2 mountains and plateaus · 3 plains, rivers and coasts (lesson 1) · 4 minerals · 5 energy sources and green mining (lesson 2).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps are drawn in code (studies/sp2u1_art.js, window.CH_DIAGRAMS + window.EU2); pictures are generated (studies/assets/sp2_*.webp, 17-18 Dec 2026),
+   chosen so they never show the answer. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.EU2;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'map', map: 'euPlain', img: 'sp2_euplain', mark: 'euChina' };
+const PL = { pic: { plain: true } };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else if (sc.mode === 'mark') s += D.euMark({ pic: { plain: true, mark: sc.mark, show: sc.show || [] } });
+  else s += `<clipPath id="ph"><rect x="20" y="20" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="20" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="20" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp2u1', logo: '🌏', title: ['Asia and Europe Explorer', 'مستكشف آسيا وأوروبا'], sub: ['Unit 1 · Natural Features of Asia and Europe', 'الوحدة 1 · الملامح الطبيعية لقارتي آسيا وأوروبا'],
+  bg: 'studies/assets/bg_sp2u1.svg', bgc: '#e2f4dc', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setMark = (mark, show) => { Object.assign(sc, { mode: 'mark', mark, show: show || [] }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => { const r = R[id]; const ring = map === 'euLines' ? `<rect class="ring" x="8" y="${(r[1] - 9).toFixed(1)}" width="${VW - 16}" height="18" rx="9"/>` : `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`; return { id, name: A.NAME[id], ring }; }); };
+/* tap a place on a map */
+async function tapQ(map, ids, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ids), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture: options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question over a map (no tapping) */
+async function qMap(map, en, ar, options, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+
+/* a question over a map with one marked place */
+async function qMark(mark, show, en, ar, options, hint, ok, pose) {
+  setMark(mark, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+const OC = ['euArctic', 'euPacific', 'euIndian', 'euAtl'], SEAS = ['euMed', 'euBlack', 'euRed', 'euTimor'], STR = ['euGib', 'euTurk', 'euMandeb', 'euHormuz', 'euBering', 'euMalacca'],
+  LN = ['euCircle', 'euCancer', 'euEq'], REL = ['euHimalaya', 'euAlps', 'euPyrenees', 'euUral', 'euDinaric'], PLT = ['euTibet', 'euDeccan', 'euArabia', 'euMeseta'],
+  PLN = ['euSiberia', 'euChinaPl', 'euMesop', 'euIndusPl', 'euEuPlain'], ISL = ['euJapan', 'euIndonesia', 'euSriLanka', 'euPhilippines'];
+
+/* ---------- Stage 1 · Warm Up: where are Asia and Europe? ---------- */
+async function stage1() {
+  await tapQ('euOceans', OC, 'euPacific', 'Welcome, explorer! Asia is the largest continent. Tap the ocean that bounds it in the east.', tp('أهلًا يا مستكشف! آسيا أكبر قارات العالم. اضغط على المحيط اللي بيحدها من الشرق.'),
+    ['East is on the right.', 'الشرق على يمين الخريطة.'], ['Right, the Pacific Ocean.', 'صح! المحيط الهادي.']);
+  await tapQ('euOceans', OC, 'euAtl', 'Europe lies at the west. Tap the ocean that bounds it from the west.', tp('أوروبا في الغرب. اضغط على المحيط اللي بيحدها من الغرب.'),
+    ['West is on the left.', 'الغرب على يسار الخريطة.'], ['Right, the Atlantic Ocean.', 'برافو! المحيط الأطلنطي.']);
+  await tapQ('euSeas', SEAS, 'euMed', 'Tap the sea that bounds Europe in the south and separates it from Africa.', tp('اضغط على البحر اللي بيحد أوروبا من الجنوب ويفصلها عن إفريقيا.'),
+    ['A long sea in the west of the map.', 'بحر طويل في غرب الخريطة.'], ['Right, the Mediterranean.', 'صح! البحر المتوسط.']);
+  await tapQ('euSeas', SEAS, 'euBlack', 'Now tap the sea north of Turkey.', tp('دلوقتي اضغط على البحر اللي شمال تركيا.'),
+    ['Almost closed, in the south-east of Europe.', 'شبه مغلق في جنوب شرق أوروبا.'], ['Right, the Black Sea.', 'برافو! البحر الأسود.']);
+  await tapQ('euStraits', STR, 'euTurk', 'Asia comes close to Europe at two straits, the Bosphorus and the Dardanelles. Tap their circle.', tp('آسيا بتقرب من أوروبا عند مضيقين: البوسفور والدردنيل. اضغط على دايرتهم.'),
+    ['South of the Black Sea.', 'جنوب البحر الأسود.'], ['Right!', 'صح! وبتقرب من إفريقيا عند باب المندب.']);
+  await tapQ('euStraits', STR, 'euBering', 'And it comes close to North America at another strait. Tap it.', tp('وبتقرب من أمريكا الشمالية عند مضيق تاني. اضغط عليه.'),
+    ['The far north-east.', 'في أقصى الشمال الشرقي.'], ['Right, the Bering Strait.', 'برافو! مضيق بيرنج.']);
+  await tapQ('euLines', LN, 'euEq', 'Latitude lines cross Asia. Tap the Equator.', tp('دواير العرض بتمر بآسيا. اضغط على دائرة الاستواء.'),
+    ['The lowest of the three lines.', 'أدنى خط من التلاتة.'], ['Right! Some Indonesian islands lie south of it.', 'صح! وبعض جزر إندونيسيا جنوبها.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · location and its importance (lesson 1) */
+  await qMap('euPlain', 'Mission 1: Asia and Europe together are called…', 'المهمة ١: القارتان آسيا وأوروبا معًا بيتسموا:',
+    ['أوراسيا', 'أفرو آسيا', 'أمريكا الشمالية'], ['A name made from the two continents’ names.', 'اسم من اسمي القارتين.'], ['Right.', 'صح! لأن أوروبا امتداد طبيعي لآسيا من الغرب.'], 'point');
+  await qMap('euPlain', 'Asia’s area is about 44.2 million km². What fraction of the world’s land is that?', 'مساحة آسيا نحو ٤٤٫٢ مليون كم². تمثل كام من مساحة اليابس؟',
+    ['نحو ٣٠٪', 'نحو ٧٪', 'نحو ٥٠٪'], ['About a third of the land.', 'تقريبًا ثلث اليابس.'], ['Right.', 'برافو! أما أوروبا فنحو ٧٪ وهي سادس القارات.']);
+  await tapQ('euSeas', SEAS, 'euTimor', 'Tap the sea where Asia comes close to Australia.', tp('اضغط على البحر اللي بتقرب عنده آسيا من أستراليا.'),
+    ['The far south-east.', 'في أقصى الجنوب الشرقي.'], ['Right, the Timor Sea.', 'صح! بحر تيمور.']);
+  await q('sp2_strait', 'Ships crossing narrow straits like Bab el-Mandeb and Gibraltar. What kind of importance do these passages give the continents?', 'السفن بتعدّى مضايق زي باب المندب وجبل طارق. المضايق دي بتدي القارتين أهمية إيه؟',
+    ['أهمية استراتيجية', 'أهمية زراعية', 'أهمية سياحية فقط'], ['The control of sea routes.', 'التحكم في طرق الملاحة.'], ['Right.', 'برافو! أهمية استراتيجية.']);
+  await q('sp2_port', 'Why does Europe have many natural ports?', 'ليه في أوروبا موانئ طبيعية كتير؟',
+    ['لكثرة تعاريج سواحلها', 'لكثرة صحاريها', 'لارتفاع جبالها فقط'], ['Think about inlets in the coast.', 'فكّر في المداخل المائية جوه اليابس.'], ['Right.', 'صح! زي ميناء روتردام.']);
+  await tapQ('euLines', LN, 'euCancer', 'Which latitude circle crosses India and Arabia, north of the Equator? Tap it.', tp('أنهي دايرة عرض بتمر بالهند وشبه الجزيرة العربية شمال الاستواء؟ اضغط عليها.'),
+    ['It is the middle of the three lines.', 'الخط الأوسط من التلاتة.'], ['Right, the Tropic of Cancer.', 'صح! مدار السرطان.']);
+
+  /* Mission 2 · mountains and plateaus (lesson 1) */
+  await tapQ('euRelief', REL, 'euHimalaya', 'Mission 2: tap the highest mountain range in the world.', tp('المهمة ٢: اضغط على أعلى سلسلة جبلية في العالم.'),
+    ['In the middle of southern Asia.', 'في وسط جنوب آسيا.'], ['Right, the Himalayas, with Everest at 8848 m.', 'صح! الهيمالايا، وقمة إفرست ٨٨٤٨ م.']);
+  await tapQ('euRelief', REL, 'euAlps', 'Tap the most famous mountain range of Europe.', tp('اضغط على أشهر سلسلة جبلية في أوروبا.'),
+    ['In the middle of Europe.', 'في وسط أوروبا.'], ['Right, the Alps; Mont Blanc is its highest peak.', 'برافو! جبال الألب وأعلى قمة فيها مون بلان.']);
+  await tapQ('euRelief', REL, 'euUral', 'Tap the range that separates Asia from Europe.', tp('اضغط على السلسلة اللي بتفصل آسيا عن أوروبا.'),
+    ['A long range running north to south.', 'سلسلة طولية من الشمال للجنوب.'], ['Right, the Ural mountains.', 'صح! جبال أورال.']);
+  await tapQ('euPlateaus', PLT, 'euTibet', 'Tap the highest plateau in the world.', tp('اضغط على أعلى هضبة في العالم.'),
+    ['In the middle of Asia.', 'في وسط آسيا.'], ['Right, Tibet.', 'برافو! هضبة التبت.']);
+  await q('sp2_tibet', 'Why is the Tibet plateau called the «roof of the world»?', 'ليه بنسمّي هضبة التبت «سقف العالم»؟',
+    ['لأنها أعلى هضبة في العالم', 'لأنها أكبر صحراء', 'لأنها أقرب هضبة للبحر'], ['The name is about height.', 'الاسم له علاقة بالارتفاع.'], ['Right.', 'صح!']);
+  await tapQ('euPlateaus', PLT, 'euDeccan', 'Tap the plateau that covers most of the south of India.', tp('اضغط على الهضبة اللي بتغطي معظم جنوب الهند.'),
+    ['South of the Indian subcontinent.', 'جنوب شبه القارة الهندية.'], ['Right, the Deccan.', 'صح! هضبة الدكن.']);
+  await tapQ('euPlateaus', PLT, 'euMeseta', 'Tap the plateau of Spain.', tp('اضغط على هضبة إسبانيا.'),
+    ['The far south-west of Europe.', 'أقصى جنوب غرب أوروبا.'], ['Right, the Meseta.', 'برافو! هضبة الميزيتا.']);
+
+  /* Mission 3 · plains, rivers and coasts (lesson 1) */
+  await tapQ('euPlains', PLN, 'euSiberia', 'Mission 3: tap the plain of the Ob, Yenisei and Lena rivers, whose waters freeze in winter.', tp('المهمة ٣: اضغط على سهل أنهار أوب ويينسي ولينا اللي بتتجمد مياهها في الشتاء.'),
+    ['The far north of Asia.', 'أقصى شمال آسيا.'], ['Right, the Siberian plain.', 'صح! سهل سيبيريا.']);
+  await tapQ('euPlains', PLN, 'euChinaPl', 'Tap the plain of the Yangtze river, the longest river of Asia.', tp('اضغط على سهل نهر اليانجتسي، أطول أنهار آسيا.'),
+    ['In the east of the continent.', 'في شرق القارة.'], ['Right, the plain of China.', 'برافو! سهل الصين.']);
+  await q('sp2_yangtze', 'The Yangtze is the longest river in Asia. Its rank among the world’s rivers is…', 'اليانجتسي أطول أنهار آسيا. ترتيبه بين أنهار العالم:',
+    ['الثالث', 'الأول', 'العاشر'], ['It is between the first and the fifth.', 'بين الأول والخامس.'], ['Right.', 'صح! الثالث عالميًا.']);
+  await tapQ('euPlains', PLN, 'euMesop', 'Tap the plain made by the Tigris and the Euphrates.', tp('اضغط على السهل اللي كوّنه نهرا دجلة والفرات.'),
+    ['West Asia, north of the Gulf.', 'غرب آسيا شمال الخليج.'], ['Right.', 'صح! سهل بلاد الرافدين.']);
+  await tapQ('euPlains', PLN, 'euEuPlain', 'Tap the largest alluvial plain of Europe, where the Volga flows.', tp('اضغط على أكبر السهول الفيضية في أوروبا، وفيه نهر الفولجا.'),
+    ['Wide, in the middle and east of Europe.', 'واسع في وسط وشرق أوروبا.'], ['Right, the Great European Plain.', 'برافو! والفولجا أطول أنهار أوروبا.']);
+  await q('sp2_euplain', 'Why are river plains good for farming?', 'ليه السهول اللي بتكونها الأنهار مناسبة للزراعة؟',
+    ['لأن تربتها خصبة', 'لأنها شديدة الارتفاع', 'لأنها بلا مياه'], ['Think of what rivers leave on their banks.', 'فكّر فيما تتركه الأنهار على ضفافها.'], ['Right.', 'صح!']);
+  await tapQ('euIslands', ISL, 'euJapan', 'Tap the group of islands of Japan. A group of close islands is called an archipelago.', tp('اضغط على جزر اليابان. مجموعة الجزر المتجاورة اسمها أرخبيل.'),
+    ['In the east of the continent.', 'في شرق القارة.'], ['Right.', 'صح! وأرخبيل إندونيسيا تاني مثال.']);
+  await q('sp2_coastline', 'Asia is first among the continents in…', 'آسيا الأولى بين قارات العالم في:',
+    ['طول سواحلها', 'قلة أنهارها', 'قلة جزرها'], ['Look at the coast in the picture.', 'سواحلها فيها خلجان كتير.'], ['Right.', 'صح!']);
+
+  /* Mission 4 · minerals (lesson 2) */
+  await q('sp2_iron', 'Mission 4: which continent produces more than two thirds of the world’s iron?', 'المهمة ٤: أنهي قارة بتنتج أكتر من ثلثي حديد العالم؟',
+    ['آسيا', 'أوروبا', 'إفريقيا'], ['The larger of the two continents.', 'أكبر القارتين.'], ['Right.', 'صح! والصين أولى دولها.']);
+  await q('sp2_ev', 'Which mineral is used in steel and in electric-car batteries?', 'أنهي معدن بيدخل في الصلب وفي بطاريات السيارات الكهربائية؟',
+    ['المنجنيز', 'البوكسيت', 'اليورانيوم'], ['One is for aluminium and one for nuclear plants.', 'واحد للألومنيوم وواحد للمحطات النووية.'], ['Right.', 'برافو! المنجنيز.']);
+  await q('sp2_alu', 'Aluminium is made from which ore?', 'الألومنيوم بيتصنع من أي خام؟',
+    ['البوكسيت', 'الكروم', 'النحاس'], ['It lies mostly in tropical regions.', 'بيتركز في المناطق المدارية.'], ['Right.', 'صح! أوروبا بتنتج منه قليل لأنها معتدلة.']);
+  await q('sp2_plane', 'Which light, hard mineral is used in aircraft and rocket bodies?', 'أنهي معدن خفيف وصلب بيدخل في هياكل الطائرات والصواريخ؟',
+    ['التيتانيوم', 'الحديد', 'اليورانيوم'], ['It does not rust.', 'بيقاوم التآكل.'], ['Right.', 'برافو! التيتانيوم.']);
+  await q('sp2_nuclear', 'Which mineral is used in nuclear industries?', 'أنهي معدن بيستخدم في الصناعات النووية؟',
+    ['اليورانيوم', 'النحاس', 'الكروم'], ['A strategic mineral.', 'معدن استراتيجي.'], ['Right.', 'صح!']);
+  await qMark('euKaz', [], 'This country in central Asia is first in Asia in uranium. What is its name?', 'الدولة دي في وسط آسيا وأولى دول القارة في اليورانيوم. اسمها إيه؟',
+    ['كازاخستان', 'الهند', 'تركيا'], ['A very large country in central Asia.', 'دولة واسعة جدًا في وسط آسيا.'], ['Right.', 'برافو! كازاخستان.']);
+  await qMark('euIndonesia', [], 'Which country is first in Asia in nickel?', 'أنهي دولة هي الأولى في آسيا في إنتاج النيكل؟',
+    ['إندونيسيا', 'اليابان', 'السعودية'], ['A country of islands in the south-east.', 'دولة جزر في الجنوب الشرقي.'], ['Right.', 'صح! إندونيسيا.']);
+  await q('sp2_manganese', 'Why does Asia produce more minerals than Europe?', 'ليه آسيا بتنتج معادن أكتر من أوروبا؟',
+    ['لاتساع مساحتها وتنوع صخورها', 'لصغر مساحتها', 'لأنها بلا صخور'], ['It is about area and rocks.', 'له علاقة بالمساحة والصخور.'], ['Right.', 'صح! وأوروبا نفدت كميات كبيرة من خاماتها.']);
+
+  /* Mission 5 · energy and green mining (lesson 2) */
+  await q('sp2_coal', 'Mission 5: which country produces about half of the world’s coal?', 'المهمة ٥: أنهي دولة بتنتج نحو نصف فحم العالم؟',
+    ['الصين', 'روسيا', 'الهند'], ['The biggest industrial country in East Asia.', 'أكبر دولة صناعية في شرق آسيا.'], ['Right.', 'صح! والصين بتعتمد عليه في صناعة الصلب.']);
+  await q('sp2_pumpjack', 'Which Asian country leads the continent in oil?', 'أنهي دولة آسيوية بتتصدر القارة في إنتاج البترول؟',
+    ['السعودية', 'إندونيسيا', 'اليابان'], ['It lies on the Arabian Gulf.', 'على الخليج العربي.'], ['Right.', 'برافو! السعودية.']);
+  await qMark('euNorway', [], 'Which European country is the most important in natural gas?', 'أنهي دولة أوروبية هي أهم دول القارة في الغاز الطبيعي؟',
+    ['النرويج', 'إسبانيا', 'اليونان'], ['In the north-west of Europe.', 'في شمال غرب أوروبا.'], ['Right.', 'صح! النرويج.']);
+  await q('sp2_hydro', 'Which country is first in Asia in hydroelectric power?', 'أنهي دولة هي الأولى في آسيا في الطاقة الكهرومائية؟',
+    ['الصين', 'السعودية', 'اليابان'], ['It has very large rivers in the east.', 'عندها أنهار ضخمة في الشرق.'], ['Right.', 'صح! الصين.']);
+  await q('sp2_wind', 'Which country is first in Europe in wind and solar energy?', 'أنهي دولة هي الأولى في أوروبا في طاقتي الرياح والشمس؟',
+    ['ألمانيا', 'فرنسا', 'روسيا'], ['In the middle of Europe.', 'في وسط أوروبا.'], ['Right.', 'برافو! ألمانيا.']);
+  await q('sp2_green_mine', 'Green mines use more and more which kind of energy?', 'المناجم الخضراء بتتوسع في استخدام أنهي نوع من الطاقة؟',
+    ['الطاقة المتجددة', 'الفحم', 'البترول'], ['The kind that does not run out.', 'النوع اللي مابيخلصش.'], ['Right.', 'صح! علشان تقلل التلوث.']);
+  await q('sp2_recycle', 'Collecting old metal to use again is called…', 'تجميع المعادن القديمة لاستخدامها تاني اسمه:',
+    ['إعادة التدوير', 'التنقيب', 'التعدين السطحي'], ['It saves rare resources.', 'بيوفّر الموارد النادرة.'], ['Right.', 'برافو! من حلول مشكلات التعدين.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['آسيا أصغر قارات العالم.', 'f', 'sp2_siberia'], ['مون بلان أعلى قمة في جبال الألب.', 't', 'sp2_alps'], ['هضبة التبت تُعرف باسم سقف العالم.', 't', 'sp2_tibet'],
+  ['تقع جزر اليابان وإندونيسيا في قارة أوروبا.', 'f', 'sp2_archipelago'], ['يدخل التيتانيوم في صناعة هياكل الطائرات.', 't', 'sp2_titanium'], ['الصين أولى دول العالم في إنتاج الفحم.', 't', 'sp2_coal'],
+  ['تتصدر السعودية دول آسيا في إنتاج البترول.', 't', 'sp2_pumpjack'], ['تنتج أوروبا من الطاقة الشمسية أكثر مما تنتجه آسيا.', 'f', 'sp2_solar'], ['ألمانيا أولى دول أوروبا في طاقة الرياح.', 't', 'sp2_wind'],
+  ['يتركز معظم إنتاج البوكسيت في المناطق القطبية الباردة.', 'f', 'sp2_bauxite']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp2_euplain');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Explore Asia and Europe: their oceans and straits, mountains and plains, minerals and energy.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نستكشف آسيا وأوروبا: محيطاتها ومضايقها، وجبالها وسهولها، ومعادنها ومصادر الطاقة فيها.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نستكشف آسيا وأوروبا: محيطاتها ومضايقها، وجبالها وسهولها، ومعادنها ومصادر الطاقة فيها.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know where Asia and Europe lie, their mountains, plateaus and plains, their minerals and energy sources. Next, try the questions of this unit.',
+      P('أصبحت تعرف موقع آسيا وأوروبا، وجبالهما وهضابهما وسهولهما، ومعادنهما ومصادر الطاقة فيهما. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين موقع آسيا وأوروبا، وجبالهما وهضابهما وسهولهما، ومعادنهما ومصادر الطاقة فيهما. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

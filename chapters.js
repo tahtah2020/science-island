@@ -764,6 +764,17 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sp1u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sp1u4.svg', quizBg: 'studies/assets/bg_sp1u4.svg',
     lessonsAr: ['انتشار الإسلام في إفريقيا', 'دور مصر الحضاري في قارة إفريقيا'] },
+  /* Social Studies · Prep 2 · Term 1 (ministry book «مصر وعلاقتها بآسيا وأوروبا (الأرض والحضارة والتنمية)», one Arabic book for both tracks: only questionsAr).
+     Unit 1 (book pages 8-27): idea letters A (lesson 1), B (lesson 2); later units start at C. Maps drawn in code in studies/sp2u1_art.js. */
+  { id: 'sp2u1', subject: 'studies', grade: 'p2', n: 1, title: 'Natural Features of Asia and Europe', titleAr: 'الملامح الطبيعية لقارتي آسيا وأوروبا', icon: '🌏', tint: '#e2f4dc', ready: true,
+    lessons: ['Location and Landforms of Asia and Europe', 'Minerals and Energy Sources in Asia and Europe'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp2u1_ar.js', art: 'studies/sp2u1_art.js', questMax: 24,
+    game: { href: 'studies-asia.html', name: 'Asia and Europe Explorer', nameAr: 'مستكشف آسيا وأوروبا', icon: '🌏', hint: 'Find the oceans, seas, straits and mountains of Asia and Europe, then dig for minerals and energy and race the Speed Round!', hintAr: 'حدّد المحيطات والبحار والمضايق والجبال في آسيا وأوروبا، وبعدين نقّب عن المعادن ومصادر الطاقة وجرّب جولة السرعة!' },
+    map: { img: 'studies/assets/map_sp2u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp2u1.svg', quizBg: 'studies/assets/bg_sp2u1.svg',
+    lessonsAr: ['موقع ومظاهر سطح قارتي آسيا وأوروبا', 'المعادن ومصادر الطاقة في قارتي آسيا وأوروبا'] },
+
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).
