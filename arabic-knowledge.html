@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepers of Knowledge · Knowledge and Values</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t125753">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Keepers of Knowledge.</noscript>
+<script src="firebase-config.js?v=20261218t125753"></script>
+<script src="chapters.js?v=20261218t125753"></script>
+<script src="common.js?v=20261218t125753"></script>
+<script src="game_kit.js?v=20261218t125753"></script>
+<script>
+(() => {
+'use strict';
+/* Keepers of Knowledge · the game of «علم وقيم» (Arabic prep 2, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the open ta, the closed ta and the heh: pick the right spelling of the word (lesson 2 spelling)
+   Stage 2 (Missions): 1 a human or a shadow? (lesson 1) · 2 Al-Khwarizmi (lesson 2) · 3 reading is life (lesson 3) · 4 the poem of toil (lesson 4) · 5 conditional tools (lessons 2-3)
+   Stage 3 (Speed Round): is the conditional tool jussive or not (lessons 2-3)
+   No people are drawn in code and none by the generator: places and objects only. EVERY question has a generated picture (arabic/assets/a2c_*.webp), chosen so it never shows the answer. */
+
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'a2c_g_1' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap2u3', logo: '📚', title: ['Keepers of Knowledge', 'حرّاس العلم'], sub: ['Unit 3 · Knowledge and Values', 'الوحدة 3 · علم وقيم'],
+  bg: 'arabic/assets/bg_ap2u3.svg', bgc: '#e4e0f5', label: ['Keepers of Knowledge', 'حرّاس العلم'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture goes with the sentence; the child picks the right spelling of the word */
+const WORDS = [
+  ['a2c_g_1', 'ذهبنا إلى ___ لنستعير كتابًا.', ['المكتبة', 'المكتبت', 'المكتبه'], 'تنتهي بتاء مربوطة: تُنطق هاءً عند الوقف.', 'جرّب الوقف على الكلمة.'],
+  ['a2c_g_2', 'أنصتُّ إلى ___ العصافير.', ['أصوات', 'أصواة', 'أصواه'], 'جمع مؤنث سالم يُكتب بتاء مفتوحة.', 'تُنطق تاءً في الوصل والوقف.'],
+  ['a2c_g_3', 'أضاء المصباح ___ المذاكرة.', ['غرفة', 'غرفت', 'غرفه'], 'اسم مفرد مؤنث يُكتب بتاء مربوطة.', 'اسم مفرد.'],
+  ['a2c_g_4', 'قرأ الطالب الكتاب فأحبَّ___.', ['أحبه', 'أحبة', 'أحبت'], 'الهاء ضمير الغائب، تُنطق هاءً في الوصل والوقف.', 'يعود الضمير على الكتاب.'],
+  ['a2c_g_5', '___ معرفتي بالعلوم كل يوم.', ['ازدادت', 'ازدادة', 'ازداده'], 'فعل ماضٍ اتصلت به تاء التأنيث الساكنة فتُكتب تاءً مفتوحة.', 'فعل ماضٍ.'],
+  ['a2c_g_6', 'أرى في السماء ___ لامعة.', ['نجمة', 'نجمت', 'نجمه'], 'اسم مفرد مؤنث يُكتب بتاء مربوطة.', 'جرّب الوقف على الكلمة.'],
+  ['a2c_g_7', '___ الأمواج في البحر.', ['ارتفعت', 'ارتفعة', 'ارتفعه'], 'فعل ماضٍ مع تاء التأنيث الساكنة فتُكتب تاءً مفتوحة.', 'فعل ماضٍ.'],
+  ['a2c_g_8', 'الكتاب مفيد لأن ___ معلومات كثيرة.', ['فيه', 'فية', 'فيت'], 'الهاء ضمير الغائب في آخر الكلمة.', 'يعود الضمير على الكتاب.']
+];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome, Keeper of Knowledge! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك يا حارس العلم! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ يا حارسة العلم! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Look at the last letter of the word.', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+const Q = (img, en, ar, options, hintEn, hintAr, okAr, face) => async () => {
+  set(img); g.say(T(en, ar), face || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right.', okAr || 'صح!') });
+};
+async function stage2() {
+  const run = async list => { for (const f of list) await f(); };
+  /* Mission 1 · a human or a shadow? (lesson 1) */
+  await run([
+    Q('a2c_g_m1a', 'Mission 1: what does the grandmother mean by «a shadow of a human»?', 'المهمة ١: ماذا قصدت الجدة بقولها «ظل إنسان»؟', ['الذي يتبع تصرفات الآخرين ويكرر رد فعلهم', 'الذي يحب الجلوس في الظل', 'الذي ينعزل عن الناس'], 'A shadow follows its owner.', 'الظل يسير خلف صاحبه.', 'برافو! فقدت الفتاة استقلالها لما ردّت الإساءة بمثلها.', 'point'),
+    Q('a2c_g_m1b', 'What is the grandmother\'s second advice to the girl?', 'ما النصيحة الثانية التي قدمتها الجدة للفتاة؟', ['أن تسأل صديقتها عن سبب تغيرها وتكون عونًا لها', 'أن تقاطع صديقتها', 'أن تعاقب صديقتها'], 'Think of making peace.', 'فكّر في إعادة الود بين الصديقتين.'),
+    Q('a2c_g_m1c', 'Self-confidence is the key to…', 'الثقة بالنفس مفتاح:', ['التميز', 'العزلة', 'الغرور'], 'It opens a door to success.', 'تفتح لك الباب إلى النجاح.', 'صح! اجعل ثقتك نابعة من قدراتك لا من آراء الناس.')
+  ]);
+  /* Mission 2 · Al-Khwarizmi (lesson 2) */
+  await run([
+    Q('a2c_g_m2a', 'Mission 2: the word «algorithm» comes from the name of…', 'المهمة ٢: اشتُقت كلمة «الخوارزمية» من اسم:', ['الخوارزمي', 'ابن الهيثم', 'الزهراوي'], 'The founder of algebra.', 'مؤسس علم الجبر.', 'صح! وهي أساس علوم الحاسوب الحديثة.', 'point'),
+    Q('a2c_g_m2b', 'What is the famous book of Al-Khwarizmi?', 'ما كتاب الخوارزمي الشهير؟', ['الكتاب المختصر في حساب الجبر والمقابلة', 'شمس العرب تسطع على الغرب', 'الكتاب المناظر'], 'Its title mentions his science.', 'عنوانه يذكر العلم الذي أسسه.'),
+    Q('a2c_g_m2c', 'Science is like a sword: in the hand of a destroyer it…', 'العلم كالسيف: إن وُضع في يد مُخرِّب:', ['أهلك به شعوبًا', 'رفع به أمة', 'نشر به الخير'], 'Think of the opposite of a reformer.', 'فكّر في ضد المصلح.', 'صح! العلم يحتاج إلى أخلاق تغذيه.'),
+    Q('a2c_g_m2d', '«Because algorithms enable machines to learn»: its relation to what came before is…', 'علاقة «لأن الخوارزميات تمكّن الآلات من التعلم» بما قبلها:', ['تعليل', 'استدراك', 'تفصيل'], 'It begins with «لأن».', 'تبدأ بكلمة «لأن».')
+  ]);
+  /* Mission 3 · reading is life (lesson 3) */
+  await run([
+    Q('a2c_g_m3a', 'Mission 3: who wrote «القراءة حياة»?', 'المهمة ٣: من كاتب نص «القراءة حياة»؟', ['أحمد أمين', 'العقاد', 'محمود غنيم'], 'He wrote «فجر الإسلام».', 'ألّف «فجر الإسلام».', 'صح!', 'point'),
+    Q('a2c_g_m3b', 'What does «التناوب» mean?', 'ما معنى كلمة «التناوب»؟', ['التتابع والتبادل', 'التدافع', 'التنافس'], 'Each member takes a turn.', 'كل عضو يأخذ دوره.'),
+    Q('a2c_g_m3c', 'The father advises his son not to limit his reading to…', 'ينصح الأب ابنه ألا يقتصر في قراءته على:', ['تخصصه وحده', 'القصص', 'الكتب القديمة'], 'Engineering alone is not enough.', 'الهندسة وحدها لا تكفي.', 'برافو! ثقافة العقل تعين صاحبها في تخصصه.')
+  ]);
+  /* Mission 4 · the poem of toil (lesson 4) */
+  await run([
+    Q('a2c_g_m4a', 'Mission 4: where was Imam Al-Shafi\'i born?', 'المهمة ٤: أين وُلد الإمام الشافعي؟', ['غزة بفلسطين', 'القاهرة', 'بغداد'], 'Read the poet\'s card.', 'ارجع إلى بطاقة الشاعر.', 'صح!', 'point'),
+    Q('a2c_g_m4b', 'The opposite of «المحال» is…', 'ضد كلمة «المحال»:', ['الممكن', 'المستحيل', 'البعيد'], 'It is what can be done.', 'الذي يمكن حدوثه.'),
+    Q('a2c_g_m4c', 'The image of diving into the sea for pearls shows…', 'صورة الغوص في البحر لطلب اللآلي تدل على:', ['التضحية والمخاطرة من أجل غاية ثمينة', 'الراحة والكسل', 'الغنى والثراء'], 'Think about the risks of the sea.', 'فكّر في أخطار البحر.'),
+    Q('a2c_g_m4d', 'Between «الليالي» and «المعالي» there is…', 'بين كلمتي «الليالي» و«المعالي»:', ['جناس', 'تضاد', 'ترادف'], 'Almost the same letters, different meanings.', 'حروف متقاربة ومعنى مختلف.', 'صح! وقيمته نغمة موسيقية حسنة.')
+  ]);
+  /* Mission 5 · conditional tools (lessons 2-3) */
+  await run([
+    Q('a2c_g_m5a', 'Mission 5: which one is a NON-jussive conditional tool?', 'المهمة ٥: أي الأدوات الآتية أداة شرط غير جازمة؟', ['إذا', 'من', 'متى'], 'The jussive tools make two verbs jussive.', 'الجازمة تجزم فعلين.', 'صح! إذا ولو وكلما لا تجزم.', 'point'),
+    Q('a2c_g_m5b', 'The sign of jussive for «يتأخر» in «من تردد يتأخر»…', 'علامة جزم الفعل «يتأخر» في «من تردد يتأخر»:', ['السكون', 'حذف النون', 'حذف حرف العلة'], 'Its last letter is a strong letter.', 'آخره حرف صحيح.'),
+    Q('a2c_g_m5c', 'In «لو يجتهد الطالب ينجح», the verb «يجتهد» is…', 'في «لو يجتهد الطالب ينجح» الفعل «يجتهد»:', ['مرفوع', 'مجزوم', 'منصوب'], '«لو» does not make verbs jussive.', 'الأداة «لو» لا تجزم.')
+  ]);
+}
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`${C('من')} يجتهد ينجح.`, 'j', 1], [`${C('إذا')} طلع الفجر استيقظ الطالب.`, 'n', 2], [`${C('متى')} تذاكر تنجح.`, 'j', 3], [`${C('لو')} درسنا شخصية الخوارزمي لانبهرنا.`, 'n', 4],
+  [`${C('أينما')} تذهب تجد العلم.`, 'j', 5], [`${C('كلما')} قرأتُ ازددتُ معرفة.`, 'n', 6], [`${C('إن')} تقرأ تتعلم.`, 'j', 7], [`${C('إذا')} أحسن الناس أحسنتُ معهم.`, 'n', 8],
+  [`${C('مهما')} تقرأ تستفد.`, 'j', 9], [`${C('كلما')} زاد العلم زاد الخير.`, 'n', 10], [`${C('لو')} اجتهد الطالب لنجح.`, 'n', 11], [`${C('إن')} تصبر تفز.`, 'j', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a2c_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a2c_g_1');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: T('Jussive tools make two verbs jussive; the others do not.', r === 'j' ? 'هذه أداة شرط جازمة تجزم فعل الشرط وجوابه.' : 'هذه أداة شرط غير جازمة، فلا تجزم الفعل بعدها.') })),
+    buttons: [{ label: T('Jussive', 'جازمة'), value: 'j', c: 0 }, { label: T('Not jussive', 'غير جازمة'), value: 'n', c: 2 }],
+    ask: T('The highlighted conditional tool is…', 'أداة الشرط المظللة:'),
+    intro: T('Speed Round! Is the highlighted conditional tool jussive or not?', 'جولة السرعة! الأدوات إن، من، متى، أينما، مهما جازمة، وإذا ولو وكلما غير جازمة.'),
+    think: T('Does it make the verbs jussive?', 'هل تجزم الفعلين بعدها؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to Keepers of Knowledge: a human or a shadow, Al-Khwarizmi, reading is life, conditional tools, and the poem of toil.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل عالم حرّاس العلم: إنسان أم ظل إنسان، والخوارزمي، والقراءة حياة، وأدوات الشرط، وقصيدة الكد.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي عالم حرّاس العلم: إنسان أم ظل إنسان، والخوارزمي، والقراءة حياة، وأدوات الشرط، وقصيدة الكد.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكِ!')),
+    text: T('You know how to spell the open ta, the closed ta and the heh, the story of Al-Khwarizmi, the value of reading, the conditional tools, and the poem of toil. Next, try the questions of this unit.',
+      P('أصبحت تعرف كتابة التاء والهاء، وقصة الخوارزمي، وقيمة القراءة، وأدوات الشرط، وقصيدة الكد. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تعرفين كتابة التاء والهاء، وقصة الخوارزمي، وقيمة القراءة، وأدوات الشرط، وقصيدة الكد. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

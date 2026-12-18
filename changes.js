@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'Arabic Prep 2 · Unit 3 «علم وقيم»',
+    items: [
+      { text: '42 ideas, 313 questions' },
+      { text: 'Game: Keepers of Knowledge (حرّاس العلم)', links: [{ label: 'Arabic Prep 2 · Unit 3', href: 'arabic-knowledge.html', ch: 'ap2u3' }] }
+    ] },
   { date: '2026-12-18', title: 'الوحدة الثانية من العربي للصف الثاني الإعدادي: بيئتي مسئوليتي',
     items: [
       { text: '٤٨ فكرة و٣٣٤ صيغة وتلميح لكل سؤال' },
