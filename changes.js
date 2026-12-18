@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'مراجعة نهائية علوم تانية إعدادي',
+    items: [
+      { text: 'صفحة مراجعة نهائية على المنهج كله: ٨٤ سؤالًا بالإجابات ونموذج امتحان للطباعة' }
+    ] },
   { date: '2026-12-18', title: 'الدراسات الاجتماعية للصف الأول الإعدادي: الوحدة الثالثة',
     items: [
       { text: 'لعبة «سفاري النظم البيئية»: الضغط على النظم البيئية والنطاقات على خريطة إفريقيا، وست مهمات، وجولة سرعة', links: [{ label: 'سفاري النظم البيئية', href: 'studies-ecosystems.html', ch: 'sp1u3' }] },

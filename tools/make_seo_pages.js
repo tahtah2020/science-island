@@ -41,7 +41,8 @@ const jsonLd = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const hash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h; };
 function shuffled(arr, seed) {
   const a = arr.map((v, i) => [v, i]); let h = hash(seed);
-  for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  /* 18 Dec 2026: Math.imul + the high bits. The old plain product lost its low bits, so the right answer of 4 options always came last. */
+  for (let i = a.length - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = (h >>> 16) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
 
@@ -514,7 +515,7 @@ const SEO_ONLY_EXAMS = [
 ];
 const NOV = {};               // grade -> [{ s, url, name, covered: [text], items }]
 const examLessons = {};       // chapter id -> [{ url, name, lessons: Set|null }] (links from lesson pages)
-for (const e of (W.EXAMS || []).filter(x => !x.off).concat(SEO_ONLY_EXAMS.filter(x => !(W.EXAMS || []).some(y => (y.subject || 'science') === x.subject && y.grade === x.grade && /نوفمبر/.test(y.titleAr))))) {
+for (const e of (W.EXAMS || []).filter(x => !x.off && !x.final).concat(SEO_ONLY_EXAMS.filter(x => !(W.EXAMS || []).some(y => (y.subject || 'science') === x.subject && y.grade === x.grade && /نوفمبر/.test(y.titleAr))))) {
   const s = e.subject || 'science', g = e.grade || 'g5';
   if (s === 'english') continue;
   const hub = hubs[s + '-' + g]; if (!hub) continue;
@@ -599,6 +600,118 @@ ${novGrades.map(g => `<h2><a href="/lessons/november-${g}.html">امتحانات
     { '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'ar-EG', isPartOf: { '@id': SITE + '/#site' }, dateModified: TODAY }];
   fs.writeFileSync(path.join(out, 'november.html'), shell({ title, desc, url, body, schema }));
   pages.push({ url, priority: '0.9' });
+}
+
+
+/* the corrected sentence of the false statements used on the final-review pages (from the ideas' own explanations) */
+const CORRECTION = {
+  'المادة الصلبة لها القدرة على الانسياب (التدفق).': 'السوائل والغازات (الموائع) هي التي لها القدرة على الانسياب.',
+  'يمكن تقليل حجم الرمل الناعم في محقن مغلق بالضغط على المكبس.': 'الرمل مادة صلبة، والمادة الصلبة لا يمكن ضغطها. الغاز هو الذي يتميز بقابلية الانضغاط.',
+  'في الحركة البراونية تتحرك الدقائق في اتجاه واحد فقط.': 'تتحرك الدقائق حركة عشوائية في جميع الجهات.',
+  'أثناء انصهار الثلج ترتفع درجة حرارته باستمرار.': 'تظل درجة حرارة الثلج ثابتة أثناء انصهاره رغم استمرار التسخين.',
+  'إذابة السكر في الماء ترفع درجة تجمده عن درجة تجمد الماء النقي.': 'إذابة السكر في الماء تخفض درجة تجمده عن درجة تجمد الماء النقي.',
+  'الرمز \u2066(l)\u2069 يعني أن المادة مذابة في الماء.': 'الرمز \u2066(l)\u2069 يعني سائل، أما المذابة في الماء فرمزها \u2066(aq)\u2069.',
+  'العامل الحفاز يُستهلك في التفاعل الكيميائي.': 'العامل الحفاز يسرع التفاعل الكيميائي ولا يُستهلك فيه.',
+  'محلول اليود لونه الأصلي أزرق داكن.': 'محلول اليود لونه أصفر مائل للبني، ويتحول إلى الأزرق الداكن مع النشا.',
+  'استنتج فان هلمونت أن نمو النبات يأتي أساسًا من التربة.': 'استنتج فان هلمونت أن الماء هو العامل الرئيسي في زيادة كتلة النبات.',
+  'يسمح محلول الكلوروفيل بمرور الضوء الأحمر.': 'يمتص الكلوروفيل الضوء الأحمر والأزرق.',
+  'للنبات جهاز تنفسي خاص مثل الإنسان.': 'ليس للنبات جهاز تنفسي خاص، ويدخل الأكسجين من الثغور.',
+  'الغشاء الخارجي للميتوكوندريا كثير الانثناءات.': 'الغشاء الداخلي هو كثير الانثناءات، وتسمى انثناءاته الأعراف.',
+  'استطاع فيجنر أن يفسر كيف تحركت القارات.': 'لم يستطع فيجنر أن يفسر كيف تحركت القارات.',
+  'حركة الصفائح التكتونية سريعة ونلاحظها بسهولة كل يوم.': 'حركة الصفائح التكتونية بطيئة جدًا فلا نلاحظها.',
+  'تكوّن البحر الأحمر من تقارب صفيحتين محيطيتين.': 'تكوّن البحر الأحمر من تباعد صفيحتين قاريتين.',
+  'كل الزلازل قوية ونشعر بها.': 'ليست كل الزلازل قوية، فمنها ما لا نشعر به.',
+  'توزيع الزلازل والبراكين على سطح الأرض عشوائي.': 'تتركز الزلازل والبراكين على امتداد حدود الصفائح.'
+};
+/* ---------- final review of the term: one page per grade and subject (18 Dec 2026, owner: «ابدأ») ----------
+   Add { s, g } to FINAL_PAGES for the next page. Built only from our own questions: per unit the terms, the «علل» questions, choices and
+   false statements, then a model exam whose questions are not used above it, with its answers at the end. The CTA opens the site's own
+   final-review test (fr_<grade><subject>) through play.html?ch=..&exam=.. ; the print button lets pupils save the page as a PDF. */
+const FINAL_PAGES = [{ s: 'science', g: 'p2' }];
+/* statements left out of the model exams: debatable out of their lesson (magnesium oxide is only slightly soluble in water) */
+const FINAL_SKIP = ['مسحوق أكسيد الماغنسيوم الأبيض يذوب في الماء.'];
+const PRINT_CSS = `<style>.tools+.cta-note{margin-top:10px}.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.pr{font:800 16.5px/1.6 Cairo,Tahoma,sans-serif;color:var(--navy);background:#fff;border:2px solid #b9dff2;border-radius:999px;padding:9px 20px;cursor:pointer}
+.toc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 18px;margin:16px 0}.toc ul{margin:4px 0;padding-inline-start:1.2em}
+h3.kind{font-family:var(--head);color:var(--primary);font-size:20px;margin:1.3em 0 .3em}.q h4{margin:0 0 6px;font-size:18.5px;font-weight:800;line-height:1.8;color:var(--navy)}
+.exam{background:#fff;border:2px solid var(--gold);border-radius:18px;padding:6px 20px 16px;margin:16px 0}.exam li{margin:.5em 0;font-weight:700;color:var(--navy)}.exam li ol{list-style:arabic-indic;font-weight:600;color:var(--ink)}.exam li ol li{margin:.1em 0;font-weight:600;color:var(--ink)}
+@media print{header.top,nav.crumbs,.cta,.cta-note,.tg,.fbl,.pr,.mq,.toc,.noprint{display:none!important}body{background:#fff;font-size:13px;line-height:1.6}.wrap{max-width:none;padding:0}h1{font-size:21px}h2{font-size:17px}h3.kind{font-size:15px}.q{box-shadow:none;margin:6px 0;padding:6px 12px;break-inside:avoid}.q h4{font-size:13.5px}.why{font-size:12px}#exam,#answers{break-before:page}h2,h3.kind{break-after:avoid;margin:.6em 0 .2em}.q{border-radius:8px;margin:4px 0!important;padding:3px 10px!important}.q h4{margin:0}.q ol,.exam li ol{display:grid;grid-template-columns:1fr 1fr;margin:0}.ans{padding:0 8px;margin:2px 0;font-size:12.5px}.exam{padding:2px 14px}.exam li{margin:.2em 0}.lead{padding:6px 12px;font-size:13px;box-shadow:none}}</style>`;
+for (const F of FINAL_PAGES) {
+  const key = F.s + '-' + F.g, hub = hubs[key]; if (!hub) continue;
+  const gradeAr = GRADES[F.g], subAr = subjAr(F.s), units = hub.units.filter(u => u.lessons.length), used = new Set(FINAL_SKIP);
+  const uw = unitWord(units[0].c), all = [], secs = [];
+  /* take up to max phrasings, one lesson after the other, one per idea, never one already on the page */
+  const take = (c, ok, conv, max) => {
+    const per = {}, res = [];
+    for (const idea of ideasByCh[c.id].filter(i => !i.bonus)) (per[idea.lesson] = per[idea.lesson] || []).push(idea);
+    const queues = Object.keys(per).sort().map(l => per[l].slice());
+    while (res.length < max && queues.some(q => q.length)) for (const q of queues) {
+      let hit = null;
+      while (q.length && !hit) { const idea = q.shift(), v = (idea.variants || []).find(x => !used.has(x.q) && !x.fig && !x.pic && !x.diagram && !PICTURE.test(x.q || '') && ok(x, idea)); if (v) hit = [v, idea]; }
+      if (hit && res.length < max) { used.add(hit[0].q); res.push(conv(hit[0], c.id + hit[1].id)); }
+    }
+    return res;
+  };
+  const isWhy = v => (v.type === 'build' && v.style === 'why') || (v.type === 'mc' && /لماذا/.test(v.q));
+  const why = v => (v.type === 'build' ? { q: 'علل: ' + v.q, a: v.parts.join(' '), why: '' } : { q: v.q, a: v.options[v.answer], why: v.explain || '' });
+  const isMc = v => v.type === 'mc' && !/___/.test(v.q) && !/لماذا/.test(v.q) && plainOk(v);
+  const isTerm = v => v.type === 'term' && plainOk(v), isFalse = v => v.type === 'tf' && v.answer === 1 && !!CORRECTION[v.q], isTrue = v => v.type === 'tf' && v.answer === 0;
+  const tfQ = v => ({ q: v.q, a: v.answer === 0 ? 'صح' : 'خطأ', why: v.answer ? 'الصواب: ' + CORRECTION[v.q] : '' });
+  /* the model exam is picked first, so its questions never appear solved in the review above it */
+  const from = (ok, conv, n) => units.flatMap(u => take(u.c, ok, conv, n));
+  const exam = [
+['السؤال الأول: اختر الإجابة الصحيحة', units.flatMap(u => [...take(u.c, v => isMc(v) && v.level === 'easy', qa, 1), ...take(u.c, v => isMc(v) && v.level === 'hard', qa, 1)])],
+    ['السؤال الثاني: اكتب المصطلح العلمي', from(isTerm, (v) => ({ q: v.q, a: v.answer, why: '' }), 1)],
+    ['السؤال الثالث: ضع علامة (صح) أو (خطأ) وصوّب الخطأ', units.flatMap((u, i) => { const t = take(u.c, isTrue, tfQ, 1), f = take(u.c, isFalse, tfQ, 1); return i % 2 ? [...t, ...f] : [...f, ...t]; })],
+    ['السؤال الرابع: علل لما يأتي', from(isWhy, why, 1)]
+  ];
+  for (const u of units) {
+    const ord = (uw === 'الوحدة' ? ORD_F : ORD_M)[u.c.n], kinds = [
+      ['المصطلحات العلمية', take(u.c, isTerm, (v) => ({ q: v.q + ' ما المصطلح العلمي؟', a: v.answer, why: v.explain || '' }), 6)],
+      ['علل (أسئلة التفسير)', take(u.c, isWhy, why, 6)],
+      ['اختر الإجابة الصحيحة', take(u.c, v => isMc(v) && v.level !== 'easy', qa, 6).concat(take(u.c, isMc, qa, 2))],
+      ['صح أم خطأ؟ مع التصويب', take(u.c, isFalse, v => ({ ...tfQ(v), q: 'صح أم خطأ؟ ' + v.q }), 3)]
+    ].filter(k => k[1].length);
+    kinds.forEach(k => all.push(...k[1]));
+    secs.push({ u, ord, kinds });
+  }
+  const count = all.length, examN = exam.reduce((s, e) => s + e[1].length, 0);
+  const name = `مراجعة نهائية ${subAr} ${gradeAr}`, slug = `${key}-review-final`, url = `/lessons/${slug}.html`;
+  const title = `${name} الترم الأول 2027 بالإجابات + نموذج امتحان | متفوّق`;
+  const desc = `${name} الترم الأول 2027: ${count} سؤالًا بالإجابات على المنهج كله (مصطلحات، علل، اختر، صح وخطأ) ونموذج امتحان بالحل، للطباعة أو الحفظ PDF مجانًا.`;
+  const bc = [['الرئيسية', '/'], ['الدروس', '/lessons/'], [`${subAr} ${gradeAr}`, `/lessons/${key}.html`], ['مراجعة نهائية', null]];
+  const play = `/play.html?ch=${units[0].c.id}&amp;exam=fr_${F.g}${F.s}&amp;from=final`;
+  const scope = { q: `ما منهج ${subAr} ${gradeAr} الترم الأول؟`, a: `${units.map((u, i) => `${uw} ${(uw === 'الوحدة' ? ORD_F : ORD_M)[u.c.n]} «${u.c.titleAr}» (${u.lessons.map(l => u.c.lessonsAr[l.n - 1]).join('، ')})`).join('، ')}. والمقرر الرسمي للامتحان تحدده مدرستك أو إدارتك.` };
+  const sec = it => `<section class="q">\n<h4>${esc(it.q)}</h4>\n${it.options ? '<ol>' + it.options.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>\n' : ''}<div class="ans">الإجابة: ${esc(it.a)}</div>\n${it.why ? `<p class="why">${esc(it.why)}</p>\n` : ''}</section>`;
+  const body = `${PRINT_CSS}${crumbs(bc)}
+<h1>${esc(name)} – الترم الأول 2027 بالإجابات</h1>
+<p class="lead">${count} سؤالًا بالإجابات على المنهج كله: المصطلحات العلمية، والتعليل، والاختيار من متعدد، وصح وخطأ، ثم نموذج امتحان من ${examN} سؤالًا بإجاباته. الأسئلة من إعدادنا وليست الامتحان الرسمي.</p>
+<div class="tools"><a class="cta" data-pos="top" href="${play}">🏁 جرّب اختبار المراجعة النهائية</a><button type="button" class="pr" onclick="window.print()">🖨️ اطبع أو احفظ PDF</button></div>
+<p class="cta-note">١٠ أسئلة على المنهج كله، بدون تسجيل، ومحاولتان لكل سؤال.</p>
+<nav class="toc" aria-label="محتويات المراجعة"><ul>${secs.map(x => `<li><a href="#u${x.u.c.n}">${uw} ${x.ord}: ${esc(x.u.c.titleAr)}</a></li>`).join('')}<li><a href="#exam">نموذج امتحان ${esc(subAr)} ${esc(gradeAr)}</a></li><li><a href="#answers">إجابات نموذج الامتحان</a></li></ul></nav>
+${secs.map((x, i) => `<h2 id="u${x.u.c.n}">مراجعة ${uw} ${x.ord}: ${esc(x.u.c.titleAr)}</h2>\n${x.kinds.map(([n, l]) => `<h3 class="kind">${n}</h3>\n${l.map(sec).join('\n')}`).join('\n')}\n<p class="noprint"><a class="pl" href="/play.html?ch=${x.u.c.id}&amp;from=final">🎮 العب أسئلة ${uw} ${x.ord}</a> · <a href="${x.u.page ? x.u.page.url : x.u.lessons[0].url}">${x.u.page ? esc(x.u.page.name) : esc(x.u.lessons[0].name)}</a></p>${i === 0 ? '\n' + tgBox('lesson_review') : ''}`).join('\n')}
+<h2 id="exam">نموذج امتحان ${esc(subAr)} ${esc(gradeAr)} الترم الأول 2027</h2>
+<p>نموذج تدريبي من إعدادنا على المنهج كله، وليس الامتحان الرسمي. حلّه في ورقة أولًا، ثم راجع الإجابات تحته.</p>
+<div class="exam">
+${exam.map(([n, l]) => `<h3 class="kind">${n}</h3>\n<ol>${l.map(it => `<li>${esc(it.q.replace(/^علل: /, ''))}${it.options ? '<ol>' + it.options.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : ''}</li>`).join('')}</ol>`).join('\n')}
+</div>
+<h2 id="answers">إجابات نموذج الامتحان</h2>
+<div class="exam">
+${exam.map(([n, l]) => `<h3 class="kind">${n.split(':')[0]}</h3>\n<ol>${l.map(it => `<li>${esc(it.a)}${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}</li>`).join('')}</ol>`).join('\n')}
+</div>
+<a class="cta" data-pos="bottom" href="${play}">🏁 اختبر نفسك على المنهج كله</a>
+<h2 class="noprint">${esc(scope.q)}</h2>
+<ul class="links noprint">${units.map((u, i) => `<li>${uw} ${(uw === 'الوحدة' ? ORD_F : ORD_M)[u.c.n]} «${esc(u.c.titleAr)}»: ${u.lessons.map(l => `<a href="${l.url}">${esc(u.c.lessonsAr[l.n - 1])}</a>`).join('، ')}</li>`).join('')}</ul>
+<p class="noprint">والمقرر الرسمي للامتحان تحدده مدرستك أو إدارتك. <a href="/lessons/${key}.html">كل دروس ${esc(subAr)} ${esc(gradeAr)}</a></p>`;
+  const schema = [
+    { '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'متفوّق · Motafawek', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }, ORG, breadcrumbSchema(bc),
+    { '@type': 'WebPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'ar-EG', isPartOf: { '@id': SITE + '/#site' }, dateModified: TODAY, about: `مراجعة نهائية - ${subAr} - ${gradeAr}`, ...EDU },
+    { '@type': 'FAQPage', mainEntity: [scope].concat(all).map(it => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a + (it.why ? ' — ' + it.why : '') } })) }
+  ];
+  fs.writeFileSync(path.join(out, slug + '.html'), shell({ title, desc, url, body, schema }));
+  pages.push({ url, priority: '0.9' });
+  FULL.push({ title, url, items: all });
+  hub.exams.unshift({ url, name: `${name} الترم الأول 2027 بالإجابات + نموذج امتحان` });
+  console.log(`final review ${key}: ${count} questions + model exam of ${examN} (${exam.map(e => e[1].length).join(', ')})`);
 }
 
 /* previous / next links inside each unit, written after all lessons of the unit exist */
