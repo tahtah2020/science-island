@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people, no faces. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No pyramids, no domes, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a2_g_eiffel_r",
+   "prompt": "the Eiffel Tower in Paris: a tall tapering wrought-iron lattice tower with four curved legs joined by an arch at the base, a blue sky and Parisian cream apartment buildings with grey roofs far behind, no people.",
+   "seed": 4101,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a2_s_9_r",
+   "prompt": "a big red heart beside a small green seedling growing in a clay pot, plain cream background, nothing else, no flag.",
+   "seed": 4102,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a2_s_12_r",
+   "prompt": "a plain school building with an open gate and an empty yard, and a flagpole flying Egypt's flag with three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings, no people.",
+   "seed": 4103,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
