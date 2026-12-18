@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "sp2_tanker",
+   "seed": 2400,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a big oil tanker ship sailing through a narrow sea strait between two dry sandy coasts, calm blue water. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or animal-shaped thing. No pyramids, no hieroglyphs, no text anywhere."
+  },
+  {
+   "file": "sp2_steel",
+   "seed": 2401,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a huge steel bridge frame made of strong grey steel girders over a river, seen from the side, blue sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or animal-shaped thing. No pyramids, no hieroglyphs, no text anywhere."
+  },
+  {
+   "file": "sp2_rocket",
+   "seed": 2402,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a white and silver space rocket standing on a launch pad, blue sky, clean concrete ground. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or animal-shaped thing. No pyramids, no hieroglyphs, no text anywhere."
+  }
+ ]
+}
