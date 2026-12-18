@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress of Belonging · Strong Belonging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t102822">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Fortress of Belonging.</noscript>
+<script src="firebase-config.js?v=20261218t102822"></script>
+<script src="chapters.js?v=20261218t102822"></script>
+<script src="common.js?v=20261218t102822"></script>
+<script src="game_kit.js?v=20261218t102822"></script>
+<script>
+(() => {
+'use strict';
+/* Fortress of Belonging · the game of «انتماء قوي» (Arabic prep 2, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the soft alif (ألف لينة) at the end of nouns: ا or ى (lesson 2), a generated picture of the thing
+   Stage 2 (Missions): 1 Amna Dahshan (lesson 1) · 2 crossing to the future, October 1973 (lesson 2) · 3 Mohamed Mabrouk (lesson 3) · 4 «مصر التي في خاطري» (lesson 4) · 5 the verb: built or inflected (lesson 3)
+   Stage 3 (Speed Round): the highlighted word is معرب or مبني (lessons 2-3)
+   No people are drawn in code (owner, 17 Nov 2026) and no real person is drawn by the generator: places and objects only. EVERY question has a generated picture (arabic/assets/a2_*.webp), chosen so it never shows the answer. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'a2_g_town_flag' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap2u1', logo: '🛡️', title: ['Fortress of Belonging', 'حصن الانتماء'], sub: ['Unit 1 · Strong Belonging', 'الوحدة 1 · انتماء قوي'],
+  bg: 'arabic/assets/bg_ap2u1.svg', bgc: '#fde7c2', label: ['Fortress of Belonging', 'حصن الانتماء'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture shows the thing; the child picks the right ending of the word (ا or ى) */
+const WORDS = [
+  ['a2_g_hospital', 'نُقل الجريح إلى ___.', ['المستشفى', 'المستشفا', 'المستشفه'], 'اسم معرب غير ثلاثي وليس قبل آخره ياء، فتُكتب ياءً.', 'عدّ حروف الاسم، وانظر إلى الحرف الذي قبل الألف.'],
+  ['a2_g_stick', 'أمسك الراعي ___ بيده.', ['عصا', 'عصى', 'عصه'], 'اسم ثلاثي أصل ألفه واو (عصوان)، فتُكتب ألفًا.', 'اسم ثلاثي: ثنِّه وانظر إلى الحرف الذي يظهر.'],
+  ['a2_g_village', 'القرويون يحبون ___ التي يسكنون فيها.', ['القرى', 'القرا', 'القره'], 'اسم ثلاثي أصل ألفه ياء (قريتان)، فتُكتب ياءً.', 'اسم ثلاثي: ثنِّ مفرده (قرية) وانظر.'],
+  ['a2_g_globe', 'مصر أمّ ___.', ['الدنيا', 'الدنى', 'الدنيه'], 'اسم غير ثلاثي قبل آخره ياء، فتُكتب ألفًا.', 'انظر إلى الحرف الذي قبل الألف.'],
+  ['a2_g_album', 'احتفل المصريون بـ___ حرب أكتوبر.', ['ذكرى', 'ذكرا', 'ذكره'], 'اسم غير ثلاثي وليس قبل آخره ياء، فتُكتب ياءً.', 'عدّ حروفها أولًا.'],
+  ['a2_g_eiffel', 'زرتُ ___.', ['فرنسا', 'فرنسى', 'فرنسه'], 'اسم أعجمي (غير عربي) فتُكتب ألفًا.', 'اسم دولة أجنبية.'],
+  ['a2_g_cafe_building', 'جلس الأصدقاء في ___.', ['المقهى', 'المقها', 'المقهه'], 'اسم غير ثلاثي وليس قبل آخره ياء، فتُكتب ياءً.', 'عدّ الحروف: أكثر من ثلاثة.'],
+  ['a2_g_goal', 'سدّد اللاعب الكرة في ___.', ['المرمى', 'المرما', 'المرمه'], 'اسم غير ثلاثي وليس قبل آخره ياء، فتُكتب ياءً.', 'اسم مكان على وزن «مفعل».']];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Fortress of Belonging! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك في حصن الانتماء! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ في حصن الانتماء! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Look at the ending of the word.', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · Amna Dahshan (lesson 1) */
+  set('a2_g_town_flag');
+  g.say(T('Mission 1: what is the title given to Amna Dahshan in the lesson?', 'المهمة ١: ما لقب آمنة دهشان في عنوان الدرس؟'), 'point');
+  await g.choice({ options: ['سيدة المقاومة المصرية', 'سيدة الإبداع', 'أم الشهيد'], correct: 'سيدة المقاومة المصرية', hint: T('Read the title of the lesson.', 'اقرأ عنوان الدرس.'),
+    ok: T('Right.', 'صح! هذا عنوان الدرس.') });
+  set('a2_g_desk_pen');
+  g.say(T('When we write, the idea must be…', 'يجب أن تكون الفكرة في الكتابة:'), 'think');
+  await g.choice({ options: ['واضحة ومحددة', 'غامضة', 'طويلة جدًّا'], correct: 'واضحة ومحددة', hint: T('The reader must understand it.', 'القارئ يجب أن يفهمها.'),
+    ok: T('Right.', 'برافو! الفكرة الواضحة تصل إلى القارئ.') });
+
+  /* Mission 2 · crossing to the future (lesson 2) */
+  set('a2_g_canal_dawn');
+  g.say(T('Mission 2: what did the enemy imagine after 1967?', 'المهمة ٢: ما الذي توهّمه العدو بعد نكسة 1967م؟'), 'point');
+  await g.choice({ options: ['أنه لا يُقهر', 'أنه سيرحل', 'أنه سيطلب الصلح'], correct: 'أنه لا يُقهر', hint: T('It was his pride.', 'ظن غروره.'),
+    ok: T('Right.', 'صح! وجاء العبور ليهدم هذا الوهم.') });
+  set('a2_g_bridge_dawn');
+  g.say(T('What collapsed in moments when the crossing began?', 'ما الذي انهار في لحظات حين بدأ العبور؟'), 'think');
+  await g.choice({ options: ['خط بارليف', 'جبل الجلالة', 'ميناء الإسكندرية'], correct: 'خط بارليف', hint: T('The line the enemy was proud of.', 'الخط الذي تفاخر به العدو.'),
+    ok: T('Right.', 'برافو!') });
+  set('a2_g_dunes_sunset');
+  g.say(T('What does the writer call us to at the end of the article?', 'إلام يدعونا الكاتب في نهاية المقال؟'), 'think');
+  await g.choice({ options: ['أن نصون العهد ونبني مستقبلًا يليق بتاريخ الوطن', 'أن ننسى الماضي', 'أن نغادر الوطن'], correct: 'أن نصون العهد ونبني مستقبلًا يليق بتاريخ الوطن', hint: T('What do we do with what the heroes achieved?', 'ماذا نفعل بما حققه الأبطال؟'),
+    ok: T('Right.', 'صح!') });
+
+  /* Mission 3 · Mohamed Mabrouk (lesson 3) */
+  set('a2_g_cap_books');
+  g.say(T('Mission 3: which college did the martyr Mohamed Mabrouk join?', 'المهمة ٣: بأي كلية التحق الشهيد محمد مبروك؟'), 'point');
+  await g.choice({ options: ['كلية الشرطة', 'كلية الطب', 'كلية الزراعة'], correct: 'كلية الشرطة', hint: T('A job that serves the safety of the homeland.', 'يخدم أمن الوطن.'),
+    ok: T('Right.', 'صح!') });
+  set('a2_g_flag_square');
+  g.say(T('What is the main message of the lesson?', 'ما رسالة الدرس الأساسية؟'), 'think');
+  await g.choice({ options: ['حب الوطن أفعال وتضحيات لا شعارات فقط', 'حب الوطن كلام جميل', 'الوطن مسئولية غيرنا'], correct: 'حب الوطن أفعال وتضحيات لا شعارات فقط', hint: T('What did the martyr teach us?', 'ما الذي علمنا إياه الشهيد؟'),
+    ok: T('Right.', 'برافو!') });
+  set('a2_g_robe');
+  g.say(T('Pick the right spelling: «ثوب الكرامة ___ الشهداء الأرض».', `اختر الكتابة الصحيحة: ${kw('ثوب الكرامة ___ الشهداء الأرض.')}`), 'think');
+  await g.choice({ options: ['كسا', 'كسى', 'كسه'], correct: 'كسا', hint: T('A three-letter verb: think of «كسوتُ».', 'فعل ثلاثي: فكّر في «كسوتُ».'),
+    ok: T('Right.', 'صح! أصل ألفه واو (كسوتُ)، فتُكتب ألفًا.') });
+
+  /* Mission 4 · «مصر التي في خاطري» (lesson 4) */
+  set('a2_g_heart_egypt');
+  g.say(T('Mission 4: what is the main idea of the poem?', 'المهمة ٤: ما الفكرة الرئيسة للقصيدة؟'), 'point');
+  await g.choice({ options: ['حب الشاعر لمصر ودعوته للتضحية في سبيلها', 'وصف الطبيعة فقط', 'الحنين إلى الماضي'], correct: 'حب الشاعر لمصر ودعوته للتضحية في سبيلها', hint: T('What repeats in the verses?', 'ما يتكرر في الأبيات؟'),
+    ok: T('Right.', 'صح!') });
+  set('a2_g_shield_flag');
+  g.say(T('«الجندي أسد في المعركة»: what did the writer compare the soldier to?', 'في عبارة «الجندي أسد في المعركة» شبّه الكاتب الجندي بـ:'), 'think');
+  await g.choice({ options: ['الأسد', 'النهر', 'الجبل'], correct: 'الأسد', hint: T('The quality is strength.', 'صفة القوة.'),
+    ok: T('Right.', 'برافو! هذا تشبيه.') });
+
+  /* Mission 5 · the verb: built or inflected (lesson 3) */
+  set('a2_g_trophy');
+  g.say(T('Mission 5: the present verb «يحققون» in «المصريون يحققون النصر» is…', `الفعل المضارع ${kw('يحققون')} في «المصريون يحققون النصر»:`), 'point');
+  await g.choice({ options: ['معرب', 'مبني'], correct: 'معرب', hint: T('No feminine nun and no emphatic nun is attached.', 'لم تتصل به نون النسوة ولا نون التوكيد.'),
+    ok: T('Right.', 'صح! الفعل المضارع معرب ما لم تتصل به النونان.') });
+  set('a2_g_shield_flag');
+  g.say(T('«يحققن» is built on sukun because…', `الفعل ${kw('يحققن')} بُني على السكون لأنه:`), 'think');
+  await g.choice({ options: ['اتصلت به نون النسوة', 'اتصلت به نون التوكيد', 'سبقته أداة نصب'], correct: 'اتصلت به نون النسوة', hint: T('What is attached to its end?', 'ما الذي اتصل بآخره؟'),
+    ok: T('Right.', 'برافو!') });
+}
+/* each sentence has its picture; the highlighted word is asked: معرب (e) or مبني (b) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`ارتفع ${C('العلمُ')} فوق التل.`, 'e', 1], [`${C('هذا')} علم مصر.`, 'b', 2], [`جرى ${C('النيلُ')} هادئًا.`, 'e', 3], [`${C('هو')} أطول أنهار العالم.`, 'b', 4],
+  [`${C('عبرَ')} الجنود القناة.`, 'b', 5], [`${C('يعبرُ')} القارب النهر.`, 'e', 6], [`${C('افتخرْ')} بوطنك.`, 'b', 7], [`${C('الحارسُ')} يحمي الحدود.`, 'e', 8],
+  [`${C('الذي')} يحب وطنه يعمل له.`, 'b', 9], [`سرتُ ${C('في')} الحقل.`, 'b', 10], [`لمع ${C('القمرُ')} فوق النيل.`, 'e', 11], [`${C('أين')} المدرسة؟`, 'b', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a2_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a2_g_flag_square');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'e' ? T('Its last letter changes with its place in the sentence: mu\'rab.', 'يتغير ضبط آخره بتغير موقعه في الجملة، فهو معرب.') : T('Its ending stays the same: mabni.', 'يلزم آخره حالة واحدة، فهو مبني.') })), rounds: 10,
+    buttons: [{ label: T('معرب', 'معرب'), value: 'e', c: 0 }, { label: T('مبني', 'مبني'), value: 'b', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة:'),
+    intro: T('Speed Round! Is the highlighted word mu\'rab or mabni?', P('جولة السرعة! الكلمة المظللة معربة أم مبنية؟ تذكّر: المعرب يتغير آخره بتغير موقعه، والمبني يلزم حالة واحدة. اختر بسرعة!', 'جولة السرعة! الكلمة المظللة معربة أم مبنية؟ تذكّري: المعرب يتغير آخره بتغير موقعه، والمبني يلزم حالة واحدة. اختاري بسرعة!')),
+    think: T('Does its ending change?', 'هل يتغير آخرها؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Fortress of Belonging: the soft alif, Amna Dahshan, the October crossing, Mohamed Mabrouk, Ahmed Rami's poem, and mu'rab and mabni words.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل حصن الانتماء: الألف اللينة، وآمنة دهشان، وعبور أكتوبر، ومحمد مبروك، وقصيدة أحمد رامي، والمعرب والمبني.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي حصن الانتماء: الألف اللينة، وآمنة دهشان، وعبور أكتوبر، ومحمد مبروك، وقصيدة أحمد رامي، والمعرب والمبني.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know how the soft alif is written, the story of the October crossing, the heroes of the homeland, Ahmed Rami\'s poem, and the difference between mu\'rab and mabni. Next, try the questions of this unit.',
+      P('أصبحت تعرف كيف تُكتب الألف اللينة، وقصة عبور أكتوبر، وأبطال الوطن، وقصيدة أحمد رامي، والفرق بين المعرب والمبني. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين كيف تُكتب الألف اللينة، وقصة عبور أكتوبر، وأبطال الوطن، وقصيدة أحمد رامي، والفرق بين المعرب والمبني. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

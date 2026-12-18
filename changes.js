@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'اللغة العربية للصف الثاني الإعدادي: الوحدة الأولى «انتماء قوي»',
+    items: [
+      { text: 'لعبة حصن الانتماء و٢٣٨ سؤالًا في ٤ دروس (آمنة دهشان، العبور إلى المستقبل، محمد مبروك، مصر التي في خاطري)' },
+      { text: '٣٧ صورة مولّدة للأسئلة واللعبة' }
+    ] },
   { date: '2026-12-18', title: 'الوحدة الرابعة للصف الثاني الإعدادي: الحضارات القديمة في قارة أوروبا',
     items: [
       { text: 'لعبة رحلة حضارات أوروبا وأسئلة الحضارة اليونانية والرومانية والحقبة القبطية (٢٦٣ صيغة)' }
