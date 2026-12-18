@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'Arabic Prep 2 · listening texts added to units 1 and 2',
+    items: [
+      { text: 'Unit 1: Amna Dahshan and Zainab Kafrawi listening questions (A6, A7)' },
+      { text: 'Unit 2: the printed listening texts (E7, E8)', links: [{ label: 'Arabic Prep 2 · Unit 2', href: 'arabic-environment.html', ch: 'ap2u2' }] }
+    ] },
   { date: '2026-12-18', title: 'Arabic Prep 2 · Unit 3 «علم وقيم»',
     items: [
       { text: '42 ideas, 313 questions' },
