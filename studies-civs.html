@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261218t215117">
+<link rel="stylesheet" href="game_kit.css?v=20261218t215806">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Civilization Caravan.</noscript>
-<script src="firebase-config.js?v=20261218t215117"></script>
-<script src="chapters.js?v=20261218t215117"></script>
-<script src="common.js?v=20261218t215117"></script>
-<script src="studies/sp2u2_art.js?v=20261218t215117"></script>
-<script src="game_kit.js?v=20261218t215117"></script>
+<script src="firebase-config.js?v=20261218t215806"></script>
+<script src="chapters.js?v=20261218t215806"></script>
+<script src="common.js?v=20261218t215806"></script>
+<script src="studies/sp2u2_art.js?v=20261218t215806"></script>
+<script src="game_kit.js?v=20261218t215806"></script>
 <script>
 (() => {
 'use strict';
@@ -102,7 +102,7 @@ async function stage2() {
     ['At the bottom of the map, near the Gulf.', 'في أسفل الخريطة قرب الخليج.'], ['Right, Ur.', 'صح! أور.']);
   await tapQ('acIraq', IRQ, 'acAshur', 'Tap the capital of the Assyrians in the north.', tp('اضغط على عاصمة الآشوريين في الشمال.'),
     ['At the top of the map.', 'في أعلى الخريطة.'], ['Right, Ashur.', 'برافو! آشور.']);
-  await q('sp2_tablet', 'What is the name of the writing the Sumerians invented, with a wooden stylus on clay?', 'إيه اسم الكتابة اللي ابتكرها السومريون بقلم خشبي على الطين؟',
+  await q('sp2_tablet_r', 'What is the name of the writing the Sumerians invented, with a wooden stylus on clay?', 'إيه اسم الكتابة اللي ابتكرها السومريون بقلم خشبي على الطين؟',
     ['الكتابة المسمارية', 'الكتابة الهيروغليفية', 'الخط المسند'], ['Its signs look like nail heads.', 'علاماتها شكلها زي رأس المسمار.'], ['Right.', 'صح! الكتابة المسمارية.']);
   await q('sp2_ziggurat', 'What is this stepped temple of mud bricks called?', 'إيه اسم المعبد المدرج المبني من الطوب اللبن ده؟',
     ['الزقورة', 'الهرم', 'القلعة'], ['A word used only in ancient Iraq.', 'كلمة خاصة بالعراق القديم.'], ['Right.', 'صح! الزقورة، وبيتتوج فيها الملك كمان.']);
