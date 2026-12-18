@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261218t214500">
+<link rel="stylesheet" href="game_kit.css?v=20261218t214658">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Civilization Caravan.</noscript>
-<script src="firebase-config.js?v=20261218t214500"></script>
-<script src="chapters.js?v=20261218t214500"></script>
-<script src="common.js?v=20261218t214500"></script>
-<script src="studies/sp2u2_art.js?v=20261218t214500"></script>
-<script src="game_kit.js?v=20261218t214500"></script>
+<script src="firebase-config.js?v=20261218t214658"></script>
+<script src="chapters.js?v=20261218t214658"></script>
+<script src="common.js?v=20261218t214658"></script>
+<script src="studies/sp2u2_art.js?v=20261218t214658"></script>
+<script src="game_kit.js?v=20261218t214658"></script>
 <script>
 (() => {
 'use strict';
@@ -104,7 +104,7 @@ async function stage2() {
     ['At the top of the map.', 'في أعلى الخريطة.'], ['Right, Ashur.', 'برافو! آشور.']);
   await q('sp2_tablet', 'What is the name of the writing the Sumerians invented, with a wooden stylus on clay?', 'إيه اسم الكتابة اللي ابتكرها السومريون بقلم خشبي على الطين؟',
     ['الكتابة المسمارية', 'الكتابة الهيروغليفية', 'الخط المسند'], ['Its signs look like nail heads.', 'علاماتها شكلها زي رأس المسمار.'], ['Right.', 'صح! الكتابة المسمارية.']);
-  await qMap('acPlain', 'What is this stepped temple of mud bricks called?', 'إيه اسم المعبد المدرج المبني من الطوب اللبن ده؟',
+  await q('sp2_ziggurat', 'What is this stepped temple of mud bricks called?', 'إيه اسم المعبد المدرج المبني من الطوب اللبن ده؟',
     ['الزقورة', 'الهرم', 'القلعة'], ['A word used only in ancient Iraq.', 'كلمة خاصة بالعراق القديم.'], ['Right.', 'صح! الزقورة، وبيتتوج فيها الملك كمان.']);
   await q('sp2_stele', 'The first written law appeared in the Sumerian era. The laws of which king appeared in the first Babylonian era?', 'أول قانون مكتوب ظهر في العصر السومري. وقوانين أنهي ملك ظهرت في العصر البابلي الأول؟',
     ['حمورابي', 'سرجون الأول', 'نخاو الثاني'], ['A king of Babylon.', 'ملك بابل.'], ['Right.', 'برافو! قوانين حمورابي حمت حقوق المرأة كمان.']);
@@ -114,7 +114,7 @@ async function stage2() {
   /* Mission 2 · Phoenicia (lesson 1) */
   await qMark('acPhoen', [], 'Mission 2: which civilization rose in the marked place?', 'المهمة ٢: أنهي حضارة قامت في المكان المعلّم؟',
     ['الفينيقية', 'الصينية', 'اليمنية'], ['On the eastern shore of the Mediterranean.', 'على الساحل الشرقي للبحر المتوسط.'], ['Right.', 'صح! فينيقيا في بلاد الشام.']);
-  await qMap('acPlain', 'The Phoenicians built their ships from the wood of this tall tree of Lebanon. What is its name?', 'الفينيقيون بنوا سفنهم من خشب الشجرة العالية دي في لبنان. إيه اسمها؟',
+  await q('sp2_cedar', 'The Phoenicians built their ships from the wood of this tall tree of Lebanon. What is its name?', 'الفينيقيون بنوا سفنهم من خشب الشجرة العالية دي في لبنان. إيه اسمها؟',
     ['الأرز', 'البردي', 'النخيل'], ['Lebanon puts this tree on its flag.', 'لبنان بيحط الشجرة دي على علمه.'], ['Right.', 'صح! ومصر استوردت خشب الأرز للسفن والتوابيت.']);
   await qMap('acPlain', 'Why were the Phoenicians famous for sea trade?', 'ليه اشتهر الفينيقيون بالتجارة البحرية؟',
     ['لموقعهم على الساحل وسفنهم القوية', 'لأنهم عاشوا في صحراء', 'لأن بلادهم بلا موانئ'], ['Look at where they lived.', 'فكّر في مكان سكنهم.'], ['Right.', 'برافو!']);
