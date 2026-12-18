@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Ecosystem Safari · Ecosystems in Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t041130">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Ecosystem Safari.</noscript>
+<script src="firebase-config.js?v=20261218t041130"></script>
+<script src="chapters.js?v=20261218t041130"></script>
+<script src="common.js?v=20261218t041130"></script>
+<script src="studies/sp1u3_art.js?v=20261218t041130"></script>
+<script src="game_kit.js?v=20261218t041130"></script>
+<script>
+(() => {
+'use strict';
+/* Ecosystem Safari · the game of Unit 3, «النظم البيئية في قارة إفريقيا» (Social Studies, Prep 1). Built on the shared game kit.
+   Stage 1 (Warm Up): tap the ecosystems on the map of Africa, then the latitude bands (lessons 1-2).
+   Stage 2 (Missions): 1 rainforests · 2 Mediterranean forests · 3 savanna and steppe · 4 hot deserts · 5 waters (rivers, lakes, wetlands, mangroves, coral reefs)
+                       · 6 threats and efforts to protect them.
+   Stage 3 (Speed Round): forest, grassland or desert? one picture of a plant or an animal per item (clear cases only).
+   Maps drawn in code (studies/sp1u3_art.js, window.CH_DIAGRAMS + window.AF3); pictures generated (studies/assets/sp1c_*.webp, 18 Dec 2026): animals, plants and places only,
+   no people. The scene is set before EVERY question and never shows the answer. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.AF3;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'photo', img: 'sp1c_savanna', show: [] };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map]({ pic: { plain: true, show: sc.show } });
+  else s += `<clipPath id="ph"><rect x="20" y="20" width="${VW - 40}" height="${VH - 40}" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="20" width="${VW - 40}" height="${VH - 40}" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="20" width="${VW - 40}" height="${VH - 40}" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp1u3', logo: '🦒', title: ['Ecosystem Safari', 'سفاري النظم البيئية'], sub: ['Unit 3 · Ecosystems in Africa', 'الوحدة 3 · النظم البيئية في قارة إفريقيا'],
+  bg: 'studies/assets/bg_sp1u3.svg', bgc: '#e2f4dc', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = (map, show) => { Object.assign(sc, { mode: 'map', map, show: show || [] }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const ringSvg = r => r[0] === 'r' ? `<rect class="ring" x="${r[1].toFixed(1)}" y="${r[2].toFixed(1)}" width="${r[3].toFixed(1)}" height="${r[4].toFixed(1)}" rx="8"/>` : `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`;
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => ({ id, name: A.RN[map][id], ring: R[id].map(ringSvg).join('') })); };
+const ALL = { ecoZones: ['ezRain', 'ezSav', 'ezDes', 'ezMed', 'ezSteppe'], ecoBands: ['bdEq', 'bdSavN', 'bdSavS', 'bdDesN', 'bdDesS'],
+  aqRivers: ['aqNile', 'aqCongo', 'aqNiger', 'aqZambezi'], aqLakes: ['aqVic', 'aqTang', 'aqChad'], aqCoast: ['aqWest', 'aqRed', 'aqEast', 'aqMadag'] };
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map); g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ALL[map]), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img); g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: the ecosystems on the map ---------- */
+async function stage1() {
+  await tapQ('ecoZones', 'ezRain', 'Welcome, explorer! Each colour on the map is an ecosystem. Tap the rainforest, close to the equator.',
+    P('أهلًا يا مستكشف! كل لون على الخريطة نظام بيئي. اضغط على الغابات المدارية المطيرة، قريبة من خط الاستواء.', 'أهلًا يا مستكشفة! كل لون على الخريطة نظام بيئي. اضغطي على الغابات المدارية المطيرة، قريبة من خط الاستواء.'),
+    ['The heart of the continent, around the Congo basin.', 'قلب القارة حوالين حوض الكونغو.'], ['Right! Rain falls there all year.', 'صح! الأمطار بتسقط فيها طول السنة.']);
+  await tapQ('ecoZones', 'ezSav', 'Tap the savanna, the transition zone between the rainforest and the desert.',
+    P('اضغط على السافانا، المنطقة الانتقالية بين الغابات المطيرة والصحراء.', 'اضغطي على السافانا، المنطقة الانتقالية بين الغابات المطيرة والصحراء.'),
+    ['It surrounds the rainforest on three sides.', 'بتحيط بالغابات المطيرة من ثلاث جهات.'], ['Right, a natural zoo.', 'برافو! حديقة حيوان طبيعية.']);
+  await tapQ('ecoZones', 'ezDes', 'Tap the largest hot desert, the Sahara.',
+    P('اضغط على أكبر صحراء حارة، الصحراء الكبرى.', 'اضغطي على أكبر صحراء حارة، الصحراء الكبرى.'),
+    ['In the north of the continent, where Egypt is.', 'في شمال القارة حيث مصر.'], ['Right.', 'صح!']);
+  await tapQ('ecoZones', 'ezMed', 'Tap the Mediterranean forests on the north-west coast.',
+    P('اضغط على غابات البحر المتوسط على الساحل الشمالي الغربي.', 'اضغطي على غابات البحر المتوسط على الساحل الشمالي الغربي.'),
+    ['A thin strip along the sea.', 'شريط ضيق على ساحل البحر.'], ['Right! Hot dry summer, warm rainy winter.', 'برافو! صيف حار جاف وشتاء دافئ ممطر.']);
+  await tapQ('ecoZones', 'ezSteppe', 'Tap the steppe (the Veld) in the south.',
+    P('اضغط على الاستبس (إقليم الفلد) في الجنوب.', 'اضغطي على الاستبس (إقليم الفلد) في الجنوب.'),
+    ['In South Africa and Lesotho.', 'في جنوب إفريقيا وليسوتو.'], ['Right.', 'صح!']);
+  await tapQ('ecoBands', 'bdSavN', 'The savanna lies between 10° and 18° north. Tap that band.',
+    P('السافانا بين دائرتي عرض ١٠° و١٨° شمالًا. اضغط على النطاق ده.', 'السافانا بين دائرتي عرض ١٠° و١٨° شمالًا. اضغطي على النطاق ده.'),
+    ['Just north of the equatorial band.', 'يلي النطاق الاستوائي من الشمال.'], ['Right.', 'صح!']);
+  await tapQ('ecoBands', 'bdDesN', 'The hot deserts lie between 18° and 30° north. Tap that band.',
+    P('الصحاري الحارة بين دائرتي عرض ١٨° و٣٠° شمالًا. اضغط على النطاق ده.', 'الصحاري الحارة بين دائرتي عرض ١٨° و٣٠° شمالًا. اضغطي على النطاق ده.'),
+    ['Further from the equator than the savanna.', 'أبعد عن الاستواء من السافانا.'], ['Right.', 'برافو!']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · the tropical rainforest */
+  await q('sp1c_rainforest', 'Mission 1: the rainforest lies between 10° north and 10° south of the equator. How is its rain?', 'المهمة ١: الغابات المدارية المطيرة بين ١٠° شمالًا و١٠° جنوبًا. إزاي أمطارها؟',
+    ['غزيرة طوال العام', 'صيفية فقط', 'شتوية قليلة'], ['The name of the forest tells you.', 'اسم الغابة نفسه بيقول.'], ['Right.', 'صح! ولذلك الغابة دائمة الخضرة.'], 'point');
+  await q('sp1c_rainforest', 'Which humidity is high in the rainforest?', 'إيه اللي بيرتفع في الغابات المدارية المطيرة؟',
+    ['الرطوبة النسبية', 'الضغط الجوي', 'المدى الحراري السنوي'], ['Think of all the water in the air.', 'فكر في الماء اللي في الهواء.'], ['Right.', 'برافو! والضغط منخفض والمدى الحراري صغير.']);
+  await q('sp1c_cocoa', 'Cocoa pods are grown in which ecosystem?', 'ثمار الكاكاو بتُزرع في أنهي نظام بيئي؟',
+    ['الغابات المدارية المطيرة', 'الصحاري الحارة', 'الاستبس'], ['It needs heat and rain all year.', 'محتاج حرارة وأمطار طول السنة.'], ['Right.', 'صح! وكمان الموز والمانجو.']);
+  await q('sp1c_red_soil', 'The soil of the rainforest is red because it is rich in…', 'تربة الغابات المدارية المطيرة حمراء لغناها بـ:',
+    ['أكسيد الحديد', 'الأملاح', 'الرمال'], ['A metal oxide, like rust.', 'أكسيد معدن زي الصدأ.'], ['Right.', 'برافو!']);
+  await q('sp1c_crocodile', 'This animal lives in the rainforest. Which ecosystem is it?', 'الحيوان ده بيعيش في أحد نظم الغابات. أنهي نظام؟',
+    ['الغابات المدارية المطيرة', 'غابات البحر المتوسط', 'الاستبس'], ['Warm, wet and near the equator.', 'دافئ ورطب وقرب الاستواء.'], ['Right.', 'صح! زي القرود والثعابين.']);
+
+  /* Mission 2 · the Mediterranean forest */
+  await q('sp1c_med_forest', 'Mission 2: Mediterranean forests lie between 30° and 45°. What is their summer like?', 'المهمة ٢: غابات البحر المتوسط بين ٣٠° و٤٥°. إزاي صيفها؟',
+    ['حار جاف', 'بارد ممطر', 'حار ممطر'], ['The rain falls in the other season.', 'الأمطار في الفصل التاني.'], ['Right.', 'صح! والشتاء دافئ ممطر.'], 'point');
+  await q('sp1c_med_forest', 'Why are the trees of the Mediterranean forests evergreen?', 'ليه أشجار غابات البحر المتوسط دائمة الخضرة؟',
+    ['جذورها عميقة وأوراقها صغيرة شمعية', 'لأن الأمطار طول السنة', 'لأنها بلا أوراق'], ['They adapt to the dry summer.', 'بتتكيف مع الصيف الجاف.'], ['Right.', 'برافو!']);
+  await q('sp1c_olives', 'Olives, citrus and grapes are grown in which ecosystem?', 'الزيتون والحمضيات والعنب بتُزرع في أنهي نظام بيئي؟',
+    ['غابات البحر المتوسط', 'الغابات المدارية المطيرة', 'الصحاري الحارة'], ['A hot dry summer suits them.', 'الصيف الحار الجاف يناسبها.'], ['Right.', 'صح!']);
+  await q('sp1c_sheep_forest', 'Sheep and goats graze in which forest ecosystem?', 'الأغنام والماعز بترعى في أنهي نظام غابات؟',
+    ['غابات البحر المتوسط', 'الغابات المدارية المطيرة', 'غابات الكونغو'], ['Foxes and wolves live there too.', 'والثعالب والذئاب بتعيش فيه كمان.'], ['Right.', 'برافو!']);
+
+  /* Mission 3 · savanna and steppe */
+  await q('sp1c_savanna', 'Mission 3: why is the summer hotter in the savanna than in the rainforest?', 'المهمة ٣: ليه الصيف في السافانا أشد حرارة منه في الغابات المطيرة؟',
+    ['لأن النباتات أقل كثافة', 'لأن الأشجار أكتر', 'لأن الأمطار أغزر'], ['What blocks the sun in a forest?', 'إيه اللي بيحجب الشمس في الغابة؟'], ['Right.', 'صح!'], 'point');
+  await q('sp1c_sav_poor', 'The poor savanna, with short grass, lies near…', 'السافانا الفقيرة ذات الحشائش القصيرة قريبة من:',
+    ['الصحاري الحارة', 'الغابات المطيرة', 'غابات البحر المتوسط'], ['Less rain means shorter grass.', 'مطر أقل يعني حشائش أقصر.'], ['Right.', 'برافو!']);
+  await q('sp1c_cotton', 'What is the colour of the savanna soil, rich in organic matter?', 'إيه لون تربة السافانا الغنية بالمكونات العضوية؟',
+    ['أسود', 'أحمر', 'أبيض'], ['Dark soil is full of plant remains.', 'التربة الداكنة فيها بقايا نباتات.'], ['Right.', 'صح! وبتصلح للحبوب والقطن والذرة.']);
+  await q('sp1c_savanna', 'Which human activity harms the savanna as shown?', 'أنهي نشاط بشري بيضر السافانا؟',
+    ['الرعي الجائر', 'زراعة الأشجار', 'تنقية المياه'], ['Too many animals on too little grass.', 'حيوانات كتير على عشب قليل.'], ['Right.', 'صح! وكمان الصيد الجائر.']);
+  await q('sp1c_steppe', 'The steppe in the south is called the Veld. Its soil is…', 'الاستبس في الجنوب اسمه إقليم الفلد. تربته:',
+    ['طينية خصبة سوداء', 'رملية فقيرة', 'ملحية بيضاء'], ['Rich in organic and mineral matter.', 'غنية بالمواد العضوية والمعدنية.'], ['Right.', 'برافو!']);
+
+  /* Mission 4 · hot deserts */
+  await q('sp1c_desert', 'Mission 4: hot deserts lie between 18° and 30°. What is their daily temperature range?', 'المهمة ٤: الصحاري الحارة بين ١٨° و٣٠°. إزاي مداها الحراري اليومي؟',
+    ['كبير', 'صغير', 'معدوم'], ['A hot day and a cold night.', 'نهار حار وليل بارد.'], ['Right.', 'صح!'], 'point');
+  await q('sp1c_cactus', 'Why can desert plants live with little water?', 'ليه النباتات الصحراوية بتعيش على مياه قليلة؟',
+    ['بتختزن الماء وجذورها عميقة', 'بتمتص الندى فقط', 'بتحب الرطوبة'], ['They store and search for water.', 'بتخزّن الماء وبتدوّر عليه.'], ['Right.', 'برافو!']);
+  await q('sp1c_scorpion', 'The scorpion lives in which ecosystem?', 'العقرب بيعيش في أنهي نظام بيئي؟',
+    ['الصحاري الحارة', 'الغابات المدارية المطيرة', 'المانجروف'], ['It hides from the heat in the sand.', 'بيستخبى من الحر في الرمل.'], ['Right.', 'صح!']);
+  await q('sp1c_desert', 'Where do we find fertile soil in the desert?', 'فين بنلاقي تربة خصبة في الصحراء؟',
+    ['في الواحات', 'فوق الكثبان', 'على الجبال الجرداء'], ['Where underground water comes up.', 'حيث المياه الجوفية.'], ['Right.', 'برافو!']);
+  await q('sp1c_solar_desert', 'Why are African deserts ideal for solar energy?', 'ليه الصحاري الإفريقية مناسبة جدًا للطاقة الشمسية؟',
+    ['لأنها بتتلقى أشعة شمس كتير طول السنة', 'لأن مياهها كتير', 'لأن غاباتها كثيفة'], ['Think about the sky.', 'فكر في السماء.'], ['Right.', 'صح!']);
+
+  /* Mission 5 · waters */
+  await tapQ('aqRivers', 'aqNile', 'Mission 5: tap the Nile.', P('المهمة ٥: اضغط على نهر النيل.', 'المهمة ٥: اضغطي على نهر النيل.'),
+    ['It flows north to Egypt.', 'بيجري شمالًا لمصر.'], ['Right.', 'صح!'], 'point');
+  await tapQ('aqRivers', 'aqCongo', 'Tap the Congo, second only to the Amazon in biodiversity.', P('اضغط على نهر الكونغو، التاني بعد الأمازون في التنوع الحيوي.', 'اضغطي على نهر الكونغو، التاني بعد الأمازون في التنوع الحيوي.'),
+    ['It crosses the equator in the heart of the continent.', 'بيقطع الاستواء في قلب القارة.'], ['Right.', 'برافو!']);
+  await tapQ('aqLakes', 'aqVic', 'Tap Lake Victoria, where many fish went extinct after new fish were introduced.', P('اضغط على بحيرة فيكتوريا، اللي انقرضت فيها أسماك كتير بعد إدخال أنواع جديدة.', 'اضغطي على بحيرة فيكتوريا، اللي انقرضت فيها أسماك كتير بعد إدخال أنواع جديدة.'),
+    ['The biggest of the three, in the east.', 'أكبر البحيرات الثلاث، في الشرق.'], ['Right.', 'صح!']);
+  await q('sp1c_papyrus', 'Papyrus swamps are part of which system?', 'مستنقعات البردي جزء من نظم:',
+    ['الأراضي الرطبة العذبة', 'الصحاري الحارة', 'المياه المالحة'], ['Water and land meet, and the water is fresh.', 'الماء واليابسة متقابلين والماء عذب.'], ['Right.', 'برافو!']);
+  await q('sp1c_mangrove', 'In which water do mangrove trees grow?', 'أشجار المانجروف بتنمو في مياه:',
+    ['مالحة ضحلة على السواحل', 'عذبة في الأنهار', 'جوفية في الصحراء'], ['Near the sea shore.', 'قرب شاطئ البحر.'], ['Right.', 'صح!']);
+  await tapQ('aqCoast', 'aqRed', 'Egypt’s mangroves and coral reefs are on the Red Sea. Tap its pin.', P('مانجروف مصر وشعابها المرجانية على البحر الأحمر. اضغط على دبوسه.', 'مانجروف مصر وشعابها المرجانية على البحر الأحمر. اضغطي على دبوسه.'),
+    ['Look at the orange country.', 'بُص على الدولة البرتقالية.'], ['Right.', 'برافو!']);
+  await q('sp1c_coral', 'Which condition do coral reefs need?', 'إيه الظروف اللي بتحتاجها الشعاب المرجانية؟',
+    ['مياه دافئة نظيفة وضوء شمس', 'مياه باردة عكرة', 'ظلام تام'], ['Tiny sea animals like clean, warm, sunny water.', 'الكائنات الصغيرة بتحب ماء دافئ نظيف مشمس.'], ['Right.', 'صح!']);
+
+  /* Mission 6 · threats and efforts */
+  await q('sp1c_rainforest', 'Mission 6: what is the main human threat to the forests of Africa?', 'المهمة ٦: إيه أكبر خطر بشري على غابات إفريقيا؟',
+    ['إزالة الغابات', 'زراعة الأشجار', 'الأمطار'], ['People cut trees.', 'الناس بتقطع الأشجار.'], ['Right.', 'صح!'], 'point');
+  await q('sp1c_med_forest', 'What burned more than two thirds of the world’s burned area between 2001 and 2018 in Africa?', 'إيه اللي حرق أكتر من ثلثي مساحة العالم المحروقة بين ٢٠٠١ و٢٠١٨ في إفريقيا؟',
+    ['الحرائق', 'الفيضانات', 'الجليد'], ['A hot, dry danger.', 'خطر حار وجاف.'], ['Right.', 'برافو!']);
+  await q('sp1c_savanna', 'What do long droughts do to nature?', 'إيه اللي بتعمله موجات الجفاف الطويلة في الطبيعة؟',
+    ['ندرة النبات وقلة الغذاء', 'زيادة المراعي', 'زيادة الأنهار'], ['No water, no plants.', 'من غير ماء مفيش نبات.'], ['Right.', 'صح!']);
+  await q('sp1c_river', 'Throwing rubbish into rivers and lakes causes…', 'رمي المخلفات في الأنهار والبحيرات بيسبب:',
+    ['التلوث', 'الجفاف', 'الحرائق'], ['Think of dirty water.', 'فكر في الماء المتسخ.'], ['Right.', 'صح!']);
+  await q('sp1c_seedlings', 'Africa’s forest landscape restoration initiative aims to restore about 260 million feddans by…', 'مبادرة استعادة غابات إفريقيا تهدف لإعادة تأهيل نحو ٢٦٠ مليون فدان بحلول:',
+    ['٢٠٣٠م', '٢٠١٤م', '٢١٠٠م'], ['A date about four years from now.', 'بعد حوالي أربع سنين من الآن.'], ['Right.', 'برافو!']);
+  await q('sp1c_seedlings', 'Which Kenyan woman founded the Green Belt Movement and won the Nobel Peace Prize?', 'مين المرأة الكينية اللي أسست حركة الحزام الأخضر وفازت بنوبل للسلام؟',
+    ['وانجاري ماثاي', 'حتشبسوت', 'أم كلثوم'], ['She planted more than 30 million trees.', 'زرعت أكتر من ٣٠ مليون شجرة.'], ['Right.', 'صح!']);
+}
+
+/* ---------- Stage 3 · Speed Round: forest, grassland or desert? ---------- */
+const ITEMS = [['القرود', 'f', 'sp1c_monkeys'], ['الغوريلا', 'f', 'sp1c_gorilla'], ['الكاكاو', 'f', 'sp1c_cocoa'], ['الزيتون', 'f', 'sp1c_olives'],
+  ['الحمار الوحشي', 'g', 'sp1c_zebra'], ['الزرافة', 'g', 'sp1c_giraffe'], ['وحيد القرن', 'g', 'sp1c_rhino'], ['الأسد', 'g', 'sp1c_lion'], ['القطن', 'g', 'sp1c_cotton'],
+  ['الجمل', 'd', 'sp1c_camels'], ['العقرب', 'd', 'sp1c_scorpion'], ['الصبار', 'd', 'sp1c_cactus'], ['السيال (الأكاسيا)', 'd', 'sp1c_acacia_desert']];
+const WHY = { f: T('Forests.', 'الغابات.'), g: T('Grasslands (savanna).', 'الحشائش (السافانا).'), d: T('Hot deserts.', 'الصحاري الحارة.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp1c_savanna');
+  await g.speedRound({ items: ITEMS.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 9,
+    buttons: [{ label: T('Forest', 'غابات'), value: 'f', c: 0 }, { label: T('Grassland', 'حشائش'), value: 'g', c: 1 }, { label: T('Desert', 'صحراء'), value: 'd', c: 2 }],
+    ask: T('This animal or plant belongs to…', 'الحيوان أو النبات ده ينتمي إلى:'),
+    intro: T('Speed Round! An animal or a plant appears. Forest, grassland or desert?', P('جولة السرعة! هيظهر حيوان أو نبات. بينتمي لغابات ولا حشائش ولا صحراء؟ اختار بسرعة!', 'جولة السرعة! هيظهر حيوان أو نبات. بينتمي لغابات ولا حشائش ولا صحراء؟ اختاري بسرعة!')),
+    think: T('Think of where it lives.', P('افتكر فين بيعيش.', 'افتكري فين بتعيش.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Go on a safari across Africa: rainforests, grasslands, deserts and waters. Find where each ecosystem lies, learn what lives there and how we protect it.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نعمل سفاري في إفريقيا: غابات مطيرة وحشائش وصحاري ومياه. هنعرف مكان كل نظام بيئي وإيه اللي بيعيش فيه وإزاي نحميه.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نعمل سفاري في إفريقيا: غابات مطيرة وحشائش وصحاري ومياه. هنعرف مكان كل نظام بيئي وإيه اللي بتعيش فيه وإزاي نحميه.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the ecosystems of Africa, what lives in them and how we protect them. Next, try the questions of this unit.',
+      P('أصبحت تعرف النظم البيئية في إفريقيا وإيه اللي بيعيش فيها وإزاي نحميها. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين النظم البيئية في إفريقيا وإيه اللي بتعيش فيها وإزاي نحميها. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

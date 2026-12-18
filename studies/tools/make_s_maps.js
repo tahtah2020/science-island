@@ -99,3 +99,6 @@ build('sp1u1', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 
 /* Prep 1 Unit 2 «الحضارة المصرية القديمة وعلاقتها بحضارات إفريقيا»: museums for the monuments, houses, a market for trade with Kush */
 build('sp1u2', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'museum') + bld(250, 330, 1.6, 'market') + bld(660, 1140, 1.5, 'house') + bld(1060, 480, 1.4, 'museum'),
   `${bld(300, 760, 2.4, 'museum')}${bld(1180, 770, 2.2, 'market')}${bld(760, 770, 2, 'house')}`);
+/* Prep 1 Unit 3 «النظم البيئية في قارة إفريقيا»: trees and parks for forests and grasslands, a compass rose for the continent */
+build('sp1u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'tree') + bld(1000, 280, 1.6, 'park') + bld(250, 330, 1.6, 'tree') + bld(660, 1140, 1.5, 'park') + bld(1060, 480, 1.4, 'tree'),
+  `${bld(300, 760, 2.4, 'tree')}${bld(1180, 770, 2.2, 'park')}${bld(760, 770, 2, 'tree')}`);

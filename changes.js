@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'الدراسات الاجتماعية للصف الأول الإعدادي: الوحدة الثالثة',
+    items: [
+      { text: 'لعبة «سفاري النظم البيئية»: الضغط على النظم البيئية والنطاقات على خريطة إفريقيا، وست مهمات، وجولة سرعة', links: [{ label: 'سفاري النظم البيئية', href: 'studies-ecosystems.html', ch: 'sp1u3' }] },
+      { text: 'وحدة «النظم البيئية في قارة إفريقيا»: ٢٨٦ سؤالًا بتلميح لكل سؤال، و٤٣ صورة جديدة، وخمس خرائط تضغط عليها' }
+    ] },
   { date: '2026-12-15', title: 'Final review opens again',
     items: [
       { text: 'Final review and Exam Hall tests stopped after the start button since 12 Dec (EX is not defined in playExam); playExam now gets the test' }
