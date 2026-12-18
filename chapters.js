@@ -786,6 +786,18 @@ window.CHAPTERS = [
     lessonsAr: ['نماذج للحضارات القديمة بالشرق الأدنى', 'نماذج لحضارات بلاد اليمن القديم', 'نماذج للحضارات القديمة بالشرق الأقصى', 'الحضارة الإسلامية'] },
 
 
+  /* Prep 2 · Social Studies · Unit 3 «النظم البيئية في قارتي آسيا وأوروبا» (book pp 58-79). Idea letters G (lesson 1), H (lesson 2), I (lesson 3); next unit starts at J.
+     Game: studies-ecozones.html. Art: studies/sp2u3_art.js. */
+  { id: 'sp2u3', subject: 'studies', grade: 'p2', n: 3, title: 'Ecosystems of Asia and Europe', titleAr: 'النظم البيئية في قارتي آسيا وأوروبا', icon: '🌲', tint: '#e3f3dc', ready: true,
+    lessons: ['Forest Ecosystems', 'Grassland and Desert Ecosystems', 'Aquatic Ecosystems'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp2u3_ar.js', art: 'studies/sp2u3_art.js', questMax: 24,
+    game: { href: 'studies-ecozones.html', name: 'Eco Explorer', nameAr: 'رحلة النظم البيئية', icon: '🌲', hint: 'Explore forests, grasslands, deserts, rivers, lakes and seas of Asia and Europe, then race the Speed Round!', hintAr: 'استكشف الغابات والحشائش والصحاري والأنهار والبحيرات والبحار في آسيا وأوروبا، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'studies/assets/map_sp2u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp2u3.svg', quizBg: 'studies/assets/bg_sp2u3.svg',
+    lessonsAr: ['نظم الغابات', 'نظم الحشائش ونظم الصحاري', 'النظم البيئية المائية'] },
+
+
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
      the subject's lang is { lang: 'en', ar: 'en' }, so every unit has only a questions file (no _ar file).
      Unit 1 "The Five Senses" (book pages 7-22). Idea letters: A-E (one per lesson). */

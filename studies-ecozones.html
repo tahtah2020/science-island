@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Eco Explorer · Ecosystems of Asia and Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t085958">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Eco Explorer.</noscript>
+<script src="firebase-config.js?v=20261218t085958"></script>
+<script src="chapters.js?v=20261218t085958"></script>
+<script src="common.js?v=20261218t085958"></script>
+<script src="studies/sp2u3_art.js?v=20261218t085958"></script>
+<script src="game_kit.js?v=20261218t085958"></script>
+<script>
+(() => {
+'use strict';
+/* Eco Explorer · the game of Unit 3, «النظم البيئية في قارتي آسيا وأوروبا» (Social Studies, Prep 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): where are the five forest systems? (tap on the map).
+   Stage 2 (Missions): 1 Forests · 2 Grasslands and deserts · 3 Rivers, lakes and wetlands · 4 Seas, coral reefs and mangroves · 5 Risks and efforts.
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps are drawn in code (studies/sp2u3_art.js, window.CH_DIAGRAMS + window.EC3); pictures are generated (studies/assets/sp3_*.webp, Dec 2026),
+   chosen so they never show the answer. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.EC3;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'map', map: 'ecPlain', img: 'sp3_river', mark: 'ecBaikal', show: [] };
+function render() {
+  const H2 = sc.mode === 'photo' ? 300 : VH, sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${VW} ${H2}`);
+  let s = `<rect width="${VW}" height="${H2}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map]({ pic: { plain: true, show: sc.show || [] } });
+  else if (sc.mode === 'mark') s += D.ecMark({ pic: { plain: true, mark: sc.mark, show: sc.show || [] } });
+  else s += `<clipPath id="ph"><rect x="${(VW - 280) / 2}" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="${(VW - 280) / 2}" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="${(VW - 280) / 2}" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp2u3', logo: '🌲', title: ['Eco Explorer', 'رحلة النظم البيئية'], sub: ['Unit 3 · Ecosystems of Asia and Europe', 'الوحدة 3 · النظم البيئية في قارتي آسيا وأوروبا'],
+  bg: 'studies/assets/bg_sp2u3.svg', bgc: '#e3f3dc', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = (map, show) => { Object.assign(sc, { mode: 'map', map, show: show || [] }); g.paint(); };
+const setMark = (mark, show) => { Object.assign(sc, { mode: 'mark', mark, show: show || [] }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => { const r = R[id]; const ring = `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`; return { id, name: A.NAME[id], ring }; }); };
+/* tap a place on a map */
+async function tapQ(map, ids, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ids), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture: options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question over a map (no tapping) */
+async function qMap(map, en, ar, options, hint, ok, pose, show) {
+  setMap(map, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+
+/* a question over a map with one marked place */
+async function qMark(mark, show, en, ar, options, hint, ok, pose) {
+  setMark(mark, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+const FOR = ['ecTropic', 'ecMed', 'ecMonsoon', 'ecDecid', 'ecConif'], GRS = ['ecTundra', 'ecSteppe', 'ecSavanna'], DES = ['ecHotDes', 'ecTempDes', 'ecColdDes'], WAT = ['ecBaikal', 'ecLadoga', 'ecMekong', 'ecDanube', 'ecBengal', 'ecMedSea'];
+
+/* ---------- Stage 1 · Warm Up: where are the ecosystems? ---------- */
+async function stage1() {
+  await tapQ('ecForests', FOR, 'ecConif', 'Welcome, explorer! Tap the forest system in the far north of Asia and Europe, with cone-shaped trees and long snowy winters.', tp('أهلًا يا مستكشف! اضغط على نظام الغابات في أقصى شمال آسيا وأوروبا، أشجاره مخروطية وشتاؤه طويل وثلجي.'),
+    ['The circle at the top of the map.', 'الدايرة في أعلى الخريطة.'], ['Right, the coniferous forests (taiga).', 'صح! الغابات الصنوبرية (التايجا).']);
+  await tapQ('ecForests', FOR, 'ecTropic', 'Tap the forest system on the islands near the equator, with rain all year round.', tp('اضغط على نظام الغابات في الجزر القريبة من خط الاستواء، المطر فيها طول السنة.'),
+    ['The southern-most circle.', 'الدايرة الأقرب لخط الاستواء.'], ['Right, the tropical rainforests.', 'برافو! الغابات المطيرة المدارية.']);
+  await tapQ('ecForests', FOR, 'ecMonsoon', 'Tap the forest system of India, hot and rainy in summer and dry in winter.', tp('اضغط على نظام غابات الهند، حارّ ممطر صيفًا وجاف شتاءً.'),
+    ['In the south of Asia.', 'في جنوب آسيا.'], ['Right, the monsoon forests.', 'صح! غابات الموسمية.']);
+  await tapQ('ecForests', FOR, 'ecDecid', 'Tap the forest system of Europe whose trees shed their leaves in autumn.', tp('اضغط على نظام غابات أوروبا اللي أشجاره بتفقد أوراقها في الخريف.'),
+    ['In the middle of Europe.', 'في وسط أوروبا.'], ['Right, the deciduous forests.', 'برافو! الغابات النفضية.']);
+  await tapQ('ecForests', FOR, 'ecMed', 'Tap the forest system on the shores of the Mediterranean Sea.', tp('اضغط على نظام الغابات على سواحل البحر المتوسط.'),
+    ['The circle in the far west.', 'الدايرة في أقصى الغرب.'], ['Right, the Mediterranean forests.', 'صح! غابات البحر المتوسط.']);
+  await tapQ('ecGrass', GRS, 'ecTundra', 'Tap the cold grassland in the far north, with moss and no trees.', tp('اضغط على الأراضي العشبية الباردة في أقصى الشمال، فيها طحالب وبلا أشجار.'),
+    ['The top circle.', 'الدايرة في الأعلى.'], ['Right, the tundra.', 'صح! التندرا.']);
+  await tapQ('ecGrass', GRS, 'ecSteppe', 'Tap the largest temperate grassland in the world, the steppe.', tp('اضغط على أكبر أراضٍ عشبية معتدلة في العالم، وهي الاستبس.'),
+    ['In the middle of Asia, below the cold one.', 'في وسط آسيا تحت الباردة.'], ['Right, the steppe.', 'برافو! الاستبس.']);
+  await tapQ('ecGrass', GRS, 'ecSavanna', 'Tap the warm grassland of India and Pakistan, with scattered tall trees.', tp('اضغط على الأراضي العشبية الدافئة في الهند وباكستان، فيها أشجار طويلة متفرقة.'),
+    ['The southern circle.', 'الدايرة الجنوبية.'], ['Right, the savanna.', 'صح! السافانا.']);
+  await tapQ('ecDesert', DES, 'ecHotDes', 'Tap the hot desert of the Arabian Peninsula.', tp('اضغط على الصحراء الحارة في شبه الجزيرة العربية.'),
+    ['In the south-west of Asia.', 'في جنوب غرب آسيا.'], ['Right, the hot desert.', 'صح! الصحراء الحارة.']);
+  await tapQ('ecDesert', DES, 'ecTempDes', 'Tap the temperate desert of Mongolia and northern China (the Gobi).', tp('اضغط على الصحراء المعتدلة في منغوليا وشمال الصين (صحراء جوبي).'),
+    ['In the east of Asia.', 'في شرق آسيا.'], ['Right, the temperate desert.', 'برافو! الصحراء المعتدلة.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · forests (lesson 1) */
+  await q('sp3_rainforest', 'Mission 1, forests: look at the picture. Which forest system is this?', 'المهمة ١، الغابات: انظر إلى الصورة. أنهي نظام غابات ده؟',
+    ['الغابات المطيرة المدارية', 'الغابات الصنوبرية', 'غابات البحر المتوسط'], ['It grows near the equator.', 'بتنمو قرب خط الاستواء.'], ['Right.', 'صح! وبتمتص ثاني أكسيد الكربون وتنظّم المناخ.']);
+  await q('sp3_monsoon', 'Teak and bamboo grow in the monsoon forests. Teak wood is used in…', 'الساج والخيزران ينموان في الغابات الموسمية. وخشب الساج بيُستخدم في:',
+    ['بناء السفن', 'صناعة الورق', 'صناعة الزجاج'], ['A very hard wood.', 'خشب شديد الصلابة.'], ['Right.', 'صح! خشب الساج صلب.']);
+  await qMark('ecIndo', [], 'Where do the tropical rainforests of Asia lie?', 'فين بتقع الغابات المطيرة المدارية في آسيا؟',
+    ['في جزر جنوب شرق آسيا', 'في شمال سيبيريا', 'في وسط أوروبا'], ['Near the equator.', 'قرب خط الاستواء.'], ['Right.', 'صح! زي إندونيسيا والفلبين.']);
+  await q('sp3_beech', 'Look at the picture. Which forest system is this?', 'انظر إلى الصورة. أنهي نظام غابات ده؟',
+    ['الغابات النفضية', 'الغابات الصنوبرية', 'الغابات المطيرة المدارية'], ['Look at the colours of the leaves.', 'لاحظ ألوان الأوراق.'], ['Right.', 'صح! أشجارها بتفقد أوراقها في الخريف والشتاء.']);
+  await qMap('ecPlain', 'What are the trees of the taiga like?', 'إيه شكل أشجار التايجا؟',
+    ['مخروطية دائمة الخضرة', 'عريضة تسقط في الخريف', 'قصيرة شوكية'], ['Think of the shape of a pine tree.', 'فكّر في شكل شجرة الصنوبر.'], ['Right.', 'صح! وأوراقها إبرية شمعية.']);
+  await qMap('ecPlain', 'Why are the leaves of coniferous trees thin needles with wax?', 'ليه أوراق الأشجار الصنوبرية إبر رفيعة عليها شمع؟',
+    ['علشان الثلج ينزلق عنها', 'علشان تمتص ماء أكتر', 'علشان تجذب الحيوانات'], ['Think of a snowy winter.', 'فكّر في الشتاء الثلجي.'], ['Right.', 'صح!']);
+  await q('sp3_elephant', 'Look at the picture. In which forest system does this animal live?', 'انظر إلى الصورة. الحيوان ده بيعيش في أنهي نظام غابات؟',
+    ['الغابات الموسمية', 'الغابات الصنوبرية', 'الغابات النفضية'], ['A hot place with a rainy summer.', 'مكان حار وصيفه ممطر.'], ['Right.', 'صح! والنمر وأبو منجل كمان.']);
+  await q('sp3_woodpecker', 'Look at the picture. In which forest system does this bird live?', 'انظر إلى الصورة. الطائر ده بيعيش في أنهي نظام غابات؟',
+    ['الغابات الصنوبرية', 'الغابات المطيرة المدارية', 'الغابات الموسمية'], ['A cold forest in the far north.', 'غابة باردة في أقصى الشمال.'], ['Right.', 'صح!']);
+  await qMap('ecPlain', 'Which effort did Asia and Europe make to bring forests back?', 'إيه الجهد اللي بذلته آسيا وأوروبا علشان ترجّع الغابات؟',
+    ['إعادة التشجير', 'قطع الأشجار', 'إحراق الغابات'], ['Planting.', 'زراعة.'], ['Right.', 'برافو! إعادة التشجير.']);
+
+  /* Mission 2 · grasslands and deserts (lesson 2) */
+  await q('sp3_savanna', 'Mission 2: look at the picture. Which grassland is this?', 'المهمة ٢: انظر إلى الصورة. أنهي أراضٍ عشبية دي؟',
+    ['السافانا', 'التندرا', 'الاستبس'], ['The warmest of the three grasslands.', 'أدفأ الأراضي العشبية.'], ['Right.', 'صح! السافانا.']);
+  await q('sp3_peacock', 'Look at the picture. In which grassland of Asia does this bird live?', 'انظر إلى الصورة. الطائر ده بيعيش في أنهي أراضٍ عشبية في آسيا؟',
+    ['السافانا', 'التندرا', 'الاستبس'], ['A warm country in the south.', 'بلد دافئ في الجنوب.'], ['Right.', 'صح! الطاووس الهندي.']);
+  await q('sp3_steppe', 'Look at the picture. Which grassland is this?', 'انظر إلى الصورة. أنهي أراضٍ عشبية دي؟',
+    ['الاستبس', 'السافانا', 'التندرا'], ['The largest of them, crossed by the Silk Road.', 'الأكبر بينهم، ومرّ بيها طريق الحرير.'], ['Right.', 'صح! الاستبس هو الأكبر في العالم.']);
+  await q('sp3_tundra', 'Why are there no tall trees in the tundra?', 'ليه مفيش أشجار عالية في التندرا؟',
+    ['لأن التربة تحتها متجمدة', 'لأن المطر غزير', 'لأن الجو حارّ'], ['Only the surface layer thaws.', 'الطبقة السطحية بس بتذوب.'], ['Right.', 'صح! جذورها قصيرة.']);
+  await q('sp3_wolf', 'Look at the picture. In which ecosystem does this animal live?', 'انظر إلى الصورة. الحيوان ده بيعيش في أنهي نظام بيئي؟',
+    ['التندرا', 'السافانا', 'الغابات المطيرة'], ['A very cold place.', 'مكان شديد البرودة.'], ['Right.', 'صح! الذئاب والدببة القطبية.']);
+  await q('sp3_hotdesert', 'Where does the hot desert lie in Asia?', 'فين بتقع الصحراء الحارة في آسيا؟',
+    ['شبه الجزيرة العربية', 'سيبيريا', 'جنوب شرق آسيا'], ['The land of the Arabs.', 'بلاد العرب.'], ['Right.', 'صح!']);
+  await q('sp3_gobi', 'Why is it so dry in the temperate desert of Mongolia?', 'ليه الجو جاف في الصحراء المعتدلة في منغوليا؟',
+    ['لأنها خلف جبال تحجب أمطار الموسمية', 'لأنها قرب بحر دافئ', 'لأن أمطارها غزيرة'], ['Mountains stand in the way.', 'في جبال في الطريق.'], ['Right.', 'صح!']);
+  await qMap('ecPlain', 'What covers the cold desert in the far north?', 'إيه اللي بيغطي الصحراء الباردة في أقصى الشمال؟',
+    ['الجليد والصخور', 'الغابات', 'الأعشاب الخضراء'], ['It is not green.', 'مش أخضر.'], ['Right.', 'صح!']);
+  await q('sp3_reindeer', 'Look at the picture. Which kind of place does this animal live in?', 'انظر إلى الصورة. الحيوان ده بيعيش في أنهي نوع من الأماكن؟',
+    ['المناطق الباردة الثلجية', 'الصحراء الحارة', 'الغابات المطيرة'], ['Look at the ground behind it.', 'لاحظ الأرض وراءه.'], ['Right.', 'صح!']);
+
+  /* Mission 3 · rivers, lakes and wetlands (lesson 3) */
+  await tapQ('ecWater', WAT, 'ecBaikal', 'Mission 3: tap Lake Baikal, the deepest lake in the world, in Siberia.', tp('المهمة ٣: اضغط على بحيرة بايكال، أعمق بحيرة في العالم، في سيبيريا.'),
+    ['In the middle of the north of Asia.', 'في شمال آسيا.'], ['Right, Baikal.', 'صح! بايكال.']);
+  await tapQ('ecWater', WAT, 'ecLadoga', 'Tap Lake Ladoga, the largest freshwater lake in Europe.', tp('اضغط على بحيرة لادوجا، أكبر بحيرة عذبة في أوروبا.'),
+    ['In the north of Europe.', 'في شمال أوروبا.'], ['Right, Ladoga.', 'برافو! لادوجا.']);
+  await tapQ('ecWater', WAT, 'ecMekong', 'Tap the Mekong river, the third in biodiversity in the world.', tp('اضغط على نهر ميكونج، الثالث في التنوع الحيوي في العالم.'),
+    ['In the south-east of Asia.', 'في جنوب شرق آسيا.'], ['Right, the Mekong.', 'صح! ميكونج.']);
+  await tapQ('ecWater', WAT, 'ecDanube', 'Tap the Danube, whose delta is a biodiversity centre in Europe.', tp('اضغط على نهر الدانوب اللي دلتاه مركز للتنوع الحيوي في أوروبا.'),
+    ['In the middle of Europe.', 'في وسط أوروبا.'], ['Right, the Danube.', 'صح! الدانوب.']);
+  await q('sp3_river', 'Why are the rivers of Asia richer in life than those of Europe?', 'ليه أنهار آسيا أغنى بالكائنات من أنهار أوروبا؟',
+    ['لأن مياهها أدفأ ومناخها أكتر تنوعًا', 'لأنها أقصر', 'لأنها متجمدة طول السنة'], ['Think of the climate.', 'فكّر في المناخ.'], ['Right.', 'صح!']);
+  await qMap('ecPlain', 'Which of these is a threat to rivers?', 'أنهي من دول خطر على الأنهار؟',
+    ['بناء السدود والتلوث والصيد الجائر', 'زراعة الأشجار', 'حماية الأسماك'], ['Think of what harms water.', 'فكّر في اللي بيضر المياه.'], ['Right.', 'صح!']);
+  await q('sp3_lake', 'Baikal is called the pearl of Siberia and is a World Heritage site. What is special about its water?', 'بايكال لؤلؤة سيبيريا وموقع تراث عالمي. إيه المميز في مياهها؟',
+    ['من أنظف المياه العذبة وأكبر مخزون طبيعي', 'مياه مالحة', 'مياهها ملوثة جدًا'], ['Think of why it is a World Heritage site.', 'فكّر في سبب تسجيلها تراثًا عالميًا.'], ['Right.', 'صح!']);
+  await q('sp3_wetland', 'Which continent has the larger area of wetlands?', 'أنهي قارة مساحة أراضيها الرطبة أكبر؟',
+    ['آسيا', 'أوروبا', 'القارتان متساويتان'], ['Think of the rainy monsoon lands.', 'فكّر في أراضي الرياح الموسمية الممطرة.'], ['Right.', 'صح!']);
+  await q('sp3_wetland', 'What happens when wetlands are drained for farming?', 'إيه اللي بيحصل لما تُجفف الأراضي الرطبة للزراعة؟',
+    ['تنطلق منها غازات تؤثر في مناخ العالم', 'تزيد الأسماك', 'تقل الحرارة'], ['Think of the air.', 'فكّر في الهواء.'], ['Right.', 'صح!']);
+
+  /* Mission 4 · seas, coral reefs and mangroves (lesson 3) */
+  await tapQ('ecWater', WAT, 'ecBengal', 'Mission 4: tap the Bay of Bengal, the largest gulf in the world.', tp('المهمة ٤: اضغط على خليج البنغال، أكبر خليج في العالم.'),
+    ['Between India and South-East Asia.', 'بين الهند وجنوب شرق آسيا.'], ['Right, the Bay of Bengal.', 'صح! خليج البنغال.']);
+  await tapQ('ecWater', WAT, 'ecMedSea', 'Tap the Mediterranean Sea, a semi-closed sea in the west.', tp('اضغط على البحر المتوسط، بحر شبه مغلق في الغرب.'),
+    ['Between Europe and Africa.', 'بين أوروبا وإفريقيا.'], ['Right, the Mediterranean.', 'برافو! البحر المتوسط.']);
+  await qMap('ecPlain', 'What is one of the dangers of the Mediterranean Sea?', 'إيه أحد المخاطر اللي بتهدد البحر المتوسط؟',
+    ['مخلفات الصرف والبلاستيك', 'كثرة الأمطار الباردة', 'غياب الأسماك'], ['Think of waste.', 'فكّر في المخلفات.'], ['Right.', 'صح!']);
+  await q('sp3_coral', 'Where do coral reefs grow?', 'فين بتنمو الشعاب المرجانية؟',
+    ['على السواحل المدارية الدافئة', 'في البحار المتجمدة', 'في الأنهار'], ['Warm clear water.', 'مياه دافئة صافية.'], ['Right.', 'صح! وهي غائبة عن أوروبا.']);
+  await q('sp3_mangrove', 'Look at the picture. What are these trees, which grow on the coasts of Asia?', 'انظر إلى الصورة. إيه الأشجار دي اللي بتنمو على سواحل آسيا؟',
+    ['المانجروف', 'الصنوبر', 'الزان'], ['A forest of the warm coasts.', 'غابة السواحل الدافئة.'], ['Right.', 'صح! وفي آسيا نصف مانجروف العالم تقريبًا.']);
+  await q('sp3_sea', 'Which seas have richer life, open seas or semi-closed ones?', 'أنهي بحار حياتها أغنى، المفتوحة ولا شبه المغلقة؟',
+    ['المفتوحة', 'شبه المغلقة', 'متساوية'], ['Think of the link with the ocean.', 'فكّر في الاتصال بالمحيط.'], ['Right.', 'صح!']);
+
+  /* Mission 5 · risks and efforts (lesson 3) */
+  await q('sp3_cyclone', 'Mission 5: what is a tropical cyclone called in Asia?', 'المهمة ٥: إيه اسم الإعصار المداري في آسيا؟',
+    ['التيفون', 'السيل', 'الزلزال'], ['A whirlwind from the sea.', 'دوامة هوائية من البحر.'], ['Right.', 'صح! التيفون.']);
+  await q('sp3_cyclone', 'Which is an effect of tropical cyclones?', 'أنهي من دول أثر للأعاصير المدارية؟',
+    ['فيضانات وتعرية التربة ودمار المواطن الطبيعية', 'زيادة الغابات', 'نقص الأمطار'], ['Think of strong wind and heavy rain.', 'فكّر في الرياح القوية والمطر الغزير.'], ['Right.', 'صح!']);
+  await q('sp3_avalanche', 'Look at the picture. What natural risk is this?', 'انظر إلى الصورة. إيه الخطر الطبيعي ده؟',
+    ['الانهيار الثلجي', 'الإعصار المداري', 'الجفاف'], ['It happens on a steep mountain.', 'بيحدث على جبل شديد الانحدار.'], ['Right.', 'صح!']);
+  await q('sp3_delta', 'Which river is India restoring to reduce pollution and protect its biodiversity?', 'أنهي نهر بتعمل الهند على تأهيله لتقليل تلوثه وحماية تنوعه الحيوي؟',
+    ['نهر الجانج', 'نهر الدانوب', 'نهر النيل'], ['A holy river of India.', 'نهر مقدس في الهند.'], ['Right.', 'صح!']);
+  await qMap('ecPlain', 'What does the European Green Deal plan to do?', 'إيه اللي بتستهدفه «الصفقة الخضراء الأوروبية»؟',
+    ['استعادة التنوع الحيوي وتقليل الكربون', 'قطع الغابات', 'بناء مصانع أكتر'], ['Think of nature.', 'فكّر في الطبيعة.'], ['Right.', 'صح!']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['الغابات المطيرة المدارية موجودة في أوروبا.', 'f', 'sp3_rainforest'], ['تفقد الغابات النفضية أوراقها في الخريف.', 't', 'sp3_beech'], ['أشجار التايجا مخروطية دائمة الخضرة.', 't', 'sp3_taiga'],
+  ['تعيش الرنة في الصحراء الحارة.', 'f', 'sp3_reindeer'], ['الاستبس أكبر أراضٍ عشبية معتدلة في العالم.', 't', 'sp3_steppe'], ['التندرا ذات تربة متجمدة تحت السطح.', 't', 'sp3_tundra'],
+  ['بحيرة بايكال أعمق بحيرة في العالم.', 't', 'sp3_lake'], ['الشعاب المرجانية تنمو في البحار الباردة المتجمدة.', 'f', 'sp3_coral'], ['يوجد نصف مانجروف العالم تقريبًا في آسيا.', 't', 'sp3_mangrove'],
+  ['التيفون إعصار مداري.', 't', 'sp3_cyclone']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp3_river');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Explore the forests, grasslands, deserts, rivers and seas of Asia and Europe.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نستكشف غابات وأراضي وصحاري وأنهار وبحار آسيا وأوروبا.`, `أهلًا يا <b>${g.name()}</b>! يلا نستكشف غابات وأراضي وصحاري وأنهار وبحار آسيا وأوروبا.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the ecosystems of Asia and Europe, their animals and their dangers. Next, try the questions of this unit.',
+      P('أصبحت تعرف النظم البيئية في آسيا وأوروبا وحيواناتها ومخاطرها. جرّب دلوقتي أسئلة الوحدة.', 'أصبحتِ تعرفين النظم البيئية في آسيا وأوروبا وحيواناتها ومخاطرها. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

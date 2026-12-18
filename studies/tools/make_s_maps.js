@@ -111,3 +111,6 @@ build('sp2u1', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'factory') + bld(1000,
 /* Prep 2 Unit 2 «الحضارات القديمة في قارة آسيا»: a compass rose, a mosque, a museum, palms and a market */
 build('sp2u2', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'mosque') + bld(250, 330, 1.6, 'tree') + bld(660, 1140, 1.5, 'market') + bld(1060, 480, 1.4, 'library'),
   `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'mosque')}${bld(760, 770, 2, 'museum')}`);
+/* Prep 2 Unit 3 «النظم البيئية في قارتي آسيا وأوروبا»: trees, parks and a compass rose */
+build('sp2u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'tree') + bld(1000, 280, 1.6, 'park') + bld(250, 330, 1.6, 'tree') + bld(660, 1140, 1.5, 'park') + bld(1060, 480, 1.4, 'tree'),
+  `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'tree')}${bld(760, 770, 2, 'park')}`);
