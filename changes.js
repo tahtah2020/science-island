@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'الوحدة الثانية من العربي للصف الثاني الإعدادي: بيئتي مسئوليتي',
+    items: [
+      { text: '٤٨ فكرة و٣٣٤ صيغة وتلميح لكل سؤال' },
+      { text: 'لعبة حرّاس البيئة بـ٣٦ صورة', links: [{ label: 'حرّاس البيئة', href: 'arabic-environment.html', ch: 'ap2u2' }] }
+    ] },
   { date: '2026-12-18', title: 'اللغة العربية للصف الثاني الإعدادي: الوحدة الأولى «انتماء قوي»',
     items: [
       { text: 'لعبة حصن الانتماء و٢٣٨ سؤالًا في ٤ دروس (آمنة دهشان، العبور إلى المستقبل، محمد مبروك، مصر التي في خاطري)' },

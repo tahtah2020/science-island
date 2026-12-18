@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardians of the Environment · My Environment, My Responsibility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t122142">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Guardians of the Environment.</noscript>
+<script src="firebase-config.js?v=20261218t122142"></script>
+<script src="chapters.js?v=20261218t122142"></script>
+<script src="common.js?v=20261218t122142"></script>
+<script src="game_kit.js?v=20261218t122142"></script>
+<script>
+(() => {
+'use strict';
+/* Guardians of the Environment · the game of «بيئتي مسئوليتي» (Arabic prep 2, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the soft alif in particles (على، إلى، حتى، بلى / لا، يا، ما), a generated picture for each sentence
+   Stage 2 (Missions): 1 the Egyptian and the environment (lesson 1) · 2 for tomorrow, sustainable development (lesson 2) · 3 Al-Kharga oasis (lesson 3) · 4 the countryside poem (lesson 4) · 5 conditional sentences (lesson 3)
+   Stage 3 (Speed Round): the soft alif at the end of a verb: ا or ى, via the taa of the doer (lesson 3)
+   No people are drawn in code and none by the generator: places and objects only. EVERY question has a generated picture (arabic/assets/a2b_*.webp), chosen so it never shows the answer. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'a2b_g_1' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap2u2', logo: '🌱', title: ['Guardians of the Environment', 'حرّاس البيئة'], sub: ['Unit 2 · My Environment, My Responsibility', 'الوحدة 2 · بيئتي مسئوليتي'],
+  bg: 'arabic/assets/bg_ap2u2.svg', bgc: '#d9f0d4', label: ['Guardians of the Environment', 'حرّاس البيئة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture goes with the sentence; the child picks the right spelling of the particle */
+const WORDS = [
+  ['a2b_g_1', 'ذهبنا ___ الواحة صباحًا.', ['إلى', 'إلي', 'الى'], 'حرف جر ينتهي بألف لينة تُكتب ياءً.', 'من حروف الجر مثل «في» و«على».'],
+  ['a2b_g_2', 'حافظوا ___ نظافة الحديقة.', ['على', 'علا', 'علي'], 'حرف جر ينتهي بألف لينة تُكتب ياءً.', 'يُكتب مثل «إلى».'],
+  ['a2b_g_3', 'اسقِ الشتلة كل يوم ___ تكبر.', ['حتى', 'حتا', 'حتي'], 'حرف ينتهي بألف لينة تُكتب ياءً.', 'يدل على الغاية.'],
+  ['a2b_g_4', 'هل زرعتَ شجرة؟ ___، زرعتُ واحدة.', ['بلى', 'بلا', 'بلي'], 'حرف جواب ينتهي بألف لينة تُكتب ياءً.', 'يُجاب به عن سؤال منفي أو مثبت.'],
+  ['a2b_g_5', '___ أيها الإنسان، احمِ بيئتك.', ['يا', 'يى', 'يي'], 'حرف نداء ينتهي بألف تُكتب ألفًا.', 'أداة نداء.'],
+  ['a2b_g_6', '___ تُلقِ القمامة في النهر.', ['لا', 'لى', 'لي'], 'حرف نهي ينتهي بألف تُكتب ألفًا.', 'أداة نهي.'],
+  ['a2b_g_7', '___ أجمل النخيل في الواحة!', ['ما', 'مى', 'مي'], 'حرف ينتهي بألف تُكتب ألفًا.', 'أداة تعجب.'],
+  ['a2b_g_8', 'سرنا في الطريق ___ وصلنا الواحة.', ['حتى', 'حتا', 'حتي'], 'حرف ينتهي بألف لينة تُكتب ياءً.', 'يدل على الغاية.']
+];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome, Guardian of the Environment! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك يا حارس البيئة! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ يا حارسة البيئة! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Look at the ending of the word.', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+async function stage2() {
+  /* Mission 1 · the Egyptian and the environment (lesson 1) */
+  set('a2b_g_m1a');
+  g.say(T('Mission 1: what is the relation between «خيانة» and «أمانة»?', `المهمة ١: ما العلاقة بين كلمتي ${kw('خيانة')} و${kw('أمانة')}؟`), 'point');
+  await g.choice({ options: ['تضاد', 'ترادف', 'تفصيل'], correct: 'تضاد', hint: T('One is the opposite of the other.', 'إحداهما عكس الأخرى.'), ok: T('Right.', 'صح! كل ضرر نلحقه بالبيئة خيانة للأمانة.') });
+  set('a2b_g_m1b');
+  g.say(T('True or false: the ancient Egyptians were the first to care for the environment.', 'صح أم خطأ: المصريون القدماء هم أول من اهتموا بالبيئة.'), 'think');
+  await g.choice({ options: ['صحيحة', 'خاطئة'], correct: 'صحيحة', hint: T('Read the lesson again.', 'عد إلى نص الدرس الأول.'), ok: T('Right.', 'برافو! احترم المصري القديم بيئته فأعطته من خيرها.') });
+
+  /* Mission 2 · for tomorrow (lesson 2) */
+  set('a2b_g_m2a');
+  g.say(T('Mission 2: which initiative encourages clean energy and more green spaces?', 'المهمة ٢: أي المبادرات تشجع الطاقة النظيفة وزيادة المساحات الخضراء؟'), 'point');
+  await g.choice({ options: ['تحضّر للأخضر', 'حياة كريمة', 'مبادرة المليون وحدة'], correct: 'تحضّر للأخضر', hint: T('Its name suggests getting ready for something.', 'اسمها يدعو إلى الاستعداد لشيء.'), ok: T('Right.', 'صح!') });
+  set('a2b_g_m2b');
+  g.say(T('What does «المستدامة» mean in «التنمية المستدامة»?', `ما معنى ${kw('المستدامة')} في «التنمية المستدامة»؟`), 'think');
+  await g.choice({ options: ['الدائمة', 'المؤقتة', 'القليلة'], correct: 'الدائمة', hint: T('Its opposite is temporary.', 'ضدها المؤقتة.'), ok: T('Right.', 'برافو!') });
+  set('a2b_g_m2c');
+  g.say(T('The connective «لذلك» shows…', `أداة الربط ${kw('لذلك')} تدل على:`), 'think');
+  await g.choice({ options: ['السبب والنتيجة', 'المقابلة والتعارض', 'إعطاء مثال'], correct: 'السبب والنتيجة', hint: T('What comes after it results from what came before.', 'ما بعدها ينتج عما قبلها.'), ok: T('Right.', 'صح!') });
+
+  /* Mission 3 · Al-Kharga oasis (lesson 3) */
+  set('a2b_g_m3a');
+  g.say(T('Mission 3: Al-Kharga is the capital of which governorate?', 'المهمة ٣: الخارجة عاصمة أي محافظة؟'), 'point');
+  await g.choice({ options: ['الوادي الجديد', 'أسوان', 'الفيوم'], correct: 'الوادي الجديد', hint: T('A governorate in the Western Desert.', 'محافظة في الصحراء الغربية.'), ok: T('Right.', 'صح!') });
+  set('a2b_g_m3b');
+  g.say(T('Which slogan was chosen for World Environment Day?', 'ما الشعار الذي ذُكر لليوم العالمي للبيئة؟'), 'think');
+  await g.choice({ options: ['لا نملك سوى أرض واحدة', 'لنزرع كل مكان', 'أرضنا أمانتنا'], correct: 'لا نملك سوى أرض واحدة', hint: T('It talks about how many Earths we have.', 'يتحدث عن عدد الأرض التي نملكها.'), ok: T('Right.', 'برافو!') });
+  set('a2b_g_m3c');
+  g.say(T('The Al-Kharga plan uses solar energy and natural gas to light…', 'تُنار الشوارع والمساجد والآبار في الخارجة بالاعتماد على:'), 'think');
+  await g.choice({ options: ['الطاقة الشمسية والغاز الطبيعي', 'الفحم والحطب', 'حرق المخلفات'], correct: 'الطاقة الشمسية والغاز الطبيعي', hint: T('Clean sources.', 'مصدران لا يلوثان الهواء.'), ok: T('Right.', 'صح!') });
+
+  /* Mission 4 · the countryside poem (lesson 4) */
+  set('a2b_g_m4a');
+  g.say(T('Mission 4: what is the poet Mahmoud Ghoneim nicknamed?', 'المهمة ٤: بم لُقّب الشاعر محمود غنيم؟'), 'point');
+  await g.choice({ options: ['شاعر الريف', 'شاعر النيل', 'أمير الشعراء'], correct: 'شاعر الريف', hint: T('Think of the place he loved.', 'فكّر في المكان الذي أحبه.'), ok: T('Right.', 'صح!') });
+  set('a2b_g_m4b');
+  g.say(T('Two words that agree in most letters but differ in meaning, like «الأمل» and «العمل», are…', `كلمتان تتفقان في معظم الحروف وتختلفان في المعنى مثل ${kw('الأمل')} و${kw('العمل')}:`), 'think');
+  await g.choice({ options: ['تجانس لفظي', 'تضاد', 'ترادف'], correct: 'تجانس لفظي', hint: T('Their letters are almost the same.', 'حروفهما متقاربة جدًّا.'), ok: T('Right.', 'برافو!') });
+  set('a2b_g_m4c');
+  g.say(T('«وحمامة سمع الفؤاد هتافها»: the heart is imagined as a person who hears. This is…', `في «وحمامة سمع الفؤاد هتافها» جعل الشاعر القلب إنسانًا يسمع. هذا:`), 'think');
+  await g.choice({ options: ['تشخيص', 'تشبيه', 'تضاد'], correct: 'تشخيص', hint: T('A non-human thing acts like a human.', 'شيء غير عاقل يتصرف كالإنسان.'), ok: T('Right.', 'صح!') });
+
+  /* Mission 5 · conditional sentences (lesson 3) */
+  set('a2b_g_m5a');
+  g.say(T('Mission 5: in «إن تحافظ على بيئتك تستمتع بجمالها», what is the jawab ash-shart?', `المهمة ٥: في «إن تحافظ على بيئتك تستمتع بجمالها»، ما جواب الشرط؟`), 'point');
+  await g.choice({ options: ['تستمتع', 'تحافظ', 'بيئتك'], correct: 'تستمتع', hint: T('The second verb, the result.', 'الفعل الثاني الذي يمثل النتيجة.'), ok: T('Right.', 'صح!') });
+  set('a2b_g_m5b');
+  g.say(T('«من يغلُ بنفسه تسمُ منزلته»: how is «يغلُ» jussive?', `في «من يغلُ بنفسه تسمُ منزلته» علامة جزم ${kw('يغلُ')}:`), 'think');
+  await g.choice({ options: ['حذف حرف العلة', 'السكون', 'حذف النون'], correct: 'حذف حرف العلة', hint: T('Its original form ends with a weak letter.', 'آخره في الأصل حرف علة.'), ok: T('Right.', 'برافو! أصله «يغلو».') });
+}
+/* each sentence has its picture; the highlighted verb ends in ا or ى */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`${C('هدى')} الله الناس إلى الخير.`, 'y', 1, 'هديتُ'], [`${C('وعى')} الطالب خطورة التلوث.`, 'y', 2, 'وعيتُ'], [`${C('خفا')} نور القمر وراء السحاب.`, 'a', 3, 'خفوتُ'],
+  [`${C('خلا')} المكان من الضجيج.`, 'a', 4, 'خلوتُ'], [`${C('تلا')} القارئ آيات القرآن.`, 'a', 5, 'تلوتُ'], [`${C('ثنى')} الريح الغصن الرفيع.`, 'y', 6, 'ثنيتُ'],
+  [`${C('بنى')} المصري القديم بيته من الطين.`, 'y', 7, 'بنيتُ'], [`${C('ربا')} الزرع في الأرض الخصبة.`, 'a', 8, 'ربوتُ'], [`${C('غدا')} الصباح جميلًا بعد المطر.`, 'a', 9, 'غدوتُ'],
+  [`${C('سعى')} الجدول إلى النهر.`, 'y', 10, 'سعيتُ'], [`${C('رمى')} الموج الصدفة على الشاطئ.`, 'y', 11, 'رميتُ'], [`${C('دعا')} الجرس الطلاب إلى الفصل.`, 'a', 12, 'دعوتُ']];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a2b_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a2b_g_1');
+  await g.speedRound({ items: DM.map(([w, r, n, t]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: T('Add the taa of the doer and see which letter appears.', `نُسنده إلى التاء: ${t}، فتُكتب الألف ${r === 'y' ? 'ياءً' : 'ألفًا'}.`) })),
+    buttons: [{ label: T('ى (ياء)', 'ى (ياء)'), value: 'y', c: 0 }, { label: T('ا (ألف)', 'ا (ألف)'), value: 'a', c: 2 }],
+    ask: T('The soft alif of the highlighted verb is written…', 'تُكتب الألف اللينة في الفعل المظلل:'),
+    intro: T('Speed Round! Is the soft alif of the verb written as alif or yaa?', P('جولة السرعة! أسند الفعل إلى تاء الفاعل: إن ظهرت الياء فاكتب ياءً، وإن ظهرت الواو فاكتب ألفًا.', 'جولة السرعة! أسندي الفعل إلى تاء الفاعل: إن ظهرت الياء فاكتبي ياءً، وإن ظهرت الواو فاكتبي ألفًا.')),
+    think: T('Add the taa: which letter appears?', 'أسنده إلى التاء: أي حرف يظهر؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to Guardians of the Environment: the soft alif, sustainable development, Al-Kharga oasis, conditional sentences, and the poem of the countryside.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل عالم حرّاس البيئة: الألف اللينة، والتنمية المستدامة، وواحة الخارجة، وأسلوب الشرط، وقصيدة الريف.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي عالم حرّاس البيئة: الألف اللينة، والتنمية المستدامة، وواحة الخارجة، وأسلوب الشرط، وقصيدة الريف.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكِ!')),
+    text: T('You know how the soft alif is written, how to protect the environment, the story of Al-Kharga, conditional sentences, and the poet of the countryside. Next, try the questions of this unit.',
+      P('أصبحت تعرف كيف تُكتب الألف اللينة، وكيف نحمي البيئة، وقصة واحة الخارجة، وأسلوب الشرط، وشاعر الريف. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تعرفين كيف تُكتب الألف اللينة، وكيف نحمي البيئة، وقصة واحة الخارجة، وأسلوب الشرط، وشاعر الريف. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
