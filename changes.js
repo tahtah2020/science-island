@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'الدراسات الاجتماعية: الصف الثاني الإعدادي، الوحدة 2 (الحضارات القديمة في آسيا)',
+    items: [
+      { text: 'لعبة قافلة الحضارات و347 سؤالًا في 4 دروس' }
+    ] },
   { date: '2026-12-18', title: 'Prep 2 Social Studies: Asia and Europe unit 1',
     items: [
       { text: 'New unit: Natural Features of Asia and Europe (location, landforms, minerals and energy), 357 questions' },

@@ -774,6 +774,16 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sp2u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sp2u1.svg', quizBg: 'studies/assets/bg_sp2u1.svg',
     lessonsAr: ['موقع ومظاهر سطح قارتي آسيا وأوروبا', 'المعادن ومصادر الطاقة في قارتي آسيا وأوروبا'] },
+  /* Prep 2 · Social Studies · Unit 2 «الحضارات القديمة في قارة آسيا وعلاقتها بمصر» (book pages 28-57): lessons Near East (Iraq, Phoenicia), Ancient Yemen, Far East (India, China), Islamic civilization.
+     Idea letters C (lesson 1), D (lesson 2), E (lesson 3), F (lesson 4); the next unit starts at G. Maps drawn in code in studies/sp2u2_art.js. */
+  { id: 'sp2u2', subject: 'studies', grade: 'p2', n: 2, title: 'Ancient Civilizations of Asia and Egypt', titleAr: 'الحضارات القديمة في قارة آسيا وعلاقتها بمصر', icon: '🏺', tint: '#fbe9cf', ready: true,
+    lessons: ['Ancient Civilizations of the Near East', 'Ancient Yemen', 'Ancient Civilizations of the Far East', 'Islamic Civilization'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp2u2_ar.js', art: 'studies/sp2u2_art.js', questMax: 24,
+    game: { href: 'studies-civs.html', name: 'Civilization Caravan', nameAr: 'قافلة الحضارات', icon: '🏺', hint: 'Travel with the caravan through Iraq, Phoenicia, Yemen, India, China and the Islamic world, then race the Speed Round!', hintAr: 'سافر مع القافلة عبر العراق وفينيقيا واليمن والهند والصين والعالم الإسلامي، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'studies/assets/map_sp2u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp2u2.svg', quizBg: 'studies/assets/bg_sp2u2.svg',
+    lessonsAr: ['نماذج للحضارات القديمة بالشرق الأدنى', 'نماذج لحضارات بلاد اليمن القديم', 'نماذج للحضارات القديمة بالشرق الأقصى', 'الحضارة الإسلامية'] },
 
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:

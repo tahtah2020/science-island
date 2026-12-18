@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Civilization Caravan · Ancient Civilizations of Asia and Egypt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t052549">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Civilization Caravan.</noscript>
+<script src="firebase-config.js?v=20261218t052549"></script>
+<script src="chapters.js?v=20261218t052549"></script>
+<script src="common.js?v=20261218t052549"></script>
+<script src="studies/sp2u2_art.js?v=20261218t052549"></script>
+<script src="game_kit.js?v=20261218t052549"></script>
+<script>
+(() => {
+'use strict';
+/* Civilization Caravan · the game of Unit 2, «الحضارات القديمة في قارة آسيا وعلاقتها بمصر» (Social Studies, Prep 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): where did the ancient civilizations of Asia rise? (tap on the map).
+   Stage 2 (Missions): 1 Iraq · 2 Phoenicia · 3 Ancient Yemen · 4 India and China (lessons 1-3) · 5 Islamic civilization (lesson 4).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps are drawn in code (studies/sp2u2_art.js, window.CH_DIAGRAMS + window.AC2); pictures are generated (studies/assets/sp2_*.webp, Dec 2026),
+   chosen so they never show the answer. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.AC2;
+const P = (m, f) => G(m, f || m);
+const VW = A.W, VH = A.H;
+const sc = { mode: 'map', map: 'acPlain', img: 'sp2_rivers', mark: 'acChina', show: [] };
+function render() {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map]({ pic: { plain: true, show: sc.show || [] } });
+  else if (sc.mode === 'mark') s += D.acMark({ pic: { plain: true, mark: sc.mark, show: sc.show || [] } });
+  else s += `<clipPath id="ph"><rect x="20" y="20" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="20" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="20" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp2u2', logo: '🏺', title: ['Civilization Caravan', 'قافلة الحضارات'], sub: ['Unit 2 · Ancient Civilizations of Asia and Egypt', 'الوحدة 2 · الحضارات القديمة في قارة آسيا وعلاقتها بمصر'],
+  bg: 'studies/assets/bg_sp2u2.svg', bgc: '#fbe9cf', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = (map, show) => { Object.assign(sc, { mode: 'map', map, show: show || [] }); g.paint(); };
+const setMark = (mark, show) => { Object.assign(sc, { mode: 'mark', mark, show: show || [] }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = (map, ids) => { const R = A.ringDefs(map); return ids.map(id => { const r = R[id]; const ring = `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>`; return { id, name: A.NAME[id], ring }; }); };
+/* tap a place on a map */
+async function tapQ(map, ids, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, ar), pose || 'point');
+  await g.spot(rings(map, ids), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture: options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  setPhoto(img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question over a map (no tapping) */
+async function qMap(map, en, ar, options, hint, ok, pose, show) {
+  setMap(map, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+
+/* a question over a map with one marked place */
+async function qMark(mark, show, en, ar, options, hint, ok, pose) {
+  setMark(mark, show);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+const SITES = ['acChina', 'acIndia', 'acMeso', 'acYemen', 'acPhoen'], IRQ = ['acAshur', 'acAkkad', 'acBabylon', 'acUr'], YEM = ['acQarnaw', 'acMarib', 'acShabwa', 'acZafar', 'acAden'], ISM = ['acMedina', 'acDamascus', 'acBaghdad', 'acAndalus'];
+
+/* ---------- Stage 1 · Warm Up: where did the ancient civilizations of Asia rise? ---------- */
+async function stage1() {
+  await tapQ('acSites', SITES, 'acMeso', 'Welcome, caravan leader! One of the oldest civilizations of Asia rose between two rivers in the west. Tap its circle.', tp('أهلًا يا قائد القافلة! من أقدم حضارات آسيا حضارة قامت بين نهرين في الغرب. اضغط على دايرتها.'),
+    ['Between the Tigris and the Euphrates.', 'بين نهري دجلة والفرات.'], ['Right, Mesopotamia.', 'صح! بلاد الرافدين.']);
+  await tapQ('acSites', SITES, 'acPhoen', 'Which circle is the civilization of the sailors on the eastern shore of the Mediterranean?', tp('أنهي دايرة هي حضارة البحارة على الساحل الشرقي للبحر المتوسط؟ اضغط عليها.'),
+    ['On the coast, near the sea.', 'على الساحل قريبة من البحر.'], ['Right, the Phoenicians.', 'برافو! حضارة فينيقيا.']);
+  await tapQ('acSites', SITES, 'acYemen', 'Tap the civilization in the south-west of the Arabian Peninsula, at the Bab el-Mandeb strait.', tp('اضغط على حضارة جنوب غرب شبه الجزيرة العربية عند مضيق باب المندب.'),
+    ['The far south of the Arabian Peninsula.', 'أقصى جنوب شبه الجزيرة العربية.'], ['Right, ancient Yemen.', 'صح! اليمن القديم.']);
+  await tapQ('acSites', SITES, 'acIndia', 'Which civilization rose on the Indus river in the south of Asia?', tp('أنهي حضارة قامت على نهر السند في جنوب آسيا؟ اضغط على دايرتها.'),
+    ['South Asia, east of Arabia.', 'جنوب آسيا شرق شبه الجزيرة.'], ['Right, ancient India.', 'برافو! الحضارة الهندية.']);
+  await tapQ('acSites', SITES, 'acChina', 'Last one in this warm up: the civilization on the Yellow River in the far east.', tp('آخر دايرة في التسخين: حضارة النهر الأصفر في أقصى الشرق. اضغط عليها.'),
+    ['The far east of the map.', 'أقصى شرق الخريطة.'], ['Right, ancient China.', 'صح! الحضارة الصينية.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · Iraq (lesson 1) */
+  await qMap('acPlain', 'Mission 1, ancient Iraq: it is also called the land between…', 'المهمة ١، العراق القديم: بيتسمى كمان بلاد بين:',
+    ['نهري دجلة والفرات', 'نهري النيل والسند', 'نهري الأردن واليرموك'], ['The name «Rafidain» means two rivers.', 'كلمة «الرافدين» معناها نهران.'], ['Right.', 'صح! علشان كده سُمّيت بلاد الرافدين.'], 'point', ['rivers']);
+  await qMap('acPlain', 'Why did this civilization rise between two rivers?', 'ليه قامت الحضارة دي بين نهرين؟',
+    ['للمياه العذبة والتربة الخصبة', 'للصحراء الواسعة', 'للجبال الثلجية'], ['What do farmers need?', 'إيه اللي المزارع محتاجه؟'], ['Right.', 'برافو! عشان كده ازدهرت الزراعة.']);
+  await tapQ('acIraq', IRQ, 'acUr', 'Tap the city in the far south, the capital of the Sumerians.', tp('اضغط على المدينة في أقصى الجنوب، عاصمة السومريين.'),
+    ['At the bottom of the map, near the Gulf.', 'في أسفل الخريطة قرب الخليج.'], ['Right, Ur.', 'صح! أور.']);
+  await tapQ('acIraq', IRQ, 'acAshur', 'Tap the capital of the Assyrians in the north.', tp('اضغط على عاصمة الآشوريين في الشمال.'),
+    ['At the top of the map.', 'في أعلى الخريطة.'], ['Right, Ashur.', 'برافو! آشور.']);
+  await q('sp2_tablet', 'What is the name of the writing the Sumerians invented, with a wooden stylus on clay?', 'إيه اسم الكتابة اللي ابتكرها السومريون بقلم خشبي على الطين؟',
+    ['الكتابة المسمارية', 'الكتابة الهيروغليفية', 'الخط المسند'], ['Its signs look like nail heads.', 'علاماتها شكلها زي رأس المسمار.'], ['Right.', 'صح! الكتابة المسمارية.']);
+  await qMap('acPlain', 'What is this stepped temple of mud bricks called?', 'إيه اسم المعبد المدرج المبني من الطوب اللبن ده؟',
+    ['الزقورة', 'الهرم', 'القلعة'], ['A word used only in ancient Iraq.', 'كلمة خاصة بالعراق القديم.'], ['Right.', 'صح! الزقورة، وبيتتوج فيها الملك كمان.']);
+  await q('sp2_stele', 'The first written law appeared in the Sumerian era. The laws of which king appeared in the first Babylonian era?', 'أول قانون مكتوب ظهر في العصر السومري. وقوانين أنهي ملك ظهرت في العصر البابلي الأول؟',
+    ['حمورابي', 'سرجون الأول', 'نخاو الثاني'], ['A king of Babylon.', 'ملك بابل.'], ['Right.', 'برافو! قوانين حمورابي حمت حقوق المرأة كمان.']);
+  await q('sp2_seal', 'Ancient Egyptians took cylinder seals and the worship of a goddess from Iraq. Which goddess?', 'المصريون القدماء أخدوا من العراق الأختام وعبادة إلهة. أنهي إلهة؟',
+    ['عشتار', 'إيزيس', 'بعل'], ['The most famous goddess of Iraq.', 'أشهر إلهة في العراق القديم.'], ['Right.', 'صح! عشتار.']);
+
+  /* Mission 2 · Phoenicia (lesson 1) */
+  await qMark('acPhoen', [], 'Mission 2: which civilization rose in the marked place?', 'المهمة ٢: أنهي حضارة قامت في المكان المعلّم؟',
+    ['الفينيقية', 'الصينية', 'اليمنية'], ['On the eastern shore of the Mediterranean.', 'على الساحل الشرقي للبحر المتوسط.'], ['Right.', 'صح! فينيقيا في بلاد الشام.']);
+  await qMap('acPlain', 'The Phoenicians built their ships from the wood of this tall tree of Lebanon. What is its name?', 'الفينيقيون بنوا سفنهم من خشب الشجرة العالية دي في لبنان. إيه اسمها؟',
+    ['الأرز', 'البردي', 'النخيل'], ['Lebanon puts this tree on its flag.', 'لبنان بيحط الشجرة دي على علمه.'], ['Right.', 'صح! ومصر استوردت خشب الأرز للسفن والتوابيت.']);
+  await qMap('acPlain', 'Why were the Phoenicians famous for sea trade?', 'ليه اشتهر الفينيقيون بالتجارة البحرية؟',
+    ['لموقعهم على الساحل وسفنهم القوية', 'لأنهم عاشوا في صحراء', 'لأن بلادهم بلا موانئ'], ['Look at where they lived.', 'فكّر في مكان سكنهم.'], ['Right.', 'برافو!']);
+  await qMap('acPlain', 'Which trading centre did the Phoenicians found in North Africa?', 'أنهي مركز تجاري أسسه الفينيقيون في شمال إفريقيا؟',
+    ['قرطاج', 'أور', 'بابل'], ['It faces the Mediterranean.', 'بتطل على البحر المتوسط.'], ['Right, Carthage.', 'صح! قرطاج.'], 'think');
+  await qMap('acPlain', 'How many letters are in the Phoenician alphabet, the basis of modern alphabets in Europe?', 'كام حرف في الأبجدية الفينيقية، أساس الأبجديات الحديثة في أوروبا؟',
+    ['٢٢ حرفًا', '٢٩ حرفًا', '٥٠ حرفًا'], ['Fewer than 30, more than 20.', 'أقل من ٣٠ وأكتر من ٢٠.'], ['Right.', 'صح! وانتقلت للإغريق.']);
+  await qMap('acPlain', 'The Egyptian king Necho II asked Phoenician sailors to sail around which continent?', 'الملك المصري نخاو الثاني طلب من ملاحين فينيقيين الإبحار حول أنهي قارة؟',
+    ['إفريقيا', 'أوروبا', 'أستراليا'], ['The continent where Egypt lies.', 'القارة اللي فيها مصر.'], ['Right.', 'برافو! حول إفريقيا.']);
+
+  /* Mission 3 · ancient Yemen (lesson 2) */
+  await tapQ('acYemenM', YEM, 'acAden', 'Mission 3: tap the port on the south coast, one of the ports of ancient Yemen.', tp('المهمة ٣: اضغط على الميناء على الساحل الجنوبي، أحد موانئ اليمن القديم.'),
+    ['The circle nearest to the sea.', 'الدايرة الأقرب إلى البحر.'], ['Right, Aden.', 'صح! عدن.']);
+  await tapQ('acYemenM', YEM, 'acMarib', 'Tap Marib, the capital of the kingdom of Saba, famous for its dam.', tp('اضغط على مأرب، عاصمة مملكة سبأ المشهورة بسدها.'),
+    ['In the middle of the north.', 'في وسط الشمال.'], ['Right, Marib.', 'برافو! مأرب.']);
+  await tapQ('acYemenM', YEM, 'acQarnaw', 'Tap Qarnaw, the capital of Ma’in in Al-Jawf, the farthest of these cities to the north.', tp('اضغط على قرناو، عاصمة معين في الجوف، الأبعد بين المدن دي ناحية الشمال.'),
+    ['The circle at the top.', 'الدايرة في أعلى الخريطة.'], ['Right, Qarnaw.', 'صح! قرناو.']);
+  await q('sp2_terraces', 'What is this way of farming on mountain slopes called?', 'إيه اسم الزراعة دي على سفوح الجبال؟',
+    ['زراعة المدرجات', 'الزراعة المائية', 'الرعي'], ['The slope is cut like stairs.', 'السفح مقطوع زي السلالم.'], ['Right.', 'صح! اليمنيون زرعوا الخضراوات والفواكه والحبوب على المدرجات.']);
+  await q('sp2_caravan', 'Why was trade the main activity of ancient Yemen?', 'ليه كانت التجارة النشاط الرئيسي في اليمن القديم؟',
+    ['لسيطرته على طرق التجارة ومضيق باب المندب', 'لأنه بلا موانئ', 'لأنه كله جبال ثلجية'], ['Think about the straits and routes.', 'فكّر في المضيق والطرق.'], ['Right.', 'برافو!']);
+  await qMap('acYemenM', 'Ancient Yemen exported incense and myrrh to Egypt. What did Egyptians use them for?', 'اليمن القديم صدّر البخور والمُرّ لمصر. المصريون كانوا بيستخدموهم في إيه؟',
+    ['الطقوس الدينية والتحنيط', 'بناء السفن', 'صناعة الأسلحة'], ['Ritual uses in temples and for the dead.', 'استخدامات في المعابد وللموتى.'], ['Right.', 'صح! وكانت مصر بتصدّر لليمن الكتان.']);
+  await qMap('acYemenM', 'The Sabaean queen Bilqis is mentioned in the Quran. The collapse of which dam weakened Saba?', 'الملكة بلقيس ملكة سبأ ذُكرت في القرآن. انهيار أنهي سد أضعف سبأ؟',
+    ['سد مأرب', 'سد معاوية', 'سد النهضة'], ['It carries the name of Saba’s capital.', 'بيحمل اسم عاصمة سبأ.'], ['Right.', 'صح! وبعده تحولت التجارة من البر للبحر.']);
+  await q('sp2_ruins', 'The Yemenis asked Saif bin Dhi Yazan for help against the Abyssinians. Which people helped him?', 'الأمير سيف بن ذي يزن طلب مساعدة ضد الأحباش. أنهي شعب ساعده؟',
+    ['الفرس', 'الصينيون', 'الرومان'], ['A people from the east.', 'شعب من ناحية الشرق.'], ['Right.', 'صح! وحكم الفرس اليمن حتى ظهور الإسلام.']);
+
+  /* Mission 4 · India and China (lesson 3) */
+  await qMark('acIndia', ['rivers'], 'Mission 4: on which river did the civilization in the marked place rise?', 'المهمة ٤: على أنهي نهر قامت الحضارة في المكان المعلّم؟',
+    ['نهر السند', 'نهر النيل', 'نهر هوانج هو'], ['The river that gave its name to this region.', 'النهر اللي ارتبط باسم المنطقة.'], ['Right, the Indus.', 'صح! نهر السند.']);
+  await q('sp2_weights', 'What did ancient Indians use these cubic stones for in trade?', 'الهنود القدماء استخدموا الأحجار المكعبة دي في التجارة علشان:',
+    ['تحديد أوزان السلع', 'بناء البيوت', 'الزينة فقط'], ['Think of a shop scale.', 'فكّر في ميزان الدكان.'], ['Right.', 'صح! واستخدموا الأختام لمعرفة منشأ السلع.']);
+  await q('sp2_cave', 'Ancient Indians carved temples inside rock. Which famous caves are an example?', 'الهنود القدماء نحتوا معابد داخل الصخر. أنهي كهوف مشهورة مثال على كده؟',
+    ['كهوف أجانتا', 'كهوف قرناو', 'كهوف أور'], ['The name begins with the first letter of the alphabet.', 'اسمها بيبدأ بأول حرف في الأبجدية.'], ['Right.', 'برافو! كهوف أجانتا.']);
+  await qMark('acChina', ['rivers'], 'Ancient China rose on the bank of which river (Hwang Ho)?', 'الحضارة الصينية قامت على ضفاف أنهي نهر؟',
+    ['هوانج هو (النهر الأصفر)', 'السند', 'دجلة'], ['The yellow river.', 'نهر كبير في شرق آسيا.'], ['Right.', 'صح! هوانج هو.']);
+  await q('sp2_silk', 'China was famous for silk. Which insect did the Chinese raise to get silk threads?', 'الصين اشتهرت بالحرير. أنهي حشرة ربّاها الصينيون علشان خيوط الحرير؟',
+    ['دودة القز', 'النحلة', 'النملة'], ['It makes its cocoon from a thread.', 'بتصنع شرنقتها من خيط.'], ['Right.', 'صح! دودة القز.']);
+  await qMap('acPlain', 'Which craft is this blue and white vessel an example of, a craft the Chinese were famous for?', 'الإناء الأزرق والأبيض ده مثال على صناعة اشتهر بيها الصينيون. إيه هي؟',
+    ['الخزف', 'الزجاج الملون', 'السجاد'], ['Made of fired clay and glazed.', 'بتتعمل من الطين المحروق والمطلي.'], ['Right.', 'صح! الخزف الصيني.']);
+  await q('sp2_greatwall', 'Why was the Great Wall of China built?', 'ليه اتبنى سور الصين العظيم؟',
+    ['لحماية الحدود الشمالية من الأعداء', 'لتنظيم الري', 'لتخزين المحاصيل'], ['Walls protect.', 'الأسوار بتحمي.'], ['Right.', 'برافو! وهو من مواقع التراث العالمي.']);
+  await qMap('acPlain', 'The Silk Road linked China with Asia and Europe. It consisted of two roads: a land road and a…', 'طريق الحرير ربط الصين بآسيا وأوروبا. وكان طريقين: طريق بري وطريق:',
+    ['بحري', 'جوي', 'نهري'], ['One is the purple dashed line on the map.', 'واحد منهم الخط المتقطع على الخريطة.'], ['Right.', 'صح! بري وبحري.'], 'point', ['silk']);
+  await qMap('acPlain', 'Which tool for finding directions was invented by the ancient Chinese?', 'أنهي أداة لتحديد الاتجاهات اخترعها الصينيون القدماء؟',
+    ['البوصلة', 'الأسطرلاب', 'المسطرة'], ['Its needle points north.', 'إبرتها بتشاور على الشمال.'], ['Right.', 'صح! والورق والطباعة والبارود كمان.']);
+
+  /* Mission 5 · Islamic civilization (lesson 4) */
+  await tapQ('acIslam', ISM, 'acMedina', 'Mission 5: tap the city where the Prophet founded the first Islamic state.', tp('المهمة ٥: اضغط على المدينة اللي أسس فيها النبي ﷺ أول دولة إسلامية.'),
+    ['West of the Arabian Peninsula.', 'في غرب شبه الجزيرة العربية.'], ['Right, Medina.', 'صح! المدينة المنورة.']);
+  await tapQ('acIslam', ISM, 'acDamascus', 'Tap the capital of the Umayyad caliphate.', tp('اضغط على عاصمة الخلافة الأموية.'),
+    ['In the Levant, north of the Arabian Peninsula.', 'في بلاد الشام شمال شبه الجزيرة.'], ['Right, Damascus.', 'برافو! دمشق.']);
+  await tapQ('acIslam', ISM, 'acBaghdad', 'The Abbasids moved the caliphate’s capital to a city on the Tigris. Tap it.', tp('العباسيون نقلوا عاصمة الخلافة لمدينة على نهر دجلة. اضغط عليها.'),
+    ['East of Damascus, in Iraq.', 'شرق دمشق في العراق.'], ['Right, Baghdad.', 'صح! بغداد.']);
+  await q('sp2_scroll', 'What is the first written constitution of the Islamic state, which organised relations between Muslims and others?', 'إيه أول دستور مكتوب في الدولة الإسلامية، ونظّم العلاقة بين المسلمين وغيرهم؟',
+    ['صحيفة المدينة', 'قوانين حمورابي', 'الخط المسند'], ['It was written in the first state.', 'كُتب في أول دولة.'], ['Right.', 'صح! صحيفة المدينة.']);
+  await qMap('acPlain', 'Which centre of knowledge did the Abbasids found in Baghdad, with Harun al-Rashid?', 'أنهي مركز علم أنشأه العباسيون في بغداد في عهد هارون الرشيد؟',
+    ['بيت الحكمة', 'مكتبة الإسكندرية', 'أكاديمية أثينا'], ['A house of wisdom.', 'مكان للترجمة والعلماء.'], ['Right.', 'برافو! بيت الحكمة.']);
+  await qMap('acPlain', 'Muslim scholars excelled in natural sciences. Which of these is one of them?', 'برع العلماء المسلمون في العلوم الطبيعية. أنهي دول منها؟',
+    ['الرياضيات والفلك والطب والكيمياء', 'الفقه والتفسير فقط', 'الحديث فقط'], ['Sciences of nature, not religion.', 'علوم الطبيعة مش العلوم الدينية.'], ['Right.', 'صح!']);
+  await q('sp2_calligraphy', 'What did Muslims use in decoration, as in this panel?', 'إيه اللي استخدمه المسلمون في الزخرفة زي اللوحة دي؟',
+    ['الخط العربي', 'الخط المسماري', 'الخط المسند'], ['The writing of the Holy Quran.', 'كتابة المصحف الشريف.'], ['Right.', 'صح! الخط العربي.']);
+  await q('sp2_market', 'Trade flourished in the Islamic civilization because Muslim traders were known for…', 'ازدهرت التجارة في الحضارة الإسلامية لأن التجار المسلمين اشتهروا بـ:',
+    ['الصدق والأمانة', 'الغش', 'الاحتكار'], ['Two good manners in selling.', 'خُلقان حسنان في البيع.'], ['Right.', 'برافو!']);
+  await tapQ('acIslam', ISM, 'acAndalus', 'Muslim sciences were translated into Latin and led to Europe’s Renaissance. Tap the Muslim land in the far west of Europe.', tp('علوم المسلمين اتترجمت إلى اللاتينية وقادت للنهضة الأوروبية. اضغط على بلاد المسلمين في أقصى غرب أوروبا.'),
+    ['The circle at the far left.', 'الدايرة في أقصى اليسار.'], ['Right, Andalusia (Spain and Portugal).', 'صح! الأندلس (إسبانيا والبرتغال حاليًا).']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['سُمّيت بلاد الرافدين بهذا الاسم لأنها تقع بين نهرين.', 't', 'sp2_oasis'], ['كانت أور عاصمة الأكاديين.', 'f', 'sp2_ruins'], ['صنع الفينيقيون سفنهم من خشب الأرز.', 't', 'sp2_harbor'],
+  ['اشتهر اليمن القديم بتجارة البخور والعطور.', 't', 'sp2_caravan'], ['قامت الحضارة الهندية على ضفاف نهر النيل.', 'f', 'sp2_cave'], ['أسس الصينيون أول مصنع للحرير في أوروبا.', 'f', 'sp2_silk'],
+  ['اتخذت الخلافة العباسية بغداد عاصمة لها.', 't', 'sp2_market'], ['ازدهرت حركة الترجمة في العصر العباسي.', 't', 'sp2_library'], ['كان اختيار الخليفة في عهد الراشدين بالوراثة.', 'f', 'sp2_scroll'],
+  ['حرمت المرأة في اليمن القديم من وراثة العرش.', 'f', 'sp2_palms']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('sp2_caravan');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Travel with the caravan through the ancient civilizations of Asia: Iraq, Phoenicia, Yemen, India, China and the Islamic world.`,
+    P(`أهلًا يا <b>${g.name()}</b>! يلا نسافر مع القافلة بين الحضارات القديمة في آسيا: العراق وفينيقيا واليمن والهند والصين والعالم الإسلامي.`,
+      `أهلًا يا <b>${g.name()}</b>! يلا نسافر مع القافلة بين الحضارات القديمة في آسيا: العراق وفينيقيا واليمن والهند والصين والعالم الإسلامي.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know where the ancient civilizations of Asia rose, how they lived and how they met Egypt. Next, try the questions of this unit.',
+      P('أصبحت تعرف أين قامت الحضارات القديمة في آسيا، وكيف عاشت، وكيف تواصلت مع مصر. جرّب دلوقتي أسئلة الوحدة.',
+        'أصبحتِ تعرفين أين قامت الحضارات القديمة في آسيا، وكيف عاشت، وكيف تواصلت مع مصر. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
