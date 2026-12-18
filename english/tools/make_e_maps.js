@@ -175,3 +175,8 @@ build('eg6u5', badge3(120, 880, 1.4, 'g6_gem') + badge3(1010, 250, 1.4, 'g6_cabl
 const WATER6 = { blobs: ['#dff0fb', '#e2f4dc', '#d6ecfb', '#eaf6e2'], land: [[0, '#dff0fb'], [.5, '#e6f3e0'], [1, '#d4ebfa']], sand: ['#eef0d8', '#f4f6e6'], sky: ['#d6ecfb', '#eef7fd', '#dff3e6'], hill: ['#a9d68a', '#8cc879', '#9fcdf0'] };
 build('eg6u6', badge3(120, 880, 1.4, 'g6_drop') + badge3(1010, 250, 1.4, 'g6_ws_poster') + badge3(190, 330, 1.4, 'g6_drip') + badge3(640, 1150, 1.3, 'g6_hose') + badge3(1060, 640, 1.4, 'g6_ws_tablet') + badge3(150, 600, 1.2, 'g6_puddle'),
   `${badge3(300, 760, 1.9, 'g6_ws_notice')}${badge3(760, 770, 1.7, 'g6_ws_certificate')}${badge3(1180, 770, 1.8, 'g6_ws_cleaner')}`, WATER6);
+
+/* ---------- Prep 2 (generated pictures, 18 Dec 2026; embedded like grade 3) ---------- */
+const GEN2 = { blobs: ['#dbeafb', '#efe3fb', '#e2f4dc', '#fbf3d6'], land: [[0, '#dbeafb'], [.5, '#e3efd8'], [1, '#efe3fb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#d3e6fb', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
+build('ep2u1', badge3(120, 880, 1.4, 'p2e_smartphone') + badge3(1010, 250, 1.4, 'p2e_emojis') + badge3(190, 330, 1.4, 'p2e_headphones') + badge3(640, 1150, 1.3, 'p2e_controller') + badge3(1060, 640, 1.4, 'p2e_laptop') + badge3(150, 600, 1.2, 'p2e_tablet'),
+  `${badge3(300, 760, 1.9, 'p2e_kids_tech')}${badge3(760, 770, 1.7, 'p2e_amal_build')}${badge3(1180, 770, 1.8, 'p2e_blogger')}`, GEN2);

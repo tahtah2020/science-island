@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'English Prep 2 · Unit 1 Gen Alpha',
+    items: [
+      { text: 'New unit: Gen Alpha (6 lessons + Start Smart), 169 questions, game Gen Alpha Trail with generated pictures', links: [{ label: 'English Prep 2 · Gen Alpha', href: 'map.html', ch: 'ep2u1' }] }
+    ] },
   { date: '2026-12-18', title: 'Arabic Prep 2 · listening texts added to units 1 and 2',
     items: [
       { text: 'Unit 1: Amna Dahshan and Zainab Kafrawi listening questions (A6, A7)' },

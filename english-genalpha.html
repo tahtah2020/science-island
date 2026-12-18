@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gen Alpha Trail · Prep 2 · Unit 1 · Gen Alpha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t143833">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Gen Alpha Trail!</noscript>
+<script src="firebase-config.js?v=20261218t143833"></script>
+<script src="chapters.js?v=20261218t143833"></script>
+<script src="common.js?v=20261218t143833"></script>
+<script src="english/p2_art.js?v=20261218t143833"></script>
+<script src="game_kit.js?v=20261218t143833"></script>
+<script>
+(() => {
+'use strict';
+/* Gen Alpha Trail · the game of English Prep 2, Unit 1 "Gen Alpha" (ministry book "English Preparatory 2", term 1, pp 11-26).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2e_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the things people use online (p 18-19, 23).
+   Stage 2 (Missions): 1 Meet Gen Alpha (lesson 1, pp 14-15) · 2 present continuous (lesson 2, pp 16-17) · 3 the Digital Bridge (lesson 3, pp 18-19)
+                       4 the Little Inventor (lesson 4, pp 20-21) · 5 Let's Talk (lesson 5, pp 22-23) · 6 the blog (lesson 6, p 24).  ?m=N opens mission N.
+   Stage 3 (Speed Round): right now or future arrangement? (p 17 Tip). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u1', logo: '📱', title: ['Gen Alpha Trail', 'رحلة جيل ألفا'], sub: ['Unit 1 · Gen Alpha', 'الوحدة 1 · جيل ألفا'],
+  bg: 'english/assets/bg_ep2u1.svg', bgc: '#dbeafb', label: ['Digital natives, the present continuous, the Digital Bridge, a story, an interview and a blog', 'المواليد الرقميون والمضارع المستمر والجسر الرقمي وقصة ومقابلة ومدونة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p2e_kids_tech' });
+  g.say(T('Welcome to the Gen Alpha Trail! Gen Alpha are the first generation to grow up with smart devices.', 'أهلًا في رحلة جيل ألفا! جيل ألفا أول جيل بيكبر مع الأجهزة الذكية.'), 'wave');
+  await g.next();
+  await tapIt('dev6', 'dvPhone', 'Tap: <b>smartphone</b>.', 'اضغط على: smartphone (موبايل ذكي).', 'You hold it in your hand to call and chat.', 'بتمسكه في إيدك وبتكلّم وبتشات بيه.', 'smartphone');
+  await tapIt('dev6', 'dvLaptop', 'Tap: <b>laptop</b>.', 'اضغط على: laptop (لابتوب).', 'A computer you can carry.', 'كمبيوتر تقدر تشيله معاك.', 'laptop');
+  await tapIt('dev6', 'dvEmoji', 'Tap: <b>emojis</b>.', 'اضغط على: emojis (إيموجي).', 'Small round faces that show feelings.', 'وشوش صغيرة مدورة بتعبّر عن المشاعر.', 'emojis');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Meet Gen Alpha, pp 14-15
+  set('photo', { img: 'p2e_kids_tech' });
+  g.say(T('Mission 1: meet Gen Alpha, the young digital natives!', 'المهمة ١: قابل جيل ألفا، المواليد الرقميين الصغيرين!'), 'point'); await g.next();
+  await gaps([['p2e_kids_tech', ['Gen Alpha are ___ natives', 'because they grow up with technology.'], ['digital', 'screen', 'balance'], 'digital', 'They use devices from a very young age.', 'بيستخدموا الأجهزة من وهما صغيرين جدًا.'],
+    ['p2e_emoji_chat', ['They send ___', 'instead of words.'], ['emojis', 'trends', 'generations'], 'emojis', 'Little faces that show feelings.', 'وشوش صغيرة بتعبّر عن المشاعر.'],
+    ['p2e_trend_video', ['They follow the latest ___', 'and make short videos.'], ['trends', 'balance', 'generations'], 'trends', 'Popular new things.', 'حاجات جديدة ومشهورة.'],
+    ['p2e_screen_time', ['Parents try to limit', 'their children’s ___ time.'], ['screen', 'sun', 'book'], 'screen', 'The time in front of a tablet or a phone.', 'الوقت قدام التابلت أو الموبايل.'],
+    ['p2e_balance', ['Gen Alpha try to find a ___', 'between online and real life.'], ['balance', 'trend', 'generation'], 'balance', 'Equal on both sides, like a scale.', 'متساوي على الجانبين زي الميزان.']]);
+}
+async function mission2() {   // present continuous, pp 16-17
+  set('photo', { img: 'p2e_students_study' });
+  g.say(T('Mission 2: what is happening right now? Use am, is or are + verb + ing.', 'المهمة ٢: إيه اللي بيحصل دلوقتي؟ استخدم am أو is أو are + الفعل + ing.'), 'point'); await g.next();
+  await gaps([['p2e_baby_sleep', ['The baby', '___ now.'], ['is sleeping', 'sleeps', 'are sleeping'], 'is sleeping', 'The baby = it. “now” = right now.', 'الطفل = it. و now يعني دلوقتي.'],
+    ['p2e_birds_fly', ['Look! The birds', '___ in the sky.'], ['are flying', 'is flying', 'fly'], 'are flying', 'Many birds: are + verb + ing.', 'طيور كتير: are + الفعل + ing.'],
+    ['p2e_students_study', ['The students', '___ now.'], ['are studying', 'is studying', 'studies'], 'are studying', 'Many students: are + verb + ing.', 'طلاب كتير: are + الفعل + ing.'],
+    ['p2e_kids_read', ['Look! Many children', '___ in the library.'], ['are reading', 'is reading', 'reads'], 'are reading', 'Many children = they.', 'أطفال كتير = they.'],
+    ['p2e_volunteer', ['Nader ___ to help', 'his classmates today.'], ['is volunteering', 'volunteers', 'are volunteering'], 'is volunteering', 'Nader = he: is + verb + ing.', 'نادر = he: is + الفعل + ing.'],
+    ['p2e_ship_sail', ['The ship ___ on Monday', 'next week. It is arranged.'], ['is sailing', 'sailed', 'sail'], 'is sailing', 'An arranged plan: is + verb + ing.', 'خطة متفق عليها: is + الفعل + ing.']]);
+}
+async function mission3() {   // the Digital Bridge, pp 18-19
+  set('photo', { img: 'p2e_family_devices' });
+  g.say(T('Mission 3: Gen Z and Gen Alpha are different ages, but they have a lot in common.', 'المهمة ٣: جيل Z وجيل ألفا مختلفين في السن، بس بينهم حاجات كتير مشتركة.'), 'point'); await g.next();
+  await gaps([['p2e_family_devices', ['Both generations use smartphones,', 'tablets, and ___ every day.'], ['computers', 'newspapers', 'bikes'], 'computers', 'Look at the table.', 'بص على الترابيزة.'],
+    ['p2e_online_game', ['They like watching videos and', 'playing online ___.'], ['games', 'sports', 'books'], 'games', 'Look at what the children hold.', 'بص على اللي في إيد الأطفال.'],
+    ['p2e_video_call', ['Social media helps them ___', 'even if they live far apart.'], ['connect', 'include', 'limit'], 'connect', 'Join or link with someone.', 'يتواصلوا ويرتبطوا بحد.'],
+    ['p2e_recycle', ['Many of them care about', 'the ___ and fairness.'], ['environment', 'newspapers', 'games'], 'environment', 'Think about recycling and nature.', 'فكّر في إعادة التدوير والطبيعة.']]);
+}
+async function mission4() {   // the Little Inventor, pp 20-21
+  set('photo', { img: 'p2e_amal_build' });
+  g.say(T('Mission 4: Amal is different, and that is what makes her special!', 'المهمة ٤: أمل مختلفة، وده اللي بيخليها مميزة!'), 'point'); await g.next();
+  await gaps([['p2e_amal_build', ['Amal was a ___ girl.', 'She loved to build things.'], ['curious', 'lazy', 'shy'], 'curious', 'She always wants to know and learn.', 'هي دايمًا عايزة تعرف وتتعلم.'],
+    ['p2e_robot', ['Amal decided to build', 'a talking ___.'], ['robot', 'house', 'cake'], 'robot', 'A machine that can speak.', 'ماكينة بتتكلم.'],
+    ['p2e_fair', ['Each child presented something', 'at the Creative ___.'], ['Fair', 'Trend', 'Habit'], 'Fair', 'An event where people show things.', 'حدث الناس بتعرض فيه حاجات.'],
+    ['p2e_yara', ['Her best friend Yara', '___ her to be herself.'], ['encouraged', 'punished', 'warned'], 'encouraged', 'She gave her courage.', 'إدّتها شجاعة.'],
+    ['p2e_permission', ['Amal asked for ___', 'before downloading anything.'], ['permission', 'identity', 'a fair'], 'permission', 'To be allowed to do something.', 'إنها تتسمحلها تعمل حاجة.']]);
+}
+async function mission5() {   // Let's Talk, pp 22-23
+  set('photo', { img: 'p2e_podcast' });
+  g.say(T('Mission 5: Saja talks about her screen time and how she finds a balance.', 'المهمة ٥: سجى بتتكلم عن وقتها قدام الشاشة وإزاي بتعمل توازن.'), 'point'); await g.next();
+  await gaps([['p2e_podcast', ['Saja is giving an ___', 'about her digital habits.'], ['interview', 'exam', 'invitation'], 'interview', 'The host asks and she answers.', 'المذيعة بتسأل وهي بتجاوب.'],
+    ['p2e_homework', ['She uses her smartphone for', 'homework and ___.'], ['researching', 'driving', 'cooking'], 'researching', 'Finding information.', 'إنها تدوّر على معلومات.'],
+    ['p2e_phone_away', ['Saja puts her phone away', 'during ___.'], ['meals', 'sports', 'lessons'], 'meals', 'Breakfast, lunch and dinner.', 'الفطار والغدا والعشا.'],
+    ['p2e_football', ['She also spends time outside', 'with friends or does ___.'], ['sports', 'homework', 'chores'], 'sports', 'Look at the field.', 'بص على الملعب.'],
+    ['p2e_debate', ['“That’s true, ___ in my opinion', 'we need more balance.”'], ['but', 'so', 'or'], 'but', 'It shows a different idea.', 'بتعبّر عن رأي مختلف.']]);
+}
+async function mission6() {   // the blog, p 24
+  set('photo', { img: 'p2e_blogger' });
+  g.say(T('Mission 6: write like a blogger!', 'المهمة ٦: اكتب زي المدوّن!'), 'point'); await g.next();
+  await gaps([['p2e_blogger', ['A person who writes a blog', 'is called a ___.'], ['blogger', 'reader', 'teacher'], 'blogger', 'blog + -er.', 'blog + -er.'],
+    ['p2e_blog_page', ['Blogs often include photos,', 'links, and even ___.'], ['videos', 'shoes', 'rain'], 'videos', 'Moving pictures.', 'صور بتتحرك.'],
+    ['p2e_boy_laptop', ['He ___ his post', 'in English now.'], ['is writing', 'writes', 'are writing'], 'is writing', 'He + is + verb + ing.', 'He + is + الفعل + ing.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: 'Right now', value: 'n', c: 0 }, { label: 'Future arrangement', value: 'f', c: 1 }];
+  const W = [['The baby is sleeping now.', 'n', 'baby_sleep'], ['I am traveling to Luxor tomorrow.', 'f', 'suitcase'], ['The students are studying now.', 'n', 'students_study'],
+    ['The ship is sailing next Monday.', 'f', 'ship_sail'], ['Look! The birds are flying.', 'n', 'birds_fly'], ['We are visiting our grandma next Monday.', 'f', 'grandma_house'],
+    ['They are playing football now.', 'n', 'football'], ['We are having a party next Friday.', 'f', 'party'], ['He is writing his post now.', 'n', 'boy_laptop'],
+    ['I am doing my homework at the moment.', 'n', 'homework'], ['Nader is helping his classmate now.', 'n', 'volunteer'], ['Many children are reading in the library.', 'n', 'kids_read']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p2e_' + p), box: '0 0 100 100', why: ans === 'n' ? 'It is happening right now.' : 'It is a future arrangement: a plan that is already fixed.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Right now or a future arrangement?', 'دلوقتي ولا خطة في المستقبل؟'),
+    intro: T('Speed Round! Is it happening right now, or is it an arranged plan for the future? Be quick!', 'جولة السرعة! بيحصل دلوقتي ولا خطة متفق عليها في المستقبل؟ بسرعة!'),
+    think: T('Right now or a future arrangement?', 'دلوقتي ولا خطة في المستقبل؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Meet Gen Alpha, follow their digital day, cross the Digital Bridge, help Amal at the Creative Fair, talk with Saja and write a blog. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! قابل جيل ألفا، وتابع يومهم الرقمي، واعبر الجسر الرقمي، وساعد أمل في المعرض الإبداعي، وتكلّم مع سجى واكتب مدونة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can talk about Gen Alpha, use the present continuous for now and for arrangements, explain what Gen Z and Gen Alpha have in common, read Amal’s story and Saja’s interview, and write about your digital life. Next, try the questions of this unit.', 'بقيت تعرف تتكلم عن جيل ألفا، وتستخدم المضارع المستمر للحاضر وللخطط، وتشرح إيه المشترك بين جيل Z وجيل ألفا، وتقرا قصة أمل ومقابلة سجى، وتكتب عن حياتك الرقمية. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

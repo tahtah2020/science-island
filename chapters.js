@@ -1008,6 +1008,13 @@ window.CHAPTERS = [
     game: { href: 'english-watersavers.html', name: "Water Savers", nameAr: "حماة الماء", icon: '💧', hint: 'Find the water words, help Noor, Ahmed and Farida save water at school, then race the Speed Round!', hintAr: 'اعرف كلمات الماء، وساعد نور وأحمد وفريدة يوفّروا الماية في المدرسة، وبعدين جرّب جولة السرعة!' },
     map: { img: 'english/assets/map_eg6u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'english/assets/map_eg6u6.svg', quizBg: 'english/assets/bg_eg6u6.svg' },
+  /* English Prep 2 (18 Dec 2026): one book for both tracks, units (not chapters). */
+  { id: 'ep2u1', subject: 'english', grade: 'p2', n: 1, title: 'Gen Alpha', titleAr: 'جيل ألفا', icon: '📱', tint: '#dbeafb', ready: true,
+    lessons: ['Meet Gen Alpha', 'Gen Alpha’s Digital Life', 'The Digital Bridge', 'Story Time: The Little Inventor', 'Let’s Talk', 'Expressing Identity Online'],
+    lessonsAr: ['قابل جيل ألفا', 'الحياة الرقمية لجيل ألفا', 'الجسر الرقمي', 'وقت القصة: المخترعة الصغيرة', 'لنتحدث', 'التعبير عن الهوية على الإنترنت'],
+    questions: 'english/questions_ep2u1.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,
+    game: { href: 'english-genalpha.html', name: "Gen Alpha Trail", nameAr: "رحلة جيل ألفا", icon: '📱', hint: 'Meet Gen Alpha, follow their digital day, cross the Digital Bridge, help Amal at the Creative Fair, find a balance with Saja, write a blog, then race the Speed Round!', hintAr: 'قابل جيل ألفا، وتابع يومهم الرقمي، واعبر الجسر الرقمي، وساعد أمل في المعرض الإبداعي، ودوّر على التوازن مع سجى، واكتب مدونة، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'english/assets/map_ep2u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep2u1.svg', quizBg: 'english/assets/bg_ep2u1.svg' },
   /* Math Grade 6 November bank (27 Nov 2026): units 3-6 are not built yet, so the November test has its own question bank from the owner's «سندباد»
      November review (examOnly, Arabic track). Topics, not book lessons (topics: true). */
   { id: 'mg6b', subject: 'math', grade: 'g6', n: 3, examOnly: true, topics: true, title: 'Math: November syllabus', titleAr: 'الرياضيات: منهج نوفمبر', icon: '🔢', tint: '#ffe6cc', ready: true,
