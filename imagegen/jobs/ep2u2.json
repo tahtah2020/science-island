@@ -1,0 +1,310 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. People are Egyptian teenagers or children with dark hair, and nobody wears a headscarf.",
+ "images": [
+  {
+   "file": "p2f_t_lock",
+   "seed": 5001,
+   "n": 1,
+   "prompt": "one big golden padlock, closed, plain light background."
+  },
+  {
+   "file": "p2f_t_steps",
+   "seed": 5002,
+   "n": 1,
+   "prompt": "a trail of four glowing blue footprints on a plain light floor, no person."
+  },
+  {
+   "file": "p2f_t_pass",
+   "seed": 5003,
+   "n": 1,
+   "prompt": "a rounded login box with a row of five black dots inside it and a small eye icon at the right end, plain light background, flat design."
+  },
+  {
+   "file": "p2f_t_gear",
+   "seed": 5004,
+   "n": 1,
+   "prompt": "one big grey settings gear wheel with a small blue gear beside it, plain light background."
+  },
+  {
+   "file": "p2f_t_cloud",
+   "seed": 5005,
+   "n": 1,
+   "prompt": "one fluffy blue cloud with a folder, a photo and a document floating around it, flat icons, plain light background."
+  },
+  {
+   "file": "p2f_t_update",
+   "seed": 5006,
+   "n": 1,
+   "prompt": "a smartphone whose screen shows a big circular arrow icon and a short green progress bar, plain light background."
+  },
+  {
+   "file": "p2f_footprints",
+   "seed": 5007,
+   "n": 2,
+   "prompt": "a trail of glowing blue footprints walking out of a laptop screen across a wooden desk, bright room."
+  },
+  {
+   "file": "p2f_typing_lock",
+   "seed": 5008,
+   "n": 1,
+   "prompt": "a teenage boy types on a laptop at a desk, a small golden padlock floats above the keyboard."
+  },
+  {
+   "file": "p2f_toggles",
+   "seed": 5009,
+   "n": 1,
+   "prompt": "a teenage girl holds a tablet whose screen shows only a few sliding toggle switches, some green and some grey, no text."
+  },
+  {
+   "file": "p2f_think_post",
+   "seed": 5010,
+   "n": 1,
+   "prompt": "a teenage boy sits on a sofa holding a smartphone with his thumb hovering above it, a thought bubble above his head with a question mark inside."
+  },
+  {
+   "file": "p2f_stranger",
+   "seed": 5011,
+   "n": 1,
+   "prompt": "a teenage girl holds a phone and looks puzzled; the phone screen shows a plain grey person-shaped silhouette avatar."
+  },
+  {
+   "file": "p2f_videos_upload",
+   "seed": 5012,
+   "n": 1,
+   "prompt": "a teenage girl films herself with a smartphone, a small video icon with an upward arrow rises from the phone toward a cloud."
+  },
+  {
+   "file": "p2f_privacy_shield",
+   "seed": 5013,
+   "n": 1,
+   "prompt": "a girl sits behind an open laptop, a big blue shield with a keyhole glows on the laptop screen."
+  },
+  {
+   "file": "p2f_teacher_rules",
+   "seed": 5014,
+   "n": 1,
+   "prompt": "a classroom seen from the back: a teacher stands beside an EMPTY board and speaks to students at desks who face the board, nobody looks at the viewer."
+  },
+  {
+   "file": "p2f_school_line",
+   "seed": 5015,
+   "n": 1,
+   "prompt": "children in school uniform walk in a tidy line through a school gate, a teacher stands at the gate and smiles."
+  },
+  {
+   "file": "p2f_trusted_adult",
+   "seed": 5016,
+   "n": 1,
+   "prompt": "a teenage boy shows his smartphone to his father who sits beside him on a sofa and looks at it calmly and kindly."
+  },
+  {
+   "file": "p2f_profile_design",
+   "seed": 5017,
+   "n": 1,
+   "prompt": "a girl designs an online profile on a laptop: the screen shows a round cartoon avatar circle and colourful boxes, no text."
+  },
+  {
+   "file": "p2f_photo_permission",
+   "seed": 5018,
+   "n": 1,
+   "prompt": "a girl holds up a phone to take a photo of her friend, who raises one hand politely as if asking her to wait."
+  },
+  {
+   "file": "p2f_autosave",
+   "seed": 5019,
+   "n": 1,
+   "prompt": "a laptop whose screen shows a big green check mark, a small clock icon floats beside it."
+  },
+  {
+   "file": "p2f_social_likes",
+   "seed": 5020,
+   "n": 1,
+   "prompt": "a teenage girl on a sofa holds a phone; small floating hearts and thumbs-up icons rise from it."
+  },
+  {
+   "file": "p2f_search_data",
+   "seed": 5021,
+   "n": 1,
+   "prompt": "a boy types on a laptop at a desk and a large magnifying glass hovers in front of the laptop screen."
+  },
+  {
+   "file": "p2f_magnifier_clue",
+   "seed": 5022,
+   "n": 1,
+   "prompt": "a big magnifying glass over a muddy footprint on a tiled floor, plain background, no person."
+  },
+  {
+   "file": "p2f_coins_stamps",
+   "seed": 5023,
+   "n": 1,
+   "prompt": "a girl sits at a table with a tray of old coins and an open stamp album, she smiles."
+  },
+  {
+   "file": "p2f_walking",
+   "seed": 5024,
+   "n": 1,
+   "prompt": "two teenagers walk briskly in a green park, swinging their arms, sunny day."
+  },
+  {
+   "file": "p2f_future_hat",
+   "seed": 5025,
+   "n": 1,
+   "prompt": "a teenage boy sits at a laptop, a thought bubble above his head shows a graduation cap."
+  },
+  {
+   "file": "p2f_unkind_post",
+   "seed": 5026,
+   "n": 1,
+   "prompt": "a girl looks sad while reading her phone screen, a grey speech bubble icon is on the phone."
+  },
+  {
+   "file": "p2f_amal_wires",
+   "seed": 5027,
+   "n": 1,
+   "prompt": "two Egyptian girls about 11 years old, both in blue polo shirts, work at a wooden table with a small green toy robot, screwdrivers and loose wires. One has a ponytail, the other has long straight hair."
+  },
+  {
+   "file": "p2f_amal_frustrated",
+   "seed": 5028,
+   "n": 1,
+   "prompt": "an Egyptian girl about 11 in a blue polo shirt sits at a workbench with her head in her hands, tangled broken wires in front of her and a small green robot beside her."
+  },
+  {
+   "file": "p2f_yara_help",
+   "seed": 5029,
+   "n": 1,
+   "prompt": "an Egyptian girl about 11 puts a hand gently on the shoulder of her friend and smiles encouragingly; both wear blue polo shirts and sit at a workbench with a small green robot."
+  },
+  {
+   "file": "p2f_children_laugh",
+   "seed": 5030,
+   "n": 1,
+   "prompt": "a group of four children whisper and giggle behind the back of a girl who is working on a small robot at a table, she does not see them."
+  },
+  {
+   "file": "p2f_robot_blink",
+   "seed": 5031,
+   "n": 1,
+   "prompt": "a small green toy robot sits on a table at night under a lamp, its two round eyes glowing open; two Egyptian girls beside it cheer with joy. The robot is the only thing that has a face."
+  },
+  {
+   "file": "p2f_online_check",
+   "seed": 5032,
+   "n": 1,
+   "prompt": "a girl reads a website on a laptop, a green check mark floats beside the laptop screen."
+  },
+  {
+   "file": "p2f_hana_salma",
+   "seed": 5033,
+   "n": 1,
+   "prompt": "two Egyptian teenage girls in school uniform talk seriously on a bench in a school yard, one gestures with her hand."
+  },
+  {
+   "file": "p2f_hacked",
+   "seed": 5034,
+   "n": 1,
+   "prompt": "an open laptop with a big red warning triangle on its screen, plain background."
+  },
+  {
+   "file": "p2f_old_software",
+   "seed": 5035,
+   "n": 1,
+   "prompt": "an old dusty computer monitor with a thick body stands next to a slim modern laptop on a desk."
+  },
+  {
+   "file": "p2f_aziz_rody",
+   "seed": 5036,
+   "n": 1,
+   "prompt": "a friendly male teacher about 45 with glasses and a teenage boy talk at a desk with a laptop between them, school office."
+  },
+  {
+   "file": "p2f_writing_tips",
+   "seed": 5037,
+   "n": 1,
+   "prompt": "a girl writes in a notebook at a tidy desk beside a closed laptop, she is thinking."
+  },
+  {
+   "file": "p2f_detectives",
+   "seed": 5038,
+   "n": 1,
+   "prompt": "two Egyptian teenagers dressed like detectives, one holds a magnifying glass and one holds a tablet, they look at a computer screen."
+  },
+  {
+   "file": "p2f_s_strong_pass",
+   "seed": 5039,
+   "n": 1,
+   "prompt": "a teenage boy types a long password at a laptop and looks pleased, no padlock, plain room."
+  },
+  {
+   "file": "p2f_s_share_pass",
+   "seed": 5040,
+   "n": 1,
+   "prompt": "two teenage friends look at one phone together; one points at the screen and the other reaches to take it."
+  },
+  {
+   "file": "p2f_s_settings",
+   "seed": 5041,
+   "n": 1,
+   "prompt": "a teenage girl moves a slider on a tablet screen and smiles, a small padlock icon on the screen."
+  },
+  {
+   "file": "p2f_s_post_address",
+   "seed": 5042,
+   "n": 1,
+   "prompt": "a teenage boy takes a photo of his front door with a smartphone to post it, a small upward arrow icon above the phone."
+  },
+  {
+   "file": "p2f_s_think",
+   "seed": 5043,
+   "n": 1,
+   "prompt": "a teenage girl pauses with her finger above the send button of a phone and thinks, a calm look."
+  },
+  {
+   "file": "p2f_s_name_pass",
+   "seed": 5044,
+   "n": 1,
+   "prompt": "a teenage boy types the letters of his own name on a laptop, with a name card lying on the desk beside him; no readable text."
+  },
+  {
+   "file": "p2f_s_update",
+   "seed": 5045,
+   "n": 1,
+   "prompt": "a hand taps a big green button on a phone screen while a progress bar fills, bright room."
+  },
+  {
+   "file": "p2f_s_old_soft",
+   "seed": 5046,
+   "n": 1,
+   "prompt": "a dusty old laptop with a crack and a tangle of cables on a shelf, nobody around."
+  },
+  {
+   "file": "p2f_s_sources",
+   "seed": 5047,
+   "n": 1,
+   "prompt": "a girl at a laptop checks two web pages side by side, a magnifying glass icon on the screen."
+  },
+  {
+   "file": "p2f_s_copy",
+   "seed": 5048,
+   "n": 1,
+   "prompt": "a boy copies from his classmate's notebook at the next desk while the classmate looks away; classroom."
+  },
+  {
+   "file": "p2f_s_forever",
+   "seed": 5049,
+   "n": 1,
+   "prompt": "a boy posts a photo on his phone and laughs, many small copies of the photo spread out from the phone like a fan."
+  },
+  {
+   "file": "p2f_s_change_pass",
+   "seed": 5050,
+   "n": 1,
+   "prompt": "a girl sits at a laptop and changes something on a screen with a key icon, a calendar on the wall."
+  }
+ ]
+}
