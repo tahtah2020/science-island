@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Detectives Trail · Prep 2 · Unit 2 · My Digital Footprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261218t212818">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Digital Detectives Trail!</noscript>
+<script src="firebase-config.js?v=20261218t212818"></script>
+<script src="chapters.js?v=20261218t212818"></script>
+<script src="common.js?v=20261218t212818"></script>
+<script src="english/p2_art.js?v=20261218t212818"></script>
+<script src="game_kit.js?v=20261218t212818"></script>
+<script>
+(() => {
+'use strict';
+/* Digital Detectives Trail · the game of English Prep 2, Unit 2 "My Digital Footprint" (ministry book "English Preparatory 2", term 1, pp 28-40).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2f_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the six safety words (secure, password, trace, settings, data, updates; p 29 ex 4, p 28).
+   Stage 2 (Missions): 1 Protecting your privacy (lesson 1, pp 28-29) · 2 the passive voice (lesson 2, pp 30-31) · 3 managing your online data (lesson 3, pp 32-33)
+                       4 the Little Inventor, Chapter Two (lesson 4, pp 34-35) · 5 Let's Talk (lesson 5, pp 36-37) · 6 Digital Detectives (lesson 6, pp 38-39).  ?m=N opens mission N.
+   Stage 3 (Speed Round): good habit or bad habit online? (lessons 1, 3, 4 and 5). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u2', logo: '🕵️', title: ['Digital Detectives Trail', 'درب المحققين الرقميين'], sub: ['Unit 2 · My Digital Footprint', 'الوحدة 2 · بصمتي الرقمية'],
+  bg: 'english/assets/bg_ep2u2.svg', bgc: '#efe3fb', label: ['Privacy, passwords, the passive voice, your online data, a story, a talk and tips', 'الخصوصية وكلمات السر والمبني للمجهول وبياناتك على الإنترنت وقصة وحوار ونصائح'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p2f_footprints' });
+  g.say(T('Welcome, Digital Detective! Everything you do online leaves a trace. Let’s find the clues and stay safe.', 'أهلًا يا محقق رقمي! كل حاجة بتعملها على الإنترنت بتسيب أثر. تعالى نلاقي الأدلة ونفضل في أمان.'), 'wave');
+  await g.next();
+  await tapIt('sec6', 'scLock', 'Tap: <b>secure</b>.', 'اضغط على: secure (آمن).', 'Free from danger or risk.', 'بعيد عن الخطر.', 'secure');
+  await tapIt('sec6', 'scPass', 'Tap: <b>password</b>.', 'اضغط على: password (كلمة السر).', 'You type it to open your account.', 'بتكتبها عشان تفتح حسابك.', 'password');
+  await tapIt('sec6', 'scSteps', 'Tap: <b>trace</b>.', 'اضغط على: trace (أثر).', 'A mark that is left behind.', 'علامة بتتساب وراك.', 'trace');
+  await tapIt('sec6', 'scGear', 'Tap: <b>settings</b>.', 'اضغط على: settings (إعدادات).', 'You open them to change how an app works.', 'بتفتحها عشان تغيّر شغل التطبيق.', 'settings');
+  await tapIt('sec6', 'scCloud', 'Tap: <b>data</b>.', 'اضغط على: data (بيانات).', 'Information such as photos and files.', 'معلومات زي الصور والملفات.', 'data');
+  await tapIt('sec6', 'scUpdate', 'Tap: <b>updates</b>.', 'اضغط على: updates (تحديثات).', 'New versions of an app.', 'نسخ جديدة من التطبيق.', 'updates');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Protecting your privacy, pp 28-29
+  set('photo', { img: 'p2f_footprints' });
+  g.say(T('Mission 1: protect your privacy in the digital age!', 'المهمة ١: احمِ خصوصيتك في العصر الرقمي!'), 'point'); await g.next();
+  await gaps([['p2f_footprints', ['Everything you do online', 'leaves a ___, like a footprint.'], ['trace', 'password', 'setting'], 'trace', 'A mark that is left behind.', 'علامة بتتساب وراك.'],
+    ['p2f_typing_lock', ['A strong ___ has letters,', 'numbers, and symbols.'], ['password', 'privacy', 'trace'], 'password', 'You type it to open an account.', 'بتكتبها عشان تفتح حسابك.'],
+    ['p2f_toggles', ['Check your ___ to control', 'who sees your information.'], ['settings', 'traces', 'updates'], 'settings', 'You can open them and change them.', 'تقدر تفتحها وتغيّرها.'],
+    ['p2f_stranger', ['Don’t share personal ___', 'like your address or phone number.'], ['data', 'traces', 'settings'], 'data', 'Information about you.', 'معلومات عنك.'],
+    ['p2f_think_post', ['___ before you share', 'photos or updates online.'], ['Think', 'Forget', 'Hurry'], 'Think', 'Use your mind first.', 'استخدم عقلك الأول.']]);
+}
+async function mission2() {   // the passive, pp 30-31
+  set('photo', { img: 'p2f_teacher_rules' });
+  g.say(T('Mission 2: the passive voice! Use am, is, are or a modal + be + past participle.', 'المهمة ٢: المبني للمجهول! استخدم am أو is أو are أو modal + be + التصريف الثالث.'), 'point'); await g.next();
+  await gaps([['p2f_videos_upload', ['Videos ___ uploaded', 'on social media.'], ['are', 'is', 'be'], 'are', 'Videos = they.', 'Videos = they.'],
+    ['p2f_autosave', ['Important data ___ saved', 'by the system every hour.'], ['is', 'are', 'be'], 'is', 'Here data is one thing: it.', 'هنا data شيء واحد: it.'],
+    ['p2f_privacy_shield', ['Your privacy should ___', 'protected on the internet.'], ['be', 'is', 'are'], 'be', 'Modal + ___ + past participle.', 'Modal + ___ + التصريف الثالث.'],
+    ['p2f_teacher_rules', ['The rules of behavior ___', 'explained in the classroom.'], ['are', 'is', 'be'], 'are', 'The rules = they.', 'The rules = they.'],
+    ['p2f_photo_permission', ['Personal photos should not', 'be ___ without permission.'], ['shared', 'share', 'sharing'], 'shared', 'After “be” we use the past participle.', 'بعد be بنستخدم التصريف الثالث.'],
+    ['p2f_profile_design', ['Online profiles should be', '___ carefully.'], ['designed', 'design', 'designing'], 'designed', 'The past participle of “design”.', 'التصريف الثالث من design.']]);
+}
+async function mission3() {   // managing your online data, pp 32-33
+  set('photo', { img: 'p2f_social_likes' });
+  g.say(T('Mission 3: every post, comment and like leaves clues about you.', 'المهمة ٣: كل بوست وتعليق ولايك بيسيب أدلة عنك.'), 'point'); await g.next();
+  await gaps([['p2f_social_likes', ['When you post or like things,', 'you leave behind ___.'], ['clues', 'passwords', 'updates'], 'clues', 'Small pieces of information.', 'قطع صغيرة من المعلومات.'],
+    ['p2f_search_data', ['___ footprints happen', 'without your knowing.'], ['Passive', 'Active', 'Strong'], 'Passive', 'You did not choose to share.', 'إنت ما اخترتش تشارك.'],
+    ['p2f_future_hat', ['Future schools might look', 'at your ___.'], ['posts', 'shoes', 'rules'], 'posts', 'What you share online.', 'اللي بتنشره على الإنترنت.'],
+    ['p2f_coins_stamps', ['Rodayna likes to ___', 'coins and stamps.'], ['collect', 'clue', 'forever'], 'collect', 'A verb: gather things over time.', 'فعل: تجمّع حاجات مع الوقت.'],
+    ['p2f_profile_design', ['Everything you do online helps', 'build your online ___.'], ['identity', 'trace', 'data'], 'identity', 'The way you show yourself on the internet.', 'الطريقة اللي بتظهر بيها على الإنترنت.'],
+    ['p2f_unkind_post', ['Social media is fun,', 'but it’s also ___.'], ['forever', 'secure', 'private'], 'forever', 'For all time.', 'لكل الوقت.']]);
+}
+async function mission4() {   // the Little Inventor, Chapter Two, pp 34-35
+  set('photo', { img: 'p2f_amal_wires' });
+  g.say(T('Mission 4: Amal has many problems, but she never stops trying!', 'المهمة ٤: أمل عندها مشاكل كتير، بس عمرها ما بتبطل تحاول!'), 'point'); await g.next();
+  await gaps([['p2f_amal_wires', ['The wires kept ___,', 'and the robot wouldn’t talk.'], ['breaking', 'blinking', 'persevering'], 'breaking', 'The wires were not working.', 'الأسلاك ما كانتش شغالة.'],
+    ['p2f_amal_frustrated', ['Amal felt like ___ up,', 'but she kept trying.'], ['giving', 'making', 'picking'], 'giving', 'She wanted to stop.', 'كانت عايزة تبطل.'],
+    ['p2f_yara_help', ['Yara showed ___ when', 'Amal felt frustrated.'], ['empathy', 'anger', 'permission'], 'empathy', 'Understanding how someone feels.', 'إنك تفهم إحساس حد.'],
+    ['p2f_online_check', ['Amal checked her sources', 'to find ___ places.'], ['trustworthy', 'dangerous', 'empty'], 'trustworthy', 'Honest and safe to trust.', 'أمينة وتقدر تثق فيها.'],
+    ['p2f_robot_blink', ['The robot ___ its eyes', 'and said, “Hello!”'], ['blinked', 'copied', 'persevered'], 'blinked', 'It closed and opened its eyes quickly.', 'قفل عينيه وفتحهم بسرعة.']]);
+}
+async function mission5() {   // Let's Talk, pp 36-37
+  set('photo', { img: 'p2f_hana_salma' });
+  g.say(T('Mission 5: Hana and Salma talk about their digital habits.', 'المهمة ٥: هنا وسلمى بيتكلموا عن عاداتهم الرقمية.'), 'point'); await g.next();
+  await gaps([['p2f_hana_salma', ['Everything we do online', 'leaves a ___.'], ['mark', 'risk', 'hack'], 'mark', 'It is like a footprint.', 'زي البصمة.'],
+    ['p2f_hacked', ['My cousin’s ___ was hacked', 'last year.'], ['account', 'mark', 'privacy'], 'account', 'A personal page on a website or app.', 'صفحة شخصية على موقع أو تطبيق.'],
+    ['p2f_old_software', ['Old software can be used', 'to ___ your data.'], ['steal', 'update', 'share'], 'steal', 'To take something that is not yours.', 'تاخد حاجة مش بتاعتك.'],
+    ['p2f_aziz_rody', ['___ to use strong,', 'special passwords.'], ['It is important', 'Hack', 'Trace'], 'It is important', 'An expression for strong advice.', 'تعبير لنصيحة قوية.'],
+    ['p2f_hana_salma', ['Think before you post.', 'Once it’s online, it stays ___.'], ['forever', 'secure', 'simple'], 'forever', 'For all time.', 'لكل الوقت.']]);
+}
+async function mission6() {   // Digital Detectives, pp 38-39
+  set('photo', { img: 'p2f_detectives' });
+  g.say(T('Mission 6: be a Digital Detective and write your safety tips!', 'المهمة ٦: كن محققًا رقميًا واكتب نصايحك للأمان!'), 'point'); await g.next();
+  await gaps([['p2f_writing_tips', ['Plan before you write and', 'check your grammar and ___.'], ['spelling', 'pictures', 'colors'], 'spelling', 'How we spell words.', 'إزاي بنكتب الكلمات.'],
+    ['p2f_detectives', ['Passwords should ___ changed', 'often.'], ['be', 'is', 'are'], 'be', 'Modal + ___ + past participle.', 'Modal + ___ + التصريف الثالث.'],
+    ['p2f_trusted_adult', ['Ask a trusted ___ if you', 'feel unsafe online.'], ['adult', 'data', 'update'], 'adult', 'A grown-up person.', 'شخص كبير.'],
+    ['p2f_typing_lock', ['Always keep your accounts ___', 'by using strong passwords.'], ['secure', 'scary', 'forever'], 'secure', 'Free from danger.', 'بعيد عن الخطر.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: 'Good habit', value: 'g', c: 0 }, { label: 'Bad habit', value: 'b', c: 1 }];
+  const W = [['I use a strong password with letters, numbers and symbols.', 'g', 's_strong_pass'], ['I share my password with my friends.', 'b', 's_share_pass'],
+    ['I check my privacy settings regularly.', 'g', 's_settings'], ['I post my address and phone number.', 'b', 's_post_address'],
+    ['I think before I post.', 'g', 'think_post'], ['I use my name as my password.', 'b', 's_name_pass'],
+    ['I keep my apps updated.', 'g', 's_update'], ['I use old software and never update it.', 'b', 's_old_soft'],
+    ['I check that my sources are trustworthy.', 'g', 's_sources'], ['I copy others’ work without permission.', 'b', 's_copy'],
+    ['I post anything because it disappears quickly.', 'b', 's_forever'], ['I change my passwords every now and then.', 'g', 's_change_pass']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p2f_' + p), box: '0 0 100 100', why: ans === 'g' ? 'A good habit: it keeps you and your information safe.' : 'A bad habit: it puts your information or your work at risk.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('A good habit or a bad habit online?', 'عادة كويسة ولا وحشة على الإنترنت؟'),
+    intro: T('Speed Round! Is it a good habit or a bad habit online? Be quick!', 'جولة السرعة! عادة كويسة ولا وحشة على الإنترنت؟ بسرعة!'),
+    think: T('A good habit or a bad habit?', 'عادة كويسة ولا وحشة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Be a Digital Detective: protect your privacy, learn the passive voice, manage your online data, help Amal never stop trying, talk about safe habits and write tips. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! كن محققًا رقميًا: احمِ خصوصيتك، وتعلّم المبني للمجهول، وأدِر بياناتك على الإنترنت، وساعد أمل ألا تتوقف عن المحاولة، وتكلّم عن العادات الآمنة واكتب نصايح. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You can protect your privacy, use strong passwords and settings, use the present simple passive and the modal passive, explain active and passive footprints, read Amal’s story and Hana and Salma’s talk, and write tips to stay safe online. Next, try the questions of this unit.', 'بقيت تعرف تحمي خصوصيتك، وتستخدم كلمات سر قوية وإعدادات، وتستخدم المبني للمجهول في المضارع البسيط ومع الـ modals، وتشرح البصمة النشطة والسلبية، وتقرا قصة أمل وحوار هنا وسلمى، وتكتب نصايح للأمان على الإنترنت. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

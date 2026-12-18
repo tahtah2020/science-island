@@ -180,3 +180,8 @@ build('eg6u6', badge3(120, 880, 1.4, 'g6_drop') + badge3(1010, 250, 1.4, 'g6_ws_
 const GEN2 = { blobs: ['#dbeafb', '#efe3fb', '#e2f4dc', '#fbf3d6'], land: [[0, '#dbeafb'], [.5, '#e3efd8'], [1, '#efe3fb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#d3e6fb', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
 build('ep2u1', badge3(120, 880, 1.4, 'p2e_smartphone') + badge3(1010, 250, 1.4, 'p2e_emojis') + badge3(190, 330, 1.4, 'p2e_headphones') + badge3(640, 1150, 1.3, 'p2e_controller') + badge3(1060, 640, 1.4, 'p2e_laptop') + badge3(150, 600, 1.2, 'p2e_tablet'),
   `${badge3(300, 760, 1.9, 'p2e_kids_tech')}${badge3(760, 770, 1.7, 'p2e_amal_build')}${badge3(1180, 770, 1.8, 'p2e_blogger')}`, GEN2);
+
+/* ---------- Prep 2 · Unit 2 My Digital Footprint (generated pictures, 18 Dec 2026) ---------- */
+const GEN2B = { blobs: ['#efe3fb', '#dbeafb', '#e2f4dc', '#fbf3d6'], land: [[0, '#efe3fb'], [.5, '#e3efd8'], [1, '#dbeafb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#dcd3fb', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
+build('ep2u2', badge3(120, 880, 1.4, 'p2f_t_lock') + badge3(1010, 250, 1.4, 'p2f_t_pass') + badge3(190, 330, 1.4, 'p2f_t_gear') + badge3(640, 1150, 1.3, 'p2f_t_cloud') + badge3(1060, 640, 1.4, 'p2f_t_update') + badge3(150, 600, 1.2, 'p2f_t_steps'),
+  `${badge3(300, 760, 1.9, 'p2f_footprints')}${badge3(760, 770, 1.7, 'p2f_amal_wires')}${badge3(1180, 770, 1.8, 'p2f_detectives')}`, GEN2B);

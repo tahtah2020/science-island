@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-18', title: 'English Prep 2 · Unit 2 My Digital Footprint',
+    items: [
+      { text: 'New unit: My Digital Footprint (6 lessons + Assessment Corner), 235 questions, game Digital Detectives Trail with generated pictures', links: [{ label: 'English Prep 2 · My Digital Footprint', href: 'map.html', ch: 'ep2u2' }] }
+    ] },
   { date: '2026-12-18', title: 'تقليل قراءات قاعدة البيانات (Firestore)',
     items: [
       { text: 'قائمة النشطين تُحفظ في الجهاز ١٥ دقيقة وتُشارَك بين الصفحات بدل قراءة ٤٠٠ ملف في كل صفحة، والصفحة الرئيسية تقرأ ٥ ملفات فقط لعرض الأول' },
