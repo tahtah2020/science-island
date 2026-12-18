@@ -96,6 +96,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <h2>👨‍🎓 الطلاب</h2>
       <p>كل طالب له رمز استعادة: مستواه ونقاطه وآخر نشاط وشهاداته والأسئلة اللي محتاجة مراجعة. «التفاصيل» تفتح صفحة الطالب كاملة (الأنشطة، الامتحانات، الأخطاء بنصها، الشهادات).</p>
       <div class="bar"><button class="btn primary" type="button" id="kidsLoad">عرض الطلاب</button>
+        <button class="btn" type="button" id="kidsFull" title="يقرأ كل الملفات من جديد">قراءة كاملة</button>
         <select id="kidsGrade" aria-label="الصف"><option value="">كل الصفوف</option></select>
         <input id="kidsFind" type="search" placeholder="ابحث بالاسم" aria-label="ابحث بالاسم" style="font:inherit;font-weight:800;border:3px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px">
         <select id="kidsSort" aria-label="الترتيب"><option value="at">آخر نشاط</option><option value="xp">النقاط</option><option value="certs">الشهادات</option><option value="name">الاسم</option></select></div>
@@ -198,29 +199,46 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     $('#kidsTable tbody').innerHTML = L.map(k => `<tr><td><b>${esc(k.name)}</b> ${k.g === 'f' ? '👧' : k.g === 'm' ? '👦' : ''}</td><td>${esc(GR_AR[k.grade] || k.grade)}</td><td>${k.track === 'ar' ? 'عربي' : 'لغات'}</td><td>${k.lv}</td><td>${k.xp}</td><td>${kidDay(k.at)}</td><td>${k.certs.filter(c => c.lv === 'gold').length ? '🥇' + k.certs.filter(c => c.lv === 'gold').length + ' ' : ''}${k.certs.filter(c => c.lv !== 'gold').length ? '🥈' + k.certs.filter(c => c.lv !== 'gold').length : ''}${k.certs.length ? '' : '—'}</td><td>${k.open || '—'}</td><td><a href="parent.html#id=${k.id}" target="_blank" rel="noopener">التفاصيل ↗</a></td></tr>`).join('');
     $('#kidsTable').hidden = !L.length;
   }
-  $('#kidsLoad').onclick = async () => {
+  let readNote = '';
+  const loadKids = async full => {
     const b = $('#kidsLoad'), msg = t => { $('#kidsMsg').textContent = t; };
     b.disabled = true; msg('جاري القراءة…');
     try {
-      const ss = await fs.getDocs(fs.collection(db, 'progress'));
-      kids = ss.docs.map(d => {
-        const v = d.data(), P = SI.sync.unpack(v).prof, log = P.log || [];
-        /* log times come from the child's device clock: a device set to a wrong date (e.g. next year) put a child on top of «آخر نشاط»
-           (11 Dec 2026). Keep only times not later than now (+10 min); the server time of the file is always trusted. */
-        const lim = Date.now() + 6e5, sv = v.at && v.at.toMillis ? v.at.toMillis() : 0;
+      /* Reads (13 Dec 2026): the free Firestore quota is 50,000 reads a day and one full list is ~870 reads (148,000 reads on 17 Dec stopped
+         the children's saves at 6 PM). The first load reads every file and keeps the rows in this browser; later loads read only the files
+         whose server time `at` is newer than the newest one kept (a few reads). A full read is repeated after 7 days or with «قراءة كاملة». */
+      const KC = 'si.admin.kids.v1';
+      let cache = null; try { cache = JSON.parse(localStorage.getItem(KC)); } catch (e) {}
+      const inc = !full && cache && cache.m && cache.max && Date.now() - cache.t < 7 * 864e5;
+      const col = fs.collection(db, 'progress');
+      const ss = await fs.getDocs(inc ? fs.query(col, fs.where('at', '>', fs.Timestamp.fromMillis(cache.max))) : col);
+      const M = inc ? cache.m : {};
+      let max = inc ? cache.max : 0;
+      ss.docs.forEach(d => {
+        const v = d.data(), sv = v.at && v.at.toMillis ? v.at.toMillis() : 0;
+        const k = (function () { const P = SI.sync.unpack(v).prof, log = P.log || [];
+        const lim = Date.now() + 6e5;
         const at = Math.max(sv, ...log.map(e => +e.t).filter(t => Number.isFinite(t) && t <= lim)) || 0;
         const open = Object.keys(P.miss || {}).filter(k => !(P.miss[k].done > P.miss[k].at)).length;
-        return { id: d.id, name: String((P.nm && P.nm.n) || v.name || '').trim(), grade: v.grade || '', track: v.track || '', g: v.g || '', xp: Math.round(P.xp || 0), lv: SI.levelInfo(P.xp || 0).n, at, open, certs: SI.certsOf(P) };
-      }).filter(k => k.name && k.name.toLowerCase() !== 'admin');
+        return { id: d.id, name: String((P.nm && P.nm.n) || v.name || '').trim(), grade: v.grade || '', track: v.track || '', g: v.g || '', xp: Math.round(P.xp || 0), lv: SI.levelInfo(P.xp || 0).n, at, open, certs: SI.certsOf(P), sv }; })();
+        M[d.id] = k; if (sv > max) max = sv;
+      });
+      try { localStorage.setItem(KC, JSON.stringify({ m: M, max, t: inc ? cache.t : Date.now() })); } catch (e) {}
+      kids = Object.values(M).filter(k => k.name && k.name.toLowerCase() !== 'admin');
+      readNote = inc ? `قُرئ ${ss.size} ملف جديد فقط` : `قراءة كاملة: ${ss.size} ملف`;
       const gs = [...new Set(kids.map(k => k.grade))].sort();
+      const keepG = $('#kidsGrade').value;
       $('#kidsGrade').innerHTML = '<option value="">كل الصفوف</option>' + gs.map(g => `<option value="${esc(g)}">${esc(GR_AR[g] || g)}</option>`).join('');
-      msg(''); drawKids();
+      $('#kidsGrade').value = gs.includes(keepG) ? keepG : '';
+      msg(readNote); drawKids();
     } catch (e) {
       console.warn(e);
       msg(e && e.code === 'permission-denied' ? 'قواعد قاعدة البيانات لا تسمح بقراءة تقدّم الطلاب.' : 'تعذّر التحميل. أعد المحاولة.');
     }
     b.disabled = false;
   };
+  $('#kidsLoad').onclick = () => loadKids(false);
+  $('#kidsFull').onclick = () => { if (confirm('القراءة الكاملة تقرأ كل ملفات الطلاب (نحو ٨٧٠ قراءة من الحصة اليومية المجانية ٥٠ ألفاً). تكمل؟')) loadKids(true); };
   ['kidsGrade', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
 
   /* ---------- «نجوم متفوّق»: put every child's saved points on the board (needs `allow list: if isOwner()` on progress) ---------- */
