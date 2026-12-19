@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261219t141347">
+<link rel="stylesheet" href="game_kit.css?v=20261219t160328">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Gate of Madinah.</noscript>
-<script src="firebase-config.js?v=20261219t141347"></script>
-<script src="chapters.js?v=20261219t141347"></script>
-<script src="common.js?v=20261219t141347"></script>
-<script src="game_kit.js?v=20261219t141347"></script>
+<script src="firebase-config.js?v=20261219t160328"></script>
+<script src="chapters.js?v=20261219t160328"></script>
+<script src="common.js?v=20261219t160328"></script>
+<script src="game_kit.js?v=20261219t160328"></script>
 <script>
 (() => {
 'use strict';
@@ -67,7 +67,7 @@ async function stage2() {
   /* Mission 1 · Al-Ghani */
   await ask('ip2_stars', 'Mission 1: Al-Ghani means…', 'المهمة ١: معنى اسم الله (الغني):', ['الكامل الكمال المطلق الذي لا يحتاج إلى شيء', 'الذي يملك مالًا كثيرًا فقط', 'الذي يحتاج إلى عباده'], 'He needs nothing.', 'لا يحتاج إلى أحد.', 'صح! كل الخلق محتاجون إليه.', 'point');
   await ask('ip2_musalla', 'The Prophet\'s supplication for rain…', 'أكمل دعاء الاستسقاء: «أنت ___ ونحن الفقراء»', ['الغني', 'القوي', 'الكريم'], 'The name of this lesson.', 'اسم الله في هذا الدرس.', 'رواه أبو داود.');
-  await ask('ip2_coin_pouch', 'Whoever believes in Al-Ghani gives…', 'من آمن باسم الله (الغني) يكون:', ['متواضعًا كريمًا متوكلًا على الله', 'حريصًا يخاف الفقر', 'مستغنيًا عن ربه'], 'Humility and trust.', 'من آثار الإيمان به.', 'برافو!');
+  await ask('ip2_stars', 'Whoever believes in Al-Ghani gives…', 'من آمن باسم الله (الغني) يكون:', ['متواضعًا كريمًا متوكلًا على الله', 'حريصًا يخاف الفقر', 'مستغنيًا عن ربه'], 'Humility and trust.', 'من آثار الإيمان به.', 'برافو!');
 
   /* Mission 2 · Al-Munafiqun */
   await ask('ip2_mushaf', 'Mission 2: Surat Al-Munafiqun is…', 'المهمة ٢: سورة المنافقون:', ['مدنية، وعدد آياتها ١١', 'مكية، وعدد آياتها ١١', 'مدنية، وعدد آياتها ٥٢'], 'After the Hijra.', 'رقمها ٦٣.', 'صح!', 'point');
@@ -86,7 +86,7 @@ async function stage2() {
 
   /* Mission 5 · the Prophet's works in Madinah */
   await ask('ip2_madinah_oasis', 'Mission 5: the Hijra was in the year…', 'المهمة ٥: كانت الهجرة إلى المدينة عام:', ['٦٢٢ م', '٥٧٠ م', '٦٣٢ م'], '13 years after the call.', 'بعد ثلاثة عشر عامًا من الدعوة.', 'صح!', 'point');
-  await ask('ip2_mosque_nabawi', 'The first building block of the Muslim society:', 'أول لبنة في بناء المجتمع المسلم:', ['بناء المسجد', 'بناء السوق', 'بناء الحصون'], 'A place of worship and learning.', 'للعبادة والتعليم والشورى.', 'برافو!');
+  await ask('ip2_madinah_oasis', 'The first building block of the Muslim society:', 'أول لبنة في بناء المجتمع المسلم:', ['بناء المسجد', 'بناء السوق', 'بناء الحصون'], 'A place of worship and learning.', 'للعبادة والتعليم والشورى.', 'برافو!');
   await ask('ip2_scroll_charter', 'The Charter of Madinah is…', 'تُعد وثيقة المدينة:', ['أول دستور شامل', 'قصيدة', 'كتابًا في الطب'], 'Rights and duties.', 'نظمت الحقوق والواجبات.', 'صح!');
 
   /* Mission 6 · Lady Fatimah (places and things only) */
