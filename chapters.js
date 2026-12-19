@@ -1149,6 +1149,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip2u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip2u1.svg', quizBg: 'islamic/assets/bg_ip2u1.svg',
     questionsAr: 'islamic/questions_ip2u1_ar.js', art: 'islamic/ip2u1_art.js' },
+  { id: 'ip2u2', subject: 'islamic', grade: 'p2', n: 2, title: 'Chastity and Tolerance', titleAr: 'العفة والتسامح', icon: '🕊️', tint: '#e8eef6', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Belief in destiny and decree', 'Surat Al-Jumuah (1-8)', 'Noon sakinah and tanween: idhhar and idgham', 'Prayers with causes', 'Citizenship in the Prophet\'s Madinah', 'Lady Aisha, Mother of the Believers', 'The Muslim with a chaste tongue'],
+    lessonsAr: ['الإيمان بالقضاء والقدر', 'سورة الجمعة (١–٨)', 'النون الساكنة والتنوين: الإظهار والإدغام', 'الصلوات ذوات الأسباب', 'المواطنة في مدينة الرسول ﷺ', 'أم المؤمنين عائشة بنت أبي بكر', 'المسلم عفيف اللسان'],
+    game: { href: 'islamic-tolerance.html', name: 'Gate of Tolerance', nameAr: 'درب العفة', icon: '🕊️', hint: 'Belief in qadar, Surat Al-Jumuah, idhhar and idgham, prayers with causes, Madinah, Lady Aisha and the chaste tongue!', hintAr: 'الإيمان بالقدر، وسورة الجمعة، والإظهار والإدغام، والصلوات ذوات الأسباب، والمدينة، والسيدة عائشة، وعفة اللسان!' },
+    map: { img: 'islamic/assets/map_ip2u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ip2u2.svg', quizBg: 'islamic/assets/bg_ip2u2.svg',
+    questionsAr: 'islamic/questions_ip2u2_ar.js', art: 'islamic/ip2u2_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.
