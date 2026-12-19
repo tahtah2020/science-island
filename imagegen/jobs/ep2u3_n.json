@@ -1,0 +1,28 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. People are Egyptian teenagers or children with dark hair, and nobody wears a headscarf.",
+ "images": [
+  {
+   "file": "p2g_quiz_paper",
+   "seed": 6201,
+   "n": 1,
+   "prompt": "a school desk seen from the front with a test paper on it that has only red circles marked on it and a pencil beside it, no person, no writing."
+  },
+  {
+   "file": "p2g_quiz_tick",
+   "seed": 6202,
+   "n": 1,
+   "prompt": "a school desk seen from the front with a test paper on it that has one big green tick mark and a pencil beside it, no person, no writing."
+  },
+  {
+   "file": "p2g_exam_desk",
+   "seed": 6203,
+   "n": 1,
+   "prompt": "a quiet exam room with rows of empty desks, each desk has a paper and a pencil, a round clock without numbers on the wall, no people."
+  }
+ ]
+}
