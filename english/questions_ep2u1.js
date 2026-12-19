@@ -115,7 +115,7 @@ window.IDEAS = [
   { id: 'B5', lesson: 2, boss: true, concept: 'Present continuous: now or arrangement (Boss; p 17 ex 9, p 25 ex 3)',
     explain: 'He is playing online games next week. Rahma is eating apples at the moment. Ali isn’t visiting his cousins at this moment. Listen! The children are singing in their room. Heba is using social media now. Right now, Ahmed is watching short videos. Look! They are sharing memes. I am doing my homework online at the moment. I am visiting my grandma next Monday.',
     variants: [
-      { type: 'mc', mode: 'boss', level: 'hard', q: 'Which sentence is correct?', options: ['He is playing online games next week.', 'He plays online games next week.', 'He playing online games next week.', 'He are playing online games next week.'], answer: 0, hint: 'An arrangement: is + verb + ing + next week.' },
+      { type: 'mc', mode: 'boss', level: 'hard', q: 'Which sentence uses the present continuous for a future arrangement?', options: ['He is playing online games next week.', 'He plays online games next week.', 'He playing online games next week.', 'He are playing online games next week.'], answer: 0, hint: 'An arrangement: is + verb + ing + next week.' },
       { type: 'mc', mode: 'boss', level: 'hard', q: 'Rahma ___ apples at the moment.', options: ['is eating', 'eats', 'eat', 'are eating'], answer: 0, hint: 'Look at “at the moment”.' },
       { type: 'mc', mode: 'boss', level: 'hard', q: 'Ali ___ his cousins at this moment.', options: ['isn’t visiting', 'doesn’t visit', 'don’t visit', 'aren’t visiting'], answer: 0, hint: 'Ali = he; “at this moment” = now.' },
       { type: 'mc', mode: 'boss', level: 'hard', q: 'Listen! The children ___ in their room.', options: ['are singing', 'sing', 'is singing', 'sings'], answer: 0, hint: 'Listen! = it is happening now.' },
@@ -313,7 +313,7 @@ window.IDEAS = [
   { id: 'S1', lesson: 1, bonus: true, concept: 'Start Smart: The Nile River (p 11 ex 2)',
     explain: 'The Nile River is one of the longest rivers in the world. People have lived near the Nile for thousands of years because it provides water for drinking, farming, and fishing. Ancient Egyptians used the Nile for transportation and trade.',
     variants: [
-      { type: 'mc', mode: 'normal', level: 'easy', q: 'The underlined pronoun “it” in “because it provides water” refers to …', options: ['the Nile', 'Africa', 'Egypt', 'transportation'], answer: 0, hint: 'What provides water for drinking, farming and fishing?' },
+      { type: 'mc', mode: 'normal', level: 'easy', q: 'The pronoun “it” in “because it provides water” refers to …', options: ['the Nile', 'Africa', 'Egypt', 'transportation'], answer: 0, hint: 'What provides water for drinking, farming and fishing?' },
       { type: 'mc', mode: 'normal', level: 'easy', q: 'The word “provides” means …', options: ['gives', 'removes', 'sells', 'buys'], answer: 0, hint: 'The Nile ___ water to people.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'Which of the following is TRUE according to the passage?', options: ['People have lived near the Nile for thousands of years.', 'The Nile is the shortest river in the world.', 'Only Egyptians use the Nile.', 'The Nile is useful for Uganda only.'], answer: 0, hint: 'Read the second sentence.' },
       { type: 'mc', mode: 'normal', level: 'medium', q: 'How did the ancient Egyptians use the Nile?', options: ['For transportation and trade', 'For flying planes', 'For making paper only', 'For building cars'], answer: 0, hint: 'Read the sentence about the ancient Egyptians.' }

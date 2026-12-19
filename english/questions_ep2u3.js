@@ -184,7 +184,7 @@ IDEAS.push(
     explain: 'She was running when she fell. While she was running, she fell down. While they were playing online games, the lights went out. I was reading a story at 10:00 yesterday.',
     variants: [
       boss(multi('Which sentences are correct? Choose all the correct answers.', ['While she was running, she fell down.', 'She was running when she fell.', 'She was fell when she ran.', 'While she ran, she was falling down.'], [0, 1], 'The longer action uses was / were + verb-ing; the interruption is a past simple verb.')),
-      boss(table('Which tense is the verb in bold?', ['past simple', 'past continuous'], ['She fell during the race.', 'I was reading a story at 10:00.', 'They played football yesterday.', 'They were playing online games.'], [0, 1, 0, 1], 'Was / were + verb-ing is the past continuous.')),
+      boss(table('Which tense is used in the sentence?', ['past simple', 'past continuous'], ['She fell during the race.', 'I was reading a story at 10:00.', 'They played football yesterday.', 'They were playing online games.'], [0, 1, 0, 1], 'Was / were + verb-ing is the past continuous.')),
       boss(build('hard', ['While they', 'were playing', 'online games,', 'the lights', 'went out.'], ['played'], 'The longer action comes after “While”.')),
       boss(fill('hard', 'While they ___ online games, the lights went out.', 'were playing', ['played', 'was playing'], 'The game was in progress; the lights interrupted it.', pic('lights_out'))),
       boss(mc('hard', 'Which sentence is correct?', 'I was reading a story when my friend called me.', ['I read a story when my friend was calling me.', 'I was read a story when my friend called me.', 'I reading a story when my friend called me.'], 'The action in progress uses was + verb-ing; the interruption is simple.'))
@@ -345,7 +345,7 @@ IDEAS.push(
     explain: 'Hany gave a speech, felt discouraged because he made a mistake, told himself to stay calm, and said he would do more research. “That was very brave of you. It takes a lot of courage to say that.”',
     variants: [
       boss(multi('What did Hany do to keep going? Choose all the correct answers.', ['He told himself to stay calm.', 'He said he would do more research.', 'He stopped the speech.', 'He asked Samy to answer.'], [0, 1], 'Read Hany’s answers to Samy’s questions.')),
-      boss(table('Which word or phrase is it?', ['gives a reason', 'shows a result'], ['because', 'so', 'since the reason is that', 'as a result'], [0, 1, 0, 1], 'A reason answers “why?”; a result tells what happened next.')),
+      boss(table('Which word or phrase is it?', ['gives a reason', 'shows a result'], ['because', 'so', 'since', 'as a result'], [0, 1, 0, 1], 'A reason answers “why?”; a result tells what happened next.')),
       boss(build('hard', ['I felt', 'discouraged', 'because', 'I made a mistake.'], ['although'], 'The reason comes after “because”.')),
       boss(fill('hard', '“It takes a lot of ___ to say that.”', 'courage', ['obstacle', 'research'], 'Samy said Hany was very brave.')),
       boss(mc('hard', 'Which sentence uses “although” correctly?', 'Although I was nervous, I kept going.', ['Although I was nervous, so I kept going.', 'I was nervous although because I kept going.', 'Although I kept going because nervous.'], 'The contrast is in the first part.'))

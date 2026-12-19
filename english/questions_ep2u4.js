@@ -102,7 +102,7 @@ IDEAS.push(
     explain: 'An artwork shows the artist’s special touch. Creativity is a valuable life skill that helps us solve problems and think in original ways. Art is a world language because everyone can understand it without words.',
     variants: [
       boss(multi('Which of these does the text say about creativity? Choose all the correct answers.', ['It helps us solve problems.', 'It helps us express ourselves.', 'It can be a source of joy.', 'It is important only for painters.'], [0, 1, 2], 'The text says creativity is “not only important for art”.')),
-      boss(table('Is the word a thing, a place or an idea?', ['thing or place', 'idea'], ['gallery', 'imagination', 'sculpture', 'creativity'], [0, 1, 0, 1], 'You can visit a place and touch a thing, but you only think of an idea.')),
+      boss(table('Is the word a thing or place, or an idea?', ['thing or place', 'idea'], ['gallery', 'imagination', 'sculpture', 'creativity'], [0, 1, 0, 1], 'You can visit a place and touch a thing, but you only think of an idea.')),
       boss(build('hard', ['Creativity', 'helps us', 'think in new', 'and original ways.'], ['copies'], 'It starts with the skill.')),
       boss(fill('hard', 'Every artwork has a special ___ from the artist, like a hidden story or a strong feeling.', 'message', ['material', 'gallery'], 'The artist wants to tell us something.')),
       boss(mc('hard', 'Which sentence uses “valuable” correctly?', 'Creativity is a valuable life skill.', ['The gallery was valuable of paintings.', 'She valuable her paintings.', 'He painted very valuable.'], 'It is an adjective: it describes a noun.'))
@@ -145,8 +145,8 @@ IDEAS.push(
       fill('easy', 'I failed my first test, ___ I didn’t give up.', 'but', ['so', 'because'], 'The two ideas are opposite.', T),
       fill('medium', '___ he was afraid of speaking, he still gave the presentation.', 'Although', ['Because', 'So'], 'It starts the sentence and shows contrast.'),
       fill('medium', 'She got high marks ___ the exam was difficult.', 'although', ['because', 'so'], 'Difficult exams usually give low marks, so this is a surprise.'),
-      mc('medium', 'Rahma was smiling ___ she wasn’t feeling well.', 'although', ['so', 'because', 'and'], 'Smiling and not feeling well do not go together.'),
-      mc('medium', 'Malik wanted to go out ___ it was raining.', 'although', ['so', 'because', 'and'], 'Rain usually stops you from going out.', pic('rainy')),
+      mc('medium', 'Rahma was smiling ___ she wasn’t feeling well.', 'although', ['so', 'because'], 'Smiling and not feeling well do not go together.'),
+      mc('medium', 'Malik wanted to go out ___ it was raining.', 'although', ['so', 'because'], 'Rain usually stops you from going out.', pic('rainy')),
       mc('medium', 'Which two connectors show contrast?', 'but and although', ['because and so', 'so and because', 'because and but'], 'Both say “this is a surprise”.')
     ] },
   { id: 'U5', lesson: 2, concept: 'Joining sentences with because, so, but, although (p 62 ex 7)',
@@ -213,9 +213,9 @@ IDEAS.push(
     explain: 'Mahmoud Mokhtar (1891–1934) mixed old Egyptian art with new European styles. His famous works are Nahdat Misr Statue (a woman and a Sphinx, put in a public square in Cairo in 1928) and al-Khamaseen. He promoted Egyptian identity and gained international recognition in Paris.',
     variants: [
       boss(multi('Which sentences about Mokhtar are true? Choose all the correct answers.', ['He was born in 1891.', 'He studied in Egypt and Paris.', 'He mixed Egyptian art with European styles.', 'He died in 1991.'], [0, 1, 2], 'The dates are in the text; check each one.')),
-      boss(table('Which work is it?', ['Nahdat Misr Statue', 'al-Khamaseen'], ['It shows a woman and a Sphinx.', 'It shows a peasant woman battling sandstorms.', 'It was put in a public square in Cairo in 1928.', 'It was shown in Paris.'], [0, 1, 0, 1], 'Read the paragraph about his famous works.')),
+      boss(table('Which work is it?', ['Nahdat Misr Statue', 'al-Khamaseen'], ['It shows a woman and a Sphinx.', 'It shows a peasant woman battling sandstorms.', 'It was put in a public square in Cairo in 1928.', 'It shows a woman shielding herself from a sandstorm.'], [0, 1, 0, 1], 'Read the paragraph about his famous works.')),
       boss(build('hard', ['Mokhtar used his art', 'to promote', 'Egyptian identity.'], ['to forget'], 'It begins with the artist’s name.')),
-      boss(fill('hard', 'He gained international ___ , exhibiting his work in Paris.', 'recognition', ['participate', 'sculptor'], 'People around the world noticed his work.')),
+      boss(fill('hard', 'He gained international ___, exhibiting his work in Paris.', 'recognition', ['participate', 'sculptor'], 'People around the world noticed his work.')),
       boss(mc('hard', 'Which word means “to help something grow and become known”?', 'promote', ['participate', 'sculpt', 'exhibit'], 'The school organized an exhibition to ___ creativity.'))
     ] }
 );
@@ -303,13 +303,13 @@ IDEAS.push(
   { id: 'X4', lesson: 5, concept: 'Target vocabulary: the museum dialog with gaps (p 68 ex 4)',
     explain: 'Tourist: This painting is so amazing. Tour Guide: The artist used different materials like fabric and metal. His work is original. Yes, he used a lot of imagination and creativity. Tourist: He’s not very famous yet, but I think he deserves more recognition.',
     variants: [
-      fill('easy', 'Wow! This painting is so ___ . I love its bright colors.', 'amazing', ['fabric', 'deserves'], 'It describes how wonderful the painting is.', T),
+      fill('easy', 'Wow! This painting is so ___. I love its bright colors.', 'amazing', ['fabric', 'deserves'], 'It describes how wonderful the painting is.', T),
       fill('easy', 'The artist used different ___ like fabric and metal.', 'materials', ['original', 'recognition'], 'Things you make art from.'),
       fill('medium', 'The artist used different materials like ___ and metal.', 'fabric', ['creativity', 'amazing'], 'It is soft cloth.'),
-      fill('medium', 'The tour guide says his work is ___ .', 'original', ['fabric', 'deserves'], 'It is not a copy of other art.'),
-      fill('medium', 'He used a lot of imagination and ___ .', 'creativity', ['fabric', 'recognition'], 'It goes together with imagination.'),
+      fill('medium', 'The tour guide says his work is ___.', 'original', ['fabric', 'deserves'], 'It is not a copy of other art.'),
+      fill('medium', 'He used a lot of imagination and ___.', 'creativity', ['fabric', 'recognition'], 'It goes together with imagination.'),
       fill('medium', 'He’s not very famous yet, but I think he ___ more recognition.', 'deserves', ['creativity', 'original'], 'It is a verb: he should get it.'),
-      fill('medium', 'He’s not very famous yet, but I think he deserves more ___ .', 'recognition', ['materials', 'amazing'], 'It means attention and praise for his work.')
+      fill('medium', 'He’s not very famous yet, but I think he deserves more ___.', 'recognition', ['materials', 'amazing'], 'It means attention and praise for his work.')
     ] },
   { id: 'X5', lesson: 5, boss: true, concept: 'Let’s Talk (Boss)',
     explain: 'In the museum, the student and the art teacher talk about modern art. Artists use different materials to create something original. Recognition can come much later. Even simple art can have a powerful message.',
@@ -356,7 +356,7 @@ IDEAS.push(
     variants: [
       mc('easy', 'The painting was so ___ that everyone loved it.', 'amazing', ['boring'], 'Everyone loved it, so it was wonderful.', T),
       mc('easy', 'The gallery was full of ___ artwork.', 'creative', ['heavy'], 'Artwork is made with imagination.', T),
-      mc('medium', 'I love how the artist used bright red and blue to make her painting ___ .', 'colorful', ['quiet'], 'Bright red and blue make it full of color.'),
+      mc('medium', 'I love how the artist used bright red and blue to make her painting ___.', 'colorful', ['quiet'], 'Bright red and blue make it full of color.'),
       fill('medium', 'The painting was colorful, ___ it didn’t win the competition.', 'but', ['so', 'because'], 'The two ideas are opposite.'),
       fill('medium', 'She loves drawing, ___ she takes an art class every week.', 'so', ['although', 'but'], 'Taking a class is the result of loving drawing.'),
       fill('medium', 'He didn’t finish the sculpture ___ he ran out of time.', 'because', ['so', 'although'], 'Running out of time is the reason.'),
@@ -368,7 +368,7 @@ IDEAS.push(
       boss(multi('Which are kinds of artists named in the email? Choose all the correct answers.', ['a painter', 'a musician', 'a writer', 'a teacher'], [0, 1, 2], 'The fourth kind is “an actor”, not a teacher.')),
       boss(table('Which connector fits?', ['so', 'although'], ['The exam was easy, ___ all students succeeded.', '___ Omar is rich, he wears old clothes.', 'She worked hard, ___ she improved her skills.', '___ I was tired, I kept trying.'], [0, 1, 0, 1], 'A result uses “so”; a surprise uses “although”.')),
       boss(build('hard', ['Art is', 'much more than', 'just painting.'], ['only'], 'The email starts with this idea.')),
-      boss(fill('hard', 'An artist can be a painter, a musician, a writer, or even an ___ .', 'actor', ['actress', 'artwork'], 'It is a person who acts in movies; the word is for a man.')),
+      boss(fill('hard', 'An artist can be a painter, a musician, a writer, or even an ___.', 'actor', ['actress', 'artwork'], 'It is a person who acts in movies; the word is for a man.')),
       boss(mc('hard', 'Which sentence is correct?', 'Although the painting is creative, some people don’t like it.', ['Although the painting is creative, but some people don’t like it.', 'Because the painting is creative, but some people don’t like it.', 'The painting is creative so, some people don’t like it.'], 'Do not use two connectors together.'))
     ] }
 );

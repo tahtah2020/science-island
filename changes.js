@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-19', title: 'English Prep 2 · question wording fixes',
+    items: [
+      { text: 'Fixed question wording in units 1, 3 and 4 (no layout or picture changes)' }
+    ] },
   { date: '2026-12-19', title: 'English Prep 2 · Unit 4 · Art and Expression',
     items: [
       { text: 'New unit: 32 ideas / 169 questions with generated pictures' },
