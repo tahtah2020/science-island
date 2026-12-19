@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261219t110033">
+<link rel="stylesheet" href="common.css?v=20261219t134140">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -181,9 +181,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261219t110033"></script>
-<script src="chapters.js?v=20261219t110033"></script>
-<script src="common.js?v=20261219t110033"></script>
+<script src="firebase-config.js?v=20261219t134140"></script>
+<script src="chapters.js?v=20261219t134140"></script>
+<script src="common.js?v=20261219t134140"></script>
 <script>
 (() => {
   'use strict';
@@ -333,6 +333,41 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   if (finalBox) finalBox.querySelector('.fn').textContent = T(`${finalN} short tests · the whole term`, `${finalN} اختبارات قصيرة تغطي المنهج كله`);
   }
   render();
+
+  /* one-time notice (19 Dec 2026): tells each child he/she can add a photo on the Stars page (approved by the owner first) */
+  (function photoNote() {
+    if (me.name === 'Admin' || SI.prof().phNote) return;
+    setTimeout(() => {
+      if (document.querySelector('.overlay')) return;   // the greeting is open: next visit
+      const G = SI.G, ar = SI.isAr();
+      const o = document.createElement('div'); o.className = 'overlay';
+      o.innerHTML = `<div class="panel" role="dialog" aria-modal="true" dir="${ar ? 'rtl' : 'ltr'}" style="font-family:${ar ? 'Cairo,Nunito' : 'Nunito,Cairo'},sans-serif">
+        <img src="assets/parrot_point.png" alt="" style="height:130px;width:auto">
+        ${ar ? `<p style="font-size:18px;margin:6px 0">${G('أهلًا يا بطل!', 'أهلًا يا بطلة!')} 📷 ${G('تقدر', 'تقدري')} تحط صورتك في <b>نجوم متفوّق</b>:</p>
+        <ol style="text-align:right;font-size:16px;line-height:1.7;margin:6px 18px;padding:0 10px">
+          <li>${G('افتح', 'افتحي')} صفحة «نجوم متفوّق».</li>
+          <li>${G('دوس', 'دوسي')} على الكاميرا جنب «مكانك».</li>
+          <li>${G('اختار', 'اختاري')} صورة لوشّك أو رسمة بتحبها.</li>
+          <li>${G('دوس', 'دوسي')} «أرسل للموافقة».</li>
+        </ol>
+        <p style="font-size:15px;margin:6px 0">بنراجع كل صورة، وبعد الموافقة الكل هيشوفها.</p>`
+        : `<p style="font-size:18px;margin:6px 0">Hi champion! 📷 You can add your photo to <b>Motafawek Stars</b>:</p>
+        <ol style="text-align:left;font-size:16px;line-height:1.7;margin:6px 18px;padding:0 10px">
+          <li>Open the Stars page.</li>
+          <li>Tap the camera next to “your place”.</li>
+          <li>Choose a photo of your face or a drawing you love.</li>
+          <li>Tap “Send for approval”.</li>
+        </ol>
+        <p style="font-size:15px;margin:6px 0">We review every photo, and after approval everybody sees it.</p>`}
+        <div class="acts"><button class="btn primary big" type="button" data-go>${ar ? 'روح للنجوم ◂' : 'Go to the Stars ▸'}</button>
+        <button class="btn big" type="button" data-ok>${ar ? 'فهمت' : 'Got it'}</button></div></div>`;
+      document.body.appendChild(o);
+      const done = go => { SI.updateProf(p => { p.phNote = 1; }); o.remove(); if (go) location.href = 'champions.html'; };
+      o.querySelector('[data-ok]').onclick = () => { SI.sfx.tick(); done(false); };
+      o.querySelector('[data-go]').onclick = () => { SI.sfx.tick(); done(true); };
+      o.querySelector('[data-ok]').focus();
+    }, 1200);
+  })();
 
   const curCh = SI.chapter(), U = SI.isUnits();
   $('#bubble').innerHTML = started && curCh && unitDone(curCh)

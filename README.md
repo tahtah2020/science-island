@@ -927,3 +927,5 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 ### Speed Round pictures and "too many eyes" (owner, 11 Dec 2026)
 - The Speed Round picture is laid out by `game_kit.css` (`.sceneBox.speed`): the stage grows and the picture fills the space. Do NOT add per-page `.veilCard svg` size rules again.
 - Picture prompts: objects (bags, bottles, cans, toys) have NO faces or eyes; draw at most 3 animals, never a herd or crowd.
+
+- **Photo notice (19 Dec 2026):** `chapters.html` shows a one-time popup (Reesho, 4 steps) telling each child he/she can add a photo on `champions.html` (owner approves it first). Seen flag `profile.phNote` (synced with the profile); not shown to the «Admin» player or while another popup is open (it comes on the next visit). Buttons: «روح للنجوم» / «فهمت».
