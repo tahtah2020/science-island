@@ -1,0 +1,334 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. People are Egyptian teenagers or children with dark hair, and nobody wears a headscarf.",
+ "images": [
+  {
+   "file": "p2g_t_jam",
+   "seed": 6001,
+   "n": 1,
+   "prompt": "a busy city road full of cars stuck close together bumper to bumper, seen from a bridge, daytime, no people visible."
+  },
+  {
+   "file": "p2g_t_flyover",
+   "seed": 6002,
+   "n": 1,
+   "prompt": "a concrete flyover road bridge curving above a busy street with a few small cars, city apartment buildings behind."
+  },
+  {
+   "file": "p2g_t_monorail",
+   "seed": 6003,
+   "n": 1,
+   "prompt": "a modern white monorail train running on a single raised concrete rail above a city street, apartment buildings behind."
+  },
+  {
+   "file": "p2g_t_tunnel",
+   "seed": 6004,
+   "n": 1,
+   "prompt": "the arched entrance of a road tunnel in a rocky hillside, a few cars driving in, daytime."
+  },
+  {
+   "file": "p2g_t_obstacle",
+   "seed": 6005,
+   "n": 1,
+   "prompt": "one big grey boulder blocking a narrow dirt path between two grassy hills, no person."
+  },
+  {
+   "file": "p2g_t_stressed",
+   "seed": 6006,
+   "n": 1,
+   "prompt": "a teenage boy sits at a desk covered with piles of books and papers and holds his head with both hands, worried face, a clock without numbers on the wall."
+  },
+  {
+   "file": "p2g_soha_hard",
+   "seed": 6007,
+   "n": 1,
+   "prompt": "a girl sits at a desk and frowns at a thick grammar notebook and a pile of books, looking confused, bedroom with a window."
+  },
+  {
+   "file": "p2g_soha_quiz",
+   "seed": 6008,
+   "n": 1,
+   "prompt": "a girl sits at a school desk with her head down, looking sadly at a test paper that has only red circles on it, no writing."
+  },
+  {
+   "file": "p2g_soha_study",
+   "seed": 6009,
+   "n": 1,
+   "prompt": "two girls sit together at a table practising with notebooks and a laptop, one explains and the other listens, both smiling."
+  },
+  {
+   "file": "p2g_soha_posters",
+   "seed": 6010,
+   "n": 1,
+   "prompt": "a girl pins colourful hand-drawn posters (only shapes and arrows, no writing) on her bedroom wall."
+  },
+  {
+   "file": "p2g_soha_proud",
+   "seed": 6011,
+   "n": 1,
+   "prompt": "a smiling girl stands tall holding up a test paper with a big green tick on it, proud happy face, classroom."
+  },
+  {
+   "file": "p2g_courage",
+   "seed": 6012,
+   "n": 1,
+   "prompt": "a girl climbs a rope wall at a school sports day, looking up bravely, other students watching from below."
+  },
+  {
+   "file": "p2g_late_school",
+   "seed": 6013,
+   "n": 1,
+   "prompt": "a boy runs toward a school gate carrying a backpack, a round clock without numbers above the gate, the gate is almost closing."
+  },
+  {
+   "file": "p2g_walk_friend",
+   "seed": 6014,
+   "n": 1,
+   "prompt": "a boy walks along a street to school with a backpack and sees his friend waving at him from across the road."
+  },
+  {
+   "file": "p2g_dinner_phone",
+   "seed": 6015,
+   "n": 1,
+   "prompt": "a family eats dinner at a table while a mobile phone on the table rings, small curved sound lines around the phone, no text."
+  },
+  {
+   "file": "p2g_rain_walk",
+   "seed": 6016,
+   "n": 1,
+   "prompt": "a boy walks to school with a backpack while the first raindrops begin to fall from dark clouds."
+  },
+  {
+   "file": "p2g_flat_tire",
+   "seed": 6017,
+   "n": 1,
+   "prompt": "a father stands next to his small car on the roadside looking at a flat front tire, morning light."
+  },
+  {
+   "file": "p2g_class_quiet",
+   "seed": 6018,
+   "n": 1,
+   "prompt": "students sit quietly at their desks working on notebooks while the teacher opens the classroom door and walks in."
+  },
+  {
+   "file": "p2g_lights_out",
+   "seed": 6019,
+   "n": 1,
+   "prompt": "two friends sit at computers playing a game, the room suddenly goes dark and the screens glow, the ceiling light is off."
+  },
+  {
+   "file": "p2g_fall_run",
+   "seed": 6020,
+   "n": 1,
+   "prompt": "a girl running on a school running track trips and falls forward onto the ground, other runners behind her."
+  },
+  {
+   "file": "p2g_arm_bike",
+   "seed": 6021,
+   "n": 1,
+   "prompt": "a boy rides a bicycle on a park path and falls off, the bike tipping over, he reaches out his arm to catch himself."
+  },
+  {
+   "file": "p2g_pollution",
+   "seed": 6022,
+   "n": 1,
+   "prompt": "a busy road with many cars, grey exhaust smoke rising from the cars into a hazy sky, apartment buildings behind."
+  },
+  {
+   "file": "p2g_metro",
+   "seed": 6023,
+   "n": 1,
+   "prompt": "a modern metro train arrives at a clean underground station platform, a few passengers waiting."
+  },
+  {
+   "file": "p2g_bridge",
+   "seed": 6024,
+   "n": 1,
+   "prompt": "a long modern cable-stayed bridge over a wide river at sunset with cars driving on it, Egyptian city skyline."
+  },
+  {
+   "file": "p2g_bus_bike",
+   "seed": 6025,
+   "n": 1,
+   "prompt": "a city street where a bus, a man on a bicycle and a metro train on a bridge in the background all move along."
+  },
+  {
+   "file": "p2g_amal_fair",
+   "seed": 6026,
+   "n": 1,
+   "prompt": "two girls in blue school uniforms stand proudly beside a small green toy robot on a wooden table at a school fair, balloons, a plain banner with no writing."
+  },
+  {
+   "file": "p2g_amal_robot",
+   "seed": 6027,
+   "n": 1,
+   "prompt": "a small green friendly toy robot stands on a wooden table, a round speech bubble above it with a single yellow star inside, no text."
+  },
+  {
+   "file": "p2g_clapping",
+   "seed": 6028,
+   "n": 1,
+   "prompt": "a crowd of smiling children clapping their hands in a school hall decorated with balloons."
+  },
+  {
+   "file": "p2g_teacher_smile",
+   "seed": 6029,
+   "n": 1,
+   "prompt": "a friendly male teacher with a short beard smiles warmly at a girl in a blue school uniform in a school hall."
+  },
+  {
+   "file": "p2g_amal_proud",
+   "seed": 6030,
+   "n": 1,
+   "prompt": "a girl in a blue school uniform stands proudly with her small green robot, other children smiling around her."
+  },
+  {
+   "file": "p2g_inspire",
+   "seed": 6031,
+   "n": 1,
+   "prompt": "a group of children work happily on small craft projects together, one girl shows her drawing to the others who look inspired."
+  },
+  {
+   "file": "p2g_fair_tables",
+   "seed": 6032,
+   "n": 1,
+   "prompt": "a school fair hall with rows of tables where children display their projects: a model windmill, a drawing and a small robot, balloons."
+  },
+  {
+   "file": "p2g_hany_speech",
+   "seed": 6033,
+   "n": 1,
+   "prompt": "a boy stands in front of his class giving a short speech, classmates seen from behind sitting at desks, a plain board."
+  },
+  {
+   "file": "p2g_nervous",
+   "seed": 6034,
+   "n": 1,
+   "prompt": "a boy stands alone at the front of a classroom with his hands clasped, looking very nervous, sweat drop near his forehead."
+  },
+  {
+   "file": "p2g_deep_breath",
+   "seed": 6035,
+   "n": 1,
+   "prompt": "a boy with his eyes closed takes a calm deep breath, one hand on his chest, quiet school corridor."
+  },
+  {
+   "file": "p2g_research",
+   "seed": 6036,
+   "n": 1,
+   "prompt": "a boy sits at a library table reading an open book with a laptop and more books beside him."
+  },
+  {
+   "file": "p2g_father_daughter",
+   "seed": 6037,
+   "n": 1,
+   "prompt": "a father speaks kindly to his teenage daughter on a living-room sofa, she looks worried, he puts a hand on her shoulder."
+  },
+  {
+   "file": "p2g_samy_hany",
+   "seed": 6038,
+   "n": 1,
+   "prompt": "two boys in school uniform talk in the school yard, one smiles happily, the other listens."
+  },
+  {
+   "file": "p2g_amina_dry",
+   "seed": 6039,
+   "n": 1,
+   "prompt": "a girl in a small yard looks at dry cracked soil in a garden bed, a few seed packets with plain pictures in her hand."
+  },
+  {
+   "file": "p2g_amina_water",
+   "seed": 6040,
+   "n": 1,
+   "prompt": "a girl waters small green plants in a garden bed with a watering can, bright sunshine."
+  },
+  {
+   "file": "p2g_amina_leaves",
+   "seed": 6041,
+   "n": 1,
+   "prompt": "a girl kneels and smiles at small green leaves sprouting from the soil in a garden bed."
+  },
+  {
+   "file": "p2g_writing",
+   "seed": 6042,
+   "n": 1,
+   "prompt": "a student writes in a notebook at a desk with a small lamp, thinking about what to write, a pencil case beside."
+  },
+  {
+   "file": "p2g_s_practice_friend",
+   "seed": 6043,
+   "n": 1,
+   "prompt": "two girls practise a lesson together with notebooks at a table, smiling."
+  },
+  {
+   "file": "p2g_s_stop_quiz",
+   "seed": 6044,
+   "n": 1,
+   "prompt": "a girl pushes her test paper away and folds her arms, giving up, sad face."
+  },
+  {
+   "file": "p2g_s_test_robot",
+   "seed": 6045,
+   "n": 1,
+   "prompt": "a girl tests her small green robot again on a workbench with tools, trying once more."
+  },
+  {
+   "file": "p2g_s_close_book",
+   "seed": 6046,
+   "n": 1,
+   "prompt": "a boy closes his book and walks away from his desk with a hopeless face."
+  },
+  {
+   "file": "p2g_s_ask_teacher",
+   "seed": 6047,
+   "n": 1,
+   "prompt": "a girl raises her hand and asks her teacher for help in class."
+  },
+  {
+   "file": "p2g_s_step_by_step",
+   "seed": 6048,
+   "n": 1,
+   "prompt": "a boy climbs wooden steps one by one up a small hill, steady and calm."
+  },
+  {
+   "file": "p2g_s_no_help",
+   "seed": 6049,
+   "n": 1,
+   "prompt": "a boy sits alone with a puzzle, stopping and looking away, no one beside him."
+  },
+  {
+   "file": "p2g_s_calm_speech",
+   "seed": 6050,
+   "n": 1,
+   "prompt": "a boy finishes his speech calmly in front of his class, classmates clapping."
+  },
+  {
+   "file": "p2g_s_ignore",
+   "seed": 6051,
+   "n": 1,
+   "prompt": "a girl turns her back on a big pile of homework and does nothing."
+  },
+  {
+   "file": "p2g_s_videos",
+   "seed": 6052,
+   "n": 1,
+   "prompt": "a girl watches a learning video on a laptop and takes notes in a notebook."
+  },
+  {
+   "file": "p2g_s_never_again",
+   "seed": 6053,
+   "n": 1,
+   "prompt": "a boy throws his paper in the bin angrily and walks away."
+  },
+  {
+   "file": "p2g_s_research",
+   "seed": 6054,
+   "n": 1,
+   "prompt": "a girl searches in books and on a tablet at a library table to find an answer."
+  }
+ ]
+}
