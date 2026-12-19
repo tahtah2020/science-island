@@ -1027,6 +1027,10 @@ window.CHAPTERS = [
     questions: 'english/questions_ep2u3.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-challenges.html', name: "Challenge Climb", nameAr: "تسلّق التحدي", icon: '🧗', hint: 'Climb past the obstacles: learn the words of courage, tell the past simple from the past continuous, solve Cairo’s traffic jams, help Amal inspire others, talk with Hany, write a paragraph, then race the Speed Round: keep going or give up?', hintAr: 'اتسلّق وتخطّى العقبات: تعلّم كلمات الشجاعة، وفرّق بين الماضي البسيط والماضي المستمر، وحُلّ زحمة القاهرة، وساعد أمل تلهم غيرها، وتكلّم مع هاني، واكتب فقرة، وبعدين جرّب جولة السرعة: كمّل ولا استسلم؟' },
     map: { img: 'english/assets/map_ep2u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep2u3.svg', quizBg: 'english/assets/bg_ep2u3.svg' },
+  { id: 'ep2u4', subject: 'english', grade: 'p2', n: 4, title: 'Art and Expression', titleAr: 'الفن والتعبير', icon: '🎨', tint: '#f9e3ef', ready: false,
+    lessons: ['A Journey Through Art!', 'Exploring Art: Listen up!', 'An article about an Artist', 'Story Time: The Adventure of the Hidden Island', 'Let’s Talk', 'My Performance Review'],
+    lessonsAr: ['رحلة عبر الفن!', 'استكشاف الفن: أنصت!', 'مقال عن فنان', 'وقت القصة: مغامرة الجزيرة المخفية', 'لنتحدث', 'مراجعة أدائي'],
+    questions: 'english/questions_ep2u4.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22 },
   /* Math Grade 6 November bank (27 Nov 2026): units 3-6 are not built yet, so the November test has its own question bank from the owner's «سندباد»
      November review (examOnly, Arabic track). Topics, not book lessons (topics: true). */
   { id: 'mg6b', subject: 'math', grade: 'g6', n: 3, examOnly: true, topics: true, title: 'Math: November syllabus', titleAr: 'الرياضيات: منهج نوفمبر', icon: '🔢', tint: '#ffe6cc', ready: true,
