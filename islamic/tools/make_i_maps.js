@@ -124,3 +124,7 @@ build('ig6u3', lantern(170, 950, 1.6) + heart(470, 1170, 1.2) + mosque(1000, 300
 /* Prep 2 · Unit 1 «بناء المجتمع المسلم»: a mosque (Madinah), a heart (brotherhood), a book (the Charter, tajweed), a palm, a crescent, lanterns */
 build('ip2u1', mosque(170, 950, 1.6) + heart(470, 1170, 1.2) + book(1000, 300, 1.4) + palm(230, 370, 1.5) + crescent(660, 1150, 1.2) + lantern(1060, 600, 1.4) + heart(1060, 930, 1.2),
   `${mosque(300, 770, 2.2)}${heart(600, 760, 2)}${book(900, 770, 2)}${palm(1180, 760, 2)}`);
+
+/* Prep 2 · Unit 2 «العفة والتسامح»: a heart (tolerance), a book (Al-Jumuah), a crescent (prayers with causes), a mosque (Madinah), lanterns */
+build('ip2u2', heart(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + mosque(230, 370, 1.4) + lantern(660, 1150, 1.3) + palm(1060, 600, 1.4) + heart(1060, 930, 1.2),
+  `${heart(300, 770, 2)}${book(600, 760, 2)}${crescent(900, 770, 2)}${mosque(1180, 760, 2.2)}`);

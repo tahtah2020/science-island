@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-19', title: 'Islamic Education Prep 2: unit 2 «العفة والتسامح»',
+    items: [
+      { text: 'New unit: 35 ideas, 202 questions on belief in qadar, Surat Al-Jumuah, idhhar and idgham, prayers with causes, citizenship in Madinah, Lady Aisha and the chaste tongue' },
+      { text: 'New game «درب العفة» with pictures', links: [{ label: 'التربية الإسلامية الصف الثاني الإعدادي', href: 'chapters.html', ch: 'ip2u2' }] }
+    ] },
   { date: '2026-12-20', title: 'Badge: Motafawek Friend · شارة صديق متفوّق',
     items: [
       { text: 'New gold badge «صديق متفوّق»: a student who finishes an activity that gives points on 6 different days of the same week (Saturday to Friday) gets it on the Stars board.' }
