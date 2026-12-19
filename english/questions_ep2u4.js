@@ -68,7 +68,7 @@ IDEAS.push(
     variants: [
       fill('easy', 'The painting is so ___ and colorful.', 'amazing', ['gallery', 'materials'], 'It describes how wonderful the painting is.', Object.assign({}, pic('painter'), T)),
       fill('easy', 'Artists can use different ___ in their artwork.', 'materials', ['imagination', 'amazing'], 'Stone and metal are examples.'),
-      fill('easy', 'We went to the art ___ to see the new paintings.', 'gallery', ['imagination', 'materials'], 'It is a place where paintings are shown.', Object.assign({}, pic('gallery'), T)),
+      fill('easy', 'We went to the art ___ to see the new paintings.', 'gallery', ['imagination', 'materials'], 'It is a place where paintings are shown.', T),
       fill('medium', 'With a little ___, you can change simple ideas into amazing works of art.', 'imagination', ['gallery', 'materials'], 'It is the power of thinking of new things in your mind.'),
       mc('medium', 'Which word is a place where artworks are shown?', 'gallery', ['material', 'imagination', 'sculpture'], 'You go there to see new paintings.')
     ] },
@@ -235,8 +235,8 @@ IDEAS.push(
   { id: 'W2', lesson: 4, concept: 'Reading: who and what (p 65 ex 3, p 66 ex 5)',
     explain: 'In a quiet coastal town, four friends — Hany, Faris, Malik and Sami — loved to explore. One sunny morning they found an old map that showed a “Hidden Island” across the sea. Hany, the bravest, said, “Let’s go on an adventure!”',
     variants: [
-      mc('easy', 'What did the group of friends find one sunny morning?', 'an old map', ['a boat', 'a compass', 'a treasure box'], 'Read the first paragraph.', Object.assign({}, pic('boys_sailing'), T)),
-      mc('easy', 'Who was the bravest friend who suggested going on an adventure?', 'Hany', ['Faris', 'Malik', 'Sami'], 'He is the first friend who speaks after they find the map.', T),
+      mc('easy', 'What did the group of friends find one sunny morning?', 'an old map', ['a boat', 'a compass', 'a treasure box'], 'Read the first paragraph.', T),
+      mc('easy', 'Who was the bravest friend who suggested going on an adventure?', 'Hany', ['Faris', 'Malik', 'Sami'], 'He is the first friend who speaks after they find the map.', Object.assign({}, pic('boys_sailing'), T)),
       mc('easy', 'The friends found an old map that showed a “Hidden Island” across the ___.', 'sea', ['mountain', 'forest', 'river'], 'They went there by boat.'),
       mc('medium', 'How many friends are in the story?', 'four', ['two', 'three', 'five'], 'Count the names in the first sentence.'),
       mc('medium', 'Who said, “We have the freedom to explore, but we must respect nature and each other”?', 'Faris', ['Hany', 'Malik', 'Sami'], 'He “added” after Hany.')
@@ -245,7 +245,7 @@ IDEAS.push(
     explain: 'They packed food, water, a compass and notebooks. They agreed on one rule: “No one is the boss. We work together and listen to everyone’s ideas.” As they sailed, they sang songs and appreciated the beauty of the sea, the birds and the fresh air.',
     variants: [
       mc('easy', 'Before they left, the friends agreed that no one was the boss, and they would ___ together.', 'work', ['argue', 'eat', 'race'], 'Look at the rule in the text.'),
-      mc('easy', 'What did they pack?', 'food, water, a compass and notebooks', ['a tent and a radio', 'only food', 'paints and canvases'], 'It is in the sentence that starts with “They packed”.', pic('compass_pack')),
+      mc('easy', 'What did they pack?', 'food, water, a compass and notebooks', ['a tent and a radio', 'only food', 'paints and canvases'], 'It is in the sentence that starts with “They packed”.'),
       mc('medium', 'What was their one rule?', 'No one is the boss.', ['The bravest is the boss.', 'The oldest is the boss.', 'Only one person speaks.'], 'They agreed on it before they sailed.'),
       mc('medium', 'What did they do as they sailed?', 'They sang songs and appreciated the beauty.', ['They argued about the map.', 'They slept all day.', 'They went back home.'], 'Read the paragraph that starts “As they sailed”.'),
       tf('medium', 'True or false? They took notebooks to draw what they discovered.', true, 'Check the list of things they packed.')
@@ -341,7 +341,7 @@ IDEAS.push(
       fill('medium', 'An ___ can be a painter, a musician, a writer, or even an actor.', 'artist', ['actress', 'symbol'], 'It is the word for a person who creates art.'),
       fill('medium', 'Amina Rizk is a famous Egyptian ___ known for her strong roles in theater and movies.', 'actress', ['artist', 'imagination'], 'A woman who acts.', pic('theatre')),
       mc('medium', 'According to the email, art is ___.', 'much more than just painting', ['only painting', 'only music', 'only acting'], 'Read the first sentence about art.'),
-      mc('medium', 'What kind of roles was Amina Rizk known for?', 'strong roles in theater and movies', ['funny roles in cartoons', 'only music roles', 'roles in advertisements'], 'Read the sentence about the second star.', pic('film_set'))
+      mc('medium', 'What kind of roles was Amina Rizk known for?', 'strong roles in theater and movies', ['funny roles in cartoons', 'only music roles', 'roles in advertisements'], 'Read the sentence about the second star.')
     ] },
   { id: 'Y3', lesson: 6, concept: 'Assessment Corner: vocabulary (p 70 section A)',
     explain: 'The clever students make a plan for the school project. Rodyna can express her thoughts through writing stories. Children have strong imagination to create stories. Their creativity allows them to invent new things.',
