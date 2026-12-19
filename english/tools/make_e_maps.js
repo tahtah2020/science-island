@@ -190,3 +190,8 @@ build('ep2u2', badge3(120, 880, 1.4, 'p2f_t_lock') + badge3(1010, 250, 1.4, 'p2f
 const GEN2C = { blobs: ['#fde6d3', '#dbeafb', '#e2f4dc', '#fbf3d6'], land: [[0, '#fde6d3'], [.5, '#e3efd8'], [1, '#dbeafb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fbd9c0', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
 build('ep2u3', badge3(120, 880, 1.4, 'p2g_t_jam') + badge3(1010, 250, 1.4, 'p2g_t_monorail') + badge3(190, 330, 1.4, 'p2g_t_tunnel') + badge3(640, 1150, 1.3, 'p2g_t_obstacle') + badge3(1060, 640, 1.4, 'p2g_t_stressed') + badge3(150, 600, 1.2, 'p2g_t_flyover'),
   `${badge3(300, 760, 1.9, 'p2g_courage')}${badge3(760, 770, 1.7, 'p2g_amal_fair')}${badge3(1180, 770, 1.8, 'p2g_hany_speech')}`, GEN2C);
+
+/* ---------- Prep 2 · Unit 4 Art and Expression (generated pictures, 19 Dec 2026) ---------- */
+const GEN2D = { blobs: ['#f9e3ef', '#dbeafb', '#e2f4dc', '#fbf3d6'], land: [[0, '#f9e3ef'], [.5, '#e3efd8'], [1, '#dbeafb']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#f6d6e8', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
+build('ep2u4', badge3(120, 880, 1.4, 'p2a_artwork') + badge3(1010, 250, 1.4, 'p2a_fabric') + badge3(190, 330, 1.4, 'p2a_modern_sculpt') + badge3(640, 1150, 1.3, 'p2a_theatre') + badge3(1060, 640, 1.4, 'p2a_email_laptop') + badge3(150, 600, 1.2, 'p2a_gallery'),
+  `${badge3(300, 760, 1.9, 'p2a_painter')}${badge3(760, 770, 1.7, 'p2a_boys_sailing')}${badge3(1180, 770, 1.8, 'p2a_guide_tourist')}`, GEN2D);

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Studio Trail · Prep 2 · Unit 4 · Art and Expression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261219t101745">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Art Studio Trail!</noscript>
+<script src="firebase-config.js?v=20261219t101745"></script>
+<script src="chapters.js?v=20261219t101745"></script>
+<script src="common.js?v=20261219t101745"></script>
+<script src="english/p2_art.js?v=20261219t101745"></script>
+<script src="game_kit.js?v=20261219t101745"></script>
+<script>
+(() => {
+'use strict';
+/* Art Studio Trail · the game of English Prep 2, Unit 4 "Art and Expression" (ministry book "English Preparatory 2", term 1, pp 59-71).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2a_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): name the thing in the picture (artwork, sculpture, gallery, fabric, performance; pp 59-60, 68).
+   Stage 2 (Missions): 1 A journey through art (lesson 1) · 2 because / so / but / although (lesson 2) · 3 Mahmoud Mokhtar (lesson 3) · 4 the Hidden Island (lesson 4)
+                       5 Let's Talk (lesson 5) · 6 the email and the assessment (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): reason or result (because, so) or contrast (but, although)? (lessons 2 and 6). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u4', logo: '🎨', title: ['Art Studio Trail', 'درب استوديو الفن'], sub: ['Unit 4 · Art and Expression', 'الوحدة 4 · الفن والتعبير'],
+  bg: 'english/assets/bg_ep2u4.svg', bgc: '#f9e3ef', label: ['Art words, connectors, Mokhtar, a story, a talk and an email', 'كلمات الفن وأدوات الربط ومختار وقصة وحوار وإيميل'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p2a_art_class' });
+  g.say(T('Welcome to the art studio! Look at each picture and choose its word.', 'أهلًا بيك في استوديو الفن! بص على كل صورة واختار كلمتها.'), 'wave');
+  await g.next();
+  const W = [['p2a_artwork', ['artwork', 'gallery', 'material'], 'artwork', 'A piece of creative work.', 'قطعة من الشغل الإبداعي.'],
+    ['p2a_modern_sculpt', ['sculpture', 'artwork', 'message'], 'sculpture', 'An object made by shaping materials like stone or metal.', 'شكل متعمل بتشكيل خامات زي الحجر والمعدن.'],
+    ['p2a_gallery', ['gallery', 'sculpture', 'fabric'], 'gallery', 'A place where artworks are shown.', 'مكان بيتعرض فيه الفن.'],
+    ['p2a_fabric', ['fabric', 'gallery', 'message'], 'fabric', 'Soft cloth.', 'قماش ناعم.'],
+    ['p2a_theatre', ['performance', 'sculpture', 'material'], 'performance', 'Actors show a play to an audience.', 'الممثلين بيعرضوا مسرحية للجمهور.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word is this?', P('أي كلمة دي؟', 'أي كلمة دي؟'), opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // A journey through art, pp 59-60
+  set('photo', { img: 'p2a_painter' });
+  g.say(T('Mission 1: a journey through art! Find the right word.', 'المهمة ١: رحلة عبر الفن! لاقي الكلمة المناسبة.'), 'point'); await g.next();
+  await gaps([['p2a_painter', ['The painting is so ___', 'and colorful.'], ['amazing', 'gallery', 'materials'], 'amazing', 'It describes how wonderful the painting is.', 'بتوصف إن اللوحة رائعة.'],
+    ['p2a_art_class', ['Artists can use different', '___ in their artwork.'], ['materials', 'imagination', 'amazing'], 'materials', 'Stone and metal are examples.', 'الحجر والمعدن أمثلة.'],
+    ['p2a_art_class', ['With a little ___, you can change', 'simple ideas into amazing art.'], ['imagination', 'gallery', 'materials'], 'imagination', 'The power of thinking of new things in your mind.', 'قدرتك إنك تتخيل حاجات جديدة.'],
+    ['p2a_painter', ['Creativity helps us think', 'in new and ___ ways.'], ['original', 'valuable', 'expensive'], 'original', 'Not a copy of anything else.', 'مش نسخة من حاجة تانية.'],
+    ['p2a_art_class', ['Creativity is a ___ life skill.', 'It helps us solve problems.'], ['valuable', 'amazing', 'colorful'], 'valuable', 'It is worth a lot.', 'ليها قيمة كبيرة.']]);
+}
+async function mission2() {   // connectors, pp 61-62
+  set('photo', { img: 'p2a_nervous_stage' });
+  g.say(T('Mission 2: because, so, but and although! Which connector fits?', 'المهمة ٢: because وso وbut وalthough! أنهي أداة ربط تنفع؟'), 'point'); await g.next();
+  await gaps([['p2a_nervous_stage', ['I was nervous ___', 'it was my first time on stage.'], ['because', 'so', 'although'], 'because', 'The second part gives the reason.', 'الجزء التاني بيدّي السبب.'],
+    ['p2a_s_hungry', ['I was hungry,', '___ I made a sandwich.'], ['so', 'but', 'although'], 'so', 'Making a sandwich is the result.', 'عمل السندوتش هو النتيجة.'],
+    ['p2a_s_failed_test', ['I failed my first test,', '___ I didn’t give up.'], ['but', 'so', 'because'], 'but', 'The two ideas are opposite.', 'الفكرتين عكس بعض.'],
+    ['p2a_rainy', ['Malik wanted to go out', '___ it was raining.'], ['although', 'so', 'because'], 'although', 'Rain usually stops you from going out.', 'المطر عادةً بيمنعك تخرج.'],
+    ['p2a_s_unwell', ['Rodayna stayed home', '___ she was unwell.'], ['because', 'although', 'but'], 'because', 'Being unwell is the reason.', 'المرض هو السبب.'],
+    ['p2a_s_presentation', ['___ he was afraid of speaking,', 'he gave the presentation.'], ['Although', 'Because', 'So'], 'Although', 'It starts the sentence and shows contrast.', 'بتبدأ الجملة وبتبيّن تعارض.']]);
+}
+async function mission3() {   // Mahmoud Mokhtar, pp 63-64
+  set('photo', { img: 'p2a_s_competition' });
+  g.say(T('Mission 3: meet the sculptor Mahmoud Mokhtar and learn his words.', 'المهمة ٣: اتعرّف على النحّات محمود مختار وكلماته.'), 'point'); await g.next();
+  await gaps([['p2a_s_competition', ['The museum held a ___', 'art competition for young artists.'], ['national', 'sculptor', 'promote'], 'national', 'It is for the whole country.', 'لكل البلد.'],
+    ['p2a_art_class', ['Many students ___ in the', 'school’s art fair.'], ['participate', 'promote', 'sculpt'], 'participate', 'They take part.', 'بيشاركوا.'],
+    ['p2a_gallery', ['The artist received ___', 'after his work was displayed.'], ['recognition', 'participate', 'national'], 'recognition', 'People noticed and praised his work.', 'الناس لاحظت شغله ومدحته.'],
+    ['p2a_art_class', ['The school organized an exhibition', 'to ___ creativity.'], ['promote', 'participate', 'sculptor'], 'promote', 'To help creativity grow and be known.', 'عشان الإبداع يكبر ويتعرف.'],
+    ['p2a_modern_sculpt', ['A ___ makes statues', 'from stone, wood or clay.'], ['sculptor', 'gallery', 'message'], 'sculptor', 'A person who shapes materials into statues.', 'شخص بيشكّل الخامات لتماثيل.']]);
+}
+async function mission4() {   // the Hidden Island, pp 65-66
+  set('photo', { img: 'p2a_boys_sailing' });
+  g.say(T('Mission 4: four friends sail to the Hidden Island!', 'المهمة ٤: أربع أصحاب مسافرين للجزيرة المخفية!'), 'point'); await g.next();
+  await gaps([['p2a_boys_sailing', ['As they sailed, they', '___ the beauty of the sea.'], ['appreciated', 'packed', 'sketched'], 'appreciated', 'They enjoyed it and saw how good it was.', 'استمتعوا بيه وشافوا جماله.'],
+    ['p2a_boys_sailing', ['Faris said: “We have the', '___ to explore.”'], ['freedom', 'compass', 'thoughts'], 'freedom', 'The power to do what you want.', 'القدرة إنك تعمل اللي تحبه.'],
+    ['p2a_boys_sailing', ['They packed a ___', 'to find the way.'], ['compass', 'freedom', 'island'], 'compass', 'A tool that shows direction.', 'أداة بتوري الاتجاه.'],
+    ['p2a_shy_boy', ['Sami felt ___ to share', 'his ideas for the first time.'], ['free', 'angry', 'lost'], 'free', 'They listened to everyone’s ideas.', 'كانوا بيسمعوا أفكار الكل.'],
+    ['p2a_boys_sailing', ['They were all different,', 'but they ___ each other’s thoughts.'], ['respected', 'ignored', 'forgot'], 'respected', 'It is a kind and polite way to treat others.', 'طريقة محترمة ولطيفة في معاملة الناس.']]);
+}
+async function mission5() {   // Let's Talk, pp 67-68
+  set('photo', { img: 'p2a_guide_tourist' });
+  g.say(T('Mission 5: a tour guide and a tourist talk about modern art.', 'المهمة ٥: مرشدة وزائر بيتكلموا عن الفن الحديث.'), 'point'); await g.next();
+  await gaps([['p2a_guide_tourist', ['Wow! This painting', 'is so ___.'], ['amazing', 'fabric', 'deserves'], 'amazing', 'It means wonderful.', 'يعني رائع.'],
+    ['p2a_gallery', ['The artist used different', '___ like fabric and metal.'], ['materials', 'original', 'recognition'], 'materials', 'Things you make art from.', 'حاجات بتعمل منها الفن.'],
+    ['p2a_modern_sculpt', ['The artist used different materials', 'like ___ and metal.'], ['fabric', 'creativity', 'amazing'], 'fabric', 'It is soft cloth.', 'قماش ناعم.'],
+    ['p2a_guide_tourist', ['He used a lot of', 'imagination and ___.'], ['creativity', 'fabric', 'recognition'], 'creativity', 'It goes together with imagination.', 'بتيجي مع الخيال.'],
+    ['p2a_gallery', ['He’s not famous yet, but', 'I think he ___ more recognition.'], ['deserves', 'creativity', 'original'], 'deserves', 'He should get it.', 'يستاهلها.']]);
+}
+async function mission6() {   // the email and the assessment, pp 69-70
+  set('photo', { img: 'p2a_email_laptop' });
+  g.say(T('Mission 6: Ayman writes an email to Eyad about art. Help him finish it!', 'المهمة ٦: أيمن بيكتب إيميل لإياد عن الفن. ساعده يكمّله!'), 'point'); await g.next();
+  await gaps([['p2a_email_laptop', ['Art is much more than', 'just ___.'], ['painting', 'sculpture', 'fabric'], 'painting', 'The subject of the email asks about it.', 'عنوان الإيميل بيسأل عنها.'],
+    ['p2a_art_class', ['An ___ can be a painter,', 'a musician or a writer.'], ['artist', 'actress', 'symbol'], 'artist', 'A person who creates art.', 'شخص بيبدع فنًّا.'],
+    ['p2a_theatre', ['Amina Rizk is a famous', 'Egyptian ___.'], ['actress', 'artist', 'painting'], 'actress', 'A woman who acts.', 'سيدة بتمثل.'],
+    ['p2a_s_loves_drawing', ['She loves drawing,', '___ she takes an art class every week.'], ['so', 'but', 'although'], 'so', 'Taking a class is the result.', 'الحصة هي النتيجة.'],
+    ['p2a_s_competition', ['The painting was colorful,', '___ it didn’t win the competition.'], ['but', 'so', 'because'], 'but', 'The two ideas are opposite.', 'الفكرتين عكس بعض.'],
+    ['p2a_art_class', ['He didn’t finish the sculpture', '___ he ran out of time.'], ['because', 'so', 'although'], 'because', 'Running out of time is the reason.', 'ضيق الوقت هو السبب.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: 'because / so', value: 'r', c: 0 }, { label: 'but / although', value: 'c', c: 1 }];
+  const W = [['I was hungry, so I made a sandwich.', 'r', 's_hungry'], ['Malik wanted to go out, but it was raining.', 'c', 's_rainy'],
+    ['I was nervous because it was my first time on stage.', 'r', 's_nervous_stage'], ['I failed my first test, but I didn’t give up.', 'c', 's_failed_test'],
+    ['He studied hard, so he passed the exam.', 'r', 's_passed'], ['Although he was afraid, he gave the presentation.', 'c', 's_presentation'],
+    ['I felt tired, so I went to bed early.', 'r', 's_tired_bed'], ['The painting was colorful, but it didn’t win.', 'c', 's_competition'],
+    ['She loves drawing, so she takes an art class.', 'r', 's_loves_drawing'], ['He didn’t take an umbrella, so he got wet.', 'r', 's_wet'],
+    ['Rodayna stayed home because she was unwell.', 'r', 's_unwell'], ['Although it was hot, they kept playing football.', 'c', 's_football']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p2a_' + p), box: '0 0 100 100', why: ans === 'r' ? 'because shows a reason; so shows a result.' : 'but and although show a contrast.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Is it a reason or result, or a contrast?', 'سبب ونتيجة ولا تعارض؟'),
+    intro: T('Speed Round! Is the sentence a reason or result (because, so) or a contrast (but, although)? Be quick!', 'جولة السرعة! الجملة سبب ونتيجة (because وso) ولا تعارض (but وalthough)؟ بسرعة!'),
+    think: T('Reason or contrast?', 'سبب ولا تعارض؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk through the art studio: learn the words of art, join sentences with because, so, but and although, meet the sculptor Mokhtar, sail to the Hidden Island, talk about modern art and finish an email. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! اتمشّى في استوديو الفن: تعلّم كلمات الفن، واربط الجمل بـ because وso وbut وalthough، وتعرّف على النحّات مختار، وسافر للجزيرة المخفية، وتكلّم عن الفن الحديث وكمّل إيميل. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of art, the connectors because, so, but and although, the story of Mokhtar, the Hidden Island, the museum talk and the email. Next, try the questions of this unit.', 'بقيت تعرف كلمات الفن، وأدوات الربط، وقصة مختار، والجزيرة المخفية، وحوار المتحف، والإيميل. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
