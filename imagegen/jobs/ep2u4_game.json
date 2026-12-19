@@ -1,0 +1,82 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, big friendly eyes, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. People are Egyptian teenagers or children with dark hair,  No pyramids, no hieroglyphs, no text anywhere. Paintings on walls are abstract colourful shapes only, no letters.",
+ "images": [
+  {
+   "file": "p2a_clay",
+   "seed": 7100,
+   "n": 2,
+   "prompt": "a lump of grey-brown modelling clay with two wooden sculpting tools on a wooden table, no people."
+  },
+  {
+   "file": "p2a_fabric",
+   "seed": 7101,
+   "n": 2,
+   "prompt": "a pile of folded colourful cloth pieces in red, blue, yellow and green on a wooden shelf, no people."
+  },
+  {
+   "file": "p2a_artwork",
+   "seed": 7102,
+   "n": 2,
+   "prompt": "one framed colourful abstract painting hanging alone on a plain white gallery wall, no people."
+  },
+  {
+   "file": "p2a_s_failed_test",
+   "seed": 7103,
+   "n": 2,
+   "prompt": "a boy about twelve looking at a test paper with red circles, then smiling and opening his notebook to try again, determined."
+  },
+  {
+   "file": "p2a_s_presentation",
+   "seed": 7104,
+   "n": 2,
+   "prompt": "a boy about twelve giving a presentation in front of his class standing beside a screen that is blank, clasping his hands, nervous but speaking."
+  },
+  {
+   "file": "p2a_s_passed",
+   "seed": 7105,
+   "n": 2,
+   "prompt": "a happy boy about twelve holding up a test paper with a big green tick on it, books on his desk."
+  },
+  {
+   "file": "p2a_s_unfinished",
+   "seed": 7106,
+   "n": 2,
+   "prompt": "a girl about twelve looking worried at an unfinished clay sculpture on a table beside a wall clock with no numbers."
+  },
+  {
+   "file": "p2a_s_competition",
+   "seed": 7107,
+   "n": 2,
+   "prompt": "a school art competition hall with a colourful painting on a stand with no ribbon next to other paintings with golden ribbons, a girl looking at her painting."
+  },
+  {
+   "file": "p2a_s_loves_drawing",
+   "seed": 7108,
+   "n": 2,
+   "prompt": "a happy girl about twelve drawing at a table in an art class with pencils and a big sketchbook."
+  },
+  {
+   "file": "p2a_s_wet",
+   "seed": 7109,
+   "n": 2,
+   "prompt": "a boy about twelve standing in heavy rain without an umbrella, completely wet, shivering."
+  },
+  {
+   "file": "p2a_s_unwell",
+   "seed": 7110,
+   "n": 2,
+   "prompt": "a girl about twelve lying in bed under a blanket with a thermometer, looking unwell, a glass of water on the bedside table."
+  },
+  {
+   "file": "p2a_s_football",
+   "seed": 7111,
+   "n": 2,
+   "prompt": "three boys about twelve playing football on a very hot sunny day, sweating but smiling."
+  }
+ ]
+}
