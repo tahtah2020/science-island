@@ -59,7 +59,7 @@ IDEAS.push(
       term('easy', 'An object made by shaping materials like stone or wood.', 'sculpture', ['artwork', 'material', 'special'], 'It can be made of smooth stone or shiny metal.', T),
       fill('easy', 'Something worth a lot of money is ___.', 'valuable', ['original', 'special'], 'Think about a very expensive painting.', T),
       fill('easy', 'Something more important than usual is ___.', 'special', ['valuable', 'original'], 'Each piece shows the artist’s ___ touch.'),
-      mc('medium', 'What does “original” mean?', 'the first copy of its kind', ['worth a lot of money', 'more important than usual', 'a piece of creative work'], 'It is not a copy of anything else.'),
+      mc('medium', 'What does “original” mean?', 'the first copy of its kind', ['worth a lot of money', 'more important than usual', 'a piece of creative work'], 'It is not like anything made before.'),
       match('Match the words to their meanings.', ['artwork', 'sculpture', 'special', 'valuable', 'original'],
         ['a piece of creative work', 'an object made by shaping materials like stone, wood, etc.', 'more important than usual', 'worth a lot of money', 'the first copy of its kind'], 'Do the two longest meanings last.')
     ] },
@@ -94,7 +94,7 @@ IDEAS.push(
     explain: 'Some galleries are full of amazing paintings, and there are also lively places with exciting performances. Every artwork has a special message from the artist, like a hidden story or a strong feeling. Art is a world language because it expresses feelings and ideas that everyone can understand without words.',
     variants: [
       mc('easy', 'Besides paintings, what can you see in lively places?', 'exciting performances', ['empty shelves', 'old newspapers', 'plain walls'], 'The text says the places are “lively”.'),
-      mc('medium', 'What message does the passage suggest every artwork carries?', 'A hidden story or emotional meaning', ['A copy of the artist’s previous work', 'Instructions on how to make artwork', 'A historical fact or date'], 'Look for “hidden” in the last paragraph.'),
+      mc('medium', 'What message does the passage suggest every artwork carries?', 'A hidden story or emotional meaning', ['A copy of the artist’s previous work', 'Instructions on how to make artwork', 'A historical fact or date'], 'Read the last paragraph: what does every artwork have?'),
       mc('medium', 'What can you discover when you look closely at a piece of art?', 'a hidden story or a strong feeling', ['the price of the frame', 'the name of the shop', 'the weather outside'], 'Look at the sentence after “special message”.'),
       mc('medium', 'Why is art considered a world language?', 'It expresses feelings and ideas everyone can understand without words.', ['It uses only English words.', 'It is taught in every school.', 'It is always very expensive.'], 'Read the speech bubble on page 60.', pic('art_class'))
     ] },
@@ -236,7 +236,7 @@ IDEAS.push(
     explain: 'In a quiet coastal town, four friends — Hany, Faris, Malik and Sami — loved to explore. One sunny morning they found an old map that showed a “Hidden Island” across the sea. Hany, the bravest, said, “Let’s go on an adventure!”',
     variants: [
       mc('easy', 'What did the group of friends find one sunny morning?', 'an old map', ['a boat', 'a compass', 'a treasure box'], 'Read the first paragraph.', Object.assign({}, pic('boys_sailing'), T)),
-      mc('easy', 'Who was the bravest friend who suggested going on an adventure?', 'Hany', ['Faris', 'Malik', 'Sami'], 'The text says “Hany, the bravest”.', T),
+      mc('easy', 'Who was the bravest friend who suggested going on an adventure?', 'Hany', ['Faris', 'Malik', 'Sami'], 'He is the first friend who speaks after they find the map.', T),
       mc('easy', 'The friends found an old map that showed a “Hidden Island” across the ___.', 'sea', ['mountain', 'forest', 'river'], 'They went there by boat.'),
       mc('medium', 'How many friends are in the story?', 'four', ['two', 'three', 'five'], 'Count the names in the first sentence.'),
       mc('medium', 'Who said, “We have the freedom to explore, but we must respect nature and each other”?', 'Faris', ['Hany', 'Malik', 'Sami'], 'He “added” after Hany.')
