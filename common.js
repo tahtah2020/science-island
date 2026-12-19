@@ -102,21 +102,22 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   function guestPlayed() { const pr = prof(); return (pr.xp || 0) > 0 || (pr.log || []).length > 0; }
   function guestGate() {
     const p = player(); if (!p || !p.guest) return;
-    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    let page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (!/\.html$/.test(page)) page += '.html';   // Cloudflare serves /chapters without .html (owner, 19 Dec 2026)
     if (GATE_FREE.includes(page) || (GATE_FIRST.includes(page) && !guestPlayed())) return;
     if (document.getElementById('siGate')) return;
     codeCss();
     const o = document.createElement('div');
     o.id = 'siGate'; o.className = 'rt-ov'; o.style.zIndex = '9999'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
     if (isAr()) o.dir = 'rtl';
-    const back = !GATE_FIRST.includes(page);
+    const back = true;   // «رجوع» always leaves to the home page, where the name can be written or another player chosen (owner, 19 Dec 2026)
     o.innerHTML = `<div class="rt-p" style="text-align:center"><img src="assets/parrot_wave.png" alt="" style="width:86px;height:auto">
       <h2 style="margin:4px 0 6px;font-size:20px">✍️ ${T('Write your name to go on', 'سجّل اسمك علشان تكمّل')}</h2>
       <p style="margin:6px 0 10px;line-height:1.6">${T('Your points stay with you. After that the games, Challenge a friend and Motafawek Stars are open.', 'نقاطك هتفضل معاك. بعد التسجيل الألعاب و«اتحدى صاحبك» ونجوم متفوّق هتفتح لك.')}</p>
       <div class="si-acts" style="justify-content:center"><button class="btn" type="button" data-gp="m">👦 ${T('Boy', 'ولد')}</button><button class="btn" type="button" data-gp="f">👧 ${T('Girl', 'بنت')}</button></div>
       <input class="rt-in" type="text" dir="auto" maxlength="14" autocomplete="given-name" placeholder="${T('First name', 'الاسم الأول')}" aria-label="${T('First name', 'الاسم الأول')}" style="margin-top:10px">
       <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;white-space:pre-line"></p>
-      <div class="si-acts" style="justify-content:center">${back ? `<a class="btn" href="${CHAPTERS_PAGE}" data-k="back">${T('Back', 'رجوع')}</a>` : ''}<button class="btn primary" type="button" data-k="ok">${T('Save', 'احفظ')}</button></div></div>`;
+      <div class="si-acts" style="justify-content:center">${back ? `<a class="btn" href="${HOME}" data-k="back">${T('Back', 'رجوع')}</a>` : ''}<button class="btn primary" type="button" data-k="ok">${T('Save', 'احفظ')}</button></div></div>`;
     document.body.appendChild(o);
     let g = '';
     const inp = o.querySelector('input'), msg = o.querySelector('.si-nmsg');
