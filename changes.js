@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-19', title: 'Prep 2 English Unit 3: Facing Challenges',
+    items: [
+      { text: 'New unit: Facing Challenges (33 ideas, 205 questions) with the game Challenge Climb', links: [{ label: 'Challenge Climb', href: 'english-challenges.html', ch: 'ch' }] }
+    ] },
   { date: '2026-12-18', title: 'Prep 2 Studies: new tablet, Indus seal and library pictures',
     items: [
       { text: 'صور جديدة: لوح طين بعلامات مسمارية وقلم قصب، ختم السند المربع، ومكتبة الإسكندرية بلفائف البردي' }

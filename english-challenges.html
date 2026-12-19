@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge Climb · Prep 2 · Unit 3 · Facing Challenges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261219t072454">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Challenge Climb!</noscript>
+<script src="firebase-config.js?v=20261219t072454"></script>
+<script src="chapters.js?v=20261219t072454"></script>
+<script src="common.js?v=20261219t072454"></script>
+<script src="english/p2_art.js?v=20261219t072454"></script>
+<script src="game_kit.js?v=20261219t072454"></script>
+<script>
+(() => {
+'use strict';
+/* Challenge Climb · the game of English Prep 2, Unit 3 "Facing Challenges" (ministry book "English Preparatory 2", term 1, pp 41-54).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2g_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the six words (traffic jam, flyover, monorail, tunnel, obstacle, stressed; p 43 ex 6, p 47 ex 5).
+   Stage 2 (Missions): 1 Overcoming challenges (lesson 1, pp 42-43) · 2 past simple and past continuous (lesson 2, pp 44-45) · 3 traffic challenges in Cairo (lesson 3, pp 46-47)
+                       4 the Little Inventor, Chapter Three (lesson 4, pp 48-49) · 5 Let's Talk (lesson 5, pp 50-51) · 6 the power of facing challenges (lesson 6, pp 52-53).  ?m=N opens mission N.
+   Stage 3 (Speed Round): keep going or give up? (lessons 1, 4 and 5). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u3', logo: '🧗', title: ['Challenge Climb', 'تسلّق التحدي'], sub: ['Unit 3 · Facing Challenges', 'الوحدة 3 · مواجهة التحديات'],
+  bg: 'english/assets/bg_ep2u3.svg', bgc: '#fde6d3', label: ['Courage, past tenses, Cairo’s traffic, a story, a talk and a paragraph', 'الشجاعة وأزمنة الماضي وزحمة القاهرة وقصة وحوار وفقرة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p2g_courage' });
+  g.say(T('Welcome, climber! Every challenge is a mountain, and every step counts. Let’s learn the words we need.', 'أهلًا يا متسلّق! كل تحدٍّ زي جبل، وكل خطوة بتفرق. تعالى نتعلّم الكلمات اللي محتاجينها.'), 'wave');
+  await g.next();
+  await tapIt('ch6', 'chJam', 'Tap: <b>traffic jam</b>.', 'اضغط على: traffic jam (زحمة مرور).', 'Long lines of cars that cannot move.', 'صفوف طويلة من العربيات مش بتتحرك.', 'traffic jam');
+  await tapIt('ch6', 'chFlyover', 'Tap: <b>flyover</b>.', 'اضغط على: flyover (كوبري علوي).', 'A road that passes over another road on a bridge.', 'طريق بيعدّي فوق طريق تاني على كوبري.', 'flyover');
+  await tapIt('ch6', 'chMonorail', 'Tap: <b>monorail</b>.', 'اضغط على: monorail (قطار أحادي القضيب).', 'A train that runs on a single rail above the ground.', 'قطار بيمشي على قضيب واحد فوق الأرض.', 'monorail');
+  await tapIt('ch6', 'chTunnel', 'Tap: <b>tunnel</b>.', 'اضغط على: tunnel (نفق).', 'A passage built through a mountain.', 'ممر متبني جوّه جبل.', 'tunnel');
+  await tapIt('ch6', 'chObstacle', 'Tap: <b>obstacle</b>.', 'اضغط على: obstacle (عقبة).', 'Something that blocks your path.', 'حاجة بتقف في طريقك.', 'obstacle');
+  await tapIt('ch6', 'chStress', 'Tap: <b>stressed</b>.', 'اضغط على: stressed (متوتر).', 'Feeling worried or under pressure.', 'إحساس بالقلق والضغط.', 'stressed');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Overcoming challenges, pp 42-43
+  set('photo', { img: 'p2g_soha_hard' });
+  g.say(T('Mission 1: help Soha overcome her challenge!', 'المهمة ١: ساعد سها تتغلب على التحدي بتاعها!'), 'point'); await g.next();
+  await gaps([['p2g_soha_hard', ['Soha faced a new ___', 'in her English class.'], ['challenge', 'obstacle', 'courage'], 'challenge', 'A difficult situation or task.', 'موقف أو مهمة صعبة.'],
+    ['p2g_quiz_paper', ['After failing a quiz,', 'she felt ___.'], ['discouraged', 'proud', 'excited'], 'discouraged', 'The quiz did not go well.', 'الامتحان ما كانش كويس.'],
+    ['p2g_soha_study', ['Soha showed ___ and', 'practiced with a friend.'], ['determination', 'obstacle', 'mistake'], 'determination', 'Not giving up easily.', 'إنك ما تستسلمش بسهولة.'],
+    ['p2g_t_obstacle', ['Each grammar rule felt', 'like an ___.'], ['obstacle', 'courage', 'honesty'], 'obstacle', 'Something that blocks your path.', 'حاجة بتقف في طريقك.'],
+    ['p2g_quiz_tick', ['She passed her next quiz', 'and felt ___ of herself.'], ['proud', 'lazy', 'sorry'], 'proud', 'She did well and felt good about it.', 'نجحت وحسّت إنها عملت حاجة كويسة.'],
+    ['p2g_late_school', ['“I’m always late for school.”', '“You ___ go to bed early.”'], ['should', 'shouldn’t', 'suggest'], 'should', 'It gives advice.', 'بتدّي نصيحة.']]);
+}
+async function mission2() {   // past simple and past continuous, pp 44-45
+  set('photo', { img: 'p2g_fall_run' });
+  g.say(T('Mission 2: past simple and past continuous! One action was in progress when another action interrupted it.', 'المهمة ٢: الماضي البسيط والماضي المستمر! فعل كان شغّال، وفعل تاني قاطعه.'), 'point'); await g.next();
+  await gaps([['p2g_walk_friend', ['While I ___ to school,', 'I saw my friend.'], ['was walking', 'walked', 'am walking'], 'was walking', 'The walking was in progress.', 'المشي كان شغّال.'],
+    ['p2g_dinner_phone', ['We ___ dinner when', 'the phone rang.'], ['were eating', 'ate', 'was eating'], 'were eating', 'We = more than one person; the dinner was in progress.', 'We = أكتر من واحد، والعشا كان شغّال.'],
+    ['p2g_rain_walk', ['As I was walking to school,', 'it ___ to rain.'], ['began', 'was beginning', 'begins'], 'began', 'A short action that interrupted.', 'فعل قصير قاطع.'],
+    ['p2g_flat_tire', ['My dad was driving to work', 'when he ___ a flat tire.'], ['had', 'was having', 'has'], 'had', 'A short action that interrupted.', 'فعل قصير قاطع.'],
+    ['p2g_class_quiet', ['The students were working quietly', 'when the teacher ___ in.'], ['came', 'was coming', 'comes'], 'came', 'A short action that interrupted.', 'فعل قصير قاطع.'],
+    ['p2g_lights_out', ['While they were playing online games,', 'the lights ___.'], ['went out', 'were going out', 'go out'], 'went out', 'A short action that interrupted the game.', 'فعل قصير قاطع اللعب.']]);
+}
+async function mission3() {   // traffic challenges, pp 46-47
+  set('photo', { img: 'p2g_t_jam' });
+  g.say(T('Mission 3: Cairo has a big traffic problem. Let’s find the solutions!', 'المهمة ٣: القاهرة عندها مشكلة زحمة كبيرة. تعالى نلاقي الحلول!'), 'point'); await g.next();
+  await gaps([['p2g_t_jam', ['Every day there is a big', 'traffic ___ on the streets.'], ['jam', 'tunnel', 'bridge'], 'jam', 'The cars cannot move.', 'العربيات مش بتتحرك.'],
+    ['p2g_pollution', ['Too many cars cause ___,', 'and the air gets dirty.'], ['pollution', 'flyovers', 'tunnels'], 'pollution', 'Dirty air is one result.', 'الهوا الوحش واحدة من النتايج.'],
+    ['p2g_t_flyover', ['A new ___ was built to help', 'cars cross the busy road below.'], ['flyover', 'tunnel', 'monorail'], 'flyover', 'The cars cross above the road.', 'العربيات بتعدّي من فوق الطريق.'],
+    ['p2g_t_monorail', ['The city uses a ___ to help', 'people travel above the streets.'], ['monorail', 'tunnel', 'flyover'], 'monorail', 'A train that runs on one rail.', 'قطار بيمشي على قضيب واحد.'],
+    ['p2g_exam_desk', ['During exams, I often', 'feel very ___.'], ['stressed', 'proud', 'brave'], 'stressed', 'Feeling worried or under pressure.', 'إحساس بالقلق والضغط.'],
+    ['p2g_bus_bike', ['In big cities, it’s easier to', '___ around using buses or trains.'], ['move', 'stop', 'hide'], 'move', 'To travel from place to place.', 'إنك تسافر من مكان لمكان.']]);
+}
+async function mission4() {   // the Little Inventor, Chapter Three, pp 48-49
+  set('photo', { img: 'p2g_amal_fair' });
+  g.say(T('Mission 4: it is the day of the Creative Fair. Help Amal inspire others!', 'المهمة ٤: النهارده يوم معرض الإبداع. ساعد أمل تلهم غيرها!'), 'point'); await g.next();
+  await gaps([['p2g_fair_tables', ['On the day of the fair,', 'the children ___ their work.'], ['displayed', 'inspired', 'admired'], 'displayed', 'They showed it to the visitors.', 'عرضوه على الزوار.'],
+    ['p2g_amal_robot', ['Amal stood ___', 'with her robot.'], ['proudly', 'angrily', 'slowly'], 'proudly', 'She felt good about her work.', 'كانت فخورة بشغلها.'],
+    ['p2g_clapping', ['The children who once laughed', 'now ___ her hard work.'], ['admired', 'ignored', 'criticized'], 'admired', 'They liked it a lot.', 'اتبسطوا بيه جدًا.'],
+    ['p2g_teacher_smile', ['The teacher said Amal showed', 'determination and ___.'], ['honesty', 'sadness', 'humor'], 'honesty', 'Telling the truth.', 'إنك تقول الحقيقة.'],
+    ['p2g_amal_fair', ['Amal showed ___ to others', 'and felt proud.'], ['empathy', 'anger', 'fear'], 'empathy', 'Understanding how others feel.', 'إنك تفهم إحساس غيرك.'],
+    ['p2g_inspire', ['Amal ___ others to follow', 'their dreams.'], ['inspired', 'displayed', 'criticized'], 'inspired', 'She was a role model for them.', 'كانت قدوة ليهم.']]);
+}
+async function mission5() {   // Let's Talk, pp 50-51
+  set('photo', { img: 'p2g_hany_speech' });
+  g.say(T('Mission 5: Hany and Samy talk about a big challenge.', 'المهمة ٥: هاني وسامي بيتكلموا عن تحدٍّ كبير.'), 'point'); await g.next();
+  await gaps([['p2g_hany_speech', ['Hany gave a short ___', 'to his class.'], ['speech', 'mistake', 'research'], 'speech', 'He stood and spoke to everyone.', 'وقف وتكلم قدام الكل.'],
+    ['p2g_hany_speech', ['Hany felt ___ because he', 'made a mistake.'], ['discouraged', 'proud', 'honest'], 'discouraged', 'He felt less hopeful.', 'حسّ إن الأمل قلّ.'],
+    ['p2g_samy_hany', ['“I just told myself', 'to stay ___.”'], ['calm', 'late', 'angry'], 'calm', 'Quiet and relaxed.', 'هادي ومرتاح.'],
+    ['p2g_research', ['“I am not sure, so I will', 'do more ___.”'], ['research', 'mistake', 'speech'], 'research', 'Looking for more information.', 'تدوّر على معلومات أكتر.'],
+    ['p2g_samy_hany', ['“It takes a lot of ___', 'to say that.”'], ['courage', 'obstacle', 'research'], 'courage', 'Being brave.', 'إنك تكون شجاع.'],
+    ['p2g_father_daughter', ['“___, Dad. I’m really', 'nervous about tomorrow.”'], ['To be honest', 'I agree', 'Really'], 'To be honest', 'She tells her real feeling.', 'بتقول إحساسها الحقيقي.']]);
+}
+async function mission6() {   // the power of facing challenges, pp 52-53
+  set('photo', { img: 'p2g_amina_dry' });
+  g.say(T('Mission 6: help Amina’s garden grow, then learn how to write a paragraph!', 'المهمة ٦: ساعد جنينة أمينة تكبر، وبعدين اتعلّم إزاي تكتب فقرة!'), 'point'); await g.next();
+  await gaps([['p2g_amina_dry', ['Amina wanted to grow a small', 'vegetable ___.'], ['garden', 'tunnel', 'robot'], 'garden', 'A place where plants grow.', 'مكان بتكبر فيه النباتات.'],
+    ['p2g_amina_dry', ['The ___ in her yard', 'was very dry.'], ['soil', 'robot', 'bridge'], 'soil', 'Plants grow in it.', 'النباتات بتكبر فيها.'],
+    ['p2g_amina_water', ['Every day, she ___', 'the soil.'], ['watered', 'copied', 'painted'], 'watered', 'She used a watering can.', 'استخدمت براد ماية.'],
+    ['p2g_amina_leaves', ['After a few weeks, small green', '___ began to appear.'], ['leaves', 'cars', 'robots'], 'leaves', 'They grow on plants.', 'بتطلع على النباتات.'],
+    ['p2g_writing', ['A paragraph starts with', 'a ___ sentence.'], ['topic', 'concluding', 'long'], 'topic', 'It tells the reader what the paragraph is about.', 'بتقول للقارئ الفقرة عن إيه.'],
+    ['p2g_writing', ['A paragraph ends with', 'a ___ sentence.'], ['concluding', 'topic', 'supporting'], 'concluding', 'It summarizes the idea.', 'بتلخّص الفكرة.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: 'Keep going', value: 'g', c: 0 }, { label: 'Give up', value: 'b', c: 1 }];
+  const W = [['Soha practiced with a friend.', 'g', 's_practice_friend'], ['She pushed her test paper away and stopped trying.', 'b', 's_stop_quiz'],
+    ['Amal tested her robot again.', 'g', 's_test_robot'], ['He closed his book and said, “It is too hard.”', 'b', 's_close_book'],
+    ['She asked her teacher for help.', 'g', 's_ask_teacher'], ['He took it step by step.', 'g', 's_step_by_step'],
+    ['He did not ask anyone for help and stopped.', 'b', 's_no_help'], ['Hany stayed calm and finished his speech.', 'g', 's_calm_speech'],
+    ['She ignored the problem and did nothing.', 'b', 's_ignore'], ['I watched videos to learn the rule.', 'g', 's_videos'],
+    ['He said, “I will never try again.”', 'b', 's_never_again'], ['She did more research to find the answer.', 'g', 's_research']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p2g_' + p), box: '0 0 100 100', why: ans === 'g' ? 'Keep going: this is determination.' : 'Giving up does not solve the challenge.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Does this person keep going or give up?', 'الشخص ده بيكمّل ولا بيستسلم؟'),
+    intro: T('Speed Round! Does the person keep going or give up? Be quick!', 'جولة السرعة! الشخص بيكمّل ولا بيستسلم؟ بسرعة!'),
+    think: T('Keep going or give up?', 'يكمّل ولا يستسلم؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Climb past every obstacle: learn the words of courage, tell the past simple from the past continuous, solve Cairo’s traffic jams, help Amal inspire others, talk with Hany and write a paragraph. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! اتسلّق وتخطّى كل عقبة: تعلّم كلمات الشجاعة، وفرّق بين الماضي البسيط والماضي المستمر، وحُلّ زحمة القاهرة، وساعد أمل تلهم غيرها، وتكلّم مع هاني واكتب فقرة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of courage, the past simple and the past continuous, Cairo’s traffic solutions, Amal’s story, Hany’s talk and how to build a paragraph. Next, try the questions of this unit.', 'بقيت تعرف كلمات الشجاعة، والماضي البسيط والماضي المستمر، وحلول زحمة القاهرة، وقصة أمل، وحوار هاني، وإزاي تبني فقرة. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
