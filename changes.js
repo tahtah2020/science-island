@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-20', title: 'أسئلة جديدة للتربية الإسلامية للصف الثالث (من تقييمات الأسابيع)',
+    items: [
+      { text: '١٣ سؤالًا جديدًا في الوحدات الثلاث: إكمال آية الجمعة ٩، والثقة بالله في كل وقت، ومعاملة الكافرين في الغاشية والطارق، وشكر النعم، والصداقة' }
+    ] },
   { date: '2026-12-20', title: 'Islamic Education Prep 2 · Unit 3: Monotheism',
     items: [
       { text: 'New unit «التوحيد» (7 lessons, 283 questions) with the game «درب التوحيد» and new pictures', links: [{ label: 'Gate of Tawhid', href: 'islamic-tawhid.html', ch: 'ip2u3' }] }
