@@ -369,9 +369,15 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   function raceKey(date = new Date()) { const d = new Date(weekKey(date) + 'T00:00:00'); d.setDate(d.getDate() + 6); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
   /* a Boss question answered right (quiz.html) → the «صيّاد التحديات» badge */
   function countBoss() { updateProf(p => { p.boss = (p.boss || 0) + 1; }); }
+  /* «صديق متفوّق» (owner, 20 Dec 2026): a day counts when the child finishes an activity that gives points; 6 different days
+     in the same week (Saturday to Friday) earn the badge. p.wd = the last dates played (a list: sync joins the lists of two devices). */
+  function markDay(p) { const t = today(), l = Array.isArray(p.wd) ? p.wd : []; if (l.indexOf(t) < 0) { l.push(t); l.sort(); } p.wd = l.slice(-14); }
+  const FRIEND_DAYS = 6;
+  function daysThisWeek() { const w = weekKey(), l = prof().wd; return Array.isArray(l) ? l.filter(d => d >= w && d <= today()).length : 0; }
   /* badges shown under the name on «نجوم متفوّق»: "fire:5,sub:math,boss:12,adv:3,full:4" */
   function badges() {
     const p = prof(), out = [], st = dailyState().streak;
+    if (daysThisWeek() >= FRIEND_DAYS) out.push('friend:' + Math.min(7, daysThisWeek()));
     if (st >= 2) out.push('fire:' + st);
     const sx = Object.entries(p.sx || {}).sort((a, b) => b[1] - a[1]); if (sx[0] && sx[0][1] >= 150) out.push('sub:' + sx[0][0]);
     if ((p.boss || 0) >= 5) out.push('boss:' + p.boss);
@@ -481,7 +487,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     banked = Math.max(0, Math.round(banked || 0));
     let rate = repeatRate(); if (!banked) updateProf(p => { countPlay(p); rate = sessRate[actKey()]; }); n = Math.max(0, Math.round((n || 0) * rate));
     let b = 0, a = 0; updateProf(p => {
-      countPlay(p); delete sessRate[actKey()]; a = p.xp || 0; const g = Math.max(0, n - banked); p.xp = a + g; noteGain(p, g, a); a = p.xp; b = Math.max(0, a - n);
+      countPlay(p); if (n > 0) markDay(p); delete sessRate[actKey()]; a = p.xp || 0; const g = Math.max(0, n - banked); p.xp = a + g; noteGain(p, g, a); a = p.xp; b = Math.max(0, a - n);
       logInto(p, Object.assign({ k: 'play', ch: p.cur || null }, info || {}, { x: n })); });
     clearTimeout(lbTimer); lbTimer = null;
     sync.dirty(); LB.submitWeek().catch(() => {}).then(() => setTimeout(rankToast, 1200));
@@ -995,6 +1001,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       return String(str || '').split(',').filter(Boolean).map(b => {
         const [k, v] = b.split(':'), n = +v || 0, f = g === 'f';
         if (k === 'fire') return { k, t: T(`🔥 ${n} days in a row`, n === 2 ? '🔥 يومين ورا بعض' : n <= 10 ? `🔥 ${n} أيام ورا بعض` : `🔥 ${n} يوم ورا بعض`) };
+        if (k === 'friend') return { k, vip: 1, t: T('🤝 Motafawek Friend', f ? '🤝 صديقة متفوّق' : '🤝 صديق متفوّق') };
         if (k === 'sub') return { k, t: T(`🏆 ${sub(v)} champion`, `🏆 ${f ? 'بطلة' : 'بطل'} ${sub(v)}`) };
         if (k === 'boss') return { k, t: T('👑 Boss hunter', f ? '👑 صيّادة التحديات' : '👑 صيّاد التحديات') };
         if (k === 'adv') return { k, t: T(`🗺️ Adventurer ×${n}`, `🗺️ ${f ? 'مغامِرة' : 'مغامِر'} ×${n}`) };

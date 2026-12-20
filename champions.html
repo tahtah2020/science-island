@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261219t205811">
+<link rel="stylesheet" href="common.css?v=20261220t090912">
 <style>
 /* «نجوم متفوّق» (7 Nov 2026): evening sky, golden pyramid, three boards, badges, level rings, team goal, «مكانك» bar, photos after approval */
 body{background:linear-gradient(180deg,#132b45 0%,#1f4a6e 45%,#2f6f95 100%);min-height:100svh}
@@ -114,6 +114,9 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
 .bdg{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .bdg span{font-size:11.5px;font-weight:800;background:#fff4d6;color:#7a5200;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .pd .bdg span{background:rgba(255,255,255,.16);color:#fff3cf}
+.bdg span.vip,.pd .bdg span.vip{background:linear-gradient(135deg,#ffe08a,#f2b134 55%,#e08a1a);color:#4a2f00;border:2px solid #fff3cf;padding:1px 10px;font-size:12.5px;box-shadow:0 0 0 2px #c98c10,0 0 10px rgba(242,177,52,.85);animation:vipGlow 2.4s ease-in-out infinite}
+@keyframes vipGlow{50%{box-shadow:0 0 0 2px #c98c10,0 0 16px rgba(255,214,102,1)}}
+@media (prefers-reduced-motion:reduce){.bdg span.vip{animation:none}}
 .empty{text-align:center;font-weight:800;color:#e3f2fb;padding:22px 8px}
 
 /* team goal */
@@ -258,10 +261,10 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   <div class="cel"><img src="assets/stars/reesho_crown.webp" alt=""><h3 id="celH"></h3><p id="celP"></p><button class="btn primary big" type="button" id="celOk" data-ar="يلّا نكمّل!">Let’s go!</button></div>
 </div>
 
-<script src="firebase-config.js?v=20261219t205811"></script>
-<script src="chapters.js?v=20261219t205811"></script>
-<script src="wardrobe_items.js?v=20261219t205811"></script>
-<script src="common.js?v=20261219t205811"></script>
+<script src="firebase-config.js?v=20261220t090912"></script>
+<script src="chapters.js?v=20261220t090912"></script>
+<script src="wardrobe_items.js?v=20261220t090912"></script>
+<script src="common.js?v=20261220t090912"></script>
 <script>
 (async () => {
   'use strict';
@@ -300,7 +303,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   }
   const badgesOf = (r, kind, i) => {
     const c = cards[r.id] || {}, list = LB.badgeList(c.bdg, c.g);
-    return list.length ? `<div class="bdg">${list.slice(0, 3).map(b => `<span>${esc(b.t)}</span>`).join('')}</div>` : '';
+    return list.length ? `<div class="bdg">${list.slice(0, 3).map(b => `<span${b.vip ? ' class="vip"' : ''}>${esc(b.t)}</span>`).join('')}</div>` : '';
   };
   const CROWN = `<svg class="crown" viewBox="-62 -76 124 88" aria-hidden="true"><path d="M-52 6 L-58 -52 L-27 -26 L0 -66 L27 -26 L58 -52 L52 6Z" fill="#f2b134" stroke="#c98c10" stroke-width="4" stroke-linejoin="round"/><rect x="-52" y="-6" width="104" height="14" rx="5" fill="#e09a14" stroke="#c98c10" stroke-width="3"/><circle cx="-58" cy="-54" r="7" fill="#e2603f"/><circle cx="0" cy="-68" r="8" fill="#23799f"/><circle cx="58" cy="-54" r="7" fill="#2e9e6b"/></svg>`;
 

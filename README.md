@@ -933,3 +933,5 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 - Picture prompts: objects (bags, bottles, cans, toys) have NO faces or eyes; draw at most 3 animals, never a herd or crowd.
 
 - **Photo notice (19 Dec 2026):** `chapters.html` shows a one-time popup (Reesho, 4 steps) telling each child he/she can add a photo on `champions.html` (owner approves it first). Seen flag `profile.phNote` (synced with the profile); not shown to the «Admin» player or while another popup is open (it comes on the next visit). Buttons: «روح للنجوم» / «فهمت».
+
+- **Badge «صديق متفوّق» (20 Dec 2026, owner):** `friend:N` in `SI.badges()` (common.js), shown first and gold (`.vip` in `champions.html`). A day counts when `addXP` finishes an activity that gives points: `markDay(p)` keeps `prof.wd` (the last 14 dates, a list, so sync joins two devices). 6 different days in the current week (Saturday to Friday, `weekKey()`) give the badge; the count restarts every Saturday. No change to the Firestore rules (`bdg` stays ≤ 80 characters). Nobody has it before Thu 24 Dec 2026 (the days are counted from 20 Dec).

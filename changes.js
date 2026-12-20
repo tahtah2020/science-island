@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-20', title: 'Badge: Motafawek Friend · شارة صديق متفوّق',
+    items: [
+      { text: 'New gold badge «صديق متفوّق»: a student who finishes an activity that gives points on 6 different days of the same week (Saturday to Friday) gets it on the Stars board.' }
+    ] },
   { date: '2026-12-19', title: 'Fix: Back button on the name window',
     items: [
       { text: 'The «رجوع» button of the «سجّل اسمك» window now leaves to the home page (before, it came back to the same window).' }
