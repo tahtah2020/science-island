@@ -1156,6 +1156,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip2u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip2u2.svg', quizBg: 'islamic/assets/bg_ip2u2.svg',
     questionsAr: 'islamic/questions_ip2u2_ar.js', art: 'islamic/ip2u2_art.js' },
+  { id: 'ip2u3', subject: 'islamic', grade: 'p2', n: 3, title: 'Monotheism', titleAr: 'التوحيد', icon: '☝️', tint: '#eef3e6', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Tawhid and the foundations of freedom', 'Surat Al-Jumuah (9-11)', 'Tanween rules: iqlab and ikhfa', 'Rulings of fasting', 'Events of years 7 and 8 AH', 'Umm Salamah, Mother of the Believers', 'The Muslim is tolerant with others'],
+    lessonsAr: ['التوحيد وأسس الحرية', 'سورة الجمعة (٩–١١)', 'أحكام التنوين: الإقلاب والإخفاء', 'من أحكام الصيام', 'أحداث السنتين السابعة والثامنة للهجرة', 'أم المؤمنين أم سلمة', 'المسلم متسامح مع الآخر'],
+    game: { href: 'islamic-tawhid.html', name: 'Gate of Tawhid', nameAr: 'درب التوحيد', icon: '☝️', hint: 'Tawhid, Surat Al-Jumuah, iqlab and ikhfa, fasting, the events of years 7 and 8, Umm Salamah and tolerance!', hintAr: 'التوحيد، وسورة الجمعة، والإقلاب والإخفاء، وأحكام الصيام، وأحداث السنتين، وأم سلمة، والتسامح!' },
+    map: { img: 'islamic/assets/map_ip2u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ip2u3.svg', quizBg: 'islamic/assets/bg_ip2u3.svg',
+    questionsAr: 'islamic/questions_ip2u3_ar.js', art: 'islamic/ip2u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

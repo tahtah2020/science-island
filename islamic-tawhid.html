@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate of Tawhid · Monotheism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261220t102532">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Gate of Tawhid.</noscript>
+<script src="firebase-config.js?v=20261220t102532"></script>
+<script src="chapters.js?v=20261220t102532"></script>
+<script src="common.js?v=20261220t102532"></script>
+<script src="game_kit.js?v=20261220t102532"></script>
+<script>
+(() => {
+'use strict';
+/* Gate of Tawhid «درب التوحيد» · the game of «التوحيد» (Islamic Education Prep 2, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): iqlab or ikhfa? (lesson 3: tanween)
+   Stage 2 (Missions): 1 tawhid · 2 Surat Al-Jumuah · 3 iqlab and ikhfa · 4 fasting · 5 years 7 and 8 AH · 6 Umm Salamah · 7 tolerance
+   Stage 3 (Speed Round): tolerance or fanaticism? (lesson 7)
+   Pictures islamic/assets/ip2_*.webp and ip2c_*.webp: places and things only. Never drawn: the Prophet, any companion, Umm Salamah, any person. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip2_mushaf' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#d6e8dc"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8f2ea" stroke="#b7d0bf" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3efe6"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ip2u3', logo: '☝️', title: ['Gate of Tawhid', 'درب التوحيد'], sub: ['Unit 3 · Monotheism', 'الوحدة 3 · التوحيد'],
+  bg: 'islamic/assets/bg_ip2u3.svg', bgc: '#e3efe6', label: ['Gate of Tawhid', 'درب التوحيد'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: iqlab or ikhfa? [word, answer, hint, explanation] */
+const IQ = 'إقلاب', IK = 'إخفاء';
+const WARM = [
+  ['﴿مِنْ بَعْدِ﴾', IQ, 'ما الحرف بعد النون الساكنة؟', 'بعد النون باء، فتُقلب ميمًا مخفاة.'],
+  ['﴿مِنْ قَبْلُ﴾', IK, 'ما الحرف بعد النون الساكنة؟', 'بعد النون قاف، وهي من حروف الإخفاء.'],
+  ['﴿سَمِيعٌ بَصِيرٌ﴾', IQ, 'انظر إلى الحرف بعد التنوين.', 'بعد التنوين باء، فهو إقلاب.'],
+  ['﴿أَنتُمْ﴾', IK, 'ما الحرف بعد النون الساكنة؟', 'بعد النون تاء، وهي من حروف الإخفاء.'],
+  ['﴿عَلِيمٌ بِذَاتِ الصُّدُورِ﴾', IQ, 'انظر إلى الحرف بعد التنوين.', 'بعد التنوين باء، فهو إقلاب.'],
+  ['﴿مِن دُونِ﴾', IK, 'ما الحرف بعد النون الساكنة؟', 'بعد النون دال، وهي من حروف الإخفاء.'],
+  ['﴿خَاوِيَةً بِمَا ظَلَمُوا﴾', IQ, 'انظر إلى الحرف بعد التنوين.', 'بعد التنوين باء، فهو إقلاب.'],
+  ['﴿يَوْمًا ثَقِيلًا﴾', IK, 'انظر إلى الحرف بعد التنوين.', 'بعد التنوين ثاء، وهي من حروف الإخفاء.']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, right, hint, why] = WARM[i];
+    set('ip2_mushaf');
+    g.say(i === 0 ? T(`Welcome to the Gate of Tawhid! Iqlab or ikhfa? ${what}`, `أهلًا بك في درب التوحيد! هل في هذه الكلمة إقلاب أم إخفاء؟ ${kw(what)}`)
+      : T(`Next: ${what}`, `والآن: ${kw(what)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [right, right === IQ ? IK : IQ], correct: right, hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · tawhid */
+  await ask('ip2c_one_lantern', 'Mission 1: tawhid means…', 'المهمة ١: التوحيد معناه:', ['إفراد الله وحده بالعبادة والألوهية', 'الإيمان بأكثر من إله', 'الاعتقاد بالحظ'], 'One Lord.', 'عبادة لله وحده.', 'صح! وهو أساس الإسلام.', 'point');
+  await ask('ip2c_starry_sky', 'Who created everything?', 'من أدلة وحدانية الله أن الكون كله:', ['خلقه الله وحده ويدبره', 'له أكثر من خالق', 'وجد بلا خالق'], 'Look at the order of the sky.', 'النظام يدل على مدبر واحد.', 'برافو!');
+  await ask('ip2c_open_cage', 'Tawhid and freedom…', 'التوحيد يحرر الإنسان من:', ['الخوف من غير الله والتعلق بالمخلوقين', 'العمل والاجتهاد', 'العلم والتعلم'], 'He fears only one.', 'عبودية لغير الله.', 'صح!');
+
+  /* Mission 2 · Al-Jumuah */
+  await ask('ip2c_minbar', 'Mission 2: when the call to Friday prayer is made…', 'المهمة ٢: إذا نودي للصلاة من يوم الجمعة فعلى المسلم أن:', ['يسعى إلى ذكر الله ويترك البيع', 'يستمر في البيع والشراء', 'يؤخر الصلاة'], 'Leave the work.', 'ترك الانشغال.', 'صح!', 'point');
+  await ask('ip2c_market_stalls', 'After the prayer…', 'بعد انقضاء الصلاة يجوز للمسلم أن:', ['ينتشر في الأرض ويبتغي من فضل الله', 'يترك العمل دائمًا', 'يمتنع عن الكلام'], 'The market opens again.', 'السعي في الرزق مباح.', 'برافو!');
+  await ask('ip2c_cart_goods', 'Complete the verse', 'أكمل: ﴿وَإِذَا رَأَوْا تِجَارَةً أَوْ لَهْوًا انفَضُّوا إِلَيْهَا وَتَرَكُوكَ ___﴾', ['قَائِمًا', 'نَائِمًا', 'غَائِبًا'], 'Standing in the khutbah.', 'كان يخطب.', 'صح!');
+
+  /* Mission 3 · iqlab and ikhfa */
+  await ask('ip2_mushaf', 'Mission 3: iqlab happens when the noon or tanween is followed by…', 'المهمة ٣: يقع الإقلاب إذا جاء بعد النون الساكنة أو التنوين:', ['حرف الباء', 'حرف الميم', 'حرف الهاء'], 'One letter only.', 'حرف واحد.', 'صح! يقلب الصوت ميمًا مخفاة.', 'point');
+  await ask('ip2_mushaf', 'How many ikhfa letters?', 'حروف الإخفاء عددها:', ['خمسة عشر حرفًا', 'ستة أحرف', 'حرف واحد'], 'More than ten.', 'تجمعها أوائل كلمات بيت من الشعر.', 'برافو!');
+  await ask('ip2_mushaf', 'What is the hukm of «يَوْمًا ثَقِيلًا»?', 'حكم التنوين في ﴿يَوْمًا ثَقِيلًا﴾:', ['إخفاء', 'إقلاب', 'إظهار'], 'Look at the letter after the tanween.', 'الحرف بعد التنوين ثاء.', 'صح!');
+
+  /* Mission 4 · fasting */
+  await ask('ip2c_crescent', 'Mission 4: fasting is…', 'المهمة ٤: الصيام ركن من أركان:', ['الإسلام', 'الإيمان', 'الإحسان'], 'One of five.', 'أحد الأركان الخمسة.', 'صح! وفيه تقوى القلوب.', 'point');
+  await ask('ip2c_toothbrush', 'Brushing teeth while fasting…', 'من تعمد ابتلاع بقايا معجون الأسنان وهو صائم:', ['يفسد صومه', 'يصح صومه', 'لا شيء عليه'], 'Intention matters.', 'ابتلع شيئًا عمدًا.', 'صح!');
+  await ask('ip2_travel_road', 'A traveller…', 'المسافر سفرًا مباحًا في رمضان:', ['له الفطر ويقضي بعد ذلك', 'يحرم عليه الفطر', 'يفطر ولا يقضي'], 'Mercy for the traveller.', 'من رحمة الله.', 'برافو!');
+  await ask('ip2c_incense', 'Strong scents…', 'يكره للصائم أن يتعمد استنشاق:', ['البخور والروائح القوية', 'الهواء النقي', 'رائحة الخبز'], 'It may reach the throat.', 'خشية وصولها للحلق.', 'صح!');
+  await ask('ip2c_food_basket', 'The fidya', 'الفدية التي يخرجها الشيخ الكبير العاجز عن الصوم هي:', ['إطعام مسكين عن كل يوم', 'صيام يوم آخر', 'صدقة مرة واحدة'], 'Feeding.', 'تتكرر مع كل يوم.', 'برافو!');
+
+  /* Mission 5 · years 7 and 8 AH */
+  await ask('ip2c_fortress', 'Mission 5: the Khaybar expedition happened in the year…', 'المهمة ٥: وقعت غزوة خيبر في السنة:', ['السابعة للهجرة', 'الخامسة للهجرة', 'العاشرة للهجرة'], 'Before Mu\'ta.', 'قبل غزوة مؤتة.', 'صح! وفتحت حصونها حصنًا بعد حصن.', 'point');
+  await ask('ip2c_dhow', 'The return from Abyssinia', 'قاد عودة المهاجرين من الحبشة الصحابي:', ['جعفر بن أبي طالب', 'خالد بن الوليد', 'زيد بن حارثة'], 'A cousin of the Prophet.', 'ابن عم النبي.', 'برافو!');
+  await ask('ip2c_banner_desert', 'Who took the flag at Mu\'ta?', 'من أخذ الراية في مؤتة بعد استشهاد القادة الثلاثة؟', ['خالد بن الوليد', 'علي بن أبي طالب', 'عمر بن الخطاب'], 'He withdrew the army wisely.', 'سيف من سيوف الله.', 'صح!');
+  await ask('ip2c_mecca_valley', 'The conquest of Mecca', 'ماذا قال النبي ' + PBUH + ' لأهل مكة بعد الفتح؟', ['اذهبوا فأنتم الطلقاء', 'لا أرحمكم', 'ارحلوا من مكة'], 'Forgiveness.', 'عفو عام.', 'صح!');
+
+  /* Mission 6 · Umm Salamah (places and things only) */
+  await ask('ip2_home_simple', 'Mission 6: Umm Salamah was nicknamed…', 'المهمة ٦: لُقّبت أم سلمة بـ:', ['عاقلة قريش', 'سيدة نساء العالمين', 'أم المساكين'], 'Her wisdom.', 'لحكمتها وسداد رأيها.', 'صح!', 'point');
+  await ask('ip2c_dhow', 'Her migration', 'هاجرت أم سلمة مع زوجها أولًا إلى:', ['الحبشة', 'الطائف', 'اليمن'], 'Across the sea.', 'طلبًا للحرية الدينية.', 'برافو!');
+  await ask('ip2b_hadith_books', 'She narrated…', 'بلغ ما روته أم سلمة من الأحاديث:', ['٣٧٨ حديثًا', '٥٠ حديثًا', '١٠ أحاديث'], 'Hundreds.', 'جمعت العلم والعقل.', 'صح!');
+
+  /* Mission 7 · tolerance */
+  await ask('ip2c_sunrise_field', 'Mission 7: tolerance is…', 'المهمة ٧: التسامح هو:', ['العفو والصفح مع التمسك بالحق', 'قبول الظلم والإهانة', 'الانتقام من المسيء'], 'Strength, not weakness.', 'خلق الأقوياء.', 'صح!', 'point');
+  await ask('ip2b_dove_olive', 'Complete the verse', 'أكمل: ﴿ادْفَعْ بِالَّتِي هِيَ ___ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ﴾', ['أَحْسَنُ', 'أَشَدُّ', 'أَسْرَعُ'], 'From Fussilat.', 'مقابلة السيئة بالحسنى.', 'برافو!');
+  await ask('ip2_travel_road', 'At Ta\'if', 'ماذا قال النبي ' + PBUH + ' في الطائف عندما أوذي؟', ['اللهم اهد قومي فإنهم لا يعلمون', 'اللهم أهلكهم', 'لن أعفو عنهم'], 'A prayer for guidance.', 'دعاء لهم لا عليهم.', 'صح!');
+}
+/* Speed Round: tolerance or fanaticism? [sentence, answer, picture] */
+const AD = [['العفو عمن أساء إليك', 'y', 'ip2c_s_olive'], ['الانتقام من المسيء', 'n', 'ip2c_s_burnt_match'], ['الإصغاء إلى رأي يخالف رأيك', 'y', 'ip2c_s_open_window'], ['السخرية ممن يختلف عنك', 'n', 'ip2c_s_thorn_wall'],
+  ['مقابلة الإساءة بالإحسان', 'y', 'ip2c_s_watering'], ['حمل الحقد في القلب', 'n', 'ip2c_s_chain'], ['الرفق في التعامل مع الناس', 'y', 'ip2c_s_feather'], ['التعصب للرأي ورفض الحوار', 'n', 'ip2c_s_closed_door']];
+const WHY = { y: T('A tolerant person does this.', 'هذا من التسامح.'), n: T('A tolerant person avoids this.', 'هذا مما يجتنبه المتسامح.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('ip2c_s_olive');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Tolerance ✅', 'تسامح ✅'), value: 'y', c: 0 }, { label: T('Fanaticism ✋', 'تعصب ✋'), value: 'n', c: 2 }],
+    ask: T('Is this tolerance?', 'هل هذا من التسامح؟'),
+    intro: T('Speed Round! Tolerance or fanaticism?', P('جولة السرعة! تسامح أم تعصب؟ اختر بسرعة!', 'جولة السرعة! تسامح أم تعصب؟ اختاري بسرعة!')),
+    think: T('Does it bring hearts closer?', 'هل يقرّب القلوب؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk to the Gate of Tawhid: monotheism, Surat Al-Jumuah, iqlab and ikhfa, fasting, the events of years 7 and 8 AH, Umm Salamah and tolerance.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ إلى درب التوحيد: التوحيد، وسورة الجمعة، والإقلاب والإخفاء، وأحكام الصيام، وأحداث السنتين السابعة والثامنة، وأم سلمة، والتسامح.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي إلى درب التوحيد: التوحيد، وسورة الجمعة، والإقلاب والإخفاء، وأحكام الصيام، وأحداث السنتين السابعة والثامنة، وأم سلمة، والتسامح.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know tawhid, Surat Al-Jumuah, iqlab and ikhfa, fasting, years 7 and 8 AH, Umm Salamah and tolerance. Next, try the questions of this unit.',
+      P('أصبحت تعرف التوحيد، وسورة الجمعة، والإقلاب والإخفاء، وأحكام الصيام، وأحداث السنتين، وأم سلمة، والتسامح. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين التوحيد، وسورة الجمعة، والإقلاب والإخفاء، وأحكام الصيام، وأحداث السنتين، وأم سلمة، والتسامح. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
