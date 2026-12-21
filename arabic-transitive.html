@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress of Verbs · I Am Egyptian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261220t221213">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Fortress of Verbs.</noscript>
+<script src="firebase-config.js?v=20261220t221213"></script>
+<script src="chapters.js?v=20261220t221213"></script>
+<script src="common.js?v=20261220t221213"></script>
+<script src="game_kit.js?v=20261220t221213"></script>
+<script>
+(() => {
+'use strict';
+/* Fortress of Verbs · the game of «أنا مصري» (Arabic prep 1, unit 1). Built on the shared game kit (game_kit.js).
+   Concept: the transitive (متعدٍّ) and intransitive (لازم) verb, lesson 2, taught again in lessons 3 and 4 by the sentences of the unit
+   Stage 1 (Warm Up): 8 short sentences, each with a generated picture: does the verb need an object? لازم or متعدٍّ
+   Stage 2 (Missions): 1 Ahmed Zewail (lesson 1) · 2 Ahmed Mansi (lesson 2, with two verb questions) · 3 letter to the Egyptian woman (lesson 3) · 4 «وجه الوطن» (lesson 4)
+   Stage 3 (Speed Round): 12 sentences, each with its own picture: لازم or متعدٍّ
+   No people are drawn in code and none by the generator: places, things and animals only. Every question has a generated picture (arabic/assets/a1_*.webp)
+   chosen so it never shows the answer. The questions are the ones of arabic/questions_ap1u1_ar.js (same wording). Poems are never quoted. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'a1_g_notebook_pen' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9a05a" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap1u1', logo: '🏰', title: ['Fortress of Verbs', 'حصن الأفعال'], sub: ['Unit 1 · I Am Egyptian', 'الوحدة 1 · أنا مصري'],
+  bg: 'arabic/assets/bg_ap1u1.svg', bgc: '#fde7c2', label: ['Fortress of Verbs', 'حصن الأفعال'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const L = 'لازم', M = 'متعدٍّ';
+
+/* Warm Up: [picture, sentence, verb, answer, why, hint] */
+const W = [
+  ['a1_g_leaf_fall_r', 'سقطت الورقة من الشجرة.', 'سقطت', L, 'اكتفى الفعل بفاعله «الورقة»، و«من الشجرة» جار ومجرور.', 'اسأل: سقطت ماذا؟ وهل بعد الفاعل اسم منصوب؟'],
+  ['a1_g_fruit_basket', 'قطف الفلاح الثمار.', 'قطف', M, 'نصب مفعولًا به هو «الثمار».', 'اسأل: قطف ماذا؟'],
+  ['a1_g_sunset_nile', 'غربت الشمس.', 'غربت', L, 'اكتفى بفاعله «الشمس» ولا يحتاج مفعولًا به.', 'اسأل: غربت ماذا؟ هل يصح السؤال؟'],
+  ['a1_g_door_open', 'فتح الحارس الباب.', 'فتح', M, 'نصب مفعولًا به هو «الباب».', 'اسأل: فتح ماذا؟'],
+  ['a1_g_river_calm', 'جرى النهر هادئًا.', 'جرى', L, '«هادئًا» حال وليس مفعولًا به، فالفعل لازم.', 'هل «هادئًا» هو ما وقع عليه الجري؟'],
+  ['a1_g_notebook_pen', 'كتب الطالب الدرس.', 'كتب', M, 'نصب مفعولًا به هو «الدرس».', 'اسأل: كتب ماذا؟'],
+  ['a1_g_wilted_rose_r', 'ذبلت الوردة.', 'ذبلت', L, 'اكتفى بفاعله «الوردة».', 'اسأل: ذبلت ماذا؟ هل يصح السؤال؟'],
+  ['a1_g_water_glass', 'شرب الطفل الماء.', 'شرب', M, 'نصب مفعولًا به هو «الماء».', 'اسأل: شرب ماذا؟']
+];
+async function stage1() {
+  for (let i = 0; i < W.length; i++) {
+    const [img, sent, verb, ans, why, hint] = W[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Fortress of Verbs! Is the verb transitive or intransitive? ${sent}`, P(`أهلًا بك في حصن الأفعال! انظر إلى الصورة. الفعل ${kw(verb)} في «${sent}» لازم أم متعدٍّ؟ تذكّر: المتعدي ينصب مفعولًا به.`, `أهلًا بكِ في حصن الأفعال! انظري إلى الصورة. الفعل ${kw(verb)} في «${sent}» لازم أم متعدٍّ؟ تذكّري: المتعدي ينصب مفعولًا به.`))
+      : T(`Next: ${sent}`, `والآن: الفعل ${kw(verb)} في «${sent}»`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [L, M], correct: ans, hint: T('Ask: what?', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+
+/* Missions: the wording follows the questions file; options: the right one first */
+const mc = async (img, say, q, opts, hint, ok, pose) => {
+  set(img);
+  g.say(T(say, q), pose || 'think');
+  await g.choice({ options: opts, correct: opts[0], hint: T('Think again.', hint), ok: T('Right.', ok) });
+};
+async function stage2() {
+  /* Mission 1 · Ahmed Zewail (lesson 1) */
+  await mc('a1_g_lab_flasks', 'Mission 1: Dr Ahmed Zewail was born in the governorate of…', 'المهمة ١: وُلد الدكتور أحمد زويل بمحافظة:', ['البحيرة', 'الشرقية', 'المنيا'], 'محافظة تقع في شمال غرب الدلتا.', 'صح! وُلد في البحيرة عام 1946م.', 'point');
+  await mc('a1_g_books_stack', 'One of the writings of Dr Zewail is…', 'من كتابات الدكتور أحمد زويل:', ['عصر العلم', 'أوراق في حديقة أكتوبر', 'آفاق مصرية'], 'عنوان يشير إلى زمننا الحديث.', 'برافو! «عصر العلم».');
+
+  /* Mission 2 · Ahmed Mansi (lesson 2) */
+  await mc('a1_g_village_delta', 'Mission 2: the village where Ahmed Mansi was born is…', 'المهمة ٢: قرية أحمد منسي التي وُلد بها هي:', ['بني قريش', 'مغاغة', 'الكنانة'], 'تتبع مركز منيا القمح.', 'صح! بني قريش في الشرقية.', 'point');
+  await mc('a1_g_sinai_gate', 'The phrase «he sealed the gate of Sinai with his blood» means…', 'عبارة «ختم بوابة سيناء بدمه» تدل على:', ['تضحيته بنفسه دفاعًا عن سيناء', 'سفره إلى بلد آخر', 'نجاته من المعركة'], 'الدم رمز للتضحية.', 'صح!');
+  await mc('a1_g_diploma', 'The verb «نال» in «نال منسي درجة الماجستير» is…', `نوع الفعل ${kw('نال')} في «نال منسي درجة الماجستير»:`, [M, L], 'ماذا نال؟', 'برافو! نصب مفعولًا به هو «درجة».');
+  await mc('a1_g_stairs_flag', 'The verb «يرتقي» in «يرتقي الوطن بالشباب» is…', `نوع الفعل ${kw('يرتقي')} في «يرتقي الوطن بالشباب»:`, [L, M], 'بالشباب جار ومجرور وليس مفعولًا به.', 'صح! اكتفى بفاعله «الوطن».');
+
+  /* Mission 3 · a letter to the Egyptian woman (lesson 3) */
+  await mc('a1_g_town_street', 'Mission 3: the writer\'s city of birth is…', 'المهمة ٣: مدينة ميلاد الكاتبة نعمات أحمد فؤاد:', ['مغاغة', 'بني قريش', 'المنصورة'], 'مدينة في محافظة المنيا.', 'صح! وُلدت بمغاغة عام 1924م.', 'point');
+  await mc('a1_g_letter_desk', 'The writer says the Egyptian woman did not wait for…', 'تقول الكاتبة إن المرأة المصرية لم تنتظر:', ['جزاءً ولا شكرًا', 'طعامًا ولا شرابًا', 'عملًا ولا راحة'], 'تعطي من حبها.', 'برافو!');
+
+  /* Mission 4 · «وجه الوطن» (lesson 4) */
+  await mc('a1_g_pyramids', 'Mission 4: the poet wishes for Egypt that…', 'المهمة ٤: يتمنى الشاعر لمصر أن:', ['تظل شامخة وآمنة عبر الزمن', 'تبتعد عن جيرانها', 'تنسى تاريخها'], 'أمنية للوطن كله.', 'صح!', 'point');
+  await mc('a1_g_stars_night', 'The simile tool in «كأن النجوم لآلئ تضيء السماء ليلًا» is…', `أداة التشبيه في «كأن النجوم لآلئ تضيء السماء ليلًا»:`, ['كأنّ', 'النجوم', 'ليلًا'], 'حرف مشبه بالفعل يفيد التشبيه.', 'صح!');
+  await mc('a1_g_flag_sunrise', 'The poet pictured the homeland as…', 'صوّر الشاعر الوطن بـ:', ['إنسان له وجه', 'جبل شامخ', 'سفينة تبحر'], 'اسم القصيدة يدل على الصورة.', 'برافو! تصوير جمالي يعتمد على الخيال.');
+}
+
+/* Speed Round: each sentence has its picture; the verb is highlighted; لازم (l) or متعدٍّ (t) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`${C('أضاء')} القمر الطريق.`, 't', 1], [`${C('نامت')} القطة.`, 'l', 2], [`${C('رفرف')} العلم.`, 'l', 3], [`${C('حفر')} العامل الأرض.`, 't', 4],
+  [`${C('تفتحت')} الأزهار.`, 'l', 5], [`${C('قرأت')} الطالبة الكتاب.`, 't', 6], [`${C('هطل')} المطر.`, 'l', 7], [`${C('بنى')} الطائر عشه.`, 't', 8],
+  [`${C('طار')} الحمام.`, 'l', 9], [`${C('سقى')} الفلاح الزرع.`, 't', 10], [`${C('حلّق')} النسر.`, 'l', 11], [`${C('أكلت')} العصفورة الحَبّ.`, 't', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a1_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a1_g_notebook_pen');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 't' ? T('It takes an object.', 'ينصب مفعولًا به، فهو متعدٍّ.') : T('It is satisfied with its subject.', 'اكتفى بفاعله، فهو لازم.') })),
+    rounds: 1,
+    buttons: [{ label: T('لازم', 'لازم'), value: 'l', c: 0 }, { label: T('متعدٍّ', 'متعدٍّ'), value: 't', c: 2 }],
+    ask: T('The highlighted verb is…', 'الفعل المظلل:'),
+    intro: T('Speed Round! Is the highlighted verb intransitive or transitive?', P('جولة السرعة! الفعل المظلل لازم أم متعدٍّ؟ اسأل: ماذا؟ بعد الفعل.', 'جولة السرعة! الفعل المظلل لازم أم متعدٍّ؟ اسألي: ماذا؟ بعد الفعل.')),
+    think: T('Does it need an object?', 'هل يحتاج مفعولًا به؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Fortress of Verbs: Ahmed Zewail, Ahmed Mansi, the letter to the Egyptian woman, the poem «The Face of the Homeland», and transitive and intransitive verbs.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل حصن الأفعال: أحمد زويل، وأحمد منسي، ورسالة إلى المرأة المصرية، وقصيدة «وجه الوطن»، والفعل اللازم والمتعدي.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي حصن الأفعال: أحمد زويل، وأحمد منسي، ورسالة إلى المرأة المصرية، وقصيدة «وجه الوطن»، والفعل اللازم والمتعدي.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You can tell a transitive verb from an intransitive one, and you know Zewail, Mansi, the letter and the poem. Next, try the questions of this unit.',
+      P('أصبحت تفرّق بين الفعل اللازم والمتعدي، وتعرف أحمد زويل وأحمد منسي والرسالة والقصيدة. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تفرّقين بين الفعل اللازم والمتعدي، وتعرفين أحمد زويل وأحمد منسي والرسالة والقصيدة. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

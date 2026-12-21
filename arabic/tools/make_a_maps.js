@@ -124,6 +124,10 @@ build('ag4u2', flower(190, 1000, 2.2) + flower(270, 1040, 1.6) + nest(1000, 300,
 build('ag4u3', tree(190, 1000, 2.2) + tree(300, 1050, 1.6) + flower(1000, 300, 1.6) + nest(250, 340, 1.4) + gate(660, 1140, 1.4) + tree(1060, 520, 1.6) + book(130, 580, 1.3),
   `${tree(300, 780, 2.6)}${flower(560, 790, 2.4)}${tree(900, 770, 2.4)}${nest(1180, 790, 2)}`);
 
+/* Prep 1 · Unit 1 «أنا مصري»: a flag (the homeland), a book (the readings), a trophy (Zewail's Nobel), a pencil (the letter), a tree (the Nile), a gate (Sinai) */
+build('ap1u1', flag(200, 1000, 1.8) + book(300, 1050, 1.3) + trophy(1000, 300, 1.5) + gate(250, 340, 1.4) + pencil(660, 1140, 1.4) + tree(1060, 520, 1.5) + flag(130, 580, 1.2),
+  `${flag(300, 770, 2.4)}${trophy(560, 790, 2)}${pencil(900, 770, 2)}${book(1180, 790, 2)}`);
+
 /* Prep 2 · Unit 1 «انتماء قوي»: flags (the homeland, the crossing), a gate (the police college), a book (the poem), a trophy (the heroes), palms (the Nile) */
 build('ap2u1', flag(200, 1000, 1.8) + book(300, 1050, 1.3) + flag(1000, 300, 1.6) + gate(250, 340, 1.4) + trophy(660, 1140, 1.6) + tree(1060, 520, 1.5) + pencil(130, 580, 1.3),
   `${flag(300, 770, 2.4)}${gate(560, 790, 2)}${trophy(900, 770, 2)}${book(1180, 790, 2)}`);
