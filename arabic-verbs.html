@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verb Workshop · I Shape My Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261221t134933">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Verb Workshop.</noscript>
+<script src="firebase-config.js?v=20261221t134933"></script>
+<script src="chapters.js?v=20261221t134933"></script>
+<script src="common.js?v=20261221t134933"></script>
+<script src="game_kit.js?v=20261221t134933"></script>
+<script>
+(() => {
+'use strict';
+/* Verb Workshop · the game of «أصنع مستقبلي» (Arabic prep 1, unit 2). Built on the shared game kit (game_kit.js).
+   Concept: the sound (صحيح: سالم، مهموز، مضعّف) and weak (معتل: مثال، أجوف، ناقص) verb, lessons 2 and 3
+   Stage 1 (Warm Up): 8 short sentences, each with a generated picture: sound or weak?
+   Stage 2 (Missions): 1 the Grand Egyptian Museum · 2 Al-Akkad · 3 Egyptian heroes · 4 the poem of Ibrahim Naji (3 questions each)
+   Stage 3 (Speed Round): 12 sentences, each with its own picture: sound or weak
+   No people are drawn in code and none by the generator. Every question has a generated picture (arabic/assets/a2_*.webp).
+   The mission questions are the ones of arabic/questions_ap1u2_ar.js (same wording). Poems are never quoted. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'a2_g_flag_raised' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9a05a" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ap1u2', logo: '🛠️', title: ['Verb Workshop', 'ورشة الأفعال'], sub: ['Unit 2 · I Shape My Future', 'الوحدة 2 · أصنع مستقبلي'],
+  bg: 'arabic/assets/bg_ap1u2.svg', bgc: '#fde7c2', label: ['Verb Workshop', 'ورشة الأفعال'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const S = 'صحيح', W2 = 'معتل';
+
+/* Warm Up: [picture, sentence, verb, answer, why, hint] */
+const W = [
+  ['a2_g_flag_raised', 'ارتفع العلم.', 'ارتفع', S, 'حروفه الأصلية «ر ف ع» كلها صحيحة، فهو فعل سالم.', 'انظر إلى حروفه الأصلية: هل فيها ألف أو واو أو ياء؟'],
+  ['a2_g_falcon_branch', 'وقف الصقر على الغصن.', 'وقف', W2, 'أول حروفه الأصلية واو «و ق ف»، فهو معتل (مثال).', 'انظر إلى أول حروفه الأصلية.'],
+  ['a2_g_horse_eat', 'أكل الحصان العشب.', 'أكل', S, 'فيه همزة أصلية «أ ك ل» وليس فيه حرف علة، فهو صحيح (مهموز).', 'هل فيه ألف أو واو أو ياء من أصل الكلمة؟'],
+  ['a2_g_cat_sleep', 'نام القط على الوسادة.', 'نام', W2, 'أصله «ن و م»، وحرف العلة في وسطه، فهو معتل (أجوف).', 'اسأل: ما أصل الألف في «نام»؟'],
+  ['a2_g_horse_cart', 'شدّ الحصان العربة.', 'شدّ', S, 'حرفاه الأصليان متماثلان «ش د د» ولا علة فيه، فهو صحيح (مضعّف).', 'فك التشديد وانظر إلى حروفه الأصلية.'],
+  ['a2_g_ants_walk', 'سعى النمل إلى الطعام.', 'سعى', W2, 'آخره حرف علة «س ع ي»، فهو معتل (ناقص).', 'انظر إلى آخر حروفه الأصلية.'],
+  ['a2_g_tree_branches', 'مدّ الشجر أغصانه.', 'مدّ', S, 'أصله «م د د» ولا علة فيه، فهو صحيح (مضعّف).', 'فك التشديد وانظر إلى حروفه الأصلية.'],
+  ['a2_g_train_arrive', 'وصل القطار إلى المحطة.', 'وصل', W2, 'أول حروفه الأصلية واو «و ص ل»، فهو معتل (مثال).', 'انظر إلى أول حروفه الأصلية.']
+];
+async function stage1() {
+  for (let i = 0; i < W.length; i++) {
+    const [img, sent, verb, ans, why, hint] = W[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Verb Workshop! Is the verb sound or weak? ${sent}`, P(`أهلًا بك في ورشة الأفعال! انظر إلى الصورة. الفعل ${kw(verb)} في «${sent}» صحيح أم معتل؟ تذكّر: المعتل فيه حرف علة من أصل الكلمة.`, `أهلًا بكِ في ورشة الأفعال! انظري إلى الصورة. الفعل ${kw(verb)} في «${sent}» صحيح أم معتل؟ تذكّري: المعتل فيه حرف علة من أصل الكلمة.`))
+      : T(`Next: ${sent}`, `والآن: الفعل ${kw(verb)} في «${sent}»`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [S, W2], correct: ans, hint: T('Look at the root letters.', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+
+/* Missions: the wording follows the questions file; options: the right one first */
+const mc = async (img, say, q, opts, hint, ok, pose) => {
+  set(img);
+  g.say(T(say, q), pose || 'think');
+  await g.choice({ options: opts, correct: opts[0], hint: T('Think again.', hint), ok: T('Right.', ok) });
+};
+async function stage2() {
+  /* Mission 1 · the Grand Egyptian Museum (lesson 1) */
+  await mc('a2_g_museum', 'Mission 1: the title of the listening text is…', 'المهمة ١: عنوان النص المسموع في الدرس الأول:', ['تاريخنا.. أساس لمستقبلنا', 'العاصمة الإدارية الجديدة', 'مصر مهد العلم'], 'العبارة تربط بين زمنين.', 'صح! المتحف المصري الكبير يربط الحاضر بالماضي.', 'point');
+  await mc('a2_g_scale', 'Credibility means passing on information in a way that is…', 'المصداقية تعني نقل المعلومة بشكل:', ['دقيق وشفاف وحيادي', 'مبالغ فيه', 'ناقص وغامض'], 'الصدق مع السامع.', 'برافو!');
+  await mc('a2_g_city_towers', 'The New Administrative Capital lies at the heart of plans for…', 'العاصمة الإدارية الجديدة تقع في قلب خطط:', ['التحديث الطموح بمصر', 'الزراعة القديمة', 'الصيد'], 'المشروع يسعى إلى مدينة حديثة.', 'صح!');
+
+  /* Mission 2 · Al-Akkad (lesson 2) */
+  await mc('a2_g_old_desk', 'Mission 2: Al-Akkad believes success comes from…', 'المهمة ٢: يؤمن العقاد بأن النجاح يتحقق بـ:', ['اجتماع التشجيع والظروف والرغبة', 'التشجيع وحده', 'الظروف وحدها'], 'لا يؤمن بها متفرقة.', 'صح!', 'point');
+  await mc('a2_g_aswan_nile', 'In winter Aswan was a destination for…', 'كانت أسوان في موسم الشتاء قبلة:', ['العظماء والكبراء', 'التجار فقط', 'الطلاب فقط'], 'زوارها كبار القوم.', 'برافو!');
+  await mc('a2_g_open_notebook', 'The kinds of the sound verb are…', 'أنواع الفعل الصحيح:', ['سالم ومهموز ومضعف', 'مثال وأجوف وناقص', 'لازم ومتعدٍّ'], 'ثلاثة أنواع بحسب الهمزة والتضعيف.', 'صح! أما المثال والأجوف والناقص فأنواع الفعل المعتل.');
+
+  /* Mission 3 · Egyptian heroes (lesson 3) */
+  await mc('a2_g_village_pitch', 'Mission 3: Mohamed Salah grew up in the village of…', 'المهمة ٣: نشأ محمد صلاح في قرية:', ['نجريج بمحافظة الغربية', 'أبو سمبل بأسوان', 'الواحات بالجيزة'], 'محافظة في الدلتا.', 'صح!', 'point');
+  await mc('a2_g_medal_ribbon', 'The game Ali Farag excelled in…', 'اللعبة التي برع فيها علي فرج:', ['الإسكواش', 'السباحة', 'الجودو'], 'تلعب بمضرب وكرة صغيرة.', 'برافو!');
+  await mc('a2_g_trophy', 'A weak verb is one whose root letters include…', 'الفعل المعتل ما كان أحد حروفه الأصلية:', ['حرف علة', 'همزة', 'حرفًا مشددًا'], 'ألف أو واو أو ياء.', 'صح! حروف العلة: الألف والواو والياء.');
+
+  /* Mission 4 · «شباب اليوم.. صناع الغد» (lesson 4) */
+  await mc('a2_g_nile_sunrise', 'Mission 4: the main idea of the poem is…', 'المهمة ٤: الفكرة الرئيسة للقصيدة:', ['الشباب يصنعون مستقبلهم ومستقبل وطنهم', 'الحنين إلى الماضي فقط', 'وصف الطبيعة'], 'عنوان القصيدة يدل عليها.', 'صح!', 'point');
+  await mc('a2_g_book_grass', 'The poet likened Egypt to…', 'شبه الشاعر مصر بـ:', ['المحراب والجنة الكبرى', 'الصحراء والجبل', 'السفينة والنهر'], 'مكان للعبادة ومكان للنعيم.', 'برافو! تصوير جمالي يعظّم الوطن.');
+  await mc('a2_g_hill_tree', '«يا شباب النيل» is a style…', '«شباب النيل» أسلوب:', ['إنشائي نوعه نداء', 'خبري يعبر عن رأي', 'إنشائي نوعه أمر'], 'ينادي الشاعر الشباب.', 'صح!');
+}
+
+/* Speed Round: each sentence has its picture; the verb is highlighted; صحيح (s) or معتل (w) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`${C('فتحت')} الوردة.`, 's', 1], [`${C('زار')} النحل الأزهار.`, 'w', 2], [`${C('هبّت')} الريح.`, 's', 3], [`${C('جرى')} النهر.`, 'w', 4],
+  [`${C('سبح')} السمك.`, 's', 5], [`${C('أشرقت')} الشمس.`, 's', 6], [`${C('طار')} الحمام.`, 'w', 7], [`${C('مرّ')} القطار.`, 's', 8],
+  [`${C('نما')} الزرع.`, 'w', 9], [`${C('ملأ')} الماء الكوب.`, 's', 10], [`${C('وقع')} التفاح.`, 'w', 11], [`${C('غنى')} العصفور.`, 'w', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a2_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a2_g_flag_raised');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 's' ? T('No weak letter in its root.', 'ليس في أصله حرف علة، فهو صحيح.') : T('It has a weak letter in its root.', 'في أصله حرف علة، فهو معتل.') })),
+    rounds: 1,
+    buttons: [{ label: T('صحيح', 'صحيح'), value: 's', c: 0 }, { label: T('معتل', 'معتل'), value: 'w', c: 2 }],
+    ask: T('The highlighted verb is…', 'الفعل المظلل:'),
+    intro: T('Speed Round! Is the highlighted verb sound or weak?', P('جولة السرعة! الفعل المظلل صحيح أم معتل؟ ابحث عن الألف أو الواو أو الياء في أصله.', 'جولة السرعة! الفعل المظلل صحيح أم معتل؟ ابحثي عن الألف أو الواو أو الياء في أصله.')),
+    think: T('Look for a weak letter in the root.', 'هل في أصله حرف علة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Verb Workshop: the Grand Egyptian Museum, Al-Akkad, Egyptian heroes, the poem of Ibrahim Naji, and sound and weak verbs.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل ورشة الأفعال: المتحف المصري الكبير، والعقاد، وبطولات مصرية، وقصيدة إبراهيم ناجي، والفعل الصحيح والمعتل.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي ورشة الأفعال: المتحف المصري الكبير، والعقاد، وبطولات مصرية، وقصيدة إبراهيم ناجي، والفعل الصحيح والمعتل.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You can tell a sound verb from a weak one. Next, try the questions of this unit.',
+      P('أصبحت تفرّق بين الفعل الصحيح والمعتل. جرّب الآن أسئلة الوحدة.', 'أصبحتِ تفرّقين بين الفعل الصحيح والمعتل. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
