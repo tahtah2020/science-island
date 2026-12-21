@@ -593,7 +593,7 @@ window.CHAPTERS = [
     game: { href: 'arabic-future.html', name: 'The Future Lab', nameAr: 'مختبر المستقبل', icon: '🚀', hint: 'The hamza on the waw, Ibn al-Haytham\'s dark room, a journey to the future, Al-Rusafi\'s poem and kana and inna with their sisters!', hintAr: 'الهمزة على الواو، وغرفة ابن الهيثم المظلمة، ورحلة إلى المستقبل، وقصيدة الرصافي، وكان وإنّ وأخواتهما!' },
     map: { img: 'arabic/assets/map_ag6u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'arabic/assets/map_ag6u3.svg', quizBg: 'arabic/assets/bg_ag6u3.svg' },
-  { id: 'ap1u1', subject: 'arabic', grade: 'p1', n: 1, title: 'I Am Egyptian', titleAr: 'أنا مصري', icon: '🇪🇬', tint: '#fde7c2', ready: false, bookOrder: true, questMax: 22,
+  { id: 'ap1u1', subject: 'arabic', grade: 'p1', n: 1, title: 'I Am Egyptian', titleAr: 'أنا مصري', icon: '🇪🇬', tint: '#fde7c2', ready: true, bookOrder: true, questMax: 22,
     lessons: ['Listening: Egypt, the Cradle of Science (Ahmed Zewail)', 'Reading: An Egyptian Legend: The Hero Ahmed Mansi', 'Reading: A Letter to the Egyptian Woman', 'Poem: The Face of the Homeland (Farouk Gouda)'],
     questionsAr: 'arabic/questions_ap1u1_ar.js',
     art: 'arabic/ap1u1_art.js',

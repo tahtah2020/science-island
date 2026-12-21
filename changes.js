@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-21', title: 'الصف الأول الإعدادي: عربي، الوحدة الأولى «أنا مصري»',
+    items: [
+      { text: '174 سؤالًا في 4 دروس مع تلميح لكل سؤال' },
+      { text: 'لعبة «حصن الأفعال»: الفعل اللازم والمتعدي' }
+    ] },
   { date: '2026-12-20', title: 'أسئلة جديدة للتربية الإسلامية للصف الثالث (من تقييمات الأسابيع)',
     items: [
       { text: '١٣ سؤالًا جديدًا في الوحدات الثلاث: إكمال آية الجمعة ٩، والثقة بالله في كل وقت، ومعاملة الكافرين في الغاشية والطارق، وشكر النعم، والصداقة' }
