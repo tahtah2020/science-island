@@ -603,7 +603,7 @@ window.CHAPTERS = [
     map: { img: 'arabic/assets/map_ap1u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'arabic/assets/map_ap1u1.svg', quizBg: 'arabic/assets/bg_ap1u1.svg',
     lessonsAr: ['مصر مهد العلم: أحمد زويل (استماع)', 'أسطورة مصرية: البطل أحمد منسي (قراءة)', 'رسالة إلى المرأة المصرية (قراءة)', 'وجه الوطن: فاروق جويدة (شعر)'] },
-  { id: 'ap1u2', subject: 'arabic', grade: 'p1', n: 2, title: 'I Shape My Future', titleAr: 'أصنع مستقبلي', icon: '🚀', tint: '#fde7c2', ready: false, bookOrder: true, questMax: 22,
+  { id: 'ap1u2', subject: 'arabic', grade: 'p1', n: 2, title: 'I Shape My Future', titleAr: 'أصنع مستقبلي', icon: '🚀', tint: '#fde7c2', ready: true, bookOrder: true, questMax: 22,
     lessons: ['Listening: The Grand Egyptian Museum', 'Reading: Things That Made Me a Writer (Al-Akkad)', 'Reading: Egyptian Heroes', 'Poem: Youth of Today, Makers of Tomorrow (Ibrahim Naji)'],
     questionsAr: 'arabic/questions_ap1u2_ar.js',
     art: 'arabic/ap1u2_art.js',
