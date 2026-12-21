@@ -1,0 +1,25 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people at all. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object (real animals may have normal eyes). No domes, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a2_g_medal_ribbon",
+   "prompt": "a single gold medal hanging on a red white and black ribbon, lying on a plain light wooden table, top view.",
+   "seed": 4300,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a2_g_hill_tree",
+   "prompt": "a green hill with one big tree on top at sunrise, a winding path leading up the hill, soft golden sky.",
+   "seed": 4301,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
