@@ -1,0 +1,228 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people at all. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object (real animals may have normal eyes). No domes, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a1_g_leaf_fall",
+   "prompt": "a single green leaf falling through the air from a tree branch above, blue sky, grass below.",
+   "seed": 4100,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_fruit_basket",
+   "prompt": "a woven basket full of ripe orange fruits under an orange tree, a few oranges still on the branches.",
+   "seed": 4101,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_sunset_nile",
+   "prompt": "a calm wide river at sunset, the orange sun touching the horizon, palm trees on the bank, no boats.",
+   "seed": 4102,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_door_open",
+   "prompt": "a big old wooden door wide open on a beige stone wall, light coming through.",
+   "seed": 4103,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_river_calm",
+   "prompt": "a calm blue river flowing gently between green banks with reeds and palm trees.",
+   "seed": 4104,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_notebook_pen",
+   "prompt": "an open blank notebook with empty lined pages and a pen lying on a wooden desk, a small lamp.",
+   "seed": 4105,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_wilted_rose",
+   "prompt": "a single red rose with drooping petals bending over in a small vase on a table.",
+   "seed": 4106,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_water_glass",
+   "prompt": "a clear glass of water next to a water jug on a wooden table.",
+   "seed": 4107,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_lab_flasks",
+   "prompt": "a science laboratory bench with glass flasks of coloured liquids and a microscope, empty room.",
+   "seed": 4108,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_books_stack",
+   "prompt": "a neat stack of colourful books with blank covers on a wooden table, a reading lamp.",
+   "seed": 4109,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_village_delta",
+   "prompt": "a quiet green farming village in the Nile Delta, flat-roofed beige houses, palm trees and green fields, no people.",
+   "seed": 4110,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_sinai_gate",
+   "prompt": "a rocky red-brown desert mountain pass in Sinai with a tall gateway-like gap between two rock walls and Egypt's flag with three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings on a pole at the top, no people.",
+   "seed": 4111,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_diploma",
+   "prompt": "a rolled paper certificate tied with a red ribbon and a small gold medal on a wooden desk, blank paper.",
+   "seed": 4112,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_stairs_flag",
+   "prompt": "a wide stone staircase going up to a hill top with Egypt's flag with three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings flying on a pole, blue sky.",
+   "seed": 4113,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_town_street",
+   "prompt": "a quiet street in a small Egyptian town, plain flat-roofed beige apartment buildings with wooden balconies, a palm tree, no domes, no people.",
+   "seed": 4114,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_letter_desk",
+   "prompt": "a wooden desk with a sealed white envelope, a feather-less pen and a small vase of flowers, soft light, blank paper.",
+   "seed": 4115,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_pyramids",
+   "prompt": "the three great pyramids of Giza on golden desert sand under a bright blue sky, no people, no camels.",
+   "seed": 4116,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_stars_night",
+   "prompt": "a night sky over a calm desert full of many bright shining stars, a crescent moon, dark blue colours.",
+   "seed": 4117,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_g_flag_sunrise",
+   "prompt": "a hilltop at sunrise with a big sun rising behind it and Egypt's flag with three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings flying on a pole, warm golden light.",
+   "seed": 4118,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_1",
+   "prompt": "a bright full moon above a quiet empty country road lit by moonlight, fields on both sides.",
+   "seed": 4119,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_2",
+   "prompt": "a ginger cat sleeping curled up on a cushion on a sofa.",
+   "seed": 4120,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_3",
+   "prompt": "a Egypt's flag with three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings flying and fluttering in the wind on a tall pole in front of a beige building.",
+   "seed": 4121,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_4",
+   "prompt": "a shovel stuck in a pile of brown soil with a freshly dug hole in the ground, no people.",
+   "seed": 4122,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_5",
+   "prompt": "a flower bed with many colourful flowers opening their petals, green leaves, sunshine.",
+   "seed": 4123,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_6",
+   "prompt": "an open book lying on a school desk with blank pages, a pencil beside it.",
+   "seed": 4124,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_7",
+   "prompt": "rain falling on a window glass with drops running down, grey clouds outside, a plant on the sill.",
+   "seed": 4125,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_8",
+   "prompt": "a small brown bird on a branch carrying twigs to a half-built round nest in a tree.",
+   "seed": 4126,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_9",
+   "prompt": "a flock of white doves flying up into a blue sky from a stone square.",
+   "seed": 4127,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_10",
+   "prompt": "a metal watering can pouring water onto small green seedlings in a garden bed, no people.",
+   "seed": 4128,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_11",
+   "prompt": "a big eagle with wide spread wings soaring high in a blue sky above mountains.",
+   "seed": 4129,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a1_s_12",
+   "prompt": "a small sparrow standing next to a little pile of seeds on a wooden fence, pecking at the seeds.",
+   "seed": 4130,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
