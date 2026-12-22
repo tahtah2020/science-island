@@ -1,0 +1,34 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1v_monorail",
+   "seed": 15007,
+   "n": 2,
+   "prompt": "A modern white and blue monorail train rides on ONE high concrete beam above a busy city street with cars and beige apartment buildings; a few palm trees. The train sits astride the single beam."
+  },
+  {
+   "file": "p1v_alamein",
+   "seed": 15014,
+   "n": 2,
+   "prompt": "A modern seaside city: tall elegant new glass towers beside a clean white sandy beach and a turquoise sea, straw umbrellas on the sand, green gardens. No people."
+  },
+  {
+   "file": "p1v_dialog",
+   "seed": 15021,
+   "n": 2,
+   "prompt": "A girl about thirteen with an uncovered dark ponytail and a yellow shirt and a boy about thirteen with short black hair and a blue shirt talk happily in a school yard. Exactly two people."
+  },
+  {
+   "file": "p1v_sofa",
+   "seed": 15028,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered dark hair sits on a sofa at home and thinks; on one side of her a cushion and a cup of tea, on the other side a pair of yellow gloves and a blue rubbish bag."
+  }
+ ]
+}
