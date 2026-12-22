@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Guardians · Prep 1 · Unit 6 · Global Citizens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t110134">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Planet Guardians!</noscript>
+<script src="firebase-config.js?v=20261222t110134"></script>
+<script src="chapters.js?v=20261222t110134"></script>
+<script src="common.js?v=20261222t110134"></script>
+<script src="english/p1_art.js?v=20261222t110134"></script>
+<script src="game_kit.js?v=20261222t110134"></script>
+<script>
+(() => {
+'use strict';
+/* Planet Guardians · the game of English Prep 1, Unit 6 "Global Citizens" (ministry book "English Preparatory Schools, Year One, Term 1", pp 87-99).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1g_*.webp, a few of Units 1-5). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the thing that helps people or the planet.
+   Stage 2 (Missions): 1 Being a global citizen: words (lesson 1) · 2 the rule signs: hang the must or the mustn't sign beside the picture, and the grey Earth gets its colours back; then the review of tenses (lesson 2)
+                       3 clean the sea: every right word turns one bottle into a fish; words + connectors (lesson 3) · 4 the Invention Fair: every right word colours one flag (lesson 4)
+                       5 the social media post + punctuation (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): must or mustn't? (lesson 2). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['علّق', 'علّقي'], ['نضّف', 'نضّفي'], ['لوّن', 'لوّني'], ['رجّع', 'رجّعي'], ['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي'], ['اعبر', 'اعبري'], ['امسك', 'امسكي'], ['ابني', 'ابني'], ['اسمع', 'اسمعي'], ['تعرّف', 'تعرّفي'], ['اتعرّف', 'اتعرّفي'], ['نوّر', 'نوّري'], ['وصّل', 'وصّلي'], ['حاول', 'حاولي'], ['خد', 'خدي'], ['شغّل', 'شغّلي'], ['انصح', 'انصحي'], ['قرّر', 'قرّري'], ['ركّب', 'ركّبي'], ['طيّر', 'طيّري'], ['كلّم', 'كلّمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('((?:^|[\\s«(،.!؟:])و?)' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.meter ? -10 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.meter) s += METER[sc.meter[0]](sc.meter[1], sc.meter[2]);
+  return s;
+}
+/* the strip under the sentence: `k` of `n` answers are right */
+const METER = {
+  sea(k, n) {   // mission 3: bottles in the sea turn into fish
+    let s = '<path d="M20 246q19-7 38 0t38 0t37 0t37 0t38 0t37 0t38 0t37 0V272a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14z" fill="#8fd0ee"/>';
+    for (let i = 0; i < n; i++) {
+      const x = 170 + (i - (n - 1) / 2) * (280 / n), y = 267;
+      s += i < k ? `<g transform="translate(${x} ${y})"><path d="M8 0L20 -8V8Z" fill="#f08a3c"/><ellipse rx="13" ry="8" fill="#f2a24a"/><circle cx="-7" cy="-2" r="1.7" fill="${INK}"/></g>`
+        : `<g transform="translate(${x} ${y}) rotate(-18)" fill="#e9eef2" stroke="#7b8b98" stroke-width="2"><rect x="-13" y="-6" width="19" height="12" rx="4"/><path d="M6 -4L12 -2.5V2.5L6 4Z"/><rect x="12" y="-3.5" width="5" height="7" rx="1.5" fill="#c9545a"/></g>`;
+    }
+    return s;
+  },
+  flags(k, n) {   // mission 4: the flags of the fair
+    const C = ['#e2603f', '#f2b134', '#46bd8a', '#4aa9dc', '#a67cd0', '#e58bb0'], w = 280 / n;
+    let s = '<path d="M26 246Q170 262 314 246" fill="none" stroke="#5d7486" stroke-width="3"/>';
+    for (let i = 0; i < n; i++) { const x = 30 + w * (i + .5), y = 246 + 8 * (1 - Math.pow((x - 170) / 144, 2)); s += `<path d="M${(x - 14).toFixed(1)} ${y.toFixed(1)}h28l-14 27z" fill="${i < k ? C[i % 6] : '#fff'}" stroke="#5d7486" stroke-width="2.5" stroke-linejoin="round"/>`; }
+    return s;
+  }
+};
+/* the Earth (mission 2), drawn in code: grey land and dull water become green and blue, one part for every right sign */
+const LAND = ['M-34 -30q10 -14 26 -12q4 8 -6 14q-4 10 -14 12q-10 -2 -6 -14z', 'M-20 4q12 -4 18 6q0 14 -10 26q-8 -4 -8 -16q-6 -8 0 -16z', 'M6 -34q14 -6 26 2q-2 10 -12 10q-12 2 -14 -12z', 'M6 -14q14 -6 24 4q0 14 -12 28q-8 -4 -8 -16q-8 -6 -4 -16z', 'M34 -18q10 0 13 10q-2 10 -10 8q-8 -8 -3 -18z', 'M30 20q8 -4 12 2q-4 10 -11 10q-5 -6 -1 -12z', 'M-10 44q12 -6 24 0q-12 7 -24 0z'];
+const earth = (x, y, r, k) => `<g transform="translate(${x} ${y}) scale(${r / 54})"><circle r="54" fill="${k >= LAND.length ? '#5bb8e6' : k > 3 ? '#8ec3da' : '#b4c2ca'}" stroke="${INK}" stroke-width="3"/>${LAND.map((d, i) => `<path d="${d}" fill="${i < k ? '#5cb85f' : '#8d979d'}" stroke="${INK}" stroke-opacity=".35" stroke-width="1.5"/>`).join('')}</g>`;
+/* the two rule signs: sc.lines[0] = the sentence with ___; sc.k = parts of the Earth that are healed; sc.on = the sign that was hung */
+const SX = [92, 248], SIGNS = ['must', 'mustn’t'];
+function signSvg() {
+  const line = sc.lines[0], fs = Math.min(20, Math.floor(318 / (line.replace('___', sc.on || '_____').length * .54))), p = line.includes('___') ? line.split('___') : [line];
+  let s = bg('#e6f3ee') + E.tile(sc.photos[0], 92, 72, 126) + earth(248, 72, 58, sc.k);
+  s += `<text x="170" y="162" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${p[0]}${p.length > 1 ? `<tspan fill="${sc.on ? '#1f7a50' : '#e2603f'}">${sc.on || '_____'}</tspan>${p[1]}` : ''}</text>`;
+  SIGNS.forEach((w, i) => {
+    const x = SX[i], col = i ? '#d8473a' : '#2e9e6b', dim = sc.on && sc.on !== w;
+    s += `<g opacity="${dim ? .25 : 1}"><rect x="${x - 4}" y="252" width="8" height="44" fill="#9aa9b3" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="208" r="31" fill="#fff" stroke="${col}" stroke-width="8"/>`
+      + (i ? `<path d="M${x - 19} 189L${x + 19} 227" stroke="${col}" stroke-width="8" stroke-linecap="round"/>` : `<path d="M${x - 14} 208l10 11l19 -23" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`)
+      + `<rect x="${x - 46}" y="246" width="92" height="30" rx="8" fill="#fffaf0" stroke="${INK}" stroke-width="2.5"/>${txt(x, 268, w, { fs: 21 })}</g>`;
+  });
+  return s;
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the TAP-THE-WORD game (wrong verb, missing capital): every word can be tapped; sc.fix = the corrected word */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 192 : 212, 38);
+const capSvg = () => {   // when solved, the row is laid out again with the corrected word
+  if (!sc.done) return board() + capPos().map(o => word(o)).join('');
+  let i = 0; const rows = sc.rows.map(r => r.map(w => (i++ === sc.bad ? sc.fix : w)));
+  return board() + flow(rows, 13, rows.length > 2 ? 192 : 212, 38).map(o => word(o, o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+};
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'sign') return signSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u6', logo: '🌍', title: ['Planet Guardians', 'حُرّاس الكوكب'], sub: ['Unit 6 · Global Citizens', 'الوحدة 6 · مواطنون عالميون'],
+  bg: 'english/assets/bg_ep1u6.svg', bgc: '#d5efe6', label: ['The Earth, rule signs, the sea and an invention fair', 'الأرض ولافتات القواعد والبحر ومعرض الاختراعات'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.meter) sc.meter[1]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = bare(correct); } g.paint(); } });
+}
+const bare = a => a.replace(/^([?!,’.]) .+$/, '$1');   // '? question mark' → '?'
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; meter = 'sea' or 'flags' */
+async function gaps(list, meter, sayEn = 'Choose the word.', sayAr = 'اختار الكلمة.') {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, meter: meter ? [meter, k, list.length] : null }, sayEn, sayAr, opts, ans, hEn, hAr, line(lines, kw(bare(ans))), L(line(lines, bare(ans)))); k++; }
+}
+async function tapWord([f, rows, bad, fix, hEn, hAr], en, ar) {
+  set('cap', { photos: [f], rows, bad, fix, done: false });
+  g.say(T(en, ar), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(fix) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* the rule sign: [picture, sentence with ___, right sign, hintEn, hintAr]; k = healed parts of the Earth */
+async function sign([f, line, right, hEn, hAr], k) {
+  set('sign', { photos: [f], lines: [line], k, on: '' });
+  g.say(T('Which sign do we hang here?', 'أي لافتة نعلّقها هنا؟'), 'think');
+  const spots = SIGNS.map((w, i) => ({ id: 's' + i, name: w, ring: `<rect class="ring" x="${SX[i] - 52}" y="172" width="104" height="110" rx="18"/>` }));
+  await g.spot(spots, 's' + SIGNS.indexOf(right), { hint: T(hEn, hAr), ok: T(line.replace('___', kw(right)), L(line.replace('___', right))), reveal: () => { sc.on = right; sc.k = k + 1; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1g_cultures' });
+  g.say(T('Welcome, Planet Guardian! First, find the things that help people and the planet.', 'أهلًا بحارس الكوكب! الأول لاقي الحاجات اللي بتساعد الناس والكوكب.'), 'wave');
+  await g.next();
+  await tapIt('pglob6', 'pgSap', `We must ${kw('plant')} trees. Tap the thing we plant.`, `لازم ${L(kw('plant'))} (نزرع) أشجار. اضغط على الحاجة اللي بنزرعها.`, 'It is green, and it will grow.', 'لونها أخضر وهتكبر.', 'plant');
+  await tapIt('pglob6', 'pgBin', `Don’t throw ${kw('rubbish')} on the ground! Tap the right place for it.`, `ماترميش الـ ${L(kw('rubbish'))} (الزبالة) على الأرض! اضغط على مكانها الصح.`, 'It has a lid and two wheels.', 'ليه غطا وعجلتين.', 'rubbish');
+  await tapIt('pglob6', 'pgGlo', `Mariam said, “Don’t forget your ${kw('gloves')}!” Tap them.`, `مريم قالت: ماتنساش الـ ${L(kw('gloves'))}! اضغط عليها.`, 'They keep your hands clean.', 'بتحافظ على إيديك نضيفة.', 'gloves');
+  await tapIt('pglob6', 'pgBot', `Plastic bottles and bags are a problem. Tap the ${kw('reusable')} bottle and bag.`, `أزايز وشنط البلاستيك مشكلة. اضغط على الإزازة والشنطة الـ ${L(kw('reusable'))}.`, 'You can use them again and again.', 'تقدر تستعملها مرة ورا مرة.', 'reusable');
+  await tapIt('pglob6', 'pgClo', `Hani collects ${kw('clothes')} for people in need. Tap them.`, `هاني بيجمع ${L(kw('clothes'))} للناس المحتاجة. اضغط عليها.`, 'You wear them.', 'دي حاجات بنلبسها.', 'clothes');
+  await tapIt('pglob6', 'pgTro', `The winner gets a ${kw('trophy')}. Tap it.`, `الفايز بياخد ${L(kw('trophy'))}. اضغط عليها.`, 'It is made of gold.', 'لونها دهبي.', 'trophy');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Being a Global Citizen, pp 88-89
+  set('photo', { img: 'p1g_plant_school' });
+  g.say(T('Mission 1: open the School Handbook and learn the words of a global citizen.', 'المهمة ١: افتح دليل المدرسة واعرف كلمات المواطن العالمي.'), 'point'); await g.next();
+  await gaps([['p1g_animals', ['We must ___ animals', 'and nature.'], ['protect', 'waste', 'throw'], 'protect', 'Keep them safe.', 'نحافظ عليهم ونحميهم.'],
+    ['p1g_unfair', ['One boy has all the balls.', 'This is ___!'], ['unfair', 'kind', 'clean'], 'unfair', 'The others have nothing.', 'الباقي مامعهمش حاجة.'],
+    ['p1g_cultures', ['We ___ different', 'cultures and languages.'], ['respect', 'waste', 'forget'], 'respect', 'We show them care and honor.', 'بنعاملهم باهتمام وتقدير.'],
+    ['p1r_encourage', ['“You can do it!” We must', '___ our friends.'], ['encourage', 'ignore', 'blame'], 'encourage', 'Give them support.', 'ادعمهم.'],
+    ['p1g_clean_yard', ['We work together to', '___ our school.'], ['improve', 'waste', 'leave'], 'improve', 'It means “make better”.', 'معناها «نخلّيها أحسن».'],
+    ['p1g_share_food', ['Small ___ make a', 'big difference.'], ['actions', 'laws', 'tents'], 'actions', 'The things we do.', 'الحاجات اللي بنعملها.']]);
+}
+async function mission2() {   // must / mustn't + review of tenses, pp 90-91
+  set('sign', { photos: ['p1g_talk_project'], lines: ['Hang the right signs!'], k: 0, on: '' });
+  g.say(T(`Mission 2: the Earth lost its colors! Hang the right rule sign: ${kw('must')} = necessary, ${kw('mustn’t')} = not allowed.`, `المهمة ٢: الأرض فقدت ألوانها! علّق اللافتة الصح: ${L(kw('must'))} يعني ضروري، و ${L(kw('mustn’t'))} يعني ممنوع.`), 'point'); await g.next();
+  const S = [['p1g_kind', 'We ___ be kind to each other.', 'must', 'Is it a good thing?', 'دي حاجة كويسة ولا وحشة؟'],
+    ['p1r_litter', 'We ___ throw rubbish on the ground.', 'mustn’t', 'Will the park stay clean?', 'هل الحديقة هتفضل نضيفة؟'],
+    ['p1g_tap_waste', 'We ___ waste water.', 'mustn’t', 'Look at the sink.', 'بص على الحوض.'],
+    ['p1g_plant_school', 'We ___ plant trees.', 'must', 'It helps the environment.', 'ده بيساعد البيئة.'],
+    ['p1g_cultures', 'We ___ respect different cultures.', 'must', 'It is necessary for a global citizen.', 'ده ضروري للمواطن العالمي.'],
+    ['p1g_street_ball', 'You ___ play in the street.', 'mustn’t', 'Look at the car!', 'بص على العربية!'],
+    ['p1g_park_clean', 'We ___ wear gloves to clean the park.', 'must', 'Keep your hands safe.', 'حافظ على إيديك.']];
+  for (let i = 0; i < S.length; i++) await sign(S[i], i);
+  set('photo', { img: 'p1r_t_globe' });
+  g.say(T('The Earth has its colors back! Now help Ziad with the verbs. Look at the time words.', 'الأرض رجعت لها ألوانها! دلوقتي ساعد زياد في الأفعال. بص على كلمات الوقت.'), 'celebrate'); await g.next();
+  await gaps([['p1s_bus_wait', ['He always ___ to school', 'by bus.'], ['goes', 'went', 'is going'], 'goes', '“Always” = a habit.', 'always يعني عادة.'],
+    ['p1s_cinema', ['Yesterday, she ___ at', 'the cinema.'], ['was', 'is', 'were'], 'was', 'The past, and one person.', 'ماضي وشخص واحد.'],
+    ['p1j_science_read', ['Marwa ___ a book', 'at the moment.'], ['is reading', 'reads', 'read'], 'is reading', '“At the moment” = now.', 'at the moment يعني دلوقتي.'],
+    ['p1g_aswan', ['They ___ to Aswan', 'last winter.'], ['traveled', 'travel', 'are traveling'], 'traveled', '“Last winter” is finished.', 'last winter يعني حاجة خلصت.'],
+    ['p1r_plane', ['They ___ around the', 'world. It’s their plan.'], ['are going to travel', 'traveled', 'travels'], 'are going to travel', 'A plan for the future.', 'دي خطة للمستقبل.']]);
+}
+async function mission3() {   // Ocean Circle, pp 92-93
+  set('photo', { img: 'p1g_sea_dirty' });
+  g.say(T('Mission 3: the sea is full of plastic! Every right word turns one bottle into a fish.', 'المهمة ٣: البحر مليان بلاستيك! كل كلمة صح بتحوّل إزازة لسمكة.'), 'point'); await g.next();
+  await gaps([['p1g_turtle', ['The sea animals are in', '___. Act now!'], ['danger', 'peace', 'school'], 'danger', 'They are not safe.', 'هم مش في أمان.'],
+    ['p1g_shop_bag', ['He uses a ___ bag,', 'not a plastic one.'], ['reusable', 'terrible', 'broken'], 'reusable', 'He can use it again.', 'يقدر يستعملها تاني.'],
+    ['p1g_beach_team', ['They ___ in a beach', 'clean-up.'], ['participate', 'reduce', 'waste'], 'participate', 'It means “take part”.', 'معناها «يشارك».'],
+    ['p1g_recycle', ['We must ___ waste', 'at home.'], ['reduce', 'increase', 'throw'], 'reduce', 'Make it less.', 'نخلّيه أقل.'],
+    ['p1g_grandpa_sea', ['We save the sea for', 'future ___.'], ['generations', 'bottles', 'tents'], 'generations', 'Grandfather, father, son …', 'الجد والأب والابن …'],
+    ['p1g_teach_ocean', ['Plastic has a terrible', '___ on sea life.'], ['impact', 'duty', 'prize'], 'impact', 'It means “effect”.', 'معناها «تأثير».']], 'sea');
+  set('photo', { img: 'p1g_sea_clean' });
+  g.say(T(`The sea is clean! Now join the ideas: ${kw('because')} = cause, ${kw('so')} = result, ${kw('although')} = contrast.`, `البحر بقى نضيف! دلوقتي وصّل الأفكار: ${L(kw('because'))} للسبب، و ${L(kw('so'))} للنتيجة، و ${L(kw('although'))} للتناقض.`), 'celebrate'); await g.next();
+  const C = ['because', 'so', 'although'];
+  await gaps([['p1l_sleep', ['I was tired, ___', 'I went to bed early.'], C, 'so', 'Going to bed is the result.', 'النوم هو النتيجة.'],
+    ['p1g_fever_boy', ['He stayed home', '___ he had a fever.'], C, 'because', 'Why did he stay home?', 'ليه قعد في البيت؟'],
+    ['p1g_rain_ball', ['We played football,', '___ it was raining.'], C, 'although', 'Do we usually play in the rain?', 'هل عادةً بنلعب في المطر؟'],
+    ['p1g_sandwich', ['He was hungry, ___', 'he made a sandwich.'], C, 'so', 'Which one happened second?', 'إيه اللي حصل بعد كده؟'],
+    ['p1g_cold_window', ['We didn’t go out', '___ it was very cold.'], C, 'because', 'The cold is the reason.', 'البرد هو السبب.']], null, 'Choose the connector.', 'اختار أداة الربط.');
+}
+async function mission4() {   // The Dream Team, Chapter Three, pp 94-95
+  set('photo', { img: 'p1g_fair_day' });
+  g.say(T('Mission 4: it is the day of the Invention Fair! Every right word colors one flag.', 'المهمة ٤: النهارده يوم معرض الاختراعات! كل كلمة صح بتلوّن علم.'), 'point'); await g.next();
+  await gaps([['p1g_fair_day', ['The playground was filled', 'with colorful ___.'], ['tents', 'boats', 'books'], 'tents', 'Small houses made of cloth.', 'بيوت صغيرة من القماش.'],
+    ['p1g_fair_explain', ['They explained their', '___ clearly.'], ['project', 'homework', 'trip'], 'project', 'It is the machine they made.', 'هو الآلة اللي عملوها.'],
+    ['p1g_fair_judges', ['The ___ nodded.', 'They were impressed.'], ['judges', 'drivers', 'farmers'], 'judges', 'They decide the winner.', 'هم اللي بيحددوا الفايز.'],
+    ['p1g_fair_other', ['Another team won first', '___.'], ['prize', 'lesson', 'visitor'], 'prize', 'The cup is an example.', 'الكاس مثال عليها.'],
+    ['p1g_fair_teacher', ['“You are the real ___,”', 'said their teacher.'], ['winners', 'judges', 'visitors'], 'winners', 'He is proud of them.', 'هو فخور بيهم.'],
+    ['p1g_fair_hands', ['The village called them', '“The ___ Team”.'], ['Dream', 'Winning', 'Smart'], 'Dream', 'It is the name of the story.', 'ده اسم القصة.']], 'flags');
+  set('photo', { img: 'p1g_team_help' });
+  g.say(T('They kept their promise: they help others with kindness, respect and courage.', 'هم وفّوا بوعدهم: بيساعدوا الناس بلطف واحترام وشجاعة.'), 'celebrate'); await g.next();
+}
+async function mission5() {   // Let's Make a Difference, pp 96-97
+  set('photo', { img: 'p1g_post_write' });
+  g.say(T('Mission 5: finish the social media post before you share it!', 'المهمة ٥: كمّل البوست قبل ما تنشره!'), 'point'); await g.next();
+  await gaps([['p1r_t_globe', ['We all ___ one', 'planet.'], ['share', 'buy', 'lose'], 'share', 'We live on it together.', 'كلنا عايشين عليه مع بعض.'],
+    ['p1g_park_clean', ['I felt ___ to help', 'my community.'], ['proud', 'angry', 'bored'], 'proud', 'A good feeling after good work.', 'إحساس حلو بعد شغل حلو.'],
+    ['p1g_park_flowers', ['Last month, my school', '___ a project.'], ['started', 'starts', 'is starting'], 'started', '“Last month” is in the past.', 'last month يعني ماضي.'],
+    ['p1l_group_talk', ['A global citizen must', 'show ___.'], ['respect', 'danger', 'rubbish'], 'respect', 'Listen to others.', 'اسمع لغيرك.']]);
+  set('photo', { img: 'p1g_post_write' });
+  g.say(T('Now check your post: which mark is missing?', 'دلوقتي راجع البوست: أي علامة ناقصة؟'), 'point'); await g.next();
+  const M = ['? question mark', '! exclamation point', ', comma', '’ apostrophe'];
+  await gaps([['p1j_girl_puppy', ['Do you have a pet___'], M, M[0], 'It asks about something.', 'الجملة بتسأل عن حاجة.'],
+    ['p1g_picture_wow', ['What a wonderful picture___'], M, M[1], 'A strong feeling!', 'إحساس قوي!'],
+    ['p1s_study_hard', ['I studied English___ Arabic', 'and history.'], M, M[2], 'It goes between the things in a list.', 'بتيجي بين الحاجات في القايمة.'],
+    ['p1g_cultures', ['Let___s build a better', 'world.'], M, M[3], 'The short form of “Let us”.', 'اختصار Let us.']], null, 'Choose the mark.', 'اختار العلامة.');
+  for (const x of [['p1s_study_hard', [['i', 'studied', 'English'], ['and', 'history.']], 0, 'I', 'When you speak about yourself, it is always big.', 'لما تتكلم عن نفسك بتتكتب كبيرة دايمًا.'],
+    ['p1l_group_talk', [['She', 'speaks', 'arabic'], ['and', 'English.']], 2, 'Arabic', 'Find the name of a language.', 'لاقي اسم اللغة.']]) await tapWord(x, 'Tap the word that needs a capital letter.', 'اضغط على الكلمة اللي محتاجة حرف كبير.');
+}
+async function mission6() {   // Roundtable and assessment, pp 98-99
+  set('photo', { img: 'p1d_roundtable' });
+  g.say(T('Mission 6: sit with your team and plan your poster: You must / You mustn’t.', `المهمة ٦: اقعد مع فريقك وخططوا للبوستر: ${L('You must / You mustn’t')}.`), 'point'); await g.next();
+  await gaps([['p1g_red_light', ['Drivers must follow', 'the ___.'], ['rules', 'tents', 'prizes'], 'rules', 'Instructions people must follow.', 'تعليمات لازم الناس تتبعها.'],
+    ['p1g_hani_tree', ['Hani is a ___. He helps', 'without being paid.'], ['volunteer', 'judge', 'winner'], 'volunteer', 'He doesn’t take money.', 'مابياخدش فلوس.'],
+    ['p1g_animals', ['Feeding the cat is my', '___.'], ['responsibility', 'environment', 'tradition'], 'responsibility', 'It is my duty.', 'ده واجبي.'],
+    ['p1g_poster_ocean', ['A strong message:', '“___ the Ocean!”'], ['Save', 'Leave', 'Forget'], 'Save', 'The turtle needs help.', 'السلحفاة محتاجة مساعدة.'],
+    ['p1g_sea_dirty', ['Pollution is a global', '___.'], ['problem', 'prize', 'rule'], 'problem', 'Is it good or bad?', 'ده حاجة كويسة ولا وحشة؟']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('photo', { img: 'p1g_cultures' });
+  const buttons = [{ label: 'must', value: 'm', c: 0 }, { label: 'mustn’t', value: 'n', c: 2 }];
+  const W = [['We ___ turn off the lights.', 'm', 'p1g_light_off'], ['Students ___ be quiet here.', 'm', 'p1l_students_library'], ['Drivers ___ stop now.', 'm', 'p1g_red_light'], ['We ___ use the bin.', 'm', 'p1s_litter_bin'], ['We ___ help old people.', 'm', 'p1r_help_bags'], ['We ___ protect animals.', 'm', 'p1g_animals'],
+    ['You ___ shout in the hospital.', 'n', 'p1g_hospital'], ['We ___ waste food.', 'n', 'p1g_food_waste'], ['We ___ be unfair.', 'n', 'p1g_unfair'], ['You ___ be noisy here.', 'n', 'p1g_noisy_lib'], ['We ___ leave plastic here.', 'n', 'p1g_sea_dirty'], ['We ___ waste water.', 'n', 'p1g_tap_waste']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why: L(t.replace('___', kw(ans === 'm' ? 'must' : 'mustn’t'))) }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('must or mustn’t?', `${L('must')} ولا ${L('mustn’t')}؟`),
+    intro: T('Speed Round! Necessary or not allowed? Choose must or mustn’t. Be quick!', `جولة السرعة! ضروري ولا ممنوع؟ اختار ${L('must')} ولا ${L('mustn’t')}. بسرعة!`),
+    think: T('Necessary, or not allowed?', 'ضروري ولا ممنوع؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! The planet needs you: hang the rule signs, clean the sea, visit the Invention Fair and finish the post. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! الكوكب محتاجك: ${P('علّق', 'علّقي')} لافتات القواعد، و${P('نضّف', 'نضّفي')} البحر، و${P('زور', 'زوري')} معرض الاختراعات، و${P('كمّل', 'كمّلي')} البوست. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of global citizens, must and mustn’t, the connectors, and punctuation marks. Next, try the questions of this unit.', 'بقيت تعرف كلمات المواطن العالمي، والضروري والممنوع، وأدوات الربط، وعلامات الترقيم. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

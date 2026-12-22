@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'إنجليزي أولى إعدادي: الوحدة 6 «Global Citizens» (مقفولة لحين المراجعة)',
+    items: [
+      { text: '45 فكرة و221 سؤالًا على الدروس الستة، منها الاستماع لأن نصه مطبوع في آخر الكتاب' },
+      { text: 'لعبة «حُرّاس الكوكب»: لافتات must و mustn’t ترجع للأرض ألوانها' },
+      { text: '48 صورة جديدة', links: [{ label: 'لعبة حُرّاس الكوكب', href: 'english-planet.html', ch: 'ep1u6' }] }
+    ] },
   { date: '2026-12-22', title: 'فتح وحدة: إنجليزي أولى إعدادي، الوحدة 5 «Future Dreams»',
     items: [
       { text: '205 صياغة في 6 دروس' },

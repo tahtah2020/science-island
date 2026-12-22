@@ -217,3 +217,7 @@ build('ep1u4', badge3(120, 880, 1.4, 'p1s_t_sign') + badge3(1010, 250, 1.4, 'p1s
 const DREAM1 = { blobs: ['#fde6d3', '#e1effb', '#fbf3d6', '#efe3fb'], land: [[0, '#fde6d3'], [.5, '#fbdcc2'], [1, '#fbf3d6']], sand: ['#f6e3b8', '#f8efd2'], sky: ['#cfe3f8', '#fbe9dc', '#fdd9bd'], hill: ['#f6c9a0', '#efb98c', '#f8dcb0'] };
 build('ep1u5', badge3(120, 880, 1.4, 'p1j_t_stetho') + badge3(1010, 250, 1.4, 'p1j_t_gradcap') + badge3(190, 330, 1.4, 'p1j_t_helmet') + badge3(640, 1150, 1.3, 'p1j_t_design') + badge3(1070, 770, 1.4, 'p1j_t_board') + badge3(150, 600, 1.2, 'p1j_t_catpaw'),
   `${badge3(300, 760, 1.9, 'p1j_workshop')}${badge3(760, 770, 1.7, 'p1j_engineer')}${badge3(1180, 770, 1.8, 'p1j_m_proud')}`, DREAM1);
+/* Prep 1 · Unit 6 "Global Citizens" */
+const GLOBE1 = { blobs: ['#d5efe6', '#dbeafb', '#fbf3d6', '#e2f4dc'], land: [[0, '#d5efe6'], [.5, '#c3e6d6'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe3f8', '#def1ee', '#d3ecd9'], hill: ['#9fd8c0', '#86c9ad', '#c4e6cf'] };
+build('ep1u6', badge3(120, 880, 1.4, 'p1g_t_sapling') + badge3(1010, 250, 1.4, 'p1g_t_bottle') + badge3(190, 330, 1.4, 'p1g_t_trophy') + badge3(640, 1150, 1.3, 'p1g_t_gloves') + badge3(1070, 770, 1.4, 'p1g_t_bin') + badge3(150, 600, 1.2, 'p1g_t_clothes'),
+  `${badge3(300, 760, 1.9, 'p1g_beach_team')}${badge3(760, 770, 1.7, 'p1g_cultures')}${badge3(1180, 770, 1.8, 'p1g_plant_school')}`, GLOBE1);

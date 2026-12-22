@@ -14,6 +14,8 @@
      psmart6       tap picture of six things from the unit
    Unit 5 "Future Dreams" (22 Dec 2026): pictures english/assets/p1j_*.webp (job ep1u5).
      pfut6         tap picture of six things that belong to jobs
+   Unit 6 "Global Citizens" (22 Dec 2026): pictures english/assets/p1g_*.webp (job ep1u6).
+     pglob6        tap picture of six things that help people and the planet
    Every fig honours q.pic.plain (inner markup only, for the game scene). Screen-reader names describe the picture, never the word the question asks for. */
 (function () {
   'use strict';
@@ -47,6 +49,8 @@
     pcAid: ['p1s_t_bandage', 'a white box and a roll of white cloth'], pcPipe: ['p1s_t_pipes', 'grey metal tubes with a tap'], pcWet: ['p1s_t_wet', 'a yellow stand on a shiny floor'],
     pjStet: ['p1j_t_stetho', 'a black tube with a round silver end'], pjHelm: ['p1j_t_helmet', 'a yellow hard hat'], pjDes: ['p1j_t_design', 'coloured pencils, scissors and pieces of cloth'],
     pjBoard: ['p1j_t_board', 'a green board on a wooden stand'], pjCat: ['p1j_t_catpaw', 'a small animal with a white bandage'], pjCap: ['p1j_t_gradcap', 'a black square cap and a rolled paper'],
+    pgBot: ['p1g_t_bottle', 'a steel bottle and a cloth bag'], pgGlo: ['p1g_t_gloves', 'two yellow things for the hands'], pgBin: ['p1g_t_bin', 'a green plastic container with a lid and wheels'],
+    pgSap: ['p1g_t_sapling', 'a small green plant in a pot'], pgTro: ['p1g_t_trophy', 'a golden cup with two handles'], pgClo: ['p1g_t_clothes', 'a cardboard box with folded things'],
     pdLap: ['p2e_laptop', 'an open computer that folds'], pdTab: ['p2e_tablet', 'a flat screen lying on a table']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
@@ -73,6 +77,8 @@
   const psmart6 = gridFig(['pcCake', 'pcSign', 'pcTarget', 'pcAid', 'pcPipe', 'pcWet'], 340, 240, 3, 100, 'Six pictures of things from the unit');
 
   const pfut6 = gridFig(['pjStet', 'pjHelm', 'pjDes', 'pjBoard', 'pjCat', 'pjCap'], 340, 240, 3, 100, 'Six pictures of things that belong to jobs');
+
+  const pglob6 = gridFig(['pgBot', 'pgGlo', 'pgBin', 'pgSap', 'pgTro', 'pgClo'], 340, 240, 3, 100, 'Six pictures of things that help people and the planet');
 
   /* the spidergram of Unit 2 lesson 3, drawn in code */
   const SP = [['spMid', 170, 108, 40, 40, 'the circle in the middle'], ['spBen', 170, 25, 46, 17, 'the box at the top'], ['spDev', 282, 66, 46, 17, 'the upper box on the right'], ['spApp', 282, 160, 46, 17, 'the lower box on the right'], ['spStu', 58, 160, 46, 17, 'the lower box on the left'], ['spMed', 58, 66, 46, 17, 'the upper box on the left']];
@@ -116,6 +122,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, pstudy6, prole6, psmart6, pfut6, spider6, spiderMark, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, pstudy6, prole6, psmart6, pfut6, pglob6, spider6, spiderMark, photo });
   window.EP1ART = { FQ, fqRing, SP, spRing, PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();
