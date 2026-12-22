@@ -136,3 +136,7 @@ build('ip2u3', lantern(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 30
 /* Prep 1 · Unit 1 «الإسلام دين الرحمة والسلام»: hearts (mercy), a book (At-Tahrim, tajweed), a crescent and a mosque, a palm, lanterns (the revelation) */
 build('ip1u1', heart(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + mosque(230, 370, 1.4) + lantern(660, 1150, 1.3) + palm(1060, 600, 1.4) + heart(1060, 930, 1.2),
   `${heart(300, 770, 2)}${book(600, 760, 2)}${lantern(900, 770, 2)}${mosque(1180, 760, 2.2)}`);
+
+/* Prep 1 · Unit 2 «الحفاظ على البيئة والنظافة»: palms (planting, Yathrib), a book (At-Tahrim, tajweed), a heart (generosity), a crescent (the night of Aqabah), a mosque, a lantern */
+build('ip1u2', palm(170, 950, 1.6) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + palm(230, 370, 1.5) + mosque(660, 1150, 1.2) + heart(1060, 600, 1.4) + palm(1060, 930, 1.3),
+  `${palm(300, 770, 2.2)}${book(600, 760, 2)}${palm(900, 770, 2.2)}${mosque(1180, 760, 2.2)}`);

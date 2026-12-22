@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of a Clean Earth · Protecting the Environment and Cleanliness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t203217">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of a Clean Earth.</noscript>
+<script src="firebase-config.js?v=20261222t203217"></script>
+<script src="chapters.js?v=20261222t203217"></script>
+<script src="common.js?v=20261222t203217"></script>
+<script src="game_kit.js?v=20261222t203217"></script>
+<script>
+(() => {
+'use strict';
+/* Path of a Clean Earth «درب البيئة والنظافة» · the game of «الحفاظ على البيئة والنظافة» (Islamic Education Prep 1, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): who or what am I? (lessons 2, 4, 5, 6)
+   Stage 2 (Missions): 1 Al-Karim · 2 Surat At-Tahrim 6-12 · 3 throat letters · 4 concessions in purification · 5 the pledges of Aqabah · 6 Ayyub · 7 the environment
+   Stage 3 (Speed Round): protects the environment or harms it? (lesson 7)
+   Pictures islamic/assets/ip1b_*.webp and older ones: places, things, animals and ordinary children only. Never drawn: the Prophet, any prophet, companion, Maryam or the wife of Pharaoh. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip1b_sunny_field' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#d6e8dc"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8f2ea" stroke="#b7d0bf" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3efe6"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ip1u2', logo: '🌿', title: ['Path of a Clean Earth', 'درب البيئة والنظافة'], sub: ['Unit 2 · Protecting the Environment and Cleanliness', 'الوحدة 2 · الحفاظ على البيئة والنظافة'],
+  bg: 'islamic/assets/bg_ip1u2.svg', bgc: '#e3efe6', label: ['Path of a Clean Earth', 'درب البيئة والنظافة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: who or what am I? [sentence, options (right first), hint, explanation, picture] */
+const PJ = '(عليه السلام)';
+const WARM = [
+  ['نبي صبر على فقد المال والأبناء والمرض.', ['أيوب ' + PJ, 'نوح ' + PJ, 'لوط ' + PJ], 'يُضرب به المثل في الصبر.', 'ويقول الناس: «صبر أيوب».', 'ip1b_barren_farm'],
+  ['امرأة آمنت وهي في قصر ملك ظالم.', ['امرأة فرعون', 'امرأة نوح', 'امرأة لوط'], 'دعت ربها أن يبني لها بيتًا في الجنة.', 'ضربها الله مثلًا للذين آمنوا.', 'ip1_palace_r'],
+  ['سفير الإسلام الأول الذي علّم أهل يثرب القرآن.', ['مصعب بن عمير', 'سعد بن عبادة', 'أبو طالب'], 'أرسله النبي ' + PBUH + ' بعد العقبة الأولى.', 'فانتشر الإيمان في المدينة.', 'i5b_madina_palms'],
+  ['مدينة رفض أهلها دعوة النبي ' + PBUH + ' ورموه بالحجارة.', ['الطائف', 'يثرب', 'منى'], 'تسكنها قبيلة ثقيف.', 'ومع ذلك لم تضعف عزيمته.', 'ip1_taif'],
+  ['رخصة نتطهر بها حين لا نجد الماء.', ['التيمم', 'الوضوء', 'الغسل'], 'نستخدم فيها التراب الطاهر.', 'وهو بدل من الوضوء والغسل.', 'ip1b_empty_jug']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, options, hint, why, pic] = WARM[i];
+    set(pic);
+    g.say(i === 0 ? T(`Welcome to the Path of a Clean Earth! Who or what is this? ${what}`, `أهلًا بك في درب البيئة والنظافة! خمّن: مَن أو ما المقصود؟ ${kw(what)}`)
+      : T(`Who or what is this? ${what}`, `خمّن: مَن أو ما المقصود؟ ${kw(what)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options, correct: options[0], hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · Al-Karim */
+  await ask('ip1b_sunny_field', 'Mission 1: Al-Karim means…', 'المهمة ١: اسم الله «الكريم» معناه:', ['السخي الجواد', 'الحليم الصبور', 'العالم بكل شيء'], 'One who gives a lot.', 'صفة من يعطي كثيرًا.', 'صح! يعطي من فضله بلا حساب.', 'point');
+  await ask('i6_starry_hills', 'Complete the verse', 'أكمل: ﴿وَفِي ___ رِزْقُكُمْ وَمَا تُوعَدُونَ﴾', ['السَّمَاءِ', 'الْأَرْضِ', 'الْبَحْرِ'], 'Where does rain come from?', 'من أين ينزل المطر؟', 'برافو! والرزق صحة وأمان وطعام.');
+  await ask('ip2c_food_basket', 'Your classmate forgot his lunch', P('زميلك نسي طعامه. ما التصرف الكريم؟', 'زميلتك نسيت طعامها. ما التصرف الكريم؟'), ['المشاركة في الطعام', 'النصيحة بالانتباه غدًا', 'الأكل في مكان بعيد'], 'Generosity is an action.', 'الكرم فعل لا كلام فقط.', 'صح! «إن الله جواد، يحب الجود».');
+
+  /* Mission 2 · At-Tahrim 6-12 */
+  await ask('ip2_mushaf', 'Mission 2: complete the verse', 'المهمة ٢: أكمل: ﴿قُوا أَنفُسَكُمْ ___ نَارًا﴾', ['وَأَهْلِيكُمْ', 'وَأَمْوَالَكُمْ', 'وَدِيَارَكُمْ'], 'Those who live with you.', 'من يعيش معك في بيتك؟', 'صح! نحميهم بالدعوة إلى طاعة الله.', 'point');
+  await ask('i5c_prayer_rug', 'A «nasuh» repentance is…', '«التوبة النصوح» هي توبة:', ['صادقة كاملة', 'باللسان وحده', 'من ذنب واحد'], 'With no return to the sin.', 'يندم صاحبها ولا يعود إلى الذنب.', 'برافو!');
+  await ask('i6b_ark', 'Why did the wife of Nuh not benefit from him?', 'لماذا لم تنتفع امرأة نوح بقرابتها لنبي؟', ['لأنها لم تؤمن', 'لأنها كانت فقيرة', 'لأنها كانت بعيدة'], 'What matters to Allah?', 'ما أساس المفاضلة عند الله؟', 'صح! كل إنسان ينفعه إيمانه هو.');
+  await ask('ip1_palace_r', 'What did the wife of Pharaoh ask for?', 'أكمل دعاء امرأة فرعون: ﴿رَبِّ ابْنِ لِي عِندَكَ ___ فِي الْجَنَّةِ﴾', ['بَيْتًا', 'نَهْرًا', 'بُسْتَانًا'], 'A place to live in.', 'مكان نسكنه.', 'برافو! ثبتت على إيمانها.');
+
+  /* Mission 3 · throat letters */
+  await ask('ip1_mic', 'Mission 3: how many throat letters?', 'المهمة ٣: كم عدد الحروف الحلقية؟', ['ستة', 'أربعة', 'ثمانية'], 'Like the faces of a cube.', 'مثل عدد أوجه المكعب.', 'صح! ء هـ ع ح غ خ.', 'point');
+  await ask('ip1_mic', 'From the deepest part of the throat', 'أي حرفين يخرجان من أقصى الحلق؟', ['ء ، هـ', 'ع ، ح', 'غ ، خ'], 'Closest to the larynx.', 'قرب الحنجرة، وأحدهما أول الهجاء.', 'برافو!');
+  await ask('ip2_mushaf', 'The first letter of «khalaqa»', 'أول حرف في ﴿خَلَقَ﴾ يخرج من:', ['أدنى الحلق', 'وسط الحلق', 'أقصى الحلق'], 'It has a dot like ghayn.', 'مخرجه مثل مخرج الغين.', 'صح! وهو أقرب نقطة إلى اللسان.');
+
+  /* Mission 4 · concessions */
+  await ask('ip1b_empty_jug', 'Mission 4: you travelled and found no water', P('المهمة ٤: سافرت ولم تجد ماء، ودخل وقت الصلاة. ماذا تفعل؟', 'المهمة ٤: سافرتِ ولم تجدي ماء، ودخل وقت الصلاة. ماذا تفعلين؟'), ['التيمم ثم الصلاة', 'تأخير الصلاة حتى أجد الماء', 'ترك هذه الصلاة'], 'Islam makes it easy.', 'هناك رخصة تساعدك في وقتها.', 'صح! الإسلام دين يسر.', 'point');
+  await ask('ip1b_soil_mound', 'What is wiped first in tayammum?', 'ماذا نمسح بالضربة الأولى في التيمم؟', ['الوجه', 'الرأس', 'القدمين'], 'It has the eyes and mouth.', 'فيه العينان والفم.', 'برافو! وبالضربة الثانية اليدان إلى المرفقين.');
+  await ask('ip1b_leather_socks', 'How long may a resident wipe over the khuffs?', 'كم مدة المسح على الخفين للمقيم؟', ['يوم وليلة', 'ثلاثة أيام بلياليهن', 'أسبوع كامل'], 'Shorter than the traveller.', 'أقصر من مدة المسافر.', 'صح! وللمسافر ثلاثة أيام بلياليهن.');
+
+  /* Mission 5 · the pledges of Aqabah (places only) */
+  await ask('ip1b_night_valley', 'Mission 5: how many men made the first pledge?', 'المهمة ٥: كم رجلًا بايع في العقبة الأولى؟', ['١٢', '٦', '٧٣'], 'Like the months of a year.', 'مثل عدد شهور السنة.', 'صح! وهي أول بيعة في الإسلام.', 'point');
+  await ask('ip1b_night_valley', 'What did the second pledge add?', 'ماذا زادت بيعة العقبة الثانية؟', ['نصرة النبي ' + PBUH, 'ترك عبادة الأصنام', 'الإيمان بالله'], 'Protecting him like their families.', 'أن يحموه كما يحمون أهليهم.', 'برافو! حضرها ٧٣ رجلًا وامرأتان.');
+  await ask('i5b_madina_palms', 'The pledge prepared the way for…', 'مهدت بيعة العقبة الثانية الطريق إلى:', ['الهجرة وبناء الدولة', 'رحلة الطائف', 'نزول الوحي'], 'What came after it?', 'ماذا حدث بعدها لا قبلها؟', 'صح!');
+
+  /* Mission 6 · Ayyub (places only) */
+  await ask('ip1b_green_farm', 'Mission 6: how was Ayyub when he was rich?', 'المهمة ٦: كيف كان أيوب ' + PJ + ' حين كان غنيًّا؟', ['شاكرًا لله', 'مشغولًا بماله', 'بعيدًا عن قومه'], 'He knew the right of Allah.', 'أدرك حق الله في نعمه.', 'صح!', 'point');
+  await ask('ip1b_barren_farm', 'Complete the call of Ayyub', 'أكمل دعاء أيوب: ﴿أَنِّي مَسَّنِيَ ___ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ﴾', ['الضُّرُّ', 'الْخَوْفُ', 'الْفَقْرُ'], 'Harm and hardship.', 'كلمة تعني الأذى والشدة.', 'برافو!');
+  await ask('ip1b_cool_spring', 'What did Ayyub do so that the water came out?', 'ماذا فعل أيوب ' + PJ + ' بأمر ربه فنبع هذا الماء؟', ['ضرب الأرض برجله', 'حفر بئرًا عميقة', 'رفع حجرًا كبيرًا'], 'A small movement.', 'حركة بسيطة على الرغم من مرضه.', 'صح! فاغتسل وشفاه الله.');
+
+  /* Mission 7 · the environment */
+  await ask('ip1b_clean_river', 'Mission 7: complete the hadith', 'المهمة ٧: أكمل الحديث: «لا ضرر ولا ___»', ['ضرار', 'إسراف', 'كسل'], 'Close to the word before it.', 'كلمة قريبة في حروفها من «ضرر».', 'صح! فلا نؤذي أحدًا ولا بيئة.', 'point');
+  await ask('ip1b_birds_tree', 'Birds ate from what you planted', P('أكل الطير من شجرة غرستَها. ماذا يُكتب لك؟', 'أكل الطير من شجرة غرستِها. ماذا يُكتب لكِ؟'), ['صدقة', 'لا شيء', 'خسارة'], 'Others benefited.', 'انتفع غيرك بما زرعت.', 'برافو!');
+  await ask('ip1b_thorny_road', 'Removing this from the road is…', 'إبعاد هذا عن طريق الناس يُعد:', ['من شعب الإيمان', 'عملًا لا أهمية له', 'عمل غيرنا فقط'], 'The hadith about faith.', 'ورد في حديث «بضع وسبعون».', 'صح! وهي أدنى الشعب.');
+  await ask('ip1b_running_tap', 'What should you do here?', P('ماذا تفعل حين ترى هذا؟', 'ماذا تفعلين حين ترين هذا؟'), ['إغلاق الصنبور فورًا', 'تركه لأن الماء كثير', 'انتظار من يغلقه'], 'Not even by a flowing river.', 'نهينا عن الإسراف ولو على نهر جارٍ.', 'برافو! الماء سر الحياة.');
+}
+/* Speed Round: protects or harms? [sentence, answer, picture] */
+const AD = [['غرس شجرة أمام البيت', 'y', 'ip1b_s_plant'], ['رمي القمامة في الشارع', 'n', 'ip1b_s_litter'], ['إحكام غلق الصنبور', 'y', 'ip1b_s_tap_off'], ['إلقاء المخلفات في النهر', 'n', 'ip1b_s_river_waste'],
+  ['إبعاد حجر عن الطريق', 'y', 'ip1b_s_clear_road'], ['حرق النفايات قرب الأشجار', 'n', 'ip1b_s_burn'], ['ري الزرع بماء مستعمل نظيف', 'y', 'ip1b_s_reuse'], ['ترك الخرطوم مفتوحًا في الشارع', 'n', 'ip1b_s_hose']];
+const WHY = { y: T('This protects the environment.', 'هذا يحافظ على البيئة.'), n: T('This harms the environment.', 'هذا يضر البيئة.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('ip1b_s_plant');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Protects ✅', 'يحافظ ✅'), value: 'y', c: 0 }, { label: T('Harms ✋', 'يضر ✋'), value: 'n', c: 2 }],
+    ask: T('Protects or harms?', 'هل يحافظ على البيئة أم يضرها؟'),
+    intro: T('Speed Round! Protects or harms the environment?', P('جولة السرعة! يحافظ على البيئة أم يضرها؟ اختر بسرعة!', 'جولة السرعة! يحافظ على البيئة أم يضرها؟ اختاري بسرعة!')),
+    think: T('What if everyone did this?', 'ماذا يحدث لو فعل الجميع هذا؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of a Clean Earth: Al-Karim, Surat At-Tahrim, the throat letters, ease in purification, the pledges of Aqabah, the story of Ayyub and the environment.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب البيئة والنظافة: اسم الله الكريم، وسورة التحريم، والحروف الحلقية، ورخص الطهارة، وبيعتي العقبة، وقصة أيوب، والحفاظ على البيئة.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي في درب البيئة والنظافة: اسم الله الكريم، وسورة التحريم، والحروف الحلقية، ورخص الطهارة، وبيعتي العقبة، وقصة أيوب، والحفاظ على البيئة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know Al-Karim, Surat At-Tahrim, the throat letters, ease in purification, the pledges of Aqabah, the story of Ayyub and how to protect the environment. Next, try the questions of this unit.',
+      P('أصبحت تعرف اسم الله الكريم، وسورة التحريم، والحروف الحلقية، ورخص الطهارة، وبيعتي العقبة، وقصة أيوب، والحفاظ على البيئة. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين اسم الله الكريم، وسورة التحريم، والحروف الحلقية، ورخص الطهارة، وبيعتي العقبة، وقصة أيوب، والحفاظ على البيئة. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
