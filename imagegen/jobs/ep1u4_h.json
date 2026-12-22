@@ -1,0 +1,23 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1s_ask_parents_h",
+   "seed": 9901,
+   "n": 3,
+   "ref": "imagegen/refs/hijab/p1s_ask_parents.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the sofa, the room, the father, and the young girl in the middle with her uncovered dark hair, her face and clothes. Change ONLY the grown-up mother on the right: she now wears a proper Islamic hijab in plain soft blue wrapped snugly around the whole head: it covers ALL of her hair, the edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples, cheeks or shoulders; NO inner cap, NO dark or grey band at the forehead, and long sleeves."
+  },
+  {
+   "file": "p1s_sara_list_r",
+   "seed": 9931,
+   "n": 3,
+   "prompt": "Outside in a village yard, three twelve-year-old children of the SAME height stand around a table with tools in neat rows: in the middle Sara, a small young girl with a round childish face, uncovered long straight black hair and a purple T-shirt, holding a clipboard with a blank page; a boy in a red T-shirt on the left and a boy in a yellow T-shirt on the right. Sara points to the tools. Only children, NO adults."
+  }
+ ]
+}
