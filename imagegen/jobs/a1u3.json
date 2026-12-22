@@ -1,0 +1,235 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people at all. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object (real animals may have normal eyes). No domes, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4p_w_door",
+   "prompt": "One wooden house door standing wide open, warm light inside, a flower pot beside it. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 31,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_cat",
+   "prompt": "One orange cat curled up asleep on a blue cushion, eyes closed. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 32,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_roses",
+   "prompt": "A clay vase with three wilted drooping brown-pink roses, some petals fallen on the table. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 33,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_road",
+   "prompt": "A very long straight asphalt road going to the far horizon between green fields, no cars. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 34,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_clouds",
+   "prompt": "Big fluffy white clouds that look like soft cotton in a clear blue sky above green fields. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 35,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_trees",
+   "prompt": "Exactly two orange trees side by side in a garden, both full of ripe oranges. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 36,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_doves",
+   "prompt": "Exactly two small white doves standing side by side on a stone wall. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 37,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_w_field",
+   "prompt": "A neat green Egyptian farm field with a hoe and a straw basket full of vegetables on the ground, palm trees far away, nobody in the picture. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 38,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_class",
+   "prompt": "An empty school classroom seen from the back, wooden desks, a completely EMPTY green board on the far wall, a teacher's desk, nobody in the room. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 39,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_books",
+   "prompt": "School books and notebooks with plain blank covers scattered on a school corridor floor beside an open backpack. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 40,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_cup",
+   "prompt": "A broken blue ceramic mug in pieces on a tiled floor. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 41,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_mortar",
+   "prompt": "An old wooden table in an old pharmacy with a brass mortar and pestle, dried herbs and small glass jars without labels. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 42,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_scrolls",
+   "prompt": "A stack of old closed leather-bound books with plain covers, a feather quill and an ink pot on a wooden table, an oil lamp. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 43,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_well",
+   "prompt": "An old round stone water well with a wooden bucket on a rope in a village garden. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 44,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_street",
+   "prompt": "A quiet modern Cairo street with plain flat-roofed beige apartment buildings, no domes, one white ambulance with a red stripe parked, nobody in the street. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 45,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_phone",
+   "prompt": "A smartphone with a dark blank screen lying on a wooden desk beside a cup of tea. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 46,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_beach",
+   "prompt": "A sandy sea beach with gentle waves, one red and white umbrella and a sea shell, nobody there. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 47,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_bird",
+   "prompt": "One small brown sparrow standing on a bare tree branch, blue sky, no nest anywhere. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 48,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_space",
+   "prompt": "Planet Earth seen from space among stars, dark blue sky. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 49,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_fire",
+   "prompt": "A small campfire burning on sand with a metal bucket full of water next to it, evening sky. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 50,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_1",
+   "prompt": "A bright sun in a clear morning sky over green fields and the Nile. The sun is a plain yellow disc. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 51,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_2",
+   "prompt": "Dark grey heavy rain clouds gathering over a green field, no rain yet. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 52,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_3",
+   "prompt": "One open window with white curtains moving in the wind, blue sky outside. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 53,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_4",
+   "prompt": "A desert road under strong sun with a shiny shimmering mirage that looks like a pool of water far away on the sand. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 54,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_5",
+   "prompt": "An open book with blank pages under a glowing desk lamp in a dark room. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 55,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_6",
+   "prompt": "A big round full moon at night above plain flat-roofed Cairo apartment buildings, no domes. The moon is a plain pale disc. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 56,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_7",
+   "prompt": "Underwater view of the deep dark blue sea with sunlight only at the top and coral at the bottom. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 57,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_8",
+   "prompt": "One very small silver fish in a big blue bucket on a wooden dock beside a fishing rod. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 58,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_9",
+   "prompt": "One thick closed book with a plain green cover and a bookmark on a wooden table beside reading glasses. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 59,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_10",
+   "prompt": "One big brown travel suitcase standing alone on a tiled floor. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 60,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_11",
+   "prompt": "A few black ants together carrying one big green leaf on the ground. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 61,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_12",
+   "prompt": "A twisted curved dry tree branch lying on sandy ground among grass, it is only a piece of wood, no snake. No people. Ordinary realistic objects: NO faces, NO eyes on objects, NO mouths. No text, no letters, no numbers, no signs. No pyramids, no hieroglyphs.",
+   "seed": 62,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
