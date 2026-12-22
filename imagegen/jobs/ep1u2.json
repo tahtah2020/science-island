@@ -1,0 +1,346 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1l_t_mindmap",
+   "seed": 8300,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a large sheet of paper lying flat with a mind map drawn on it: one big blank yellow bubble in the middle, joined by coloured lines to six smaller blank coloured bubbles around it."
+  },
+  {
+   "file": "p1l_t_chart",
+   "seed": 8301,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a sheet of paper lying flat with a simple colourful bar chart of four bars and a small pie chart, no labels."
+  },
+  {
+   "file": "p1l_t_notes",
+   "seed": 8302,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. an open notebook covered with many colourful blank sticky notes, with three highlighter pens beside it."
+  },
+  {
+   "file": "p1l_t_experiment",
+   "seed": 8303,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a science experiment set: a glass flask with blue liquid bubbling and two test tubes with green and red liquid in a wooden rack."
+  },
+  {
+   "file": "p1l_t_model",
+   "seed": 8304,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a small model house half built from little wooden sticks and cardboard, with a glue bottle and scissors beside it."
+  },
+  {
+   "file": "p1l_t_books",
+   "seed": 8305,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a neat stack of four closed books with plain blank coloured covers."
+  },
+  {
+   "file": "p1l_vis_map",
+   "seed": 8306,
+   "n": 2,
+   "prompt": "a girl about twelve with long uncovered brown hair and a purple T-shirt drawing a colourful mind map of blank bubbles and lines on a big sheet of paper at her desk."
+  },
+  {
+   "file": "p1l_vis_pens",
+   "seed": 8307,
+   "n": 2,
+   "prompt": "a boy about twelve with curly black hair and a blue T-shirt writing neat notes at a desk with many colourful pens, colourful blank sticky notes on the page."
+  },
+  {
+   "file": "p1l_aud_talk",
+   "seed": 8308,
+   "n": 2,
+   "prompt": "two boys about twelve sitting on a school bench, talking together, one is speaking with his hand raised and the other is listening carefully, no books."
+  },
+  {
+   "file": "p1l_aud_repeat",
+   "seed": 8309,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair standing in his bedroom with closed eyes and an open mouth, speaking out loud, holding a closed blank book against his chest."
+  },
+  {
+   "file": "p1l_aud_teacher",
+   "seed": 8310,
+   "n": 2,
+   "prompt": "view from the back-left corner of a classroom: students seen from behind sitting at desks and facing the front, a female teacher about forty with uncovered short brown hair standing in front, explaining with big lively hand gestures; the board behind her is completely empty."
+  },
+  {
+   "file": "p1l_aud_music",
+   "seed": 8311,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered short black hair studying at a desk with an open blank notebook, wearing big orange headphones, smiling."
+  },
+  {
+   "file": "p1l_kin_lab",
+   "seed": 8312,
+   "n": 2,
+   "prompt": "a boy about twelve with safety goggles and a white lab coat carefully pouring blue liquid from a test tube into a glass flask in a school lab."
+  },
+  {
+   "file": "p1l_kin_model",
+   "seed": 8313,
+   "n": 2,
+   "prompt": "a girl about twelve with a long uncovered dark ponytail building a small model bridge from wooden sticks with her hands at a table."
+  },
+  {
+   "file": "p1l_kin_break",
+   "seed": 8314,
+   "n": 2,
+   "prompt": "a boy about twelve with brown hair and an orange T-shirt standing and stretching his arms high beside his study desk, taking a break, chair pushed back."
+  },
+  {
+   "file": "p1l_tidy_desk",
+   "seed": 8315,
+   "n": 2,
+   "prompt": "a very tidy study desk near a window with books in a neat row, a pencil cup, a lamp and a closed notebook, no people."
+  },
+  {
+   "file": "p1l_revise_cards",
+   "seed": 8316,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair sitting at a desk and looking closely at small blank paper cards that he holds in his hands."
+  },
+  {
+   "file": "p1l_layla_app",
+   "seed": 8317,
+   "n": 2,
+   "prompt": "a girl about twelve with long uncovered wavy black hair and a pink sweater sitting on a chair and touching the screen of a smartphone with one finger, concentrating. The phone is seen from the back."
+  },
+  {
+   "file": "p1l_distracted",
+   "seed": 8318,
+   "n": 2,
+   "prompt": "a boy about twelve at a messy desk who is not studying: he is looking away at a loud television and a ringing smartphone, his open blank book is forgotten, noisy little brother with a drum behind him."
+  },
+  {
+   "file": "p1l_focus",
+   "seed": 8319,
+   "n": 2,
+   "prompt": "a boy about twelve with glasses reading a book at a tidy quiet desk, very concentrated and calm, soft light."
+  },
+  {
+   "file": "p1l_lab_group",
+   "seed": 8320,
+   "n": 2,
+   "prompt": "three students about twelve, two boys and a girl with an uncovered ponytail, in white lab coats doing an experiment together with flasks in a school lab."
+  },
+  {
+   "file": "p1l_piano",
+   "seed": 8321,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered brown hair practising the piano at home, happy."
+  },
+  {
+   "file": "p1l_students_library",
+   "seed": 8322,
+   "n": 2,
+   "prompt": "four students about twelve sitting at one long library table, each one reading and writing in blank notebooks, bookshelves behind."
+  },
+  {
+   "file": "p1l_swim",
+   "seed": 8323,
+   "n": 2,
+   "prompt": "a girl swimming fast in a blue swimming pool, seen from far, wearing a full-body dark blue swimsuit with long sleeves, a white swimming cap and goggles, water splashes."
+  },
+  {
+   "file": "p1l_playground",
+   "seed": 8324,
+   "n": 2,
+   "prompt": "four boys about twelve playing football on a school playground, school building behind, one ball only."
+  },
+  {
+   "file": "p1l_hard_q",
+   "seed": 8325,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair sitting at a school desk, scratching his head and looking confused at a blank sheet of paper."
+  },
+  {
+   "file": "p1l_sleep",
+   "seed": 8326,
+   "n": 2,
+   "prompt": "a boy about twelve sleeping peacefully in bed at night under a blue blanket, moon in the window."
+  },
+  {
+   "file": "p1l_runner",
+   "seed": 8327,
+   "n": 2,
+   "prompt": "a boy about thirteen in sports clothes running hard alone on a running track in a stadium."
+  },
+  {
+   "file": "p1l_puzzle_team",
+   "seed": 8328,
+   "n": 2,
+   "prompt": "three students about twelve putting together a big plain jigsaw puzzle on a table, all hands working together."
+  },
+  {
+   "file": "p1l_group_talk",
+   "seed": 8329,
+   "n": 2,
+   "prompt": "four students about twelve, two boys and two girls with uncovered hair, sitting around a table, one boy is explaining an idea and the others listen and smile."
+  },
+  {
+   "file": "p1l_group_project",
+   "seed": 8330,
+   "n": 2,
+   "prompt": "four students about twelve working together on a big cardboard model of a green city on a classroom table."
+  },
+  {
+   "file": "p1l_friends_walk",
+   "seed": 8331,
+   "n": 2,
+   "prompt": "two boys about twelve with school backpacks walking side by side in a school yard, laughing like good friends."
+  },
+  {
+   "file": "p1l_leader",
+   "seed": 8332,
+   "n": 2,
+   "prompt": "a girl about thirteen with an uncovered ponytail standing in front of her team of three students in a classroom, pointing at a big paper plan made of plain coloured shapes, the team listens."
+  },
+  {
+   "file": "p1l_creative",
+   "seed": 8333,
+   "n": 2,
+   "prompt": "a boy about twelve building an unusual flying machine from cardboard boxes, paper wings and bicycle wheels in his room."
+  },
+  {
+   "file": "p1l_tablets_group",
+   "seed": 8334,
+   "n": 2,
+   "prompt": "three students about twelve sitting together at a table and looking at one tablet, one of them points at it. The tablet is seen from the back."
+  },
+  {
+   "file": "p1l_present",
+   "seed": 8335,
+   "n": 2,
+   "prompt": "a confident boy about twelve standing in front of his class and speaking happily with open arms, students seen from behind; the board behind him is completely empty."
+  },
+  {
+   "file": "p1l_tablet_apps",
+   "seed": 8336,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a tablet standing upright, its screen shows a neat grid of twelve plain rounded squares in different bright colours, each square is completely blank."
+  },
+  {
+   "file": "p1l_gap",
+   "seed": 8337,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), standing at the edge of a deep misty gap in a magical glowing garden, looking across at the other side, thinking. There is empty air in front of them, there is NO bridge."
+  },
+  {
+   "file": "p1l_bridge",
+   "seed": 8338,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), holding hands and walking together on a glowing half-transparent bridge of light in a magical garden."
+  },
+  {
+   "file": "p1l_hesitate",
+   "seed": 8339,
+   "n": 2,
+   "prompt": "Omar (a boy with straight black hair and a red T-shirt) stands still on a glowing half-transparent bridge, afraid, looking down, while Sara (a girl about eleven with curly black hair and a yellow dress) and Zain (a boy with short brown hair and a green shirt) ahead of him hold out their hands to him and smile."
+  },
+  {
+   "file": "p1l_door_closed",
+   "seed": 8340,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), standing in front of a very big closed golden door in a magical garden, seen from behind, thinking. The door is plain gold and shut."
+  },
+  {
+   "file": "p1l_sing",
+   "seed": 8341,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), standing side by side and singing together with open mouths, a few golden sparkles around them, magical garden, no door, no musical note symbols."
+  },
+  {
+   "file": "p1l_door_open",
+   "seed": 8342,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), clapping and laughing in front of a very big golden door that is wide open with bright golden light coming out."
+  },
+  {
+   "file": "p1l_front_seat",
+   "seed": 8343,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered brown hair sitting at the first desk in a classroom, looking at a large completely empty green board on the wall in front of her, seen from the side."
+  },
+  {
+   "file": "p1l_write_home",
+   "seed": 8344,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered curly dark hair writing in a blank notebook at her desk in the evening, lamp on."
+  },
+  {
+   "file": "p1l_watch_laptop",
+   "seed": 8345,
+   "n": 2,
+   "prompt": "a boy about twelve with headphones around his ears looking at a laptop on a desk and smiling. The laptop is seen from the back."
+  },
+  {
+   "file": "p1l_talk_girls",
+   "seed": 8346,
+   "n": 2,
+   "prompt": "two girls about twelve with uncovered dark hair standing in a school yard and talking happily."
+  },
+  {
+   "file": "p1l_draw_group",
+   "seed": 8347,
+   "n": 2,
+   "prompt": "three students about twelve drawing circles and arrows with coloured pens on one big sheet of paper on the floor, no letters."
+  },
+  {
+   "file": "p1l_doctor",
+   "seed": 8348,
+   "n": 2,
+   "prompt": "a kind grown-up man about forty with a moustache, a white coat and a stethoscope, standing beside his daughter, a girl about eleven with uncovered black hair, in a clinic."
+  },
+  {
+   "file": "p1l_little_boy",
+   "seed": 8349,
+   "n": 2,
+   "prompt": "a boy about thirteen standing with his arm around his little brother, a small boy about eight, in a living room."
+  },
+  {
+   "file": "p1l_journal",
+   "seed": 8350,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. an open notebook decorated with small drawings of flowers, stars and a sun without a face, colourful pencils and stickers around it, no letters."
+  },
+  {
+   "file": "p1l_share_journal",
+   "seed": 8351,
+   "n": 2,
+   "prompt": "a boy about twelve showing the open pages of his colourful notebook to three classmates sitting around a table, they smile."
+  },
+  {
+   "file": "p1l_girls_sing",
+   "seed": 8352,
+   "n": 2,
+   "prompt": "three girls about twelve with uncovered dark hair and the same white shirts singing together on a small school stage."
+  },
+  {
+   "file": "p1l_math_girl",
+   "seed": 8353,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered long black hair studying at a desk with a ruler, a compass, a plastic triangle and a blank notebook."
+  },
+  {
+   "file": "p1l_evening_hw",
+   "seed": 8354,
+   "n": 2,
+   "prompt": "two children, a boy and a girl with uncovered brown hair, writing in blank notebooks at a living-room table in the evening, dark blue sky in the window, lamp on."
+  },
+  {
+   "file": "p1l_helper",
+   "seed": 8355,
+   "n": 2,
+   "prompt": "a girl about twelve with an uncovered ponytail pointing at a page of a blank notebook and kindly explaining to a boy who sits beside her at a desk."
+  }
+ ]
+}
