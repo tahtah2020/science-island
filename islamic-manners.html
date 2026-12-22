@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Good Manners · From Islamic Manners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t212326">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Path of Good Manners.</noscript>
+<script src="firebase-config.js?v=20261222t212326"></script>
+<script src="chapters.js?v=20261222t212326"></script>
+<script src="common.js?v=20261222t212326"></script>
+<script src="islamic/ip1u3_art.js?v=20261222t212326"></script>
+<script src="game_kit.js?v=20261222t212326"></script>
+<script>
+(() => {
+'use strict';
+/* Path of Good Manners «درب الآداب» · the game of «من الآداب الإسلامية» (Islamic Education Prep 1, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): tap the place on the tongue where a letter comes out (lesson 3; drawing islamic/ip1u3_art.js, window.IP1T)
+   Stage 2 (Missions): 1 Al-Hakim · 2 Surat At-Talaq 1-7 · 3 the letters of the tongue · 4 rulings of prayer · 5 building the state · 6 the Companions of the Cave · 7 good manners
+   Stage 3 (Speed Round): good manners or not? (lesson 7)
+   Pictures islamic/assets/ip1c_*.webp and older ones: places and things; ordinary boys and neighbours in the speed round only. Never drawn: the Prophet, any companion, the Companions of the Cave. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const VW = 420, VH = 280;
+const sc = { mode: 'tongue', img: 'ip1c_orbit', glow: '' };
+const ground = `<rect y="214" width="${VW}" height="66" fill="#d6e8dc"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8f2ea" stroke="#b7d0bf" stroke-width="2"/>`;
+function render() {
+  const back = `<rect width="${VW}" height="${VH}" fill="#e3efe6"/>` + ground;
+  if (sc.mode === 'tongue') return back + `<g transform="translate(40 9)">${window.IP1T.inner}</g>`;
+  return back + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ip1u3', logo: '🤝', title: ['Path of Good Manners', 'درب الآداب'], sub: ['Unit 3 · From Islamic Manners', 'الوحدة 3 · من الآداب الإسلامية'],
+  bg: 'islamic/assets/bg_ip1u3.svg', bgc: '#e3efe6', label: ['A picture for each question', 'صورة لكل سؤال'], render });
+const set = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const tongue = () => { sc.mode = 'tongue'; g.paint(); };
+const HF = [['انطق ', 'انطقي '], ['فكّر ', 'فكّري '], ['قارن ', 'قارني '], ['تذكّر ', 'تذكّري '], ['لاحظ ', 'لاحظي ']];
+const H = s => G(s, HF.reduce((t, [m, f]) => t.replace(m, f), s));   // a hint for a boy / for a girl
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+const spots = () => Object.keys(window.IP1T.RING).map(id => ({ id, name: window.IP1T.TNAME[id], ring: `<g transform="translate(40 9)">${window.IP1T.RING[id]}</g>` }));
+async function tapLetter(letter, right, hintAr, okAr, first) {
+  tongue();
+  const askAr = P(`انطق حرف ${kw(letter)} ثم اضغط على مكان خروجه من اللسان.`, `انطقي حرف ${kw(letter)} ثم اضغطي على مكان خروجه من اللسان.`);
+  g.say(T(`Tap the place on the tongue where the letter ${letter} comes out.`, (first ? P('أهلًا بك في درب الآداب! ', 'أهلًا بكِ في درب الآداب! ') : '') + askAr), first ? 'point' : 'think');
+  await g.spot(spots(), right, { hint: T('Say the letter and feel your tongue.', H(hintAr)), ok: T('Right!', okAr) });
+}
+/* Warm Up: where does the letter come out? */
+async function stage1() {
+  await tapLetter('ق', 'tgBack', 'انطق «أقْ»: أي جزء يرتفع في آخر الفم؟', 'صح! القاف من أقصى اللسان.', true);
+  await tapLetter('ت', 'tgTip', 'انطق «أتْ»: أي جزء يلمس الأسنان؟', 'صح! التاء من طرف اللسان.');
+  await tapLetter('ش', 'tgMid', 'ليس في آخر اللسان ولا في مقدمته.', 'برافو! الشين من وسط اللسان.');
+  await tapLetter('ض', 'tgSide', 'انطق «أضْ»: ماذا يلمس الأضراس؟', 'صح! الضاد من حافة اللسان.');
+  await tapLetter('ك', 'tgBack', 'مخرجها قريب جدًّا من مخرج القاف.', 'برافو! الكاف قريبة من القاف.');
+  await tapLetter('ر', 'tgTip', 'انطق «أرْ»: أي جزء يهتز؟', 'صح! الراء من طرف اللسان.');
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  if (img) set(img); else tongue();
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, H(hintAr)), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · Al-Hakim */
+  await ask('ip1c_orbit', 'Mission 1: Al-Hakim means…', 'المهمة ١: اسم الله «الحكيم» يدل على:', ['كمال العلم وإحكام الصنع', 'المغفرة والرحمة فقط', 'القدرة على الخلق فقط'], 'Think of the exact order of space.', 'فكّر في دقة حركة الشمس والقمر.', 'صح! أتقن الله كل شيء.', 'point');
+  await ask('ip1c_day_night', 'What does the change of night and day show?', 'على ماذا يدل تعاقب الليل والنهار؟', ['دقة الخلق وإبداعه', 'حدوث الأشياء بالمصادفة', 'سرعة الرياح'], 'Is the night ever late?', 'هل تأخر الليل يومًا عن موعده؟', 'برافو! هذا من حكمة الله.');
+  await ask('ip1c_medicine', 'A bitter medicine heals', 'دواء مرّ لا نحبه، لكنه يشفي. ماذا نتعلم منه؟', ['قد يكون الخير فيما نكره', 'كل ما نحبه يضرنا', 'لا نأخذ الدواء أبدًا'], 'Compare the taste and the result.', 'قارن بين طعمه ونتيجته.', 'صح! والله يعلم ما لا نعلم.');
+  await ask('ip1c_seeds_rain', 'Allah commands only what is…', 'لا يأمر الله بشيء إلا لما فيه من:', ['نفع', 'ضرر', 'تعب'], 'Think of the benefit of truth and prayer.', 'فكّر في فائدة الصدق والصلاة.', 'صح!');
+
+  /* Mission 2 · At-Talaq */
+  await ask('ip2_mushaf', 'Mission 2: the other name of Surat At-Talaq', 'المهمة ٢: تُسمّى سورة (الطلاق) أيضًا:', ['سورة النساء الصغرى', 'سورة الأسرة الكبرى', 'سورة المودة'], 'It is close to a long surah in its topic.', 'موضوعها قريب من سورة طويلة.', 'صح! وهي سورة مدنية.', 'point');
+  await ask('ip1c_pass_light', 'Complete the verse', 'أكمل: ﴿سَيَجْعَلُ اللَّهُ بَعْدَ عُسْرٍ ___﴾', ['يُسْرًا', 'أَجْرًا', 'أَمْرًا'], 'The opposite of hardship.', 'عكس العسر.', 'برافو! دعوة إلى التفاؤل.');
+  await ask('ip1c_home_door', 'May a divorced woman be sent out of her home during her waiting period?', 'ما حكم إخراج المطلقة من بيتها في مدة العدة بلا سبب؟', ['لا يجوز', 'يجوز في أي وقت', 'يجوز إذا طلب الجيران'], 'It is one of her rights.', 'فكّر في حقوقها في الآية الأولى.', 'صح! ﴿لَا تُخْرِجُوهُنَّ مِن بُيُوتِهِنَّ﴾.');
+  await ask('ip1c_purse', 'How is the spending decided?', 'كيف يتم الإنفاق على المطلقة؟', ['على حسب حال الزوج', 'على حسب مال أبيها', 'على حسب رأي الجيران'], 'The rich gives from his wealth.', 'الغني ينفق من سعته، وغيره مما عنده.', 'صح!');
+
+  /* Mission 3 · letters of the tongue */
+  await ask('', 'Mission 3: how many letters come out of the tongue?', 'المهمة ٣: كم حرفًا يخرج من اللسان؟', ['١٨ حرفًا', '٦ أحرف', '٢٨ حرفًا'], 'More than half of the letters.', 'أكثر من نصف حروف العربية.', 'صح!', 'point');
+  await ask('', 'The letters from the middle of the tongue', 'أي مجموعة تخرج من وسط اللسان؟', ['ج ، ش ، ي', 'ت ، ط ، د', 'س ، ز ، ص'], 'Say «ash».', 'انطق «أشْ» ولاحظ لسانك.', 'برافو!');
+  await ask('', 'The tip of the tongue with the edges of the upper front teeth', 'أي حروف يلمس فيها طرف اللسان رءوس الثنايا العليا؟', ['ث ، ذ ، ظ', 'ت ، د ، ط', 'ج ، ش ، ي'], 'The tongue shows a little.', 'يظهر طرف اللسان قليلًا عند نطقها.', 'صح!');
+
+  /* Mission 4 · prayer */
+  await ask('ip1c_wudu_bowl', 'Mission 4: purity in prayer is…', 'المهمة ٤: الطهارة في الصلاة:', ['شرط', 'سنة', 'مبطل'], 'Is the prayer valid without it?', 'هل تصح الصلاة بدونها؟', 'صح! لا تصح الصلاة بدونها.', 'point');
+  await ask('ip1c_rug_room', 'Which is a pillar of prayer?', 'أي مما يلي ركن في الصلاة؟', ['الركوع', 'رفع اليدين عند التكبير', 'قراءة سورة بعد الفاتحة'], 'It cannot be left out.', 'لا تصح الصلاة إذا تُرك عمدًا.', 'برافو!');
+  await ask('ip1c_rug_room', 'He forgot the first tashahhud', 'التشهد الأول في الصلاة:', ['سنة', 'شرط', 'مبطل'], 'It is a recommended act.', 'فعل مستحب.', 'صح!');
+  await ask('ip1_mosque_yard', 'What breaks the prayer?', 'ما الذي يبطل الصلاة؟', ['الكلام عمدًا مع الناس', 'التسبيح في الركوع', 'وضع اليمنى على اليسرى'], 'It takes the heart away from prayer.', 'يشغل المصلي عن صلاته.', 'صح!');
+
+  /* Mission 5 · the state */
+  await ask('ip1c_foundation', 'Mission 5: the first step', 'المهمة ٥: ما أول ما بدأ به النبي ' + PBUH + ' في بناء الدولة؟', ['بناء الإنسان', 'بناء الأسواق', 'إعداد الجيوش'], 'It started in Makkah.', 'بدأ ذلك في مكة قبل الهجرة.', 'صح! غرس فيهم الإيمان والصبر.', 'point');
+  await ask('ip1c_shared_dates', 'The brotherhood in Madinah', 'بين مَن كانت المؤاخاة في المدينة؟', ['المهاجرين والأنصار', 'قريش والروم', 'التجار والزراع'], 'Newcomers and hosts.', 'قوم جاءوا، وقوم استقبلوهم.', 'برافو! وصاروا مجتمعًا واحدًا.');
+  await ask('ip1c_cushions', 'Asking his companions for their opinion', 'كان النبي ' + PBUH + ' يأخذ رأي أصحابه. ما اسم هذا المبدأ؟', ['الشورى', 'التكافل', 'المؤاخاة'], 'Like in Badr and the Trench.', 'طبّقه في غزوتي بدر والخندق.', 'صح!');
+  await ask('ip1c_scales_market', 'What did Islam fight in the markets?', 'ماذا حارب الإسلام في الأسواق؟', ['الربا والاحتكار', 'العمل والإنتاج', 'الأمانة والإحسان'], 'Two things that harm people.', 'شيئان يضران الناس.', 'صح! والعدل أساس السوق.');
+
+  /* Mission 6 · the Companions of the Cave (places and things only) */
+  await ask('ip1c_old_city', 'Mission 6: why did the young men leave their city?', 'المهمة ٦: لماذا ترك الفتية مدينتهم؟', ['ليحفظوا دينهم', 'ليجمعوا المال', 'ليزوروا أقاربهم'], 'The king was unjust.', 'كان ملكها ظالمًا يعبد قومه الأصنام.', 'صح!', 'point');
+  await ask('ip1c_cave_out', 'Complete their supplication', 'أكمل دعاء الفتية: ﴿رَبَّنَا آتِنَا مِن لَّدُنكَ ___﴾', ['رَحْمَةً', 'مَالًا', 'قُوَّةً'], 'Kindness and help from Allah.', 'كلمة تجمع اللطف والعون.', 'برافو!');
+  await ask('ip1c_cave_in', 'How long did they think they slept?', 'كم ظن الفتية أنهم ناموا؟', ['يومًا أو بعض يوم', 'سنة كاملة', 'أسبوعين'], 'A very short time.', 'مدة قصيرة جدًّا.', 'صح! وكانت سنين طويلة.');
+  await ask('ip1c_bread_stall', 'Why did they buy food in secret?', 'لماذا طلبوا من زميلهم أن يشتري الطعام بحذر؟', ['حتى لا ينكشف أمرهم', 'لأن الطعام غالي الثمن', 'لأن الليل قد حل'], 'Who was looking for them?', 'من كان يبحث عنهم؟', 'صح!');
+  await ask('ip1c_silver_coins', 'What surprised the people?', 'لماذا تعجّب الناس من هذه العملة؟', ['لأنها من زمن قديم', 'لأنها كثيرة جدًّا', 'لأنها من الذهب'], 'How many years had passed?', 'كم مرّ من السنين؟', 'برافو! وهكذا انكشفت المعجزة.');
+
+  /* Mission 7 · manners */
+  await ask('ip1c_majlis', 'Mission 7: what do you do first when you enter?', P('المهمة ٧: دخلت مجلسًا فيه ناس. بمَ تبدأ؟', 'المهمة ٧: دخلتِ مجلسًا فيه ناس. بمَ تبدئين؟'), ['إلقاء السلام', 'رواية نكتة', 'البحث عن أفضل مقعد'], 'What do we say when we meet?', 'ماذا نقول حين نلقى الناس؟', 'صح!', 'point');
+  await ask('ip1c_musk', 'Who did the Prophet compare to a carrier of musk?', 'من الذي شبّهه النبي ' + PBUH + ' بحامل المسك؟', ['الجليس الصالح', 'جليس السوء', 'الجار الغني'], 'You always gain something good.', 'تكسب منه خيرًا دائمًا.', 'برافو!');
+  await ask('ip1c_two_doors', 'Complete the hadith', 'أكمل: «ما زال جبريل يوصيني بـ___، حتى ظننت أنه سيورثه».', ['الجار', 'الضيف', 'المسافر'], 'He lives close to you.', 'يسكن قريبًا منك.', 'صح!');
+  await ask('ip1c_majlis', 'When do we say the supplication of the gathering?', 'متى نقول: «سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك»؟', ['قبل القيام من المجلس', 'قبل الأكل', 'عند ركوب السيارة'], 'It wipes away idle talk.', 'يمحو ما وقع من لغو الكلام.', 'برافو! هو دعاء كفارة المجلس.');
+}
+/* Speed Round: good manners or not? [sentence, answer, picture] */
+const AD = [['إلقاء السلام على الجار', 'y', 'i5a_s_greet'], ['رفع صوت الأغاني ليلًا والجيران نائمون', 'n', 'i5a_s_loud'], ['حمل الأكياس مع الجار', 'y', 'i5a_s_carry'], ['الانشغال بالهاتف وجليسك يكلمك', 'n', 'i4_s_phone'],
+  ['وضع القمامة أمام باب الجار', 'n', 'i5a_s_trash'], ['تهنئة الجار في فرحه', 'y', 'i5a_s_congrats'], ['التزاحم ودفع الآخرين', 'n', 'i5c_s_push'], ['زيارة الجار المريض', 'y', 'i5a_visit_sick']];
+const WHY = { y: T('This is good manners.', 'هذا من آداب الإسلام.'), n: T('A Muslim avoids this.', 'هذا مما يتجنبه المسلم.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i5a_s_greet');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Good manners ✅', 'من الآداب ✅'), value: 'y', c: 0 }, { label: T('Not good ✋', 'ليس منها ✋'), value: 'n', c: 2 }],
+    ask: T('Is this good manners?', 'هل هذا من الآداب الإسلامية؟'),
+    intro: T('Speed Round! Good manners or not?', P('جولة السرعة! هل هذا من الآداب الإسلامية؟ اختر بسرعة!', 'جولة السرعة! هل هذا من الآداب الإسلامية؟ اختاري بسرعة!')),
+    think: T('Would you like it done to you?', P('هل ترضى أن يحدث لك هذا؟', 'هل ترضين أن يحدث لك هذا؟')) });
+}
+
+const LIST = 'اسم الله الحكيم، وسورة الطلاق، وحروف اللسان، وأحكام الصلاة، وبناء الدولة، وقصة أصحاب الكهف، وآداب المجلس والجار';
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk the Path of Good Manners: Al-Hakim, Surat At-Talaq, the letters of the tongue, prayer, the Islamic state, the Companions of the Cave and good manners.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ في درب الآداب: ${LIST}.`, `أهلًا يا <b>${g.name()}</b>! امشي في درب الآداب: ${LIST}.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You finished the Path of Good Manners. Next, try the questions of this unit.', P(`أصبحت تعرف ${LIST}. جرّب الآن أسئلة هذه الوحدة.`, `أصبحتِ تعرفين ${LIST}. جرّبي الآن أسئلة هذه الوحدة.`)) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
