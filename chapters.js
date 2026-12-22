@@ -32,7 +32,7 @@ window.SUBJECTS = [
   { id: 'arabic', title: 'Arabic', titleAr: 'اللغة العربية', icon: '📖', tint: '#fbe3e3', dir: 'arabic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p1', 'p2'] },
   { id: 'english', title: 'English', titleAr: 'اللغة الإنجليزية', icon: '🔤', tint: '#efe3fb', dir: 'english', lang: { lang: 'en', ar: 'en' } },
   { id: 'discover', title: 'Discover', titleAr: 'اكتشف', icon: '🧭', tint: '#fff3c4', dir: 'discover', grades: ['g1', 'g2', 'g3'] },
-  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p2'] },   // 19 Dec 2026: p2 unit 1; 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
+  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p1', 'p2'] },   // 19 Dec 2026: p2 unit 1; 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
 ];
 
 window.CHAPTERS = [
@@ -1215,6 +1215,20 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ig6u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ig6u3.svg', quizBg: 'islamic/assets/bg_ig6u3.svg',
     questionsAr: 'islamic/questions_ig6u3_ar.js', art: 'islamic/i6u3_art.js' },
+  /* Islamic Education Prep 1 (22 Dec 2026): 3 units in the term, one book for both tracks. Unit 1 letters A-G, next free H. */
+  { id: 'ip1u1', subject: 'islamic', grade: 'p1', n: 1, title: 'Islam, the Religion of Mercy and Peace', titleAr: 'الإسلام دين الرحمة والسلام', icon: '🕊️', tint: '#e3f1ea', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['The name of Allah Al-Mughith', 'Surat At-Tahrim (1-5)', 'Tajweed and its importance', 'The funeral prayer', 'The Messenger and the revelation', 'Prophet Yusuf in the palace of Al-Aziz', 'Islam, the religion of mercy and peace'],
+    lessonsAr: ['من أسماء الله الحسنى: المغيث', 'سورة التحريم (١–٥)', 'علم التجويد وأهميته', 'صلاة الجنازة', 'قصة الرسول ﷺ مع الوحي', 'نبي الله يوسف في قصر العزيز', 'الإسلام دين الرحمة والسلام'],
+    game: { href: 'islamic-salam.html', name: 'Gate of Mercy and Peace', nameAr: 'درب الرحمة والسلام', icon: '🕊️', hint: 'Al-Mughith, Surat At-Tahrim, tajweed, the funeral prayer, the revelation, Yusuf and mercy!', hintAr: 'المغيث، وسورة التحريم، والتجويد، وصلاة الجنازة، والوحي، وقصة يوسف، والرحمة!' },
+    map: { img: 'islamic/assets/map_ip1u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ip1u1.svg', quizBg: 'islamic/assets/bg_ip1u1.svg',
+    questionsAr: 'islamic/questions_ip1u1_ar.js', art: 'islamic/ip1u1_art.js' },
+  { id: 'ip1u2', subject: 'islamic', grade: 'p1', n: 2, title: "Protecting the Environment and Cleanliness", titleAr: 'الحفاظ على البيئة والنظافة', icon: '🌿', tint: '#e3f1ea', ready: false, bookOrder: true, questMax: 22,
+    lessons: ["The name of Allah Al-Karim", "Surat At-Tahrim (6-12)", "The throat letters", "Concessions of Islam in purification", "The first and second pledges of Aqabah", "Prophet Ayyub", "Islam's way of protecting the environment"],
+    lessonsAr: ["من أسماء الله الحسنى: الكريم", "سورة التحريم (٦–١٢)", "الحروف الحلقية", "رخص الإسلام في الطهارة", "بيعتا العقبة الأولى والثانية", "نبي الله أيوب", "منهج الإسلام في الحفاظ على البيئة"] },
+  { id: 'ip1u3', subject: 'islamic', grade: 'p1', n: 3, title: "From Islamic Manners", titleAr: 'من الآداب الإسلامية', icon: '🤝', tint: '#e3f1ea', ready: false, bookOrder: true, questMax: 22,
+    lessons: ["The name of Allah Al-Hakim", "Surat At-Talaq (1-7)", "Letters articulated from the tongue", "Rulings of prayer", "The Messenger's way of building the Islamic state", "The Companions of the Cave", "Islamic manners"],
+    lessonsAr: ["من أسماء الله الحسنى: الحكيم", "سورة الطلاق (١–٧)", "مخارج الحروف من اللسان", "من أحكام الصلاة", "منهج الرسول ﷺ في بناء الدولة الإسلامية", "قصة أصحاب الكهف", "من الآداب الإسلامية"] },
   { id: 'ip2u1', subject: 'islamic', grade: 'p2', n: 1, title: 'Building the Muslim Society', titleAr: 'بناء المجتمع المسلم', icon: '🕌', tint: '#e3efe6', ready: true, bookOrder: true, questMax: 22,
     lessons: ['The name of Allah Al-Ghani', 'Surat Al-Munafiqun', 'Tafkhim and tarqiq', 'The ease of Islam in prayer', 'The Prophet\'s works in Madinah', 'Lady Fatimah Al-Zahra', 'The Muslim who refines the soul'],
     lessonsAr: ['من أسماء الله الحسنى: الغني', 'سورة المنافقون', 'التفخيم والترقيق', 'يسر الإسلام في الصلاة', 'أعمال الرسول ﷺ في المدينة', 'السيدة فاطمة الزهراء', 'المسلم مهذب النفس'],

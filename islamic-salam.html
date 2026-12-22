@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate of Mercy and Peace · Islam, the Religion of Mercy and Peace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t160502">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Gate of Mercy and Peace.</noscript>
+<script src="firebase-config.js?v=20261222t160502"></script>
+<script src="chapters.js?v=20261222t160502"></script>
+<script src="common.js?v=20261222t160502"></script>
+<script src="game_kit.js?v=20261222t160502"></script>
+<script>
+(() => {
+'use strict';
+/* Gate of Mercy and Peace «درب الرحمة والسلام» · the game of «الإسلام دين الرحمة والسلام» (Islamic Education Prep 1, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): whose story is this? (lessons 1, 5, 6: the relief of Allah for His prophets)
+   Stage 2 (Missions): 1 Al-Mughith · 2 Surat At-Tahrim 1-5 · 3 tajweed · 4 the funeral prayer · 5 the revelation · 6 Yusuf in the palace of Al-Aziz · 7 mercy and peace
+   Stage 3 (Speed Round): mercy or cruelty? (lesson 7)
+   Pictures islamic/assets/ip1_*.webp, ip2*_*.webp, i6_s_*.webp: places, things, animals and ordinary children only. Never drawn: the Prophet, any prophet, companion or angel. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip1_caravan_well' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#d6e8dc"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8f2ea" stroke="#b7d0bf" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#e3efe6"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ip1u1', logo: '🕊️', title: ['Gate of Mercy and Peace', 'درب الرحمة والسلام'], sub: ['Unit 1 · Islam, the Religion of Mercy and Peace', 'الوحدة 1 · الإسلام دين الرحمة والسلام'],
+  bg: 'islamic/assets/bg_ip1u1.svg', bgc: '#e3efe6', label: ['Gate of Mercy and Peace', 'درب الرحمة والسلام'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: whose story? [sentence, options (right first), hint, explanation, picture] */
+const IB = 'إبراهيم (عليه السلام)', YS = 'يوسف (عليه السلام)', YN = 'يونس (عليه السلام)', MH = 'محمد ' + PBUH;
+const WARM = [
+  ['أُلقي في نار عظيمة فجعلها الله بردًا وسلامًا.', [IB, YS, YN], 'هو أبو الأنبياء.', 'لجأ إلى ربه فأغاثه.', 'ip1_bonfire'],
+  ['ألقاه إخوته في بئر عميقة.', [YS, YN, IB], 'أحبه أبوه يعقوب كثيرًا.', 'أنقذه الله بقافلة من المسافرين.', 'ip1_caravan_well'],
+  ['نادى ربه في الظلمات وهو في بطن الحوت.', [YN, IB, YS], 'لقبه «ذو النون».', 'أمر الله الحوت أن يقذفه إلى الشاطئ.', 'ip1_storm_sea'],
+  ['كان يتعبد في غار حراء حتى جاءه الوحي.', [MH, YS, YN], 'هو خاتم الأنبياء.', 'نزلت عليه أول آيات سورة العلق.', 'i5b_hira'],
+  ['دخل السجن مظلومًا ثم أعزه الله.', [YS, IB, YN], 'عاش في قصر عزيز مصر.', 'فضّل السجن على المعصية.', 'ip1_cell_window'],
+  ['استغاث ربه يوم بدر فأمده الله بالملائكة.', [MH, IB, YS], 'كان معه عدد قليل من المسلمين.', 'أمدهم الله بألف من الملائكة.', 'ip1_badr_plain']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, options, hint, why, pic] = WARM[i];
+    set(pic);
+    g.say(i === 0 ? T(`Welcome to the Gate of Mercy and Peace! Which prophet is this? ${what}`, `أهلًا بك في درب الرحمة والسلام! مَن هذا النبي؟ ${kw(what)}`)
+      : T(`Which prophet is this? ${what}`, `مَن هذا النبي؟ ${kw(what)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options, correct: options[0], hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+async function stage2() {
+  /* Mission 1 · Al-Mughith */
+  await ask('ip1_dry_rain', 'Mission 1: Al-Mughith means…', 'المهمة ١: اسم الله «المغيث» معناه الذي:', ['يجيب الملهوف ويفرّج كربه', 'يعلم ما في الصدور كلها', 'يحاسب الناس يوم القيامة'], 'Think of a call for help.', 'متى يقول الإنسان: أغثني؟', 'صح! وإغاثته تأتي بأشكال كثيرة.', 'point');
+  await ask('ip1_badr_plain', 'Complete the verse', 'أكمل: ﴿إِذْ تَسْتَغِيثُونَ رَبَّكُمْ ___ لَكُمْ﴾', ['فَاسْتَجَابَ', 'فَاسْتَغْفَرَ', 'فَاسْتَكْبَرَ'], 'They asked for help.', 'طلبوا العون من ربهم.', 'برافو! كان ذلك في غزوة بدر.');
+  await ask('ip1_storm_sea', 'Complete the call of Yunus', 'أكمل نداء يونس: ﴿أَن لَّا إِلَٰهَ إِلَّا أَنتَ ___ إِنِّي كُنتُ مِنَ الظَّالِمِينَ﴾', ['سُبْحَانَكَ', 'تَبَارَكْتَ', 'رَبَّنَا'], 'Words of glorifying Allah.', 'كلمة تنزيه لله.', 'صح!');
+
+  /* Mission 2 · At-Tahrim */
+  await ask('ip2_mushaf', 'Mission 2: Surat At-Tahrim has…', 'المهمة ٢: عدد آيات سورة التحريم:', ['١٢ آية', '٢٠ آية', '٣٠ آية'], 'Like the months of a year.', 'مثل عدد شهور السنة.', 'صح! وهي سورة مدنية.', 'point');
+  await ask('ip2c_food_basket', 'May a person forbid himself a halal food to please people?', 'هل يجوز أن يحرّم الإنسان على نفسه طعامًا حلالًا ليرضي الناس؟', ['لا يجوز', 'يجوز دائمًا', 'يجوز لإرضاء صديق'], 'Who makes things halal?', 'من الذي أحل الطعام؟', 'برافو! هذا درس الآية الأولى.');
+  await ask('ip1_lantern_letters', 'A friend told you a secret', P('ائتمنك صديقك على سر. ماذا ترشدك إليه الآيات؟', 'ائتمنتك صديقتك على سر. ماذا ترشدك إليه الآيات؟'), ['حفظ السر', 'إخبار شخص واحد به', 'نشره بلا أسماء'], 'Do not spread it.', 'تذكّر ما نتجنبه في الآية الثالثة.', 'صح!');
+  await ask('ip2_mushaf', 'The meaning of «تبتغي»', 'معنى ﴿تَبْتَغِي﴾ في الآية الأولى:', ['تطلب', 'تترك', 'تخفي'], 'To seek something.', 'السعي إلى الشيء.', 'صح!');
+
+  /* Mission 3 · tajweed */
+  await ask('ip1_mic', 'Mission 3: tajweed means…', 'المهمة ٣: معنى التجويد في اللغة:', ['التحسين', 'التفسير', 'التوضيح'], 'Making it good.', 'من الشيء الجيد.', 'صح! ونقرأ به القرآن كما أُنزل.', 'point');
+  await ask('ip1_hourglass', 'Reading very slowly, giving each letter its right', 'التلاوة بتمهل شديد مع إعطاء كل حرف حقه:', ['التحقيق', 'التدوير', 'الحدر'], 'The highest level, used for teaching.', 'هي أعلى المراتب وتناسب التعليم.', 'برافو!');
+  await ask('ip1_radio', 'Fast reading that keeps the rules', 'القراءة السريعة مع الحفاظ على القواعد:', ['الحدر', 'التحقيق', 'التدوير'], 'Often used by the imam in prayer.', 'يقرأ بها الإمام غالبًا في الصلاة.', 'صح!');
+
+  /* Mission 4 · the funeral prayer */
+  await ask('ip1_mosque_yard', 'Mission 4: how many takbirs in the funeral prayer?', 'المهمة ٤: عدد تكبيرات صلاة الجنازة:', ['أربع', 'ثلاث', 'سبع'], 'Like the rakahs of Dhuhr.', 'مثل عدد ركعات الظهر.', 'صح! ولا ركوع فيها ولا سجود.', 'point');
+  await ask('ip1_mosque_yard', 'What is read after the first takbir?', 'ماذا نقرأ بعد التكبيرة الأولى؟', ['سورة الفاتحة', 'سورة الإخلاص', 'النصف الثاني من التشهد'], 'It opens every rakah.', 'السورة التي نفتتح بها كل ركعة.', 'برافو!');
+  await ask('ip1_quiet_path', 'He prayed, then followed the funeral until the burial', 'صلّى على الجنازة وتبعها حتى دُفنت. ما ثوابه؟', ['قيراطان', 'قيراط واحد', 'أربعة قراريط'], 'He did two things.', 'عمل عملين لا عملًا واحدًا.', 'صح! مثل الجبلين العظيمين.');
+
+  /* Mission 5 · the revelation */
+  await ask('i6_starry_hills', 'Mission 5: the first form of the revelation was…', 'المهمة ٥: أول مظاهر الوحي للنبي ' + PBUH + ' كانت:', ['الرؤيا الصادقة', 'التكليم المباشر', 'صوت كصلصلة الجرس'], 'It came in his sleep.', 'كانت في المنام.', 'صح! وكانت تقع كما رآها.', 'point');
+  await ask('i5b_hira', 'The first word Jibril said', 'ما أول كلمة قالها جبريل للنبي ' + PBUH + ' في الغار؟', ['اقرأ', 'اكتب', 'اسجد'], 'The start of Surat Al-Alaq.', 'بداية سورة العلق.', 'برافو!');
+  await ask('ip1_lantern_letters', 'How long did the revelation last?', 'كم سنة استمر نزول الوحي؟', ['٢٣ سنة', '٢٤ سنة', '٢٥ سنة'], '13 in Makkah and 10 in Madinah.', '١٣ سنة في مكة و١٠ في المدينة.', 'صح!');
+
+  /* Mission 6 · Yusuf in the palace (places and things only) */
+  await ask('ip1_palace_r', 'Mission 6: Al-Aziz trusted Yusuf because of…', 'المهمة ٦: وثق العزيز بيوسف (عليه السلام) بسبب:', ['حكمته وأمانته', 'قوته البدنية', 'معرفته بالتجارة'], 'One for the mind, one for morals.', 'صفة للعقل وصفة للخلق.', 'صح! فأوكل إليه شئون بيته.', 'point');
+  await ask('ip1_closed_doors', 'What did Yusuf say when he was called to sin?', 'ماذا قال يوسف (عليه السلام) حين دُعي إلى المعصية؟', ['﴿مَعَاذَ اللَّهِ﴾', '﴿حَاشَ لِلَّهِ﴾', '﴿أَكْرِمِي مَثْوَاهُ﴾'], 'I seek refuge.', 'عبارة يلجأ بها إلى ربه.', 'برافو! هذه هي العفة.');
+  await ask('ip1_feast_r', 'Who invited the women of the city?', 'من التي دعت نسوة المدينة إلى الوليمة؟', ['امرأة العزيز', 'أم يوسف', 'ملكة مصر'], 'She lived in the palace.', 'صاحبة القصر.', 'صح!');
+  await ask('ip1_cell_window', 'Complete the verse', 'أكمل: ﴿رَبِّ السِّجْنُ ___ إِلَيَّ مِمَّا يَدْعُونَنِي إِلَيْهِ﴾', ['أَحَبُّ', 'أَقْرَبُ', 'أَهْوَنُ'], 'He preferred it with his heart.', 'فضّله بقلبه.', 'برافو!');
+
+  /* Mission 7 · mercy and peace */
+  await ask('ip2b_dove_olive', 'Mission 7: complete the verse', 'المهمة ٧: أكمل: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا ___ لِّلْعَالَمِينَ﴾', ['رَحْمَةً', 'بَشِيرًا', 'شَاهِدًا'], 'The title of this unit.', 'كلمة في عنوان الوحدة.', 'صح!', 'point');
+  await ask('ip2c_mecca_valley', 'The conquest of Makkah', 'ماذا قال النبي ' + PBUH + ' لأهل قريش يوم فتح مكة؟', ['«اذهبوا فأنتم الطلقاء»', '«ارحلوا عن مكة اليوم»', '«لا عفو لكم اليوم»'], 'Forgiveness when able to punish.', 'عفو عند المقدرة.', 'برافو!');
+  await ask('ip1_dog_well_r', 'Why did Allah forgive the man?', 'لماذا غفر الله للرجل الذي وجد كلبًا يلهث؟', ['سقاه الماء بخفّه', 'اشتراه من صاحبه', 'أخذه إلى بيته'], 'The dog was very thirsty.', 'كان الكلب شديد العطش.', 'صح! «في كل ذات كبد رطبة أجر».');
+  await ask('ip2_scroll_charter', 'The first constitution in Islamic history', 'ما أول دستور في التاريخ الإسلامي؟', ['وثيقة المدينة', 'صلح الحديبية', 'خطبة الوداع'], 'It gave non-Muslims freedom and safety.', 'ضمن لغير المسلمين حريتهم وأمنهم.', 'برافو!');
+}
+/* Speed Round: mercy or cruelty? [sentence, answer, picture] */
+const AD = [['وضع الحَبّ للطيور', 'y', 'i6_s_feed_birds'], ['تحميل الحمار فوق طاقته', 'n', 'i6_s_overload'], ['زيارة المريض ومواساته', 'y', 'i5a_visit_sick'], ['رمي الكلب بالحجارة', 'n', 'i6_s_stone'],
+  ['مساعدة زميل في حمل كتبه', 'y', 'i5c_help_books'], ['الضحك على زميل سقط وتألم', 'n', 'i5c_s_laugh'], ['اللعب مع الجرو بلطف', 'y', 'i6_s_vet_puppy'], ['شد القطة من ذيلها', 'n', 'i6_s_tail']];
+const WHY = { y: T('This is mercy.', 'هذا من الرحمة.'), n: T('A merciful person avoids this.', 'هذا مما يجتنبه الرحيم.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('i6_s_feed_birds');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Mercy ✅', 'رحمة ✅'), value: 'y', c: 0 }, { label: T('Cruelty ✋', 'قسوة ✋'), value: 'n', c: 2 }],
+    ask: T('Is this mercy?', 'هل هذا من الرحمة؟'),
+    intro: T('Speed Round! Mercy or cruelty?', P('جولة السرعة! رحمة أم قسوة؟ اختر بسرعة!', 'جولة السرعة! رحمة أم قسوة؟ اختاري بسرعة!')),
+    think: T('Would you like it done to you?', P('هل ترضى أن يحدث لك هذا؟', 'هل ترضين أن يحدث لك هذا؟')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Walk to the Gate of Mercy and Peace: Al-Mughith, Surat At-Tahrim, tajweed, the funeral prayer, the revelation, the story of Yusuf and mercy.`,
+    P(`أهلًا يا <b>${g.name()}</b>! امشِ إلى درب الرحمة والسلام: اسم الله المغيث، وسورة التحريم، والتجويد، وصلاة الجنازة، وقصة الوحي، وقصة يوسف، والرحمة.`,
+      `أهلًا يا <b>${g.name()}</b>! امشي إلى درب الرحمة والسلام: اسم الله المغيث، وسورة التحريم، والتجويد، وصلاة الجنازة، وقصة الوحي، وقصة يوسف، والرحمة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know Al-Mughith, Surat At-Tahrim, tajweed, the funeral prayer, the revelation, the story of Yusuf and mercy. Next, try the questions of this unit.',
+      P('أصبحت تعرف اسم الله المغيث، وسورة التحريم، والتجويد، وصلاة الجنازة، وقصة الوحي، وقصة يوسف، والرحمة. جرّب الآن أسئلة هذه الوحدة.',
+        'أصبحتِ تعرفين اسم الله المغيث، وسورة التحريم، والتجويد، وصلاة الجنازة، وقصة الوحي، وقصة يوسف، والرحمة. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

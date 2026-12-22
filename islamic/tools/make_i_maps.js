@@ -132,3 +132,7 @@ build('ip2u2', heart(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300,
 /* Prep 2 · Unit 3 «التوحيد»: a lantern (one light), a book (Al-Jumuah), a crescent (fasting), a mosque, a palm, a heart (tolerance) */
 build('ip2u3', lantern(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + mosque(230, 370, 1.4) + heart(660, 1150, 1.3) + palm(1060, 600, 1.4) + lantern(1060, 930, 1.2),
   `${lantern(300, 770, 2)}${book(600, 760, 2)}${crescent(900, 770, 2)}${mosque(1180, 760, 2.2)}`);
+
+/* Prep 1 · Unit 1 «الإسلام دين الرحمة والسلام»: hearts (mercy), a book (At-Tahrim, tajweed), a crescent and a mosque, a palm, lanterns (the revelation) */
+build('ip1u1', heart(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + mosque(230, 370, 1.4) + lantern(660, 1150, 1.3) + palm(1060, 600, 1.4) + heart(1060, 930, 1.2),
+  `${heart(300, 770, 2)}${book(600, 760, 2)}${lantern(900, 770, 2)}${mosque(1180, 760, 2.2)}`);
