@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'التربية الإسلامية للصف الأول الإعدادي: الوحدة الأولى',
+    items: [
+      { text: 'وحدة جديدة «الإسلام دين الرحمة والسلام»: ٧ دروس و٢٣٢ سؤالًا ولعبة «درب الرحمة والسلام» وصور جديدة', links: [{ label: 'درب الرحمة والسلام', href: 'islamic-salam.html', ch: 'ip1u1' }] }
+    ] },
   { date: '2026-12-22', title: 'امتحان العلوم: نسخة مطبوعة (مخفي حتى التجربة)',
     items: [
       { text: 'يختار الطالب قبل البدء: طباعة الامتحان وحله خارج الموقع، أو حله على الموقع وإرسال الرابط.', links: [{ label: 'فتح الصفحة', href: 'essay.html#start', ch: 'ch2' }] }
