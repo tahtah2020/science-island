@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'إنجليزي أولى إعدادي: فتح الوحدة 3 «Role Models»',
+    items: [
+      { text: '209 أسئلة في 6 دروس' },
+      { text: 'لعبة «قاعة القدوة»', links: [{ label: 'افتح الوحدة', href: 'map.html', ch: 'ep1u3' }] }
+    ] },
   { date: '2026-12-22', title: 'إنجليزي أولى إعدادي: الوحدة 3 «Role Models» (مقفولة للمراجعة)',
     items: [
       { text: '209 أسئلة في 6 دروس وتلميح لكل سؤال' },

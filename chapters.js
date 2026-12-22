@@ -1047,7 +1047,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep1u2.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-learnstyles.html', name: "Learning Styles Trail", nameAr: "درب طرق التعلم", icon: '🧠', hint: 'Find the study tools, meet the three kinds of learners, catch the wrong verb, build a spidergram with your team, cross the invisible bridge, fix the punctuation, then race the Speed Round: eyes, ears or hands?', hintAr: 'لاقي أدوات المذاكرة، وتعرّف على أنواع المتعلمين التلاتة، وامسك الفعل الغلط، واعمل مخطط العنكبوت مع فريقك، واعبر الجسر الخفي، وصلّح علامات الترقيم، وبعدين جرّب جولة السرعة: بالعين ولا بالودن ولا بالإيد؟' },
     map: { img: 'english/assets/map_ep1u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep1u2.svg', quizBg: 'english/assets/bg_ep1u2.svg' },
-  { id: 'ep1u3', subject: 'english', grade: 'p1', n: 3, title: 'Role Models', titleAr: 'القدوة', icon: '🌟', tint: '#fbf3d6', ready: false,
+  { id: 'ep1u3', subject: 'english', grade: 'p1', n: 3, title: 'Role Models', titleAr: 'القدوة', icon: '🌟', tint: '#fbf3d6', ready: true,
     lessons: ['An Egyptian Hero', 'Heroes and Role Models', 'A Great Egyptian Thinker', 'Story Time: The Magic Classroom', 'A Hero Who Made a Difference', 'Team-Project Roundtable'],
     lessonsAr: ['بطلة مصرية', 'الأبطال والقدوة', 'مفكر مصري عظيم', 'وقت القصة: الفصل السحري', 'بطل صنع فرقًا', 'المائدة المستديرة للمشروع الجماعي'],
     questions: 'english/questions_ep1u3.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
