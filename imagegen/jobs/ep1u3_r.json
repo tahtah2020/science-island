@@ -1,0 +1,40 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1r_absent_r",
+   "seed": 9500,
+   "n": 3,
+   "prompt": "A classroom seen from the side. Five students about twelve in white shirts sit in a row at single desks and look to the right towards their teacher. In the MIDDLE of the row, in the centre of the picture, one desk is empty: an empty chair and a bare desk, nobody sits there. The board is completely empty, no clock."
+  },
+  {
+   "file": "p1r_listen_patient_r",
+   "seed": 9501,
+   "n": 3,
+   "prompt": "a grown-up man doctor about fifty with glasses and a white coat sits with his mouth closed, his hand on his chin, listening carefully to an old man patient with white hair and a brown jumper, who is talking and moving his hands. They sit on two chairs in a clinic."
+  },
+  {
+   "file": "p1r_litter_r",
+   "seed": 9502,
+   "n": 3,
+   "prompt": "a boy about twelve in a park drops a crumpled plastic bag and a juice can from his open hand onto the clean grass. The bag and the can are falling in the air under his hand. A plain grey rubbish bin stands far behind him."
+  },
+  {
+   "file": "p1r_team_win_r",
+   "seed": 9503,
+   "n": 3,
+   "prompt": "five boys in the same plain green football shirts on a football field. The boy in the middle holds up ONE single gold cup with both hands. The other four boys have EMPTY hands and clap or raise their fists. Only one cup in the whole picture."
+  },
+  {
+   "file": "p1r_late_r",
+   "seed": 9504,
+   "n": 3,
+   "prompt": "seen from behind: a boy about twelve with a big school bag on his back runs fast along an empty street AWAY from the viewer towards the closed gate of a school at the end of the street. We see his back and his bag, not his face."
+  }
+ ]
+}
