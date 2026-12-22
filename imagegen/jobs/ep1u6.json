@@ -1,0 +1,298 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1g_t_bottle",
+   "seed": 13007,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a shiny steel water bottle with a screw lid and a carrying ring, beside a folded beige cloth shopping bag."
+  },
+  {
+   "file": "p1g_t_gloves",
+   "seed": 13014,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a pair of yellow rubber work gloves."
+  },
+  {
+   "file": "p1g_t_bin",
+   "seed": 13021,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a big green plastic rubbish bin with a lid and two wheels, completely plain without any symbol."
+  },
+  {
+   "file": "p1g_t_sapling",
+   "seed": 13028,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a small young green tree with a few leaves in a brown clay pot, a small garden spade beside it."
+  },
+  {
+   "file": "p1g_t_trophy",
+   "seed": 13035,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a golden winner's cup with two handles on a wooden base."
+  },
+  {
+   "file": "p1g_t_clothes",
+   "seed": 13042,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. an open brown cardboard box full of neatly folded clothes: shirts, a wool sweater and a scarf."
+  },
+  {
+   "file": "p1g_plant_school",
+   "seed": 13049,
+   "n": 2,
+   "prompt": "In a school yard a boy about twelve in a green shirt and a girl about twelve with an uncovered dark ponytail and a yellow shirt kneel and plant a small green tree in the ground."
+  },
+  {
+   "file": "p1g_clean_yard",
+   "seed": 13056,
+   "n": 2,
+   "prompt": "In a school yard three students about twelve clean together: one boy sweeps with a broom, one girl with uncovered dark hair picks up paper, one boy holds a big blue rubbish bag."
+  },
+  {
+   "file": "p1g_tap_waste",
+   "seed": 13063,
+   "n": 2,
+   "prompt": "A boy about twelve brushes his teeth in a modern bathroom and looks in the mirror while the water tap runs strongly and the sink overflows with water."
+  },
+  {
+   "file": "p1g_light_off",
+   "seed": 13070,
+   "n": 2,
+   "prompt": "A boy about twelve with a school bag leaves an empty classroom and presses the light switch beside the door."
+  },
+  {
+   "file": "p1g_food_waste",
+   "seed": 13077,
+   "n": 2,
+   "prompt": "A boy about twelve scrapes a plate full of good rice, chicken and bread into a kitchen rubbish bin."
+  },
+  {
+   "file": "p1g_kind",
+   "seed": 13084,
+   "n": 2,
+   "prompt": "In a school playground a girl about twelve with an uncovered dark ponytail gives her hand to a boy who sits on the ground after a fall, she helps him stand up with a kind smile."
+  },
+  {
+   "file": "p1g_unfair",
+   "seed": 13091,
+   "n": 2,
+   "prompt": "In a school yard one boy holds all four balls in his arms and turns away, while two other children about twelve stand with empty hands and sad faces."
+  },
+  {
+   "file": "p1g_cultures",
+   "seed": 13098,
+   "n": 2,
+   "prompt": "Four happy children about twelve from different countries stand together in a row and wave: an Egyptian boy in a white galabeya, a Japanese boy in a blue kimono, a boy from West Africa in a colourful patterned shirt and a Scottish boy in a red checked kilt. Exactly four children."
+  },
+  {
+   "file": "p1g_animals",
+   "seed": 13105,
+   "n": 2,
+   "prompt": "A boy about twelve kneels in the street and puts a bowl of water in front of a thirsty street cat."
+  },
+  {
+   "file": "p1g_talk_project",
+   "seed": 13112,
+   "n": 2,
+   "prompt": "In a school corridor a girl about thirteen with an uncovered dark ponytail and a light blue shirt talks happily to a boy about thirteen with curly black hair and a dark blue sweater; both carry school bags. Exactly two people."
+  },
+  {
+   "file": "p1g_park_clean",
+   "seed": 13119,
+   "n": 2,
+   "prompt": "In a green city park a girl about thirteen with an uncovered dark ponytail and a boy with curly black hair, both wearing yellow gloves, pick up plastic bottles and paper from the grass and put them in a big blue bag."
+  },
+  {
+   "file": "p1g_park_flowers",
+   "seed": 13126,
+   "n": 2,
+   "prompt": "In a green city park two children about thirteen kneel beside a flower bed and plant red and yellow flowers with small garden spades."
+  },
+  {
+   "file": "p1g_hani_tree",
+   "seed": 13133,
+   "n": 2,
+   "prompt": "In a quiet Egyptian town street a boy about thirteen with short black hair and glasses and an orange T-shirt plants a young tree beside the pavement, a neighbour, a grown-up man with a moustache, holds the tree straight."
+  },
+  {
+   "file": "p1g_hani_clothes",
+   "seed": 13140,
+   "n": 2,
+   "prompt": "At home a boy about thirteen with short black hair and glasses and an orange T-shirt puts folded clothes into a big brown cardboard box."
+  },
+  {
+   "file": "p1g_street_ball",
+   "seed": 13147,
+   "n": 2,
+   "prompt": "Three boys about twelve play with a black and white soccer ball in the middle of a busy road while a car comes and stops, the driver looks worried."
+  },
+  {
+   "file": "p1g_aswan",
+   "seed": 13154,
+   "n": 2,
+   "prompt": "A family, a father with a moustache and two boys, sit in a white sailing felucca boat on the wide blue Nile with golden sand hills and palm trees behind them."
+  },
+  {
+   "file": "p1g_sea_dirty",
+   "seed": 13161,
+   "n": 2,
+   "prompt": "A sandy sea beach covered with plastic bottles, plastic bags and cans, small waves, no people."
+  },
+  {
+   "file": "p1g_sea_clean",
+   "seed": 13168,
+   "n": 2,
+   "prompt": "Under clear blue sea water: colourful coral, green sea plants and a few small orange and yellow fish swim. No rubbish, no people."
+  },
+  {
+   "file": "p1g_turtle",
+   "seed": 13175,
+   "n": 2,
+   "prompt": "Under blue sea water a green sea turtle swims towards a floating white plastic bag, some plastic bottles float around it."
+  },
+  {
+   "file": "p1g_beach_team",
+   "seed": 13182,
+   "n": 2,
+   "prompt": "On a sandy sea beach four children about twelve with gloves collect plastic bottles in big blue bags; they work together and smile."
+  },
+  {
+   "file": "p1g_shop_bag",
+   "seed": 13189,
+   "n": 2,
+   "prompt": "A boy about twelve puts tomatoes and cucumbers in a beige cloth bag at a street vegetable stall; the seller, a grown-up man with a moustache, smiles."
+  },
+  {
+   "file": "p1g_grandpa_sea",
+   "seed": 13196,
+   "n": 2,
+   "prompt": "A grandfather with white hair, a father with a black moustache and a little boy stand on a clean beach side by side and look at the blue sea, seen from behind."
+  },
+  {
+   "file": "p1g_teach_ocean",
+   "seed": 13203,
+   "n": 2,
+   "prompt": "A boy about twelve stands in front of his classmates and holds up a big drawing of a blue sea with a fish; the classmates sit and look at the drawing."
+  },
+  {
+   "file": "p1g_rain_ball",
+   "seed": 13210,
+   "n": 2,
+   "prompt": "Three boys about twelve play football on a wet grass field in heavy rain, they are wet and laugh."
+  },
+  {
+   "file": "p1g_fever_boy",
+   "seed": 13217,
+   "n": 2,
+   "prompt": "A boy about twelve lies in bed in the daytime under a blanket with a wet white cloth on his forehead and a thermometer on the bedside table, he looks ill."
+  },
+  {
+   "file": "p1g_sandwich",
+   "seed": 13224,
+   "n": 2,
+   "prompt": "A boy about twelve makes a cheese and tomato sandwich at a kitchen table and looks at it hungrily."
+  },
+  {
+   "file": "p1g_cold_window",
+   "seed": 13231,
+   "n": 2,
+   "prompt": "Two boys in thick wool sweaters sit inside a warm room beside a closed window; outside strong wind bends the trees under a grey sky."
+  },
+  {
+   "file": "p1g_fair_day",
+   "seed": 13238,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, many visitors walk between tables with children's inventions. No signs, no banners with writing."
+  },
+  {
+   "file": "p1g_fair_explain",
+   "seed": 13245,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt explains and points at a home-made water machine: a big blue barrel joined to grey metal pipes and a tap on a low wooden frame; Omar, a boy about twelve with spiky black hair and a red T-shirt and Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt stand beside her; two grown-up men in shirts with clipboards listen. Exactly three children and two men."
+  },
+  {
+   "file": "p1g_fair_judges",
+   "seed": 13252,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, three grown-up men about fifty in shirts and ties, the judges, sit at a table with blank papers, look at a home-made water machine: a big blue barrel joined to grey metal pipes and a tap on a low wooden frame in front of them and nod with a smile."
+  },
+  {
+   "file": "p1g_fair_other",
+   "seed": 13259,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, a team of three boys in green T-shirts lifts a golden cup and cheers; at the side Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt and Omar, a boy about twelve with spiky black hair and a red T-shirt look at them and clap their hands calmly. Exactly five children."
+  },
+  {
+   "file": "p1g_fair_teacher",
+   "seed": 13266,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, a grown-up man about forty with a short black beard and a grey jacket, the teacher, claps his hands with a proud smile and looks at Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt, Omar, a boy about twelve with spiky black hair and a red T-shirt and Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt, who look at him. Exactly three children and one man."
+  },
+  {
+   "file": "p1g_fair_hands",
+   "seed": 13273,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses, small colourful striped tents and little plain flags, Omar, a boy about twelve with spiky black hair and a red T-shirt, Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt, Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt, Zain, a boy about twelve with short brown hair and a yellow T-shirt and Karim, a boy about twelve with neat black hair and a light blue shirt stand in a row, hold hands and smile. Exactly five children."
+  },
+  {
+   "file": "p1g_team_help",
+   "seed": 13280,
+   "n": 2,
+   "prompt": "In a sunny village street Omar, a boy about twelve with spiky black hair and a red T-shirt and Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt carry a basket of vegetables for an old man with a white beard, Karim, a boy about twelve with neat black hair and a light blue shirt waves to them. Exactly three children and one old man."
+  },
+  {
+   "file": "p1g_hospital",
+   "seed": 13287,
+   "n": 2,
+   "prompt": "In a clean white hospital corridor a boy about ten shouts loudly with an open mouth and hands beside his mouth; a grown-up man nurse in green clothes puts one finger on his lips to ask for quiet."
+  },
+  {
+   "file": "p1g_red_light",
+   "seed": 13294,
+   "n": 2,
+   "prompt": "A blue car waits in a city street behind a white line at a traffic light; the top lamp shines red; an old man crosses the street on the white stripes."
+  },
+  {
+   "file": "p1g_post_write",
+   "seed": 13301,
+   "n": 2,
+   "prompt": "A boy about thirteen with glasses sits at a desk at home and types on a laptop, thinking with a smile; a potted plant and a small globe stand on the desk. The laptop screen is seen from behind."
+  },
+  {
+   "file": "p1g_picture_wow",
+   "seed": 13308,
+   "n": 2,
+   "prompt": "In a museum room a boy and a girl about twelve with uncovered dark hair look with open mouths and wide eyes at a big framed painting of a sunset over a river."
+  },
+  {
+   "file": "p1g_poster_ocean",
+   "seed": 13315,
+   "n": 2,
+   "prompt": "Two children about twelve hold up a big white poster together; on the poster there is only a drawing of a blue wave and a green turtle, no words."
+  },
+  {
+   "file": "p1g_share_food",
+   "seed": 13322,
+   "n": 2,
+   "prompt": "In a school yard a boy about twelve gives half of his sandwich to another boy, both sit on a bench and smile. Exactly two boys."
+  },
+  {
+   "file": "p1g_recycle",
+   "seed": 13329,
+   "n": 2,
+   "prompt": "A boy about twelve sorts rubbish at home: he puts a plastic bottle in a blue bin, beside it a green bin with paper and a yellow bin with cans. The bins are plain without symbols."
+  },
+  {
+   "file": "p1g_noisy_lib",
+   "seed": 13336,
+   "n": 2,
+   "prompt": "In a school library a boy about eleven laughs and talks loudly on a mobile phone at a table; two students with books look at him annoyed."
+  }
+ ]
+}
