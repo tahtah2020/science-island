@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t113353">
+<link rel="stylesheet" href="common.css?v=20261222t160502">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -181,9 +181,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261222t113353"></script>
-<script src="chapters.js?v=20261222t113353"></script>
-<script src="common.js?v=20261222t113353"></script>
+<script src="firebase-config.js?v=20261222t160502"></script>
+<script src="chapters.js?v=20261222t160502"></script>
+<script src="common.js?v=20261222t160502"></script>
 <script>
 (() => {
   'use strict';
@@ -333,7 +333,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   /* essay exam (chapters.js: window.ESSAY_EXAMS): marked by a parent, a teacher or the team */
   (window.ESSAY_EXAMS || []).filter(e => !e.off && e.grade === SI.grade() && e.subject === SI.subjectId() && e.track === (SI.isAr() ? 'ar' : 'lang')).forEach(e => {
     const a = document.createElement('a'); a.className = 'ch exam'; a.href = 'essay.html#start';
-    a.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">لجنة ريشو</span><b>${esc(e.titleAr)}</b><span class="meta"><span>٦ أسئلة موضوعية و١٤ مقالية · ٢٠ درجة</span><span class="soon">جديد</span></span></span><span class="go" aria-hidden="true">›</span>`;
+    a.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">لجنة ريشو</span><b>${esc(e.titleAr)}</b><span class="meta"><span>أربعة أسئلة · ٢٠ درجة</span><span class="soon">جديد</span></span></span><span class="go" aria-hidden="true">›</span>`;
     a.onclick = () => SI.sfx.tick(); $('#exams').appendChild(a);
   });
   if (finalBox) finalBox.querySelector('.fn').textContent = T(`${finalN} short tests · the whole term`, `${finalN} اختبارات قصيرة تغطي المنهج كله`);

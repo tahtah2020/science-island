@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>متفوّق · الامتحان المقالي</title>
+<title>متفوّق · امتحان العلوم</title>
 <script>
 /* the marker's link carries only the paper's random number (essay.html#m=<32 hex>), never the recovery code: keep it in this tab
    and take it out of the address before anything else loads, so it is never sent to the statistics */
@@ -41,6 +41,11 @@ textarea{display:block;width:100%;min-height:106px;resize:vertical;border:2px so
 @media(max-width:560px){.score{grid-template-columns:86px 1fr;gap:12px}.score h1{font-size:24px}.ch{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 58px;gap:8px;font-size:14px}}
 
 .wa{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 20px;border-radius:14px;background:#127a41;color:#fff;font-weight:700;text-decoration:none}
+@media(min-width:761px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pp{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;padding:18px}.pp h2{font-size:19px;margin-top:18px}.pp h3{color:inherit;font-size:16px;margin:8px 0 2px}.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;font-weight:700;padding-bottom:6px}.ph+.ph{border-bottom:3px double #333;padding-bottom:10px}
+.pq{padding:5px 0;break-inside:avoid}.pq p{font-weight:700}.pq i{display:block;height:30px;border-bottom:1px dotted #555}.po{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding-inline-start:18px}.pe{text-align:center;font-weight:700;margin-top:16px}
+@media(max-width:480px){.po{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:13mm}body{background:#fff;font-size:11.5pt;line-height:1.55}main{padding:0;max-width:none}#home,#work,.noprint{display:none!important}.sheet,.pp{background:#fff;padding:0;border:0;border-radius:0}.pp h2{font-size:14pt;margin-top:12px;break-after:avoid}.pp h3{font-size:12pt;break-after:avoid}.po{grid-template-columns:1fr 1fr}.pq i{height:8mm}}
 a.back{color:var(--pri);font-weight:700}
 </style>
 </head>
@@ -50,13 +55,14 @@ a.back{color:var(--pri);font-weight:700}
 <section id="work" hidden><div class="bar"><button data-go="home" id="barHome">الرئيسية</button><div class="tabs" id="tabs"></div><span id="clock" aria-live="off"></span></div><div class="sheet" id="paper"></div></section>
 <section id="result" class="sheet" hidden></section>
 </main>
-<script src="firebase-config.js?v=20261222t113353"></script>
-<script src="chapters.js?v=20261222t113353"></script>
-<script src="common.js?v=20261222t113353"></script>
-<script src="science/essay_g5_ar.js?v=20261222t113353"></script>
+<script src="firebase-config.js?v=20261222t160502"></script>
+<script src="chapters.js?v=20261222t160502"></script>
+<script src="common.js?v=20261222t160502"></script>
+<script src="science/essay_g5_ar.js?v=20261222t160502"></script>
 <script>
 /* Essay exam «الامتحان المقالي» (22 Dec 2026).
-   Pupil: training (hint + model answer, no marks) or exam (90 min, no hints) -> hands the paper in -> chooses who marks it.
+   Pupil: training (hint + model answer, no marks), a printed exam (solved and marked outside the site, no link; owner, 22 Dec 2026),
+   or an exam on the site (90 min, no hints) -> hands the paper in -> chooses who marks it.
    Owner's rule: the pupil sees NO mark, not even for the objective part, until a person has marked every written answer.
    Marker: a parent or teacher opens essay.html#m=<paper id>; the team (owner) opens the same link from admin.html, signed in.
    Firestore: papers/{32 hex} { v, exam, name, to: 'link'|'team', day, data, st: 'sent'|'done', mark, at, doneAt }, readable for 30 days,
@@ -83,14 +89,13 @@ let S=fresh(),warn=false,saved={train:null,exam:null},ask='',busy='',err='',full
 const wrote=x=>!!(S.pap[x.id]||(S.ans[x.id]||'').trim());
 const got=x=>x.o?(S.ans[x.id]===x.r?1:0):(S.mark[x.id]||0);
 const left=()=>ESS.filter(x=>wrote(x)&&S.mark[x.id]==null);
-const onPaper=()=>ESS.filter(x=>S.pap[x.id]);
 const sum=l=>l.reduce((t,x)=>t+got(x),0),half=g=>g===.5?'½':ar(g);
-const keep=()=>{if(M){if(S.view==='mark')write('si.essay.m.'+M.id,{mark:S.mark,note:S.note});return}if(S.view!=='home')write(SLOT+'.'+S.mode,S)};
+const keep=()=>{if(M){if(S.view==='mark')write('si.essay.m.'+M.id,{mark:S.mark,note:S.note});return}if(S.view!=='home'&&S.mode!=='print')write(SLOT+'.'+S.mode,S)};
 const TABBED=['paper','mine','mark','grade'];
-const may=v=>M?(M.over?v==='thanks':v==='mark'):v==='home'||(S.mode==='train'?['paper','trained']:S.phase==='write'?['paper']:S.phase==='sent'?(S.id?['wait','mine']:['send','mine']).concat(S.id&&S.to!=='team'?'send':[]):['result','grade']).includes(v);
+const may=v=>M?(M.over?v==='thanks':v==='mark'):v==='home'||(S.mode==='print'?['print']:S.mode==='train'?['paper','trained']:S.phase==='write'?['paper']:S.phase==='sent'?(S.id?['wait','mine']:['send','mine']).concat(S.id&&S.to!=='team'?'send':[]):['result','grade']).includes(v);
 const item=(x,n)=>{const V=S.view,open=V==='paper'&&!S.done[x.id],key=V==='mark'||V==='grade'||(V==='paper'&&S.done[x.id]);let h=`<div class="it" data-id="${x.id}"><p class="ask">${ar(n)}. ${esc(x.q)}</p>`;
  if(x.o)h+='<div class="opts">'+x.o.map((o,i)=>{const me=S.ans[x.id]===i;return `<button data-o="${i}" aria-pressed="${me}" ${open?'':'disabled'} class="${key?(i===x.r?'good':me?'bad':''):''}">${esc(o)}${key&&i===x.r?(me?' (إجابة صحيحة)':' (الصحيحة)'):!open&&me?' (إجابة الطالب)':''}</button>`}).join('')+'</div>';
- else if(open)h+=`<textarea maxlength="600" id="t-${x.id}" aria-label="إجابة السؤال" placeholder="${S.pap[x.id]?'الإجابة على الورقة':'الإجابة هنا'}" ${S.pap[x.id]?'disabled':''}>${esc(S.ans[x.id]||'')}</textarea><label class="ck"><input type="checkbox" data-pap ${S.pap[x.id]?'checked':''}>كتبت الإجابة على ورقة</label>${S.pap[x.id]&&S.mode==='exam'&&CONF.team?'<p class="hint">إجابة الورقة يصححها ولي الأمر أو المعلم فقط، بعد أن ترسل صورتها. ولكي يصححها فريق متفوّق، اكتبها على الشاشة.</p>':''}`;
+ else if(open)h+=`<textarea maxlength="600" id="t-${x.id}" aria-label="إجابة السؤال" placeholder="الإجابة هنا">${esc(S.ans[x.id]||'')}</textarea>`;
  else{const w=wrote(x),pap=S.pap[x.id],hit=V==='mark'&&w&&!pap?autoMark(x.id,S.ans[x.id]):null,m=S.mark[x.id];
   h+=`<p class="soft">${V==='mark'?'إجابة الطالب':'إجابتك'}</p><div class="mine">${pap?(V==='mark'?'مكتوبة على الورقة. اطلب من الطالب الورقة أو صورتها.':'مكتوبة على الورقة'):w?esc(S.ans[x.id]):'لا توجد إجابة'}</div>`;
   if(key)h+=`<div class="model"><div class="mh"><b>الإجابة النموذجية</b>${V==='grade'?`<b>الدرجة: ${half(got(x))} من ١</b>`:''}</div><ul>${x.p.map((p,i)=>`<li>${esc(p)} <small>(${x.p.length>1?'½':'١'})</small>${hit?`<em class="${hit[i]?'':'no'}">${hit[i]?'وردت كلماتها':'لم ترد كلماتها'}</em>`:''}</li>`).join('')}</ul></div>`;
@@ -103,27 +108,31 @@ const btn=(a,t,main)=>`<button ${main?'class="main" ':''}${a}>${t}</button>`;
 const LAST={paper:()=>btn('data-end',S.mode==='exam'?'تسليم الورقة':'إنهاء التدريب',1),mine:()=>btn(`data-v="${S.id?'wait':'send'}"`,'رجوع',1),mark:()=>btn('data-fin '+(busy?'disabled':''),busy?'جارٍ الإرسال…':'إتمام التصحيح',1),grade:()=>btn('data-v="result"','عرض النتيجة',1)};
 const HEAD={paper:()=>'<div class="head"><span>المادة: العلوم</span><span>الصف: الخامس الابتدائي</span><span>الزمن: ساعة ونصف</span><span>الدرجة: ٢٠</span></div>',
  mine:()=>'<h2>إجاباتك المرسلة</h2><p class="soft gap">للقراءة فقط. تظهر الإجابات النموذجية بعد إتمام التصحيح.</p>',
- mark:()=>`<div class="who"><b>تصحيح ورقة: ${esc(M.name)}</b><span>علوم الصف الخامس الابتدائي</span></div><p class="gap">الأسئلة الموضوعية صُحّحت آليًا. اختر درجة كل إجابة مقالية. عبارة «وردت كلماتها» مساعدة فقط، والحكم لك.</p>`,
+ mark:()=>`<div class="who"><b>تصحيح ورقة: ${esc(M.name)}</b><span>علوم الصف الخامس الابتدائي</span></div><p class="gap">الأسئلة الموضوعية صُحّحت آليًا. اختر درجة كل إجابة مكتوبة. عبارة «وردت كلماتها» مساعدة فقط، والحكم لك.</p>`,
  grade:()=>`<h2>ورقتك بعد التصحيح</h2><p class="soft gap">${WHO[S.to][2]}.</p>`};
 const link=()=>location.origin+location.pathname.replace(/[^/]*$/,'')+'essay.html#m='+S.id;
-const waText=()=>`أرجو تصحيح ورقتي في امتحان العلوم للصف الخامس الابتدائي من هذا الرابط:\n${link()}${onPaper().length?'\nوسأرسل صورة الإجابات المكتوبة على الورقة.':''}`;
+const waText=()=>`أرجو تصحيح ورقتي في امتحان العلوم للصف الخامس الابتدائي من هذا الرابط:\n${link()}`;
 const usedTeam=()=>!!ME&&SI.prof().essayTeam===week();
 const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+1)%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+/* the printed paper: no answers, no hints, lines to write on */
+const sheet=()=>`<div class="pp"><div class="ph"><span>المادة: العلوم</span><span>الصف: الخامس الابتدائي</span><span>الزمن: ساعة ونصف</span><span>الدرجة: ٢٠</span></div><div class="ph"><span>الاسم: ................................................</span><span>الفصل: ................</span><span>التاريخ: ..... / ..... / ..........</span></div>${PAPER.map((s,i)=>{let n=0;return `<section><h2>السؤال ${NAMES[i]} <small>(٥ درجات)</small></h2><h3>(أ) ${s.a[0]}</h3>${s.a[1].map(x=>`<div class="pq"><p>${ar(++n)}. ${esc(x.q)}</p><div class="po">${x.o.map((o,k)=>`<span>${x.o.length>2?['أ','ب','ج','د'][k]+') ':'(&nbsp;&nbsp;&nbsp;&nbsp;) '}${esc(o)}</span>`).join('')}</div></div>`).join('')}<h3>(ب) أجب عما يأتي:</h3>${s.b.map((x,k)=>`<div class="pq"><p>${ar(k+1)}. ${esc(x.q)}</p>${'<i></i>'.repeat(x.p.length>1?3:2)}</div>`).join('')}</section>`}).join('')}<p class="pe">انتهت الأسئلة، مع أطيب التمنيات بالتوفيق</p></div>`;
 const PAGE={
- send:()=>{const pap=onPaper().length;return `<h1>${S.late?'انتهى الوقت، وتم تسليم الورقة':'تم تسليم الورقة'}</h1>${S.late&&pap?`<p class="msg" style="margin-bottom:12px">في ورقتك إجابات مكتوبة على الورق، وعددها ${ar(pap)}. أرسل صورتها إلى ولي الأمر أو المعلم.</p>`:''}<p class="gap">لا تظهر الدرجة إلا بعد إتمام التصحيح. من يصحح ورقتك؟</p><div class="pick">${Object.entries(WHO).filter(([k])=>k!=='team'||CONF.team).map(([k,w])=>{const why=k!=='team'?'':pap?'غير متاح لهذه الورقة، لأن فيها إجابات مكتوبة على الورق لا تصل إلى الموقع.':usedTeam()?'أرسلت ورقة إلى الفريق هذا الأسبوع. اختر ولي الأمر أو المعلم، أو انتظر الأسبوع القادم وورقتك محفوظة.':full?'اكتمل عدد أوراق اليوم. اختر ولي الأمر أو المعلم، أو عد غدًا وورقتك محفوظة.':'';return `<button data-to="${k}" ${why||busy?'disabled':''}><b>${w[0]}</b><span>${why||w[1]}</span></button>`}).join('')}</div>${busy?'<p class="soft" style="margin-top:14px" role="status">جارٍ إرسال الورقة…</p>':''}${err?`<p class="msg" role="alert">${err}</p>`:''}<div class="row tools">${btn('data-v="mine"','قراءة إجاباتي')}${btn('data-go','الصفحة الرئيسية')}</div>`},
+ send:()=>`<h1>${S.late?'انتهى الوقت، وتم تسليم الورقة':'تم تسليم الورقة'}</h1><p class="gap">لا تظهر الدرجة إلا بعد إتمام التصحيح. من يصحح ورقتك؟</p><div class="pick">${Object.entries(WHO).filter(([k])=>k!=='team'||CONF.team).map(([k,w])=>{const why=k!=='team'?'':usedTeam()?'أرسلت ورقة إلى الفريق هذا الأسبوع. اختر ولي الأمر أو المعلم، أو انتظر الأسبوع القادم وورقتك محفوظة.':full?'اكتمل عدد أوراق اليوم. اختر ولي الأمر أو المعلم، أو عد غدًا وورقتك محفوظة.':'';return `<button data-to="${k}" ${why||busy?'disabled':''}><b>${w[0]}</b><span>${why||w[1]}</span></button>`}).join('')}</div>${busy?'<p class="soft" style="margin-top:14px" role="status">جارٍ إرسال الورقة…</p>':''}${err?`<p class="msg" role="alert">${err}</p>`:''}<div class="row tools">${btn('data-v="mine"','قراءة إجاباتي')}${btn('data-go','الصفحة الرئيسية')}</div>`,
  wait:()=>`<div class="score"><img src="assets/parrot_think.png" alt="ريشو يفكر"><div><h1>الورقة في انتظار التصحيح</h1><p>المصحح: <b>${WHO[S.to][0]}</b>. ستظهر الدرجة هنا بعد إتمام التصحيح.</p></div></div>${S.to==='team'?'<p class="gap">وصلت الورقة إلى فريق متفوّق، وستظهر النتيجة خلال يومين.</p>':`<p style="margin-top:18px">اضغط على الزر، ثم اختر ${S.to==='parent'?'رقم ولي الأمر':'رقم المعلم'} في واتساب. من يصل إليه الرابط يستطيع قراءة ورقتك، فلا ترسله إلى مجموعة.</p><p class="row tools"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText())}">إرسال الرابط على واتساب</a>${btn('data-copy','نسخ الرابط')}</p><p class="soft">يعمل الرابط ٣٠ يومًا.</p>`}${err?`<p class="msg" role="status">${err}</p>`:''}<div class="row tools">${btn('data-check '+(busy?'disabled':''),busy?'جارٍ البحث…':'هل وصلت النتيجة؟',1)}${btn('data-v="mine"','قراءة إجاباتي')}${S.to==='team'?'':btn('data-v="send"','تغيير المصحح')}${btn('data-go','الصفحة الرئيسية')}</div>`,
+ print:()=>`<div class="noprint"><h1>الامتحان المطبوع</h1><p>اطبع الورقة وحلّها بالقلم في ساعة ونصف، ثم سلّمها أو أرسل صورتها إلى ولي الأمر أو المعلم. لا تكتب شيئًا على الموقع.</p><div class="row tools">${btn('data-print','طباعة الامتحان',1)}${btn('data-begin="print"','ورقة أخرى')}${btn('data-go','الصفحة الرئيسية')}</div><p class="soft" style="margin:10px 0 22px">إذا لم تكن لديك طابعة على هذا الجهاز، فاختر الحفظ بصيغة PDF من نافذة الطباعة.</p></div>${sheet()}`,
  trained:()=>`<div class="score"><img src="assets/parrot_celebrate.png" alt="ريشو سعيد"><div><h1>انتهى التدريب</h1><p>التدريب دون درجات. الخطوة التالية: الامتحان، ثم إرسال الورقة للتصحيح.</p></div></div><div class="row tools">${btn('data-v="paper"','الرجوع إلى الأسئلة')}${btn('data-go','الصفحة الرئيسية',1)}</div>`,
- result:()=>{const t=sum(ALL);return `<div class="score"><img src="assets/parrot_${t>=14?'celebrate':'think'}.png" alt="ريشو"><div><h1>${WHO[S.to][2]}</h1><div class="big">${ar(t)} <small style="font-size:.4em">من ٢٠</small></div><p>تعادل ${ar(t*3)} من ٦٠. الموضوعي ${ar(sum(OBJ))} من ٦، والمقالي ${ar(sum(ESS))} من ١٤.</p></div></div>${NOTES[S.note]?`<p class="hint" style="margin-top:18px"><b>ملاحظة المصحح:</b> ${NOTES[S.note]}</p>`:''}<h2 style="margin:26px 0 8px">الدرجة في كل فصل</h2>${CH.slice(1).map((c,i)=>{const l=ALL.filter(x=>x.ch===i+1),g=sum(l);return `<div class="ch"><span>${c}</span><span class="tr"><i style="width:${g/l.length*100}%"></i></span><b>${ar(g)} من ${ar(l.length)}</b></div>`}).join('')}<p class="soft" style="margin-top:14px">هذه الدرجة لا تُضاف إلى نقاط الموقع ولا إلى سباق الأسبوع.</p><div class="row tools">${btn('data-v="grade"','مراجعة الورقة المصححة',1)}${btn('data-go','الصفحة الرئيسية')}</div>`},
+ result:()=>{const t=sum(ALL);return `<div class="score"><img src="assets/parrot_${t>=14?'celebrate':'think'}.png" alt="ريشو"><div><h1>${WHO[S.to][2]}</h1><div class="big">${ar(t)} <small style="font-size:.4em">من ٢٠</small></div><p>تعادل ${ar(t*3)} من ٦٠. الموضوعي ${ar(sum(OBJ))} من ٦، والمكتوب ${ar(sum(ESS))} من ١٤.</p></div></div>${NOTES[S.note]?`<p class="hint" style="margin-top:18px"><b>ملاحظة المصحح:</b> ${NOTES[S.note]}</p>`:''}<h2 style="margin:26px 0 8px">الدرجة في كل فصل</h2>${CH.slice(1).map((c,i)=>{const l=ALL.filter(x=>x.ch===i+1),g=sum(l);return `<div class="ch"><span>${c}</span><span class="tr"><i style="width:${g/l.length*100}%"></i></span><b>${ar(g)} من ${ar(l.length)}</b></div>`}).join('')}<p class="soft" style="margin-top:14px">هذه الدرجة لا تُضاف إلى نقاط الموقع ولا إلى سباق الأسبوع.</p><div class="row tools">${btn('data-v="grade"','مراجعة الورقة المصححة',1)}${btn('data-go','الصفحة الرئيسية')}</div>`},
  thanks:()=>`<div class="score"><img src="assets/parrot_${M.over==='done'?'celebrate':'think'}.png" alt="ريشو"><div><h1>${{done:'وصلت النتيجة إلى الطالب',before:'هذه الورقة مصححة',gone:'لا توجد ورقة بهذا الرابط',own:'هذه ورقتك',net:'تعذّر فتح الورقة',sign:'هذه الورقة لفريق متفوّق'}[M.over]}</h1><p>${{done:'شكرًا لك. ستظهر الدرجة والملاحظة للطالب عند فتح صفحة الامتحان.',before:'سبق إرسال نتيجتها إلى الطالب، ولا يمكن تصحيحها مرة ثانية.',gone:'الرابط غير كامل، أو مرّ على الورقة أكثر من ٣٠ يومًا.',own:'أرسل الرابط إلى ولي الأمر أو المعلم ليصححها، ولا يمكنك تصحيحها بنفسك.',net:'تأكد من الاتصال بالإنترنت، ثم أعد المحاولة.',sign:'يصححها صاحب الموقع بعد الدخول من لوحة الأدمن.'}[M.over]}</p></div></div>${M.over==='net'?`<div class="row tools">${btn('data-again','إعادة المحاولة',1)}</div>`:''}`};
 const homePage=()=>{const e=saved.exam,t=saved.train,st=e&&{write:['لديك امتحان لم يكتمل.','إكمال الامتحان'],sent:[e.id?'لديك ورقة في انتظار التصحيح.':'سلّمت ورقة ولم تختر من يصححها.','فتح الورقة'],done:['وصلت نتيجة آخر ورقة.','عرض النتيجة']}[e.phase];
- return `<div class="hero"><div><h1>امتحان العلوم بالأسئلة المقالية</h1><p class="soft">الصف الخامس الابتدائي، الترم الأول. أربعة أسئلة: ٦ موضوعية و١٤ مقالية قصيرة، بتوزيع مواصفات ٢٠٢٧. تتغير الورقة في كل مرة.</p></div><img src="assets/parrot_wave.png" alt="ريشو يلوّح بيده"></div>
+ return `<div class="hero"><div><h1>امتحان العلوم</h1><p class="soft">الصف الخامس الابتدائي، الترم الأول. أربعة أسئلة من ٢٠ درجة، بتوزيع مواصفات ٢٠٢٧. تتغير الورقة في كل مرة.</p></div><img src="assets/parrot_wave.png" alt="ريشو يلوّح بيده"></div>
  ${st?`<div class="who" style="align-items:center;margin-top:16px"><b>${st[0]}</b>${btn('data-open="exam"',st[1],1)}</div>`:''}${ask?`<div class="msg">إذا بدأت امتحانًا جديدًا فلن تستطيع الرجوع إلى ورقتك السابقة ولا إلى نتيجتها.<div class="row tools">${btn('data-open="exam"',st[1],1)}${btn('data-new','بدء امتحان جديد')}</div></div>`:''}
  <div class="modes"><div class="mode"><h2>تدريب</h2><p>تلميح لكل سؤال، ومقارنة بالإجابة النموذجية بعد كل إجابة. دون وقت محدد ودون درجات.</p>${t&&t.view!=='trained'?btn('data-open="train"','إكمال التدريب المحفوظ'):''}${btn('data-begin="train"','بدء تدريب جديد',1)}</div>
- <div class="mode"><h2>امتحان</h2><p>ساعة ونصف، دون تلميح. تظهر الدرجة بعد أن يصحح الورقة ولي الأمر أو المعلم${CONF.team?' أو فريق متفوّق':''}.</p>${btn('data-begin="exam"','بدء الامتحان',1)}</div></div><p><a class="back" href="chapters.html">الرجوع إلى العلوم</a></p>`};
+ <div class="mode"><h2>امتحان على الموقع</h2><p>ساعة ونصف، دون تلميح. اكتب إجاباتك هنا، ثم أرسل رابط الورقة إلى من يصححها: ولي الأمر أو المعلم${CONF.team?' أو فريق متفوّق':''}.</p>${btn('data-begin="exam"','بدء الامتحان',1)}</div>
+ <div class="mode"><h2>امتحان مطبوع</h2><p>اطبع الورقة وحلّها بالقلم، ثم سلّمها أو أرسل صورتها إلى ولي الأمر أو المعلم. لا تحتاج إلى حل أي سؤال على الموقع.</p>${btn('data-begin="print"','عرض الورقة وطباعتها',1)}</div></div><p><a class="back" href="chapters.html">الرجوع إلى العلوم</a></p>`};
 const draw=top=>{fill(S.v);const V=S.view,tab=TABBED.includes(V);$('home').hidden=V!=='home';$('work').hidden=!tab;$('result').hidden=tab||V==='home';$('barHome').hidden=!!M;
  if(tab){$('tabs').innerHTML=NAMES.map((n,i)=>`<button data-q="${i}" aria-current="${i===S.q}" aria-label="السؤال ${n}">${ar(i+1)}</button>`).join('');
-  let extra='';const miss=ALL.filter(x=>x.o?S.ans[x.id]==null:!wrote(x)).length,pap=onPaper();
-  if(warn&&V==='paper')extra=`<div class="msg">${miss?`لم تكتمل ${ar(miss)} من ٢٠ إجابة. `:''}بعد التسليم لا يمكن تعديل الإجابات.${pap.length?`<p style="margin-top:12px"><b>إجابات مكتوبة على الورقة: ${ar(pap.length)}</b></p><p>${CONF.team?'لن يكون فريق متفوّق متاحًا للتصحيح. ':''}اضغط على السؤال لكتابة إجابته على الشاشة، أو أكمل التسليم لولي الأمر أو المعلم.</p><div class="row tools">${pap.map(x=>{const q=PAPER.findIndex(p=>p.b.includes(x));return btn(`data-jump="${x.id}"`,`السؤال ${NAMES[q]} (ب)، رقم ${ar(PAPER[q].b.indexOf(x)+1)}`)}).join('')}</div>`:''}<div class="row tools">${btn('data-send','تسليم نهائي',1)}${btn('data-stay','الرجوع إلى الورقة')}</div></div>`;
+  let extra='';const miss=ALL.filter(x=>x.o?S.ans[x.id]==null:!wrote(x)).length;
+  if(warn&&V==='paper')extra=`<div class="msg">${miss?`لم تكتمل ${ar(miss)} من ٢٠ إجابة. `:''}بعد التسليم لا يمكن تعديل الإجابات.<div class="row tools">${btn('data-send','تسليم نهائي',1)}${btn('data-stay','الرجوع إلى الورقة')}</div></div>`;
   if(V==='mark'&&S.q===3)extra=`<h3>ملاحظة للطالب (اختيارية)</h3><div class="opts">${NOTES.map((n,i)=>`<button data-note="${i}" aria-pressed="${S.note===i}">${n}</button>`).join('')}</div>`;
   if(warn&&V==='mark')extra+=`<div class="msg">بقيت إجابات دون درجة: ${ar(left().length)}. لا تُرسل النتيجة إلى الطالب قبل اكتمالها.<div class="row tools">${btn('data-miss','الذهاب إلى أول إجابة',1)}</div></div>`;
   if(err&&V==='mark')extra+=`<p class="msg" role="alert">${err}</p>`;
@@ -135,12 +144,12 @@ const tag=()=>TABBED.includes(S.view)?S.view+(S.q+1):S.view;
 const show=(v,q)=>{if(!may(v))return;warn=false;err='';S.view=v;S.q=q||0;draw(1);if(v==='send')room()};
 const load=()=>{saved={train:read(SLOT+'.train'),exam:read(SLOT+'.exam')}};
 const goHome=()=>{if(M)return;keep();S=fresh();warn=false;ask='';err='';load();draw(1)};
-const open=m=>{const o=saved[m];if(!o)return;S={...fresh(),...o};err='';warn=false;ask='';if(S.phase==='sent'&&S.view!=='mine')S.view=S.id?'wait':'send';draw(1);if(S.view==='wait')check(1);if(S.view==='send')room()};
+const open=m=>{const o=saved[m];if(!o)return;S={...fresh(),...o};if(S.phase==='write')S.pap={};err='';warn=false;ask='';if(S.phase==='sent'&&S.view!=='mine')S.view=S.id?'wait':'send';draw(1);if(S.view==='wait')check(1);if(S.view==='send')room()};
 const submit=()=>{S.phase='sent';SI.ga&&SI.ga('essay_submit',{mode:'exam'});show('send')};
 addEventListener('hashchange',()=>{const g=location.hash.slice(1)||'home';if(/^(m=|start$)/.test(g))return location.reload();if(g===tag())return;if(M)return draw(1);if(g==='home')return goHome();const m=/^([a-z]+)([1-4])?$/.exec(g);if(!m||S.view==='home')return draw();if(may(m[1]))show(m[1],m[2]?m[2]-1:0);else draw(1)});
 const clock=()=>{const c=$('clock');if(S.view==='mark'){const n=left().length;c.textContent=n?'الباقي '+ar(n):'اكتمل';return}if(S.view!=='paper'||S.mode!=='exam'){c.textContent=S.view==='paper'?'تدريب':'';return}const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));c.textContent='الباقي '+ar(Math.floor(l/60)+':'+String(l%60).padStart(2,'0'));if(!l){S.late=true;submit()}};
 setInterval(clock,1000);
-const begin=m=>{const old=saved[m]||saved.exam||saved.train;S=fresh();S.mode=m;S.v=mix(old&&old.v);S.end=Date.now()+54e5;ask='';SI.ga&&SI.ga('essay_start',{mode:m});show('paper')};
+const begin=m=>{const old=m==='print'&&S.mode==='print'?S:saved[m]||saved.exam||saved.train;S=fresh();S.mode=m;S.v=mix(old&&old.v);S.end=Date.now()+54e5;ask='';SI.ga&&SI.ga('essay_start',{mode:m});show(m==='print'?'print':'paper')};
 
 /* ---------- Firestore ---------- */
 const NET='تعذّر الاتصال. ورقتك محفوظة على هذا الجهاز. تأكد من الإنترنت، ثم أعد المحاولة.';
@@ -180,12 +189,11 @@ const finish=async()=>{if(busy)return;busy='mark';err='';draw();
  catch(e){console.warn(e);busy='';err=e.code==='permission-denied'?'لم يُقبل الحفظ. ربما صُحّحت الورقة من جهاز آخر، أو انتهت مدة الرابط.':'تعذّر الإرسال. الدرجات محفوظة على هذا الجهاز. تأكد من الإنترنت، ثم أعد المحاولة.';draw()}};
 
 document.addEventListener('input',e=>{const b=e.target.closest('.it');if(b&&e.target.matches('textarea')){S.ans[b.dataset.id]=e.target.value;keep()}});
-document.addEventListener('change',e=>{const b=e.target.closest('.it');if(b&&'pap'in e.target.dataset){S.pap[b.dataset.id]=e.target.checked;draw()}});
 document.addEventListener('click',e=>{const b=e.target.closest('main button');if(!b)return;const d=b.dataset,id=b.closest('.it')?.dataset.id,x=ALL.find(y=>y.id===id);
  if('o'in d){S.ans[id]=+d.o;draw()}else if('h'in d){S.hint[id]=true;draw()}else if('m'in d){S.mark[id]=+d.m;if(!left().length)warn=false;draw()}
  else if('c'in d){if(x.o?S.ans[id]==null:!wrote(x)){let m=b.closest('.it').querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';b.closest('.it').append(m)}m.textContent=x.o?'الاختيار أولًا، ثم عرض الإجابة الصحيحة.':'كتابة الإجابة أولًا، ثم المقارنة.'}else{S.done[id]=true;draw()}}
  else if('q'in d)show(S.view,+d.q);else if('v'in d)show(d.v);else if('go'in d)goHome();
- else if('begin'in d){if(d.begin==='exam'&&saved.exam&&saved.exam.phase!=='done'){ask='exam';draw(1)}else begin(d.begin)}else if('new'in d)begin('exam');else if('open'in d)open(d.open);
+ else if('begin'in d){if(d.begin==='exam'&&saved.exam&&saved.exam.phase!=='done'){ask='exam';draw(1)}else begin(d.begin)}else if('print'in d){SI.ga&&SI.ga('essay_print',{});window.print()}else if('new'in d)begin('exam');else if('open'in d)open(d.open);
  else if('end'in d){if(S.mode==='train')show('trained');else{warn=true;draw()}}else if('stay'in d){warn=false;draw()}else if('send'in d)submit();
  else if('to'in d)send(d.to);else if('check'in d)check();
  else if('copy'in d)navigator.clipboard?.writeText(link()).then(()=>{b.textContent='تم النسخ'},()=>{b.textContent='تعذّر النسخ'});
@@ -193,7 +201,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('main button');if
  else if('fin'in d){if(left().length){warn=true;draw()}else finish()}
  else if('again'in d)openMark(M.id);
  else if('miss'in d){const u=left()[0];show('mark',PAPER.findIndex(q=>q.b.includes(u)));document.querySelector(`[data-id=${u.id}]`)?.scrollIntoView({block:'center'})}
- else if('jump'in d){show('paper',PAPER.findIndex(q=>q.b.some(y=>y.id===d.jump)));document.querySelector(`[data-id=${d.jump}]`)?.scrollIntoView({block:'center'})}});
+});
 window.__essay={S:()=>S,autoMark,POOL,ALL,ESS};
 let pid=window.__paper||'';try{pid=sessionStorage.getItem('si.paper')||pid}catch(e){}
 /* the pupil's own visit (from chapters.html, #home) in a tab that once held a marker's link must not reopen that paper */

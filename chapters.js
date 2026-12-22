@@ -1414,5 +1414,5 @@ window.ADVENTURES = [
 /* Essay exams «الامتحان المقالي» (essay.html, 22 Dec 2026): shown on chapters.html to the grade, subject and track named here.
    off: true hides the card (the page still opens by its address). team: false takes «فريق متفوّق» (the owner's own marking, at most 10 papers a day) out of the choices. */
 window.ESSAY_EXAMS = [
-  { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'الامتحان المقالي: علوم الترم الأول', icon: '✍️', team: true, off: true }
+  { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'امتحان علوم الترم الأول', icon: '✍️', team: true, off: true }
 ];
