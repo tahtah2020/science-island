@@ -1035,7 +1035,7 @@ window.CHAPTERS = [
     map: { img: 'english/assets/map_eg6u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'english/assets/map_eg6u6.svg', quizBg: 'english/assets/bg_eg6u6.svg' },
   /* English Prep 1 (22 Dec 2026): one book for both tracks, units (not chapters). Units 2-6: names from the book's contents page, not built yet. */
-  { id: 'ep1u1', subject: 'english', grade: 'p1', n: 1, title: 'Life in a Digital World', titleAr: 'الحياة في عالم رقمي', icon: '💻', tint: '#d9effb', ready: false,
+  { id: 'ep1u1', subject: 'english', grade: 'p1', n: 1, title: 'Life in a Digital World', titleAr: 'الحياة في عالم رقمي', icon: '💻', tint: '#d9effb', ready: true,
     lessons: ['A Day in My Digital Life', 'How We Use Technology', 'Digital Devices', 'Story Time: The Magic Classroom', 'An Email to a Friend', 'Team-Project Roundtable'],
     lessonsAr: ['يوم في حياتي الرقمية', 'كيف نستخدم التكنولوجيا', 'الأجهزة الرقمية', 'وقت القصة: الفصل السحري', 'إيميل إلى صديق', 'المائدة المستديرة للمشروع الجماعي'],
     questions: 'english/questions_ep1u1.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
