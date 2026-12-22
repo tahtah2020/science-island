@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'إنجليزي أولى إعدادي الوحدة 4: تعديل صورتين',
+    items: [
+      { text: 'الأم بالحجاب الكامل' },
+      { text: 'سارة تظهر طفلة مثل باقي الفريق' }
+    ] },
   { date: '2026-12-22', title: 'صوت ريشو في الاختبارات',
     items: [
       { text: 'عاد ريشو ينطق عباراته المعتادة في الاختبارات والمراجعة النهائية، والرسائل المكتوبة بالفصحى' }

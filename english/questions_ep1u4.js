@@ -18,8 +18,8 @@ const LAB = {
   t_sign: 'A wooden post with two arrows', study_eng: 'A boy at a desk with books', t_target: 'A red and white target with an arrow', t_bandage: 'A white box and a roll of white cloth', t_pipes: 'Metal pipes and a tap',
   careless: 'A boy walking away from a messy desk', responsible: 'A boy giving a notebook to his teacher', party_ask: 'Three boys in a school yard', youssef_think: 'A boy thinking on his bed', explain: 'A boy talking to two boys', party: 'Children around a cake', train: 'A girl running on a track',
   study_hard: 'A girl at a desk in the evening', cross_phone: 'A boy in the street with a phone', cross_safe: 'Two students beside a street', pass_test: 'A boy jumping in a classroom', angry_teacher: 'A teacher and a boy with an empty notebook', wake_early: 'A boy in bed in the early morning', healthy: 'A girl eating at a table', coach: 'A man talking to three boys on a field', games_night: 'A boy on the floor at night',
-  interview: 'Two boys on chairs, one with a microphone', adam_line: 'A boy standing on a running track', adam_rest: 'A boy lying on a sofa', adam_gold: 'A happy boy on a running track', ask_parents: 'A girl with her parents on a sofa',
-  zain_design: 'A boy drawing on a big paper', omar_lead: 'Three boys in a village square', lily_left: 'A girl standing alone', lily_eco: 'A girl with a basket', karim_flow: 'A boy beside a tap', sara_list: 'A girl beside a table with tools', try_again: 'Children beside a machine and water', sara_fair: 'A girl talking to a boy and a girl', friends: 'Five children standing together',
+  interview: 'Two boys on chairs, one with a microphone', adam_line: 'A boy standing on a running track', adam_rest: 'A boy lying on a sofa', adam_gold: 'A happy boy on a running track', ask_parents_h: 'A girl with her parents on a sofa',
+  zain_design: 'A boy drawing on a big paper', omar_lead: 'Three boys in a village square', lily_left: 'A girl standing alone', lily_eco: 'A girl with a basket', karim_flow: 'A boy beside a tap', sara_list_r: 'A girl beside a table with tools', try_again: 'Children beside a machine and water', sara_fair: 'A girl talking to a boy and a girl', friends: 'Five children standing together',
   ask_teacher: 'A teacher beside a boy at a desk', nervous: 'A girl with many books', roqia_games: 'A girl on a sofa, a school bag on the floor', money: 'A boy with coins and a wooden box', last_minute: 'A boy at a messy table at night', hobbies: 'A boy with a guitar, paints and a ball', online: 'A boy with a laptop', cinema: 'Three children in red seats', wet_floor: 'A boy in front of a shiny floor', pencil: 'A boy looking under a desk', two_cats: 'Two animals on a rug', sweets: 'Food on a table', big_dog: 'A small boy and an animal in a park',
   hand_up: 'A girl in a classroom', talk_class: 'Two boys at the back of a classroom', litter_bin: 'A boy beside a blue bin', climb: 'A boy on a rocky hill', sleep: 'A child in bed', candy_sick: 'A girl on a sofa with sweets around her', bus_wait: 'Students beside a white bus'
 };
@@ -235,7 +235,7 @@ IDEAS.push(
       fill('medium', 'I couldn’t take a ___ and play.', 'risk', ['recover', 'injury'], 'The verb “take” goes with this word. Something bad may happen.'),
       fill('medium', 'I got a rest, which helped me to ___.', 'recover', ['influence', 'decision'], 'You need a verb here. It means “get better”.', pic('adam_rest')),
       fill('medium', 'This accident had a great ___ on my way of taking decisions.', 'impact', ['recover', 'injury'], 'It is a short word for “effect”.'),
-      fill('medium', 'My father’s advice had a great ___ on my decision.', 'influence', ['risk', 'injury'], 'His words changed the way I think.', pic('ask_parents'))
+      fill('medium', 'My father’s advice had a great ___ on my decision.', 'influence', ['risk', 'injury'], 'His words changed the way I think.', pic('ask_parents_h'))
     ] },
   { id: 'V6', lesson: 3, concept: 'Synonyms (p 65 Tip, ex 4)',
     explain: 'Synonym = a word with the same meaning: big → large, consequence → result, decision → choice.',
@@ -311,7 +311,7 @@ IDEAS.push(
       mc('medium', 'What did Zain do?', 'He designed the model.', ['He fixed the pipes.', 'He suggested materials.', 'He tested the water flow.'], 'He needed paper and a pencil.'),
       mc('medium', 'What did Lily suggest?', 'eco-friendly materials', ['a bigger village', 'a new leader', 'a shorter name'], 'She cares about the environment.', pic('lily_eco')),
       mc('medium', 'Look at the picture. What is Karim testing?', 'the water flow', ['the weather', 'the food', 'the car'], 'What is coming out of the tap?', pic('karim_flow')),
-      mc('medium', 'What did Sara do for the team?', 'She kept everyone organized.', ['She fixed the pipes.', 'She designed the model.', 'She bought the pipes.'], 'Look at the tools on the table: are they in order?', pic('sara_list'))
+      mc('medium', 'What did Sara do for the team?', 'She kept everyone organized.', ['She fixed the pipes.', 'She designed the model.', 'She bought the pipes.'], 'Look at the tools on the table: are they in order?', pic('sara_list_r'))
     ] },
   { id: 'W6', lesson: 4, concept: 'Never give up: teamwork (pp 66-67)',
     explain: 'They agreed to respect each other and give everyone a chance to speak. Even when their ideas failed at first, they kept trying. The more they worked together, the stronger their friendship became.',
@@ -434,7 +434,7 @@ IDEAS.push(
       fill('easy', 'If I study hard, I ___ good grades.', 'will get', ['got', 'getting'], 'It is the result part of the first conditional.', on(pic('pass_test'), T)),
       fill('easy', 'You should ___ to bed early before the test.', 'go', ['goes', 'going'], 'After “should” the verb has no ending.', on(pic('sleep'), T)),
       fill('medium', 'If she eats too much candy, she ___ sick.', 'will feel', ['felt', 'feeling'], 'It is the result of eating too much candy.', pic('candy_sick')),
-      fill('medium', 'You should ___ your parents for advice.', 'ask', ['asking', 'asked'], 'Use the infinitive.', pic('ask_parents')),
+      fill('medium', 'You should ___ your parents for advice.', 'ask', ['asking', 'asked'], 'Use the infinitive.', pic('ask_parents_h')),
       fill('medium', 'If she ___ late, the teacher will be angry.', 'is', ['will be', 'was'], 'After “if” we use the present simple.'),
       fill('medium', 'If he ___, we’ll leave without him.', 'doesn’t come', ['won’t come', 'didn’t come'], 'Present simple negative with “he”.', pic('bus_wait'))
     ] },
