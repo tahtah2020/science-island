@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261222t030446">
+<link rel="stylesheet" href="game_kit.css?v=20261222t032834">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Fortress of Verbs.</noscript>
-<script src="firebase-config.js?v=20261222t030446"></script>
-<script src="chapters.js?v=20261222t030446"></script>
-<script src="common.js?v=20261222t030446"></script>
-<script src="game_kit.js?v=20261222t030446"></script>
+<script src="firebase-config.js?v=20261222t032834"></script>
+<script src="chapters.js?v=20261222t032834"></script>
+<script src="common.js?v=20261222t032834"></script>
+<script src="game_kit.js?v=20261222t032834"></script>
 <script>
 (() => {
 'use strict';
@@ -97,7 +97,7 @@ async function stage3() {
   set('a1_g_notebook_pen');
   await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
       why: r === 't' ? T('It takes an object.', 'ينصب مفعولًا به، فهو متعدٍّ.') : T('It is satisfied with its subject.', 'اكتفى بفاعله، فهو لازم.') })),
-    rounds: 1,
+    rounds: 12,
     buttons: [{ label: T('لازم', 'لازم'), value: 'l', c: 0 }, { label: T('متعدٍّ', 'متعدٍّ'), value: 't', c: 2 }],
     ask: T('The highlighted verb is…', 'الفعل المظلل:'),
     intro: T('Speed Round! Is the highlighted verb intransitive or transitive?', P('جولة السرعة! الفعل المظلل لازم أم متعدٍّ؟ اسأل: ماذا؟ بعد الفعل.', 'جولة السرعة! الفعل المظلل لازم أم متعدٍّ؟ اسألي: ماذا؟ بعد الفعل.')),

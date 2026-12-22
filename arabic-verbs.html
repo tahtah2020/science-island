@@ -7,14 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261222t030446">
+<link rel="stylesheet" href="game_kit.css?v=20261222t032834">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Verb Workshop.</noscript>
-<script src="firebase-config.js?v=20261222t030446"></script>
-<script src="chapters.js?v=20261222t030446"></script>
-<script src="common.js?v=20261222t030446"></script>
-<script src="game_kit.js?v=20261222t030446"></script>
+<script src="firebase-config.js?v=20261222t032834"></script>
+<script src="chapters.js?v=20261222t032834"></script>
+<script src="common.js?v=20261222t032834"></script>
+<script src="game_kit.js?v=20261222t032834"></script>
 <script>
 (() => {
 'use strict';
@@ -90,7 +90,7 @@ async function stage2() {
 
 /* Speed Round: each sentence has its picture; the verb is highlighted; صحيح (s) or معتل (w) */
 const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
-const DM = [[`${C('فتحت')} الوردة.`, 's', 1], [`${C('زار')} النحل الأزهار.`, 'w', 2], [`${C('هبّت')} الريح.`, 's', 3], [`${C('جرى')} النهر.`, 'w', 4],
+const DM = [[`${C('تفتّحت')} الوردة.`, 's', 1], [`${C('زار')} النحل الأزهار.`, 'w', 2], [`${C('هبّت')} الريح.`, 's', 3], [`${C('جرى')} النهر.`, 'w', 4],
   [`${C('سبح')} السمك.`, 's', 5], [`${C('أشرقت')} الشمس.`, 's', 6], [`${C('طار')} الحمام.`, 'w', 7], [`${C('مرّ')} القطار.`, 's', 8],
   [`${C('نما')} الزرع.`, 'w', 9], [`${C('ملأ')} الماء الكوب.`, 's', 10], [`${C('وقع')} التفاح.`, 'w', 11], [`${C('غنى')} العصفور.`, 'w', 12]];
 const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a2_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
@@ -98,7 +98,7 @@ async function stage3() {
   set('a2_g_flag_raised');
   await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
       why: r === 's' ? T('No weak letter in its root.', 'ليس في أصله حرف علة، فهو صحيح.') : T('It has a weak letter in its root.', 'في أصله حرف علة، فهو معتل.') })),
-    rounds: 1,
+    rounds: 12,
     buttons: [{ label: T('صحيح', 'صحيح'), value: 's', c: 0 }, { label: T('معتل', 'معتل'), value: 'w', c: 2 }],
     ask: T('The highlighted verb is…', 'الفعل المظلل:'),
     intro: T('Speed Round! Is the highlighted verb sound or weak?', P('جولة السرعة! الفعل المظلل صحيح أم معتل؟ ابحث عن الألف أو الواو أو الياء في أصله.', 'جولة السرعة! الفعل المظلل صحيح أم معتل؟ ابحثي عن الألف أو الواو أو الياء في أصله.')),
