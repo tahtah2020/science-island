@@ -1,0 +1,40 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1j_ask_ball_r",
+   "seed": 12007,
+   "n": 3,
+   "prompt": "A boy about twelve in an orange T-shirt holds a round black and white soccer ball in front of him with both hands and asks another boy about twelve in a blue T-shirt who sits on a bench in the street."
+  },
+  {
+   "file": "p1j_goal_ball_r",
+   "seed": 12014,
+   "n": 3,
+   "prompt": "Seen from behind the player: a boy about twelve in a green football shirt without number has kicked a black and white soccer ball; the ball flies into the net of the big white goal in front of him, the goalkeeper in red jumps to the wrong side. The goal is far from the player."
+  },
+  {
+   "file": "p1j_t_catpaw_r",
+   "seed": 12021,
+   "n": 3,
+   "prompt": "One small orange cat lies in a round basket on a plain light cream background, no people; its front leg stretched forward is wrapped in a thick white bandage. The tail has no bandage."
+  },
+  {
+   "file": "p1j_paint_boy_r",
+   "seed": 12028,
+   "n": 3,
+   "prompt": "A boy about twelve holds a paint brush in his hand and paints on a canvas on an easel; the canvas shows a sailing boat on a river; a colour palette in his other hand; two friends behind him look at the canvas with admiration. Indoors, bright room."
+  },
+  {
+   "file": "p1j_wait_gate_r",
+   "seed": 12035,
+   "n": 3,
+   "prompt": "Two boys about twelve stand at a school gate and wave; a girl about twelve with uncovered dark hair and a school bag comes towards them from the end of the street, her smiling face is seen from the front."
+  }
+ ]
+}
