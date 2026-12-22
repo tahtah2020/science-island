@@ -1,0 +1,46 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people at all. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object (real animals may have normal eyes). No domes, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "a4p_w_field_r",
+   "prompt": "A green field of golden wheat in neat rows, a wooden hoe leaning on a straw basket full of tomatoes and cucumbers on brown soil, plain blue sky, NO trees, NO palms. No people. Ordinary realistic objects: NO faces, NO eyes on objects. No text, no letters, no numbers, no signs. No pyramids.",
+   "seed": 77,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_cup_r",
+   "prompt": "ONE single broken blue mug lying on its side on a kitchen floor with a big crack and four small plain curved broken pieces beside it, only ONE handle in the whole picture, NO second cup. No people. Ordinary realistic objects: NO faces, NO eyes on objects. No text, no letters, no numbers, no signs. No pyramids.",
+   "seed": 78,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_4_r",
+   "prompt": "Wide empty sandy Egyptian desert with golden dunes under a hot sun, far away near the horizon a thin flat shimmering pale blue strip on the sand that looks like water, NO road, NO cactus, NO plants. No people. Ordinary realistic objects: NO faces, NO eyes on objects. No text, no letters, no numbers, no signs. No pyramids.",
+   "seed": 79,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a4p_m_street_r",
+   "prompt": "A quiet Cairo street with plain flat-roofed beige apartment buildings, no domes, one small blue car stopped with a dented front bumper beside a street lamp post, two orange traffic cones, nobody in the street, NO ambulance. No people. Ordinary realistic objects: NO faces, NO eyes on objects. No text, no letters, no numbers, no signs. No pyramids.",
+   "seed": 80,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "a4p_s_2_r",
+   "prompt": "Big dark grey clouds covering the whole sky above a dry green field, completely dry air, NO rain, NO rain drops, NO lines falling from the clouds, NO lightning. No people. Ordinary realistic objects: NO faces, NO eyes on objects. No text, no letters, no numbers, no signs. No pyramids.",
+   "seed": 81,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
