@@ -443,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261222t065612"></script>
-<script src="chapters.js?v=20261222t065612"></script>
-<script src="common.js?v=20261222t065612"></script>
+<script src="firebase-config.js?v=20261222t071650"></script>
+<script src="chapters.js?v=20261222t071650"></script>
+<script src="common.js?v=20261222t071650"></script>
 <script>
 (() => {
 'use strict';
@@ -2064,7 +2064,7 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     const pc = perCh[q.ch] = perCh[q.ch] || { got: 0, of: 0 }; pc.got += got; pc.of += full;
     const ex = $('#explain');
     if (got === full) {
-      addScore(got); sfx.ok(); SI.voice('okFormal'); confetti(12);
+      addScore(got); sfx.ok(); SI.voice('ok'); confetti(12);
       say(T(full > 1 ? 'Full marks!' : 'Correct! One mark.', full > 1 ? 'الدرجة كاملة!' : 'إجابة صحيحة! درجة واحدة.'), 'thumbs');
       ex.className = 'explain ok'; ex.innerHTML = `✓ ${exHTML(q)}`;
     } else {
@@ -2089,7 +2089,7 @@ function examResults(EX, res, total) {
     E.lastVar = E.lastVar || {}; res.flat.forEach(q => { E.lastVar[q.id] = q.vi; });
   });
   const gain = SI.addXP(res.marks * 15, banked, { k: 'exam', ch: null, ex: EX.id, m: res.marks, of: total, w: res.wrong.map(q => `${q.ch}:${q.id}.${q.vi}`) }); banked = 0;
-  sfx.win(); if (pct >= .5) confetti(60);
+  sfx.win(); SI.voice('finish'); if (pct >= .5) confetti(60);
   const me = SI.player();
   say(pct >= .9 ? T(`Wonderful, ${esc(me.name)}! You are ready for the test!`, G(`رائع يا ${esc(me.name)}! أنت جاهز للامتحان!`, `رائع يا ${esc(me.name)}! أنتِ جاهزة للامتحان!`))
     : T(`Well done, ${esc(me.name)}! Practise the tricky parts, then try a new paper.`, G(`أحسنت يا ${esc(me.name)}! راجع الأجزاء الصعبة، ثم جرّب ورقة جديدة.`, `أحسنتِ يا ${esc(me.name)}! راجعي الأجزاء الصعبة، ثم جرّبي ورقة جديدة.`)), 'celebrate');
@@ -2119,7 +2119,7 @@ function examResults(EX, res, total) {
   o.querySelectorAll('a[data-ch]').forEach(a => { a.onclick = () => { SI.setChapter(a.dataset.ch); }; });
   $('#again', o).onclick = () => location.reload();
   if (SI.wireParent) SI.wireParent(o);
-  if (gain.after.n > gain.before.n) setTimeout(() => { sfx.level(); banner(T('Level up!', 'مستوى جديد!'), `${T('Level', 'المستوى')} ${gain.after.n} · ${gain.after.title}`); }, 900);
+  if (gain.after.n > gain.before.n) setTimeout(() => { sfx.level(); SI.voice('level'); banner(T('Level up!', 'مستوى جديد!'), `${T('Level', 'المستوى')} ${gain.after.n} · ${gain.after.title}`); }, 900);
   return best;
 }
 let EXAM_ID = '';

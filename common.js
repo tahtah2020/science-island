@@ -636,7 +636,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
      A clip that is missing falls back to the device's Arabic text-to-speech, or stays silent.
      The rating clips (rate, better, thanks) are only ever played in Reesho's own recorded voice. */
   const VOICE = {
-    ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7', 'ok8'], okFormal: ['ok1', 'ok2', 'ok4'] /* tests and final review: formal Arabic only */, bad: ['bad1', 'bad2', 'bad3', 'bad4'], streak: ['streak'], boss: ['boss'],
+    ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7', 'ok8'], bad: ['bad1', 'bad2', 'bad3', 'bad4'], streak: ['streak'], boss: ['boss'],
     box: ['box'], finish: ['finish'], hello: ['hello'], level: ['level'], champion: ['champion'],
     rate: ['rate'], better: ['better'], thanks: ['thanks'],
     intro: ['intro'], back: ['back'], miss: ['miss'], missbig: ['missbig'], bye: ['bye']

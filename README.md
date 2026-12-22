@@ -951,4 +951,4 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 
 ## Formal Arabic in tests and the final review (owner, 22 Dec 2026)
 - Monthly tests and the final review (`quiz.html#exam=…`) never use colloquial Arabic: questions, hints, messages, results. `F(formal, usual)` in `quiz.html` picks the wording on the shared question screens; `playExam`, `examResults`, `examMain` are formal only. `formalPage()` in `common.js` does the same for the WhatsApp button and the points notes.
-- Voice in tests: only the formal clips (`okFormal` = ok1, ok2, ok4); the «finish» and «level» clips are not played there. Games, Quest, Daily and Review keep Reesho's Egyptian Arabic.
+- Reesho's recorded voice in tests stays as everywhere else (owner, 22 Dec 2026): only the written text is formal. Games, Quest, Daily and Review keep Reesho's Egyptian Arabic.
