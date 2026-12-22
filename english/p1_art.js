@@ -10,6 +10,8 @@
      spiderMark    the same spidergram with "?" on one part (q.pic.mark = 'spMid', 'spDev'…)
    Unit 3 "Role Models" (22 Dec 2026): pictures english/assets/p1r_*.webp (job ep1u3).
      prole6        tap picture of six things from the lives of role models
+   Unit 4 "Smart Choices" (22 Dec 2026): pictures english/assets/p1s_*.webp (job ep1u4).
+     psmart6       tap picture of six things from the unit
    Every fig honours q.pic.plain (inner markup only, for the game scene). Screen-reader names describe the picture, never the word the question asks for. */
 (function () {
   'use strict';
@@ -39,6 +41,8 @@
     psExp: ['p1l_t_experiment', 'glass bottles with coloured liquids'], psModel: ['p1l_t_model', 'a small house made of sticks'], psBooks: ['p1l_t_books', 'a pile of closed covers'],
     prMicro: ['p1r_t_microscope', 'a metal tool with a tube to look through'], prGlobe: ['p1r_t_globe', 'a blue and green ball on a wooden stand'], prMedal: ['p1r_t_medal', 'a round golden thing on a red ribbon'],
     prMed: ['p1r_t_medicine', 'a bottle, a spoon and small white pieces'], prBooks: ['p1r_t_books', 'thick closed covers and a pen'], prUni: ['p1r_t_university', 'a big stone building with columns'],
+    pcCake: ['p1s_t_cake', 'a round thing with lit candles'], pcSign: ['p1s_t_sign', 'a wooden post with two blank arrows'], pcTarget: ['p1s_t_target', 'red and white circles with an arrow in the middle'],
+    pcAid: ['p1s_t_bandage', 'a white box and a roll of white cloth'], pcPipe: ['p1s_t_pipes', 'grey metal tubes with a tap'], pcWet: ['p1s_t_wet', 'a yellow stand on a shiny floor'],
     pdLap: ['p2e_laptop', 'an open computer that folds'], pdTab: ['p2e_tablet', 'a flat screen lying on a table']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
@@ -61,6 +65,8 @@
   const pstudy6 = gridFig(['psMap', 'psChart', 'psNotes', 'psExp', 'psModel', 'psBooks'], 340, 240, 3, 100, 'Six pictures of study tools and activities');
 
   const prole6 = gridFig(['prMicro', 'prGlobe', 'prMedal', 'prMed', 'prBooks', 'prUni'], 340, 240, 3, 100, 'Six pictures from the lives of role models');
+
+  const psmart6 = gridFig(['pcCake', 'pcSign', 'pcTarget', 'pcAid', 'pcPipe', 'pcWet'], 340, 240, 3, 100, 'Six pictures of things from the unit');
 
   /* the spidergram of Unit 2 lesson 3, drawn in code */
   const SP = [['spMid', 170, 108, 40, 40, 'the circle in the middle'], ['spBen', 170, 25, 46, 17, 'the box at the top'], ['spDev', 282, 66, 46, 17, 'the upper box on the right'], ['spApp', 282, 160, 46, 17, 'the lower box on the right'], ['spStu', 58, 160, 46, 17, 'the lower box on the left'], ['spMed', 58, 66, 46, 17, 'the upper box on the left']];
@@ -104,6 +110,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, pstudy6, prole6, spider6, spiderMark, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, pstudy6, prole6, psmart6, spider6, spiderMark, photo });
   window.EP1ART = { FQ, fqRing, SP, spRing, PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();

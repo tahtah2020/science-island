@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossroads of Choices · Prep 1 · Unit 4 · Smart Choices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t054532">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Crossroads of Choices!</noscript>
+<script src="firebase-config.js?v=20261222t054532"></script>
+<script src="chapters.js?v=20261222t054532"></script>
+<script src="common.js?v=20261222t054532"></script>
+<script src="english/p1_art.js?v=20261222t054532"></script>
+<script src="game_kit.js?v=20261222t054532"></script>
+<script>
+(() => {
+'use strict';
+/* Crossroads of Choices · the game of English Prep 1, Unit 4 "Smart Choices" (ministry book "English Preparatory Schools, Year One, Term 1", pp 60-71).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1s_*.webp, a few of Units 2 and 3). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the thing (words of the unit).
+   Stage 2 (Missions): 1 Youssef's party (lesson 1) · 2 the crossroads: tap the road that shows the consequence, then the wrong word (lesson 2) · 3 Adam the athlete + synonyms and antonyms (lesson 3)
+                       4 the Water-Saving Machine: every answer fills one pipe (lesson 4) · 5 advice + the mark at the end of the sentence (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): should or shouldn't? (lessons 2 and 5). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي'], ['اعبر', 'اعبري'], ['امسك', 'امسكي'], ['ابني', 'ابني'], ['اسمع', 'اسمعي'], ['تعرّف', 'تعرّفي'], ['اتعرّف', 'اتعرّفي'], ['نوّر', 'نوّري'], ['وصّل', 'وصّلي'], ['حاول', 'حاولي'], ['خد', 'خدي'], ['شغّل', 'شغّلي'], ['انصح', 'انصحي'], ['قرّر', 'قرّري']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('((?:^|[\\s«(،.!؟:])و?)' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.locks ? -6 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.locks) s += locksSvg(sc.locks[0], sc.locks[1]);
+  return s;
+}
+/* the Water-Saving Machine: `open` of `n` pipes are full of water (mission 4) */
+function locksSvg(open, n) {
+  const w = 232 / n; let s = '<rect x="26" y="248" width="30" height="34" rx="6" fill="#8fd0ee" stroke="#23799f" stroke-width="2.5"/>';
+  for (let i = 0; i < n; i++) s += `<rect x="${(56 + w * i).toFixed(1)}" y="256" width="${w.toFixed(1)}" height="18" rx="4" fill="${i < open ? '#4aa9dc' : '#fff'}" stroke="#5d7486" stroke-width="2.5"/>`;
+  s += `<path d="M288 256h12a12 12 0 0 1 12 12v6h-11v-3a4 4 0 0 0-4-4h-9z" fill="#b9c6cf" stroke="#5d7486" stroke-width="2.5"/>`;
+  return s + (open === n ? '<path d="M306 276c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z" fill="#4aa9dc"/>' : '');
+}
+/* the crossroads (mission 2): sc.cond = the condition, sc.roads = two signs of two lines; sc.ok = the right road; sc.done = solved */
+const RX = [88, 252];
+function forkSvg() {
+  let s = bg('#e4f3d8') + '<path d="M170 300V262Q170 232 88 222M170 262Q170 232 252 222" fill="none" stroke="#e8cf9a" stroke-width="30" stroke-linecap="round"/><path d="M170 300V262Q170 232 88 222M170 262Q170 232 252 222" fill="none" stroke="#fff8e6" stroke-width="3" stroke-dasharray="9 9"/>';
+  s += E.tile(sc.photos[0], 170, 66, 116) + `<rect x="50" y="129" width="240" height="30" rx="15" fill="#1f3d57"/>` + txt(170, 150, sc.cond, { fs: Math.min(18, Math.floor(222 / (sc.cond.length * .54))), fill: '#fff' });
+  RX.forEach((x, i) => {
+    const on = sc.done && i === sc.ok, off = sc.done && i !== sc.ok;
+    s += `<g${off ? ' opacity=".35"' : ''}><rect x="${x - 4}" y="215" width="8" height="26" fill="#a87b45"/><rect x="${x - 78}" y="168" width="156" height="54" rx="12" fill="${on ? '#d8f1e4' : '#fffaf0'}" stroke="${on ? '#2e9e6b' : '#a87b45'}" stroke-width="3.5"/>`;
+    sc.roads[i].forEach((l, k) => { s += txt(x, 190 + k * 21, l, { fs: Math.min(17, Math.floor(142 / (l.length * .55))), fill: on ? '#1f7a50' : INK }); });
+    s += '</g>';
+  });
+  return s;
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the TAP-THE-WORD game (wrong verb, missing capital): every word can be tapped; sc.fix = the corrected word */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 192 : 212, 38);
+const capSvg = () => {   // when solved, the row is laid out again with the corrected word
+  if (!sc.done) return board() + capPos().map(o => word(o)).join('');
+  let i = 0; const rows = sc.rows.map(r => r.map(w => (i++ === sc.bad ? sc.fix : w)));
+  return board() + flow(rows, 13, rows.length > 2 ? 192 : 212, 38).map(o => word(o, o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+};
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'fork') return forkSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u4', logo: '🧭', title: ['Crossroads of Choices', 'مفترق الاختيارات'], sub: ['Unit 4 · Smart Choices', 'الوحدة 4 · اختيارات ذكية'],
+  bg: 'english/assets/bg_ep1u4.svg', bgc: '#e2f4dc', label: ['A crossroads, an athlete, a water machine and good advice', 'مفترق طرق ورياضي وآلة مية ونصايح'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.locks) sc.locks[0]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; locks = the pipes of mission 4 */
+async function gaps(list, locks, sayEn = 'Choose the word.', sayAr = 'اختار الكلمة.') {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, locks: locks ? [k, list.length] : null }, sayEn, sayAr, opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans))); k++; }
+}
+async function tapWord([f, rows, bad, fix, hEn, hAr], en, ar) {
+  set('cap', { photos: [f], rows, bad, fix, done: false });
+  g.say(T(en, ar), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(fix) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* the crossroads: [picture, condition, [road 1, road 2], index of the right road, hintEn, hintAr]; a road = two short lines */
+async function fork([f, cond, roads, ok, hEn, hAr]) {
+  set('fork', { photos: [f], cond, roads, ok, done: false });
+  g.say(T('What will happen? Tap the right road.', 'إيه اللي هيحصل؟ اضغط على الطريق الصح.'), 'think');
+  const spots = RX.map((x, i) => ({ id: 'r' + i, name: roads[i].join(' '), ring: `<rect class="ring" x="${x - 81}" y="165" width="162" height="60" rx="14"/>` }));
+  const full = cond + ' ' + kw(roads[ok].join(' '));
+  await g.spot(spots, 'r' + ok, { hint: T(hEn, hAr), ok: T(full, L(full)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1s_t_sign' });
+  g.say(T('Welcome to the Crossroads of Choices! First, find the things.', 'أهلًا بيك في مفترق الاختيارات! الأول لاقي الحاجات.'), 'wave');
+  await g.next();
+  await tapIt('psmart6', 'pcCake', `Youssef has a ${kw('birthday')} party. Tap the thing he needs.`, `يوسف عنده حفلة ${L(kw('birthday'))}. اضغط على الحاجة اللي محتاجها.`, 'We blow out the candles.', 'بنطفي الشمع اللي عليها.', 'birthday');
+  await tapIt('psmart6', 'pcSign', `You have two ${kw('options')}. Tap the thing that shows two ways.`, `قدامك اختيارين ${L(kw('options'))}. اضغط على الحاجة اللي بتوضّح طريقين.`, 'It points left and right.', 'بيشاور شمال ويمين.', 'options');
+  await tapIt('psmart6', 'pcTarget', `A ${kw('goal')} is something you want to achieve. Tap the thing you aim at.`, `الـ ${L(kw('goal'))} حاجة عايز توصل لها. اضغط على الحاجة اللي بنصوّب عليها.`, 'It has red and white circles.', 'فيها دواير حمرا وبيضا.', 'goal');
+  await tapIt('psmart6', 'pcAid', `The athlete has an ${kw('injury')}. Tap the thing that helps him.`, `الرياضي عنده إصابة ${L(kw('injury'))}. اضغط على الحاجة اللي بتساعده.`, 'We put it around a hurt foot.', 'بنلفّها حوالين الرجل المصابة.', 'injury');
+  await tapIt('psmart6', 'pcPipe', `The team needs ${kw('pipes')} for the water machine. Tap them.`, `الفريق محتاج ${L(kw('pipes'))} لآلة المية. اضغط عليها.`, 'Water moves inside them.', 'المية بتمشي جواها.', 'pipes');
+  await tapIt('psmart6', 'pcWet', `A wet floor is a ${kw('risk')}. Tap the thing that says “be careful”.`, `الأرض المبلولة خطر ${L(kw('risk'))}. اضغط على الحاجة اللي بتقول خلّي بالك.`, 'It stands on the floor, and it is yellow.', 'واقفة على الأرض ولونها أصفر.', 'risk');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Think Before You Choose, pp 60-61
+  set('photo', { img: 'p1s_party_ask' });
+  g.say(T('Mission 1: Youssef has a problem. Help him think before he chooses!', 'المهمة ١: يوسف عنده مشكلة. ساعد يوسف يفكر قبل ما يختار!'), 'point'); await g.next();
+  await gaps([['p1s_responsible', ['He finishes his homework.', 'He is ___.'], ['responsible', 'careless', 'negative'], 'responsible', 'He acts with care.', 'بيتصرف باهتمام.'],
+    ['p1s_careless', ['He leaves a mess behind.', 'He is ___.'], ['careless', 'responsible', 'polite'], 'careless', 'He doesn’t care about his actions.', 'مش مهتم باللي بيعمله.'],
+    ['p1s_party_ask', ['Two classmates asked', 'to ___ the party.'], ['join', 'leave', 'clean'], 'join', 'They want to come, too.', 'هم كمان عايزين ييجوا.'],
+    ['p1s_youssef_think', ['He thought about the positive', 'and ___ sides.'], ['negative', 'happy', 'polite'], 'negative', 'The opposite of “positive”.', 'عكس positive.'],
+    ['p1s_explain', ['He explained kindly.', 'It was a ___ decision.'], ['polite', 'careless', 'bad'], 'polite', 'Look at how he talks.', 'بص على طريقته في الكلام.'],
+    ['p1s_party', ['The party was a success.', 'Youssef felt ___.'], ['proud', 'angry', 'left out'], 'proud', 'He made a good decision.', 'هو أخد قرار كويس.']]);
+}
+async function mission2() {   // Decisions and Consequences, pp 62-63
+  set('photo', { img: 'p1s_t_sign' });
+  g.say(T('Mission 2: every choice has a consequence. Two roads: which one is right?', 'المهمة ٢: كل اختيار له نتيجة. قدامك طريقين: أي طريق هو الصح؟'), 'point'); await g.next();
+  for (const x of [['p1s_study_hard', 'If you study hard,', [['you will pass', 'the test'], ['you will fail', 'the test']], 0, 'Hard work has a good result.', 'الاجتهاد نتيجته حلوة.'],
+    ['p1s_candy_sick', 'If she eats a lot of candy,', [['she will be', 'strong'], ['she will feel', 'sick']], 1, 'Look at her face.', 'بص على وشها.'],
+    ['p1s_games_night', 'If he plays all night,', [['he will feel', 'tired'], ['he will get', 'good grades']], 0, 'When will he sleep?', 'هينام إمتى؟'],
+    ['p1s_train', 'If she trains well,', [['she won’t', 'win'], ['she will', 'win']], 1, 'The coach is happy with her.', 'المدرب مبسوط منها.'],
+    ['p1s_angry_teacher', 'If he doesn’t do homework,', [['his teacher will', 'be happy'], ['his teacher will', 'be angry']], 1, 'Look at the teacher.', 'بص على المدرّس.']]) await fork(x);
+  set('photo', { img: 'p1s_cross_safe' });
+  g.say(T('Now catch the wrong word!', 'دلوقتي امسك الكلمة الغلط!'), 'point'); await g.next();
+  for (const x of [['p1s_cross_safe', [['We', 'should', 'be'], ['careless', 'on', 'the', 'road.']], 1, 'shouldn’t', 'Is this good advice?', 'دي نصيحة كويسة؟'],
+    ['p1s_healthy', [['If', 'you', 'eat', 'well,'], ['you', 'will', 'being', 'strong.']], 6, 'be', 'Look after “will”.', 'بص بعد will.'],
+    ['p1s_pass_test', [['If', 'you', 'studied', 'hard,'], ['you', 'will', 'pass.']], 2, 'study', 'After “if” use the present simple.', 'بعد if بنستخدم المضارع البسيط.']]) await tapWord(x, 'Tap the wrong word.', 'اضغط على الكلمة الغلط.');
+}
+async function mission3() {   // An Interview with an Athlete, pp 64-65
+  set('photo', { img: 'p1s_interview' });
+  g.say(T('Mission 3: meet Adam, a young athlete. He had to make a wise decision.', 'المهمة ٣: تعرّف على آدم، رياضي صغير. كان لازم ياخد قرار حكيم.'), 'point'); await g.next();
+  await gaps([['p1s_adam_line', ['Adam ___ his foot', 'during training.'], ['injured', 'won', 'cleaned'], 'injured', 'Look at the white bandage.', 'بص على الرباط الأبيض.'],
+    ['p1s_adam_coach', ['His ___ had a big', 'influence on him.'], ['coach', 'doctor', 'brother'], 'coach', 'This man helps him in training.', 'الراجل ده بيساعده في التدريب.']]);
+  await fork(['p1s_adam_line', 'If Adam runs now,', [['he will', 'recover'], ['his injury will', 'get worse']], 1, 'His foot is not well.', 'رجله لسه مش سليمة.']);
+  await fork(['p1s_adam_rest', 'If Adam rests,', [['he will', 'recover'], ['his injury will', 'get worse']], 0, 'Rest is good for him.', 'الراحة مفيدة له.']);
+  await gaps([['p1s_adam_gold', ['The ___ of his choice', 'was positive.'], ['impact', 'injury', 'race'], 'impact', 'It means “effect”.', 'معناها التأثير.']]);
+  await gaps([['p1s_t_sign', ['decision = ___'], ['choice', 'question', 'cause'], 'choice', 'You take one road only.', 'بتاخد طريق واحد بس.'],
+    ['p1s_candy_sick', ['consequence = ___'], ['result', 'rule', 'source'], 'result', 'It comes after the action.', 'بتيجي بعد الفعل.']], null, 'Find the synonym: the same meaning.', 'لاقي المرادف: نفس المعنى.');
+  await gaps([['p1s_adam_coach', ['wise × ___'], ['foolish', 'clever', 'sensible'], 'foolish', 'This person doesn’t think well.', 'الشخص ده مش بيفكر كويس.'],
+    ['p1s_responsible', ['responsible × ___'], ['careless', 'careful', 'smart'], 'careless', 'The ending means “without”.', 'آخر الكلمة معناه «من غير».']], null, 'Find the antonym: the opposite meaning.', 'لاقي العكس.');
+}
+async function mission4() {   // The Dream Team, pp 66-67
+  set('photo', { img: 'p1s_fair' });
+  g.say(T('Mission 4: the invention fair! Every right word fills one pipe of the Water-Saving Machine.', 'المهمة ٤: معرض الاختراعات! كل كلمة صح بتملا ماسورة في آلة توفير المية.'), 'point'); await g.next();
+  await gaps([['p1s_lily_left', ['Lily’s ideas were ignored.', 'She felt ___.'], ['left out', 'proud', 'excited'], 'left out', 'She stands alone.', 'واقفة لوحدها.'],
+    ['p1s_sara_fair', ['Sara: “We need to be ___.', 'Everyone’s ideas matter.”'], ['fair', 'late', 'careless'], 'fair', 'Everyone gets the same chance.', 'الكل ياخد نفس الفرصة.'],
+    ['p1s_zain_design', ['Zain ___ the', 'model on paper.'], ['designed', 'ignored', 'ate'], 'designed', 'He uses a pencil.', 'بيستخدم قلم رصاص.'],
+    ['p1s_omar_pipes', ['Omar ___', 'the pipes.'], ['fixed', 'lost', 'painted'], 'fixed', 'Look at the tool in his hand.', 'بص على الأداة اللي في إيده.'],
+    ['p1s_karim_flow', ['Karim ___ the', 'water flow.'], ['tested', 'stopped', 'drank'], 'tested', 'He wants to know if it works.', 'عايز يعرف هي شغالة ولا لأ.'],
+    ['p1s_try_again', ['The idea failed at first,', 'but they didn’t ___.'], ['give up', 'try', 'help'], 'give up', 'It means “stop”.', 'معناها «يوقفوا».']], true);
+  set('photo', { img: 'p1s_friends' });
+  g.say(T('The machine works! The more they worked together, the stronger their friendship became.', 'الآلة اشتغلت! كل ما اشتغلوا مع بعض أكتر، صداقتهم بقت أقوى.'), 'celebrate'); await g.next();
+}
+async function mission5() {   // Advice + punctuation, pp 68-69
+  set('photo', { img: 'p1s_ask_teacher' });
+  g.say(T('Mission 5: your friends have problems. Give them good advice!', 'المهمة ٥: أصحابك عندهم مشاكل. انصح أصحابك نصيحة كويسة!'), 'point'); await g.next();
+  await gaps([['p1s_nervous', ['Rodina is nervous. She', 'should ___ a study plan.'], ['make', 'making', 'made'], 'make', 'After “should” use the infinitive.', 'بعد should الفعل بيرجع لأصله.'],
+    ['p1s_roqia_games', ['Roqia ___ play video', 'games all day.'], ['shouldn’t', 'should', 'didn’t'], 'shouldn’t', 'Look at her school bag.', 'بص على شنطة المدرسة.'],
+    ['p1s_money', ['He should ___ his money', 'for something bigger.'], ['save', 'lose', 'forget'], 'save', 'He puts it in a box.', 'بيحطها في صندوق.'],
+    ['p1s_last_minute', ['If you start early, you', '___ be stressed.'], ['won’t', 'will', 'didn’t'], 'won’t', 'Early work makes life easier.', 'لما نبدأ بدري الدنيا بتبقى أسهل.'],
+    ['p1s_hobbies', ['You should ___ new things', 'to find a hobby.'], ['try', 'ignore', 'stop'], 'try', 'How do we know what we like?', 'بنعرف إزاي إحنا بنحب إيه؟']]);
+  await gaps([['p1s_pencil', ['Where is my pencil___'], ['?', '!', '.'], '?', 'It is a question.', 'ده سؤال.'],
+    ['p1s_cinema', ['That movie was fantastic___'], ['!', '?', ','], '!', 'They are very excited.', 'هم متحمسين جدًا.'],
+    ['p1s_two_cats', ['My brother has two cats___'], ['.', '?', ','], '.', 'It only gives information.', 'دي معلومة بس.'],
+    ['p1s_wet_floor', ['Be careful___'], ['!', '?', ','], '!', 'You want to stop him quickly!', 'عايز توقّفه بسرعة!']], null, 'Which mark comes at the end?', 'أي علامة تيجي في الآخر؟');
+}
+async function mission6() {   // Roundtable and assessment, pp 70-71
+  set('photo', { img: 'p1l_group_project' });
+  g.say(T('Mission 6: write the classroom rules with your group!', 'المهمة ٦: اكتب قواعد الفصل مع مجموعتك!'), 'point'); await g.next();
+  await gaps([['p1s_hand_up', ['You ___ raise your', 'hand to speak.'], ['should', 'shouldn’t', 'won’t'], 'should', 'It is a good rule.', 'دي قاعدة كويسة.'],
+    ['p1s_talk_class', ['You ___ talk when the', 'teacher is explaining.'], ['shouldn’t', 'should', 'will'], 'shouldn’t', 'The others can’t hear.', 'الباقيين مش هيسمعوا.'],
+    ['p1s_litter_bin', ['You should ___ the', 'classroom clean.'], ['keep', 'keeping', 'kept'], 'keep', 'Infinitive after “should”.', 'المصدر بعد should.'],
+    ['p1r_climb', ['Climbing without a guide', 'is a big ___.'], ['risk', 'goal', 'benefit'], 'risk', 'Something bad may happen.', 'ممكن تحصل حاجة وحشة.'],
+    ['p1s_bus_wait', ['If he ___ come, we’ll', 'leave without him.'], ['doesn’t', 'won’t', 'didn’t'], 'doesn’t', 'Present simple after “if”.', 'مضارع بسيط بعد if.'],
+    ['p1s_pass_test', ['If I study hard, I ___', 'good grades.'], ['will get', 'got', 'getting'], 'will get', 'It is the result part.', 'ده جزء النتيجة.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('photo', { img: 'p1s_t_sign' });
+  const buttons = [{ label: 'should', value: 'y', c: 0 }, { label: 'shouldn’t', value: 'n', c: 2 }];
+  const W = [['You ___ eat healthy food.', 'y', 'p1s_healthy'], ['You ___ ask for help.', 'y', 'p1s_ask_teacher'], ['You ___ look before you cross.', 'y', 'p1s_cross_safe'], ['You ___ raise your hand.', 'y', 'p1s_hand_up'], ['You ___ listen to your coach.', 'y', 'p1s_coach'], ['You ___ put litter in the bin.', 'y', 'p1s_litter_bin'],
+    ['You ___ use your phone on the road.', 'n', 'p1s_cross_phone'], ['You ___ eat too much candy.', 'n', 'p1s_candy_sick'], ['You ___ play games all night.', 'n', 'p1s_games_night'], ['You ___ leave work to the last minute.', 'n', 'p1s_last_minute'], ['You ___ run with a bad foot.', 'n', 'p1s_adam_line'], ['You ___ talk during the lesson.', 'n', 'p1s_talk_class']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why: L(t.replace('___', kw(ans === 'y' ? 'should' : 'shouldn’t'))) }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('should or shouldn’t?', `${L('should')} ولا ${L('shouldn’t')}؟`),
+    intro: T('Speed Round! Is it good advice? Choose should or shouldn’t. Be quick!', `جولة السرعة! الحاجة دي كويسة ولا لأ؟ اختار ${L('should')} ولا ${L('shouldn’t')}. بسرعة!`),
+    think: T('Is it good for you?', 'الحاجة دي مفيدة ليك؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Help Youssef decide, choose the right road, follow Adam the athlete, get the water machine working and give good advice. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! ساعد يوسف يقرر، واختار الطريق الصح، وتابع آدم الرياضي، وشغّل آلة توفير المية، وانصح أصحابك. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of smart choices, the first conditional, should and shouldn’t, synonyms and antonyms, and the exclamation point. Next, try the questions of this unit.', 'بقيت تعرف كلمات الاختيارات الذكية، والحالة الشرطية الأولى، والنصيحة، والمرادف والعكس، وعلامة التعجب. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -208,3 +208,8 @@ build('ep1u2', badge3(120, 880, 1.4, 'p1l_t_mindmap') + badge3(1010, 250, 1.4, '
 const ROLE1 = { blobs: ['#fbf3d6', '#fde6d3', '#dff3ea', '#e1effb'], land: [[0, '#fbf3d6'], [.5, '#e3efc4'], [1, '#fde6d3']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fbe6c4', '#fdf3dc', '#e4f1c8'], hill: ['#bfe3a0', '#a9d68a', '#f0cf9a'] };
 build('ep1u3', badge3(120, 880, 1.4, 'p1r_t_microscope') + badge3(1010, 250, 1.4, 'p1r_t_medal') + badge3(190, 330, 1.4, 'p1r_t_globe') + badge3(640, 1150, 1.3, 'p1r_t_books') + badge3(1070, 770, 1.4, 'p1r_t_university') + badge3(150, 600, 1.2, 'p1r_t_medicine'),
   `${badge3(300, 760, 1.9, 'p1r_girls_hope')}${badge3(760, 770, 1.7, 'p1r_final_room')}${badge3(1180, 770, 1.8, 'p1r_firefighter')}`, ROLE1);
+
+/* ---------- Prep 1 · Unit 4 Smart Choices (generated pictures, 22 Dec 2026) ---------- */
+const SMART1 = { blobs: ['#e2f4dc', '#fbf3d6', '#dff3ea', '#e1effb'], land: [[0, '#e2f4dc'], [.5, '#d3ecc4'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#cfeadf', '#eaf6e6', '#e4f1c8'], hill: ['#b4dfa0', '#9fd08a', '#cfe3a0'] };
+build('ep1u4', badge3(120, 880, 1.4, 'p1s_t_sign') + badge3(1010, 250, 1.4, 'p1s_t_target') + badge3(190, 330, 1.4, 'p1s_t_cake') + badge3(640, 1150, 1.3, 'p1s_t_pipes') + badge3(1070, 770, 1.4, 'p1s_t_bandage') + badge3(150, 600, 1.2, 'p1s_t_wet'),
+  `${badge3(300, 760, 1.9, 'p1s_party')}${badge3(760, 770, 1.7, 'p1s_adam_gold')}${badge3(1180, 770, 1.8, 'p1s_friends')}`, SMART1);
