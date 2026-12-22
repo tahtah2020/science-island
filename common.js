@@ -1855,11 +1855,13 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     o.className = 'si-navO'; o.hidden = true; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', T('Go to', 'روح على'));
     o.innerHTML = `<div class="si-navP"><h2>${T('Where to?', G('تحب تروح فين؟', 'تحبي تروحي فين؟'))}</h2>${items.map(([h, i, t, sub]) =>
       `<a href="${h}"${h === page ? ' class="here" aria-current="page"' : ''}><span class="i" aria-hidden="true">${i}</span><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></a>`).join('')}
+      ${install.standalone() ? '' : `<button type="button" data-addhome><span style="font-size:26px;flex:none" aria-hidden="true">📲</span><span>${T('Add to Home Screen', 'إضافة إلى الشاشة الرئيسية')}</span></button>`}
       <a class="tgrow" href="${TG_URL}" target="_blank" rel="noopener" data-tg="menu"><span class="i" aria-hidden="true">${TG_ICON}</span><span>${T('Motafawek channel on Telegram', 'قناة متفوّق على تليجرام')}<small>${T('For parents: news of new units and games', 'لأولياء الأمور: أخبار الوحدات والألعاب الجديدة')}</small></span></a>
       <a class="fbrow" href="${FB_URL}" target="_blank" rel="noopener" data-fb="menu"><span class="i" aria-hidden="true">${FB_ICON}</span><span>${T('Motafawek on Facebook', 'صفحة متفوّق على فيسبوك')}<small>${T('Tips, new games and news for parents', 'نصايح وألعاب جديدة وأخبار لأولياء الأمور')}</small></span></a>
       <button type="button" class="x">${T('Close', 'إغلاق')} ✕</button></div>`;
     const close = () => { o.hidden = true; btn.focus(); };
     btn.onclick = () => { o.hidden = false; const f = o.querySelector('a'); if (f) f.focus(); };
+    const ah = o.querySelector('[data-addhome]'); if (ah) ah.onclick = () => { close(); install.go('menu'); };
     o.addEventListener('click', e => { if (e.target === o || e.target.closest('.x')) close(); });
     o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.body.append(o);
@@ -2137,24 +2139,58 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       if (can()) { b.hidden = false; ga('install_shown', { from }); }
       else addEventListener('beforeinstallprompt', () => { if (b.isConnected && !hidden()) { b.hidden = false; ga('install_shown', { from }); } }, { once: true });
       b.querySelector('[data-install-later]').onclick = () => { try { localStorage.setItem('si.pwaHide', String(Date.now() + 7 * 864e5)); } catch (e) {} sfx.tick(); ga('install_later', { from }); b.remove(); };
-      b.querySelector('[data-install-go]').onclick = async () => {
-        sfx.tick(); ga('install_click', { from, how: deferred ? 'prompt' : 'ios' });
-        if (deferred) {
-          const d = deferred; deferred = null;
-          try { d.prompt(); const r = await d.userChoice; ga('install_choice', { from, outcome: r && r.outcome || '' }); if (r && r.outcome === 'accepted') b.remove(); } catch (e) {}
-          return;
-        }
-        const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto">
-          <p style="font-size:18px;font-weight:800">${T('On iPhone:', 'على الآيفون:')}</p>
-          <ol style="text-align:start;font-size:17px;line-height:1.9;margin:0 auto;max-width:300px">
-            <li>${T('Tap the Share button', 'اضغط زرار المشاركة')} <span style="display:inline-block;border:2px solid #23799f;border-radius:6px;padding:0 6px">⬆️</span> ${T('at the bottom of Safari', 'تحت في سفاري')}</li>
-            <li>${T('Choose «Add to Home Screen»', 'اختار «إضافة إلى الشاشة الرئيسية»')} ➕</li>
-            <li>${T('Tap «Add»', 'اضغط «إضافة»')}</li></ol>
-          <div class="acts"><button class="btn primary" type="button">${T('Got it', 'تمام')}</button></div>`);
-        o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
-      };
+      b.querySelector('[data-install-go]').onclick = async () => { if (await go(from)) b.remove(); };
     }
-    return { can, box, wire, standalone };
+    /* open the browser's own install prompt, or show the steps when the browser gives none; true = installed */
+    async function go(from) {
+      const tr = (e, a) => from === 'promo' ? a : T(e, a);   // the owner's picture is Arabic, so its steps are too
+      sfx.tick(); ga('install_click', { from, how: deferred ? 'prompt' : ios() ? 'ios' : 'steps' });
+      if (deferred) {
+        const d = deferred; deferred = null;
+        try { d.prompt(); const r = await d.userChoice; ga('install_choice', { from, outcome: r && r.outcome || '' }); return !!r && r.outcome === 'accepted'; } catch (e) { return false; }
+      }
+      const li = ios() ? `<li>${tr('Tap the Share button', 'اضغط زرار المشاركة')} <span style="display:inline-block;border:2px solid #23799f;border-radius:6px;padding:0 6px">⬆️</span> ${tr('at the bottom of Safari', 'تحت في سفاري')}</li>`
+        : `<li>${tr('Open the browser menu', 'افتح قائمة المتصفح')} <span style="display:inline-block;border:2px solid #23799f;border-radius:6px;padding:0 9px">⋮</span></li>`;
+      const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto">
+        <p style="font-size:18px;font-weight:800">${ios() ? tr('On iPhone:', 'على الآيفون:') : tr('On your phone:', 'على موبايلك:')}</p>
+        <ol style="text-align:start;font-size:17px;line-height:1.9;margin:0 auto;max-width:300px">${li}
+          <li>${tr('Choose «Add to Home Screen»', 'اختار «إضافة إلى الشاشة الرئيسية»')} ➕</li>
+          <li>${tr('Tap «Add»', 'اضغط «إضافة»')}</li></ol>
+        ${ios() ? '' : `<p style="font-size:14px">${tr('Opened from Facebook? Open the site in Chrome first.', 'فاتح من فيسبوك؟ افتح الموقع في كروم الأول.')}</p>`}
+        <div class="acts"><button class="btn primary" type="button">${tr('Got it', 'تمام')}</button></div>`);
+      if (from === 'promo') o.querySelector('.panel').dir = 'rtl';
+      o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
+      return false;
+    }
+    /* the owner's picture in a window for whoever opens the site (22 Dec 2026): home page and chapters.html only, never on the
+       search pages in lessons/ (Google marks down pop-ups there), never inside the installed app, once every PROMO_DAYS days */
+    const PROMO_DAYS = 7, PROMO_KEY = 'si.promoHide';
+    function promo() {
+      const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase().replace(/\.html$/, '');
+      if (!/^(index|chapters)$/.test(page) || standalone()) return;
+      if (!player()) return;   // a new visitor chooses the grade first (owner, 22 Dec 2026); the window waits for chapters.html
+      try { if (+localStorage.getItem(PROMO_KEY) > Date.now()) return; } catch (e) { return; }
+      const im = new Image(); im.src = 'assets/install_promo.webp';
+      im.onload = () => setTimeout(() => {
+        if (document.querySelector('.overlay')) return;   // another window is open: next visit
+        try { localStorage.setItem(PROMO_KEY, String(Date.now() + PROMO_DAYS * 864e5)); } catch (e) {}
+        const o = popup(`<div data-promo style="text-align:left">
+          <button type="button" data-x aria-label="إغلاق" style="width:44px;height:44px;margin-bottom:6px;border-radius:50%;border:0;background:#1f3d57;color:#fff;font:900 20px sans-serif;cursor:pointer">✕</button>
+          <img src="assets/install_promo.webp" width="900" height="839" alt="ممكن تحفظ موقع متفوّق كتطبيق على موبايلك: اضغط تثبيت التطبيق تحت الصورة، وافق على التثبيت أو اتبع الخطوات، تم." style="display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:calc(100svh - 170px);border-radius:16px"></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button class="btn primary" type="button" data-go>📲 تثبيت التطبيق</button>
+          <button class="btn" type="button" data-later>لاحقًا</button></div>`);
+        const pn = o.querySelector('.panel'); pn.style.padding = '10px'; pn.dir = 'rtl';
+        ga('install_shown', { from: 'promo' });
+        const later = () => { ga('install_later', { from: 'promo' }); o.remove(); removeEventListener('keydown', esc1); };
+        const esc1 = e => { if (e.key === 'Escape') later(); };
+        addEventListener('keydown', esc1);
+        o.addEventListener('click', e => { if (e.target === o) later(); });
+        o.querySelector('[data-x]').onclick = o.querySelector('[data-later]').onclick = later;
+        o.querySelector('[data-go]').onclick = () => { o.remove(); removeEventListener('keydown', esc1); go('promo'); };
+        o.querySelector('[data-x]').focus({ preventScroll: true });
+      }, 900);
+    }
+    return { can, box, wire, standalone, go, promo };
   })();
   window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
@@ -2167,4 +2203,5 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   sync.auto();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navMenu); else navMenu();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guestGate); else guestGate();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install.promo); else install.promo();
 })();
