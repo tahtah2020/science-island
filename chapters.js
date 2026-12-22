@@ -1059,7 +1059,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep1u4.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-smartchoices.html', name: 'Crossroads of Choices', nameAr: 'مفترق الاختيارات', icon: '🧭', hint: 'Help Youssef decide, choose the right road, follow Adam the athlete, get the water machine working, give good advice, then race the Speed Round: should or shouldn’t?', hintAr: 'ساعد يوسف يقرّر، واختار الطريق الصح، وتابع آدم الرياضي، وشغّل آلة توفير المية، وانصح أصحابك، وبعدين جرّب جولة السرعة: should ولا shouldn’t؟' },
     map: { img: 'english/assets/map_ep1u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep1u4.svg', quizBg: 'english/assets/bg_ep1u4.svg' },
-  { id: 'ep1u5', subject: 'english', grade: 'p1', n: 5, title: 'Future Dreams', titleAr: 'أحلام المستقبل', icon: '🚀', tint: '#fde6d3', ready: false,
+  { id: 'ep1u5', subject: 'english', grade: 'p1', n: 5, title: 'Future Dreams', titleAr: 'أحلام المستقبل', icon: '🚀', tint: '#fde6d3', ready: true,
     lessons: ['Discover Your Future!', 'An Interview with a Scientist', 'My plan for a future career', 'Story Time: The Dream Team', 'My Dream Job!', 'Team-Project Roundtable'],
     lessonsAr: ['اكتشف مستقبلك!', 'مقابلة مع عالم', 'خطتي لمهنة المستقبل', 'وقت القصة: فريق الأحلام', 'وظيفة أحلامي!', 'المائدة المستديرة للمشروع الجماعي'],
     questions: 'english/questions_ep1u5.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,

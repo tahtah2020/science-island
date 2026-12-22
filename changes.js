@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'فتح وحدة: إنجليزي أولى إعدادي، الوحدة 5 «Future Dreams»',
+    items: [
+      { text: '205 صياغة في 6 دروس' },
+      { text: 'لعبة «صاروخ الأحلام»' },
+      { text: 'اختبار قصير على الوحدة' }
+    ] },
   { date: '2026-12-22', title: 'وحدة جديدة للمراجعة: إنجليزي أولى إعدادي، الوحدة 5 «Future Dreams»',
     items: [
       { text: '205 صياغة في 6 دروس (مقفولة على الطلاب حتى موافقة المالك)' },
