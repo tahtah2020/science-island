@@ -1,0 +1,250 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1d_t_keyboard",
+   "seed": 8100,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a white computer keyboard seen from above at a slight angle, all keys are plain and completely blank"
+  },
+  {
+   "file": "p1d_t_mouse",
+   "seed": 8101,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a computer mouse, an oval plastic pointing device with two buttons, a scroll wheel and a thin cable. It is NOT an animal, no ears, no tail"
+  },
+  {
+   "file": "p1d_t_headphones",
+   "seed": 8102,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a pair of big blue headphones"
+  },
+  {
+   "file": "p1d_t_speakers",
+   "seed": 8103,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a pair of two black box computer loudspeakers standing side by side, each with two round cones"
+  },
+  {
+   "file": "p1d_t_webcam",
+   "seed": 8104,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a small webcam, a little round camera with one lens clipped on the top edge of a computer monitor, close view, monitor screen plain grey"
+  },
+  {
+   "file": "p1d_t_microphone",
+   "seed": 8105,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a silver microphone on a small desk stand"
+  },
+  {
+   "file": "p1d_t_printer",
+   "seed": 8106,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a white home printer with a blank white sheet of paper coming out of it"
+  },
+  {
+   "file": "p1d_t_smartboard",
+   "seed": 8107,
+   "n": 2,
+   "prompt": "a modern classroom wall with a very large wide white interactive touch screen board, a pen tray under it, colourful simple shapes on the board, empty classroom, no people"
+  },
+  {
+   "file": "p1d_tarek_phone",
+   "seed": 8108,
+   "n": 2,
+   "prompt": "Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, sitting on the edge of his bed in the morning, smiling and looking at a smartphone in his hands, sun in the window."
+  },
+  {
+   "file": "p1d_tarek_breakfast",
+   "seed": 8109,
+   "n": 2,
+   "prompt": "Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, sitting at a kitchen table with bread, cheese and a glass of milk, touching a tablet that lies beside his plate. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_space_class",
+   "seed": 8110,
+   "n": 2,
+   "prompt": "view from the back-left corner of a classroom: students seen from behind sitting at desks, all facing the front wall, where a very large bright touch screen shows a big ringed planet and stars; a male teacher about forty stands beside the screen facing the class"
+  },
+  {
+   "file": "p1d_computer_class",
+   "seed": 8111,
+   "n": 2,
+   "prompt": "a school computer room, three students about twelve typing on desktop computers in a row, seen from the side. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_tarek_laptop",
+   "seed": 8112,
+   "n": 2,
+   "prompt": "Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, doing homework at a tidy desk with a laptop, an open blank notebook and a pencil. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_tarek_games",
+   "seed": 8113,
+   "n": 2,
+   "prompt": "Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, sitting on a sofa in the evening, holding a game controller and wearing a headset, laughing. TV not visible"
+  },
+  {
+   "file": "p1d_tarek_night",
+   "seed": 8114,
+   "n": 2,
+   "prompt": "Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, lying in bed at night under a blanket, reading on a tablet whose screen is dim and dark amber, dark blue bedroom, moon in the window."
+  },
+  {
+   "file": "p1d_dad_reminds",
+   "seed": 8115,
+   "n": 2,
+   "prompt": "a father about forty with a moustache pointing kindly to the sunny window, talking to his son Tarek, a boy about twelve with short dark brown hair and a plain green T-shirt, who is lowering a tablet on a sofa"
+  },
+  {
+   "file": "p1d_outdoor",
+   "seed": 8116,
+   "n": 2,
+   "prompt": "three boys about twelve playing football on the grass in a sunny green city park, trees behind"
+  },
+  {
+   "file": "p1d_cycle",
+   "seed": 8117,
+   "n": 2,
+   "prompt": "a girl about twelve with a school backpack and a helmet riding a bicycle on a clean city street in the morning, plain flat-roofed beige Cairo apartment buildings"
+  },
+  {
+   "file": "p1d_early_school",
+   "seed": 8118,
+   "n": 2,
+   "prompt": "a happy calm boy about twelve with a school backpack walking through an open school gate in the early morning, empty yard, low sun"
+  },
+  {
+   "file": "p1d_tablet_homework",
+   "seed": 8119,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair and a plain grey sweater, writing in a notebook while looking at a tablet standing on his desk. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_phone_home",
+   "seed": 8120,
+   "n": 2,
+   "prompt": "a smartphone left lying on a bedroom table while a boy with a school backpack goes out of the bedroom door, seen from behind"
+  },
+  {
+   "file": "p1d_videos_phone",
+   "seed": 8121,
+   "n": 2,
+   "prompt": "a girl about twelve with short black hair lying on a carpet watching something funny on a smartphone, laughing. phone seen from the back"
+  },
+  {
+   "file": "p1d_joury_type",
+   "seed": 8122,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, typing on a desktop computer keyboard at a white desk. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_joury_click",
+   "seed": 8123,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, close view of her right hand on a computer mouse (plastic pointing device) beside a monitor. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_joury_music",
+   "seed": 8124,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, sitting on a chair with closed eyes, wearing big blue headphones and enjoying music"
+  },
+  {
+   "file": "p1d_joury_call",
+   "seed": 8125,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, waving happily at a computer monitor with a small webcam on top; on the screen the smiling face of another girl"
+  },
+  {
+   "file": "p1d_joury_record",
+   "seed": 8126,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, speaking into a silver microphone on a desk stand, holding a blank sheet of paper"
+  },
+  {
+   "file": "p1d_joury_print",
+   "seed": 8127,
+   "n": 2,
+   "prompt": "Joury, a girl about twelve with long dark brown hair in a ponytail and a plain white T-shirt, taking a blank sheet of paper out of a white home printer"
+  },
+  {
+   "file": "p1d_adam_class",
+   "seed": 8128,
+   "n": 2,
+   "prompt": "a kind male teacher about thirty-five with short black hair, glasses and a blue shirt, arms open, speaking happily to excited children sitting at wooden desks in a small village school, children seen from behind; the board behind him is completely empty"
+  },
+  {
+   "file": "p1d_magic_door",
+   "seed": 8129,
+   "n": 2,
+   "prompt": "three children seen from behind walking through a tall arched door that glows with golden light, inside a school corridor"
+  },
+  {
+   "file": "p1d_magic_room",
+   "seed": 8130,
+   "n": 2,
+   "prompt": "a magical classroom with floating jigsaw puzzle pieces, softly shining open books in the air and golden sparkles, wooden desks, no people. Book pages are blank"
+  },
+  {
+   "file": "p1d_omar_shy",
+   "seed": 8131,
+   "n": 2,
+   "prompt": "a nervous shy boy with straight black hair and a red T-shirt looking down, and beside him a calm kind boy with short brown hair and a green shirt putting a friendly hand on his shoulder, in a magical blue classroom with golden sparkles"
+  },
+  {
+   "file": "p1d_locked_box",
+   "seed": 8132,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), standing around a wooden table and looking at a closed wooden treasure box with a big brass padlock, thinking, magical blue classroom"
+  },
+  {
+   "file": "p1d_open_box",
+   "seed": 8133,
+   "n": 2,
+   "prompt": "three children, Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), smiling around a wooden table with an open wooden treasure box from which a bright golden light shines, magical blue classroom"
+  },
+  {
+   "file": "p1d_ahmed_email",
+   "seed": 8134,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair and a plain grey sweater, typing on a laptop at a desk near a window. The screen shows only plain soft colours, no icons."
+  },
+  {
+   "file": "p1d_sunrise",
+   "seed": 8135,
+   "n": 2,
+   "prompt": "a big orange sunrise over the river Nile with palm trees and a small white sailing boat; the sun is a plain circle"
+  },
+  {
+   "file": "p1d_street_friends",
+   "seed": 8136,
+   "n": 2,
+   "prompt": "two boys about twelve shaking hands on a quiet city street in front of an apartment building with balconies, plain flat-roofed beige Cairo buildings, blank signs"
+  },
+  {
+   "file": "p1d_reading_girls",
+   "seed": 8137,
+   "n": 2,
+   "prompt": "two girls about twelve with uncovered dark hair sitting on a sofa reading paper books together. Book covers are blank"
+  },
+  {
+   "file": "p1d_roundtable",
+   "seed": 8138,
+   "n": 2,
+   "prompt": "five students about twelve sitting around a round wooden table, seen from above at an angle, one student is speaking and the others look at her and listen, a blank paper in the middle"
+  },
+  {
+   "file": "p1d_poster",
+   "seed": 8139,
+   "n": 2,
+   "prompt": "children's hands colouring a big paper poster with a simple shield and padlock drawing on a table, with markers, coloured pens and paper around"
+  }
+ ]
+}
