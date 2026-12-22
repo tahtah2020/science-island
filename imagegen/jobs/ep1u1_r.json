@@ -1,0 +1,22 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1d_videos_phone",
+   "seed": 8301,
+   "n": 3,
+   "prompt": "a girl about twelve with light tan skin, long dark brown hair and a purple T-shirt sitting on a sofa, front view, her smiling face is visible, laughing while she watches one smartphone that she holds with both hands. Only one phone in the picture."
+  },
+  {
+   "file": "p1d_tarek_games",
+   "seed": 8311,
+   "n": 3,
+   "prompt": "a boy about twelve with light skin, short dark brown hair and a plain green T-shirt sitting on a beige sofa in the evening with shoes on, holding a game controller and wearing a black headset, laughing, front view, a lamp beside him, dark blue evening sky in the window."
+  }
+ ]
+}
