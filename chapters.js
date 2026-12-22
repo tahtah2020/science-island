@@ -1066,7 +1066,7 @@ window.CHAPTERS = [
     game: { href: 'english-dreamrocket.html', name: 'Dream Rocket', nameAr: 'صاروخ الأحلام', icon: '🚀', hint: 'Find the things of each job, build the rocket of plans with going to, follow Omar, get the water machine ready, find the lost apostrophes, then race the Speed Round: is or are?', hintAr: 'لاقي حاجات كل مهنة، وركّب صاروخ الخطط بـ going to، وتابع عمر، وشغّل آلة توفير المية، ودوّر على علامات الأبوستروف الضايعة، وبعدين جرّب جولة السرعة: is ولا are؟' },
     map: { img: 'english/assets/map_ep1u5.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'english/assets/map_ep1u5.svg', quizBg: 'english/assets/bg_ep1u5.svg' },
-  { id: 'ep1u6', subject: 'english', grade: 'p1', n: 6, title: 'Global Citizens', titleAr: 'مواطنون عالميون', icon: '🌍', tint: '#d5efe6', ready: false,
+  { id: 'ep1u6', subject: 'english', grade: 'p1', n: 6, title: 'Global Citizens', titleAr: 'مواطنون عالميون', icon: '🌍', tint: '#d5efe6', ready: true,
     lessons: ['Being a Global Citizen', 'Global Citizen Talk', 'Ocean Circle', 'Story Time: The Dream Team', 'Let’s Make a Difference', 'Team-Project Roundtable'],
     lessonsAr: ['أن تكون مواطنًا عالميًا', 'حديث المواطن العالمي', 'دائرة المحيط', 'وقت القصة: فريق الأحلام', 'هيا نُحدث فرقًا', 'المائدة المستديرة للمشروع الجماعي'],
     questions: 'english/questions_ep1u6.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
