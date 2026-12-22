@@ -227,5 +227,44 @@ service cloud.firestore {
         && request.resource.data.data.size() <= 400000
         && request.resource.data.at == request.time;
     }
+    match /papers/{id} {
+      allow get: if id.matches('^[0-9a-f]{32}$')
+        && (isOwner() || request.time < resource.data.at + duration.value(30, 'd'));
+      allow list, delete: if isOwner();
+      allow create: if id.matches('^[0-9a-f]{32}$')
+        && request.resource.data.keys().hasOnly(['v', 'exam', 'name', 'to', 'day', 'data', 'st', 'at'])
+        && request.resource.data.keys().hasAll(['v', 'exam', 'name', 'to', 'day', 'data', 'st', 'at'])
+        && request.resource.data.v == 1
+        && request.resource.data.exam is string && request.resource.data.exam.size() <= 12
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 14
+        && request.resource.data.data is string && request.resource.data.data.size() <= 16000
+        && request.resource.data.st == 'sent'
+        && request.resource.data.at == request.time
+        && ((request.resource.data.to == 'link' && request.resource.data.day == '')
+          || (request.resource.data.to == 'team'
+            && request.resource.data.day.matches('^[0-9]{5}$')
+            && getAfter(/databases/$(database)/documents/paperdays/$(request.resource.data.day)).data.last == id
+            && getAfter(/databases/$(database)/documents/paperdays/$(request.resource.data.day)).data.at == request.time));
+      allow update: if resource.data.st == 'sent'
+        && (isOwner() || (resource.data.to == 'link' && request.time < resource.data.at + duration.value(30, 'd')))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st', 'mark', 'doneAt'])
+        && request.resource.data.st == 'done'
+        && request.resource.data.mark is string && request.resource.data.mark.size() <= 1000
+        && request.resource.data.doneAt == request.time;
+    }
+    match /paperdays/{day} {
+      allow get: if day.matches('^[0-9]{5}$');
+      allow list, delete: if isOwner();
+      allow create, update: if day.matches('^[0-9]{5}$')
+        && int(day) * 86400000 <= request.time.toMillis()
+        && request.time.toMillis() < (int(day) + 1) * 86400000
+        && request.resource.data.keys().hasOnly(['n', 'last', 'at'])
+        && request.resource.data.n is int && request.resource.data.n <= 10
+        && (resource == null ? request.resource.data.n == 1 : request.resource.data.n == resource.data.n + 1)
+        && request.resource.data.last is string && request.resource.data.last.matches('^[0-9a-f]{32}$')
+        && request.resource.data.at == request.time
+        && !exists(/databases/$(database)/documents/papers/$(request.resource.data.last))
+        && existsAfter(/databases/$(database)/documents/papers/$(request.resource.data.last));
+    }
   }
 }

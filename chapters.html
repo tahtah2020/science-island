@@ -330,6 +330,12 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     a.onclick = () => SI.sfx.tick();
     if (ex.final) { finalList().appendChild(a); finalN++; } else $('#exams').appendChild(a);
   });
+  /* essay exam (chapters.js: window.ESSAY_EXAMS): marked by a parent, a teacher or the team */
+  (window.ESSAY_EXAMS || []).filter(e => !e.off && e.grade === SI.grade() && e.subject === SI.subjectId() && e.track === (SI.isAr() ? 'ar' : 'lang')).forEach(e => {
+    const a = document.createElement('a'); a.className = 'ch exam'; a.href = 'essay.html#start';
+    a.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">لجنة ريشو</span><b>${esc(e.titleAr)}</b><span class="meta"><span>٦ أسئلة موضوعية و١٤ مقالية · ٢٠ درجة</span><span class="soon">جديد</span></span></span><span class="go" aria-hidden="true">›</span>`;
+    a.onclick = () => SI.sfx.tick(); $('#exams').appendChild(a);
+  });
   if (finalBox) finalBox.querySelector('.fn').textContent = T(`${finalN} short tests · the whole term`, `${finalN} اختبارات قصيرة تغطي المنهج كله`);
   }
   render();

@@ -100,6 +100,13 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <button class="btn primary" type="button" id="starsFill">أضف نقاط كل الطلاب إلى القائمة</button>
       <p class="msg" id="starsMsg" role="status"></p>
     </section>
+    <section class="card" id="papersAdmin">
+      <h2>✍️ أوراق الامتحان المقالي</h2>
+      <p>الأوراق المرسلة إلى فريق متفوّق، الأقدم أولًا. وعد الطالب: خلال يومين. الأوراق التي مرّ عليها ٣٠ يومًا تُحذف عند فتح هذه الصفحة.</p>
+      <div class="bar"><button class="btn" type="button" id="paLoad">تحديث</button></div>
+      <ul id="paList" class="log"></ul>
+      <p class="msg" id="paMsg" role="status"></p>
+    </section>
     <section class="card" id="photosAdmin">
       <h2>📷 صور الطلاب بانتظار الموافقة</h2>
       <p>الصورة تظهر لكل الطلاب في «نجوم متفوّق» فقط بعد موافقتك. الرفض يمسح الصورة.</p>
@@ -264,7 +271,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       /* week boards: named by the Saturday that starts the week, and since 6 Dec 2026 by the Friday that ends it */
       for (const d = new Date(2026, 9, 17); d.getTime() <= Date.now() + 7 * 864e5; d.setDate(d.getDate() + 1)) if (d.getDay() >= 5) weeks.push(dayKey(d.getTime()));
       const jobs = [
-        ...['progress', 'feedback', 'messages', 'showcase', 'cards', 'photos'].map(k => [k, [[k]]]),
+        ...['progress', 'feedback', 'messages', 'showcase', 'cards', 'photos', 'papers', 'paperdays'].map(k => [k, [[k]]]),
         ['boards', [['boards', SI.LB.board(), 'scores']]],
         ['grades', GR.map(g => ['grades', g, 'scores'])],
         ['weeks', weeks.map(w => ['weeks', w, 'scores'])],
@@ -338,13 +345,30 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   $('#phShown').onclick = () => loadPhotos('ok');
   loadPhotos('pending');
 
+  /* ---------- essay exam: papers sent to the team wait here (papers/{id}, essay.html); papers older than 30 days are deleted ---------- */
+  async function loadPapers() {
+    const box = $('#paList'), msg = t => { $('#paMsg').textContent = t; };
+    box.innerHTML = ''; msg('جاري التحميل…');
+    try {
+      const papers = fs.collection(db, 'papers');
+      const ss = await fs.getDocs(fs.query(papers, fs.where('to', '==', 'team'), fs.where('st', '==', 'sent'), fs.limit(100)));
+      const ms = v => v.at && v.at.toMillis ? v.at.toMillis() : 0, rows = ss.docs.map(d => ({ id: d.id, v: d.data() })).filter(r => Date.now() - ms(r.v) < 30 * 864e5).sort((a, b) => ms(a.v) - ms(b.v));
+      box.innerHTML = rows.map(r => { const h = Math.max(0, Math.floor((Date.now() - ms(r.v)) / 36e5)); return `<li><b>${esc(r.v.name || '')}</b> <span class="d">علوم خامسة · منذ ${h < 24 ? h + ' ساعة' : Math.floor(h / 24) + ' يوم'}${h >= 48 ? ' · متأخرة' : ''}</span> <a class="lk" target="_blank" href="essay.html#m=${esc(r.id)}">تصحيح ◂</a></li>`; }).join('');
+      msg(rows.length ? `${rows.length} ورقة تنتظر التصحيح.` : 'لا توجد أوراق تنتظر التصحيح.');
+      const old = await fs.getDocs(fs.query(papers, fs.where('at', '<', fs.Timestamp.fromMillis(Date.now() - 30 * 864e5)), fs.limit(200)));
+      for (const d of old.docs) await fs.deleteDoc(d.ref);
+    } catch (e) { console.warn(e); msg(e && e.code === 'permission-denied' ? 'القواعد لا تسمح بعد بقراءة الأوراق. انشر القواعد الجديدة.' : 'تعذّر التحميل.'); }
+  }
+  $('#paLoad').onclick = loadPapers;
+  loadPapers();
+
   /* ---------- what changed: the newest 10 only (owner, 22 Dec 2026) ---------- */
   $('#log').innerHTML = (window.CHANGES || []).slice(0, 10).map(c => `<li><span class="d">${esc(c.date)}</span><b>${esc(c.title)}</b><ul>${
     c.items.map(it => `<li>${esc(it.text)} ${(it.links || []).map(l => `<a class="lk" href="${esc(l.href)}"${l.ch ? ` data-ch="${esc(l.ch)}"` : ''}>${esc(l.label)} ◂</a>`).join('')}</li>`).join('')}</ul></li>`).join('');
 
   /* preview links need a player and the chapter; the owner gets a player called Admin if this device has none */
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]'); if (!a || !/^(?!index|admin|reviews|contact|champions)[a-z0-9_]+\.html/.test(a.getAttribute('href'))) return;   // quiz, map and every game page
+    const a = e.target.closest('a[href]'); if (!a || !/^(?!index|admin|reviews|contact|champions|essay)[a-z0-9_]+\.html/.test(a.getAttribute('href'))) return;   // quiz, map and every game page
     if (!SI.player()) SI.addPlayer({ name: 'Admin', grade: 'g5', track: 'lang' });
     SI.setChapter(a.dataset.ch || 'ch1');   // a link in "آخر التعديلات" can name its chapter (ch: 'ch2' in changes.js)
   });

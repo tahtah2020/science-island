@@ -1410,3 +1410,9 @@ window.ADVENTURES = [
     lessons: '1-4', concept: 'Reading and writing decimals to the thousandths (words, fractions, expanded form) on the number line', conceptAr: 'قراءة الكسور العشرية حتى جزء من الألف وكتابتها (بالكلمات، وككسر، وبالصيغة الممتدة) على خط الأعداد',
     title: 'Treasure Underground', titleAr: 'كنز تحت الأرض', hint: 'Dig layer by layer (tenths, hundredths, thousandths) to the fox’s treasure', hintAr: 'احفر طبقة طبقة (أعشار، أجزاء من مئة، أجزاء من ألف) لحد كنز الثعلب' }
 ];
+
+/* Essay exams «الامتحان المقالي» (essay.html, 22 Dec 2026): shown on chapters.html to the grade, subject and track named here.
+   team: false takes «فريق متفوّق» (the owner's own marking, at most 10 papers a day) out of the choices. */
+window.ESSAY_EXAMS = [
+  { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'الامتحان المقالي: علوم الترم الأول', icon: '✍️', team: true }
+];
