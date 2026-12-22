@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'الامتحان المقالي: علوم خامسة عربي (مخفي حتى التجربة)',
+    items: [
+      { text: 'صفحة امتحان بأسئلة مقالية يصححها ولي الأمر أو المعلم أو فريق متفوّق. البطاقة لا تظهر للطلاب بعد.', links: [{ label: 'فتح الصفحة', href: 'essay.html#start', ch: 'ch2' }] }
+    ] },
   { date: '2026-12-22', title: 'مراجعة الترم: إنجليزي أولى إعدادي',
     items: [
       { text: '189 سؤالًا جديدًا على الوحدات الست وعلى مراجعتي الكتاب' },

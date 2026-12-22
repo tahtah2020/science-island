@@ -958,3 +958,10 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 ## Formal Arabic in tests and the final review (owner, 22 Dec 2026)
 - Monthly tests and the final review (`quiz.html#exam=…`) never use colloquial Arabic: questions, hints, messages, results. `F(formal, usual)` in `quiz.html` picks the wording on the shared question screens; `playExam`, `examResults`, `examMain` are formal only. `formalPage()` in `common.js` does the same for the WhatsApp button and the points notes.
 - Reesho's recorded voice in tests stays as everywhere else (owner, 22 Dec 2026): only the written text is formal. Games, Quest, Daily and Review keep Reesho's Egyptian Arabic.
+
+## Essay exam «الامتحان المقالي» (22 Dec 2026)
+- `essay.html` + `science/essay_g5_ar.js` (Grade 5 Science, Arabic track, formal Arabic): the ministry's 2027 shape, 4 x 5 = 20 marks, 6 objective + 14 short essay. 60 questions checked against the school book, 3 for each place in the paper. A saved paper keeps only the question NUMBERS: add new questions at the end of a place, never reorder them.
+- Listed in `window.ESSAY_EXAMS` (chapters.js): `off: true` hides the card, `team: false` takes «فريق متفوّق» out of the choices.
+- The pupil sees no mark until a person has marked every written answer. Markers: parent or teacher (link `essay.html#m=<32 hex>` on WhatsApp) or the team (owner: `admin.html` section «أوراق الامتحان المقالي»). The result never adds to points or the race.
+- Firestore: `papers/{32 hex}` (link readable for 30 days; `admin.html` deletes older ones when opened), `paperdays/{UTC day number}` (at most 10 team papers a day). Both are in the weekly backup. Rules published by the owner on 22 Dec 2026, copy in `firestore-progress.rules`.
+- Known limits: one team paper a week is kept on the pupil's profile only; a pupil can open his own link on another device; the paper itself lives on the pupil's device.
