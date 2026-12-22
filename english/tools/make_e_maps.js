@@ -203,3 +203,8 @@ build('ep1u1', badge3(120, 880, 1.4, 'p1d_t_keyboard') + badge3(1010, 250, 1.4, 
   `${badge3(300, 760, 1.9, 'p1d_tarek_phone')}${badge3(760, 770, 1.7, 'p1d_open_box')}${badge3(1180, 770, 1.8, 'p1d_joury_type')}`, GEN1A);
 build('ep1u2', badge3(120, 880, 1.4, 'p1l_t_mindmap') + badge3(1010, 250, 1.4, 'p1l_t_experiment') + badge3(190, 330, 1.4, 'p1l_t_notes') + badge3(640, 1150, 1.3, 'p1l_t_model') + badge3(1070, 770, 1.4, 'p1l_t_chart') + badge3(150, 600, 1.2, 'p1d_t_headphones'),
   `${badge3(300, 760, 1.9, 'p1l_vis_map')}${badge3(760, 770, 1.7, 'p1l_door_open')}${badge3(1180, 770, 1.8, 'p1l_kin_lab')}`, LEARN1);
+
+/* ---------- Prep 1 · Unit 3 Role Models (generated pictures, 22 Dec 2026) ---------- */
+const ROLE1 = { blobs: ['#fbf3d6', '#fde6d3', '#dff3ea', '#e1effb'], land: [[0, '#fbf3d6'], [.5, '#e3efc4'], [1, '#fde6d3']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#fbe6c4', '#fdf3dc', '#e4f1c8'], hill: ['#bfe3a0', '#a9d68a', '#f0cf9a'] };
+build('ep1u3', badge3(120, 880, 1.4, 'p1r_t_microscope') + badge3(1010, 250, 1.4, 'p1r_t_medal') + badge3(190, 330, 1.4, 'p1r_t_globe') + badge3(640, 1150, 1.3, 'p1r_t_books') + badge3(1070, 770, 1.4, 'p1r_t_university') + badge3(150, 600, 1.2, 'p1r_t_medicine'),
+  `${badge3(300, 760, 1.9, 'p1r_girls_hope')}${badge3(760, 770, 1.7, 'p1r_final_room')}${badge3(1180, 770, 1.8, 'p1r_firefighter')}`, ROLE1);

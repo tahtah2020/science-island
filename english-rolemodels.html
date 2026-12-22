@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall of Role Models · Prep 1 · Unit 3 · Role Models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t051807">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Hall of Role Models!</noscript>
+<script src="firebase-config.js?v=20261222t051807"></script>
+<script src="chapters.js?v=20261222t051807"></script>
+<script src="common.js?v=20261222t051807"></script>
+<script src="english/p1_art.js?v=20261222t051807"></script>
+<script src="game_kit.js?v=20261222t051807"></script>
+<script>
+(() => {
+'use strict';
+/* Hall of Role Models · the game of English Prep 1, Unit 3 "Role Models" (ministry book "English Preparatory Schools, Year One, Term 1", pp 42-53).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1r_*.webp, a few p1l_* of Unit 2). No real person is drawn. Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the thing (words of lessons 1, 3 and 5).
+   Stage 2 (Missions): 1 the story of Dr. Samira Moussa (lesson 1) · 2 tap the WRONG verb, then the past simple (lesson 2) · 3 Dr. Gamal Hemdan + the word machine: join a prefix or a suffix to the root (lesson 3)
+                       4 the glowing book: every answer lights one of the six values (lesson 4) · 5 Dr. Mohamed Ghoniem + tap the PLACE of the comma (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): regular or irregular verb? (lesson 2). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي'], ['اعبر', 'اعبري'], ['امسك', 'امسكي'], ['ابني', 'ابني'], ['اسمع', 'اسمعي'], ['تعرّف', 'تعرّفي'], ['اتعرّف', 'اتعرّفي'], ['نوّر', 'نوّري'], ['وصّل', 'وصّلي'], ['حاول', 'حاولي'], ['خد', 'خدي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('((?:^|[\\s«(،.!؟:])و?)' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.locks ? -6 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.locks) s += locksSvg(sc.locks[0], sc.locks[1]);
+  return s;
+}
+/* the glowing book: `open` of `n` values are lit (mission 4) */
+function locksSvg(open, n) {
+  const w = 270 / n; let s = '';
+  const star = (x, y, r, on) => { let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .45 : r; d += (k ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${on ? '#f2b134' : '#fff'}" stroke="${on ? '#b57b12' : '#23799f'}" stroke-width="2" stroke-linejoin="round"${on ? '' : ' stroke-dasharray="3 3" opacity=".5"'}/>`; };
+  for (let i = 0; i < n; i++) s += star(35 + w * i + w / 2, 265, 13, i < open);
+  return s;
+}
+/* the word machine (mission 3): sc.word = [prefix, root, suffix]; the missing part shows "?" until it is solved */
+function machineSvg() {
+  const parts = sc.word, W = parts.map((p, i) => (p === null ? 0 : Math.max(62, (p || '???').length * 14 + 26))), used = parts.map((p, i) => [p, i]).filter(([p]) => p !== null);
+  const tot = used.reduce((a, [, i]) => a + W[i], 0) + (used.length - 1) * 30; let x = (VW - tot) / 2, s = board();
+  used.forEach(([p, i], k) => {
+    const root = i === 1, ask = p === '';
+    if (k) s += txt(x - 15, 215, '+', { fs: 24, fill: '#3a5c75' });
+    s += `<rect x="${x}" y="184" width="${W[i]}" height="46" rx="12" fill="${root ? '#d8f1e4' : ask && !sc.fill ? '#fff' : '#fdeab8'}" stroke="${root ? '#46bd8a' : '#f2b134'}" stroke-width="3"${ask && !sc.fill ? ' stroke-dasharray="6 5"' : ''}/>`;
+    s += txt(x + W[i] / 2, 215, ask ? (sc.fill || '?').replace(/-/g, '') : p, { fs: 23, fill: ask ? (sc.fill ? '#2e9e6b' : '#e2603f') : INK });
+    x += W[i] + 30;
+  });
+  return s + (sc.fill ? txt(170, 270, '= ' + sc.full, { fs: 24, fill: '#2e9e6b' }) : '');
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the TAP-THE-WORD game (wrong verb, missing capital): every word can be tapped; sc.fix = the corrected word */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 192 : 212, 38);
+const capSvg = () => {   // when solved, the row is laid out again with the corrected word
+  if (!sc.done) return board() + capPos().map(o => word(o)).join('');
+  let i = 0; const rows = sc.rows.map(r => r.map(w => (i++ === sc.bad ? sc.fix : w)));
+  return board() + flow(rows, 13, rows.length > 2 ? 192 : 212, 38).map(o => word(o, o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+};
+/* the comma game (mission 5): dotted places after the words; sc.at = index of the word before the comma */
+const cPos = () => flow(sc.rows, 30, 208, 46);
+function commaSvg() {
+  const pos = cPos(); let s = board() + pos.map(o => word(o)).join('');
+  pos.slice(0, -1).forEach(o => { const x = o.x + wOf(o.w) + 15, on = sc.done && o.i === sc.at; s += on ? txt(o.x + wOf(o.w) + 5, o.y, ',', { fs: 34, w: 900, fill: '#e2603f' }) : sc.done ? '' : `<circle cx="${x}" cy="${o.y - 4}" r="8" fill="#fff" stroke="#23799f" stroke-width="2" stroke-dasharray="3 3"/>`; });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'machine') return machineSvg();
+  if (m === 'slot') return commaSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u3', logo: '🌟', title: ['Hall of Role Models', 'قاعة القدوة'], sub: ['Unit 3 · Role Models', 'الوحدة 3 · القدوة'],
+  bg: 'english/assets/bg_ep1u3.svg', bgc: '#fbf3d6', label: ['Role models, past verbs, a word machine and a glowing book', 'القدوة والأفعال الماضية وماكينة الكلمات والكتاب المضيء'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.locks) sc.locks[0]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; locks = the box of mission 4 */
+async function gaps(list, locks) {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, locks: locks ? [k, list.length] : null }, 'Choose the word.', 'اختار الكلمة.', opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans))); k++; }
+}
+async function tapWord([f, rows, bad, fix, hEn, hAr], en, ar) {
+  set('cap', { photos: [f], rows, bad, fix, done: false });
+  g.say(T(en, ar), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(fix) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* the word machine: [picture, [prefix, root, suffix], options, answer, full word, hintEn, hintAr]; '' = the missing part, null = no part there */
+async function machine([f, parts, opts, ans, full, hEn, hAr]) {
+  set('machine', { photos: [f], word: parts, full });
+  g.say(T(`Which part do we add to ${kw(parts[1])}?`, `نزوّد أي جزء على ${L(kw(parts[1]))}؟`), 'think');
+  await g.choice({ options: opts, correct: ans, hint: T(hEn, hAr), ok: T(kw(full), L(kw(full))), reveal: () => { sc.fill = ans; g.paint(); } });
+}
+/* tap the place of the comma: [picture, rows, index of the word before it, hintEn, hintAr] */
+async function comma([f, rows, at, hEn, hAr]) {
+  set('slot', { photos: [f], rows, at, done: false });
+  g.say(T('Where does the comma go? Tap its place.', 'الفاصلة مكانها فين؟ اضغط على مكانها.'), 'think');
+  const spots = cPos().slice(0, -1).map(o => ({ id: 's' + o.i, name: 'the place after ' + o.w, ring: `<circle class="ring" cx="${o.x + wOf(o.w) + 15}" cy="${o.y - 4}" r="13"/>` }));
+  const ok = rows.flat().map((w, i) => (i === at ? w + kw(',') : w)).join(' ');
+  await g.spot(spots, 's' + at, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1r_firefighter' });
+  g.say(T('Welcome to the Hall of Role Models! First, find the things of great people.', 'أهلًا بيك في قاعة القدوة! الأول لاقي حاجات الناس العظيمة.'), 'wave');
+  await g.next();
+  await tapIt('prole6', 'prBooks', `A writer writes ${kw('books')}. Tap them.`, `الكاتب بيكتب ${L(kw('books'))}. اضغط عليها.`, 'You read them.', 'بنقرا فيها.', 'books');
+  await tapIt('prole6', 'prMedal', `The winner gets a ${kw('medal')}. Tap it.`, `الفايز بياخد ${L(kw('medal'))}. اضغط عليها.`, 'You wear it around your neck.', 'بتتلبس حوالين الرقبة.', 'medal');
+  await tapIt('prole6', 'prUni', `She taught students at the ${kw('university')}. Tap it.`, `كانت بتدرّس في ${L(kw('university'))}. اضغط عليها.`, 'It is a very big building.', 'مبنى كبير جدًا.', 'university');
+  await tapIt('prole6', 'prMed', `The doctor gives the patient ${kw('medicine')}. Tap it.`, `الدكتور بيدّي المريض ${L(kw('medicine'))}. اضغط عليه.`, 'You take it with a spoon or with water.', 'بناخده بمعلقة أو مع مية.', 'medicine');
+  await tapIt('prole6', 'prGlobe', `He studied ${kw('geography')}. Tap the thing he used.`, `درس ${L(kw('geography'))}. اضغط على الحاجة اللي كان بيستخدمها.`, 'It shows all the seas and countries.', 'بتوضّح كل البحار والبلاد.', 'geography');
+  await tapIt('prole6', 'prMicro', `Scientists use it in their ${kw('research')}. Tap it.`, `العلماء بيستخدموه في ${L(kw('research'))}. اضغط عليه.`, 'It makes very small things look big.', 'بيكبّر الحاجات الصغيرة جدًا.', 'research');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Dr. Samira Moussa, pp 42-43
+  set('photo', { img: 'p1r_lab' });
+  g.say(T('Mission 1: this is the room of a great scientist. Tell the story of Dr. Samira Moussa!', 'المهمة ١: دي أوضة عالمة عظيمة. احكي حكاية د. سميرة موسى!'), 'point'); await g.next();
+  await gaps([['p1r_stars_girl', ['Samira loved ___ from', 'a young age, like this girl.'], ['science', 'cooking', 'sport'], 'science', 'Look at the tool in the picture.', 'بص على الأداة اللي في الصورة.'],
+    ['p1r_climb', ['She didn’t give up easily.', 'She was ___.'], ['determined', 'lazy', 'afraid'], 'determined', 'The boy goes on, too.', 'الولد كمان مكمّل طريقه.'],
+    ['p1r_help_bags', ['She was ___ and wanted', 'to help her community.'], ['kind', 'angry', 'late'], 'kind', 'Friendly and caring.', 'طيبة وبتهتم بالناس.'],
+    ['p1r_ward', ['She wished for ___ as', 'cheap as aspirin.'], ['treatment', 'phones', 'clothes'], 'treatment', 'Sick people need it.', 'المرضى محتاجينه.'],
+    ['p1r_plane', ['She traveled to continue', 'her ___.'], ['research', 'holiday', 'shopping'], 'research', 'It is the work of scientists.', 'ده شغل العلماء.'],
+    ['p1r_girls_hope', ['She is a symbol of ___', 'for many Egyptian girls.'], ['hope', 'fear', 'sadness'], 'hope', 'How do these girls feel?', 'البنات دي حاسة بإيه؟']]);
+}
+async function mission2() {   // Past simple, p 45
+  set('photo', { img: 'p1r_park' });
+  g.say(T('Mission 2: we tell the stories of heroes in the past. Catch the wrong word!', 'المهمة ٢: بنحكي حكايات الأبطال في الماضي. امسك الكلمة الغلط!'), 'point'); await g.next();
+  for (const x of [['p1r_kitchen', [['I', 'help', 'my', 'mom'], ['in', 'the', 'kitchen'], ['yesterday.']], 1, 'helped', '“yesterday”: the verb needs an ending.', 'الجملة عن امبارح، فالفعل محتاج نهاية.'],
+    ['p1r_park', [['They', 'are', 'at', 'the'], ['park', 'last', 'week.']], 1, 'were', '“last week” is the past.', 'الجملة عن الأسبوع اللي فات.'],
+    ['p1r_new_job', [['Last', 'year', 'my', 'dad'], ['get', 'a', 'new', 'job.']], 4, 'got', 'Find the verb: is it in the past?', 'لاقي الفعل: هو في الماضي؟']]) await tapWord(x, 'Tap the wrong word.', 'اضغط على الكلمة الغلط.');
+  await gaps([['p1r_grandma', ['She ___ her grandma', 'two days ago.'], ['visited', 'visits', 'visiting'], 'visited', 'A regular verb in the past.', 'فعل منتظم في الماضي.'],
+    ['p1r_absent', ['My friend ___', 'absent yesterday.'], ['was', 'were', 'is'], 'was', 'One friend, in the past.', 'صاحب واحد، وفي الماضي.'],
+    ['p1r_study_eng', ['I ___ two hours studying', 'English yesterday.'], ['spent', 'spend', 'spended'], 'spent', 'It is an irregular verb.', 'ده فعل شاذ.'],
+    ['p1r_sick', ['Nada ___ go to', 'school yesterday.'], ['didn’t', 'don’t', 'wasn’t'], 'didn’t', 'Negative, in the past, with a main verb.', 'نفي في الماضي ومعاه فعل أساسي.'],
+    ['p1r_beach', ['Where did you ___', 'last summer?'], ['go', 'went', 'going'], 'go', 'After “did” use the infinitive.', 'بعد did الفعل بيرجع لأصله.']]);
+}
+async function mission3() {   // Dr. Gamal Hemdan + word building, pp 46-47
+  set('photo', { img: 'p1r_writer_desk' });
+  g.say(T('Mission 3: this is the desk of a great thinker and writer, like Dr. Gamal Hemdan.', 'المهمة ٣: ده مكتب مفكر وكاتب عظيم، زي د. جمال حمدان.'), 'point'); await g.next();
+  await gaps([['p1r_map_desk', ['Dr. Hemdan was', 'interested in ___.'], ['geography', 'music', 'acting'], 'geography', 'Look at the map and the compass.', 'بص على الخريطة والبوصلة.'],
+    ['p1r_canal', ['He wrote books about', 'the Suez ___.'], ['Canal', 'Museum', 'School'], 'Canal', 'The ship is moving through it.', 'السفينة ماشية فيه.'],
+    ['p1r_award', ['He ___ the State Appreciation', 'Award in 1986.'], ['won', 'sent', 'lost'], 'won', 'He was great, so they gave it to him.', 'كان عظيم، فاتكرّم بيها.'],
+    ['p1r_nile_land', ['He believed Egypt’s ___', 'makes it powerful.'], ['location', 'climate', 'awards'], 'location', 'Its place on the map.', 'مكانها على الخريطة.']]);
+  set('photo', { img: 'p1r_thinker' });
+  g.say(T('Now the word machine! Join a part to the root and make a new word.', 'دلوقتي ماكينة الكلمات! وصّل جزء بأصل الكلمة واعمل كلمة جديدة.'), 'point'); await g.next();
+  for (const x of [['p1r_thinker', [null, 'think', ''], ['-er', '-ment', '-ful'], '-er', 'thinker', 'Make the person who thinks.', 'اعمل كلمة للشخص اللي بيفكر.'],
+    ['p1r_tourist', [null, 'tour', ''], ['-ist', '-ment', '-ful'], '-ist', 'tourist', 'Make the person who travels.', 'اعمل كلمة للشخص اللي بيسافر.'],
+    ['p1r_pay', [null, 'pay', ''], ['-ment', '-ist', '-ful'], '-ment', 'payment', 'The same part as in “agreement”.', 'نفس الجزء اللي في agreement.'],
+    ['p1r_sad_boy', ['', 'happy', null], ['un-', 'dis-', 'ir-'], 'un-', 'unhappy', 'Make the opposite. It has two letters: “u” and …', 'اعمل العكس. حرفين وأولهم u.'],
+    ['p1r_litter', ['', 'responsible', null], ['ir-', 'un-', 'dis-'], 'ir-', 'irresponsible', 'The root starts with “r”.', 'أصل الكلمة بيبدأ بحرف r.']]) await machine(x);
+}
+async function mission4() {   // The Greatest Lessons, pp 48-49
+  set('photo', { img: 'p1r_final_room' });
+  g.say(T('Mission 4: the children are in the final room! Every right word lights one value of the glowing book.', 'المهمة ٤: الأولاد وصلوا للأوضة الأخيرة! كل كلمة صح بتنوّر قيمة في الكتاب المضيء.'), 'point'); await g.next();
+  await gaps([['p1r_solve', ['“We solved every problem', 'by ___ together.”'], ['working', 'sleeping', 'fighting'], 'working', 'What are the children doing?', 'الأولاد بيعملوا إيه؟'],
+    ['p1r_stars_girl', ['She wants to know more.', 'She is ___.'], ['curious', 'absent', 'cheap'], 'curious', 'She asks a lot of questions.', 'بتسأل أسئلة كتير.'],
+    ['p1r_grin', ['Omar: “I had ___ because', 'my friends believed in me.”'], ['courage', 'fear', 'homework'], 'courage', 'Brave people have it.', 'موجودة عند الناس الشجاعة.'],
+    ['p1r_wallet', ['Doing the right thing when', 'no one is watching is ___.'], ['honesty', 'magic', 'curiosity'], 'honesty', 'The boy gave the wallet back.', 'الولد رجّع المحفظة.'],
+    ['p1r_climb', ['Not giving up when things', 'are hard is ___.'], ['determination', 'happiness', 'teamwork'], 'determination', 'The noun of “determined”.', 'الاسم من determined.'],
+    ['p1r_online', ['They promised to be good at', 'school, at home, and ___.'], ['online', 'asleep', 'alone'], 'online', 'Look at the boy’s laptop.', 'بص على لابتوب الولد.']], true);
+  set('photo', { img: 'p1r_proud' });
+  g.say(T('All the values are lit! The children returned to their classroom with pride and happiness.', 'كل القيم نوّرت! الأولاد رجعوا فصلهم وهم فخورين وفرحانين.'), 'celebrate'); await g.next();
+}
+async function mission5() {   // Dr. Mohamed Ghoniem + comma, pp 50-51
+  set('photo', { img: 'p1r_surgeon' });
+  g.say(T('Mission 5: meet a doctor who made a difference, Dr. Mohamed Ghoniem.', 'المهمة ٥: تعرّف على دكتور صنع فرق: د. محمد غنيم.'), 'point'); await g.next();
+  await gaps([['p1r_listen_patient', ['He is very ___ to his patients.', 'He listens to them.'], ['kind', 'late', 'cheap'], 'kind', 'Friendly and caring.', 'طيب وبيهتم.'],
+    ['p1r_young_doctors', ['He ___ young doctors to', 'become better doctors.'], ['inspires', 'forgets', 'stops'], 'inspires', 'He encourages them.', 'بيشجّعهم.'],
+    ['p1r_street_happy', ['Heroes make communities', 'stronger and ___.'], ['healthier', 'poorer', 'weaker'], 'healthier', 'Look at the people: are they ill?', 'بص على الناس: هم تعبانين؟'],
+    ['p1r_climb', ['He didn’t ___ when', 'he faced problems.'], ['stop', 'stopped', 'stops'], 'stop', 'After “didn’t” the verb has no ending.', 'بعد didn’t الفعل بيرجع لأصله.']]);
+  set('photo', { img: 'p1r_poster_make' });
+  g.say(T('Before we write about a role model, let’s put the comma in its place!', 'قبل ما نكتب عن قدوتنا، تعالى نحط الفاصلة في مكانها!'), 'point'); await g.next();
+  for (const x of [['p1r_ask_help', [['Nada', 'would', 'you'], ['help', 'me?']], 0, 'We call her by her name first.', 'بننادي عليها باسمها الأول.'],
+    ['p1r_unsure', [['I', 'wanted', 'to', 'help'], ['but', 'I', 'couldn’t.']], 3, 'It comes before the linking word.', 'بتيجي قبل كلمة الربط.'],
+    ['p1r_fruit', [['I', 'bought', 'apples'], ['bananas,', 'and', 'grapes.']], 2, 'It comes between two things in the list.', 'بتيجي بين حاجتين في القايمة.']]) await comma(x);
+}
+async function mission6() {   // Roundtable and assessment, pp 52-53
+  set('photo', { img: 'p1r_poster_make' });
+  g.say(T('Mission 6: make a poster about your role model with your group!', 'المهمة ٦: اعمل ملصق عن قدوتك مع مجموعتك!'), 'point'); await g.next();
+  await gaps([['p1r_look_up', ['I ___ my coach.', 'I want to be like him.'], ['admire', 'forget', 'lose'], 'admire', 'What do we feel about a role model?', 'بنحس بإيه ناحية القدوة؟'],
+    ['p1r_swim_small', ['Malak ___ swimming', 'when she was five.'], ['started', 'starts', 'starting'], 'started', 'It is a regular verb in the past.', 'فعل منتظم في الماضي.'],
+    ['p1r_family_cheer', ['Her family and coaches', '___ her journey.'], ['support', 'stop', 'forget'], 'support', 'They help and encourage her.', 'بيساعدوها ويشجّعوها.'],
+    ['p1r_team_win', ['Winning was a big', '___ for our team.'], ['achievement', 'accident', 'patient'], 'achievement', 'They reached their goal.', 'وصلوا لهدفهم.'],
+    ['p1l_leader', ['She ___ a great leader in', 'the project last year.'], ['was', 'were', 'is'], 'was', 'One girl, last year.', 'بنت واحدة، والسنة اللي فاتت.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('photo', { img: 'p1r_swim_win' });
+  const buttons = [{ label: T('Regular (-ed)', 'منتظم (-ed)'), value: 'r', c: 0 }, { label: T('Irregular', 'شاذ'), value: 'i', c: 2 }];
+  const W = [['She visited her grandma.', 'r', 'grandma', 'visit → visited'], ['We moved to Luxor.', 'r', 'moving', 'move → moved'], ['I helped my brother.', 'r', 'brother_hw', 'help → helped'], ['They solved the puzzle.', 'r', 'solve', 'solve → solved'], ['The doctors worked hard.', 'r', 'surgeon', 'work → worked'], ['He traveled for work.', 'r', 'dad_travel', 'travel → traveled'],
+    ['My brother bought a car.', 'i', 'new_car', 'buy → bought'], ['I spent two hours studying.', 'i', 'study_eng', 'spend → spent'], ['Our team won the match.', 'i', 'team_win', 'win → won'], ['He wrote many books.', 'i', 'writer_desk', 'write → wrote'], ['They found a glowing book.', 'i', 'final_room', 'find → found'], ['We went on a trip.', 'i', 'trip_bus', 'go → went']];
+  const items = W.map(([t, ans, p, why]) => ({ t, ans, pic: spic('p1r_' + p), box: '0 0 100 100', why: L(why) }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Regular or irregular?', 'فعل منتظم ولا شاذ؟'),
+    intro: T('Speed Round! Is the past verb regular or irregular? Be quick!', 'جولة السرعة! الفعل الماضي منتظم ولا شاذ؟ بسرعة!'),
+    think: T('Look at the end of the verb.', 'بص على آخر الفعل.') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Find the things of great people, catch the wrong verb, build new words, light the glowing book and put the comma in its place. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! لاقي حاجات الناس العظيمة، وامسك الفعل الغلط، وابني كلمات جديدة، ونوّر الكتاب المضيء، وحط الفاصلة في مكانها. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of role models, the past simple, prefixes and suffixes, the values of the glowing book and the comma. Next, try the questions of this unit.', 'بقيت تعرف كلمات القدوة، والماضي البسيط، والبادئات واللواحق، وقيم الكتاب المضيء، والفاصلة. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
