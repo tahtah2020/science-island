@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t033141">
+<link rel="stylesheet" href="common.css?v=20261222t040124">
 <style>
 /* Owner's page: what changed, and every question in English and Arabic side by side.
    "New" and "changed" are worked out on this device: each phrasing's content is remembered once you have seen it. */
@@ -105,6 +105,13 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
       <p class="msg" id="kidsMsg" role="status"></p>
     </section>
+    <section class="card" id="backupAdmin">
+      <h2>💾 نسخة احتياطية</h2>
+      <p>تنزّل على جهازك ملفًا واحدًا فيه تقدّم الطلاب، والنقاط، والتقييمات، والرسائل، والصور، والمعرض. قراءة فقط: لا تغيّر ولا تمسح شيئًا. الملف فيه بيانات أطفال، فاحفظه في مكان خاص.</p>
+      <button class="btn primary" type="button" id="bkGo">تنزيل نسخة احتياطية</button>
+      <p class="sum" id="bkLast"></p>
+      <p class="msg" id="bkMsg" role="status"></p>
+    </section>
     <section class="card" id="starsAdmin">
       <h2>⭐ نجوم متفوّق</h2>
       <p>يضيف كل الطلاب الذين لهم رمز استعادة إلى القائمة بمجموع نقاطهم القديمة. لا يحذف أحدًا، ولا ينقص نقاط أحد.</p>
@@ -136,10 +143,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261222t033141"></script>
-<script src="chapters.js?v=20261222t033141"></script>
-<script src="changes.js?v=20261222t033141"></script>
-<script src="common.js?v=20261222t033141"></script>
+<script src="firebase-config.js?v=20261222t040124"></script>
+<script src="chapters.js?v=20261222t040124"></script>
+<script src="changes.js?v=20261222t040124"></script>
+<script src="common.js?v=20261222t040124"></script>
 <script>
 (async () => {
   'use strict';
@@ -251,6 +258,66 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   $('#kidsLoad').onclick = () => loadKids(false);
   $('#kidsFull').onclick = () => { if (confirm('القراءة الكاملة تقرأ كل ملفات الطلاب (نحو ٨٧٠ قراءة من الحصة اليومية المجانية ٥٠ ألفاً). تكمل؟')) loadKids(true); };
   ['kidsGrade', 'kidsDay', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
+
+  /* ---------- «نسخة احتياطية» (22 Dec 2026): read everything the rules let the owner list and save it as one JSON file on this device.
+     Always from the server (getDocsFromServer): getDocs answers with an empty list when offline and the file would look complete.
+     Any error stops it without a file; a group the published rules refuse is named in the message and in the file (`refused`).
+     Not in it: duels, cups (the rules never list them) and the old per-chapter boards. Timestamps are kept as { __ts: ISO }. */
+  const BK = 'si.admin.backup.v1';
+  const bkLast = () => { let v = null; try { v = JSON.parse(localStorage.getItem(BK)); } catch (e) {} $('#bkLast').textContent = v ? `آخر نسخة من هذا الجهاز: ${kidDay(v.t)} (${v.n} ملف)` : 'لم تُنزَّل نسخة من هذا الجهاز بعد.'; };
+  bkLast();
+  $('#bkGo').onclick = async () => {
+    if (!confirm('النسخة تقرأ كل الملفات (آلاف القراءات، وما زاد على الحد المجاني اليومي يُحاسب عليه بسنتات قليلة). تكمل؟')) return;
+    const b = $('#bkGo'), msg = (t, bad) => { $('#bkMsg').textContent = t; $('#bkMsg').style.color = bad ? '' : 'var(--ink)'; }, PAGE = 200;
+    b.disabled = true;
+    const plain = v => v && typeof v.toDate === 'function' ? { __ts: v.toDate().toISOString() }
+      : Array.isArray(v) ? v.map(plain)
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v;
+    const parts = [], counts = {}, refused = [];
+    let total = 0;
+    const read = async (group, path) => {
+      const col = fs.collection(db, ...path); let last = null;
+      for (;;) {
+        const c = [fs.orderBy(fs.documentId()), fs.limit(PAGE)]; if (last) c.splice(1, 0, fs.startAfter(last));
+        const ss = await fs.getDocsFromServer(fs.query(col, ...c));
+        ss.docs.forEach(d => { parts.push((total ? ',\n' : '') + JSON.stringify({ path: path.join('/') + '/' + d.id, data: plain(d.data()) })); total++; });
+        counts[group] = (counts[group] || 0) + ss.docs.length;
+        msg(`جاري القراءة… ${total} ملف`);
+        if (ss.docs.length < PAGE) return;
+        last = ss.docs[ss.docs.length - 1];
+      }
+    };
+    try {
+      msg('جاري القراءة…');
+      const GR = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'p1', 'p2', 'p3'], weeks = [];
+      /* week boards: named by the Saturday that starts the week, and since 6 Dec 2026 by the Friday that ends it */
+      for (const d = new Date(2026, 9, 17); d.getTime() <= Date.now() + 7 * 864e5; d.setDate(d.getDate() + 1)) if (d.getDay() >= 5) weeks.push(dayKey(d.getTime()));
+      const jobs = [
+        ...['progress', 'feedback', 'messages', 'showcase', 'cards', 'photos'].map(k => [k, [[k]]]),
+        ['boards', [['boards', SI.LB.board(), 'scores']]],
+        ['grades', GR.map(g => ['grades', g, 'scores'])],
+        ['weeks', weeks.map(w => ['weeks', w, 'scores'])],
+        ['wgrades', weeks.flatMap(w => GR.map(g => ['wgrades', w + '_' + g, 'scores']))]
+      ];
+      for (const [group, paths] of jobs) {
+        try { for (let i = 0; i < paths.length; i += 6) await Promise.all(paths.slice(i, i + 6).map(p => read(group, p))); }
+        catch (e) { if (group !== 'progress' && e && e.code === 'permission-denied') refused.push(group); else throw e; }
+      }
+      if (!counts.progress) throw new Error('no progress files');
+      const now = new Date(), name = `motafawek-backup_${dayKey(now.getTime())}_${String(now.getHours()).padStart(2, '0')}-${String(now.getMinutes()).padStart(2, '0')}.json`;
+      const head = JSON.stringify({ v: 1, project: window.FIREBASE_CONFIG.projectId, made: now.toISOString(), total, counts, refused });
+      const blob = new Blob([head.slice(0, -1) + ',"docs":[\n', ...parts, '\n]}\n'], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      try { localStorage.setItem(BK, JSON.stringify({ t: now.getTime(), n: total })); } catch (e) {}
+      bkLast();
+      msg(`✅ تم. ${total} ملف، منها ${counts.progress} طالب. الحجم ${(blob.size / 1048576).toFixed(1)} ميجا. ستجد الملف في مجلد التنزيلات.` + (refused.length ? ` لم تسمح القواعد بقراءة: ${refused.join('، ')}.` : ''));
+    } catch (e) {
+      console.warn(e);
+      msg('لم تكتمل النسخة ولم يُنزَّل أي ملف. تأكد من الإنترنت ثم أعد المحاولة.', true);
+    }
+    b.disabled = false;
+  };
 
   /* ---------- «نجوم متفوّق»: put every child's saved points on the board (needs `allow list: if isOwner()` on progress) ---------- */
   $('#starsFill').onclick = async () => {
