@@ -611,7 +611,7 @@ window.CHAPTERS = [
     cover: 'arabic/assets/map_ap1u2.svg', quizBg: 'arabic/assets/bg_ap1u2.svg',
     game: { href: 'arabic-verbs.html', name: "Verb Workshop", nameAr: "ورشة الأفعال", icon: '🛠️', hint: 'Sound and weak verbs, the Egyptian Museum, Al-Akkad, Egyptian heroes and the poem!', hintAr: 'الفعل الصحيح والمعتل، والمتحف المصري الكبير، والعقاد، وأبطال مصر، وقصيدة إبراهيم ناجي!' },
     lessonsAr: ['المتحف المصري الكبير (استماع)', 'أشياء صنعت مني كاتبًا: العقاد (قراءة)', 'بطولات مصرية (قراءة)', 'شباب اليوم.. صناع الغد: إبراهيم ناجي (شعر)'] },
-  { id: 'ap1u3', subject: 'arabic', grade: 'p1', n: 3, title: 'Human Moments', titleAr: 'مواقف إنسانية', icon: '🤲', tint: '#d9efe9', ready: false, bookOrder: true, questMax: 24,
+  { id: 'ap1u3', subject: 'arabic', grade: 'p1', n: 3, title: 'Human Moments', titleAr: 'مواقف إنسانية', icon: '🤲', tint: '#d9efe9', ready: true, bookOrder: true, questMax: 24,
     lessons: ['Listening: Lessons from Life', 'Reading: Mercy That Heals and Knowledge That Shines (Ibn al-Nafis)', 'Reading: A Human in the Age of Technology', 'Poem: A Poet\'s Prayer (Galila Reda)'],
     questionsAr: 'arabic/questions_ap1u3_ar.js',
     art: 'arabic/ap1u3_art.js',
