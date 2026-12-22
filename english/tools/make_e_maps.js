@@ -198,5 +198,8 @@ build('ep2u4', badge3(120, 880, 1.4, 'p2a_artwork') + badge3(1010, 250, 1.4, 'p2
 
 /* ---------- Prep 1 · Unit 1 Life in a Digital World (generated pictures, 22 Dec 2026) ---------- */
 const GEN1A = { blobs: ['#d9effb', '#e2f4dc', '#efe3fb', '#fbf3d6'], land: [[0, '#d9effb'], [.5, '#e3efd8'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#c9e6fa', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
+const LEARN1 = { blobs: ['#efe3fb', '#fbf3d6', '#dff3ea', '#e1effb'], land: [[0, '#efe3fb'], [.5, '#e3efc4'], [1, '#dff3ea']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#e6defa', '#fdf3dc', '#e4f1c8'], hill: ['#bfe3a0', '#a9d68a', '#cdbdf0'] };
 build('ep1u1', badge3(120, 880, 1.4, 'p1d_t_keyboard') + badge3(1010, 250, 1.4, 'p1d_t_headphones') + badge3(190, 330, 1.4, 'p1d_t_microphone') + badge3(640, 1150, 1.3, 'p1d_t_printer') + badge3(1070, 770, 1.4, 'p1d_t_speakers') + badge3(150, 600, 1.2, 'p1d_t_webcam'),
   `${badge3(300, 760, 1.9, 'p1d_tarek_phone')}${badge3(760, 770, 1.7, 'p1d_open_box')}${badge3(1180, 770, 1.8, 'p1d_joury_type')}`, GEN1A);
+build('ep1u2', badge3(120, 880, 1.4, 'p1l_t_mindmap') + badge3(1010, 250, 1.4, 'p1l_t_experiment') + badge3(190, 330, 1.4, 'p1l_t_notes') + badge3(640, 1150, 1.3, 'p1l_t_model') + badge3(1070, 770, 1.4, 'p1l_t_chart') + badge3(150, 600, 1.2, 'p1d_t_headphones'),
+  `${badge3(300, 760, 1.9, 'p1l_vis_map')}${badge3(760, 770, 1.7, 'p1l_door_open')}${badge3(1180, 770, 1.8, 'p1l_kin_lab')}`, LEARN1);

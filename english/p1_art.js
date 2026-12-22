@@ -4,6 +4,10 @@
      freq6         tap chart of the adverbs of frequency (100, 90, 70, 50, 10, 0 %), drawn in code; the words are never written on it
      freqMark      the same chart with "?" over one bar (q.pic.mark = 'fqU')
      photo         (q.pic.src = ['p1d_…'], one to three pictures side by side)
+   Unit 2 "Learning to Learn" (22 Dec 2026): pictures english/assets/p1l_*.webp (job ep1u2).
+     pstudy6       tap picture of six study tools and activities
+     spider6       tap spidergram (main idea in the middle, five legs), drawn in code; no words on it
+     spiderMark    the same spidergram with "?" on one part (q.pic.mark = 'spMid', 'spDev'…)
    Every fig honours q.pic.plain (inner markup only, for the game scene). Screen-reader names describe the picture, never the word the question asks for. */
 (function () {
   'use strict';
@@ -29,6 +33,8 @@
     pdHead: ['p1d_t_headphones', 'two ear cups joined by a band'], pdCam: ['p1d_t_webcam', 'a small round lens on top of a computer'],
     pdMic: ['p1d_t_microphone', 'a silver round head on a small stand'], pdPrint: ['p1d_t_printer', 'a white box with a sheet of paper coming out'],
     pdBoard: ['p1d_t_smartboard', 'a very wide white screen on a classroom wall'], pdSpeak: ['p1d_t_speakers', 'two black boxes with round cones'],
+    psMap: ['p1l_t_mindmap', 'bubbles joined by coloured lines on paper'], psChart: ['p1l_t_chart', 'coloured bars and a circle on paper'], psNotes: ['p1l_t_notes', 'an open notebook with small coloured papers'],
+    psExp: ['p1l_t_experiment', 'glass bottles with coloured liquids'], psModel: ['p1l_t_model', 'a small house made of sticks'], psBooks: ['p1l_t_books', 'a pile of closed covers'],
     pdLap: ['p2e_laptop', 'an open computer that folds'], pdTab: ['p2e_tablet', 'a flat screen lying on a table']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
@@ -47,6 +53,25 @@
   };
   const pdev6 = gridFig(['pdKey', 'pdMouse', 'pdHead', 'pdCam', 'pdMic', 'pdPrint'], 340, 240, 3, 100, 'Six pictures of digital devices');
   const pdev4 = gridFig(['pdBoard', 'pdLap', 'pdSpeak', 'pdTab'], 340, 260, 2, 118, 'Four pictures of digital devices');
+
+  const pstudy6 = gridFig(['psMap', 'psChart', 'psNotes', 'psExp', 'psModel', 'psBooks'], 340, 240, 3, 100, 'Six pictures of study tools and activities');
+
+  /* the spidergram of Unit 2 lesson 3, drawn in code */
+  const SP = [['spMid', 170, 108, 40, 40, 'the circle in the middle'], ['spBen', 170, 25, 46, 17, 'the box at the top'], ['spDev', 282, 66, 46, 17, 'the upper box on the right'], ['spApp', 282, 160, 46, 17, 'the lower box on the right'], ['spStu', 58, 160, 46, 17, 'the lower box on the left'], ['spMed', 58, 66, 46, 17, 'the upper box on the left']];
+  const spRing = i => ringEl(SP[i][1], SP[i][2], SP[i][3] + 6, SP[i][4] + 6);
+  function spiderSvg(mark, plain, label, hots) {
+    let s = plain ? '' : '<rect width="340" height="215" rx="14" fill="#fbf6e6"/>';
+    SP.slice(1).forEach(([, x, y]) => { s += `<path d="M170 108L${x} ${y}" stroke="#46bd8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>`; });
+    SP.forEach(([id, x, y, rx, ry], i) => {
+      const m = mark === id;
+      s += i ? `<rect x="${x - rx}" y="${y - ry}" width="${2 * rx}" height="${2 * ry}" rx="17" fill="${m ? '#fdeab8' : '#fff'}" stroke="#46bd8a" stroke-width="3"/>` : `<circle cx="${x}" cy="${y}" r="${rx}" fill="${m ? '#fdeab8' : '#d8f1e4'}" stroke="#46bd8a" stroke-width="4"/>`;
+      if (m) s += `<text x="${x}" y="${y + 9}" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="900" fill="#e2603f">?</text>`;
+    });
+    if (hots) SP.forEach((p, i) => { s += hot(p[0], p[5], spRing(i)); });
+    return wrap(340, 215, label, s, plain);
+  }
+  const spider6 = q => { const pl = !!(q && q.pic && q.pic.plain); return spiderSvg(null, pl, 'A diagram: a circle joined to five boxes', !pl); };
+  const spiderMark = q => spiderSvg(q && q.pic && q.pic.mark, q && q.pic && q.pic.plain, 'A diagram: a circle joined to five boxes, with a question mark on one part', false);
 
   /* the book's chart of frequency, drawn in code (exact heights) */
   const FQ = [['fqA', 100], ['fqU', 90], ['fqO', 70], ['fqS', 50], ['fqR', 10], ['fqN', 0]];
@@ -73,6 +98,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, photo });
-  window.EP1ART = { FQ, fqRing, PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { pdev6, pdev4, freq6, freqMark, pstudy6, spider6, spiderMark, photo });
+  window.EP1ART = { FQ, fqRing, SP, spRing, PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Styles Trail · Prep 1 · Unit 2 · Learning to Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t044221">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Learning Styles Trail!</noscript>
+<script src="firebase-config.js?v=20261222t044221"></script>
+<script src="chapters.js?v=20261222t044221"></script>
+<script src="common.js?v=20261222t044221"></script>
+<script src="english/p1_art.js?v=20261222t044221"></script>
+<script src="game_kit.js?v=20261222t044221"></script>
+<script>
+(() => {
+'use strict';
+/* Learning Styles Trail · the game of English Prep 1, Unit 2 "Learning to Learn" (ministry book "English Preparatory Schools, Year One, Term 1", pp 28-39).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1l_*.webp, a few p1d_* of Unit 1). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the study tool (lesson 1 words).
+   Stage 2 (Missions): 1 three kinds of learners (lesson 1) · 2 tap the WRONG word, then can / can't and the present continuous (lesson 2) · 3 learning together + tap the spidergram (lesson 3)
+                       4 the invisible bridge: every answer makes one plank appear (lesson 4) · 5 my learning plan, period or question mark, capital letters (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): visual, auditory or kinesthetic? (lesson 1). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي'], ['اعبر', 'اعبري'], ['امسك', 'امسكي'], ['ابني', 'ابني'], ['اسمع', 'اسمعي'], ['تعرّف', 'تعرّفي'], ['اتعرّف', 'اتعرّفي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('((?:^|[\\s«(،.!؟:])و?)' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.locks ? -6 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.locks) s += locksSvg(sc.locks[0], sc.locks[1]);
+  return s;
+}
+/* the invisible bridge: `open` of `n` planks can be seen (mission 4) */
+function locksSvg(open, n) {
+  const W = 268, w = W / n; let s = `<path d="M22 256q148 18 296 0" fill="none" stroke="#b57b12" stroke-width="3" opacity="${open ? 1 : .25}"/>`;
+  for (let i = 0; i < n; i++) { const x = 36 + i * w, o = i < open; s += `<rect x="${x + 2}" y="258" width="${w - 4}" height="16" rx="5" fill="${o ? '#f2b134' : 'none'}" stroke="${o ? '#b57b12' : '#23799f'}" stroke-width="2"${o ? '' : ' stroke-dasharray="4 5" opacity=".45"'}/>`; }
+  return s;
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the TAP-THE-WORD game (wrong verb, missing capital): every word can be tapped; sc.fix = the corrected word */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 196 : 212, 38);
+const capSvg = () => {   // when solved, the row is laid out again with the corrected word
+  if (!sc.done) return board() + capPos().map(o => word(o)).join('');
+  let i = 0; const rows = sc.rows.map(r => r.map(w => (i++ === sc.bad ? sc.fix : w)));
+  return board() + flow(rows, 13, 212, 38).map(o => word(o, o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+};
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'spider') return bg() + `<g transform="translate(0 42)">${D.spider6({ pic: { plain: true } })}</g>`;
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u2', logo: '🧠', title: ['Learning Styles Trail', 'درب طرق التعلم'], sub: ['Unit 2 · Learning to Learn', 'الوحدة 2 · نتعلم كيف نتعلم'],
+  bg: 'english/assets/bg_ep1u2.svg', bgc: '#efe3fb', label: ['Learning styles, verbs, a spidergram and an invisible bridge', 'طرق التعلم والأفعال ومخطط العنكبوت والجسر الخفي'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.locks) sc.locks[0]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; locks = the box of mission 4 */
+async function gaps(list, locks) {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, locks: locks ? [k, list.length] : null }, 'Choose the word.', 'اختار الكلمة.', opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans))); k++; }
+}
+async function tapWord([f, rows, bad, fix, hEn, hAr], en, ar) {
+  set('cap', { photos: [f], rows, bad, fix, done: false });
+  g.say(T(en, ar), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(fix) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1l_tidy_desk' });
+  g.say(T('Welcome! Today we learn how to learn. First, find the study tools.', 'أهلًا بيك! النهارده هنتعلم إزاي نتعلم. الأول لاقي أدوات المذاكرة.'), 'wave');
+  await g.next();
+  await tapIt('pstudy6', 'psBooks', `Tap the ${kw('books')}.`, `اضغط على ${L(kw('books'))}.`, 'You read them.', 'بتقرا فيها.', 'books');
+  await tapIt('pstudy6', 'psNotes', `Tap the ${kw('colorful notes')}.`, `اضغط على ${L(kw('colorful notes'))}.`, 'They are in a notebook.', 'موجودة في كراسة.', 'colorful notes');
+  await tapIt('pstudy6', 'psExp', `Tap the ${kw('experiment')}.`, `اضغط على ${L(kw('experiment'))}.`, 'You do it in the science lab.', 'بتعملها في معمل العلوم.', 'experiment');
+  await tapIt('pstudy6', 'psModel', `Tap the ${kw('model')}.`, `اضغط على ${L(kw('model'))}.`, 'You build it with your hands.', 'بتبنيه بإيدك.', 'model');
+  await tapIt('pstudy6', 'psChart', `Tap the ${kw('charts')}.`, `اضغط على ${L(kw('charts'))}.`, 'They show numbers with coloured bars.', 'بتعرض الأرقام بأعمدة ملونة.', 'charts');
+  await tapIt('pstudy6', 'psMap', `Tap the ${kw('mind map')}.`, `اضغط على ${L(kw('mind map'))}.`, 'The main idea is in the middle, with lines around it.', 'الفكرة الأساسية في النص وحواليها خطوط.', 'mind map');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Different Ways People Learn, p 29
+  set('photo', { img: 'p1l_vis_pens' });
+  g.say(T('Mission 1: every person learns differently. Meet the three kinds of learners!', 'المهمة ١: كل واحد بيتعلم بطريقة مختلفة. تعرّف على أنواع المتعلمين التلاتة!'), 'point'); await g.next();
+  await gaps([['p1l_vis_pens', ['Visual learners like to', 'use colorful ___.'], ['notes', 'music', 'models'], 'notes', 'He writes them on the page.', 'بيكتبها في الصفحة.'],
+    ['p1l_vis_map', ['She learns best by seeing.', 'She is a ___ learner.'], ['visual', 'auditory', 'kinesthetic'], 'visual', 'This word is about sight.', 'الكلمة دي عن النظر.'],
+    ['p1l_aud_teacher', ['Auditory learners like to hear', '___ from teachers.'], ['explanations', 'charts', 'pictures'], 'explanations', 'The teacher makes the idea clear.', 'المدرّسة بتوضّح الفكرة.'],
+    ['p1l_aud_repeat', ['He repeats information', 'out loud to ___ it.'], ['remember', 'draw', 'forget'], 'remember', 'He wants to keep it in his head.', 'عايز يفضل في دماغه.'],
+    ['p1l_kin_lab', ['He learns best by moving and', 'touching. He is a ___ learner.'], ['kinesthetic', 'visual', 'auditory'], 'kinesthetic', 'This word is about hands-on activities.', 'الكلمة دي عن الأنشطة العملية.'],
+    ['p1l_kin_model', ['Kinesthetic learners like', 'to ___ models.'], ['build', 'hear', 'read'], 'build', 'Look at her hands.', 'بص على إيديها.']]);
+}
+async function mission2() {   // can / can't and the present continuous, p 31
+  set('photo', { img: 'p1l_playground' });
+  g.say(T('Mission 2: catch the wrong word! One word in each sentence is a mistake.', 'المهمة ٢: امسك الكلمة الغلط! في كل جملة كلمة واحدة غلط.'), 'point'); await g.next();
+  for (const x of [['p1l_swim', [['She', 'can', 'swims'], ['very', 'well.']], 2, 'swim', 'After “can” the verb has no ending.', 'بعد can الفعل بييجي من غير إضافات.'],
+    ['p1l_revise_cards', [["I’m", 'learn', 'new', 'words'], ['at', 'the', 'moment.']], 1, 'learning', '“at the moment”: the verb needs an ending.', 'الجملة عن دلوقتي، فالفعل محتاج نهاية.'],
+    ['p1l_playground', [['They', 'were', 'playing'], ['football', 'right', 'now.']], 1, 'are', '“right now” is the present, not the past.', 'الجملة عن دلوقتي، مش عن الماضي.']]) await tapWord(x, 'Tap the wrong word.', 'اضغط على الكلمة الغلط.');
+  await gaps([['p1l_sleep', ['We ___ remember well when', 'we get enough sleep.'], ['can', 'can’t'], 'can', 'Sleep is good for your memory.', 'النوم مفيد للذاكرة.'],
+    ['p1l_distracted', ['We ___ understand well', 'when we are distracted.'], ['can', 'can’t'], 'can’t', 'Is he thinking about his book?', 'هو مركّز في كتابه؟'],
+    ['p1l_layla_app', ['Layla ___ an app to learn', 'words at the moment.'], ['is using', 'uses', 'are using'], 'is using', 'One girl, and it is happening now.', 'بنت واحدة، والكلام عن دلوقتي.'],
+    ['p1l_students_library', ['The students ___', 'for the exams now.'], ['are revising', 'is revising', 'revise'], 'are revising', '“The students” = they.', 'الطلاب جمع، زي they.'],
+    ['p1l_runner', ['He ___ hard to get ready', 'for the competition now.'], ['is practicing', 'are practicing', 'practice'], 'is practicing', 'Which form of “be” goes with “he”?', 'أي شكل من be بييجي مع he؟']]);
+}
+async function mission3() {   // Benefits of Learning Together, pp 32-33
+  set('photo', { img: 'p1l_group_talk' });
+  g.say(T('Mission 3: learning together! Help the team.', 'المهمة ٣: نتعلم مع بعض! ساعد الفريق.'), 'point'); await g.next();
+  await gaps([['p1l_group_talk', ['When students work in groups,', 'they ___ opinions.'], ['share', 'hide', 'lose'], 'share', 'Everyone tells the others.', 'كل واحد بيقول للتانيين.'],
+    ['p1l_present', ['Teamwork helps students', 'to be ___.'], ['confident', 'afraid', 'late'], 'confident', 'He speaks and he is not afraid.', 'بيتكلم ومش خايف.'],
+    ['p1l_leader', ['Teamwork teaches students', 'cooperation and ___.'], ['leadership', 'dictation', 'distraction'], 'leadership', 'She guides her team.', 'بتقود فريقها.'],
+    ['p1l_friends_walk', ['Learning with others helps', 'students make new ___.'], ['friends', 'phones', 'mistakes'], 'friends', 'Look how the two boys walk together.', 'بص على الولدين وهم ماشيين مع بعض.'],
+    ['p1l_tablets_group', ['Students can use ___ to find', 'information about their work.'], ['apps', 'chairs', 'snacks'], 'apps', 'They are programs on the tablet.', 'برامج على التابلت.']]);
+  const spots = () => E.SP.map((p, i) => ({ id: p[0], name: p[5], ring: `<g transform="translate(0 42)">${E.spRing(i)}</g>` }));
+  set('spider');
+  g.say(T('The team draws a spidergram. Tap the place of the <b class="kw">main idea</b>.', `الفريق بيرسم مخطط العنكبوت. اضغط على مكان ${L(kw('main idea'))}.`), 'think');
+  await g.spot(spots(), 'spMid', { hint: T('It is the body of the spider.', 'هو جسم العنكبوت.'), ok: T('The main idea is in the middle.', 'الفكرة الأساسية في النص.') });
+}
+async function mission4() {   // The Power of Unity, pp 34-35
+  set('photo', { img: 'p1l_gap' });
+  g.say(T('Mission 4: the bridge is invisible! Every right word makes one part of it appear.', 'المهمة ٤: الجسر خفي! كل كلمة صح بتخلّي جزء منه يظهر.'), 'point'); await g.next();
+  await gaps([['p1l_gap', ['Nobody can see the bridge.', 'It is ___.'], ['invisible', 'golden', 'noisy'], 'invisible', 'It cannot be seen.', 'محدش يقدر يشوفه.'],
+    ['p1l_bridge', ['Sara: “___ means we listen', 'and care for each other.”'], ['Respect', 'Ambition', 'Fear'], 'Respect', 'We show it to our friends and parents.', 'بنعامل بيه أصحابنا وأهلنا.'],
+    ['p1l_bridge', ['Zain: “___ means we', 'believe in our success.”'], ['Ambition', 'Respect', 'Fear'], 'Ambition', 'A strong desire to achieve.', 'رغبة قوية في النجاح.'],
+    ['p1l_hesitate', ['Omar: “___ means we try', 'even when we are scared.”'], ['Courage', 'Respect', 'Kindness'], 'Courage', 'Brave people have it.', 'موجودة عند الناس الشجاعة.'],
+    ['p1l_hesitate', ['When Omar hesitated, his', 'friends ___ him on.'], ['cheered', 'laughed', 'left'], 'cheered', 'They encouraged him.', 'شجّعوه.']], true);
+  set('photo', { img: 'p1l_door_closed' });
+  g.say(T('The bridge is complete! But look: a golden door. How can they open it?', 'الجسر كمل! بس بص: باب دهبي. هيفتحوه إزاي؟'), 'point'); await g.next();
+  await gaps([['p1l_door_closed', ['“___ opens every door.', 'Never give up.”'], ['Determination', 'Distraction', 'Hesitation'], 'Determination', 'The quality of people who don’t stop trying.', 'صفة الناس اللي مش بتبطّل تحاول.'],
+    ['p1l_sing', ['“Let’s sing together.', 'Maybe ___ is the key.”'], ['unity', 'music', 'sleep'], 'unity', 'Being together as one team.', 'إننا نبقى فريق واحد.']]);
+  set('photo', { img: 'p1l_door_open' });
+  g.say(T('They sang, and the golden door opened!', 'غنّوا مع بعض، والباب الدهبي اتفتح!'), 'celebrate'); await g.next();
+}
+async function mission5() {   // My Learning Plan + punctuation, pp 36-37
+  set('photo', { img: 'p1l_write_home' });
+  g.say(T('Mission 5: complete the learning plan, then fix the sentences!', 'المهمة ٥: كمّل خطة التعلم، وبعدين صلّح الجمل!'), 'point'); await g.next();
+  await gaps([['p1l_front_seat', ['I try to ___ at the front', 'to see the board clearly.'], ['sit', 'sleep', 'swim'], 'sit', 'You do it on a chair.', 'بتعملها على كرسي.'],
+    ['p1l_watch_laptop', ['Sometimes, I can ___', 'videos to help me.'], ['watch', 'write', 'eat'], 'watch', 'With your eyes and ears.', 'بعينك وودنك.'],
+    ['p1l_talk_girls', ['I always ___ to my', 'friends in English.'], ['talk', 'draw', 'watch'], 'talk', 'You use your voice.', 'بتستخدم صوتك.']]);
+  const marks = async (f, lines, ans, hEn, hAr) => {
+    set('card', { photos: [f], lines }); g.say(T('Which mark is missing?', 'أي علامة ناقصة؟'), 'think');
+    const full = line(lines, kw(ans)), NAME = { '.': 'a period  ( . )', '?': 'a question mark  ( ? )' };
+    await g.choice({ options: [NAME['.'], NAME['?']], correct: NAME[ans], hint: T(hEn, hAr), ok: T(full, L(full)), reveal: () => { sc.fill = ans; g.paint(); } });
+  };
+  await marks('p1l_little_boy', ['My brother Adel is', '8 years old___'], '.', 'It gives information.', 'الجملة بتدّي معلومة.');
+  await marks('p1l_helper', ['Can you help me with', 'this problem___'], '?', 'He is asking for help.', 'هو بيطلب مساعدة.');
+  for (const x of [['p1d_street_friends', [['I', 'live', 'in', 'tahrir'], ['Street.']], 3, 'Tahrir', 'It is the name of a place.', 'اسم مكان.'],
+    ['p1l_doctor', [['nada’s', 'father', 'is'], ['a', 'doctor.']], 0, 'Nada’s', 'Look at the beginning of the sentence.', 'بص على أول الجملة.']]) await tapWord(x, 'Tap the word that needs a capital letter.', 'اضغط على الكلمة اللي محتاجة حرف كبير.');
+}
+async function mission6() {   // Roundtable and assessment, pp 38-39
+  set('photo', { img: 'p1l_share_journal' });
+  g.say(T('Mission 6: make your learning journal and share it with your group!', 'المهمة ٦: اعمل دفتر التعلم بتاعك وشاركه مع مجموعتك!'), 'point'); await g.next();
+  await gaps([['p1l_journal', ['Make your journal ___ with', 'drawings, colors, or pictures.'], ['creative', 'empty', 'late'], 'creative', 'New and beautiful ideas.', 'أفكار جديدة وجميلة.'],
+    ['p1l_focus', ['Set at least one ___', 'to become a better learner.'], ['goal', 'page', 'game'], 'goal', 'Something you want to reach.', 'حاجة بنحاول نوصل لها.'],
+    ['p1l_tidy_desk', ['You should ___', 'your time to succeed.'], ['organize', 'waste', 'dry'], 'organize', 'Put things in order.', 'ترتيب الحاجات.'],
+    ['p1l_girls_sing', ['Listen!', 'The girls ___.'], ['are singing', 'is singing', 'sing'], 'are singing', '“The girls” = they, and it is now.', 'البنات جمع، والكلام عن دلوقتي.'],
+    ['p1l_math_girl', ['She ___ for her', 'math test right now.'], ['is studying', 'are studying', 'studies'], 'is studying', 'One girl, right now.', 'بنت واحدة، ودلوقتي.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('photo', { img: 'p1l_students_library' });
+  const buttons = [{ label: T('Visual 👁️', 'Visual 👁️'), value: 'v', c: 0 }, { label: T('Auditory 👂', 'Auditory 👂'), value: 'a', c: 1 }, { label: T('Kinesthetic ✋', 'Kinesthetic ✋'), value: 'k', c: 2 }];
+  const W = [['I make charts.', 'v', 't_chart'], ['I use colorful notes.', 'v', 'vis_pens'], ['I draw mind maps.', 'v', 'vis_map'], ['I like to read books.', 'v', 't_books'],
+    ['I discuss topics with friends.', 'a', 'aud_talk'], ['I repeat information out loud.', 'a', 'aud_repeat'], ['I listen to music while studying.', 'a', 'aud_music'], ['I like my teacher’s explanations.', 'a', 'aud_teacher'],
+    ['I do experiments.', 'k', 'kin_lab'], ['I build models.', 'k', 'kin_model'], ['I take breaks to move around.', 'k', 'kin_break'], ['I use my hands to help me think.', 'k', 't_model']];
+  const WHY = { v: ['They learn by seeing.', 'بيتعلموا بالنظر.'], a: ['They learn by hearing.', 'بيتعلموا بالسمع.'], k: ['They learn by moving and touching.', 'بيتعلموا بالحركة واللمس.'] };
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p1l_' + p), box: '0 0 100 100', why: T(...WHY[ans]) }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Which learner is it?', 'أي نوع من المتعلمين؟'),
+    intro: T('Speed Round! Visual, auditory or kinesthetic? Be quick!', 'جولة السرعة! visual ولا auditory ولا kinesthetic؟ بسرعة!'),
+    think: T('Eyes, ears or hands?', 'بالعين ولا بالودن ولا بالإيد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Find the study tools, meet the three kinds of learners, catch the wrong verb, cross the invisible bridge and fix the punctuation. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! لاقي أدوات المذاكرة، وتعرّف على أنواع المتعلمين التلاتة، وامسك الفعل الغلط، واعبر الجسر الخفي، وصلّح علامات الترقيم. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the three learning styles, can and can’t, the present continuous, the power of unity and the period and question mark. Next, try the questions of this unit.', 'بقيت تعرف طرق التعلم التلاتة، وcan وcan’t، والمضارع المستمر، وقوة الاتحاد، والنقطة وعلامة الاستفهام. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
