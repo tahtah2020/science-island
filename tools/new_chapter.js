@@ -161,7 +161,7 @@ g.run({
 console.log(`
 Still by hand:
  1. write the ideas in ${langs.map(l => qf[l]).join(' and ')} (from the book pages)
- 2. new tap pictures → ${art || D + grade + '_art.js'} (window.CH_DIAGRAMS), their targets in TAPS (tools/check_questions.js), Arabic labels in TAP (admin.html)
+ 2. new tap pictures → ${art || D + grade + '_art.js'} (window.CH_DIAGRAMS), their targets in TAPS (tools/check_questions.js)
  3. ${game ? `the scene and stages of ${game}; ` : ''}map and background: ${D}assets/map_${id}.svg, ${D}assets/bg_${id}.svg from ${D}tools/make_*_maps.js
  4. a monthly test that includes it? window.EXAMS in chapters.js
  5. node tools/check_questions.js → node tools/smoke_test.js ${id} → set ready: true → node tools/release.js --title "…" --item "…"

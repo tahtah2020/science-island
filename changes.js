@@ -1,8 +1,12 @@
 /* What changed on the site, newest first. Shown on admin.html under "آخر التعديلات".
    Each item: text (Arabic), and optional links [{label, href}] that open the change directly.
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
-   A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
+   A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'لوحة الأدمن: آخر 10 تعديلات فقط، وحذف قسم الأسئلة',
+    items: [
+      { text: 'معاينة الأسئلة متاحة من لوحة المتابعة', links: [{ label: 'لوحة المتابعة', href: 'progress.html' }] }
+    ] },
   { date: '2026-12-22', title: 'لوحة الأدمن: زر «تنزيل نسخة احتياطية»',
     items: [
       { text: 'ينزّل ملفًا واحدًا فيه تقدّم الطلاب والنقاط والتقييمات والرسائل والصور', links: [{ label: 'لوحة الأدمن', href: 'admin.html' }] }
