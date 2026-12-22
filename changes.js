@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'رسائل الاختبارات والمراجعة النهائية بالفصحى',
+    items: [
+      { text: 'كل رسائل صفحة الاختبار والنتيجة وشرح طريقة الامتحان أصبحت بالعربية الفصحى، للبنين والبنات' },
+      { text: 'صوت ريشو في الاختبارات يستخدم العبارات الفصحى فقط' }
+    ] },
   { date: '2026-12-22', title: 'إنجليزي أولى إعدادي: الوحدة 4 «Smart Choices» (مقفولة للمراجعة)',
     items: [
       { text: '220 سؤالًا في 6 دروس وتلميح لكل سؤال' },

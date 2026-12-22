@@ -443,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261222t054532"></script>
-<script src="chapters.js?v=20261222t054532"></script>
-<script src="common.js?v=20261222t054532"></script>
+<script src="firebase-config.js?v=20261222t065612"></script>
+<script src="chapters.js?v=20261222t065612"></script>
+<script src="common.js?v=20261222t065612"></script>
 <script>
 (() => {
 'use strict';
@@ -457,6 +457,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = SI.esc, T = SI.T, G = SI.G, AR = SI.isAr();
+/* owner, 22 Dec 2026: monthly tests and the final review speak formal Arabic only (no colloquial). F(formal, usual) picks the wording on the shared question screens. */
+const FORMAL = /^#exam\b/.test(location.hash), F = (formal, usual) => FORMAL ? formal : usual;
 
 /* ---------- per-player review schedule (Leitner boxes), sound, mute ---------- */
 const CH = SI.chapter() || {};                             // the chapter being played (questions come from CH.questions)
@@ -723,7 +725,7 @@ function ask(q) {
     const retry = !timed && !q.oneTry, allowed = retry ? Infinity : timed ? 1 : (q.tries || 1), canRetry = () => tries < allowed;
     /* q.hint (optional): a clue that never gives the answer. A «💡 Hint» button shows it, and it is shown by itself after a wrong try */
     const hintHTML = () => `💡 <b>${T('Hint', 'تلميح')}:</b> ${esc(q.hint)}`;
-    const tryAgain = () => say(q.hint ? T('Not quite. ', G('قرّبت! ', 'قرّبتي! ')) + hintHTML() : T('Not quite. Try again!', G('قرّبت! جرّب تاني.', 'قرّبتي! جرّبي تاني.')), 'think');
+    const tryAgain = () => say(q.hint ? T('Not quite. ', F('إجابة غير صحيحة. ', G('قرّبت! ', 'قرّبتي! '))) + hintHTML() : T('Not quite. Try again!', F(G('إجابة غير صحيحة. حاول مرة أخرى.', 'إجابة غير صحيحة. حاولي مرة أخرى.'), G('قرّبت! جرّب تاني.', 'قرّبتي! جرّبي تاني.'))), 'think');
     const finish = (correct, firstTry, timeout = false) => {
       if (finished) return; finished = true;
       $('#hintSlot').innerHTML = '';
@@ -820,14 +822,14 @@ function ask(q) {
       const pairs = {}; let selLeft = null;
       const cols = mk('div', 'cols');
       const lc = mk('div', 'choices'), rc = mk('div', 'choices');
-      lc.appendChild(mk('div', 'colhead', T('Tap one here…', 'اضغط على واحدة هنا…'))); rc.appendChild(mk('div', 'colhead', T('…then its partner here', '…وبعدين على ما يناسبها هنا')));
+      lc.appendChild(mk('div', 'colhead', T('Tap one here…', 'اضغط على واحدة هنا…'))); rc.appendChild(mk('div', 'colhead', T('…then its partner here', F('…ثم على ما يناسبها هنا', '…وبعدين على ما يناسبها هنا'))));
       const lb = q.left.map((t, i) => { const b = optBtn(esc(t) + '</span><span class="num">'); b.dataset.li = i; b.onclick = () => { if (finished) return; selLeft = i; sfx.tick(); paint(); }; lc.appendChild(b); return b; });
       const rview = shuffle(q.right.map((_, i) => i));
       const rb = {};
       rview.forEach(ri => {
         const b = optBtn(esc(q.right[ri]) + '</span><span class="num">'); b.dataset.ri = ri;
         b.onclick = () => {
-          if (finished || selLeft === null) { if (selLeft === null && !finished) say(T('First tap an item on the left.', 'اضغط الأول على كلمة من العمود الأول.'), 'point'); return; }
+          if (finished || selLeft === null) { if (selLeft === null && !finished) say(T('First tap an item on the left.', F(G('اضغط أولًا على كلمة من العمود الأول.', 'اضغطي أولًا على كلمة من العمود الأول.'), 'اضغط الأول على كلمة من العمود الأول.')), 'point'); return; }
           for (const k in pairs) if (pairs[k] === ri) delete pairs[k];
           pairs[selLeft] = ri; selLeft = null; sfx.tick(); paint();
           check.disabled = Object.keys(pairs).length !== q.left.length;
@@ -911,8 +913,8 @@ function ask(q) {
         if (!ok && canRetry()) {   // flash the wrong picks and drop them; a missing right one just needs another pick
           sfx.bad();
           const wrongs = btns.filter(b => picked.has(+b.dataset.oi) && !q.answer.includes(+b.dataset.oi));
-          say(wrongs.length ? T('Some of these are not right. Try again!', G('في اختيارات مش صح. جرّب تاني!', 'في اختيارات مش صح. جرّبي تاني!'))
-            : T('Right so far, but there is more. Pick the rest!', G('صح لحد دلوقتي، بس لسه في كمان. كمّل!', 'صح لحد دلوقتي، بس لسه في كمان. كمّلي!')), 'think');
+          say(wrongs.length ? T('Some of these are not right. Try again!', F(G('بعض الاختيارات غير صحيح. حاول مرة أخرى!', 'بعض الاختيارات غير صحيح. حاولي مرة أخرى!'), G('في اختيارات مش صح. جرّب تاني!', 'في اختيارات مش صح. جرّبي تاني!')))
+            : T('Right so far, but there is more. Pick the rest!', F(G('اختياراتك صحيحة، ولكن توجد إجابات أخرى. أكمل!', 'اختياراتك صحيحة، ولكن توجد إجابات أخرى. أكملي!'), G('صح لحد دلوقتي، بس لسه في كمان. كمّل!', 'صح لحد دلوقتي، بس لسه في كمان. كمّلي!'))), 'think');
           wrongs.forEach(b => { b.classList.add('bad'); b.disabled = true; });
           setTimeout(() => { if (finished) return; wrongs.forEach(b => { picked.delete(+b.dataset.oi); b.classList.remove('bad', 'sel'); b.disabled = false; b.setAttribute('aria-pressed', 'false'); }); check.disabled = !picked.size; }, 1400);
           return;
@@ -930,10 +932,10 @@ function ask(q) {
       const place = q.items.map(() => -1), order = shuffle(q.items.map((_, i) => i));
       let sel = order[0];
       if (q.poc) area.appendChild(mk('div', 'poc', `${T('Point of comparison', 'وجه المقارنة')}: <b>${esc(q.poc)}</b>`));
-      const now = mk('div', 'tnow', `<div class="helpline"></div><div class="slot1"></div><div class="tgo" aria-hidden="true">👇 ${T('Tap its column', G('اضغط على العمود بتاعها', 'اضغطي على العمود بتاعها'))}</div>`);
+      const now = mk('div', 'tnow', `<div class="helpline"></div><div class="slot1"></div><div class="tgo" aria-hidden="true">👇 ${T('Tap its column', F(G('اضغط على العمود المناسب', 'اضغطي على العمود المناسب'), G('اضغط على العمود بتاعها', 'اضغطي على العمود بتاعها')))}</div>`);
       const nowLab = now.firstElementChild, nowSlot = now.children[1];
       const tbl = mk('div', 'tbl'); tbl.style.setProperty('--n', q.cols.length);
-      const waitLab = mk('div', 'helpline wait', T('Next cards', 'البطاقات الجاية'));
+      const waitLab = mk('div', 'helpline wait', T('Next cards', F('البطاقات التالية', 'البطاقات الجاية')));
       const pool = mk('div', 'pool');
       const tools = mk('div', 'tools');
       const check = mk('button', 'btn primary', T('Check ✓', 'تحقق ✓')); check.type = 'button'; check.disabled = true;
@@ -950,7 +952,7 @@ function ask(q) {
         const d = mk('div', 'tcol', `<div class="th">${esc(c)}</div><div class="drop"></div>`); d.dataset.ci = ci; d.setAttribute('role', 'button'); d.tabIndex = 0; d.setAttribute('aria-label', c);
         const put = () => {
           if (finished) return;
-          if (sel === null) { say(T('All the cards are in the table. Press <b>Check</b>, or tap a card to move it.', G('كل البطاقات في الجدول. اضغط <b>تحقق</b>، أو اضغط على بطاقة علشان تنقلها.', 'كل البطاقات في الجدول. اضغطي <b>تحقق</b>، أو اضغطي على بطاقة علشان تنقليها.')), 'point'); return; }
+          if (sel === null) { say(T('All the cards are in the table. Press <b>Check</b>, or tap a card to move it.', F(G('كل البطاقات في الجدول. اضغط <b>تحقق</b>، أو اضغط على بطاقة لنقلها.', 'كل البطاقات في الجدول. اضغطي <b>تحقق</b>، أو اضغطي على بطاقة لنقلها.'), G('كل البطاقات في الجدول. اضغط <b>تحقق</b>، أو اضغط على بطاقة علشان تنقلها.', 'كل البطاقات في الجدول. اضغطي <b>تحقق</b>، أو اضغطي على بطاقة علشان تنقليها.'))), 'point'); return; }
           place[sel] = ci; const next = order.find(ii => place[ii] < 0);
           sel = next === undefined ? null : next; sfx.tick(); paint();
         };
@@ -963,8 +965,8 @@ function ask(q) {
         const left = place.filter(v => v < 0).length;
         cols.forEach(c => c.classList.toggle('ready', sel !== null));
         now.classList.toggle('done', sel === null);
-        nowLab.textContent = sel !== null ? T(`Where does this card go? (${q.items.length - left + 1} of ${q.items.length})`, `البطاقة دي مكانها فين؟ (${q.items.length - left + 1} من ${q.items.length})`)
-          : T('All done! Press Check. To change a card, tap it.', G('خلصت! اضغط تحقق. ولو عايز تغيّر بطاقة اضغط عليها.', 'خلصتي! اضغطي تحقق. ولو عايزة تغيّري بطاقة اضغطي عليها.'));
+        nowLab.textContent = sel !== null ? T(`Where does this card go? (${q.items.length - left + 1} of ${q.items.length})`, `${F('أين مكان هذه البطاقة؟', 'البطاقة دي مكانها فين؟')} (${q.items.length - left + 1} من ${q.items.length})`)
+          : T('All done! Press Check. To change a card, tap it.', F(G('اكتمل الجدول! اضغط تحقق. ولتغيير بطاقة اضغط عليها.', 'اكتمل الجدول! اضغطي تحقق. ولتغيير بطاقة اضغطي عليها.'), G('خلصت! اضغط تحقق. ولو عايز تغيّر بطاقة اضغط عليها.', 'خلصتي! اضغطي تحقق. ولو عايزة تغيّري بطاقة اضغطي عليها.')));
         waitLab.hidden = pool.hidden = !pool.children.length;
         check.disabled = left > 0;
       };
@@ -1027,11 +1029,11 @@ function ask(q) {
         if (same(val)) { box.classList.add('lock'); lockAll(); finish(true, tries === 1); return; }
         if (tries >= maxTries) {   // show the child's own number crossed out above the right one, so it is clear which number was marked wrong (owner, 12 Dec 2026)
           const was = val; lockAll(); val = ans; paintBox(); box.classList.add('lock');
-          box.insertAdjacentHTML('afterbegin', `<span class="was" dir="${AR ? 'rtl' : 'ltr'}">${T('Your answer', 'إجابتك')}: <bdi dir="ltr"><s>${esc(dg(was))}</s></bdi> ✗ — ${T('the right answer', 'الإجابة الصح')}:</span>`);
+          box.insertAdjacentHTML('afterbegin', `<span class="was" dir="${AR ? 'rtl' : 'ltr'}">${T('Your answer', 'إجابتك')}: <bdi dir="ltr"><s>${esc(dg(was))}</s></bdi> ✗ — ${T('the right answer', F('الإجابة الصحيحة', 'الإجابة الصح'))}:</span>`);
           finish(false, false); return;
         }
         sfx.bad(); box.classList.add('bad'); val = ''; paintBox(); box.classList.add('bad');
-        say(q.hint ? T('Not quite. ', G('قرّبت! ', 'قرّبتي! ')) + hintHTML() : T('Not quite. Check your number and try again!', G('قرّبت! راجع الرقم وجرّب تاني.', 'قرّبتي! راجعي الرقم وجرّبي تاني.')), 'think');
+        say(q.hint ? T('Not quite. ', F('إجابة غير صحيحة. ', G('قرّبت! ', 'قرّبتي! '))) + hintHTML() : T('Not quite. Check your number and try again!', F(G('إجابة غير صحيحة. راجع العدد وحاول مرة أخرى.', 'إجابة غير صحيحة. راجعي العدد وحاولي مرة أخرى.'), G('قرّبت! راجع الرقم وجرّب تاني.', 'قرّبتي! راجعي الرقم وجرّبي تاني.'))), 'think');
       };
       reveal = () => { lockAll(); val = ans; paintBox(); box.classList.add('lock'); };
       keyHandler = e => {
@@ -1090,7 +1092,7 @@ function ask(q) {
         sfx.bad();
         slots.forEach(S => { if (same(S.tile.ch, S.ch)) S.lock = true; else empty(S); });
         paint();
-        say(T('The green letters are in the right place. Try the others again!', G('الحروف الخضراء في مكانها الصح. جرّب الباقي تاني!', 'الحروف الخضراء في مكانها الصح. جرّبي الباقي تاني!')), 'think');
+        say(T('The green letters are in the right place. Try the others again!', F(G('الحروف الخضراء في مكانها الصحيح. حاول مرة أخرى في باقي الحروف!', 'الحروف الخضراء في مكانها الصحيح. حاولي مرة أخرى في باقي الحروف!'), G('الحروف الخضراء في مكانها الصح. جرّب الباقي تاني!', 'الحروف الخضراء في مكانها الصح. جرّبي الباقي تاني!'))), 'think');
       };
       reveal = () => { showAnswer(); done(); };
       keyHandler = e => {
@@ -1110,7 +1112,7 @@ function ask(q) {
       const maxTries = 2, line = [];
       const cards = shuffle(q.parts.map((t, i) => ({ t, i })).concat((q.extra || []).map(t => ({ t, i: -1 }))));
       area.appendChild(mk('div', 'helpline', T('Tap the cards in order to build the answer', 'اضغط على البطاقات بالترتيب لتكوّن الإجابة')));
-      const lineEl = mk('div', 'line'); lineEl.dataset.empty = T('Your answer will appear here…', 'إجابتك هتظهر هنا…');
+      const lineEl = mk('div', 'line'); lineEl.dataset.empty = T('Your answer will appear here…', F('ستظهر إجابتك هنا…', 'إجابتك هتظهر هنا…'));
       const pool = mk('div', 'pool');
       const tools = mk('div', 'tools');
       const clear = mk('button', 'btn', T('↺ Clear', '↺ امسح')); clear.type = 'button'; clear.disabled = true;
@@ -1133,9 +1135,9 @@ function ask(q) {
         if (tries >= maxTries) { done(false); showModel(); finish(false, false); return; }
         sfx.bad(); lineEl.classList.add('bad');
         const stray = line.some(c => c.i < 0), missing = q.parts.some((_, i) => !line.some(c => c.i === i));
-        say(stray ? T('One of your cards does not belong in the answer. Tap it to take it out, then check again.', G('فيه بطاقة مش من الإجابة. اضغط عليها علشان تشيلها وجرّب تاني.', 'فيه بطاقة مش من الإجابة. اضغطي عليها علشان تشيليها وجرّبي تاني.'))
-          : missing ? T('Something is missing. Add another card, then check again.', G('فيه حاجة ناقصة. ضيف بطاقة كمان وجرّب تاني.', 'فيه حاجة ناقصة. ضيفي بطاقة كمان وجرّبي تاني.'))
-          : T('Right cards! Now put them in the right order.', G('البطاقات صح! رتّبها صح بقى.', 'البطاقات صح! رتّبيها صح بقى.')), 'think');
+        say(stray ? T('One of your cards does not belong in the answer. Tap it to take it out, then check again.', F(G('توجد بطاقة ليست من الإجابة. اضغط عليها لحذفها وحاول مرة أخرى.', 'توجد بطاقة ليست من الإجابة. اضغطي عليها لحذفها وحاولي مرة أخرى.'), G('فيه بطاقة مش من الإجابة. اضغط عليها علشان تشيلها وجرّب تاني.', 'فيه بطاقة مش من الإجابة. اضغطي عليها علشان تشيليها وجرّبي تاني.')))
+          : missing ? T('Something is missing. Add another card, then check again.', F(G('الإجابة ناقصة. أضف بطاقة أخرى وحاول مرة أخرى.', 'الإجابة ناقصة. أضيفي بطاقة أخرى وحاولي مرة أخرى.'), G('فيه حاجة ناقصة. ضيف بطاقة كمان وجرّب تاني.', 'فيه حاجة ناقصة. ضيفي بطاقة كمان وجرّبي تاني.')))
+          : T('Right cards! Now put them in the right order.', F(G('البطاقات صحيحة! رتّبها الآن ترتيبًا صحيحًا.', 'البطاقات صحيحة! رتّبيها الآن ترتيبًا صحيحًا.'), G('البطاقات صح! رتّبها صح بقى.', 'البطاقات صح! رتّبيها صح بقى.'))), 'think');
       };
       reveal = () => { done(false); showModel(); };
       tools.append(clear, check); area.append(lineEl, pool, tools); paint();
@@ -2047,12 +2049,12 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     if (q.exam.sec) {
       if (q.exam.first) { sfx.tick(); await banner(`${q.exam.q}. ${q.exam.part}`, T(`${q.exam.of} marks`, `${q.exam.of} درجات`)); }
     } else if (q.exam.part === 'A' || (q.exam.plain && (i === 0 || flat[i - 1].exam.q !== q.exam.q))) { sfx.tick(); const qm = qMarks[q.exam.q - 1]; await banner(T(`Question ${q.exam.q}`, `السؤال ${q.exam.q}`), T(`${qm} marks`, `${arMarks(qm)} درجات`)); }
-    if (q.exam.sec) say(i === 0 ? T('Read every question carefully. Good luck!', G('اقرأ كل سؤال كويس. بالتوفيق!', 'اقري كل سؤال كويس. بالتوفيق!')) : `${q.exam.q}. ${esc(q.exam.part)}`, i === 0 ? 'point' : 'think');
+    if (q.exam.sec) say(i === 0 ? T('Read every question carefully. Good luck!', G('اقرأ كل سؤال جيدًا. بالتوفيق!', 'اقرئي كل سؤال جيدًا. بالتوفيق!')) : `${q.exam.q}. ${esc(q.exam.part)}`, i === 0 ? 'point' : 'think');
     else if (q.exam.label && q.exam.plain) say(`${T(`Question ${q.exam.q}: `, `السؤال ${q.exam.q}: `)}<b>${T(q.exam.label[0], q.exam.label[1])}</b>`, i === 0 ? 'point' : 'think');
     else if (q.exam.label) say(`${T(`Question ${q.exam.q} (${q.exam.part}) `, `السؤال ${q.exam.q} (${q.exam.part === 'A' ? 'أ' : 'ب'}) `)}<b>${T(q.exam.label[0], q.exam.label[1])}</b>`, i === 0 ? 'point' : 'think'); else
-    say(i === 0 ? T('Read every question carefully. Good luck!', G('اقرأ كل سؤال كويس. بالتوفيق!', 'اقري كل سؤال كويس. بالتوفيق!'))
+    say(i === 0 ? T('Read every question carefully. Good luck!', G('اقرأ كل سؤال جيدًا. بالتوفيق!', 'اقرئي كل سؤال جيدًا. بالتوفيق!'))
       : q.exam.part === 'A' ? T(`Question ${q.exam.q}, part (A): one mark.`, `السؤال ${q.exam.q}، الجزء (أ): درجة واحدة.`)
-      : T('Part (B): two marks. Take your time.', G('الجزء (ب): درجتان. خد وقتك.', 'الجزء (ب): درجتان. خدي وقتك.')), i === 0 ? 'point' : 'think');
+      : T('Part (B): two marks. Take your time.', G('الجزء (ب): درجتان. خذ وقتك.', 'الجزء (ب): درجتان. خذي وقتك.')), i === 0 ? 'point' : 'think');
     header(q, i, flat.length, dots); window.__cur = q;
     const r = await ask(q);
     hideTimer();
@@ -2062,12 +2064,12 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     const pc = perCh[q.ch] = perCh[q.ch] || { got: 0, of: 0 }; pc.got += got; pc.of += full;
     const ex = $('#explain');
     if (got === full) {
-      addScore(got); sfx.ok(); SI.voice('ok'); confetti(12);
-      say(T(full > 1 ? 'Full marks!' : 'Correct! One mark.', full > 1 ? 'الدرجة كاملة!' : 'صح! درجة واحدة.'), 'thumbs');
+      addScore(got); sfx.ok(); SI.voice('okFormal'); confetti(12);
+      say(T(full > 1 ? 'Full marks!' : 'Correct! One mark.', full > 1 ? 'الدرجة كاملة!' : 'إجابة صحيحة! درجة واحدة.'), 'thumbs');
       ex.className = 'explain ok'; ex.innerHTML = `✓ ${exHTML(q)}`;
     } else {
       addScore(got); sfx.bad(); wrong.push(q);
-      say(got ? (full === 2 ? T('Right on the second try: 1 mark out of 2.', 'صح في المحاولة التانية: درجة من درجتين.') : T(`Right on the second try: 1 mark out of ${full}.`, `صح في المحاولة التانية: درجة من ${arMarks(full)}.`)) : T('No mark this time. Look at the right answer.', G('مفيش درجة المرة دي. بص على الإجابة الصح.', 'مفيش درجة المرة دي. بصّي على الإجابة الصح.')), got ? 'think' : 'sad');
+      say(got ? (full === 2 ? T('Right on the second try: 1 mark out of 2.', 'إجابة صحيحة في المحاولة الثانية: درجة من درجتين.') : T(`Right on the second try: 1 mark out of ${full}.`, `إجابة صحيحة في المحاولة الثانية: درجة من ${arMarks(full)}.`)) : T('No mark this time. Look at the right answer.', G('لم تحصل على درجة هذه المرة. انظر إلى الإجابة الصحيحة.', 'لم تحصلي على درجة هذه المرة. انظري إلى الإجابة الصحيحة.')), got ? 'think' : 'sad');
       ex.className = 'explain no'; ex.innerHTML = exHTML(q);
     }
     ex.hidden = false;
@@ -2078,7 +2080,7 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
 }
 function examResults(EX, res, total) {
   const pct = total ? res.marks / total : 0;
-  const grade = pct >= .9 ? T('Excellent', 'ممتاز') : pct >= .75 ? T('Very good', 'جيد جدًا') : pct >= .5 ? T('Good', 'جيد') : T('Keep practising', 'محتاج تمرين');
+  const grade = pct >= .9 ? T('Excellent', 'ممتاز') : pct >= .75 ? T('Very good', 'جيد جدًا') : pct >= .5 ? T('Good', 'جيد') : T('Keep practising', G('تحتاج إلى مزيد من التدريب', 'تحتاجين إلى مزيد من التدريب'));
   track('quiz_complete', { mode: 'exam', exam: EX.id, marks: res.marks, of: total });
   let best = res.marks;
   SI.updateProf(p => {
@@ -2087,13 +2089,13 @@ function examResults(EX, res, total) {
     E.lastVar = E.lastVar || {}; res.flat.forEach(q => { E.lastVar[q.id] = q.vi; });
   });
   const gain = SI.addXP(res.marks * 15, banked, { k: 'exam', ch: null, ex: EX.id, m: res.marks, of: total, w: res.wrong.map(q => `${q.ch}:${q.id}.${q.vi}`) }); banked = 0;
-  sfx.win(); SI.voice('finish'); if (pct >= .5) confetti(60);
+  sfx.win(); if (pct >= .5) confetti(60);
   const me = SI.player();
-  say(pct >= .9 ? T(`Wonderful, ${esc(me.name)}! You are ready for the test!`, G(`هايل يا ${esc(me.name)}! إنت جاهز للامتحان!`, `هايل يا ${esc(me.name)}! إنتي جاهزة للامتحان!`))
-    : T(`Well done, ${esc(me.name)}! Practise the tricky parts, then try a new paper.`, G(`برافو يا ${esc(me.name)}! راجع الأجزاء الصعبة وجرّب ورقة جديدة.`, `برافو يا ${esc(me.name)}! راجعي الأجزاء الصعبة وجرّبي ورقة جديدة.`)), 'celebrate');
+  say(pct >= .9 ? T(`Wonderful, ${esc(me.name)}! You are ready for the test!`, G(`رائع يا ${esc(me.name)}! أنت جاهز للامتحان!`, `رائع يا ${esc(me.name)}! أنتِ جاهزة للامتحان!`))
+    : T(`Well done, ${esc(me.name)}! Practise the tricky parts, then try a new paper.`, G(`أحسنت يا ${esc(me.name)}! راجع الأجزاء الصعبة، ثم جرّب ورقة جديدة.`, `أحسنتِ يا ${esc(me.name)}! راجعي الأجزاء الصعبة، ثم جرّبي ورقة جديدة.`)), 'celebrate');
   const byCh = Object.keys(res.perCh).sort((x, y) => (SI.chapterById(x) || {}).n - (SI.chapterById(y) || {}).n).map(id => {
     const c = SI.chapterById(id) || {}, m = res.perCh[id], weak = m.got < m.of && SI.chReady(c);
-    return `<li><div class="r"><span>${esc(SI.chTitle(c))}: <b>${m.got} / ${m.of}</b></span>${weak ? `<a href="map.html" data-ch="${id}">${T('Practise ▸', 'اتمرّن ◂')}</a>` : ''}</div><div class="bar"><i style="width:${Math.round(m.got / m.of * 100)}%"></i></div></li>`;
+    return `<li><div class="r"><span>${esc(SI.chTitle(c))}: <b>${m.got} / ${m.of}</b></span>${weak ? `<a href="map.html" data-ch="${id}">${T('Practise ▸', G('تدرّب ◂', 'تدرّبي ◂'))}</a>` : ''}</div><div class="bar"><i style="width:${Math.round(m.got / m.of * 100)}%"></i></div></li>`;
   }).join('');
   const miss = res.wrong.map(q => `<li>${esc(q.q)}<b>✓ ${esc(answerText(q))}</b></li>`).join('');
   /* owner, 27 Nov 2026: make «send to my parent» easy to see: the button sits right under the mark, and the units page shows a big card until it is sent */
@@ -2107,7 +2109,7 @@ function examResults(EX, res, total) {
     ${(SI.parentBtn || (() => ''))(exLine)}
     ${levelBlock(gain)}
     <h3>${SI.isUnits() ? T('Marks by unit', 'الدرجات حسب الوحدة') : T('Marks by chapter', 'الدرجات حسب الفصل')}</h3><ul class="byc">${byCh}</ul>
-    ${miss ? `<h3>${T('Look again at these', 'راجع دول تاني')}</h3><ul class="miss">${miss}</ul>` : `<p style="text-align:center">${T('A perfect paper! 🎉', 'ورقة من غير ولا غلطة! 🎉')}</p>`}
+    ${miss ? `<h3>${T('Look again at these', G('راجع هذه الأسئلة مرة أخرى', 'راجعي هذه الأسئلة مرة أخرى'))}</h3><ul class="miss">${miss}</ul>` : `<p style="text-align:center">${T('A perfect paper! 🎉', 'ورقة كاملة دون أي خطأ! 🎉')}</p>`}
     <div class="row acts">
       ${res.wrong.length ? `<a class="btn primary" href="quiz.html#mistakes">${T('Practise my mistakes', G('راجع أخطائي', 'راجعي أخطائي'))} (${res.wrong.length})</a>` : ''}
       <button class="btn${res.wrong.length ? '' : ' primary'}" type="button" id="again">${T('New paper', 'ورقة جديدة')}</button>
@@ -2117,7 +2119,7 @@ function examResults(EX, res, total) {
   o.querySelectorAll('a[data-ch]').forEach(a => { a.onclick = () => { SI.setChapter(a.dataset.ch); }; });
   $('#again', o).onclick = () => location.reload();
   if (SI.wireParent) SI.wireParent(o);
-  if (gain.after.n > gain.before.n) setTimeout(() => { sfx.level(); SI.voice('level'); banner(T('Level up!', 'مستوى جديد!'), `${T('Level', 'المستوى')} ${gain.after.n} · ${gain.after.title}`); }, 900);
+  if (gain.after.n > gain.before.n) setTimeout(() => { sfx.level(); banner(T('Level up!', 'مستوى جديد!'), `${T('Level', 'المستوى')} ${gain.after.n} · ${gain.after.title}`); }, 900);
   return best;
 }
 let EXAM_ID = '';
@@ -2128,12 +2130,12 @@ async function examMain() {
   if (!EX) { location.href = SI.CHAPTERS_PAGE; return; }
   if (EX.lang && (me.track || 'lang') !== 'ar') EX = Object.assign({}, EX, EX.lang);   // the Languages track's own paper shape (layout, of)
   EXAM_ID = EX.id;
-  document.querySelectorAll('a[href="map.html"]').forEach(a => { a.href = SI.CHAPTERS_PAGE; const l = SI.isUnits() ? T('Back to the units', 'رجوع للوحدات') : T('Back to the chapters', 'رجوع للفصول'); a.title = l; if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', l); });
+  document.querySelectorAll('a[href="map.html"]').forEach(a => { a.href = SI.CHAPTERS_PAGE; const l = SI.isUnits() ? T('Back to the units', 'الرجوع إلى الوحدات') : T('Back to the chapters', 'الرجوع إلى الفصول'); a.title = l; if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', l); });
   $('.logo').textContent = EX.icon || '📝';
   $('#scorePill').firstElementChild.textContent = T('Marks', 'الدرجات');
   const title = T(EX.title, EX.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
   $('#title').textContent = hall; $('#subtitle').textContent = title; document.title = `${title} · ${hall}`;
-  say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! نوّرت لجنة ريشو.`), 'wave');
+  say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! مرحبًا بك في لجنة ريشو.`), 'wave');
   const parts = SI.examParts(EX), pool = [], caps = {};
   for (const part of parts) {
     if (part.chance != null && Math.random() > part.chance) continue;   // a chapter the test only touches is not in every paper
@@ -2149,31 +2151,31 @@ async function examMain() {
   const prev = (SI.prof().exams || {})[EX.id];
   /* 1 Dec 2026 (tester): a question worth more than 1 mark gets a second try for 1 mark (playExam), so «one try» alone was not true */
   const multiMark = paper.flat().some(q => q.exam.marks > 1);
-  const introExam = (h, t, txt, b) => intro(h, t, multiMark ? String(txt).replace('<b>one try</b>', '<b>one try</b> (a question worth more than 1 mark gets a second try for 1 mark)').replace('<b>محاولة واحدة</b>', '<b>محاولة واحدة</b> (والسؤال اللي بأكتر من درجة ليه محاولة تانية بدرجة واحدة)') : txt, b);
+  const introExam = (h, t, txt, b) => intro(h, t, multiMark ? String(txt).replace('<b>one try</b>', '<b>one try</b> (a question worth more than 1 mark gets a second try for 1 mark)').replace('<b>محاولة واحدة</b>', '<b>محاولة واحدة</b> (وللسؤال الذي تزيد درجته على درجة واحدة محاولة ثانية بدرجة واحدة)') : txt, b);
   if (EX.layouts) await introExam(hall, `${title} · ${SI.examScope(EX, parts)}`,
     T(`Just like the school paper: <b>${paper.length} questions</b>, <b>${total} marks</b>. Every item is 1 mark with <b>one try</b>. Every time you come back, Reesho writes a new paper!`,
-      G(`زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!`, `زي ورقة المدرسة بالظبط: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. كل بند بدرجة وليه <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!`))
-    + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة ليك')}: <b>${prev.best} / ${prev.of || total}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
+      G(`مثل ورقة المدرسة تمامًا: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. لكل بند درجة و<b>محاولة واحدة</b>. وفي كل مرة تعود فيها، يكتب لك ريشو ورقة جديدة!`, `مثل ورقة المدرسة تمامًا: <b>${paper.length} أسئلة</b> و<b>${total} درجة</b>. لكل بند درجة و<b>محاولة واحدة</b>. وفي كل مرة تعودين فيها، يكتب لكِ ريشو ورقة جديدة!`))
+    + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة لك')}: <b>${prev.best} / ${prev.of || total}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
   else await introExam(hall, `${title} · ${SI.examScope(EX, parts)}`,
     (EX.layout === 'short' ? T('A short final-review test: 2 questions, <b>10 marks</b>. Question 1: quick questions (5 items), question 2: think and answer (5 items). Every item is 1 mark and you get <b>two tries</b>. Every time you come back, Reesho writes a new test!',
-      G('اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّر وأجب (٥ بنود). كل بند بدرجة وليك <b>محاولتين</b>. وكل مرة ترجع، ريشو بيكتب لك اختبار جديد!', 'اختبار قصير من المراجعة النهائية: سؤالين، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّري وأجيبي (٥ بنود). كل بند بدرجة وليكي <b>محاولتين</b>. وكل مرة ترجعي، ريشو بيكتب لك اختبار جديد!')) :
+      G('اختبار قصير من المراجعة النهائية: سؤالان، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّر وأجب (٥ بنود). لكل بند درجة، ولك <b>محاولتان</b>. وفي كل مرة تعود فيها، يكتب لك ريشو اختبارًا جديدًا!', 'اختبار قصير من المراجعة النهائية: سؤالان، <b>١٠ درجات</b>. السؤال الأول: أسئلة سريعة (٥ بنود)، والثاني: فكّري وأجيبي (٥ بنود). لكل بند درجة، ولكِ <b>محاولتان</b>. وفي كل مرة تعودين فيها، يكتب لكِ ريشو اختبارًا جديدًا!')) :
     EX.layout === 'g6sciEn' ? T('Like the November model tests: 3 questions, <b>15 marks</b> (5 each): short items (A), longer answers (B) and (C). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      G('زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (كل سؤال ٥). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!')) :
+      G('مثل نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (لكل سؤال ٥). ولك <b>محاولة واحدة</b>، وفي كل مرة تعود فيها يكتب لك ريشو ورقة جديدة!', 'مثل نماذج امتحان نوفمبر: ٣ أسئلة، <b>١٥ درجة</b> (لكل سؤال ٥). ولكِ <b>محاولة واحدة</b>، وفي كل مرة تعودين فيها يكتب لكِ ريشو ورقة جديدة!')) :
     EX.layout === 'g6mathEn' ? T('Like the November model tests: 2 groups, <b>15 marks</b>. First group: choose (3 items, 1.5 marks each). Second group: answer (4 problems, 2.5 or 3 marks). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      'زي نماذج امتحان نوفمبر: مجموعتين، <b>١٥ درجة</b>. الأولى «اختر» (٣ بنود، كل بند درجة ونص)، والثانية «أجب» (٤ مسائل). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!') :
+      'مثل نماذج امتحان نوفمبر: مجموعتان، <b>١٥ درجة</b>. الأولى «اختر» (٣ بنود، لكل بند درجة ونصف)، والثانية «أجب» (٤ مسائل). ولك <b>محاولة واحدة</b>، وفي كل مرة تعود فيها يكتب لك ريشو ورقة جديدة!') :
     EX.layout === 'g6sci' ? T('Like the November review tests: 3 questions, <b>15 marks</b>, each with part (A) and part (B). Every item is 1 mark and you get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      G('زي اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). كل بند بدرجة وليك <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!', 'زي اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). كل بند بدرجة وليكي <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!')) :
-    EX.layout === 'g4studies' ? G('زي مراجعة نوفمبر: ٥ أسئلة، <b>٢٠ درجة</b>: أكمل، واختر، وصح أو خطأ (كل بند بدرجة)، ثم بم تفسر، وأجب (كل بند بدرجتين). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي مراجعة نوفمبر: ٥ أسئلة، <b>٢٠ درجة</b>: أكملي، واختاري، وصح أو خطأ (كل بند بدرجة)، ثم بم تفسرين، وأجيبي (كل بند بدرجتين). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!') :
+      G('مثل اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). لكل بند درجة، ولك <b>محاولة واحدة</b>. وفي كل مرة تعود فيها، يكتب لك ريشو ورقة جديدة!', 'مثل اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). لكل بند درجة، ولكِ <b>محاولة واحدة</b>. وفي كل مرة تعودين فيها، يكتب لكِ ريشو ورقة جديدة!')) :
+    EX.layout === 'g4studies' ? G('مثل مراجعة نوفمبر: ٥ أسئلة، <b>٢٠ درجة</b>: أكمل، واختر، وصح أو خطأ (لكل بند درجة)، ثم بم تفسر، وأجب (لكل بند درجتان). ولك <b>محاولة واحدة</b>، وفي كل مرة تعود فيها يكتب لك ريشو ورقة جديدة!', 'مثل مراجعة نوفمبر: ٥ أسئلة، <b>٢٠ درجة</b>: أكملي، واختاري، وصح أو خطأ (لكل بند درجة)، ثم بم تفسرين، وأجيبي (لكل بند درجتان). ولكِ <b>محاولة واحدة</b>، وفي كل مرة تعودين فيها يكتب لكِ ريشو ورقة جديدة!') :
     EX.layout === 'g4math' ? T('Like the November review tests: 3 questions, <b>30 marks</b>. Question 1: choose (10 items), question 2: complete (10 items), question 3: answer (5 problems, 2 marks each). You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      G('زي اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>٣٠ درجة</b>. السؤال الأول: اختر (١٠ بنود)، والثاني: أكمل (١٠ بنود)، والثالث: أجب (٥ مسائل، كل مسألة بدرجتين). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>٣٠ درجة</b>. السؤال الأول: اختاري (١٠ بنود)، والثاني: أكملي (١٠ بنود)، والثالث: أجيبي (٥ مسائل، كل مسألة بدرجتين). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!')) :
+      G('مثل اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>٣٠ درجة</b>. السؤال الأول: اختر (١٠ بنود)، والثاني: أكمل (١٠ بنود)، والثالث: أجب (٥ مسائل، لكل مسألة درجتان). ولك <b>محاولة واحدة</b>، وفي كل مرة تعود فيها يكتب لك ريشو ورقة جديدة!', 'مثل اختبارات مراجعة نوفمبر: ٣ أسئلة، <b>٣٠ درجة</b>. السؤال الأول: اختاري (١٠ بنود)، والثاني: أكملي (١٠ بنود)، والثالث: أجيبي (٥ مسائل، لكل مسألة درجتان). ولكِ <b>محاولة واحدة</b>، وفي كل مرة تعودين فيها يكتب لكِ ريشو ورقة جديدة!')) :
     EX.layout === 'g4sci' ? T('Like the November review papers: 3 questions, <b>15 marks</b>, each with part (A) and part (B). Every item is 1 mark and you get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      G('زي نماذج مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). كل بند بدرجة وليك <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!', 'زي نماذج مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). كل بند بدرجة وليكي <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!')) :
-    EX.layout === 'g3math' ? G('زي نماذج امتحان نوفمبر: سؤالين، <b>١٥ درجة</b>. السؤال الأول «اختر» (٣ بنود، كل بند درجة ونص)، والسؤال الثاني «أجب» (٤ مسائل). وليك <b>محاولة واحدة</b>، وكل مرة ترجع ريشو بيكتب لك ورقة جديدة!', 'زي نماذج امتحان نوفمبر: سؤالين، <b>١٥ درجة</b>. السؤال الأول «اختاري» (٣ بنود، كل بند درجة ونص)، والسؤال الثاني «أجيبي» (٤ مسائل). وليكي <b>محاولة واحدة</b>، وكل مرة ترجعي ريشو بيكتب لك ورقة جديدة!') :
+      G('مثل نماذج مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). لكل بند درجة، ولك <b>محاولة واحدة</b>. وفي كل مرة تعود فيها، يكتب لك ريشو ورقة جديدة!', 'مثل نماذج مراجعة نوفمبر: ٣ أسئلة، <b>١٥ درجة</b>، وكل سؤال له جزء (أ) وجزء (ب). لكل بند درجة، ولكِ <b>محاولة واحدة</b>. وفي كل مرة تعودين فيها، يكتب لكِ ريشو ورقة جديدة!')) :
+    EX.layout === 'g3math' ? G('مثل نماذج امتحان نوفمبر: سؤالان، <b>١٥ درجة</b>. السؤال الأول «اختر» (٣ بنود، لكل بند درجة ونصف)، والسؤال الثاني «أجب» (٤ مسائل). ولك <b>محاولة واحدة</b>، وفي كل مرة تعود فيها يكتب لك ريشو ورقة جديدة!', 'مثل نماذج امتحان نوفمبر: سؤالان، <b>١٥ درجة</b>. السؤال الأول «اختاري» (٣ بنود، لكل بند درجة ونصف)، والسؤال الثاني «أجيبي» (٤ مسائل). ولكِ <b>محاولة واحدة</b>، وفي كل مرة تعودين فيها يكتب لكِ ريشو ورقة جديدة!') :
     EX.layout === 'school' ? T('Like the school’s model papers: 3 questions, <b>17 marks</b>. Part (A) is short (1 mark) and part (B) is worth 2 marks. You get <b>one try</b>. Every time you come back, Reesho writes a new paper!',
-      G('زي نماذج امتحان المدرسة: ٣ أسئلة، <b>١٧ درجة</b>. الجزء (أ) قصير بدرجة، والجزء (ب) بدرجتين، وليك <b>محاولة واحدة</b>. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!', 'زي نماذج امتحان المدرسة: ٣ أسئلة، <b>١٧ درجة</b>. الجزء (أ) قصير بدرجة، والجزء (ب) بدرجتين، وليكي <b>محاولة واحدة</b>. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!')) :
+      G('مثل نماذج امتحان المدرسة: ٣ أسئلة، <b>١٧ درجة</b>. للجزء (أ) القصير درجة، وللجزء (ب) درجتان، ولك <b>محاولة واحدة</b>. وفي كل مرة تعود فيها، يكتب لك ريشو ورقة جديدة!', 'مثل نماذج امتحان المدرسة: ٣ أسئلة، <b>١٧ درجة</b>. للجزء (أ) القصير درجة، وللجزء (ب) درجتان، ولكِ <b>محاولة واحدة</b>. وفي كل مرة تعودين فيها، يكتب لكِ ريشو ورقة جديدة!')) :
     T('4 questions, 5 marks each: <b>20 marks</b>. Part (A) is short and gets <b>one try</b>. Part (B) is worth 2 marks. Every time you come back, Reesho writes a new paper!',
-      G('٤ أسئلة، كل سؤال ٥ درجات: <b>٢٠ درجة</b>. الجزء (أ) قصير وليه <b>محاولة واحدة</b>، والجزء (ب) بدرجتين. وكل مرة ترجع، ريشو بيكتب لك ورقة جديدة!', '٤ أسئلة، كل سؤال ٥ درجات: <b>٢٠ درجة</b>. الجزء (أ) قصير وليه <b>محاولة واحدة</b>، والجزء (ب) بدرجتين. وكل مرة ترجعي، ريشو بيكتب لك ورقة جديدة!')))
-    + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة ليك')}: <b>${prev.best} / ${prev.of || EX.of || (EX.layout === 'school' ? 17 : 20)}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
+      G('٤ أسئلة، لكل سؤال ٥ درجات: <b>٢٠ درجة</b>. الجزء (أ) قصير وله <b>محاولة واحدة</b>، وللجزء (ب) درجتان. وفي كل مرة تعود فيها، يكتب لك ريشو ورقة جديدة!', '٤ أسئلة، لكل سؤال ٥ درجات: <b>٢٠ درجة</b>. الجزء (أ) قصير وله <b>محاولة واحدة</b>، وللجزء (ب) درجتان. وفي كل مرة تعودين فيها، يكتب لكِ ريشو ورقة جديدة!')))
+    + (prev && prev.plays ? `<br>${T('Your best mark', 'أعلى درجة لك')}: <b>${prev.best} / ${prev.of || EX.of || (EX.layout === 'school' ? 17 : 20)}</b>` : ''), T('Start the test', 'ابدأ الامتحان'));
   SI.voice('boss');
   track('quiz_start', { mode: 'exam', exam: EX.id });
   const res = await playExam(paper, EX);
@@ -2334,7 +2336,7 @@ window.addEventListener('hashchange', () => location.reload());
 const EXAM = /^#exam\b/.test(location.hash);
 const notReady = e => {
   console.error(e);
-  notice(T('Not ready yet', 'لسه مش جاهز'), T('The questions could not be loaded. Check your connection and try again.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.'), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', 'جرّب تاني')}</button>`);
+  notice(T('Not ready yet', F('الاختبار غير جاهز الآن', 'لسه مش جاهز')), T('The questions could not be loaded. Check your connection and try again.', F('تعذّر تحميل الأسئلة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.')), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', F('حاول مرة أخرى', 'جرّب تاني'))}</button>`);
 };
 const MISTAKES = /^#mistakes\b/.test(location.hash);
 if (EXAM) { if (SI.requirePlayer()) examMain().catch(notReady); }

@@ -478,8 +478,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     try { localStorage.removeItem('si.lastExam.' + p.id); } catch (e) {}
     return true;
   }
+  const formalPage = () => /\/quiz(\.html)?$/.test(location.pathname) && /^#exam\b/.test(location.hash);   // tests and the final review: formal Arabic only (owner, 22 Dec 2026)
   /* the button for a results panel: parentBtn(extraLine) in the panel, then wireParent(panel) */
-  const parentBtn = extra => sync.code() ? `<button class="btn" type="button" data-parent="${esc(extra || '')}" style="background:#25d366;color:#fff;box-shadow:0 4px 0 #1a9e4b;margin:6px auto 2px">🟢 ${T('Send my results to my parent (WhatsApp)', G('ابعت نتيجتك لبابا أو ماما (واتساب)', 'ابعتي نتيجتك لبابا أو ماما (واتساب)'))}</button>` : '';
+  const parentBtn = extra => sync.code() ? `<button class="btn" type="button" data-parent="${esc(extra || '')}" style="background:#25d366;color:#fff;box-shadow:0 4px 0 #1a9e4b;margin:6px auto 2px">🟢 ${T('Send my results to my parent (WhatsApp)', formalPage() ? G('أرسل نتيجتك إلى والدك أو والدتك (واتساب)', 'أرسلي نتيجتك إلى والدك أو والدتك (واتساب)') : G('ابعت نتيجتك لبابا أو ماما (واتساب)', 'ابعتي نتيجتك لبابا أو ماما (واتساب)'))}</button>` : '';
   function wireParent(root) { root && root.querySelectorAll('[data-parent]').forEach(b => { b.onclick = () => { sfx.tick(); parentReport(b.dataset.parent || ''); }; }); }
 
   /* addXP(n, banked, info): info describes the finished activity for the parent page (log below); pages that pass none are logged as 'play' with the page name */
@@ -502,7 +503,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const t = document.createElement('div'); t.id = 'si-rep';
     t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(31,61,87,.25);direction:' + (isAr() ? 'rtl' : 'ltr');
     t.textContent = T(`You already played this one today, so it gave ${rate === .5 ? 'half' : 'a fifth of'} the points. Try a new lesson or an adventure for full points! 🚀`,
-      G(`لعبت النشاط ده قبل كده النهارده، فأخدت ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّب درس جديد أو مغامرة وخد النقاط كاملة! 🚀`, `لعبتي النشاط ده قبل كده النهارده، فأخدتي ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّبي درس جديد أو مغامرة وخدي النقاط كاملة! 🚀`));
+      formalPage() ? G(`حللت هذا الاختبار من قبل اليوم، فحصلت على ${rate === .5 ? 'نصف' : 'خُمس'} النقاط فقط. جرّب درسًا جديدًا للحصول على النقاط كاملة! 🚀`, `حللتِ هذا الاختبار من قبل اليوم، فحصلتِ على ${rate === .5 ? 'نصف' : 'خُمس'} النقاط فقط. جرّبي درسًا جديدًا للحصول على النقاط كاملة! 🚀`) : G(`لعبت النشاط ده قبل كده النهارده، فأخدت ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّب درس جديد أو مغامرة وخد النقاط كاملة! 🚀`, `لعبتي النشاط ده قبل كده النهارده، فأخدتي ${rate === .5 ? 'نص' : 'خُمس'} النقاط بس. جرّبي درس جديد أو مغامرة وخدي النقاط كاملة! 🚀`));
     document.body.appendChild(t); setTimeout(() => t.remove(), 7000);
   }  /* once a day, when the child reaches the race's daily limit: the points still count for the level and the Hall of fame */
   function raceCapToast() {
@@ -511,7 +512,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const t = document.createElement('div');
     t.style.cssText = 'position:fixed;z-index:401;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:min(92vw,460px);background:#fff8e6;color:#1f3d57;border:3px solid #f2b134;border-radius:18px;padding:10px 16px;font:800 14px/1.5 Cairo,Nunito,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(31,61,87,.25)';
     t.textContent = T(`Great day! You reached today's ${RACE_DAY} race points 🎯 Keep playing: from now on each point counts half in the race, and fully in ⭐ My points.`,
-      G(`برافو! كمّلت هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّل لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`, `برافو! كمّلتي هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّلي لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`));
+      formalPage() ? G(`أحسنت! أكملت هدف اليوم: ${RACE_DAY} نقطة في السباق 🎯 تُحسب النقاط التالية في السباق بنصف قيمتها، وكاملة في «⭐ نقاطي».`, `أحسنتِ! أكملتِ هدف اليوم: ${RACE_DAY} نقطة في السباق 🎯 تُحسب النقاط التالية في السباق بنصف قيمتها، وكاملة في «⭐ نقاطي».`) : G(`برافو! كمّلت هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّل لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`, `برافو! كمّلتي هدف النهارده: ${RACE_DAY} نقطة في السباق 🎯 كمّلي لعب: النقط الجاية بتتحسب في السباق بنص قيمتها، وكاملة في «⭐ نقاطي».`));
     document.body.appendChild(t); setTimeout(() => t.remove(), 8000);
   }
 
@@ -635,7 +636,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
      A clip that is missing falls back to the device's Arabic text-to-speech, or stays silent.
      The rating clips (rate, better, thanks) are only ever played in Reesho's own recorded voice. */
   const VOICE = {
-    ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7', 'ok8'], bad: ['bad1', 'bad2', 'bad3', 'bad4'], streak: ['streak'], boss: ['boss'],
+    ok: ['ok1', 'ok2', 'ok3', 'ok4', 'ok5', 'ok6', 'ok7', 'ok8'], okFormal: ['ok1', 'ok2', 'ok4'] /* tests and final review: formal Arabic only */, bad: ['bad1', 'bad2', 'bad3', 'bad4'], streak: ['streak'], boss: ['boss'],
     box: ['box'], finish: ['finish'], hello: ['hello'], level: ['level'], champion: ['champion'],
     rate: ['rate'], better: ['better'], thanks: ['thanks'],
     intro: ['intro'], back: ['back'], miss: ['miss'], missbig: ['missbig'], bye: ['bye']
