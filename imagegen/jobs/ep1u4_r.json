@@ -1,0 +1,46 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1s_adam_injured_r",
+   "seed": 9800,
+   "n": 3,
+   "prompt": "Seen from the side: a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts sits on a red running track with one leg bent up, both hands tightly around his ankle, his ankle is red and swollen, his face shows pain."
+  },
+  {
+   "file": "p1s_adam_line_r",
+   "seed": 9807,
+   "n": 3,
+   "prompt": "Full body seen from the side: a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts stands still, not walking, behind the white start line of a red running track. A big thick white bandage is wrapped around his whole right foot and ankle, he wears one shoe only on the other foot. He looks down at the bandaged foot, worried."
+  },
+  {
+   "file": "p1s_wet_floor_r",
+   "seed": 9814,
+   "n": 3,
+   "prompt": "A boy about twelve in a school shirt slips on a shiny wet floor in a corridor, one leg in the air, arms spread to keep his balance, frightened face, a puddle of water under him, a mop and a bucket beside the wall."
+  },
+  {
+   "file": "p1s_cross_safe_r",
+   "seed": 9821,
+   "n": 3,
+   "prompt": "Two students about twelve with school bags stand still side by side on the raised pavement, feet not on the road, both heads turned to the left to look at a car that is coming. In front of them a striped crossing on the empty road."
+  },
+  {
+   "file": "p1s_cross_phone_r",
+   "seed": 9828,
+   "n": 3,
+   "prompt": "A boy about twelve walks in the middle of a street with his head down, looking only at the phone in his hand. A yellow car drives towards him, its front and headlights face the boy, very near. Seen from the side."
+  },
+  {
+   "file": "p1s_cinema_r",
+   "seed": 9835,
+   "n": 3,
+   "prompt": "Three children about twelve (two boys, one girl with uncovered hair) sit in red cinema seats laughing with joy, big happy smiles, arms up, very excited, one small box of popcorn. Seen from the front, dark cinema."
+  }
+ ]
+}
