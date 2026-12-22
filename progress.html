@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t111951">
+<link rel="stylesheet" href="common.css?v=20261222t112526">
 <style>
 /* Owner's progress board: the whole plan (every subject, Grade 1 to Prep 3, first term) in one table.
    Each cell = one subject in one grade: units published out of the term's units, for the Languages track and the Arabic track.
@@ -121,9 +121,9 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
-<script src="firebase-config.js?v=20261222t111951"></script>
-<script src="chapters.js?v=20261222t111951"></script>
-<script src="common.js?v=20261222t111951"></script>
+<script src="firebase-config.js?v=20261222t112526"></script>
+<script src="chapters.js?v=20261222t112526"></script>
+<script src="common.js?v=20261222t112526"></script>
 <script>
 (() => {
   /* Units in the first term of a subject and grade, when chapters.js does not list all of them yet: 'grade.subject': number.
@@ -132,7 +132,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
   const GRADES = [['g1', 'الأول الابتدائي'], ['g2', 'الثاني الابتدائي'], ['g3', 'الثالث الابتدائي'], ['g4', 'الرابع الابتدائي'], ['g5', 'الخامس الابتدائي'], ['g6', 'السادس الابتدائي'],
                   ['p1', 'الأول الإعدادي'], ['p2', 'الثاني الإعدادي'], ['p3', 'الثالث الإعدادي']];
-  const SUBJ = window.SUBJECTS || [], ALLCH = window.CHAPTERS || [], CH = ALLCH.filter(c => !c.examOnly);   // examOnly = a test's question bank, not a unit
+  const SUBJ = window.SUBJECTS || [], ALLCH = window.CHAPTERS || [], CH = ALLCH.filter(c => !c.examOnly && !c.review);   // examOnly = a test's question bank, not a unit
   const sub = c => c.subject || 'science', gr = c => c.grade || 'g5';
   const lng = s => s.lang || { lang: 'en', ar: 'ar' };
   const shared = s => lng(s).lang === lng(s).ar;          // one book for both tracks

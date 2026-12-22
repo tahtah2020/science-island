@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'مراجعة الترم: إنجليزي أولى إعدادي',
+    items: [
+      { text: '189 سؤالًا جديدًا على الوحدات الست وعلى مراجعتي الكتاب' },
+      { text: 'المراجعة النهائية (10 درجات) تشمل الوحدات الست' }
+    ] },
   { date: '2026-12-22', title: 'فتح وحدة: إنجليزي أولى إعدادي، الوحدة 6 «Global Citizens»',
     items: [
       { text: '221 صياغة في 6 دروس' },

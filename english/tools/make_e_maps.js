@@ -221,3 +221,7 @@ build('ep1u5', badge3(120, 880, 1.4, 'p1j_t_stetho') + badge3(1010, 250, 1.4, 'p
 const GLOBE1 = { blobs: ['#d5efe6', '#dbeafb', '#fbf3d6', '#e2f4dc'], land: [[0, '#d5efe6'], [.5, '#c3e6d6'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe3f8', '#def1ee', '#d3ecd9'], hill: ['#9fd8c0', '#86c9ad', '#c4e6cf'] };
 build('ep1u6', badge3(120, 880, 1.4, 'p1g_t_sapling') + badge3(1010, 250, 1.4, 'p1g_t_bottle') + badge3(190, 330, 1.4, 'p1g_t_trophy') + badge3(640, 1150, 1.3, 'p1g_t_gloves') + badge3(1070, 770, 1.4, 'p1g_t_bin') + badge3(150, 600, 1.2, 'p1g_t_clothes'),
   `${badge3(300, 760, 1.9, 'p1g_beach_team')}${badge3(760, 770, 1.7, 'p1g_cultures')}${badge3(1180, 770, 1.8, 'p1g_plant_school')}`, GLOBE1);
+/* Prep 1 · Term Review: one thing from each unit */
+const REV1 = { blobs: ['#fdf0c8', '#dbeafb', '#d5efe6', '#fde6d3'], land: [[0, '#fdf0c8'], [.5, '#f8e3a6'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe3f8', '#fbf0d8', '#f8e3a6'], hill: ['#efd48c', '#e6c470', '#f5e3ae'] };
+build('ep1rev', badge3(120, 880, 1.4, 'p1d_t_keyboard') + badge3(1010, 250, 1.4, 'p1l_t_mindmap') + badge3(190, 330, 1.4, 'p1r_t_medal') + badge3(640, 1150, 1.3, 'p1s_t_target') + badge3(1070, 770, 1.4, 'p1j_t_gradcap') + badge3(150, 600, 1.2, 'p1g_t_sapling'),
+  `${badge3(300, 760, 1.9, 'p1s_friends')}${badge3(760, 770, 1.7, 'p1r_t_globe')}${badge3(1180, 770, 1.8, 'p1s_pass_test')}`, REV1);

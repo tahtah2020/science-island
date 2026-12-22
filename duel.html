@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t111951">
+<link rel="stylesheet" href="common.css?v=20261222t112526">
 <style>
 /* «اتحدى صاحبك» (owner, 1 Dec 2026): two children play the same questions for 60 seconds, each sees the other's points live, the higher score wins.
    v4 (same day, the owner asked to go through every case): pick the part in three taps (my unit / all units / choose), play against Reesho when no
@@ -109,9 +109,9 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   <main id="view"><div class="card"><p class="muted">جاري التحميل…</p></div></main>
 </div>
 <div class="net" id="net" hidden></div>
-<script src="firebase-config.js?v=20261222t111951"></script>
-<script src="chapters.js?v=20261222t111951"></script>
-<script src="common.js?v=20261222t111951"></script>
+<script src="firebase-config.js?v=20261222t112526"></script>
+<script src="chapters.js?v=20261222t112526"></script>
+<script src="common.js?v=20261222t112526"></script>
 <script>
 (async () => {
   'use strict';
@@ -211,7 +211,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   const partName = room => { const ids = String(room.ch).split(',').filter(Boolean), cs = ids.map(id => SI.chapterById(id)).filter(Boolean);
     if (!cs.length) return '';
     const sub = (window.SUBJECTS || []).find(s => s.id === SI.chSubject(cs[0])), sn = sub ? (AR ? sub.titleAr || sub.title : sub.title) : '';
-    if (cs.length > 1) return `${sn}: ${cs.map(c => `${SI.chWord(c)} ${c.n}`).join(T(', ', '، '))}`;
+    if (cs.length > 1) return `${sn}: ${cs.map(c => SI.chLabel(c)).join(T(', ', '، '))}`;
     const c = cs[0], ls = String(room.ls || '').split(',').filter(Boolean).map(Number), names = (AR ? c.lessonsAr : c.lessons) || c.lessons || [];
     return `${sn}: ${SI.chTitle(c)}` + (ls.length && ls.length < names.length ? ' · ' + ls.map(n => T('Lesson ', 'الدرس ') + n).join('، ') : ''); };
 
@@ -418,11 +418,11 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       show(`${strip}<div class="card"><div class="hero"><img src="assets/parrot_point.png" alt=""><p>${T('What do you want to play on?', G('هتلعب على إيه؟', 'هتلعبي على إيه؟'))}</p></div>
         ${subs.length > 1 ? `<div class="subs">${subs.map(x => `<button class="sub" type="button" data-sub="${x.id}" aria-pressed="${x.id === sub}">${subName(x.id)}</button>`).join('')}</div>` : ''}
         <div class="ways">
-          ${curHere ? `<button class="way" type="button" data-way="cur" aria-pressed="${way === 'cur'}"><span class="ic">📍</span><span><b>${T('The unit I am in', 'الوحدة اللي أنا فيها')}</b><small>${esc(SI.chWord(cur))} ${cur.n || ''} · ${esc(SI.chTitle(cur))}</small></span></button>` : ''}
+          ${curHere ? `<button class="way" type="button" data-way="cur" aria-pressed="${way === 'cur'}"><span class="ic">📍</span><span><b>${T('The unit I am in', 'الوحدة اللي أنا فيها')}</b><small>${esc(SI.chLabel(cur))} · ${esc(SI.chTitle(cur))}</small></span></button>` : ''}
           <button class="way" type="button" data-way="all" aria-pressed="${way === 'all'}"><span class="ic">📚</span><span><b>${T('Everything so far', 'كل اللي خدناه')}</b><small>${T(`All ${list.length} units of`, `كل الوحدات (${list.length}) في`)} ${subName(sub)}</small></span></button>
           <button class="way" type="button" data-way="pick" aria-pressed="${way === 'pick'}"><span class="ic">✋</span><span><b>${T('I choose the units', 'أختار الوحدات بنفسي')}</b><small>${T('One unit or more', 'وحدة واحدة أو أكتر')}</small></span></button>
         </div>
-        ${way === 'pick' ? `<div class="tiles">${list.map(c => `<button class="tile" type="button" data-u="${c.id}" aria-pressed="${sel.has(c.id)}">${c.cover ? `<img src="${c.cover}" alt="" loading="lazy">` : ''}<span class="ck">✓</span><b>${esc(SI.chWord(c))} ${c.n || ''}</b><small>${esc(SI.chTitle(c))}</small></button>`).join('')}</div>` : ''}
+        ${way === 'pick' ? `<div class="tiles">${list.map(c => `<button class="tile" type="button" data-u="${c.id}" aria-pressed="${sel.has(c.id)}">${c.cover ? `<img src="${c.cover}" alt="" loading="lazy">` : ''}<span class="ck">✓</span><b>${esc(SI.chLabel(c))}</b><small>${esc(SI.chTitle(c))}</small></button>`).join('')}</div>` : ''}
         ${one && ln.length > 1 ? (showLes ? `<div class="lbl">${T('Which lessons?', 'أي الدروس؟')}</div><div class="les">${ln.map((nm, k) => `<button class="le" type="button" data-l="${k + 1}" aria-pressed="${les.set.has(k + 1)}">${T('Lesson ', 'الدرس ')}${k + 1}<small>${esc(nm)}</small></button>`).join('')}</div>`
           : `<button class="link" type="button" id="moreLes">${T('Only some lessons? (optional)', 'عايز دروس معينة بس؟ (اختياري)')}</button>`) : ''}
       </div>

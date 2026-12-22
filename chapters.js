@@ -1073,6 +1073,14 @@ window.CHAPTERS = [
     game: { href: 'english-planet.html', name: 'Planet Guardians', nameAr: 'حُرّاس الكوكب', icon: '🌍', hint: 'Hang the must and mustn’t signs to give the Earth its colors back, clean the sea, visit the Invention Fair, finish the post, then race the Speed Round: must or mustn’t?', hintAr: 'علّق لافتات must و mustn’t عشان ترجع للأرض ألوانها، ونضّف البحر، وزور معرض الاختراعات، وكمّل البوست، وبعدين جرّب جولة السرعة: must ولا mustn’t؟' },
     map: { img: 'english/assets/map_ep1u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'english/assets/map_ep1u6.svg', quizBg: 'english/assets/bg_ep1u6.svg' },
+  /* Term review (22 Dec 2026, after all six units were live): review: true = a card after the last unit («مراجعة الترم»), not counted as a unit
+     (progress.html, make_seo_pages.js and the final-review tests skip it). Its "lessons" are the units; topics: true = the badge shows the name only. */
+  { id: 'ep1rev', subject: 'english', grade: 'p1', n: 7, review: true, topics: true, title: 'Term Review', titleAr: 'مراجعة الترم', icon: '🏆', tint: '#fdf0c8', ready: true,
+    lessons: ['Unit 1 · Life in a Digital World', 'Unit 2 · Learning to Learn', 'Unit 3 · Role Models', 'Unit 4 · Smart Choices', 'Unit 5 · Future Dreams', 'Unit 6 · Global Citizens', 'The book’s Review 1 and 2'],
+    lessonsAr: ['الوحدة 1 · الحياة في عالم رقمي', 'الوحدة 2 · نتعلم كيف نتعلم', 'الوحدة 3 · القدوة', 'الوحدة 4 · اختيارات ذكية', 'الوحدة 5 · أحلام المستقبل', 'الوحدة 6 · مواطنون عالميون', 'مراجعتا الكتاب 1 و 2'],
+    questions: 'english/questions_ep1rev.js', art: 'english/p1_art.js', bookOrder: true, questMax: 28,
+    map: { img: 'english/assets/map_ep1rev.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'english/assets/map_ep1rev.svg', quizBg: 'english/assets/bg_ep1rev.svg' },
   /* English Prep 2 (18 Dec 2026): one book for both tracks, units (not chapters). */
   { id: 'ep2u1', subject: 'english', grade: 'p2', n: 1, title: 'Gen Alpha', titleAr: 'جيل ألفا', icon: '📱', tint: '#dbeafb', ready: true,
     lessons: ['Meet Gen Alpha', 'Gen Alpha’s Digital Life', 'The Digital Bridge', 'Story Time: The Little Inventor', 'Let’s Talk', 'Expressing Identity Online'],
@@ -1341,7 +1349,7 @@ window.EXAMS = [
 (function () {
   const groups = {};
   (window.CHAPTERS || []).forEach(c => {
-    if (c.examOnly || c.hidden) return;
+    if (c.examOnly || c.hidden || c.review) return;   // the term review is not a unit: the final test draws from the units themselves
     const k = (c.grade || 'g5') + '|' + (c.subject || 'science');
     (groups[k] = groups[k] || []).push(c);
   });

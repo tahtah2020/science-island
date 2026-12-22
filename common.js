@@ -154,7 +154,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const isUnits = c => !!UNIT_GRADES[c ? chGrade(c) : grade()] || ['math', 'studies', 'english', 'arabic', 'islamic'].includes(c ? chSubject(c) : subjectId());   // the Math, Social Studies and English books are made of units («الوحدة») in every grade
   const chWord = c => (isUnits(c) ? T('Unit', 'الوحدة') : T('Chapter', 'الفصل'));
   const chWords = c => (isUnits(c) ? T('Units', 'الوحدات') : T('Chapters', 'الفصول'));
-  const questName = c => (isUnits(c) ? T('Unit Quest', 'تحدي الوحدة') : T('Chapter Quest', 'تحدي الفصل'));
+  /* c.review = the term review (all units of the term, owner 22 Dec 2026): a card after the last unit, never called «Unit 7» */
+  const chLabel = c => (c && c.review ? T('Term Review', 'مراجعة الترم') : `${chWord(c)} ${c ? c.n || '' : ''}`);
+  const questName = c => (c && c.review ? T('Review Quest', 'تحدي المراجعة') : isUnits(c) ? T('Unit Quest', 'تحدي الوحدة') : T('Chapter Quest', 'تحدي الفصل'));
   /* subjects (chapters.js: window.SUBJECTS). A chapter or test without `subject` belongs to Science, the first subject the site had.
      A subject's `lang` says which questions file each track reads: { lang: 'en', ar: 'ar' } (the default: Languages track English,
      Arabic track Arabic), { lang: 'ar', ar: 'ar' } for a subject taught in Arabic on both tracks, { lang: 'en', ar: 'en' } for English. */
@@ -241,10 +243,10 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const L = parts[0].lessons.slice().sort((a, b) => a - b), run = L.length > 1 && L[L.length - 1] - L[0] === L.length - 1;
       const span = run ? T(`Lessons ${L[0]} to ${L[L.length - 1]}`, `الدروس من ${L[0]} إلى ${L[L.length - 1]}`)
         : T(`Lesson${L.length > 1 ? 's' : ''} ${L.join(', ')}`, `${L.length > 1 ? 'الدروس' : 'الدرس'} ${L.join('، ')}`);
-      return `${chWord(c)} ${c.n} · ${span}`;
+      return `${chLabel(c)} · ${span}`;
     }
     const names = parts.map(p => p.c.n).join(T(', ', '، '));
-    return `${parts.length === 1 ? chWord(c) : chWords(c)} ${names}`;
+    return parts.length === 1 ? chLabel(c) : `${chWords(c)} ${names}`;
   }
 
   /* saves made before the site had several chapters all belong to Chapter 1: move them into ch.ch1 */
@@ -2194,7 +2196,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   })();
   window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
-    grade, gradeName, chGrade, isUnits, chWord, chWords, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
+    grade, gradeName, chGrade, isUnits, chWord, chWords, chLabel, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };

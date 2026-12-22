@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t111951">
+<link rel="stylesheet" href="common.css?v=20261222t112526">
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
 .mapWrap{position:relative;width:100%;max-width:min(680px, calc((100vh - 120px) * 1224 / 1285));margin:0 auto;aspect-ratio:1224/1285;border-radius:26px;
@@ -127,9 +127,9 @@
     </aside>
   </main>
 </div>
-<script src="firebase-config.js?v=20261222t111951"></script>
-<script src="chapters.js?v=20261222t111951"></script>
-<script src="common.js?v=20261222t111951"></script>
+<script src="firebase-config.js?v=20261222t112526"></script>
+<script src="chapters.js?v=20261222t112526"></script>
+<script src="common.js?v=20261222t112526"></script>
 <script>
 (async () => {
   'use strict';
@@ -158,7 +158,7 @@
   const arm = P.game || {}, quest = P.quest || {}, daily = SI.dailyState();   // "arm" = this chapter's own game
   document.title = `${TITLE} · ${T('Motafawek', 'متفوّق')}`;
   $('#chTitle').textContent = TITLE;
-  $('#chSub').textContent = T(`${SI.gradeName(SI.chGrade(CH))} · Languages · ${SI.chWord(CH)} ${CH.n}`, `${SI.gradeName(SI.chGrade(CH))} · عربي · ${SI.chWord(CH)} ${CH.n}`);
+  $('#chSub').textContent = T(`${SI.gradeName(SI.chGrade(CH))} · Languages · ${SI.chLabel(CH)}`, `${SI.gradeName(SI.chGrade(CH))} · عربي · ${SI.chLabel(CH)}`);
   if (CH.icon) $('#logo').textContent = CH.icon;
   if (SI.isUnits(CH)) {   // the preparatory books are made of units
     document.querySelectorAll('a[href="chapters.html"]').forEach(a => { const l = T('All units', 'كل الوحدات'); a.title = l; a.setAttribute('aria-label', l); });
@@ -204,7 +204,7 @@
   const ALL = [
     G && { key: 'game', icon: G.icon || '🎮', name: T(G.name, G.nameAr || G.name), href: G.href, done: !!arm.stars, sub: stars(arm.stars || 0), hint: T(G.hint || 'Play this chapter’s game!', G.hintAr || 'العب لعبة الفصل!') },
     { key: 'quest', icon: ICON.quest, name: SI.questName(CH), href: 'quiz.html#quest', done: !!quest.stars, sub: stars(quest.stars || 0),
-      hint: SI.isUnits(CH) ? T('Questions on the whole unit.', SI.G('أسئلة على الوحدة كلها.', 'أسئلة على الوحدة كلها.'))
+      hint: CH.review ? T('Questions on all the units of the term.', 'أسئلة على كل وحدات الترم.') : SI.isUnits(CH) ? T('Questions on the whole unit.', SI.G('أسئلة على الوحدة كلها.', 'أسئلة على الوحدة كلها.'))
         : T('Questions on the whole chapter.', SI.G('أسئلة على الفصل كله.', 'أسئلة على الفصل كله.')) },
     { key: 'daily', icon: ICON.daily, name: T('Daily 5', 'خماسية اليوم'), href: 'quiz.html#daily', done: daily.done, sub: daily.done ? T('✓ done today', '✓ خلصتها النهارده') : (daily.streak ? T(`🔥 ${daily.streak} days`, `🔥 ${daily.streak} يوم`) : T('once a day', 'مرة كل يوم')),
       hint: T('5 quick questions every day. Keep your fire streak going!', SI.G('٥ أسئلة سريعة كل يوم. حافظ على سلسلة أيامك!', '٥ أسئلة سريعة كل يوم. حافظي على سلسلة أيامك!')) },

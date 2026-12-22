@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t111951">
+<link rel="stylesheet" href="common.css?v=20261222t112526">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -181,9 +181,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261222t111951"></script>
-<script src="chapters.js?v=20261222t111951"></script>
-<script src="common.js?v=20261222t111951"></script>
+<script src="firebase-config.js?v=20261222t112526"></script>
+<script src="chapters.js?v=20261222t112526"></script>
+<script src="common.js?v=20261222t112526"></script>
 <script>
 (() => {
   'use strict';
@@ -278,8 +278,8 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   list.forEach(c => {
     const li = document.createElement('li');
     const s = SI.chapterStars(c.id); total += s.got; if (s.got) started = true;
-    const tile = `<span class="tile" style="background-color:${c.tint || '#e3f1f7'}${c.cover ? `;background-image:url(${c.cover})` : ''}">${c.cover ? '' : c.icon || '📘'}<span class="n">${c.n}</span></span>`;
-    const nL = c.lessons.length, lessons = T(`${nL} lesson${nL > 1 ? 's' : ''}`, nL === 1 ? 'درس واحد' : nL === 2 ? 'درسان' : `${nL} دروس`), title = SI.chTitle(c), chN = `${SI.chWord(c)} ${c.n}`;
+    const tile = `<span class="tile" style="background-color:${c.tint || '#e3f1f7'}${c.cover ? `;background-image:url(${c.cover})` : ''}">${c.cover ? '' : c.icon || '📘'}<span class="n">${c.review ? '★' : c.n}</span></span>`;
+    const nL = c.lessons.length, lessons = c.review ? T(`${nL} parts`, `${nL} أجزاء`) : T(`${nL} lesson${nL > 1 ? 's' : ''}`, nL === 1 ? 'درس واحد' : nL === 2 ? 'درسان' : `${nL} دروس`), title = SI.chTitle(c), chN = c.review ? T('All the units of the term', 'كل وحدات الترم') : SI.chLabel(c);
     if (SI.chReady(c)) {
       const done = unitDone(c);   // finished = the unit's questions (Quest) and its game played to the end at least once (owner, 11 Dec 2026)
       const a = document.createElement('a');
