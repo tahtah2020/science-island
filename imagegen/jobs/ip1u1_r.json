@@ -1,0 +1,39 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing anywhere in the picture.",
+ "images": [
+  {
+   "file": "ip1_dog_well_r",
+   "prompt": "A picture with NO people: ONE thirsty brown street dog with its tongue out standing in a dry sunny desert beside a low round stone well, the well is only a plain ring of stones, completely open on top: no wooden post, no beam, no rope, no bucket, no cross shape anywhere. NO people at all. Only this one animal. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 31100,
+   "ref": null
+  },
+  {
+   "file": "ip1_cat_yard",
+   "prompt": "A picture with NO people: ONE thin sad grey cat sitting alone on the ground in an empty old mud-brick courtyard with a closed plain wooden door and a clay jar, evening light. No bowl, no food, no rope. NO people at all. Only this one animal. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 31110,
+   "ref": null
+  },
+  {
+   "file": "ip1_feast_r",
+   "prompt": "A picture with NO people: the inside of an ancient Egyptian nobleman's house: a low round wooden table with a big clay bowl of oranges, grapes and figs, flat floor cushions with simple stripes around it, thick painted columns with lotus-bud tops, plain mud-plaster walls, an open doorway to a garden with palm trees. No armchairs, no curtains, no carpets, no European furniture, no pyramids, no hieroglyphs. NO people at all. NO animals. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 31120,
+   "ref": null
+  },
+  {
+   "file": "ip1_palace_r",
+   "prompt": "A picture with NO people: the great hall of an ancient Egyptian palace: two rows of thick round painted columns with open-lotus tops in green, red and yellow bands, a polished stone floor, a simple low wooden chair at the far end, sunlight from small square high openings, palm trees seen through an open doorway. No arched windows, no curtains, no European furniture, no pyramids, no hieroglyphs, no statues. NO people at all. NO animals. Objects are ordinary: NO faces or eyes on any object. No text, no letters, no numbers, no writing on anything.",
+   "n": 2,
+   "seed": 31130,
+   "ref": null
+  }
+ ]
+}
