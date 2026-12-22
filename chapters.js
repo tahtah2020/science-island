@@ -1034,6 +1034,18 @@ window.CHAPTERS = [
     game: { href: 'english-watersavers.html', name: "Water Savers", nameAr: "حماة الماء", icon: '💧', hint: 'Find the water words, help Noor, Ahmed and Farida save water at school, then race the Speed Round!', hintAr: 'اعرف كلمات الماء، وساعد نور وأحمد وفريدة يوفّروا الماية في المدرسة، وبعدين جرّب جولة السرعة!' },
     map: { img: 'english/assets/map_eg6u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'english/assets/map_eg6u6.svg', quizBg: 'english/assets/bg_eg6u6.svg' },
+  /* English Prep 1 (22 Dec 2026): one book for both tracks, units (not chapters). Units 2-6: names from the book's contents page, not built yet. */
+  { id: 'ep1u1', subject: 'english', grade: 'p1', n: 1, title: 'Life in a Digital World', titleAr: 'الحياة في عالم رقمي', icon: '💻', tint: '#d9effb', ready: false,
+    lessons: ['A Day in My Digital Life', 'How We Use Technology', 'Digital Devices', 'Story Time: The Magic Classroom', 'An Email to a Friend', 'Team-Project Roundtable'],
+    lessonsAr: ['يوم في حياتي الرقمية', 'كيف نستخدم التكنولوجيا', 'الأجهزة الرقمية', 'وقت القصة: الفصل السحري', 'إيميل إلى صديق', 'المائدة المستديرة للمشروع الجماعي'],
+    questions: 'english/questions_ep1u1.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
+    game: { href: 'english-digitalday.html', name: "My Digital Day", nameAr: "يومي الرقمي", icon: '💻', hint: 'Find the digital devices, follow Tarek’s day, put always and never in the right place, open the locks of the magic box, fix the capital letters, then race the Speed Round!', hintAr: 'لاقي الأجهزة الرقمية، وتابع يوم طارق، وحط always وnever في مكانها الصح، وافتح أقفال الصندوق السحري، وصلّح الحروف الكبيرة، وبعدين جرّب جولة السرعة!' },
+    map: { img: 'english/assets/map_ep1u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep1u1.svg', quizBg: 'english/assets/bg_ep1u1.svg' },
+  { id: 'ep1u2', subject: 'english', grade: 'p1', n: 2, title: 'Learning to Learn', titleAr: 'نتعلم كيف نتعلم', icon: '🧠', tint: '#efe3fb', ready: false, lessons: [], lessonsAr: [] },
+  { id: 'ep1u3', subject: 'english', grade: 'p1', n: 3, title: 'Role Models', titleAr: 'القدوة', icon: '🌟', tint: '#fbf3d6', ready: false, lessons: [], lessonsAr: [] },
+  { id: 'ep1u4', subject: 'english', grade: 'p1', n: 4, title: 'Smart Choices', titleAr: 'اختيارات ذكية', icon: '🧭', tint: '#e2f4dc', ready: false, lessons: [], lessonsAr: [] },
+  { id: 'ep1u5', subject: 'english', grade: 'p1', n: 5, title: 'Future Dreams', titleAr: 'أحلام المستقبل', icon: '🚀', tint: '#fde6d3', ready: false, lessons: [], lessonsAr: [] },
+  { id: 'ep1u6', subject: 'english', grade: 'p1', n: 6, title: 'Global Citizens', titleAr: 'مواطنون عالميون', icon: '🌍', tint: '#dbeafb', ready: false, lessons: [], lessonsAr: [] },
   /* English Prep 2 (18 Dec 2026): one book for both tracks, units (not chapters). */
   { id: 'ep2u1', subject: 'english', grade: 'p2', n: 1, title: 'Gen Alpha', titleAr: 'جيل ألفا', icon: '📱', tint: '#dbeafb', ready: true,
     lessons: ['Meet Gen Alpha', 'Gen Alpha’s Digital Life', 'The Digital Bridge', 'Story Time: The Little Inventor', 'Let’s Talk', 'Expressing Identity Online'],

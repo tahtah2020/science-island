@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'إنجليزي أولى إعدادي: الوحدة 1 «Life in a Digital World» (مقفولة للمراجعة)',
+    items: [
+      { text: '228 سؤالًا في 6 دروس وتلميح لكل سؤال' },
+      { text: 'لعبة «يومي الرقمي» بـ 39 صورة' },
+      { text: 'أسماء الوحدات 2 إلى 6 من فهرس الكتاب' }
+    ] },
   { date: '2026-12-22', title: 'لوحة الأدمن: آخر 10 تعديلات فقط، وحذف قسم الأسئلة',
     items: [
       { text: 'معاينة الأسئلة متاحة من لوحة المتابعة', links: [{ label: 'لوحة المتابعة', href: 'progress.html' }] }

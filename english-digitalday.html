@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Digital Day · Prep 1 · Unit 1 · Life in a Digital World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t041138">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play My Digital Day!</noscript>
+<script src="firebase-config.js?v=20261222t041138"></script>
+<script src="chapters.js?v=20261222t041138"></script>
+<script src="common.js?v=20261222t041138"></script>
+<script src="english/p1_art.js?v=20261222t041138"></script>
+<script src="game_kit.js?v=20261222t041138"></script>
+<script>
+(() => {
+'use strict';
+/* My Digital Day · the game of English Prep 1, Unit 1 "Life in a Digital World" (ministry book "English Preparatory Schools, Year One, Term 1", pp 14-25).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1d_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the digital device (lesson 3 words).
+   Stage 2 (Missions): 1 Tarek's day (lesson 1) · 2 the frequency chart, then tap the PLACE of the adverb in the sentence (lesson 2) · 3 Joury's devices (lesson 3)
+                       4 the Magic Classroom: every answer opens a lock of the box (lesson 4) · 5 tap the word that needs a capital letter (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): is the adverb of frequency in the right place? (lesson 2). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.locks ? -6 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.locks) s += locksSvg(sc.locks[0], sc.locks[1]);
+  return s;
+}
+/* a row of padlocks: `open` of `n` are open (mission 4) */
+function locksSvg(open, n) {
+  let s = '';
+  for (let i = 0; i < n; i++) { const x = 170 + (i - (n - 1) / 2) * 34, y = 266, o = i < open, c = o ? '#2e9e6b' : '#f2b134';
+    s += `<g transform="translate(${x} ${y})"><path d="M-6 -4v-6a6 6 0 0 1 12 0${o ? '' : 'v6'}" fill="none" stroke="${o ? '#2e9e6b' : '#b57b12'}" stroke-width="3.4" stroke-linecap="round"/><rect x="-10" y="-4" width="20" height="15" rx="4" fill="${c}"/><circle cy="3.5" r="2.4" fill="#fff"/></g>`; }
+  return s;
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the PLACE game: first row has a slot after each word (not after the last), the second row is the rest of the sentence */
+const slotPos = row => flow([row], 34, 232, 0).slice(0, -1).map(o => ({ x: o.x + wOf(o.w) + 17, y: 226 }));
+function slotSvg() {
+  let s = board(); const row = flow([sc.row], 34, 232, 0);
+  const aw = sc.adv.length * 10 + 26;
+  if (sc.done == null) s += `<rect x="${170 - aw / 2}" y="164" width="${aw}" height="28" rx="14" fill="#e2603f"/>` + txt(170, 184, sc.adv, { fs: 17, fill: '#fff', w: 900 });
+  if (sc.done == null) { s += row.map(o => word(o)).join('') + slotPos(sc.row).map(p => `<circle cx="${p.x}" cy="${p.y}" r="11" fill="#fff" stroke="#23799f" stroke-width="2.5" stroke-dasharray="4 3"/>`).join(''); s += txt(170, 270, sc.rest, { fs: WF }); }
+  else { const full = sc.row.slice(); full.splice(sc.done + 1, 0, sc.adv); s += flow([full], 9, 222, 0).map((o, i) => word(o, i === sc.done + 1 ? '#2e9e6b' : INK)).join('') + txt(170, 258, sc.rest, { fs: WF }); }
+  return s;
+}
+/* the CAPITAL game: every word can be tapped */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 196 : 212, 38);
+const capSvg = () => board() + capPos().map(o => word(sc.done && o.i === sc.bad ? Object.assign({}, o, { w: o.w[0].toUpperCase() + o.w.slice(1) }) : o, sc.done && o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'slot') return slotSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'freq') return bg() + `<g transform="translate(0 40)">${D.freq6({ pic: { plain: true } })}</g>`;
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u1', logo: '💻', title: ['My Digital Day', 'يومي الرقمي'], sub: ['Unit 1 · Life in a Digital World', 'الوحدة 1 · الحياة في عالم رقمي'],
+  bg: 'english/assets/bg_ep1u1.svg', bgc: '#d9effb', label: ['Digital devices, adverbs of frequency, a magic box and an email', 'أجهزة رقمية وظروف التكرار وصندوق سحري وإيميل'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.locks) sc.locks[0]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; locks = the box of mission 4 */
+async function gaps(list, locks) {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, locks: locks ? [k, list.length] : null }, 'Choose the word.', 'اختار الكلمة.', opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans))); k++; }
+}
+async function freqTap(id, en, ar, hEn, hAr, ok) {
+  set('freq'); g.say(T(en, ar), 'think');
+  await g.spot(E.FQ.map(([q, v], i) => ({ id: q, name: v + ' percent', ring: E.fqRing(i, 40) })), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+async function place([f, adv, row, rest, at, hEn, hAr]) {   // at = index of the word BEFORE the right slot
+  set('slot', { photos: [f], adv, row, rest, done: null });
+  g.say(T(`Where does ${kw(adv)} go? Tap its place.`, `${L(kw(adv))} مكانها فين؟ اضغط على مكانها.`), 'think');
+  const spots = slotPos(row).map((p, i) => ({ id: 's' + i, name: 'the place after ' + row[i], ring: `<circle class="ring" cx="${p.x}" cy="${p.y}" r="16"/>` }));
+  const full = row.slice(); full.splice(at + 1, 0, kw(adv));
+  const ok = full.join(' ') + ' ' + rest;
+  await g.spot(spots, 's' + at, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = at; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+async function capital([f, rows, bad, hEn, hAr]) {
+  set('cap', { photos: [f], rows, bad, done: false });
+  g.say(T('Tap the word that needs a capital letter.', 'اضغط على الكلمة اللي محتاجة حرف كبير.'), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(w[0].toUpperCase() + w.slice(1)) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1d_joury_type' });
+  g.say(T('Welcome to the digital world! Joury uses many devices. Find each one.', 'أهلًا بيك في العالم الرقمي! جوري بتستخدم أجهزة كتير. لاقي كل جهاز.'), 'wave');
+  await g.next();
+  await tapIt('pdev6', 'pdKey', `Tap the ${kw('keyboard')}.`, `اضغط على ${L(kw('keyboard'))}.`, 'You type with it.', 'بتكتب عليها.', 'keyboard');
+  await tapIt('pdev6', 'pdPrint', `Tap the ${kw('printer')}.`, `اضغط على ${L(kw('printer'))}.`, 'Paper comes out of it.', 'بيخرج منها ورق.', 'printer');
+  await tapIt('pdev6', 'pdCam', `Tap the ${kw('webcam')}.`, `اضغط على ${L(kw('webcam'))}.`, 'It is a small camera for video calls.', 'كاميرا صغيرة لمكالمات الفيديو.', 'webcam');
+  await tapIt('pdev6', 'pdMic', `Tap the ${kw('microphone')}.`, `اضغط على ${L(kw('microphone'))}.`, 'You speak into it.', 'بتتكلم فيه.', 'microphone');
+  await tapIt('pdev4', 'pdSpeak', `Tap the ${kw('speakers')}.`, `اضغط على ${L(kw('speakers'))}.`, 'Everyone in the room hears music from them.', 'كل اللي في الأوضة بيسمعوا منها.', 'speakers');
+  await tapIt('pdev4', 'pdBoard', `Tap the ${kw('smartboard')}.`, `اضغط على ${L(kw('smartboard'))}.`, 'It is on the classroom wall.', 'على حيطة الفصل.', 'smartboard');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Tarek's day, p 14
+  set('photo', { img: 'p1d_tarek_phone' });
+  g.say(T('Mission 1: this is Tarek. Follow his digital day from morning to bedtime!', 'المهمة ١: ده طارق. تابع يومه الرقمي من الصبح لحد النوم!'), 'point'); await g.next();
+  await gaps([['p1d_tarek_phone', ['I always start my morning', 'by checking my ___.'], ['phone', 'smartboard', 'website'], 'phone', 'Look at his hands.', 'بص على إيديه.'],
+    ['p1d_tarek_breakfast', ['At breakfast, I often', '___ for news.'], ['search', 'print', 'remind'], 'search', 'He looks for news.', 'بيدوّر على الأخبار.'],
+    ['p1d_space_class', ['Our teacher shows us amazing', 'videos about ___ and animals.'], ['planets', 'games', 'ebooks'], 'planets', 'Look at the big screen.', 'بص على الشاشة الكبيرة.'],
+    ['p1d_tarek_laptop', ['After school, I always do', 'my ___ first.'], ['homework', 'breakfast', 'website'], 'homework', 'Schoolwork that you do at home.', 'شغل المدرسة اللي بتعمله في البيت.'],
+    ['p1d_dad_reminds', ['My parents always ___ me', 'to take breaks from the screen.'], ['remind', 'search', 'type'], 'remind', 'They tell him again so he doesn’t forget.', 'بيقولوا له تاني عشان ما ينساش.'],
+    ['p1d_tarek_night', ['I use the “___” so the', 'screen doesn’t hurt my eyes.'], ['night mode', 'social media', 'homework'], 'night mode', 'A darker screen setting.', 'إعداد بيخلي الشاشة أغمق.']]);
+}
+async function mission2() {   // adverbs of frequency, p 17
+  set('freq');
+  g.say(T('Mission 2: how often? First read the chart, then put each adverb in its place!', 'المهمة ٢: كل قد إيه؟ الأول اقرا الرسم، وبعدين حط كل كلمة في مكانها!'), 'point'); await g.next();
+  await freqTap('fqA', `Tap the bar of ${kw('always')}.`, `اضغط على عمود ${L(kw('always'))}.`, 'It happens every time.', 'بيحصل كل مرة.', 'always = 100%');
+  await freqTap('fqS', `Tap the bar of ${kw('sometimes')}.`, `اضغط على عمود ${L(kw('sometimes'))}.`, 'Half of the time.', 'نص المرات.', 'sometimes = 50%');
+  await freqTap('fqU', `Tap the bar of ${kw('usually')}.`, `اضغط على عمود ${L(kw('usually'))}.`, 'Almost every time, but not 100%.', 'تقريبًا كل مرة، بس مش ١٠٠٪.', 'usually = 90%');
+  for (const x of [['p1d_cycle', 'usually', ['She', 'cycles', 'to', 'school'], 'in the morning.', 0, 'Before the main verb.', 'قبل الفعل الأساسي.'],
+    ['p1d_tablet_homework', 'often', ['He', 'uses', 'his', 'tablet'], 'for homework.', 0, 'Find the verb “uses”. The adverb comes before it.', 'لاقي الفعل، والكلمة بتيجي قبله.'],
+    ['p1d_early_school', 'never', ['Ali', 'is', 'late'], 'for school.', 1, 'The verb here is “be”. The adverb comes after it.', 'الفعل هنا be، والكلمة بتيجي بعده.'],
+    ['p1d_ahmed_email', 'always', ['I', 'check', 'my', 'emails'], 'in the morning.', 0, 'Before the main verb.', 'قبل الفعل الأساسي.']]) await place(x);
+}
+async function mission3() {   // Joury's devices, pp 18-19
+  set('photo', { img: 'p1d_joury_type' });
+  g.say(T('Mission 3: help Joury choose the right device!', 'المهمة ٣: ساعد جوري تختار الجهاز المناسب!'), 'point'); await g.next();
+  await gaps([['p1d_joury_type', ['I use the ___', 'to write my assignments.'], ['keyboard', 'printer', 'webcam'], 'keyboard', 'It is used for typing.', 'بتستخدمها في الكتابة.'],
+    ['p1d_joury_music', ['When I listen to music,', 'I use my ___.'], ['headphones', 'keyboard', 'printer'], 'headphones', 'Look at her ears.', 'بص على ودانها.'],
+    ['p1d_joury_call', ['To make a video call with', 'my friends, I use the ___.'], ['webcam', 'printer', 'mouse'], 'webcam', 'Her friend can see her with it.', 'صاحبتها بتشوفها بيها.'],
+    ['p1d_joury_record', ['I use the ___ to record', 'a presentation for class.'], ['microphone', 'mouse', 'smartboard'], 'microphone', 'She speaks into it.', 'بتتكلم فيه.'],
+    ['p1d_joury_print', ['At the end of the day,', 'I ___ my homework.'], ['print', 'click', 'record'], 'print', 'The homework comes out on paper.', 'الواجب بيخرج على ورق.'],
+    ['p1d_space_class', ['keyboard, noticeboard, smartboard:', 'the root word is “___”.'], ['board', 'key', 'smart'], 'board', 'The part that is in all three words.', 'الجزء الموجود في التلات كلمات.']]);
+}
+async function mission4() {   // the Magic Classroom, pp 20-21
+  set('photo', { img: 'p1d_magic_door' });
+  g.say(T('Mission 4: enter the Magic Classroom! The box has five locks. Every right word opens one.', 'المهمة ٤: ادخل الفصل السحري! الصندوق عليه ٥ أقفال، وكل كلمة صح بتفتح قفل.'), 'point'); await g.next();
+  await gaps([['p1d_adam_class', ['Mr. Adam made', 'an exciting ___.'], ['announcement', 'website', 'keyboard'], 'announcement', 'News for all the class.', 'خبر لكل الفصل.'],
+    ['p1d_magic_room', ['Only those who ___', 'can unlock the mysteries.'], ['collaborate', 'sleep', 'print'], 'collaborate', 'It means to work together.', 'يعني يشتغلوا مع بعض.'],
+    ['p1d_omar_shy', ['Omar was shy and nervous.', 'Zain ___ him.'], ['encouraged', 'printed', 'searched'], 'encouraged', 'He gave him hope: “We’ll do it together.”', 'شجّعه وقال له هنعملها مع بعض.'],
+    ['p1d_locked_box', ['The first ___', 'was a locked box.'], ['challenge', 'message', 'teacher'], 'challenge', 'Something difficult that tests you.', 'حاجة صعبة بتختبرك.'],
+    ['p1d_locked_box', ['They solved it by', 'working as a ___.'], ['team', 'clue', 'door'], 'team', 'A group that works together.', 'مجموعة بتشتغل مع بعض.']], true);
+  set('photo', { img: 'p1d_open_box' });
+  g.say(T('Click! All the locks are open, and a bright light appears!', 'تك! كل الأقفال اتفتحت، وظهر نور قوي!'), 'celebrate'); await g.next();
+}
+async function mission5() {   // email and capital letters, pp 22-23
+  set('photo', { img: 'p1d_ahmed_email' });
+  g.say(T('Mission 5: Ahmed is writing an email, but some small letters should be capital. Find them!', 'المهمة ٥: أحمد بيكتب إيميل، بس فيه حروف صغيرة لازم تبقى كبيرة. لاقيها!'), 'point'); await g.next();
+  for (const x of [['p1d_street_friends', [['My', 'friend', 'ahmed', 'lives'], ['on', 'Nahas', 'Street.']], 2, 'It is the name of a person.', 'اسم شخص.'],
+    ['p1d_reading_girls', [['Rana', 'and', 'i', 'love'], ['to', 'read', 'books.']], 2, 'The pronoun for the speaker.', 'ضمير المتكلم.'],
+    ['p1d_sunrise', [['the', 'sun', 'rises', 'early'], ['in', 'the', 'morning.']], 0, 'Look at the beginning of the sentence.', 'بص على أول الجملة.'],
+    ['p1d_space_class', [['We', 'use', 'the', 'smartboard'], ['on', 'monday.']], 5, 'It is a day of the week.', 'يوم من أيام الأسبوع.'],
+    ['p1d_ahmed_email', [['I', 'went', 'to', 'Alexandria'], ['last', 'june.']], 5, 'It is a month.', 'شهر من شهور السنة.']]) await capital(x);
+}
+async function mission6() {   // Roundtable and assessment, pp 24-25
+  set('photo', { img: 'p1d_roundtable' });
+  g.say(T('Mission 6: sit at the roundtable with your team!', 'المهمة ٦: اقعد على المائدة المستديرة مع فريقك!'), 'point'); await g.next();
+  await gaps([['p1d_roundtable', ['___ carefully', 'to your classmates.'], ['Listen', 'Print', 'Click'], 'Listen', 'Use your ears.', 'استخدم ودانك.'],
+    ['p1d_roundtable', ['Everyone gets', 'a ___ to speak.'], ['chance', 'screen', 'printer'], 'chance', 'It means a turn for each student.', 'يعني دور لكل طالب.'],
+    ['p1d_poster', ['Our poster teaches others', 'how to stay ___ online.'], ['safe', 'late', 'shy'], 'safe', 'Look at the drawing on the poster.', 'بص على الرسمة اللي على البوستر.'],
+    ['p1d_poster', ['Think Before', 'You ___!'], ['Click', 'Sleep', 'Eat'], 'Click', 'You do it with the mouse.', 'بتعملها بالماوس.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('card', { lines: [] });
+  const buttons = [{ label: T('Right place', 'مكانها صح'), value: 'r', c: 0 }, { label: T('Wrong place', 'مكانها غلط'), value: 'w', c: 1 }];
+  const W = [['I always check my phone.', 'r', 'tarek_phone'], ['She cycles usually to school.', 'w', 'cycle'], ['Ali is never late for school.', 'r', 'early_school'],
+    ['He uses often his tablet for homework.', 'w', 'tablet_homework'], ['We sometimes play online games.', 'r', 'tarek_games'], ['My parents remind always me.', 'w', 'dad_reminds'],
+    ['I often read ebooks on my tablet.', 'r', 'tarek_night'], ['I usually watch videos on my phone.', 'r', 'videos_phone'], ['We use sometimes the smartboard.', 'w', 'space_class'],
+    ['Joury listens often to music.', 'w', 'joury_music'], ['I never take my phone to school.', 'r', 'phone_home'], ['He does always his homework first.', 'w', 'tarek_laptop']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p1d_' + p), box: '0 0 100 100', why: 'Before the main verb, but after “be”.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Is the adverb in the right place?', 'كلمة التكرار مكانها صح؟'),
+    intro: T('Speed Round! Is the adverb (always, usually, often, sometimes, never) in the right place? Be quick!', 'جولة السرعة! كلمة التكرار (always وusually وoften وsometimes وnever) مكانها صح ولا غلط؟ بسرعة!'),
+    think: T('Before the main verb, after “be”.', 'قبل الفعل الأساسي، وبعد be.') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Find the digital devices, follow Tarek’s day, put always and never in the right place, open the magic box and fix the capital letters. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! لاقي الأجهزة الرقمية، وتابع يوم طارق، وحط always وnever في مكانها الصح، وافتح الصندوق السحري، وصلّح الحروف الكبيرة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the digital devices, the adverbs of frequency, the story of the Magic Classroom and the capital letters. Next, try the questions of this unit.', 'بقيت تعرف الأجهزة الرقمية وظروف التكرار وقصة الفصل السحري والحروف الكبيرة. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
