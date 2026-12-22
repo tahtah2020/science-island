@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261222t212326">
+<link rel="stylesheet" href="common.css?v=20261222t225422">
 <style>
 body{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),url(assets/map_island.jpg) center/cover #8fd3ee}
 @media (hover:none){body{background-attachment:scroll}}
@@ -195,8 +195,8 @@ details.about>*:not(summary){margin-inline:18px}
 <main class="home">
   <header class="banner">
     <picture>
-      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261222t212326">
-      <img src="assets/banner.jpg?v=20261222t212326" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
+      <source media="(max-width:600px)" srcset="assets/banner_sm.jpg?v=20261222t225422">
+      <img src="assets/banner.jpg?v=20261222t225422" width="1400" height="700" alt="متفوّق · Motafawek · يلا نكتشفها سوا! Let’s find out together! · ريشو البغبغان">
     </picture>
     <h1 class="sr">متفوّق · Motafawek</h1>
   </header>
@@ -241,6 +241,7 @@ details.about>*:not(summary){margin-inline:18px}
       <button class="choice" type="button" data-grade="g6"><span class="ic">6</span><span class="tx"><b>Grade 6</b><span class="ar">الصف السادس</span></span><span class="go">›</span></button>
       <button class="choice" type="button" data-grade="p1"><span class="ic">1</span><span class="tx"><b>Prep 1</b><span class="ar">الصف الأول الإعدادي</span></span><span class="go">›</span></button>
       <button class="choice" type="button" data-grade="p2"><span class="ic">2</span><span class="tx"><b>Prep 2</b><span class="ar">الصف الثاني الإعدادي</span></span><span class="go">›</span></button>
+      <button class="choice" type="button" data-grade="p3"><span class="ic">3</span><span class="tx"><b>Prep 3</b><span class="ar">الصف الثالث الإعدادي</span></span><span class="go">›</span></button>
     </div>
     <button class="codeLink" type="button" data-code>🔑 I have a recovery code · عندي رمز استعادة</button>
   </section>
@@ -358,9 +359,9 @@ details.about>*:not(summary){margin-inline:18px}
   </details>
   <p class="foot"><a href="contact.html">✉️ تواصل معنا</a></p>
 </main>
-<script src="firebase-config.js?v=20261222t212326"></script>
-<script src="common.js?v=20261222t212326"></script>
-<script src="chapters.js?v=20261222t212326"></script>
+<script src="firebase-config.js?v=20261222t225422"></script>
+<script src="common.js?v=20261222t225422"></script>
+<script src="chapters.js?v=20261222t225422"></script>
 <script>
 (() => {
   'use strict';
@@ -396,7 +397,7 @@ details.about>*:not(summary){margin-inline:18px}
       if (ph) face.innerHTML = `<img src="${SI.esc(ph)}" alt="">`;
     }).catch(() => {});
   }
-  const GRADE_TAG = { g3: ['Grade 3', 'الصف ٣'], g4: ['Grade 4', 'الصف ٤'], g5: ['Grade 5', 'الصف ٥'], g6: ['Grade 6', 'الصف ٦'], p1: ['Prep 1', 'أولى إعدادي'], p2: ['Prep 2', 'تانية إعدادي'] }, GRADE_HINT = { g3: 'Grade 3 · الصف الثالث', g4: 'Grade 4 · الصف الرابع', g5: 'Grade 5 · الصف الخامس', g6: 'Grade 6 · الصف السادس', p1: 'Prep 1 · الصف الأول الإعدادي', p2: 'Prep 2 · الصف الثاني الإعدادي' };
+  const GRADE_TAG = { g3: ['Grade 3', 'الصف ٣'], g4: ['Grade 4', 'الصف ٤'], g5: ['Grade 5', 'الصف ٥'], g6: ['Grade 6', 'الصف ٦'], p1: ['Prep 1', 'أولى إعدادي'], p2: ['Prep 2', 'تانية إعدادي'], p3: ['Prep 3', 'تالتة إعدادي'] }, GRADE_HINT = { g3: 'Grade 3 · الصف الثالث', g4: 'Grade 4 · الصف الرابع', g5: 'Grade 5 · الصف الخامس', g6: 'Grade 6 · الصف السادس', p1: 'Prep 1 · الصف الأول الإعدادي', p2: 'Prep 2 · الصف الثاني الإعدادي', p3: 'Prep 3 · الصف الثالث الإعدادي' };
   const manyGrades = new Set(list.map(([, p]) => p.grade || 'g5')).size > 1;
   if (list.length) {
     const box = $('#playerList');

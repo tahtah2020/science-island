@@ -317,6 +317,20 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p2u4.svg', quizBg: 'science/assets/bg_p2u4.svg',
     lessonsAr: ['تغير سطح الأرض', 'تكوين المعادن والتربة'] },
 
+  /* Prep 3 Science: unit and lesson names from the Arabic book's contents page (the English names are our translation until the Languages book arrives) */
+  { id: 'p3u1', grade: 'p3', n: 1, title: "Chemical Reactions and Their Environmental Effects", titleAr: "التفاعلات الكيميائية وآثارها البيئية", icon: '🧪', tint: '#dcefff', ready: true, bookOrder: true,
+    lessons: ["Types of Chemical Reactions", "Combustion Reactions and Environmental Pollution", "Smoking and Its Dangers"], lessonsAr: ["أنواع التفاعلات الكيميائية", "تفاعلات الاحتراق والتلوث البيئي", "التدخين ومخاطره"],
+    questionsAr: 'science/questions_p3u1_ar.js', art: 'science/p3_art.js', questMax: 24,
+    game: { href: 'airstation.html', name: 'Clean Air Station', nameAr: 'محطة الهواء النظيف', icon: '🏭', hint: 'Recover copper, neutralize an acid, tune a flame and clean the smoke!', hintAr: 'استخلص النحاس، وعادل الحمض، واضبط اللهب، ونظّف دخان المصنع!' },
+    map: { img: 'science/assets/map_p3u1.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p3u1.svg', quizBg: 'science/assets/bg_p3u1.svg' },
+  { id: 'p3u2', grade: 'p3', n: 2, title: "Electricity and Magnetism", titleAr: "الكهربية والمغناطيسية", icon: '⚡', tint: '#ece3fb', ready: false, bookOrder: true,
+    lessons: ["Electric Current", "Electric Circuits", "Electric and Magnetic Forces"], lessonsAr: ["التيار الكهربي", "الدوائر الكهربية", "القوى الكهربية والمغناطيسية"] },
+  { id: 'p3u3', grade: 'p3', n: 3, title: "Diversity of Traits in Living Organisms", titleAr: "تنوع الصفات في الكائنات الحية", icon: '🧬', tint: '#e2f4dc', ready: false, bookOrder: true,
+    lessons: ["Heredity and Diversity of Traits", "Natural and Artificial Selection"], lessonsAr: ["الوراثة وتنوع الصفات", "الانتخاب الطبيعي والانتخاب الصناعي"] },
+  { id: 'p3u4', grade: 'p3', n: 4, title: "History of Planet Earth", titleAr: "تأريخ كوكب الأرض", icon: '🪨', tint: '#fbe9cf', ready: false, bookOrder: true,
+    lessons: ["The Fossil Record", "Geological Eras"], lessonsAr: ["السجل الحفري", "الأزمنة الجيولوجية"] },
+
   /* ---------- Math (school book 2026/2027, first term). Units, like the preparatory books (SI.isUnits: every Math chapter is a unit) ----------
      Grade 5, Unit 1: two concepts, 11 lessons. The English book file starts at Lesson 1, so the English unit title is the Arabic one translated. */
   { id: 'm5c1', subject: 'math', grade: 'g5', n: 1, title: 'Place Value of Decimals and Operations', titleAr: 'القيمة المكانية للأعداد العشرية وحسابها', icon: '🔢', tint: '#ffe6cc', ready: true,
@@ -1377,6 +1391,7 @@ window.EXAMS = [
   });
   Object.keys(groups).forEach(k => {
     const [grade, subject] = k.split('|'), list = groups[k];
+    if (grade === 'p3' && list.some(c => !c.ready)) return;   // Prep 3 (new grade): no final review before every unit of the term is live (owner, 19 Dec 2026)
     const base = { final: true, subject, grade, layout: 'short', of: 10 };
     if (list.length > 1) window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + grade + subject, minParts: 2, title: 'Final Review · The Whole Term', titleAr: 'المراجعة النهائية · المنهج كله', icon: '🏁', parts: list.map(c => ({ ch: c.id })) }));
     list.forEach(c => window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + c.id, minParts: 1, title: 'Short test: ' + c.title, titleAr: 'اختبار قصير: ' + (c.titleAr || c.title), icon: '🎯', parts: [{ ch: c.id }] })));

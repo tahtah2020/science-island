@@ -17,7 +17,7 @@ Learning through play for Egyptian school students, Reesho the parrot as the coa
 
 # Science
 
-Educational games for Grade 4, Grade 5, Grade 6, Prep 1 and Prep 2 Science (Egyptian curriculum, Languages and Arabic tracks, first term). Reesho the parrot is the coach.
+Educational games for Grade 4, Grade 5, Grade 6, Prep 1, Prep 2 and Prep 3 Science (Egyptian curriculum, Languages and Arabic tracks, first term). Reesho the parrot is the coach.
 Players pick their grade once, then a chapter; every chapter has its own map, game, questions and Champions board.
 
 - `index.html`: home. A new player taps the grade, the track (Languages or Arabic), then boy or girl and a first name on one screen (3 steps). A returning player taps a name, or the **Continue** button (last chapter, opens its map after Reesho's greeting). It loads `chapters.js` for that. Funnel events (GA4, no names): `onboarding_who`, `onboarding_grade`, `onboarding_track`, `onboarding_gender` (only for an old player with no boy/girl), `onboarding_name`, `onboarding_done`, `continue_click`. Quiz events from `quiz.html`: `quiz_start`, `quiz_complete`
@@ -304,6 +304,14 @@ Notes for the science review (Unit 1):
 - English file: the term "thermographic camera" is too long for the letter tiles, so H6.3 asks for "Thermographic" (The ___ camera…), and H3.1 asks "Thermal ___" (Conductivity). The table of S11 uses the columns No mass / Solid / Gas / Liquid (shorter for phones; same answers as the Arabic file).
 - The English Evaluation of Lesson 2 asks which substances boil above 50 °C (X, Y and Z); the site keeps the Arabic book's question "above 50 °C and below 90 °C" (X and Z), which the same table answers.
 - Not asked (no printed answer or open-ended): the four metals heated for 10 minutes (Lesson 3, Evaluation 1-2), copper or aluminium for cookware and why mercury is used in thermometers (page 28), why water is a large part of the human body, research activities and issues for discussion.
+
+## Prep 3 (third year of preparatory school, opened 23 Dec 2026)
+Units, like Prep 1 and 2 (`UNIT_GRADES`). Only Science Unit 1 is open, Arabic track only: `questionsAr` from the Arabic ministry book (pp. 2-33). The Languages track shows it as "soon" until the English book arrives; units 2-4 are listed `ready: false` (their English names are our own translation).
+- `p3u1` «التفاعلات الكيميائية وآثارها البيئية»: `science/questions_p3u1_ar.js`, 38 ideas / 185 phrasings, letters A (lesson 1), B (lesson 2), C (lesson 3); Boss A15, B12, C10; bonus A16. Next free letters: D-Z. What was left out and why is in the file header.
+- `science/p3_art.js`: `p3Photo` only (pictures `science/assets/p3r_*.webp`, jobs `p3u1` and `p3u1_r` on branch `images`), attached with the `SCENE` / `ADD` tables at the end of the questions file.
+- Game `airstation.html` «محطة الهواء النظيف»: hands-on missions (recover a metal, neutralize, set a burner, route a gas) whose mistakes happen in the scene. It uses the new kit step `g.act(fn)` (a lab control worked until the job is done; counted as one step for resume) and draws with `P2ART` (`science/p2_art.js`).
+- Map and background: the last block of `science/tools/make_p2_maps.js`.
+- Final review: for `p3`, `chapters.js` adds no final tests of a subject until every listed unit of it is `ready` (owner, 19 Dec 2026).
 
 ## Gems «جواهر» and Reesho's wardrobe
 Every `GEM_XP` (5) points of XP give the player one gem 💎. XP only grows, so the balance is `floor(xp / GEM_XP) - wardrobe.spent`: nothing extra is stored while earning, every activity that calls `SI.addXP` pays gems (it also returns `gems`, the gems of that call), and players who already had XP started with their gems. Gems are free to earn and are never sold for money; no item is limited in time and nothing is lost by staying away.

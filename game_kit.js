@@ -167,6 +167,10 @@
       });
     }
 
+    /* ---------- a hands-on step (a lab control the child works until the job is done): fn(done) builds its own tray buttons with setTray
+       and calls done(first) at the end. Counted as one step, so leaving and coming back keeps the place (Dec 2026, airstation.html) ---------- */
+    const act = fn => new Promise(res => { actions.innerHTML = ''; fn(res); });
+
     /* ---------- the tray: big buttons under the scene ---------- */
     function setTray(buttons, correct) {
       tray.innerHTML = ''; tray.hidden = !buttons; $('#stageCard').classList.toggle('trayOn', !!buttons);
@@ -340,7 +344,7 @@
       results(done);
     }
 
-    const g = { T, G, kw, sleep, shuffle, paint, tween, say, pose, next, choice: stepped(choice), spot: stepped(spot), pick: stepped(pick), timedPick, speedRound: stepped(speedRound), veil, setTray, banner, confetti, addScore, miss, run, sfx, reduceMotion,
+    const g = { T, G, kw, sleep, shuffle, paint, tween, say, pose, next, choice: stepped(choice), spot: stepped(spot), pick: stepped(pick), act: stepped(act), timedPick, speedRound: stepped(speedRound), veil, setTray, banner, confetti, addScore, miss, run, sfx, reduceMotion,
       name: () => SI.esc(SI.player().name), view: [VW, VH] };
     window.__g4 = { g, results, get score() { return score; }, get mistakes() { return mistakes; } };
     return g;

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Air Station · Chemical Reactions and Their Environmental Effects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t225422">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Clean Air Station.</noscript>
+<script src="firebase-config.js?v=20261222t225422"></script>
+<script src="chapters.js?v=20261222t225422"></script>
+<script src="common.js?v=20261222t225422"></script>
+<script src="science/p2_art.js?v=20261222t225422"></script>
+<script src="game_kit.js?v=20261222t225422"></script>
+<script>
+(() => {
+'use strict';
+/* Clean Air Station · the game of Prep 3, Unit 1 "Chemical Reactions and Their Environmental Effects". Built on the shared game kit (game_kit.js).
+   The child WORKS the station: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
+   Stage 1 (Warm Up): try four metals in dilute acid and read their activity from the bubbles (book pages 5-7).
+   Stage 2 (Missions): 1) choose the metal that recovers copper from copper sulfate, then silver from silver nitrate (pages 6, 8, 11);
+                          boundary case: copper, which did nothing in the acid, does work with the silver solution
+                       2) neutralize an alkali with acid, then an acid with alkali, watching the universal indicator (pages 9-10)
+                       3) the burner valve: blue or yellow flame; boundary case: the holes are blocked, so opening the valve is not enough (pages 18-20)
+                       4) send each gas to the right device: catalytic converter or gas scrubber (pages 22-23)
+   Stage 3 (Speed Round): smoking and its dangers, true or false (pages 25-32).
+   Lab scenes are drawn in code; the pictures are generated (science/assets/p3r_*.webp, job p3u1 on branch images). */
+const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1, at = A.at;
+const W = (x, y, s, o) => A.label(x, y, s, o), L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const ltr = s => '\u2066' + s + '\u2069';
+const VW = 420, VH = 280, IMG = n => `science/assets/${n}.webp`;
+const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+
+const sc = { mode: 'tubes', won: 0, t: 0, used: {}, now: '', sol: 'cu', metal: '', k: 0, react: false, ph: 0, drop: '', base: true,
+  air: 1, soot: 0, clog: false, heat: 0, lit: true, gas: '', dev: '', out: 0, img: 'p3r_mg' };
+const set = o => { Object.assign(sc, o); g.paint(); };
+
+/* the station's air: four leaves, one more after each mission (what the child builds while playing) */
+const meter = () => `<rect x="${VW / 2 - 66}" y="6" width="132" height="28" rx="14" fill="#ffffff" stroke="#bcd9e8" stroke-width="2"/>` +
+  [0, 1, 2, 3].map(i => `<path d="M${VW / 2 - 45 + i * 30} 28Q${VW / 2 - 59 + i * 30} 17 ${VW / 2 - 45 + i * 30} 10Q${VW / 2 - 31 + i * 30} 17 ${VW / 2 - 45 + i * 30} 28Z" fill="${i < sc.won ? '#56b36b' : '#e3e9ee'}" stroke="${i < sc.won ? '#2e7d46' : '#b7c3cd'}" stroke-width="2"/>`).join('');
+const room = (floor = 236) => `<rect width="${VW}" height="${VH}" fill="#edf6fb"/><rect y="${floor}" width="${VW}" height="${VH - floor}" fill="#dbe6ee"/>`;
+
+/* ---------- metals ---------- */
+const M = { mg: ['ماغنسيوم', 'Magnesium', '#c9d2da', 14], zn: ['خارصين', 'Zinc', '#9fb0c0', 9], fe: ['حديد', 'Iron', '#6f7a85', 4], cu: ['نحاس', 'Copper', '#c8743f', 0],
+  ag: ['فضة', 'Silver', '#e3e8ee', 0], au: ['ذهب', 'Gold', '#f0c63f', 0], pt: ['بلاتين', 'Platinum', '#cfd6d9', 0] };
+const mName = k => T(M[k][1], M[k][0]);
+const TUBES = ['mg', 'zn', 'fe', 'cu'];
+/* warm-up: four test tubes of dilute acid in a rack */
+function tubesScene() {
+  let s = room() + `<rect x="34" y="196" width="352" height="14" rx="6" fill="#d9b27c" stroke="#a8834f" stroke-width="3"/><path d="M50 210V240M370 210V240" stroke="#a8834f" stroke-width="8"/>`;
+  TUBES.forEach((k, i) => {
+    const x = 84 + i * 84, on = sc.used[k];
+    s += `<path d="M${x - 20} 120H${x + 20}V196Q${x + 20} 216 ${x} 216Q${x - 20} 216 ${x - 20} 196Z" fill="#cfe9f7"/>`;
+    if (on) {
+      s += `<rect x="${x - 7}" y="178" width="14" height="30" rx="3" fill="${M[k][2]}" stroke="#4a5763" stroke-width="2"/>`;
+      for (let b = 0; b < M[k][3]; b++) { const y = 208 - ((b * 37 + sc.t * 90) % 84); s += `<circle cx="${f1(x - 14 + (b * 53) % 28)}" cy="${f1(y)}" r="${2 + b % 3}" fill="#fff" stroke="#6cbfe6" stroke-width="1"/>`; }
+    }
+    s += `<path d="M${x - 20} 62V196Q${x - 20} 216 ${x} 216Q${x + 20} 216 ${x + 20} 196V62" fill="none" stroke="#6aa9cc" stroke-width="3.4"/><path d="M${x - 25} 62H${x + 25}" stroke="#6aa9cc" stroke-width="4" stroke-linecap="round"/>`;
+    s += W(x, 264, mName(k), { fs: 14 });
+  });
+  return s;
+}
+const tubeSpots = () => TUBES.map((k, i) => ({ id: k, name: mName(k), ring: `<rect class="ring" x="${84 + i * 84 - 34}" y="52" width="68" height="220" rx="16"/>` }));
+/* ---------- mission 1: a metal strip in a salt solution ---------- */
+function saltScene() {
+  const cu = sc.sol === 'cu', k = sc.react ? sc.k : 0, fill = cu ? mix('#4f9be0', '#eaf3f8', k) : '#e4edf3', dep = cu ? '#a8492c' : '#aab4bf';
+  let s = room() + at(210, 238, 1.5, A.beaker({ w: 104, h: 112, fill, line: cu ? mix('#2d6fb0', '#a9c8dc', k) : '#a9c8dc', level: .72 }));
+  if (sc.metal) {
+    s += `<rect x="196" y="70" width="28" height="144" rx="4" fill="${M[sc.metal][2]}" stroke="#4a5763" stroke-width="2.4"/>`;
+    if (k > 0) { s += `<rect x="193" y="126" width="34" height="${f1(88)}" rx="6" fill="${dep}" opacity="${f1(k)}"/>`; for (let i = 0; i < 12; i++) s += `<circle cx="${150 + (i * 47) % 122}" cy="${f1(228 - (i % 3) * 5)}" r="${f1(5 * k)}" fill="${dep}"/>`; }
+    s += W(210, 60, mName(sc.metal), { fs: 14 });
+  }
+  return s + W(210, 266, cu ? T('Copper sulfate solution', 'محلول كبريتات النحاس') : T('Silver nitrate solution', 'محلول نترات الفضة'), { fs: 15 });
+}
+/* ---------- mission 2: the universal indicator. ph runs from 0 (strong alkali) to 16 (strong acid); 8 is neutral ---------- */
+const SC = ['#6a3fb0', '#5f48b8', '#4f58c4', '#3f6bd0', '#3f82da', '#4a9ae2', '#5db3e6', '#4cc0cf', '#3fae49', '#a8d03a', '#dfdc30', '#f5d42c', '#f6bd2c', '#f49b2b', '#ef7a2c', '#e4552d', '#d4342c'];
+function neutralScene() {
+  const c = SC[Math.max(0, Math.min(16, Math.round(sc.ph)))];
+  let s = room() + at(210, 238, 1.5, A.beaker({ w: 104, h: 112, fill: c, line: c, level: Math.min(.86, .5 + .02 * sc.n) }));
+  s += `<path d="M200 44h20v34l-6 12h-8l-6 -12z" fill="#e8f3fa" stroke="#6aa9cc" stroke-width="3"/><rect x="198" y="38" width="24" height="12" rx="6" fill="#e2603f"/>`;
+  if (sc.drop) s += `<path d="M210 ${100 + sc.t * 26}q${sc.drop === 'big' ? 11 : 6} ${sc.drop === 'big' ? 16 : 9} 0 ${sc.drop === 'big' ? 22 : 13}q${sc.drop === 'big' ? -11 : -6} ${sc.drop === 'big' ? -6 : -4} 0 ${sc.drop === 'big' ? -22 : -13}z" fill="#8ecae6" stroke="#4b93b8" stroke-width="2"/>`;
+  s += W(210, 268, sc.base ? T('Sodium hydroxide + universal indicator', 'هيدروكسيد الصوديوم + دليل اليونيفرسال') : T('Hydrochloric acid + universal indicator', 'حمض الهيدروكلوريك + دليل اليونيفرسال'), { fs: 13 });
+  return s;
+}
+/* ---------- mission 3: a gas burner under a pot. air 0…4 (3 and more: enough oxygen) ---------- */
+const blue = () => sc.air >= 3 && !sc.clog;
+function flameScene() {
+  let s = room(252), b = blue();
+  const c1 = b ? '#3f8df0' : '#f6a12d', c2 = b ? '#a9d4ff' : '#ffe27a', h = b ? 40 : 58;
+  /* pot */
+  s += `<path d="M150 92H270V146Q270 158 258 158H162Q150 158 150 146Z" fill="#c3ccd4" stroke="#76838f" stroke-width="3"/><path d="M136 104H150M270 104H284" stroke="#76838f" stroke-width="8" stroke-linecap="round"/><rect x="144" y="84" width="132" height="10" rx="5" fill="#dfe5ea" stroke="#76838f" stroke-width="2.5"/>`;
+  if (sc.soot > 0) s += `<path d="M152 ${f1(158 - 26 * sc.soot)}Q210 ${f1(150 - 26 * sc.soot)} 268 ${f1(158 - 26 * sc.soot)}V148Q268 157 258 157H162Q152 157 152 148Z" fill="#23272b" opacity="${f1(.35 + .6 * sc.soot)}"/>`;
+  if (sc.heat > .6) for (let i = 0; i < 3; i++) s += `<path d="M${180 + i * 30} 76q-8 -10 0 -18t0 -18" fill="none" stroke="#9fc4d8" stroke-width="4" stroke-linecap="round"/>`;
+  /* flames */
+  [-36, -18, 0, 18, 36].forEach((dx, i) => { const y = 222, hh = h * (1 - Math.abs(dx) / 110) * (1 + .06 * Math.sin(sc.t * 9 + i * 2)); if (sc.clog && i % 2) return;
+    s += `<path d="M${210 + dx} ${y}C${198 + dx} ${f1(y - hh * .3)} ${202 + dx} ${f1(y - hh * .7)} ${210 + dx} ${f1(y - hh)}C${218 + dx} ${f1(y - hh * .7)} ${222 + dx} ${f1(y - hh * .3)} ${210 + dx} ${y}Z" fill="${c1}"/><path d="M${210 + dx} ${y}C${205 + dx} ${f1(y - hh * .2)} ${206 + dx} ${f1(y - hh * .4)} ${210 + dx} ${f1(y - hh * .55)}C${214 + dx} ${f1(y - hh * .4)} ${215 + dx} ${f1(y - hh * .2)} ${210 + dx} ${y}Z" fill="${c2}"/>`; });
+  s += `<rect x="156" y="222" width="108" height="12" rx="6" fill="#5b6976"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${170 + i * 18}" y="218" width="8" height="6" rx="2" fill="${sc.clog && i % 2 ? '#2a1d14' : '#c9d3dc'}"/>`).join('')}<rect x="200" y="234" width="20" height="26" fill="#8a97a3" stroke="#5b6976" stroke-width="2"/>`;
+  /* the air valve: five lamps */
+  s += `<rect x="300" y="196" width="108" height="50" rx="12" fill="#ffffff" stroke="#bcd9e8" stroke-width="2"/>${W(354, 215, T('Air valve', 'صمام الهواء'), { fs: 13 })}` + [0, 1, 2, 3].map(i => `<rect x="${314 + i * 21}" y="224" width="16" height="13" rx="4" fill="${i < sc.air ? '#58b6e6' : '#e1e8ee'}" stroke="#7fa9c0" stroke-width="1.5"/>`).join('');
+  return s;
+}
+/* ---------- mission 4: a gas goes through a device to a chimney ---------- */
+const GASES = { so2: ['SO₂', '#d8c34a'], co: ['CO', '#7d8790'], nox: ['NO₂', '#b5653a'], so2b: ['SO₂', '#d8c34a'] };
+function gasScene() {
+  const bad = sc.out < 0, k = Math.abs(sc.out), sky = bad ? mix('#d9eefb', '#a59a8c', k) : mix('#d9eefb', '#c9ecff', k), car = sc.gas === 'co' || sc.gas === 'nox';
+  let s = `<rect width="${VW}" height="${VH}" fill="${sky}"/><rect y="226" width="${VW}" height="54" fill="${bad ? mix('#a9d59a', '#a59f74', k) : '#a9d59a'}"/>`;
+  const X = 74;
+  s += car ? at(X, 226, 1, `<path d="M-52 -14V-34Q-50 -42 -38 -44L-24 -66H20L38 -44Q52 -42 52 -30V-14Z" fill="#e2603f" stroke="#8f3a24" stroke-width="3"/><path d="M-18 -60H-2V-44H-28ZM4 -60H16L28 -44H4Z" fill="#d6ecf7"/><circle cx="-28" cy="-12" r="12" fill="#39434c"/><circle cx="28" cy="-12" r="12" fill="#39434c"/><circle cx="-28" cy="-12" r="5" fill="#cfd8df"/><circle cx="28" cy="-12" r="5" fill="#cfd8df"/>`)
+    : at(X, 226, .8, `<path d="M-66 0V-66L-34 -86V-66L-2 -86V-66L30 -86V-66H66V0Z" fill="#cfdbe6" stroke="#7d8996" stroke-width="3"/><g fill="#fff4c4" stroke="#7d8996" stroke-width="2"><rect x="-52" y="-44" width="20" height="18"/><rect x="-20" y="-44" width="20" height="18"/><rect x="14" y="-36" width="26" height="36" fill="#8fb4d6"/></g>`);
+  s += `<path d="M126 206H164M256 206H300" stroke="#8a97a3" stroke-width="14"/><rect x="160" y="118" width="100" height="112" rx="16" fill="#f6fafc" stroke="#5b7f98" stroke-width="4"/>`;
+  if (sc.dev === 'conv') s += `<g fill="#e7c48d" stroke="#a87c3e" stroke-width="2">${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${176 + (i % 3) * 24}" y="${142 + Math.floor(i / 3) * 32}" width="20" height="26" rx="4"/>`).join('')}</g>`;
+  else if (sc.dev === 'wash' || sc.dev === 'acid') { const c = sc.dev === 'wash' ? '#5a7fd8' : '#d9534a'; s += `<path d="M178 136H242" stroke="#6b7a87" stroke-width="7" stroke-linecap="round"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path d="M${186 + (i % 3) * 24} ${150 + Math.floor(i / 3) * 20}q5 8 0 11q-5 -3 0 -11z" fill="${c}"/>`).join('') + `<rect x="166" y="212" width="88" height="12" rx="5" fill="${c}" opacity=".5"/>`; }
+  else s += L(210, 188, '?', { fs: 44, fill: '#8fb4c9' });
+  s += car ? `<path d="M296 206H336" stroke="#8a97a3" stroke-width="14"/><ellipse cx="337" cy="206" rx="5" ry="9" fill="#39434c"/>` : `<rect x="296" y="96" width="34" height="132" fill="#d98a6a" stroke="#a85f43" stroke-width="3"/><rect x="296" y="96" width="34" height="16" fill="#fff" stroke="#a85f43" stroke-width="2"/>`;
+  const [sym, col] = GASES[sc.gas] || GASES.so2;
+  if (k > 0) [[0, 0, 15], [24, -14, 20], [54, -20, 24]].forEach(([dx, dy, r]) => { s += `<circle cx="${f1((car ? 352 : 313) + dx * k * (car ? .7 : 1))}" cy="${f1((car ? 200 : 82) + dy * k)}" r="${f1(r * k)}" fill="${bad ? col : '#ffffff'}" opacity=".9"/>`; });
+  s += `<rect x="${X - 34}" y="${car ? 96 : 84}" width="68" height="36" rx="16" fill="${col}" stroke="#ffffff" stroke-width="3"/>${L(X, car ? 121 : 109, sym, { fs: 19, fill: '#ffffff' })}`;
+  return s;
+}
+let clipN = 0;
+function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#edf6fb"/><defs><clipPath id="${id}"><rect x="92" y="40" width="236" height="232" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="92" y="38" width="236" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="92" y="40" width="236" height="232" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
+const render = () => ({ tubes: tubesScene, salt: saltScene, neutral: neutralScene, flame: flameScene, gas: gasScene, photo: photoScene })[sc.mode]() + meter();
+
+const g = G4Game({ ch: 'p3u1', logo: '🏭', title: ['Clean Air Station', 'محطة الهواء النظيف'], sub: ['Unit 1 · Chemical Reactions and Their Environmental Effects', 'الوحدة 1 · التفاعلات الكيميائية وآثارها البيئية'],
+  bg: 'science/assets/bg_p3u1.svg', bgc: '#d3ecfb', label: ['Reesho’s clean air station', 'محطة الهواء النظيف بتاعة ريشو'], render });
+const kw = g.kw;
+
+/* one hands-on job. buttons(): the tray now; right(): the next good move (for the automatic test); press(value) plays the move and returns true when the job is done */
+const job = (buttons, right, press) => g.act(done => {
+  let slips = 0;
+  const slip = () => { slips++; g.miss(); g.sfx.bad(); };
+  const show = () => g.setTray(buttons(), right()).forEach((b, i, all) => { b.onclick = async () => {
+    all.forEach(x => { x.disabled = true; }); g.sfx.tick();
+    if (await press(b.dataset.v, slip)) { g.addScore(slips ? 10 : 25); g.sfx.ok(); g.confetti(14); g.setTray(null); done(!slips); } else show();
+  }; });
+  show();
+});
+const ask = (q, correct, wrong, hint, ok, reveal) => { g.say(q, 'think'); return g.choice({ options: [correct, ...wrong], correct, hint, ok, reveal }); };
+const win = async n => { set({ won: n }); await g.next(); };
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set({ mode: 'tubes', used: {}, t: 0 });
+  g.say(T(`Welcome to the station lab. Every tube holds ${kw('dilute hydrochloric acid')}. Drop in the four metals and watch the bubbles.`,
+    P(`ده معمل المحطة. كل أنبوبة فيها ${kw('حمض الهيدروكلوريك المخفف')}. حُط الفلزات الأربعة وراقب الفقاعات.`, `ده معمل المحطة. كل أنبوبة فيها ${kw('حمض الهيدروكلوريك المخفف')}. حُطي الفلزات الأربعة وراقبي الفقاعات.`)), 'point');
+  await g.act(done => {
+    const show = () => {
+      const left = TUBES.filter(k => !sc.used[k]);
+      if (!left.length) { g.setTray(null); return done(true); }
+      g.setTray(left.map(k => ({ label: mName(k), value: k, c: TUBES.indexOf(k) })), left[0]).forEach((b, i, all) => { b.onclick = async () => {
+        all.forEach(x => { x.disabled = true; }); g.sfx.tick(); sc.used = Object.assign({}, sc.used, { [b.dataset.v]: true });
+        await g.tween(900, k => { sc.t = k; }); show();
+      }; });
+    };
+    show();
+  });
+  set({ used: { mg: true, zn: true, fe: true, cu: true } });
+  g.say(T('All four are in. In which tube is the reaction the <b>fastest</b>? Tap it.', P('الأربعة نزلوا. في أي أنبوبة التفاعل <b>أسرع</b>؟ اضغط عليها.', 'الأربعة نزلوا. في أي أنبوبة التفاعل <b>أسرع</b>؟ اضغطي عليها.')), 'think');
+  await g.spot(tubeSpots(), 'mg', { hint: T('Compare the number of bubbles.', P('قارن عدد الفقاعات.', 'قارني عدد الفقاعات.')),
+    ok: T(`${kw('Magnesium')} is the most active of the four: more bubbles in the same time.`, `${kw('الماغنسيوم')} أنشط الفلزات الأربعة: فقاعات أكتر في نفس الزمن.`) });
+  g.say(T('And which metal did <b>not</b> react at all? Tap it.', P('وأي فلز <b>لم يتفاعل</b> خالص؟ اضغط عليه.', 'وأي فلز <b>لم يتفاعل</b> خالص؟ اضغطي عليه.')), 'think');
+  await g.spot(tubeSpots(), 'cu', { hint: T('Look for a tube with no bubbles.', P('دوّر على أنبوبة من غير فقاعات.', 'دوّري على أنبوبة من غير فقاعات.')),
+    ok: T(`${kw('Copper')} comes after hydrogen in the activity series, so it cannot replace the hydrogen of the acid.`, `${kw('النحاس')} يلي الهيدروجين في متسلسلة النشاط، فلا يمكنه أن يحل محل هيدروجين الحمض.`) });
+  set({ mode: 'photo', img: 'p3r_mg' });
+  await ask(T('Magnesium is just as eager with oxygen. Which kind of reaction is 2Mg + O₂ → 2MgO?', `الماغنسيوم نشيط مع الأكسجين كمان. ما نوع التفاعل ${ltr('2Mg + O₂ → 2MgO')}؟`),
+    T('Direct combination', 'اتحاد مباشر'), [T('Decomposition', 'انحلال'), T('Double replacement', 'إحلال مزدوج')],
+    T('Two substances before the arrow, one after it.', 'مادتين قبل السهم ومادة واحدة بعده.'),
+    T(`Two substances joined into one compound: ${kw('direct combination')}.`, `مادتان اتحدتا وكوّنتا مركبًا واحدًا: ${kw('اتحاد مباشر')}.`));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+const recover = (sol, list, good, why) => job(() => list.map((k, i) => ({ label: mName(k), value: k, c: i })), () => good, async (v, slip) => {
+  set({ metal: v, react: v === good, k: 0 });
+  await g.tween(v === good ? 2200 : 900, k => { sc.k = k; });
+  if (v === good) { g.say(why.ok, 'celebrate'); return true; }
+  slip(); g.say(why.no(mName(v)), 'sad'); await g.sleep(1500); set({ metal: '', k: 0, react: false }); return false;
+});
+async function mission1() {
+  set({ mode: 'salt', sol: 'cu', metal: '', k: 0, react: false });
+  g.say(T(`Mission 1: a factory left this ${kw('blue copper sulfate')} water. Which metal will push the copper out so we can collect it?`,
+    P(`المهمة 1: مصنع ساب لنا المياه دي وفيها ${kw('كبريتات النحاس')}. اختر الفلز اللي يطرد النحاس من المحلول علشان نجمعه.`, `المهمة 1: مصنع ساب لنا المياه دي وفيها ${kw('كبريتات النحاس')}. اختاري الفلز اللي يطرد النحاس من المحلول علشان نجمعه.`)), 'point');
+  await recover('cu', ['ag', 'zn', 'au'], 'zn', {
+    ok: T(`The blue colour fades and red copper settles: ${kw('zinc')} comes before copper in the activity series, so it replaces it.`, `اللون الأزرق يزول ويترسب النحاس الأحمر: ${kw('الخارصين')} يسبق النحاس في متسلسلة النشاط، فيحل محله.`),
+    no: n => T(`Nothing changed. ${n} comes after copper in the activity series. We need a metal before it.`, `المحلول زي ما هو! ${n} يلي النحاس في المتسلسلة. محتاجين فلز يسبق النحاس.`) });
+  await g.next();
+  set({ metal: 'zn', react: true, k: 1 });   // also right after a resumed game
+  await ask(T('Zn → Zn²⁺ + 2e⁻. What happened to the zinc?', `${ltr('Zn → Zn²⁺ + 2e⁻')}<br>إيه اللي حصل للخارصين؟`),
+    T('It was oxidized (it lost electrons)', 'تأكسد: فقد إلكترونات'), [T('It was reduced (it gained electrons)', 'اختُزل: اكتسب إلكترونات'), T('It did not change', 'لم يتغير')],
+    T('Are the electrons leaving or arriving?', P('بص على الإلكترونات: خارجة ولا داخلة؟', 'بصي على الإلكترونات: خارجة ولا داخلة؟')),
+    T(`Losing electrons is ${kw('oxidation')}, so zinc is the reducing agent.`, `فقد الإلكترونات ${kw('أكسدة')}، والخارصين هنا هو العامل المختزل.`));
+  set({ sol: 'ag', metal: '', k: 0, react: false });
+  g.say(T(`Now a ${kw('silver nitrate')} solution. Careful, the choices changed! Which metal recovers the silver?`,
+    P(`دلوقتي محلول ${kw('نترات الفضة')}. خلّي بالك، الاختيارات اتغيرت! أي فلز يطلّع لنا الفضة؟`, `دلوقتي محلول ${kw('نترات الفضة')}. خلّي بالك، الاختيارات اتغيرت! أي فلز يطلّع لنا الفضة؟`)), 'think');
+  await recover('ag', ['au', 'cu', 'pt'], 'cu', {
+    ok: T(`${kw('Copper')} did nothing in the acid, yet here it works, because it comes before silver. What matters is the place of <b>both</b> metals in the series.`, `${kw('النحاس')} ماعملش حاجة مع الحمض، لكنه اشتغل هنا لأنه يسبق الفضة. المهم موضع <b>الفلزين</b> في المتسلسلة.`),
+    no: n => T(`No silver. ${n} comes after silver in the series.`, `مفيش فضة ترسبت. ${n} يلي الفضة في المتسلسلة.`) });
+  await win(1);
+}
+/* indicator: big = 3 steps, small = 1 step, towards the other side; 8 is green */
+const neutral = (base, big, small) => { const dir = base ? 1 : -1; const start = () => ({ ph: base ? 0 : 16, n: 0, drop: '', base });
+  set(Object.assign({ mode: 'neutral' }, start()));
+  const left = () => (8 - sc.ph) * dir;
+  return job(() => [{ label: big, value: 'big', c: 0 }, { label: small, value: 'small', c: 2 }, { label: T('Stop ✋', 'كفاية ✋'), value: 'stop', c: 3 }],
+    () => left() >= 3 ? 'big' : left() > 0 ? 'small' : 'stop', async (v, slip) => {
+      if (v === 'stop') {
+        if (left() === 0) { g.say(T(`Exactly green: the ${kw('neutralization point')}. The products are a salt and water.`, `أخضر بالظبط: دي ${kw('نقطة التعادل')}. الناتج ملح وماء.`), 'celebrate'); return true; }
+        slip(); g.say(base ? T('Too early! The solution is still alkaline. Keep adding until the indicator is green.', 'بدري! المحلول لسه قلوي. نكمّل لحد ما لون الدليل يبقى أخضر.') : T('Too early! The solution is still acidic. Keep adding until the indicator is green.', 'بدري! المحلول لسه حمضي. نكمّل لحد ما لون الدليل يبقى أخضر.'), 'sad'); return false;
+      }
+      const from = sc.ph, d = (v === 'big' ? 3 : 1) * dir; sc.drop = v;
+      await g.tween(350, k => { sc.t = k; }); sc.drop = ''; sc.n++;
+      await g.tween(450, k => { sc.ph = from + d * k; }); sc.ph = Math.max(0, Math.min(16, from + d)); g.paint();
+      if (left() < 0) { slip(); g.say(base ? T('Too much acid: the solution turned acidic. Take a new sample and use small drops near the end.', 'زاد الحمض عن المطلوب، والمحلول بقى حمضي. ناخد عينة جديدة، ونستخدم نقط صغيرة في الآخر.') : T('Too much alkali: the solution turned alkaline. Take a new sample and use small drops near the end.', 'زاد القلوي عن المطلوب، والمحلول بقى قلوي. ناخد عينة جديدة، ونستخدم نقط صغيرة في الآخر.'), 'sad'); await g.sleep(2000); set(start()); }
+      return false;
+    }); };
+async function mission2() {
+  set({ mode: 'neutral', ph: 0, n: 0, drop: '', base: true });
+  g.say(T(`Mission 2: alkaline waste water. Add ${kw('acid')} drop by drop until the indicator turns <b>green</b>, then stop.`,
+    P(`المهمة 2: مياه قلوية. ضيف ${kw('الحمض')} نقطة نقطة لحد ما الدليل يبقى <b>أخضر</b>، وبعدين وقّف.`, `المهمة 2: مياه قلوية. ضيفي ${kw('الحمض')} نقطة نقطة لحد ما الدليل يبقى <b>أخضر</b>، وبعدين وقّفي.`)), 'point');
+  await neutral(true, T('Big acid drop', 'نقطة حمض كبيرة'), T('Small acid drop', 'نقطة حمض صغيرة'));
+  await g.next();
+  set({ ph: 16, n: 0, base: false });
+  g.say(T(`The second tank is the opposite: it is ${kw('acidic')} and the indicator is red. What do we add this time? Work it to green!`,
+    P(`الخزان التاني عكسه: ${kw('حمضي')} والدليل أحمر. المرة دي بنضيف قلوي. وصّله للأخضر!`, `الخزان التاني عكسه: ${kw('حمضي')} والدليل أحمر. المرة دي بنضيف قلوي. وصّليه للأخضر!`)), 'think');
+  await neutral(false, T('Big alkali drop', 'نقطة قلوي كبيرة'), T('Small alkali drop', 'نقطة قلوي صغيرة'));
+  await g.next();
+  set({ ph: 8, n: 6, drop: '' });
+  await ask(T('NaOH + HCl → NaCl + H₂O. What type of reaction is it?', `${ltr('NaOH + HCl → NaCl + H₂O')}<br>ما نوع التفاعل ده؟`),
+    T('Double replacement', 'إحلال مزدوج'), [T('Single replacement', 'إحلال بسيط'), T('Decomposition', 'انحلال')],
+    T('Two compounds swapped their ions.', 'مركبين بدّلوا أيوناتهم مع بعض.'),
+    T(`Neutralization is a ${kw('double replacement')} reaction.`, `التعادل تفاعل ${kw('إحلال مزدوج')}.`));
+  await win(2);
+}
+const burnerJob = clogged => job(() => [{ label: T('Open valve +', 'افتح الصمام +'), value: 'up', c: 0 }, { label: T('Close valve −', 'أغلق الصمام −'), value: 'down', c: 1 }]
+    .concat(clogged ? [{ label: T('Clean the holes', 'نظّف الفتحات'), value: 'clean', c: 2 }] : []).concat([{ label: T('Heat for a minute', 'سخّن دقيقة'), value: 'test', c: 3 }]),
+  () => sc.clog ? 'clean' : sc.air < 3 ? 'up' : 'test', async (v, slip) => {
+    if (v === 'up' || v === 'down') { set({ air: Math.max(0, Math.min(4, sc.air + (v === 'up' ? 1 : -1))) }); await g.tween(300, k => { sc.t = k; });
+      if (sc.clog && v === 'up') g.say(T('The valve is wide open, and the flame is still yellow. The problem is somewhere else…', 'الصمام مفتوح على الآخر واللهب لسه أصفر. يبقى المشكلة في حاجة تانية…'), 'think'); return false; }
+    if (v === 'clean') { sc.clog = false; await g.tween(600, k => { sc.t = k; }); g.say(T('The holes are clean. Look at the flame now!', P('الفتحات نضفت. بص على اللهب دلوقتي!', 'الفتحات نضفت. بصي على اللهب دلوقتي!')), 'point'); return false; }
+    const b = blue(), s0 = sc.soot;
+    await g.tween(1800, k => { sc.t = k * 3; sc.heat = b ? k : k * .4; if (!b) sc.soot = Math.max(s0, k); });
+    if (b) { g.say(T(`Blue flame, clean pot, fast heating: ${kw('complete combustion')}.`, `لهب أزرق وإناء نضيف وتسخين سريع: ${kw('احتراق تام')}.`), 'celebrate'); return true; }
+    slip(); g.say(T('Black soot covered the pot and the water is hardly warm: there is not enough oxygen.', 'قاعدة الإناء اسودّت بالسناج والمياه يا دوب دفيت: الأكسجين مش كفاية.'), 'sad'); await g.sleep(1800); set({ soot: 0, heat: 0 }); return false;
+  });
+async function mission3() {
+  set({ mode: 'flame', air: 1, soot: 0, clog: false, heat: 0 });
+  g.say(T(`Mission 3: the station stove. Set the ${kw('air valve')}, then heat for a minute. We want fast heating and a clean pot.`,
+    P(`المهمة 3: موقد المحطة. اضبط ${kw('صمام الهواء')}، وبعدين سخّن دقيقة. عايزين تسخين سريع وإناء نضيف.`, `المهمة 3: موقد المحطة. اضبطي ${kw('صمام الهواء')}، وبعدين سخّني دقيقة. عايزين تسخين سريع وإناء نضيف.`)), 'point');
+  await burnerJob(false); await g.next();
+  set({ air: 4, soot: 0, clog: true, heat: 0 });
+  g.say(T('Another stove. Its valve is wide open, but the flame is yellow! Fix it.', P('موقد تاني. صمامه مفتوح على الآخر، ومع ذلك لهبه أصفر! صلّحه.', 'موقد تاني. صمامه مفتوح على الآخر، ومع ذلك لهبه أصفر! صلّحيه.')), 'think');
+  await burnerJob(true); await g.next();
+  set({ mode: 'flame', air: 1, clog: false, soot: 1, heat: .3 });
+  await ask(T('Which poisonous gas with no colour or smell can come from this flame?', 'أي غاز سام بلا لون ولا رائحة ممكن يطلع من اللهب ده؟'),
+    T('Carbon monoxide', 'أول أكسيد الكربون'), [T('Carbon dioxide', 'ثاني أكسيد الكربون'), T('Water vapour', 'بخار الماء')],
+    T('It forms when there is not enough oxygen.', 'بيتكوّن لما الأكسجين يقل.'),
+    T(`${kw('Carbon monoxide')} forms in incomplete combustion.`, `${kw('أول أكسيد الكربون')} يتكون عند الاحتراق غير التام.`));
+  await win(3);
+}
+const DEV = { conv: () => T('Catalytic converter', 'محول حفزي'), wash: () => T('Alkaline spray', 'رذاذ قلوي'), acid: () => T('Acidic spray', 'رذاذ حمضي') };
+const route = (gas, good, ok, no) => { set({ mode: 'gas', gas, dev: '', out: 0 });
+  return job(() => Object.keys(DEV).map((k, i) => ({ label: DEV[k](), value: k, c: i })), () => good, async (v, slip) => {
+    const r = v === good; sc.dev = v; await g.tween(1200, k => { sc.out = r ? k : -k; });
+    if (r) { g.say(ok, 'celebrate'); return true; }
+    slip(); g.say(no[v], 'sad'); await g.sleep(2000); set({ dev: '', out: 0 }); return false;
+  }); };
+async function mission4() {
+  const noAcid = T('An acidic spray does not neutralize an acidic gas, so it came out of the chimney.', 'الرذاذ الحمضي لا يعادل غازًا حمضيًا، فخرج الغاز من المدخنة.');
+  set({ mode: 'gas', gas: 'so2', dev: '', out: 0 });
+  g.say(T(`Mission 4: clean the smoke. This factory gives off ${kw('sulfur dioxide')}, an acidic gas. Which device do we fit?`,
+    P(`المهمة 4: ننضّف الدخان. المصنع ده بيطلّع ${kw('ثاني أكسيد الكبريت')}، وهو غاز حمضي. ركّب الجهاز المناسب.`, `المهمة 4: ننضّف الدخان. المصنع ده بيطلّع ${kw('ثاني أكسيد الكبريت')}، وهو غاز حمضي. ركّبي الجهاز المناسب.`)), 'point');
+  await route('so2', 'wash', T(`The ${kw('alkaline spray')} neutralized the acidic gas into safe salts.`, `${kw('الرذاذ القلوي')} عادل الغاز الحمضي، فترسب كأملاح آمنة.`),
+    { acid: noAcid, conv: T('The converter treats carbon monoxide and nitrogen oxides in cars. This acidic gas got out.', 'المحول الحفزي بيعالج أول أكسيد الكربون وأكاسيد النيتروجين في السيارات. الغاز الحمضي ده خرج زي ما هو.') });
+  await g.next();
+  set({ mode: 'gas', gas: 'co', dev: '', out: 0 });
+  g.say(T(`Now a car. Its engine gives off ${kw('carbon monoxide')}. What do we fit in the exhaust?`, P(`دلوقتي سيارة، ومحركها بيطلّع ${kw('أول أكسيد الكربون')}. نركّب إيه في نظام العادم؟`, `دلوقتي سيارة، ومحركها بيطلّع ${kw('أول أكسيد الكربون')}. نركّب إيه في نظام العادم؟`)), 'think');
+  await route('co', 'conv', T(`${kw('Catalysts')} speed up the reactions that turn it into carbon dioxide.`, `${kw('العوامل الحفازة')} سرّعت التفاعل اللي حوّله إلى ثاني أكسيد الكربون.`),
+    { acid: T('A spray does not treat this gas. A car needs something that speeds up oxidation and reduction.', 'الرذاذ لا يعالج الغاز ده. السيارة محتاجة جهاز يسرّع تفاعلات الأكسدة والاختزال.'), wash: T('Spray devices are for factory chimneys and acidic gases. A car needs something that speeds up oxidation and reduction.', 'أجهزة الرذاذ لمداخن المصانع والغازات الحمضية. السيارة محتاجة جهاز يسرّع تفاعلات الأكسدة والاختزال.') });
+  await g.next();
+  set({ mode: 'photo', img: 'p3r_straw' });
+  await ask(T('Some smoke needs no device, only a better decision! What does burning rice straw form?', 'فيه دخان حله مش جهاز، حله قرار! حرق قش الأرز بيكوّن إيه؟'),
+    T('The black cloud', 'السحابة السوداء'), [T('Pure oxygen', 'أكسجين نقي'), T('Hard water', 'الماء العسر')],
+    T('Thick smoke with carbon particles.', 'دخان كثيف فيه جسيمات كربون.'),
+    T(`The ${kw('black cloud')} lowers visibility and makes breathing hard.`, `${kw('السحابة السوداء')} تقلل مدى الرؤية وتسبب صعوبة في التنفس.`));
+  await win(4);
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round: smoking, true or false ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p3r_leaves', won: 4 });
+  const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
+  const items = [
+    it('p3r_passive', 'y', 'Smoke harms people who do not smoke', 'الدخان يضر غير المدخنين', 'This is passive smoking.', 'ده التدخين السلبي.'),
+    it('p3r_vape', 'n', 'Electronic smoking is safe', 'التدخين الإلكتروني آمن', 'It harms the lungs and the heart, and its nicotine speeds up addiction.', 'يسبب أضرارًا بالغة للرئتين والقلب، ونيكوتينه يسرّع الإدمان.'),
+    it('p3r_leaves', 'y', 'Tobacco leaves contain nicotine', 'أوراق التبغ تحتوي على النيكوتين', 'It is the substance that causes addiction.', 'هو المادة المسببة للإدمان.'),
+    it('p3r_lungs', 'n', 'Tar makes the lungs more elastic', 'القطران يزيد مرونة الرئتين', 'The lungs lose their elasticity.', 'الرئتان تفقدان مرونتهما.'),
+    it('p3r_butts', 'y', 'Cigarette butts pollute water and soil', 'أعقاب السجائر تلوث الماء والتربة', 'Harmful chemicals leak out of them.', 'تتسرب منها مواد كيميائية ضارة.'),
+    it('p3r_blood', 'n', 'Carbon monoxide raises the oxygen in the blood', 'أول أكسيد الكربون يزيد الأكسجين في الدم', 'It binds to hemoglobin, so less oxygen is carried.', 'يرتبط بالهيموجلوبين فتقل نسبة الأكسجين المحمولة.'),
+    it('p3r_ash', 'y', 'Cigarette ash contains minerals such as calcium', 'رماد السيجارة به معادن مثل الكالسيوم', 'They do not evaporate and give the ash its colour.', 'معادن غير متطايرة تعطي الرماد لونه.'),
+    it('p3r_heart', 'n', 'Nicotine lowers the heart rate', 'النيكوتين يقلل ضربات القلب', 'It raises the heart rate and the blood pressure.', 'يزيد معدل ضربات القلب وضغط الدم.'),
+    it('p3r_football', 'y', 'Sport helps to keep away from smoking', 'الرياضة تساعد على الوقاية من التدخين', 'Fill your time with useful activities.', 'شغل الوقت بأنشطة مفيدة من طرق الوقاية.'),
+    it('p3r_tobacco', 'n', 'Tobacco grows mainly in polar regions', 'ينمو التبغ أساسًا في المناطق القطبية', 'It grows in warm regions, mainly tropical ones.', 'ينمو في المناطق الدافئة، وتحديدًا الاستوائية.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
+    ask: T('True or false?', 'صح ولا خطأ؟'),
+    intro: T('Speed Round! The last source of pollution: smoking. Is each sentence true or false?', 'جولة السرعة! آخر مصدر تلوث: التدخين. كل جملة صح ولا خطأ؟'),
+    think: T('True or false?', 'صح ولا خطأ؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! You run the Clean Air Station today. Four missions, and each one turns a leaf green.`,
+    P(`أهلًا يا <b>${g.name()}</b>! إنت مدير محطة الهواء النظيف النهارده. قدامك أربع مهمات، وكل مهمة بتخضّر ورقة شجر.`, `أهلًا يا <b>${g.name()}</b>! إنتي مديرة محطة الهواء النظيف النهارده. قدامك أربع مهمات، وكل مهمة بتخضّر ورقة شجر.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('The air is clean!', 'الهواء بقى نضيف!'),
+    text: T('The activity series predicts replacement reactions, neutralization gives a salt and water, enough oxygen gives complete combustion, and every gas has its device. The best protection from smoking is not to start.',
+      'متسلسلة النشاط بتتنبأ بتفاعلات الإحلال، والتعادل ينتج ملحًا وماء، والأكسجين الكافي يعطي احتراقًا تامًا، ولكل غاز جهاز يعالجه. وأفضل وقاية من التدخين ألا تبدأه أبدًا.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

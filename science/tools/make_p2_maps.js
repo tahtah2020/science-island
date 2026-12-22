@@ -146,3 +146,22 @@ const leafAt = (x, y, k, r = 0) => `<g transform="translate(${x} ${y}) rotate(${
   save('map_p2u4.svg', s);
   bg('bg_p2u4.svg', ['#dfe9f8', '#eef2f8', '#f6ead8'], '#cdb48a', mountain(300, 820, 2.2) + volcano(1250, 820, 2) + crystal(760, 830, 2, '#d9c3f2', '#8a62b8'));
 })();
+
+/* ---------- Prep 3 · Unit 1 · Chemical reactions and the environment: a clean-air shore, a small factory with a filter, lab beakers ---------- */
+(function () {
+  seed = 83;
+  const factory = (x, y, k) => at(x, y, k, `<ellipse cx="0" cy="4" rx="96" ry="12" fill="#000" opacity=".08"/><rect x="24" y="-150" width="20" height="100" fill="#d98a6a" stroke="#a85f43" stroke-width="3"/><rect x="24" y="-150" width="20" height="14" fill="#fff"/><rect x="56" y="-128" width="20" height="80" fill="#d98a6a" stroke="#a85f43" stroke-width="3"/><rect x="56" y="-128" width="20" height="14" fill="#fff"/>
+    <path d="M-86 0V-66L-54 -86V-66L-22 -86V-66L10 -86V-66H86V0Z" fill="#cfdbe6" stroke="#7d8996" stroke-width="3"/><g fill="#fff4c4" stroke="#7d8996" stroke-width="2"><rect x="-70" y="-44" width="22" height="20"/><rect x="-36" y="-44" width="22" height="20"/><rect x="-2" y="-44" width="22" height="20"/><rect x="36" y="-36" width="28" height="36" fill="#8fb4d6"/></g>`);
+  const mill = (x, y, k) => at(x, y, k, `<path d="M-5 0L-2 -120H2L5 0Z" fill="#fff" stroke="#9fb2c2" stroke-width="2.5"/>${[0, 120, 240].map(r => `<g transform="translate(0 -120) rotate(${r})"><path d="M-3 0Q-11 -34 0 -72Q7 -34 3 0Z" fill="#fff" stroke="#9fb2c2" stroke-width="2.5"/></g>`).join('')}<circle cy="-120" r="6" fill="#9fb2c2"/>`);
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#dff1fb" opacity=".8"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#e9f6da" opacity=".8"/>`;
+  for (let i = 0; i < 34; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#6fb46a');
+  let s = island([[0, '#d4efc9'], [.5, '#e2f3e0'], [1, '#dcecfb']], ['#f3e6b8', '#e6eede'], inside);
+  s += factory(1010, 420, 1.25) + mill(1090, 640, 1.1) + mill(1010, 690, .8);
+  s += at(170, 980, 1.8, P.burner(true)) + at(170, 986, 1.8, P.beaker({ fill: '#8fbff0', level: .55, bubbles: 6 }));
+  s += at(1010, 970, 1.9, P.beaker({ fill: '#7fcf86', level: .6 })) + at(1115, 985, 1.4, P.beaker({ fill: '#b79be8', level: .5 }));
+  s += board(200, 560, 260, 110, `<text x="0" y="12" text-anchor="middle" font-family="Nunito, Arial" font-weight="900" font-size="26" fill="#1f5d86">2Mg + O₂ → 2MgO</text>`);
+  s += tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(330, 330, .8) + tree(250, 360, .6) + tree(470, 830, .75);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p3u1.svg', s);
+  bg('bg_p3u1.svg', ['#d3ecfb', '#e8f6f2', '#e4f3d8'], '#a9d59a', factory(300, 830, 1.8) + mill(620, 830, 1.8) + tree(860, 830, 1.5) + at(1120, 835, 2, P.beaker({ fill: '#7fcf86', level: .6 })) + mill(1420, 830, 1.4));
+})();
