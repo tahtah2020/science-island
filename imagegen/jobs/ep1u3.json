@@ -1,0 +1,412 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1r_t_microscope",
+   "seed": 9300,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a metal laboratory microscope with a glass slide."
+  },
+  {
+   "file": "p1r_t_globe",
+   "seed": 9301,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a round globe of the Earth on a wooden stand, blue seas and green land, no labels."
+  },
+  {
+   "file": "p1r_t_medal",
+   "seed": 9302,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a round gold medal with a plain blank face on a red ribbon."
+  },
+  {
+   "file": "p1r_t_medicine",
+   "seed": 9303,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a plain blank medicine bottle, a spoon and a few white pills."
+  },
+  {
+   "file": "p1r_t_books",
+   "seed": 9304,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. three thick closed books with plain blank covers and a fountain pen lying beside them."
+  },
+  {
+   "file": "p1r_t_university",
+   "seed": 9305,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a big stone university building with wide steps, tall columns and a flat roof, no clock, no sign."
+  },
+  {
+   "file": "p1r_lab",
+   "seed": 9306,
+   "n": 2,
+   "prompt": "An empty old-fashioned physics laboratory in the evening, nobody there: a wooden bench with glass flasks, a brass microscope, a desk lamp that is on, an open blank notebook."
+  },
+  {
+   "file": "p1r_stars_girl",
+   "seed": 9307,
+   "n": 2,
+   "prompt": "a girl about ten with uncovered long black hair on a flat roof in the evening looking through a small telescope at the stars, excited."
+  },
+  {
+   "file": "p1r_firefighter",
+   "seed": 9308,
+   "n": 2,
+   "prompt": "a grown-up firefighter with a moustache, in a yellow helmet and jacket, carrying a small smiling boy to safety, a house with a little smoke far behind."
+  },
+  {
+   "file": "p1r_help_bags",
+   "seed": 9309,
+   "n": 2,
+   "prompt": "a boy about twelve with curly black hair carrying heavy shopping bags for an old man with white hair and a walking stick on a quiet street, both smiling."
+  },
+  {
+   "file": "p1r_climb",
+   "seed": 9310,
+   "n": 2,
+   "prompt": "a boy about twelve with a backpack climbing a steep rocky hill, tired but going on, the top is still far above him."
+  },
+  {
+   "file": "p1r_girls_hope",
+   "seed": 9311,
+   "n": 2,
+   "prompt": "three girls about twelve with uncovered dark hair, in white lab coats, standing side by side at a big window and looking out at a bright sunny sky, seen from the side, hopeful smiles."
+  },
+  {
+   "file": "p1r_plane",
+   "seed": 9312,
+   "n": 2,
+   "prompt": "a white passenger plane without any logo flying over a wide blue ocean in daylight, no people."
+  },
+  {
+   "file": "p1r_ward",
+   "seed": 9313,
+   "n": 2,
+   "prompt": "a grown-up woman doctor about forty with uncovered brown hair giving a glass of water and a pill to a smiling old man in a clean hospital bed."
+  },
+  {
+   "file": "p1r_class_science",
+   "seed": 9314,
+   "n": 2,
+   "prompt": "view from the back-left corner of a university lecture hall: grown-up students seen from behind sitting and facing the front, a grown-up man lecturer with grey hair stands in front beside a completely empty board."
+  },
+  {
+   "file": "p1r_look_up",
+   "seed": 9315,
+   "n": 2,
+   "prompt": "a boy about eleven with short black hair looking up with admiration at his grown-up man coach, who has a whistle and a blue tracksuit, on a sports field."
+  },
+  {
+   "file": "p1r_encourage",
+   "seed": 9316,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered black hair putting her hand on the shoulder of her sad friend, a girl with uncovered brown hair, and encouraging her warmly."
+  },
+  {
+   "file": "p1r_study_eng",
+   "seed": 9317,
+   "n": 2,
+   "prompt": "a boy about twelve with short black hair studying at a desk with open blank books, a wall clock without numbers behind him."
+  },
+  {
+   "file": "p1r_new_car",
+   "seed": 9318,
+   "n": 2,
+   "prompt": "a happy family, a father, a mother with uncovered short hair, a teenage son and a small girl, standing beside a shiny new blue car in front of a plain Cairo apartment building."
+  },
+  {
+   "file": "p1r_grandma",
+   "seed": 9319,
+   "n": 2,
+   "prompt": "a girl about ten with a ponytail hugging her grandmother, an old woman with uncovered short grey hair and glasses, in a cosy living room."
+  },
+  {
+   "file": "p1r_absent",
+   "seed": 9320,
+   "n": 2,
+   "prompt": "a classroom seen from the back-left corner: students seen from behind sitting at their desks facing an empty board, and one desk with an EMPTY chair in the middle of the picture."
+  },
+  {
+   "file": "p1r_moving",
+   "seed": 9321,
+   "n": 2,
+   "prompt": "a family of four putting big cardboard boxes into a white moving truck in front of a plain apartment building."
+  },
+  {
+   "file": "p1r_sick",
+   "seed": 9322,
+   "n": 2,
+   "prompt": "a girl about eleven with uncovered black hair sitting in bed at home in daytime with a thermometer in her mouth, a school bag on the floor beside the bed."
+  },
+  {
+   "file": "p1r_beach",
+   "seed": 9323,
+   "n": 2,
+   "prompt": "three children about eleven building a sand castle on a sunny beach by the blue sea, all in T-shirts and shorts."
+  },
+  {
+   "file": "p1r_dad_travel",
+   "seed": 9324,
+   "n": 2,
+   "prompt": "a grown-up man about forty with a moustache and a grey suit pulling a suitcase in a train station."
+  },
+  {
+   "file": "p1r_brother_hw",
+   "seed": 9325,
+   "n": 2,
+   "prompt": "a boy about fourteen helping his little brother, a boy about eight, with his homework at a table, open blank notebooks."
+  },
+  {
+   "file": "p1r_grandpa",
+   "seed": 9326,
+   "n": 2,
+   "prompt": "a girl about ten with a ponytail sitting on a sofa beside her grandfather, an old man with white hair, drinking tea and talking."
+  },
+  {
+   "file": "p1r_late",
+   "seed": 9327,
+   "n": 2,
+   "prompt": "a boy about twelve with a school bag running fast along a street towards a school gate that is far away, worried."
+  },
+  {
+   "file": "p1r_early",
+   "seed": 9328,
+   "n": 2,
+   "prompt": "a boy about twelve with a school bag walking calmly and smiling through an open school gate in the morning, no clock."
+  },
+  {
+   "file": "p1r_kitchen",
+   "seed": 9329,
+   "n": 2,
+   "prompt": "a boy about twelve washing vegetables beside his mother, a woman with uncovered brown hair, in a kitchen."
+  },
+  {
+   "file": "p1r_trip_bus",
+   "seed": 9330,
+   "n": 2,
+   "prompt": "five happy children about eleven looking out of the windows of a yellow bus on a road between palm trees."
+  },
+  {
+   "file": "p1r_new_job",
+   "seed": 9331,
+   "n": 2,
+   "prompt": "a grown-up man about forty in a suit shaking hands with a grown-up woman with uncovered short hair in a modern office."
+  },
+  {
+   "file": "p1r_park",
+   "seed": 9332,
+   "n": 2,
+   "prompt": "a father, a mother with uncovered hair, and two children having a picnic on the grass in a green city park."
+  },
+  {
+   "file": "p1r_map_desk",
+   "seed": 9333,
+   "n": 2,
+   "prompt": "A wooden study desk seen from above, no people: a big blank coloured relief map of green land, desert and blue sea, a brass compass, a magnifying glass, a small globe."
+  },
+  {
+   "file": "p1r_writer_desk",
+   "seed": 9334,
+   "n": 2,
+   "prompt": "A quiet study room at night, nobody there: a wooden desk with a pile of handwritten-looking blank papers, a fountain pen, a lamp, tall bookshelves."
+  },
+  {
+   "file": "p1r_canal",
+   "seed": 9335,
+   "n": 2,
+   "prompt": "a big cargo ship sailing along a long straight narrow blue canal between two flat sandy desert banks, seen from above, no writing on the ship."
+  },
+  {
+   "file": "p1r_nile_land",
+   "seed": 9336,
+   "n": 2,
+   "prompt": "a wide blue river with a green strip of fields and palm trees on both sides and golden desert behind, seen from high above, small white sailing boats, no buildings."
+  },
+  {
+   "file": "p1r_award",
+   "seed": 9337,
+   "n": 2,
+   "prompt": "a framed blank certificate and a round gold medal with a plain face on a dark blue velvet cushion on a table, no people."
+  },
+  {
+   "file": "p1r_thinker",
+   "seed": 9338,
+   "n": 2,
+   "prompt": "a boy about twelve with glasses sitting at a window with his hand on his chin, looking outside and thinking deeply."
+  },
+  {
+   "file": "p1r_tourist",
+   "seed": 9339,
+   "n": 2,
+   "prompt": "a grown-up man tourist with a sun hat, a backpack and a camera taking a photo of a colourful street market in Aswan."
+  },
+  {
+   "file": "p1r_singer",
+   "seed": 9340,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered long brown hair singing into a microphone on a small stage, one spotlight."
+  },
+  {
+   "file": "p1r_pay",
+   "seed": 9341,
+   "n": 2,
+   "prompt": "close view of a customer’s hand giving coins to a shopkeeper’s hand over a shop counter with fresh bread."
+  },
+  {
+   "file": "p1r_sad_boy",
+   "seed": 9342,
+   "n": 2,
+   "prompt": "a boy about ten sitting alone on a step with his chin on his hands, sad."
+  },
+  {
+   "file": "p1r_litter",
+   "seed": 9343,
+   "n": 2,
+   "prompt": "a boy about twelve throwing an empty can on the ground in a clean park although a rubbish bin stands beside him, no face on the bin."
+  },
+  {
+   "file": "p1r_final_room",
+   "seed": 9344,
+   "n": 2,
+   "prompt": "A magical round room with a big window. In the middle an open old book glows with bright golden light on a stand made of clear crystal. Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt) stand around it and look at it with wonder. No other people."
+  },
+  {
+   "file": "p1r_glow_close",
+   "seed": 9345,
+   "n": 2,
+   "prompt": "An open old book with completely blank pages shining with bright golden light on a clear crystal stand, golden sparkles, dark magical room, no people."
+  },
+  {
+   "file": "p1r_mr_adam",
+   "seed": 9346,
+   "n": 2,
+   "prompt": "A magical room with golden light. their teacher Mr. Adam (a grown-up man about thirty with short black hair, a short beard and a blue shirt) stands smiling warmly and speaks to three children: Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt), who listen to him."
+  },
+  {
+   "file": "p1r_solve",
+   "seed": 9347,
+   "n": 2,
+   "prompt": "Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt) kneel around a big wooden puzzle on the floor of a magical room and push its last pieces together with their hands."
+  },
+  {
+   "file": "p1r_grin",
+   "seed": 9348,
+   "n": 2,
+   "prompt": "Portrait from the waist up: Omar (a boy with straight black hair and a red T-shirt) with a very big happy smile showing his teeth, magical golden light behind him."
+  },
+  {
+   "file": "p1r_proud",
+   "seed": 9349,
+   "n": 2,
+   "prompt": "Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt) walk side by side into their ordinary bright classroom, heads high, happy and proud, empty desks behind them."
+  },
+  {
+   "file": "p1r_wallet",
+   "seed": 9350,
+   "n": 2,
+   "prompt": "a boy about eleven with a school bag giving a brown wallet back to a surprised grown-up man on a quiet street."
+  },
+  {
+   "file": "p1r_online",
+   "seed": 9351,
+   "n": 2,
+   "prompt": "a boy about eleven typing on a laptop at home and smiling kindly, the screen is seen from the back."
+  },
+  {
+   "file": "p1r_surgeon",
+   "seed": 9352,
+   "n": 2,
+   "prompt": "three grown-up surgeons in green gowns, green caps and masks working together in an operating room under a big round lamp, seen from far, no blood, the patient is covered by a green sheet."
+  },
+  {
+   "file": "p1r_listen_patient",
+   "seed": 9353,
+   "n": 2,
+   "prompt": "a grown-up man doctor about fifty with glasses and a white coat sitting beside an old woman patient with uncovered grey hair and listening to her carefully."
+  },
+  {
+   "file": "p1r_young_doctors",
+   "seed": 9354,
+   "n": 2,
+   "prompt": "four young grown-up doctors, two men and two women with uncovered hair, in white coats walking together along a bright hospital corridor."
+  },
+  {
+   "file": "p1r_street_happy",
+   "seed": 9355,
+   "n": 2,
+   "prompt": "happy healthy people of all ages in a clean green street: a man on a bicycle, two children running, an old man walking, a woman with uncovered hair watering plants."
+  },
+  {
+   "file": "p1r_fruit",
+   "seed": 9356,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a shopping basket with red apples, oranges, yellow bananas and purple grapes."
+  },
+  {
+   "file": "p1r_ask_help",
+   "seed": 9357,
+   "n": 2,
+   "prompt": "a girl about twelve with uncovered short black hair at a desk raising her hand and asking a friend, a girl with uncovered long brown hair, for help with a school project of cardboard and coloured paper."
+  },
+  {
+   "file": "p1r_unsure",
+   "seed": 9358,
+   "n": 2,
+   "prompt": "a boy about twelve standing with his hands open and shoulders raised beside a broken bicycle, he wants to help but looks unsure, a smaller boy looks at the bicycle."
+  },
+  {
+   "file": "p1r_rest",
+   "seed": 9359,
+   "n": 2,
+   "prompt": "a boy about twelve lying relaxed on a sofa with his eyes closed, a pile of closed school books on the table beside him."
+  },
+  {
+   "file": "p1r_poster_make",
+   "seed": 9360,
+   "n": 2,
+   "prompt": "a girl and a boy about twelve sticking a blank photo frame and coloured paper shapes on a big poster board on a table, no writing."
+  },
+  {
+   "file": "p1r_swim_small",
+   "seed": 9361,
+   "n": 2,
+   "prompt": "a small girl about five in a dark blue long-sleeved full-body swimsuit, a yellow swimming cap and goggles holding a kickboard at the edge of a swimming pool with her woman coach in a tracksuit."
+  },
+  {
+   "file": "p1r_swim_win",
+   "seed": 9362,
+   "n": 2,
+   "prompt": "a girl about seventeen in a blue sports tracksuit with uncovered wet black hair standing beside a swimming pool with three plain gold medals around her neck, proud."
+  },
+  {
+   "file": "p1r_swim_school",
+   "seed": 9363,
+   "n": 2,
+   "prompt": "five small children with coloured swimming caps and long-sleeved swimsuits in a row at the edge of a pool listening to a woman coach in a tracksuit."
+  },
+  {
+   "file": "p1r_family_cheer",
+   "seed": 9364,
+   "n": 2,
+   "prompt": "a father, a mother with uncovered hair and a coach in a tracksuit clapping and cheering in the seats beside an indoor swimming pool."
+  },
+  {
+   "file": "p1r_team_win",
+   "seed": 9365,
+   "n": 2,
+   "prompt": "five boys in the same plain green football shirts lifting one gold cup together on a football field."
+  },
+  {
+   "file": "p1r_canal_flag",
+   "seed": 9366,
+   "n": 2,
+   "prompt": "the flag of Egypt waving on a tall pole on a sandy bank beside a blue canal: three equal horizontal stripes, red on top, white in the middle, black at the bottom, and in the centre of the white stripe a small golden eagle with spread wings. No people."
+  }
+ ]
+}
