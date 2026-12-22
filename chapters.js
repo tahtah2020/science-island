@@ -1041,7 +1041,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep1u1.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-digitalday.html', name: "My Digital Day", nameAr: "يومي الرقمي", icon: '💻', hint: 'Find the digital devices, follow Tarek’s day, put always and never in the right place, open the locks of the magic box, fix the capital letters, then race the Speed Round!', hintAr: 'لاقي الأجهزة الرقمية، وتابع يوم طارق، وحط always وnever في مكانها الصح، وافتح أقفال الصندوق السحري، وصلّح الحروف الكبيرة، وبعدين جرّب جولة السرعة!' },
     map: { img: 'english/assets/map_ep1u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep1u1.svg', quizBg: 'english/assets/bg_ep1u1.svg' },
-  { id: 'ep1u2', subject: 'english', grade: 'p1', n: 2, title: 'Learning to Learn', titleAr: 'نتعلم كيف نتعلم', icon: '🧠', tint: '#efe3fb', ready: false,
+  { id: 'ep1u2', subject: 'english', grade: 'p1', n: 2, title: 'Learning to Learn', titleAr: 'نتعلم كيف نتعلم', icon: '🧠', tint: '#efe3fb', ready: true,
     lessons: ['My Learning Journey', 'Learning Challenges and Solutions', 'Benefits of Learning Together', 'Story Time: The Magic Classroom', 'My Learning Plan', 'Team-Project Roundtable'],
     lessonsAr: ['رحلتي في التعلم', 'تحديات التعلم وحلولها', 'فوائد التعلم معًا', 'وقت القصة: الفصل السحري', 'خطتي للتعلم', 'المائدة المستديرة للمشروع الجماعي'],
     questions: 'english/questions_ep1u2.js', art: 'english/p1_art.js', bookOrder: true, questMax: 22,
