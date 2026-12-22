@@ -132,6 +132,10 @@ build('ap1u1', flag(200, 1000, 1.8) + book(300, 1050, 1.3) + trophy(1000, 300, 1
 build('ap1u2', book(200, 1000, 1.8) + trophy(300, 1050, 1.3) + gate(1000, 300, 1.5) + pencil(250, 340, 1.4) + flag(660, 1140, 1.4) + tree(1060, 520, 1.5) + book(130, 580, 1.2),
   `${gate(300, 770, 2.4)}${book(560, 790, 2)}${trophy(900, 770, 2)}${pencil(1180, 790, 2)}`);
 
+/* Prep 1 · Unit 3 «مواقف إنسانية»: a nest (the poem), flowers and trees (mercy), a book (Ibn al-Nafis), a gate (the bimaristan), a pencil */
+build('ap1u3', nest(200, 1000, 1.8) + flower(300, 1050, 1.6) + gate(1000, 300, 1.5) + book(250, 340, 1.4) + tree(660, 1140, 1.5) + flower(1060, 520, 1.6) + pencil(130, 580, 1.2),
+  `${nest(300, 770, 2.2)}${tree(560, 790, 2.2)}${book(900, 770, 2)}${flower(1180, 790, 2.2)}`);
+
 /* Prep 2 · Unit 1 «انتماء قوي»: flags (the homeland, the crossing), a gate (the police college), a book (the poem), a trophy (the heroes), palms (the Nile) */
 build('ap2u1', flag(200, 1000, 1.8) + book(300, 1050, 1.3) + flag(1000, 300, 1.6) + gate(250, 340, 1.4) + trophy(660, 1140, 1.6) + tree(1060, 520, 1.5) + pencil(130, 580, 1.3),
   `${flag(300, 770, 2.4)}${gate(560, 790, 2)}${trophy(900, 770, 2)}${book(1180, 790, 2)}`);

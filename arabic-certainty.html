@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale of Doubt and Certainty · Human Moments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t030446">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Scale of Doubt and Certainty.</noscript>
+<script src="firebase-config.js?v=20261222t030446"></script>
+<script src="chapters.js?v=20261222t030446"></script>
+<script src="common.js?v=20261222t030446"></script>
+<script src="game_kit.js?v=20261222t030446"></script>
+<script>
+(() => {
+'use strict';
+/* Scale of Doubt and Certainty «ميزان الظن واليقين» · the game of «مواقف إنسانية» (Arabic prep 1, unit 3). Built on game_kit.js.
+   Concept: ظن وأخواتها (book pp. 102-103, lesson 2): both nouns become objects in the accusative; verbs of certainty / of doubt
+   Stage 1 (Warm Up): 8 sentences with a picture: choose the right second object (singular, then dual, then plural)
+   Stage 2 (Missions): one per lesson, 3 questions each (wording of arabic/questions_ap1u3_ar.js)
+   Stage 3 (Speed Round): 12 sentences, a picture each: certainty or doubt?
+   No people in the pictures (arabic/assets/a4p_*.webp). Poems are never quoted. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'a4p_w_door' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" clip-path="url(#ph)" preserveAspectRatio="xMidYMid slice"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9a05a" stroke-width="4"/>`
+}
+const g = G4Game({ ch: 'ap1u3', logo: '⚖️', title: ['Scale of Doubt and Certainty', 'ميزان الظن واليقين'], sub: ['Unit 3 · Human Moments', 'الوحدة 3 · مواقف إنسانية'],
+  bg: 'arabic/assets/bg_ap1u3.svg', bgc: '#d9efe9', label: ['Scale of Doubt and Certainty', 'ميزان الظن واليقين'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: [picture, noun sentence, sentence with a gap, options (right first), why, hint] · easy (singular) to harder (dual, plural) */
+const W = [
+  ['a4p_w_door', 'البابُ مفتوحٌ', 'وجدتُ البابَ …', ['مفتوحًا', 'مفتوحٌ'], '«مفتوحًا» مفعول به ثانٍ منصوب بالفتحة.', 'بعد «وجد» يُنصب المبتدأ والخبر معًا.'],
+  ['a4p_w_cat', 'القطةُ نائمةٌ', 'ظننتُ القطةَ …', ['نائمةً', 'نائمةٌ'], '«نائمةً» مفعول به ثانٍ منصوب بالفتحة.', 'ما حركة الاسم المنصوب؟'],
+  ['a4p_w_road', 'الطريقُ طويلٌ', 'علمتُ الطريقَ …', ['طويلًا', 'طويلٌ', 'طويلٍ'], '«طويلًا» مفعول به ثانٍ منصوب بالفتحة.', 'كان خبرًا، ثم صار مفعولًا به ثانيًا.'],
+  ['a4p_w_roses', 'الزهورُ ذابلةٌ', 'رأيتُ الزهورَ …', ['ذابلةً', 'ذابلةٌ', 'ذابلةٍ'], '«ذابلةً» مفعول به ثانٍ منصوب بالفتحة.', 'المفعولان كلاهما منصوب.'],
+  ['a4p_w_clouds', 'السحابُ قطنٌ', 'خلتُ السحابَ …', ['قطنًا', 'قطنٌ', 'قطنٍ'], '«خال» من أخوات ظن، و«قطنًا» مفعول به ثانٍ.', '«خلتُ» ماضيها «خال»، وهي من أخوات ظن.'],
+  ['a4p_w_trees', 'الشجرتان مثمرتان', 'وجدتُ الشجرتين …', ['مثمرتين', 'مثمرتان'], '«مثمرتين» مثنى منصوب بالياء.', 'بأي حرف يُنصب المثنى؟'],
+  ['a4p_w_doves', 'الحمامتان صغيرتان', 'حسبتُ الحمامتين …', ['صغيرتين', 'صغيرتان'], '«صغيرتين» مثنى منصوب بالياء.', 'انظر إلى علامة نصب الاسم الأول «الحمامتين».'],
+  ['a4p_w_field', 'المزارعون مجتهدون', 'علمتُ المزارعين …', ['مجتهدين', 'مجتهدون'], '«مجتهدين» جمع مذكر سالم منصوب بالياء.', 'بأي حرف يُنصب جمع المذكر السالم؟']
+];
+async function stage1() {
+  for (let i = 0; i < W.length; i++) {
+    const [img, base, gap, opts, why, hint] = W[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome! «${base}» → ${gap}`, P(`أهلًا بك عند الميزان! ظن وأخواتها تنصب المبتدأ والخبر معًا. الجملة: «${base}». أكمل: ${kw(gap)}`, `أهلًا بكِ عند الميزان! ظن وأخواتها تنصب المبتدأ والخبر معًا. الجملة: «${base}». أكملي: ${kw(gap)}`))
+      : T(`«${base}» → ${gap}`, P(`«${base}». أكمل: ${kw(gap)}`, `«${base}». أكملي: ${kw(gap)}`)), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Both nouns are in the accusative.', hint), ok: T('Right!', `صح! ${why}`) });
+  }
+}
+
+/* Missions: the wording follows the questions file; options: the right one first */
+const mc = async (img, say, q, opts, hint, ok, pose) => {
+  set(img);
+  g.say(T(say, q), pose || 'think');
+  await g.choice({ options: opts, correct: opts[0], hint: T('Think again.', hint), ok: T('Right.', ok) });
+};
+async function stage2() {
+  /* Mission 1 · دروس من الحياة (lesson 1) */
+  await mc('a4p_m_class', 'Mission 1: what was Mr. Amer carrying?', 'المهمة ١: ماذا كان الأستاذ عامر يحمل عندما دخل الفصل؟', ['صندوقًا صغيرًا', 'كرة أرضية', 'حقيبة كبيرة'], 'وضعه على مكتبه ثم فتحه.', 'صح! وكان فيه أوراق، في كل ورقة موقف.', 'point');
+  await mc('a4p_m_books', 'A classmate fell and his books scattered. What will Karim do?', 'وقع زميل كريم وتبعثرت كتبه. ماذا سيفعل كريم؟', ['يساعده في جمعها', 'يضحك مع الآخرين', 'يمضي في طريقه'], 'وصفه المعلم بأن قلبه طيب.', 'برافو! السخرية من الآخرين أمر لا يليق.');
+  await mc('a4p_m_cup', "Maryam's little sister broke something of hers by accident. What will she do?", 'كسرت أخت مريم الصغيرة شيئًا يخصها دون قصد. ماذا ستفعل مريم؟', ['تسامحها وتشرح لها بهدوء', 'توبخها بصوت عالٍ', 'تكسر شيئًا يخصها'], 'أختها صغيرة ولم تتعمد ذلك.', 'صح! من يسامح يكسب القلوب.');
+
+  /* Mission 2 · ابن النفيس (lesson 2) */
+  await mc('a4p_m_mortar', 'Mission 2: Ibn al-Nafis came from the city of…', 'المهمة ٢: من أي مدينة بزغ نجم ابن النفيس؟', ['دمشق', 'بغداد', 'قرطبة'], 'مدينة في بلاد الشام.', 'صح!', 'point');
+  await mc('a4p_m_scrolls', 'What was his greatest achievement?', 'ما أعظم إنجازات ابن النفيس؟', ['وصف الدورة الدموية الصغرى', 'اختراع التلسكوب', 'رسم خريطة للعالم'], 'إنجاز في علم الطب.', 'برافو! وصفها قبل أن يعرفها الغرب بقرون.');
+  await mc('a4p_m_well', 'How do we write the word in the picture?', 'كيف نكتب الكلمة التي تدل على الصورة؟', ['بِئر', 'بِأر', 'بِؤر'], 'الهمزة ساكنة وقبلها كسرة.', 'صح! همزة ساكنة بعد كسر تُكتب على الياء.');
+
+  /* Mission 3 · إنسان في عصر التكنولوجيا (lesson 3) */
+  await mc('a4p_m_street', 'Mission 3: how did people act in the past when an accident happened?', 'المهمة ٣: كيف كان الناس يتصرفون في الماضي عند وقوع حادث؟', ['يقدمون المساعدة فورًا', 'يصورون المصابين', 'ينتظرون الأخبار'], 'كانوا يتصرفون بتعاطف.', 'صح!', 'point');
+  await mc('a4p_m_phone', 'Whether technology helps or harms depends on…', 'نفع التكنولوجيا أو ضررها متوقف على:', ['طريقة استخدامها', 'ثمن الأجهزة', 'عدد الهواتف'], 'الجهاز نفسه قد ينفع وقد يضر.', 'برافو! التكنولوجيا ليست شرًّا في ذاتها.');
+  await mc('a4p_m_beach', 'Why is the hamza of «الشاطئ» written on the ya?', 'كُتبت الهمزة على الياء في «الشاطئ» لأنها:', ['متطرفة وما قبلها مكسور', 'ساكنة بعد كسر', 'مفتوحة بعد مد بالياء'], 'أين موضع الهمزة في الكلمة؟', 'صح! مثل «مبادئ» و«موانئ».');
+
+  /* Mission 4 · دعاء شاعرة (lesson 4) */
+  await mc('a4p_m_bird', 'Mission 4: what does the poet ask for the bird?', 'المهمة ٤: ماذا تطلب الشاعرة للعصفور؟', ['العش', 'القفص', 'الحبوب'], 'مأوى يشعر فيه بالأمان.', 'صح! والعبارة تدل على نشر الأمن والأمان.', 'point');
+  await mc('a4p_m_space', '«جبين الكون» pictures the universe as…', '«جبين الكون» تصوير للكون بـ:', ['إنسان', 'بحر', 'طائر'], 'من الذي له جبين؟', 'برافو!');
+  await mc('a4p_m_fire', 'The command «أطفئ» in the poem expresses…', 'الأمر في «أطفئ وقود الحرب» يفيد:', ['الرجاء', 'التهديد', 'النصح'], 'الطلب من العبد إلى الله.', 'صح!');
+}
+
+/* Speed Round: each sentence has its picture; the verb is highlighted; يقين (y) or شك ورجحان (d) */
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`${C('علمتُ')} الشمسَ مشرقةً.`, 'y', 1], [`${C('ظننتُ')} المطرَ قريبًا.`, 'd', 2], [`${C('وجدتُ')} النافذةَ مفتوحةً.`, 'y', 3], [`${C('حسبتُ')} السرابَ ماءً.`, 'd', 4],
+  [`${C('رأيتُ')} العلمَ نورًا.`, 'y', 5], [`${C('خلتُ')} القمرَ مصباحًا.`, 'd', 6], [`${C('علمتُ')} البحرَ عميقًا.`, 'y', 7], [`${C('زعم')} الصيادُ السمكةَ كبيرةً.`, 'd', 8],
+  [`${C('وجدتُ')} الكتابَ مفيدًا.`, 'y', 9], [`${C('ظننتُ')} الحقيبةَ ثقيلةً.`, 'd', 10], [`${C('رأيتُ')} التعاونَ قوةً.`, 'y', 11], [`${C('خلتُ')} الغصنَ ثعبانًا.`, 'd', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/a4p_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('a4p_w_door');
+  await g.speedRound({ items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'y' ? T('A verb of certainty.', 'رأى وعلم ووجد: أفعال يقين.') : T('A verb of doubt.', 'ظن وحسب وزعم وخال: أفعال شك ورجحان.') })),
+    rounds: 12,
+    buttons: [{ label: T('يقين', 'يقين'), value: 'y', c: 0 }, { label: T('شك ورجحان', 'شك ورجحان'), value: 'd', c: 2 }],
+    ask: T('The highlighted verb is…', 'الفعل المظلل:'),
+    intro: T('Speed Round! Is the highlighted verb certainty or doubt?', P('جولة السرعة! هل المتكلم متأكد أم متردد؟ اختر: يقين، أو شك ورجحان.', 'جولة السرعة! هل المتكلم متأكد أم متردد؟ اختاري: يقين، أو شك ورجحان.')),
+    think: T('Is the speaker sure?', 'هل المتكلم متأكد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Weigh the verbs of doubt and certainty (ظن and its sisters), then meet the lessons of the unit.`,
+    P(`أهلًا يا <b>${g.name()}</b>! تعالَ إلى ميزان الظن واليقين: أكمل جمل ظن وأخواتها، ثم مرّ على دروس الوحدة، ثم زِن الأفعال: يقين أم شك؟`,
+      `أهلًا يا <b>${g.name()}</b>! تعالي إلى ميزان الظن واليقين: أكملي جمل ظن وأخواتها، ثم مرّي على دروس الوحدة، ثم زِني الأفعال: يقين أم شك؟`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You can use ظن and its sisters. Next, try the questions of this unit.',
+      P('أصبحت تنصب المفعولين بعد ظن، وتفرّق بين اليقين والشك. جرّب الآن أسئلة الوحدة.', 'أصبحتِ تنصبين المفعولين بعد ظن، وتفرّقين بين اليقين والشك. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

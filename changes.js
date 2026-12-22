@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it the chapter chosen in the list on admin.html is used. */
 window.CHANGES = [
+  { date: '2026-12-22', title: 'عربي أولى إعدادي: الوحدة 3 «مواقف إنسانية» (مقفولة للمراجعة)',
+    items: [
+      { text: '257 سؤالًا في 4 دروس وتلميح لكل سؤال' },
+      { text: 'لعبة «ميزان الظن واليقين» بـ 32 صورة' }
+    ] },
   { date: '2026-12-21', title: 'عربي أولى إعدادي: الوحدة 2 «أصنع مستقبلي»',
     items: [
       { text: '191 سؤالًا في 4 دروس وتلميح لكل سؤال' },
