@@ -1,0 +1,34 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1l_journal2",
+   "seed": 8501,
+   "n": 3,
+   "prompt": "One single object in the centre on a plain light cream background, no people. an open notebook decorated with small drawings of flowers, green leaves, blue stars and coloured stripes, coloured pencils around it, NO sun, NO letters."
+  },
+  {
+   "file": "p1l_hesitate2",
+   "seed": 8502,
+   "n": 3,
+   "prompt": "A magical garden with big glowing flowers and trees, no buildings, no street. A narrow glowing arched bridge of light high over a misty river. Omar (a boy with straight black hair and a red T-shirt) stands on the bridge, worried and afraid, looking down at his feet. In front of him on the bridge Sara (a girl about eleven with curly black hair and a yellow dress) and Zain (a boy with short brown hair and a green shirt) turn back to him, smile kindly and reach out their hands to help him."
+  },
+  {
+   "file": "p1l_gap2",
+   "seed": 8503,
+   "n": 3,
+   "prompt": "A magical glowing garden with a wide deep misty river valley. Three children stand close together on the grass at the near edge, seen from behind: Sara (a girl about eleven with curly black hair and a yellow dress), Omar (a boy with straight black hair and a red T-shirt) and Zain (a boy with short brown hair and a green shirt). They look at the far away other side. Between the two sides there is only empty air and mist, NO bridge, nobody on the other side."
+  },
+  {
+   "file": "p1l_tablets2",
+   "seed": 8504,
+   "n": 3,
+   "prompt": "three students about twelve standing around a school table and looking down at one tablet computer that lies flat on the table, one boy touches its screen with his finger. The screen shows only plain soft colours, no icons."
+  }
+ ]
+}
