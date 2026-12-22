@@ -1,0 +1,358 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting; no pyramids, no ancient statues, no hieroglyphs. Absolutely no text, no letters, no numbers, no logos, no writing on any screen, page or sign. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object.",
+ "images": [
+  {
+   "file": "p1s_t_cake",
+   "seed": 9600,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a round birthday cake with cream and five lit candles."
+  },
+  {
+   "file": "p1s_t_sign",
+   "seed": 9601,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a wooden signpost with two completely blank arrow boards, one pointing left and one pointing right."
+  },
+  {
+   "file": "p1s_t_target",
+   "seed": 9602,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a round red and white archery target on a stand with one arrow in the middle."
+  },
+  {
+   "file": "p1s_t_bandage",
+   "seed": 9603,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a white first-aid box with a red cross, a roll of white bandage beside it."
+  },
+  {
+   "file": "p1s_t_pipes",
+   "seed": 9604,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. shiny grey metal water pipes joined together with a tap, one drop of water falling."
+  },
+  {
+   "file": "p1s_t_wet",
+   "seed": 9605,
+   "n": 2,
+   "prompt": "One single object in the centre on a plain light cream background, no people. a yellow folding floor warning stand, completely blank with no symbol, standing in a puddle of water on a shiny floor."
+  },
+  {
+   "file": "p1s_party",
+   "seed": 9606,
+   "n": 2,
+   "prompt": "a boy about twelve with short curly black hair, round glasses and a green polo shirt stands behind a birthday cake with candles, five friends (three boys, two girls with uncovered hair) around him, balloons and coloured flags on the wall, everyone happy."
+  },
+  {
+   "file": "p1s_party_ask",
+   "seed": 9607,
+   "n": 2,
+   "prompt": "In a school yard two boys about twelve, one in a blue T-shirt and one in an orange T-shirt, talk to a boy about twelve with short curly black hair, round glasses and a green polo shirt, who looks unsure and puts his hand on his chin."
+  },
+  {
+   "file": "p1s_youssef_think",
+   "seed": 9608,
+   "n": 2,
+   "prompt": "a boy about twelve with short curly black hair, round glasses and a green polo shirt sits alone on his bed in the evening, chin on his hands, thinking hard and worried, a few balloons lie on the floor beside him."
+  },
+  {
+   "file": "p1s_explain",
+   "seed": 9609,
+   "n": 2,
+   "prompt": "a boy about twelve with short curly black hair, round glasses and a green polo shirt talks kindly and politely with an open hand to two boys about twelve, one in a blue T-shirt and one in an orange T-shirt, who listen and smile a little, in a school yard."
+  },
+  {
+   "file": "p1s_responsible",
+   "seed": 9610,
+   "n": 2,
+   "prompt": "A boy about twelve in a white school shirt gives a neat closed notebook to a smiling grown-up man teacher with a moustache beside the teacher's desk in a classroom."
+  },
+  {
+   "file": "p1s_careless",
+   "seed": 9611,
+   "n": 2,
+   "prompt": "A boy about twelve in a blue T-shirt walks away from a very messy desk: papers on the floor, a knocked-over juice glass spilling over a notebook; he does not look back."
+  },
+  {
+   "file": "p1s_cross_phone",
+   "seed": 9612,
+   "n": 2,
+   "prompt": "A boy about twelve steps onto a street while looking down at his phone, a yellow car has stopped close to him, seen from the side."
+  },
+  {
+   "file": "p1s_cross_safe",
+   "seed": 9613,
+   "n": 2,
+   "prompt": "Two students about twelve with school bags stand on the pavement at a striped crossing, looking carefully to the side before crossing, a car waiting far away."
+  },
+  {
+   "file": "p1s_wake_early",
+   "seed": 9614,
+   "n": 2,
+   "prompt": "A boy about twelve sits up in bed and stretches at dawn, orange light in the window, a packed backpack and a hat ready on a chair. No clock."
+  },
+  {
+   "file": "p1s_train",
+   "seed": 9615,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered hair tied back runs hard on a red running track, a grown-up man coach with a cap cheers beside the track."
+  },
+  {
+   "file": "p1s_angry_teacher",
+   "seed": 9616,
+   "n": 2,
+   "prompt": "A grown-up man teacher with a moustache stands with crossed arms and an unhappy face in front of a boy who shows an empty open notebook, in a classroom, the board is completely empty."
+  },
+  {
+   "file": "p1s_coach",
+   "seed": 9617,
+   "n": 2,
+   "prompt": "A grown-up man coach in a blue tracksuit kneels and explains with his hands to three boys about twelve in football shirts without numbers, the boys look at him carefully, green field."
+  },
+  {
+   "file": "p1s_healthy",
+   "seed": 9618,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered dark hair sits at a kitchen table and happily eats a big bowl of salad, fruit and a glass of milk on the table."
+  },
+  {
+   "file": "p1s_games_night",
+   "seed": 9619,
+   "n": 2,
+   "prompt": "A boy about twelve sits on the floor at night with a game controller in his hands, tired eyes, his face lit by a television seen from the back, closed school books beside him."
+  },
+  {
+   "file": "p1s_candy_sick",
+   "seed": 9620,
+   "n": 2,
+   "prompt": "A girl about ten with uncovered dark hair sits on a sofa holding her stomach with an unwell face, many empty candy wrappers around her."
+  },
+  {
+   "file": "p1s_pass_test",
+   "seed": 9621,
+   "n": 2,
+   "prompt": "A boy about twelve in a white school shirt jumps happily in a classroom holding a white blank sheet of paper high, two friends clap."
+  },
+  {
+   "file": "p1s_study_hard",
+   "seed": 9622,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered dark hair in a ponytail studies at a tidy desk with open blank notebooks and a lamp in the evening, concentrated."
+  },
+  {
+   "file": "p1s_ask_parents",
+   "seed": 9623,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered dark hair sits on a sofa between her father with a moustache and her mother with uncovered brown hair, she talks and they listen kindly."
+  },
+  {
+   "file": "p1s_interview",
+   "seed": 9624,
+   "n": 2,
+   "prompt": "In a classroom a boy about twelve in a white school shirt holds a microphone towards a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts with a gold medal on a ribbon around his neck, both sitting on chairs."
+  },
+  {
+   "file": "p1s_adam_injured",
+   "seed": 9625,
+   "n": 2,
+   "prompt": "a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts sits on a red running track holding his hurt ankle with both hands, a face full of pain."
+  },
+  {
+   "file": "p1s_adam_coach",
+   "seed": 9626,
+   "n": 2,
+   "prompt": "a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts with a white bandage around his ankle sits on a bench beside a running track and talks seriously with a grown-up man coach in a blue tracksuit."
+  },
+  {
+   "file": "p1s_adam_line",
+   "seed": 9627,
+   "n": 2,
+   "prompt": "a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts with a white bandage around his ankle stands at the start of a red running track and looks down at his foot, worried, not running."
+  },
+  {
+   "file": "p1s_adam_rest",
+   "seed": 9628,
+   "n": 2,
+   "prompt": "a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts lies on a sofa at home with his bandaged foot up on a cushion, calm, a glass of water on a small table."
+  },
+  {
+   "file": "p1s_adam_gold",
+   "seed": 9629,
+   "n": 2,
+   "prompt": "a boy about thirteen with short straight black hair, a grey sports T-shirt and black shorts stands on a running track with a gold medal on a ribbon around his neck, arms up, very happy, no bandage, people in the seats far behind."
+  },
+  {
+   "file": "p1s_fair",
+   "seed": 9630,
+   "n": 2,
+   "prompt": "A cheerful village fair in a sunny village square with plain beige houses and green trees: three wooden tables with home-made inventions (a small windmill, a wooden car, a box with wheels), coloured flags above, a few children look at them happily."
+  },
+  {
+   "file": "p1s_machine_team",
+   "seed": 9631,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees exactly five children stand around a small home-made water machine of grey metal pipes, a tap and a blue bucket: Omar, a boy about twelve with spiky black hair and a red T-shirt; Zain, a boy about twelve with short brown hair and a yellow T-shirt; Karim, a boy about twelve with neat black hair and a light blue shirt; Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt; Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt. They work together."
+  },
+  {
+   "file": "p1s_omar_lead",
+   "seed": 9632,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees Omar, a boy about twelve with spiky black hair and a red T-shirt walks fast in front and points forward like a boss; behind him Zain, a boy about twelve with short brown hair and a yellow T-shirt and Karim, a boy about twelve with neat black hair and a light blue shirt look surprised."
+  },
+  {
+   "file": "p1s_lily_left",
+   "seed": 9633,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt stands alone at the side holding a sheet of paper, sad; far behind her two boys talk together and do not look at her."
+  },
+  {
+   "file": "p1s_sara_fair",
+   "seed": 9634,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt stands in the middle and speaks gently with open hands; Omar, a boy about twelve with spiky black hair and a red T-shirt and Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt listen to her."
+  },
+  {
+   "file": "p1s_zain_design",
+   "seed": 9635,
+   "n": 2,
+   "prompt": "At a wooden table outside Zain, a boy about twelve with short brown hair and a yellow T-shirt draws a simple picture of a tap and pipes on a big sheet of paper with a pencil."
+  },
+  {
+   "file": "p1s_omar_pipes",
+   "seed": 9636,
+   "n": 2,
+   "prompt": "Outside, Omar, a boy about twelve with spiky black hair and a red T-shirt kneels and joins two grey metal pipes with a big wrench."
+  },
+  {
+   "file": "p1s_lily_eco",
+   "seed": 9637,
+   "n": 2,
+   "prompt": "Outside, Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt proudly shows a basket with bamboo sticks, clean glass jars, cardboard and green leaves."
+  },
+  {
+   "file": "p1s_karim_flow",
+   "seed": 9638,
+   "n": 2,
+   "prompt": "Outside, Karim, a boy about twelve with neat black hair and a light blue shirt opens a tap on grey metal pipes and watches the clear water run into a blue bucket."
+  },
+  {
+   "file": "p1s_sara_list",
+   "seed": 9639,
+   "n": 2,
+   "prompt": "Outside, Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt holds a clipboard with a blank page and a pencil and shows the others with her hand where to put tools that lie in neat rows on a table."
+  },
+  {
+   "file": "p1s_try_again",
+   "seed": 9640,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees a small home-made water machine of grey metal pipes, a tap and a blue bucket leaks and sprays water; Omar, a boy about twelve with spiky black hair and a red T-shirt, Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt and Zain, a boy about twelve with short brown hair and a yellow T-shirt are wet but smile and hold tools, ready to try again."
+  },
+  {
+   "file": "p1s_friends",
+   "seed": 9641,
+   "n": 2,
+   "prompt": "In a sunny village square with plain beige houses and green trees exactly five children stand in a row with their arms around each other's shoulders, laughing: Omar, a boy about twelve with spiky black hair and a red T-shirt; Zain, a boy about twelve with short brown hair and a yellow T-shirt; Karim, a boy about twelve with neat black hair and a light blue shirt; Sara, a girl about twelve with uncovered long straight black hair and a purple T-shirt; Lily, a girl about twelve with uncovered curly ginger hair and a white T-shirt."
+  },
+  {
+   "file": "p1s_nervous",
+   "seed": 9642,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered long dark hair sits at a desk with a high pile of closed books, holding her head with both hands, nervous."
+  },
+  {
+   "file": "p1s_roqia_games",
+   "seed": 9643,
+   "n": 2,
+   "prompt": "A girl about twelve with uncovered dark hair in two braids sits on a sofa playing with a game controller, her closed school books and bag lie forgotten on the floor."
+  },
+  {
+   "file": "p1s_money",
+   "seed": 9644,
+   "n": 2,
+   "prompt": "A boy about twelve sits at a table and puts coins into a plain wooden box, a small gift box with a ribbon beside him. NO pig, NO animal shapes."
+  },
+  {
+   "file": "p1s_last_minute",
+   "seed": 9645,
+   "n": 2,
+   "prompt": "A boy about twelve works late at night at a messy table with cardboard, scissors and glue, stressed and tired, dark window behind him."
+  },
+  {
+   "file": "p1s_hobbies",
+   "seed": 9646,
+   "n": 2,
+   "prompt": "A boy about twelve scratches his head and looks at three things in front of him on the floor: a guitar, a box of paints and a football."
+  },
+  {
+   "file": "p1s_wet_floor",
+   "seed": 9647,
+   "n": 2,
+   "prompt": "A boy about twelve stops and spreads his arms in front of a shiny wet floor in a corridor, a mop and a bucket beside the wall."
+  },
+  {
+   "file": "p1s_cinema",
+   "seed": 9648,
+   "n": 2,
+   "prompt": "Three children about twelve (two boys, one girl with uncovered hair) sit in red cinema seats, amazed and excited, open mouths, a box of popcorn, seen from the front."
+  },
+  {
+   "file": "p1s_big_dog",
+   "seed": 9649,
+   "n": 2,
+   "prompt": "A small boy about eight looks up, amazed, at one very big friendly brown dog that is taller than him, in a park."
+  },
+  {
+   "file": "p1s_pencil",
+   "seed": 9650,
+   "n": 2,
+   "prompt": "A boy about twelve is on his knees looking under a school desk, searching, an open pencil case is on the desk."
+  },
+  {
+   "file": "p1s_two_cats",
+   "seed": 9651,
+   "n": 2,
+   "prompt": "Exactly two cats, one orange and one grey, sit side by side on a rug, NOT more than two animals."
+  },
+  {
+   "file": "p1s_sweets",
+   "seed": 9652,
+   "n": 2,
+   "prompt": "On a table: one pizza on a plate, one bowl of ice cream, one slice of chocolate cake. Nothing else. No people."
+  },
+  {
+   "file": "p1s_hand_up",
+   "seed": 9653,
+   "n": 2,
+   "prompt": "In a classroom a girl about twelve with uncovered dark hair in a white school shirt sits at her desk and raises her hand, the other students sit quietly, seen from the side, the board is completely empty."
+  },
+  {
+   "file": "p1s_talk_class",
+   "seed": 9654,
+   "n": 2,
+   "prompt": "In a classroom two boys at the back desk whisper and laugh together while the other students look forward to a grown-up man teacher beside a completely empty board."
+  },
+  {
+   "file": "p1s_litter_bin",
+   "seed": 9655,
+   "n": 2,
+   "prompt": "In a classroom a boy about twelve puts crumpled paper into a plain blue bin, the floor is clean."
+  },
+  {
+   "file": "p1s_bus_wait",
+   "seed": 9656,
+   "n": 2,
+   "prompt": "A group of four students with backpacks stands beside a plain white bus with an open door, one of them looks far down the empty road, waiting for somebody."
+  },
+  {
+   "file": "p1s_noisy_ask",
+   "seed": 9657,
+   "n": 2,
+   "prompt": "A boy about twelve with short black hair sits at a school desk with an open blank book and looks puzzled, a kind grown-up man teacher leans beside him and helps him."
+  }
+ ]
+}
