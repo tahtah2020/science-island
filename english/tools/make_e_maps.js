@@ -213,3 +213,7 @@ build('ep1u3', badge3(120, 880, 1.4, 'p1r_t_microscope') + badge3(1010, 250, 1.4
 const SMART1 = { blobs: ['#e2f4dc', '#fbf3d6', '#dff3ea', '#e1effb'], land: [[0, '#e2f4dc'], [.5, '#d3ecc4'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#cfeadf', '#eaf6e6', '#e4f1c8'], hill: ['#b4dfa0', '#9fd08a', '#cfe3a0'] };
 build('ep1u4', badge3(120, 880, 1.4, 'p1s_t_sign') + badge3(1010, 250, 1.4, 'p1s_t_target') + badge3(190, 330, 1.4, 'p1s_t_cake') + badge3(640, 1150, 1.3, 'p1s_t_pipes') + badge3(1070, 770, 1.4, 'p1s_t_bandage') + badge3(150, 600, 1.2, 'p1s_t_wet'),
   `${badge3(300, 760, 1.9, 'p1s_party')}${badge3(760, 770, 1.7, 'p1s_adam_gold')}${badge3(1180, 770, 1.8, 'p1s_friends')}`, SMART1);
+/* Prep 1 · Unit 5 "Future Dreams" */
+const DREAM1 = { blobs: ['#fde6d3', '#e1effb', '#fbf3d6', '#efe3fb'], land: [[0, '#fde6d3'], [.5, '#fbdcc2'], [1, '#fbf3d6']], sand: ['#f6e3b8', '#f8efd2'], sky: ['#cfe3f8', '#fbe9dc', '#fdd9bd'], hill: ['#f6c9a0', '#efb98c', '#f8dcb0'] };
+build('ep1u5', badge3(120, 880, 1.4, 'p1j_t_stetho') + badge3(1010, 250, 1.4, 'p1j_t_gradcap') + badge3(190, 330, 1.4, 'p1j_t_helmet') + badge3(640, 1150, 1.3, 'p1j_t_design') + badge3(1070, 770, 1.4, 'p1j_t_board') + badge3(150, 600, 1.2, 'p1j_t_catpaw'),
+  `${badge3(300, 760, 1.9, 'p1j_workshop')}${badge3(760, 770, 1.7, 'p1j_engineer')}${badge3(1180, 770, 1.8, 'p1j_m_proud')}`, DREAM1);

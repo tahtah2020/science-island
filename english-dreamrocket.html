@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Rocket · Prep 1 · Unit 5 · Future Dreams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261222t103500">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Dream Rocket!</noscript>
+<script src="firebase-config.js?v=20261222t103500"></script>
+<script src="chapters.js?v=20261222t103500"></script>
+<script src="common.js?v=20261222t103500"></script>
+<script src="english/p1_art.js?v=20261222t103500"></script>
+<script src="game_kit.js?v=20261222t103500"></script>
+<script>
+(() => {
+'use strict';
+/* Dream Rocket · the game of English Prep 1, Unit 5 "Future Dreams" (ministry book "English Preparatory Schools, Year One, Term 1", pp 73-85).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p1j_*.webp, a few of Units 1-4). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): tap the thing that belongs to the job.
+   Stage 2 (Missions): 1 Discover your future: words (lesson 1) · 2 the rocket: put "be" and the verb around "going to" and it takes off, then the wrong word (lesson 2) · 3 Omar's plan + collocations (lesson 3)
+                       4 the Water-Saving Machine: every answer fills one pipe (lesson 4) · 5 the vet's review + the word that needs an apostrophe (lesson 5) · 6 Roundtable (lesson 6).  ?m=N opens mission N.
+   Stage 3 (Speed Round): is or are (going to)? (lesson 2). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['لاقي', 'لاقي'], ['حط', 'حطي'], ['افتح', 'افتحي'], ['صلّح', 'صلّحي'], ['اعمل', 'اعملي'], ['ادخل', 'ادخلي'], ['اقعد', 'اقعدي'], ['اعبر', 'اعبري'], ['امسك', 'امسكي'], ['ابني', 'ابني'], ['اسمع', 'اسمعي'], ['تعرّف', 'تعرّفي'], ['اتعرّف', 'اتعرّفي'], ['نوّر', 'نوّري'], ['وصّل', 'وصّلي'], ['حاول', 'حاولي'], ['خد', 'خدي'], ['شغّل', 'شغّلي'], ['انصح', 'انصحي'], ['قرّر', 'قرّري'], ['ركّب', 'ركّبي'], ['طيّر', 'طيّري'], ['كلّم', 'كلّمي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('((?:^|[\\s«(،.!؟:])و?)' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP1ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + (sc.locks ? -6 : 8), y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  if (sc.locks) s += locksSvg(sc.locks[0], sc.locks[1]);
+  return s;
+}
+/* the Water-Saving Machine: `open` of `n` pipes are full of water (mission 4) */
+function locksSvg(open, n) {
+  const w = 232 / n; let s = '<rect x="26" y="248" width="30" height="34" rx="6" fill="#8fd0ee" stroke="#23799f" stroke-width="2.5"/>';
+  for (let i = 0; i < n; i++) s += `<rect x="${(56 + w * i).toFixed(1)}" y="256" width="${w.toFixed(1)}" height="18" rx="4" fill="${i < open ? '#4aa9dc' : '#fff'}" stroke="#5d7486" stroke-width="2.5"/>`;
+  s += `<path d="M288 256h12a12 12 0 0 1 12 12v6h-11v-3a4 4 0 0 0-4-4h-9z" fill="#b9c6cf" stroke="#5d7486" stroke-width="2.5"/>`;
+  return s + (open === n ? '<path d="M306 276c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z" fill="#4aa9dc"/>' : '');
+}
+/* the rocket (mission 2): sc.top = the sentence with "…" in place of the verb form; sc.be / sc.verb = filled parts ('' = empty); sc.parts = the three parts to tap; sc.go = takes off */
+const RP = [62, 170, 278];
+function rocketSvg() {
+  let s = bg('#dcebfb') + E.tile(sc.photos[0], 170, 64, 116) + txt(170, 146, sc.top, { fs: Math.min(19, Math.floor(316 / (sc.top.length * .54))) });
+  const cell = (x, w, t, on) => `<rect x="${x}" y="164" width="${w}" height="48" fill="${on ? '#fffaf0' : '#fdeab8'}" stroke="${INK}" stroke-width="3"/>` + (t ? txt(x + w / 2, 194, t, { fs: Math.min(19, Math.floor((w - 8) / (t.length * .56))), fill: on === 2 ? '#1f7a50' : INK }) : txt(x + w / 2, 196, '?', { fs: 26, w: 900, fill: '#e2603f' }));
+  const flame = sc.go ? '<path d="M34 172Q4 178 2 188Q4 198 34 204Z" fill="#f2b134"><animate attributeName="opacity" values="1;.55;1" dur=".35s" repeatCount="8"/></path><path d="M34 179Q16 183 14 188Q16 193 34 197Z" fill="#e2603f"/>' : '';
+  s += `<g>${sc.go ? '<animateTransform attributeName="transform" type="translate" values="0 0;-4 0;8 -3;4 -2" dur="1.1s" fill="freeze"/>' : ''}${flame}<path d="M52 164L34 148V172ZM52 212L34 228V204Z" fill="#e2603f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="34" y="170" width="18" height="36" rx="4" fill="#b9c6cf" stroke="${INK}" stroke-width="3"/>`
+    + cell(52, 52, sc.be, sc.be ? 2 : 0) + cell(104, 84, 'going to', 1) + cell(188, 100, sc.verb, sc.verb ? 2 : 0)
+    + `<path d="M288 164Q322 168 334 188Q322 208 288 212Z" fill="#e2603f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>`;
+  (sc.parts || []).forEach((p, i) => { s += `<rect x="${RP[i] - 50}" y="240" width="100" height="44" rx="12" fill="#fffaf0" stroke="#23799f" stroke-width="3"/>` + txt(RP[i], 268, p, { fs: Math.min(19, Math.floor(92 / (p.length * .5))) }); });
+  return s;
+}
+/* words in rows; fs 20, each word has a fixed width so the tap rings fit */
+const WF = 19, CW = c => /[ijlI.,’!]/.test(c) ? .3 : /[ftr]/.test(c) ? .4 : /[mwMW]/.test(c) ? .88 : /[A-Z]/.test(c) ? .7 : .58;
+const wOf = w => [...w].reduce((a, c) => a + CW(c), 0) * WF;
+function flow(rows, gap, y0, dy) {   // rows = [[word, …], …] → [{ w, x (left), y, i, r }]
+  const out = []; let i = 0;
+  rows.forEach((row, r) => { const tot = row.reduce((a, w) => a + wOf(w), 0) + gap * (row.length - 1); let x = (VW - tot) / 2; row.forEach(w => { out.push({ w, x, y: y0 + r * dy, i: i++, r }); x += wOf(w) + gap; }); });
+  return out;
+}
+const word = (o, fill = INK) => `<text x="${o.x + wOf(o.w) / 2}" y="${o.y}" text-anchor="middle" direction="ltr" textLength="${wOf(o.w)}" lengthAdjust="spacingAndGlyphs" font-family="${FONT}" font-size="${WF}" font-weight="800" fill="${fill}">${o.w}</text>`;
+const board = () => bg() + E.tile(sc.photos[0], 170, 78, 134) + `<rect x="8" y="156" width="324" height="136" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+/* the TAP-THE-WORD game (wrong verb, missing capital): every word can be tapped; sc.fix = the corrected word */
+const capPos = () => flow(sc.rows, 17, sc.rows.length > 2 ? 192 : 212, 38);
+const capSvg = () => {   // when solved, the row is laid out again with the corrected word
+  if (!sc.done) return board() + capPos().map(o => word(o)).join('');
+  let i = 0; const rows = sc.rows.map(r => r.map(w => (i++ === sc.bad ? sc.fix : w)));
+  return board() + flow(rows, 13, rows.length > 2 ? 192 : 212, 38).map(o => word(o, o.i === sc.bad ? '#2e9e6b' : INK)).join('');
+};
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'cap') return capSvg();
+  if (m === 'rocket') return rocketSvg();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep1u5', logo: '🚀', title: ['Dream Rocket', 'صاروخ الأحلام'], sub: ['Unit 5 · Future Dreams', 'الوحدة 5 · أحلام المستقبل'],
+  bg: 'english/assets/bg_ep1u5.svg', bgc: '#fde6d3', label: ['A rocket, jobs, a water machine and future plans', 'صاروخ ومهن وآلة مية وخطط للمستقبل'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.locks) sc.locks[0]++; if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr]; locks = the pipes of mission 4 */
+async function gaps(list, locks, sayEn = 'Choose the word.', sayAr = 'اختار الكلمة.') {
+  let k = 0;
+  for (const [f, lines, opts, ans, hEn, hAr] of list) { await ask('card', { photos: [f], lines, locks: locks ? [k, list.length] : null }, sayEn, sayAr, opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans))); k++; }
+}
+async function tapWord([f, rows, bad, fix, hEn, hAr], en, ar) {
+  set('cap', { photos: [f], rows, bad, fix, done: false });
+  g.say(T(en, ar), 'think');
+  const all = rows.flat(), spots = capPos().map(o => ({ id: 'w' + o.i, name: o.w, ring: `<rect class="ring" x="${o.x - 7}" y="${o.y - 23}" width="${wOf(o.w) + 14}" height="33" rx="10"/>` }));
+  const ok = all.map((w, i) => i === bad ? kw(fix) : w).join(' ');
+  await g.spot(spots, 'w' + bad, { hint: T(hEn, hAr), ok: T(ok, L(ok)), reveal: () => { sc.done = true; g.paint(); document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; }); } });
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* the rocket: [picture, sentence with …, right "be", verb parts (right one first), [order of the verb parts], hints] */
+async function rocket([f, top, be, verbs, ord, hbEn, hbAr, hvEn, hvAr]) {
+  const o = { photos: [f], top, be: '', verb: '', parts: ['am', 'is', 'are'], go: false };
+  const spots = () => sc.parts.map((p, i) => ({ id: 'p' + i, name: p, ring: `<rect class="ring" x="${RP[i] - 53}" y="237" width="106" height="50" rx="14"/>` }));
+  const hide = () => document.querySelectorAll('.hot').forEach(h => { h.style.display = 'none'; });
+  set('rocket', o);
+  g.say(T(`Which part comes before ${kw('going to')}?`, `أي جزء ييجي قبل ${L(kw('going to'))}؟`), 'think');
+  await g.spot(spots(), 'p' + o.parts.indexOf(be), { hint: T(hbEn, hbAr), ok: T(`${kw(be)} going to …`, L(`${kw(be)} going to …`)), reveal: () => { sc.be = be; sc.parts = []; g.paint(); hide(); } });
+  set('rocket', Object.assign({}, o, { be, parts: ord.map(i => verbs[i]) }));
+  g.say(T(`Now the verb: what comes after ${kw('going to')}?`, `دلوقتي الفعل: إيه اللي ييجي بعد ${L(kw('going to'))}؟`), 'think');
+  const full = top.replace('…', kw(`${be} going to ${verbs[0]}`));
+  await g.spot(spots(), 'p' + ord.indexOf(0), { hint: T(hvEn, hvAr), ok: T(full, L(full)), reveal: () => { sc.verb = verbs[0]; sc.parts = []; sc.go = true; g.paint(); hide(); } });
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('photo', { img: 'p1j_poster' });
+  g.say(T('Welcome to the Dream Rocket! First, find the things of each job.', 'أهلًا بيك في صاروخ الأحلام! الأول لاقي حاجات كل مهنة.'), 'wave');
+  await g.next();
+  await tapIt('pfut6', 'pjStet', `Tap the thing that a ${kw('doctor')} uses.`, `اضغط على الحاجة اللي بيستخدمها الـ ${L(kw('doctor'))}.`, 'It listens to your heart.', 'بتسمع دقات القلب.', 'doctor');
+  await tapIt('pfut6', 'pjHelm', `An ${kw('engineer')} works at a building site. Tap the thing that keeps him safe.`, `الـ ${L(kw('engineer'))} بيشتغل في موقع بناء. اضغط على الحاجة اللي بتحميه.`, 'He wears it on his head.', 'بيلبسها على راسه.', 'engineer');
+  await tapIt('pfut6', 'pjDes', `A ${kw('designer')} makes new clothes. Tap the things he needs.`, `الـ ${L(kw('designer'))} بيعمل هدوم جديدة. اضغط على الحاجات اللي محتاجها.`, 'He draws, measures and cuts.', 'بيرسم ويقيس ويقص.', 'designer');
+  await tapIt('pfut6', 'pjBoard', `A ${kw('teacher')} writes on it. Tap it.`, `الـ ${L(kw('teacher'))} بيكتب عليها. اضغط عليها.`, 'You see it in your classroom.', 'بتشوفها في فصلك.', 'teacher');
+  await tapIt('pfut6', 'pjCat', `A ${kw('vet')} is a doctor for animals. Tap his patient.`, `الـ ${L(kw('vet'))} دكتور للحيوانات. اضغط على المريض بتاعه.`, 'It has four legs.', 'له أربع رجلين.', 'vet');
+  await tapIt('pfut6', 'pjCap', `You finish your study at ${kw('university')}. Tap the thing you wear on that day.`, `خلصت دراستك في الـ ${L(kw('university'))}. اضغط على الحاجة اللي بتتلبس في اليوم ده.`, 'It is black, with a golden string.', 'لونها أسود وفيها خيط دهبي.', 'university');
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Discover Your Future!, pp 74-75
+  set('photo', { img: 'p1j_workshop' });
+  g.say(T('Mission 1: welcome to the career workshop. Learn the words of the future!', 'المهمة ١: أهلًا بيك في ورشة المهن. اعرف كلمات المستقبل!'), 'point'); await g.next();
+  await gaps([['p1j_dream_doc', ['My ___ is to become', 'a doctor.'], ['dream', 'designer', 'job'], 'dream', 'Look at the cloud above his head.', 'بص على السحابة اللي فوق راسه.'],
+    ['p1j_graduate', ['I want to find a good', '___ after I graduate.'], ['job', 'path', 'passion'], 'job', 'You work and get money.', 'بتشتغل وتاخد فلوس.'],
+    ['p1j_plan', ['We need to ___ our', 'next steps carefully.'], ['plan', 'forget', 'fail'], 'plan', 'She puts the steps in order.', 'هي بترتّب الخطوات.'],
+    ['p1j_designer', ['We need a skillful', '___ for our project.'], ['designer', 'doctor', 'driver'], 'designer', 'He draws new clothes.', 'بيرسم هدوم جديدة.'],
+    ['p1j_paint_girl', ['She loves painting.', 'It is her ___.'], ['passion', 'problem', 'homework'], 'passion', 'She loves it very much.', 'هي بتحبه جدًا.'],
+    ['p1j_workshop', ['This workshop is a great', '___ to learn.'], ['opportunity', 'designer', 'mistake'], 'opportunity', 'It is a good chance.', 'دي فرصة كويسة.']]);
+}
+async function mission2() {   // going to, pp 76-77
+  set('photo', { img: 'p1j_travel' });
+  g.say(T(`Mission 2: build the rocket! Every plan needs three parts: be + ${kw('going to')} + verb.`, `المهمة ٢: ركّب الصاروخ! كل خطة محتاجة تلات أجزاء: ${L('be + ' + kw('going to') + ' + verb')}.`), 'point'); await g.next();
+  for (const x of [['p1j_visit', 'I … my uncle this weekend.', 'am', ['visit', 'visiting', 'visits'], [1, 0, 2], 'Which one goes with “I”?', 'أي واحدة بتيجي مع I؟', 'The verb has no ending.', 'الفعل من غير أي إضافة.'],
+    ['p1j_cookies', 'Mom … cookies for us.', 'is', ['bake', 'bakes', 'baked'], [2, 1, 0], 'Mom = she.', 'Mom يعني she.', 'Use the infinitive.', 'استخدم المصدر.'],
+    ['p1j_basket', 'They … the basketball team.', 'are', ['join', 'joins', 'joining'], [0, 2, 1], 'They are more than one.', 'هم أكتر من واحد.', 'No “-s” and no “-ing”.', 'من غير s ومن غير ing.'],
+    ['p1j_suitcase', 'Hana … to Paris next month.', 'is', ['travel', 'travels', 'traveled'], [1, 2, 0], 'Hana = she.', 'Hana يعني she.', 'It is the same verb for I, she and they.', 'الفعل شكله واحد مع كل الأشخاص.'],
+    ['p1j_twins', 'The twins … in the art competition.', 'are', ['participate', 'participates', 'participating'], [2, 0, 1], 'Twins are two people.', 'التوأم اتنين.', 'Use the infinitive.', 'استخدم المصدر.']]) await rocket(x);
+  set('photo', { img: 'p1j_zoo' });
+  g.say(T('Three rockets have a wrong part. Catch the wrong word!', 'فيه تلات صواريخ فيها جزء غلط. امسك الكلمة الغلط!'), 'point'); await g.next();
+  for (const x of [['p1j_zoo', [['We', 'is', 'going'], ['to', 'visit', 'the', 'zoo.']], 1, 'are', 'We = more than one.', 'We يعني أكتر من واحد.'],
+    ['p1j_ask_ball', [['Are', 'you', 'going'], ['to', 'plays', 'football?']], 4, 'play', 'Look at the verb after “to”.', 'بص على الفعل بعد to.'],
+    ['p1j_pizza', [['He', 'are', 'going'], ['to', 'eat', 'pizza.']], 1, 'is', 'He is one person.', 'هو شخص واحد.']]) await tapWord(x, 'Tap the wrong word.', 'اضغط على الكلمة الغلط.');
+}
+async function mission3() {   // My plan for a future career, pp 78-79
+  set('photo', { img: 'p1j_omar_think' });
+  g.say(T('Mission 3: meet Omar. He is 11, and he has a big dream.', 'المهمة ٣: تعرّف على عمر. عنده ١١ سنة وعنده حلم كبير.'), 'point'); await g.next();
+  await gaps([['p1j_omar_help', ['Omar loves ___ people,', 'so he wants to be a doctor.'], ['helping', 'blaming', 'forgetting'], 'helping', 'Look at what he carries.', 'بص على اللي هو شايله.'],
+    ['p1r_t_university', ['He will study', '___ at university.'], ['medicine', 'art', 'engineering'], 'medicine', 'Doctors study it.', 'الدكاترة بيدرسوه.'],
+    ['p1j_training', ['He needs ___ in hospitals', 'to look after patients.'], ['training', 'tickets', 'games'], 'training', 'The young doctors learn from the old one.', 'الدكاترة الصغيرين بيتعلموا من الكبير.'],
+    ['p1j_omar_tired', ['Sometimes he feels ___,', 'but he doesn’t stop.'], ['tired', 'excited', 'shy'], 'tired', 'Look at his eyes.', 'بص على عينيه.'],
+    ['p1s_study_hard', ['Working hard helps us', '___ our goals.'], ['achieve', 'forget', 'lose'], 'achieve', 'It means “reach”.', 'معناها «نوصل».']]);
+  await gaps([['p1j_goal_ball', ['___ goals'], ['score', 'build', 'have'], 'score', 'The ball goes into the net.', 'الكورة بتدخل الشبكة.'],
+    ['p1j_robot', ['___ a machine'], ['build', 'score', 'match'], 'build', 'He joins the pieces.', 'بيركّب القطع.'],
+    ['p1j_paint_boy', ['Painting ___ his talent.'], ['matches', 'scores', 'builds'], 'matches', 'Painting is the right thing for him.', 'الرسم مناسب ليه.'],
+    ['p1j_chef', ['a job that ___ me happy'], ['makes', 'does', 'scores'], 'makes', 'We say “… me happy”.', 'بنقول me happy مع الفعل ده.']], null, 'Which word goes with it?', 'أي كلمة بتيجي معاها؟');
+}
+async function mission4() {   // The Dream Team, Chapter Two, pp 80-81
+  set('photo', { img: 'p1j_m_leak' });
+  g.say(T('Mission 4: the Dream Team is back, but the machine has a problem! Every right word fills one pipe.', 'المهمة ٤: فريق الأحلام رجع، بس الآلة فيها مشكلة! كل كلمة صح بتملا ماسورة.'), 'point'); await g.next();
+  await gaps([['p1j_m_leak', ['The machine isn’t perfect.', 'They feel ___.'], ['discouraged', 'proud', 'excited'], 'discouraged', 'Look at their faces.', 'بص على وشوشهم.'],
+    ['p1j_m_sara', ['Sara: “Our purpose is', 'to ___ people.”'], ['help', 'blame', 'forget'], 'help', 'She is kind.', 'هي طيبة.'],
+    ['p1j_m_lily', ['Lily isn’t ___ now.', 'She found her voice.'], ['shy', 'brave', 'happy'], 'shy', 'Before, she didn’t speak.', 'قبل كده ماكانتش بتتكلم.'],
+    ['p1j_m_karim', ['Karim made a mistake.', 'No one ___ him.'], ['blamed', 'helped', 'liked'], 'blamed', 'His friends are kind to him.', 'أصحابه طيبين معاه.'],
+    ['p1j_m_late', ['They ___ every idea', 'and worked late.'], ['respected', 'ignored', 'lost'], 'respected', 'Good teams listen.', 'الفريق الكويس بيسمع لبعضه.'],
+    ['p1j_m_works', ['The machine uses', '___ for the plants.'], ['rainwater', 'salty water', 'milk'], 'rainwater', 'It comes from the clouds.', 'بتيجي من السحاب.']], true);
+  set('photo', { img: 'p1j_m_proud' });
+  g.say(T('The machine is ready! The team is proud of it, and of their friendship.', 'الآلة جاهزة! الفريق فخور بيها وبصداقتهم.'), 'celebrate'); await g.next();
+}
+async function mission5() {   // My Dream Job! + apostrophe, pp 82-83
+  set('photo', { img: 'p1j_vet_three' });
+  g.say(T('Mission 5: help the writer finish a review about a dream job: a vet.', 'المهمة ٥: ساعد الكاتب يكمّل مراجعة عن وظيفة أحلامه: دكتور بيطري.'), 'point'); await g.next();
+  await gaps([['p1j_vet', ['A vet is a doctor who', '___ animals.'], ['treats', 'sells', 'draws'], 'treats', 'He makes them better.', 'بيخليهم يخفّوا.'],
+    ['p1j_vet_cat', ['The good side is', '___ for sick animals.'], ['caring', 'study', 'difference'], 'caring', 'It means “looking after”.', 'معناها «الاهتمام بـ».'],
+    ['p1s_study_hard', ['Vets need to ___ hard', 'for many years.'], ['study', 'studying', 'studied'], 'study', 'Infinitive after “need to”.', 'المصدر بعد need to.'],
+    ['p1j_girl_puppy', ['Helping animals makes', 'a ___ to them.'], ['difference', 'helping', 'treats'], 'difference', 'After “a” we need a noun.', 'بعد a بييجي اسم.']]);
+  set('photo', { img: 'p1j_noha_book' });
+  g.say(T(`Some words lost the apostrophe (${kw('’')}). Find them!`, `فيه كلمات ضاعت منها العلامة (${kw('’')}). لاقي الكلمات دي!`), 'point'); await g.next();
+  for (const x of [['p1j_noha_book', [['This', 'is'], ['Nohas', 'red', 'book.']], 2, 'Noha’s', 'Whose book is it?', 'ده كتاب مين؟'],
+    ['p1j_amir_phone', [['This', 'is', 'Amirs'], ['mobile', 'phone.']], 2, 'Amir’s', 'Whose phone is it?', 'ده موبايل مين؟'],
+    ['p1j_engineer', [['Im', 'going', 'to'], ['study', 'engineering.']], 0, 'I’m', 'Find the short form of “I am”.', 'دوّر على اختصار I am.'],
+    ['p1j_teachers', [['The', 'teachers'], ['room', 'is', 'big.']], 1, 'teachers’', 'Who has the room?', 'الأوضة دي بتاعة مين؟']]) await tapWord(x, 'Tap the word that needs an apostrophe.', 'اضغط على الكلمة اللي محتاجة العلامة.');
+}
+async function mission6() {   // Roundtable and assessment, pp 84-85
+  set('photo', { img: 'p1d_roundtable' });
+  g.say(T('Mission 6: sit with your group and talk about your dreams!', 'المهمة ٦: اقعد مع مجموعتك واتكلموا عن أحلامكم!'), 'point'); await g.next();
+  await gaps([['p1l_piano', ['She has a special', '___ for music.'], ['talent', 'career', 'plan'], 'talent', 'It is a natural ability.', 'دي قدرة طبيعية.'],
+    ['p1j_plan', ['It’s important to make a', 'good ___ for your future.'], ['plan', 'talent', 'succeed'], 'plan', 'It has steps.', 'فيها خطوات.'],
+    ['p1j_t_gradcap', ['You will ___ if you', 'work hard.'], ['succeed', 'fail', 'career'], 'succeed', 'Hard work has a good end.', 'الاجتهاد آخره حلو.'],
+    ['p1j_ali_sara', ['Ali: “___ are you going to', 'achieve your goal?”'], ['How', 'Who', 'Whose'], 'How', 'He asks about the way.', 'بيسأل عن الطريقة.'],
+    ['p1j_science_read', ['Sara is ___ read', 'more about science.'], ['going to', 'go to', 'going'], 'going to', 'It is her plan.', 'دي خطتها.'],
+    ['p1s_t_target', ['We’re going to work hard', 'to reach our ___.'], ['goals', 'mistakes', 'problems'], 'goals', 'The things we want to achieve.', 'الحاجات اللي عايزين نحققها.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('photo', { img: 'p1j_poster' });
+  const buttons = [{ label: 'is', value: 'i', c: 0 }, { label: 'are', value: 'a', c: 2 }];
+  const W = [['Hana ___ going to travel.', 'i', 'p1j_suitcase'], ['Mom ___ going to bake.', 'i', 'p1j_cookies'], ['It ___ going to rain.', 'i', 'p1j_clouds'], ['He ___ going to eat pizza.', 'i', 'p1j_pizza'], ['He ___ going to watch a movie.', 'i', 'p1j_tickets'], ['Omar ___ going to study.', 'i', 'p1j_omar_think'],
+    ['They ___ going to join the team.', 'a', 'p1j_basket'], ['The twins ___ going to paint.', 'a', 'p1j_twins'], ['We ___ going to visit the zoo.', 'a', 'p1j_zoo'], ['They ___ going to study medicine.', 'a', 'p1j_skeleton'], ['We ___ going to go to the club.', 'a', 'p1j_club'], ['The boys ___ going to play.', 'a', 'p1j_no_homework']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why: L(t.replace('___', kw(ans === 'i' ? 'is' : 'are'))) }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('is or are?', `${L('is')} ولا ${L('are')}؟`),
+    intro: T('Speed Round! One person or more? Choose is or are. Be quick!', `جولة السرعة! واحد ولا أكتر؟ اختار ${L('is')} ولا ${L('are')}. بسرعة!`),
+    think: T('One, or more than one?', 'واحد ولا أكتر من واحد؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Find the things of each job, build the rocket of plans, follow Omar, get the water machine ready and find your dream job. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! لاقي حاجات كل مهنة، و${P('ركّب', 'ركّبي')} صاروخ الخطط، و${P('تابع', 'تابعي')} عمر، و${P('شغّل', 'شغّلي')} آلة توفير المية، و${P('دوّر', 'دوّري')} على وظيفة أحلامك. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('You know the words of jobs and dreams, be + going to + verb, collocations, and the apostrophe. Next, try the questions of this unit.', 'بقيت تعرف كلمات المهن والأحلام، والتعبير عن خطط المستقبل، والكلمات اللي بتيجي مع بعض، وعلامة الأبوستروف. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
