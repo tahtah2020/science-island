@@ -95,7 +95,7 @@
     const inner = `<rect width="${w}" height="${h}" rx="14" fill="#eef7ea"/>` + (K[p.kind] ? K[p.kind]() : '');
     return p.plain ? inner : `<svg class="diagram" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(p.label || T('A drawing for the question', 'رسم للسؤال'))}">${inner}</svg>`;
   }
-  /* Small fossils drawn in code, shared with the game digteam.html (window.P3FOS). Each one is centred on 0,0 and about 40 wide. */
+  /* Small fossils drawn in code for p3Geo. Each one is centred on 0,0 and about 40 wide. */
   const FOS = {
     amm: '<g fill="#d9a066" stroke="#5a3a22" stroke-width="2"><circle r="17"/><path d="M0 0C4 -5 9 1 5 6C-1 12 -10 6 -9 -2C-8 -12 6 -14 11 -6" fill="none" stroke-width="2.4"/><path d="M-16 -4L-9 -3M-13 -11L-7 -7M-5 -16L-3 -9M4 -16L4 -10M12 -12L8 -7M-15 6L-9 3M-9 14L-6 8M1 17L1 10M10 14L6 8" fill="none"/></g>',
     tri: '<g fill="#a9713f" stroke="#4a2d18" stroke-width="2"><ellipse rx="19" ry="13"/><path d="M-19 -4H19M-19 4H19" fill="none"/><path d="M-9 -12V12M-3 -13V13M3 -13V13M9 -12V12" fill="none" stroke-width="1.6"/></g>',
@@ -106,7 +106,6 @@
     drop: '<path d="M0 -14C8 -4 10 2 10 6A10 10 0 0 1 -10 6C-10 2 -8 -4 0 -14Z" fill="#b8405a" stroke="#6d1f33" stroke-width="2"/>',
     seed: '<path d="M0 -12C9 -8 9 8 0 12C-9 8 -9 -8 0 -12ZM0 -12V12" fill="#8a4a22" stroke="#4a2410" stroke-width="2"/>'
   };
-  window.P3FOS = FOS;
   /* p3Geo: rock layers, two far cliffs, half-life squares and time units (Unit 4). q.pic = { kind, label, … }. No tap targets. */
   function p3Geo(q) {
     const p = (q && q.pic) || {}, w = 340, h = 210, C = '#1f3d57';

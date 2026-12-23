@@ -15,7 +15,6 @@
 <script src="chapters.js?v=20261223t095946"></script>
 <script src="common.js?v=20261223t095946"></script>
 <script src="science/p2_art.js?v=20261223t095946"></script>
-<script src="science/p3_art.js?v=20261223t095946"></script>
 <script src="game_kit.js?v=20261223t095946"></script>
 <script>
 (() => {
@@ -30,13 +29,21 @@
                        5) relative or absolute; find the half-life; two half-lives (pages 99-102)
    Optional challenge: bones of a wing and a flipper (page 92). No human evolution in the game (owner, 23 Dec 2026).
    Stage 3 (Speed Round): true or false on the whole unit.
-   Scenes are drawn in code (small fossils: window.P3FOS in science/p3_art.js); the pictures are generated (science/assets/p3h_*.webp, jobs p3u4 and p3u4_r on branch images). */
+   Backgrounds (p3h_bg_*), objects (p3h_o_*) and rocks (p3h_t_*) are generated pictures; what must be exact stays in code: layer order and letters, atoms, numbers, arrows, limb bones (owner, 23 Dec 2026). Jobs p3u4, p3u4_r, p3u4_bg, p3u4_obj on branch images. The hollow and the cast are made from the same shell picture, so the clay stages match. */
 const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
-const A = window.P2ART, f1 = A.f1, FOS = window.P3FOS;
+const A = window.P2ART, f1 = A.f1;
 const W = (x, y, s, o) => A.label(x, y, s, o), L = (x, y, s, o) => A.ltrText(x, y, s, o);
 const VW = 420, VH = 280, IMG = n => `science/assets/${n}.webp`;
 const INK = '#1f3d57', EDGE = '#6b4a33';
-const put = (f, x, y, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})">${FOS[f]}</g>`;
+/* a generated object, its middle on x,y */
+const obj = (n, x, y, w, h = w, o = '') => `<image href="${IMG('p3h_o_' + n)}" x="${f1(x - w / 2)}" y="${f1(y - h / 2)}" width="${f1(w)}" height="${f1(h)}" ${o}/>`;
+const SIZE = { amm: ['amm', 40, 38], tri: ['tri', 48, 32], shell: ['shell', 38, 36], fish: ['skel', 60, 32], bone: ['bone', 54, 20], leaf: ['leaf', 40, 40] };
+const put = (f, x, y, k = 1) => { const [n, w, h] = SIZE[f]; return obj(n, x, y, w * k, h * k); };
+const back = n => `<image href="${IMG('p3h_bg_' + n)}" width="${VW}" height="${VH}" preserveAspectRatio="xMidYMid slice"/>`;
+/* rock grain over a coloured layer */
+const GRAIN = `<defs><pattern id="grain" patternUnits="userSpaceOnUse" width="120" height="120"><image href="${IMG('p3h_t_grain')}" width="120" height="120"/></pattern></defs>`;
+/* pictures load before the scenes need them, so nothing blinks while a scene moves */
+const READY = ['bg_canyon', 'bg_desert', 'bg_ice', 'bg_lab', 'bg_mud', 'bg_plain', 'bg_sea', 'bg_shore', 'o_amm', 'o_bits', 'o_bone', 'o_cast', 'o_clay', 'o_cup', 'o_fish', 'o_hollow', 'o_leaf', 'o_mount', 'o_puddle', 'o_rock', 'o_shell', 'o_skel', 'o_tri', 't_lime', 't_basalt', 't_soil', 't_grain'].map(n => { const i = new Image(); i.src = IMG('p3h_' + n); return i; });
 
 const sc = { mode: 'cards', won: 0, t: 0, at: -1, place: '', fish: 'whole', clay: 'flat', want: 'mould', done: [], link: false, pile: [], goal: [], up: 0, left: 16, years: 0, back: 0, tool: '', xray: false, img: 'p3h_museum' };
 const set = o => { Object.assign(sc, o); g.paint(); };
@@ -44,7 +51,7 @@ const set = o => { Object.assign(sc, o); g.paint(); };
 /* the museum shelf: one more fossil after each mission (what the child collects while playing) */
 const SHELF = ['fish', 'shell', 'tri', 'amm', 'bone'];
 const meter = () => `<rect x="${VW / 2 - 98}" y="4" width="196" height="34" rx="12" fill="#ffffff" stroke="#d9bd85" stroke-width="2"/>` + SHELF.map((k, i) => { const x = VW / 2 - 74 + i * 37; return i < sc.won ? put(k, x, 21, .66) : `<circle cx="${x}" cy="21" r="10" fill="#f6ecd8" stroke="#d9bd85" stroke-width="2" stroke-dasharray="4 3"/>`; }).join('');
-const land = (y = 230) => `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><circle cx="384" cy="62" r="18" fill="#ffe27a"/><path d="M0 ${y}V${y - 30}L46 ${y - 54}H120L150 ${y - 30}H270L306 ${y - 62}H376L420 ${y - 34}V${y}Z" fill="#efd3a2"/><rect y="${y}" width="${VW}" height="${VH - y}" fill="#e2bd80"/>`;
+const land = () => back('desert');
 const plate = (x, y, w, h, s, fs = 13) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#ffffff" stroke="#d9bd85" stroke-width="2"/>${W(x + w / 2, y + h / 2 + fs * .36, s, { fs })}`;
 const ring = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
 
@@ -53,44 +60,39 @@ const CARDS = [['amber', 'p3h_amber', ['a golden stone with an insect', 'حجر 
 const cardsScene = () => land() + CARDS.map(([k, im], i) => { const x = 20 + i * 130; return `<defs><clipPath id="cd${i}"><rect x="${x}" y="76" width="120" height="120" rx="14"/></clipPath></defs><image href="${IMG(im)}" x="${x}" y="76" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd${i})"/><rect x="${x}" y="76" width="120" height="120" rx="14" fill="none" stroke="#ffffff" stroke-width="5"/>`; }).join('');
 const cardSpots = () => CARDS.map(([k, , n], i) => ({ id: k, name: T(n[0], n[1]), ring: ring(16 + i * 130, 72, 128, 128) }));
 const LAY = [['#f3d58e', 'fish'], ['#b9c98a', 'amm'], ['#d9705c', 'shell'], ['#8fb7ad', 'tri']];
-const layersScene = () => land(262) + LAY.map(([c, k], i) => { const y = 66 + i * 49, a = 100 - i * 12; return `<path d="M${a} ${y}H${VW - a}L${VW - a + 12} ${y + 49}H${a - 12}Z" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/>` + [140, 210, 280].map(x => put(k, x, y + 25, 1)).join(''); }).join('');
+const layersScene = () => land() + GRAIN + LAY.map(([c, k], i) => { const y = 66 + i * 49, a = 100 - i * 12; return `<path d="M${a} ${y}H${VW - a}L${VW - a + 12} ${y + 49}H${a - 12}Z" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/><path d="M${a} ${y}H${VW - a}L${VW - a + 12} ${y + 49}H${a - 12}Z" fill="url(#grain)"/>` + [140, 210, 280].map(x => put(k, x, y + 25, 1)).join(''); }).join('');
 const laySpots = () => LAY.map(([, k], i) => ({ id: k, name: T(`layer ${i + 1} from the top`, `الطبقة ${i + 1} من أعلى`), ring: ring(92 - i * 12, 68 + i * 49, VW - 184 + i * 24, 45) }));
 
 /* ---------- mission 1: preserve a fish ---------- */
-const fishBody = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#23577a" stroke-width="2.5"><path d="M-34 0L-56 -18V18Z" fill="#4d9ad8"/><ellipse rx="38" ry="19" fill="#7fc0ea"/><path d="M-6 -18Q4 -32 16 -16Z" fill="#4d9ad8"/><path d="M18 -14Q10 0 18 14" fill="none"/><circle cx="27" cy="-4" r="2.6" fill="#1f2a33" stroke="none"/></g>`;
 function keepScene() {
-  const p = sc.place, G0 = { ice: ['#cdeefb', '#6db4d6'], mud: ['#b98a5a', '#7a5431'], open: ['#efd3a2', '#c39a5c'], late: ['#b98a5a', '#7a5431'], '': ['#efd3a2', '#c39a5c'] }[p];
-  let s = `<rect width="${VW}" height="${VH}" fill="${p === 'ice' ? '#eaf7fd' : '#dff1fb'}"/><rect y="150" width="${VW}" height="130" fill="${G0[0]}" stroke="${G0[1]}" stroke-width="3"/>`;
-  const buried = p === 'ice' || p === 'mud' || p === 'late', y = buried ? 206 : sc.fish === 'bits' ? 160 : 136;
-  if (p === 'ice') s += `<path d="M40 176L80 166M330 190L380 176M60 250L110 238M320 252L360 244" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>`;
-  if (p === 'mud' || p === 'late') s += `<path d="M0 178Q210 168 420 178M0 238Q210 228 420 238" fill="none" stroke="#8f6238" stroke-width="3"/>`;
-  s += sc.fish === 'whole' ? fishBody(210, y, 1.25) : sc.fish === 'bones' ? put('fish', 210, y, 2.4) : sc.fish === 'bits' ? `<path d="M180 ${y}h12M206 ${y + 5}h9M230 ${y - 3}h11" stroke="#8a7a62" stroke-width="4" stroke-linecap="round"/>` : `<circle cx="210" cy="${y}" r="22" fill="none" stroke="#c39a5c" stroke-width="3" stroke-dasharray="6 5"/>`;
+  const p = sc.place, F = sc.fish, y = p === 'ice' ? 198 : p === 'mud' || p === 'late' ? 212 : 206;
+  let s = back({ ice: 'ice', mud: 'mud', late: 'mud' }[p] || 'shore');
+  if (F !== 'bits' && !(p === 'mud' || p === 'ice' || p === 'late')) s += `<ellipse cx="210" cy="${y + 26}" rx="62" ry="7" fill="#7a5a30" opacity=".22"/>`;
+  s += F === 'whole' ? obj('fish', 210, y, 150, 80) : F === 'bones' ? obj('skel', 210, y, 150, 80) : obj('bits', 210, y, 120, 46);
   s += `<rect x="60" y="46" width="300" height="30" rx="12" fill="#ffffff" stroke="#e2a03f" stroke-width="2.5"/>` + W(210, 66, sc.want === 'flesh' ? T('Order: a whole fish with its soft flesh', 'المطلوب: سمكة كاملة بأنسجتها الرخوة') : T('Order: a fish skeleton in rock', 'المطلوب: هيكل سمكة في الصخر'), { fs: 13.5 });
-  if (sc.t > 0) s += `<rect x="110" y="86" width="200" height="16" rx="8" fill="#ffffff"/><rect x="110" y="86" width="${f1(200 * sc.t)}" height="16" rx="8" fill="#8b6bd0"/>` + W(210, 118, T('time passes…', 'الزمن يمر…'), { fs: 13 });
+  if (sc.t > 0) s += `<rect x="110" y="86" width="200" height="16" rx="8" fill="#ffffff"/><rect x="110" y="86" width="${f1(200 * sc.t)}" height="16" rx="8" fill="#8b6bd0"/>` + W(210, 98.5, T('time passes…', 'الزمن يمر…'), { fs: 11.5, fill: sc.t > .55 ? '#ffffff' : INK });
   return s;
 }
 /* ---------- mission 2: clay, shell and plaster ---------- */
-const bigShell = (x, y, k, fill = '#ffe9d2', edge = '#8a5a3a') => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${edge}" stroke-width="3" stroke-linejoin="round"><path d="M0 40C-58 16 -56 -34 -24 -40Q0 -52 24 -40C56 -34 58 16 0 40Z" fill="${fill}"/><path d="M0 40L-34 -32M0 40L-13 -43M0 40L13 -43M0 40L34 -32" fill="none"/></g>`;
 function clayScene() {
-  const c = sc.clay;
-  let s = `<rect width="${VW}" height="${VH}" fill="#e9f3f7"/><rect y="226" width="${VW}" height="54" fill="#c9a36b"/><rect x="86" y="212" width="248" height="16" rx="6" fill="#ffffff" stroke="#9fb3c4" stroke-width="2.5"/><path d="M110 212Q104 100 160 96H260Q316 100 310 212Z" fill="#a9714a" stroke="#6b4128" stroke-width="3.5"/>`;
-  if (c === 'in' || c === 'over') s += bigShell(210, 156, 1);
-  if (c === 'over') s += `<path d="M146 158Q140 104 210 100Q280 104 274 158Q262 208 210 206Q158 208 146 158Z" fill="#ffffff" stroke="#b6c2cc" stroke-width="3" opacity=".88"/>`;
-  if (c === 'hollow') s += bigShell(210, 156, 1, '#7d4c2e', '#573320');
-  if (c === 'puddle') s += `<ellipse cx="210" cy="154" rx="66" ry="34" fill="#ffffff" stroke="#b6c2cc" stroke-width="3"/>`;
-  if (c === 'filled') s += bigShell(210, 156, 1, '#ffffff', '#9fb3c4');
-  if (c === 'flat' || c === 'puddle') s += bigShell(52, 170, .7);
-  if (c === 'hollow' || c === 'filled') s += bigShell(52, 170, .7);
-  s += `<path d="M352 214V150H396V214Z" fill="#ffffff" stroke="#6f8ea4" stroke-width="3"/>` + W(374, 188, T('plaster', 'جبس'), { fs: 13 });
+  const c = sc.clay, sh = (n, o) => obj(n, 210, 148, 98, 92, o);
+  let s = back('lab') + `<ellipse cx="210" cy="211" rx="82" ry="6" fill="#1f3d57" opacity=".18"/>` + obj('clay', 210, 146, 144, 132);
+  if (c === 'in' || c === 'over') s += sh('shell');
+  if (c === 'over') s += obj('puddle', 210, 148, 122, 114, 'opacity=".9"');
+  if (c === 'hollow') s += sh('hollow');
+  if (c === 'puddle') s += obj('puddle', 210, 148, 104, 74, 'preserveAspectRatio="none"');
+  if (c === 'filled') s += sh('cast');
+  if (c !== 'in' && c !== 'over') s += obj('shell', 66, 180, 62, 58);
+  s += obj('cup', 364, 176, 60, 74) + W(364, 190, T('plaster', 'جبس'), { fs: 13 });
   return s + `<rect x="80" y="46" width="260" height="30" rx="12" fill="#ffffff" stroke="#e2a03f" stroke-width="2.5"/>` + W(210, 66, sc.want === 'mould' ? T('Order: a mould (impression)', 'المطلوب: حفرية طابع') : T('Order: a cast', 'المطلوب: حفرية قالب'), { fs: 14 });
 }
 /* ---------- mission 3: two far cliffs. Same order as Activity 3, page 100 (A = X layer, C above Y, D = Y layer, B below Y) ---------- */
 const LC = [['#b5533a'], ['#eab0b0', 'amm', 'A'], ['#7d9a3c'], ['#7d5a96'], ['#e58a3c', 'tri', ''], ['#5b9bd5', '', 'B']], RC = [['#e58a3c', 'amm', ''], ['#7d9a3c', '', 'C'], ['#eab0b0'], ['#d9bd85'], ['#c9b7a0', 'tri', 'D'], ['#7d5a96']];
 const LY = 50, LH = 37;
 function cliffsScene() {
-  let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><path d="M140 280Q210 240 280 280Z" fill="#7fc3e6"/>`;
+  let s = back('canyon') + GRAIN;
   const col = (rows, x, rt) => rows.forEach(([c, k, t], i) => { const y = LY + i * LH, a = rt ? x - i * 4 : x, w = 136 + i * 4;
-    s += `<rect x="${a}" y="${y}" width="${w}" height="${LH}" fill="${c}" stroke="${EDGE}" stroke-width="2"/>`;
+    s += `<rect x="${a}" y="${y}" width="${w}" height="${LH}" fill="${c}" stroke="${EDGE}" stroke-width="2"/><rect x="${a}" y="${y}" width="${w}" height="${LH}" fill="url(#grain)"/>`;
     if (k) s += put(k, a + w / 2 - (rt ? 42 : 20), y + LH / 2, .88) + put(k, a + w / 2 + (rt ? 6 : 28), y + LH / 2, .88);
     if (t) { const X = rt ? VW - 18 : 18; s += `<circle cx="${X}" cy="${y + LH / 2}" r="13" fill="${sc.done.includes(t) ? '#ffe08a' : '#ffffff'}" stroke="${INK}" stroke-width="2.5"/>${L(X, y + LH / 2 + 6, t, { fs: 16 })}`; } });
   col(LC, 0, false); col(RC, VW - 136, true);
@@ -102,35 +104,34 @@ function cliffsScene() {
 const cliffSpots = () => RC.map((r, i) => ({ id: 'r' + i, name: T(`right cliff, layer ${i + 1}`, `الجرف الأيمن، الطبقة ${i + 1}`), ring: ring(VW - 134 - i * 4, LY + i * LH + 2, 132 + i * 4, LH - 4) }));
 /* shell in every layer, trilobite in one layer only */
 const GUIDE = [['#f3d58e', 'shell'], ['#d9705c', 'shell', 'tri'], ['#b9c98a', 'shell'], ['#8fb7ad', 'shell']];
-const guideScene = () => land(262) + GUIDE.map(([c, k, k2], i) => { const y = 66 + i * 49; return `<rect x="70" y="${y}" width="280" height="49" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/>` + put(k, 130, y + 25, 1) + (k2 ? put(k2, 280, y + 25, 1.1) : ''); }).join('');
+const guideScene = () => land() + GRAIN + GUIDE.map(([c, k, k2], i) => { const y = 66 + i * 49; return `<rect x="70" y="${y}" width="280" height="49" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/><rect x="70" y="${y}" width="280" height="49" fill="url(#grain)"/>` + put(k, 130, y + 25, 1) + (k2 ? put(k2, 280, y + 25, 1.1) : ''); }).join('');
 
 /* ---------- mission 4: rebuild the place ---------- */
-const ROCK = { sea: ['#efe3c2', 'shell'], volcano: ['#4d5259', ''], forest: ['#c08a55', 'leaf'] };
-const pileOf = (x, list, up = 0) => { let s = ''; list.forEach((k, i) => { const y = 232 - (i + 1) * 40 - up, r = ROCK[k]; s += `<rect x="${x}" y="${y}" width="150" height="40" fill="${r[0]}" stroke="${EDGE}" stroke-width="2.5"/>` + (r[1] ? [38, 76, 114].map(a => put(r[1], x + a, y + 20, .8)).join('') : `<path d="M${x + 20} ${y + 4}v32M${x + 52} ${y + 4}v32M${x + 84} ${y + 4}v32M${x + 116} ${y + 4}v32" stroke="#33373c" stroke-width="2.5"/>`); }); return s; };
+const ROCK = { sea: ['lime', 'shell'], volcano: ['basalt', ''], forest: ['soil', 'leaf'] };
+const pileOf = (x, list) => list.map((k, i) => { const y = 232 - (i + 1) * 40, r = ROCK[k]; return `<svg x="${x}" y="${y}" width="150" height="40" viewBox="0 0 150 40"><image href="${IMG('p3h_t_' + r[0])}" width="150" height="150" y="${-20 - i * 25}"/></svg><rect x="${x}" y="${y}" width="150" height="40" fill="none" stroke="${EDGE}" stroke-width="2.5"/>` + (r[1] ? [32, 75, 118].map(a => put(r[1], x + a, y + 20, .85)).join('') : ''); }).join('');
 function pileScene() {
-  let s = land(232) + `<rect x="232" y="50" width="170" height="28" rx="11" fill="#fff0c2" stroke="#e2a03f" stroke-width="2"/>` + W(317, 69, T('the site today', 'الموقع النهارده'), { fs: 13 }) + pileOf(242, sc.goal) + `<rect x="18" y="50" width="170" height="28" rx="11" fill="#ffffff" stroke="#9fb3c4" stroke-width="2"/>` + W(103, 69, T('your story', 'الحكاية بتاعتك'), { fs: 13 }) + pileOf(28, sc.pile);
+  let s = land() + `<rect x="232" y="50" width="170" height="28" rx="11" fill="#fff0c2" stroke="#e2a03f" stroke-width="2"/>` + W(317, 69, T('the site today', 'الموقع النهارده'), { fs: 13 }) + pileOf(242, sc.goal) + `<rect x="18" y="50" width="170" height="28" rx="11" fill="#ffffff" stroke="#9fb3c4" stroke-width="2"/>` + W(103, 69, T('your story', 'الحكاية بتاعتك'), { fs: 13 }) + pileOf(28, sc.pile);
   if (!sc.pile.length) s += `<rect x="28" y="192" width="150" height="40" rx="6" fill="none" stroke="#9a7a48" stroke-width="3" stroke-dasharray="7 5"/>`;
   return s;
 }
 function peakScene() {
-  const u = sc.up, sea = sc.pile.includes('sea'), y = 214 - 96 * u;
-  let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/>`;
-  s += `<path d="M0 280V214H${f1(110 + 40 * u)}L210 ${f1(y)}L${f1(310 - 40 * u)} 214H420V280Z" fill="#a7a19b" stroke="${EDGE}" stroke-width="3"/>`;
-  if (u > .6) s += `<path d="M210 ${f1(y)}L190 ${f1(y + 32)}L204 ${f1(y + 26)}L214 ${f1(y + 36)}L230 ${f1(y + 32)}Z" fill="#ffffff"/>`;
-  if (sea) s += [[-22, 52], [20, 50], [0, 66]].map(([a, b]) => put('amm', 210 + a, u ? y + b : 236 + (b - 56) * .4, .72)).join('');
-  if (sea && u < .1) s += `<rect y="128" width="${VW}" height="88" fill="#5fb3e0" opacity=".55"/><path d="M0 128q26 -9 52 0t52 0t52 0t52 0t52 0t52 0t52 0t56 0" fill="none" stroke="#2f86b8" stroke-width="3"/>`;
+  const u = sc.up, sea = sc.pile.includes('sea'), H = 138, top = 212 - H * u;
+  const fos = [[-24, 92], [22, 88], [0, 112], [-44, 120], [46, 118]];
+  let s = back('plain') + `<defs><clipPath id="pk"><rect y="40" width="${VW}" height="172"/></clipPath></defs>`;
+  if (u > 0) s += `<g clip-path="url(#pk)"><image href="${IMG('p3h_o_mount')}" x="124" y="${f1(top)}" width="172" height="${H}" preserveAspectRatio="none"/>${sea ? fos.map(([a, b]) => put('amm', 210 + a, top + b, .56)).join('') : ''}</g>`;
+  if (sea && u < 1) s += `<g opacity="${(1 - u).toFixed(2)}">${back('sea')}${[130, 176, 214, 256, 298].map((x, i) => put('amm', x, i % 2 ? 236 : 218, .8)).join('')}</g>`;
   s += `<path d="M20 250H${f1(60 + 30 * u)}M400 250H${f1(360 - 30 * u)}" stroke="#e2603f" stroke-width="6"/><path d="M${f1(76 + 30 * u)} 250l-16 -10v20z M${f1(344 - 30 * u)} 250l16 -10v20z" fill="#e2603f"/>`;
   return s + plate(70, 48, 280, 30, T('Goal: a high peak with sea fossils', 'المطلوب: قمة عالية بها حفريات بحرية'));
 }
 /* ---------- mission 5: the dating lab ---------- */
 function labScene() {
-  let s = `<rect width="${VW}" height="${VH}" fill="#e9eef7"/><rect y="250" width="${VW}" height="30" fill="#b9c4d6"/><path d="M34 236Q22 150 74 104Q130 66 186 104Q232 146 214 236Z" fill="#c9b7a0" stroke="${EDGE}" stroke-width="4"/>`;
+  let s = back('lab') + obj('rock', 126, 160, 212, 174, 'preserveAspectRatio="none"');
   for (let i = 0; i < 16; i++) { const x = 72 + (i % 4) * 36, y = 124 + (i >> 2) * 28, on = i < sc.left; s += `<circle cx="${x}" cy="${y}" r="11" fill="${on ? '#f08a3c' : '#c9d3da'}" stroke="${on ? '#9a4a14' : '#8a97a3'}" stroke-width="2.5"/>`; }
   s += `<rect x="248" y="86" width="154" height="150" rx="16" fill="#26384a" stroke="#101a24" stroke-width="4"/>`;
   if (sc.tool === 'ask') s += W(325, 150, T('How many', 'كام سنة'), { fs: 17, fill: '#ffe08a' }) + W(325, 178, T('years?', 'عمر الصخر؟'), { fs: 17, fill: '#ffe08a' });
   else if (sc.tool === 'rel') s += W(325, 136, T('older than the', 'أقدم من اللي'), { fs: 15, fill: '#ffffff' }) + W(325, 160, T('layer above', 'فوقه'), { fs: 15, fill: '#ffffff' }) + W(325, 200, T('? years', '؟ سنة'), { fs: 20, fill: '#ff9d85' });
   else s += W(325, 118, sc.tool === 'back' ? T('half-lives', 'فترات عمر النصف') : T('years passed', 'السنين اللي مرت'), { fs: 13, fill: '#cfe0ee' }) + L(325, 154, String(sc.tool === 'back' ? sc.back : sc.years), { fs: 28, fill: '#ffe08a' }) + W(325, 184, T('still radioactive', 'المشع المتبقي'), { fs: 13, fill: '#cfe0ee' }) + L(325, 216, `${sc.left} / 16`, { fs: 22, fill: '#ffb27a' });
-  return s + `<circle cx="44" cy="62" r="8" fill="#f08a3c" stroke="#9a4a14" stroke-width="2"/>` + W(100, 67, T('radioactive', 'عنصر مشع'), { fs: 12.5 }) + `<circle cx="172" cy="62" r="8" fill="#c9d3da" stroke="#8a97a3" stroke-width="2"/>` + W(226, 67, T('stable', 'ناتج مستقر'), { fs: 12.5 });
+  return s + `<rect x="30" y="48" width="244" height="27" rx="11" fill="#ffffff" opacity=".94"/><circle cx="44" cy="62" r="8" fill="#f08a3c" stroke="#9a4a14" stroke-width="2"/>` + W(100, 67, T('radioactive', 'عنصر مشع'), { fs: 12.5 }) + `<circle cx="172" cy="62" r="8" fill="#c9d3da" stroke="#8a97a3" stroke-width="2"/>` + W(226, 67, T('stable', 'ناتج مستقر'), { fs: 12.5 });
 }
 /* ---------- challenge: bones under the skin ---------- */
 const limb = { bat: x => `<g transform="translate(${x} 0)" fill="none" stroke-linecap="round"><path d="M-44 176L-14 146" stroke="#4d9ad8" stroke-width="8"/><path d="M-14 146L10 120M-10 150L14 124" stroke="#5aa84f" stroke-width="4.5"/><path d="M12 122L50 104M12 122L54 134M12 122L44 162M12 122L16 178" stroke="#e2a03f" stroke-width="4"/></g>`,
