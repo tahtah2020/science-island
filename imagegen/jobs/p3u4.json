@@ -1,0 +1,319 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object or plant. NO extra creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3h_bones",
+   "prompt": "A complete small dinosaur skeleton fossil lying flat, pressed into a slab of beige layered sandstone, side view. Only the skeleton and rock.",
+   "seed": 9100,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_mammoth_ice",
+   "prompt": "One large brown woolly mammoth with long curved tusks, eyes closed, frozen whole inside a big transparent block of blue ice, snowy ground. Exactly one mammoth.",
+   "seed": 9107,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_amber",
+   "prompt": "Close-up of one polished golden transparent amber stone with a single small mosquito trapped inside, on a plain wooden table.",
+   "seed": 9114,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_tar",
+   "prompt": "A natural black sticky tar pool on a dry plain, with a few old animal bones half sunk in the shiny black tar. No living animals, no people.",
+   "seed": 9121,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_footprint",
+   "prompt": "Close-up of one large three-toed dinosaur footprint pressed deep into dry brown rock. Nothing else.",
+   "seed": 9128,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_tunnels",
+   "prompt": "A flat slab of grey rock covered with many thin winding raised worm burrow traces, like curvy tubes in stone. No worms, no animals.",
+   "seed": 9135,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_leaf",
+   "prompt": "A slab of pale stone with the dark fossil of one fern leaf printed in it.",
+   "seed": 9142,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_mold",
+   "prompt": "A slab of grey rock with a hollow spiral ammonite shell IMPRINT pressed inward into the stone, an empty spiral cavity. No loose shell.",
+   "seed": 9149,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_cast",
+   "prompt": "One solid brown stone ammonite, a ribbed flat spiral shell fossil, standing free on a dark museum cloth.",
+   "seed": 9156,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_logs",
+   "prompt": "Desert with several petrified tree trunks lying on yellow sand, broken into round stone logs with visible coloured rings. No living trees, no people.",
+   "seed": 9163,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_whale_bones",
+   "prompt": "A long whale skeleton, a row of big vertebrae and ribs, lying on yellow desert sand with sandstone hills behind. No people, no sea.",
+   "seed": 9170,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_forest",
+   "prompt": "A dense wet green ancient forest with tall trees, big ferns, puddles and light rain. No animals.",
+   "seed": 9177,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_meteor",
+   "prompt": "A wide view of an ancient green plain with exactly two long-necked dinosaurs far away looking at a bright burning meteor crossing the sky.",
+   "seed": 9184,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_volcano",
+   "prompt": "A big volcano erupting at dusk with orange lava streams and a dark ash cloud, bare rocks in front. No animals, no people.",
+   "seed": 9191,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_elephant",
+   "prompt": "One grey Asian elephant with small ears and short tusks standing in green grass, side view, normal animal.",
+   "seed": 9198,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_trilobite",
+   "prompt": "A brown trilobite fossil, oval body divided into three long lobes with many cross ribs, lying in beige stone, seen from above.",
+   "seed": 9205,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_layers",
+   "prompt": "A tall desert cliff showing clear flat horizontal rock layers in red, orange, cream and brown stripes, blue sky.",
+   "seed": 9212,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_deer",
+   "prompt": "A wide deep river running between two green banks, exactly two brown deer on the left bank and exactly two darker deer on the right bank.",
+   "seed": 9219,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_archaeo",
+   "prompt": "One ancient bird-like animal with colourful feathered wings spread, a long bony feathered tail and a small toothed snout, standing on a branch.",
+   "seed": 9226,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_theropod",
+   "prompt": "One small two-legged feathered dinosaur with reddish brown feathers, short front arms, long tail, walking on dry ground, side view.",
+   "seed": 9233,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_bat",
+   "prompt": "One brown bat flying with both wings wide open against an evening sky, thin finger bones visible through the wings.",
+   "seed": 9240,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_butterfly",
+   "prompt": "One blue butterfly with open wings resting on a flower, seen from above.",
+   "seed": 9247,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_pterosaur",
+   "prompt": "One flying pterosaur reptile with wide leathery wings and a long head crest gliding over the sea.",
+   "seed": 9254,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_whale",
+   "prompt": "One blue-grey humpback whale swimming under clear blue sea water, long side flipper visible.",
+   "seed": 9261,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_geologist",
+   "prompt": "A grown-up Egyptian man about thirty-five with a short black beard, khaki vest and hat, kneeling beside a rock cliff and brushing the rock with a small brush. One person only.",
+   "seed": 9268,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_tools",
+   "prompt": "Fossil digging tools on sand: a small hammer, a brush, a chisel, a magnifying glass and a rope. No people, no bones.",
+   "seed": 9275,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_granite",
+   "prompt": "Rugged jagged bare pink-grey granite mountains beside a blue sea, plain sky, no plants at all, no people.",
+   "seed": 9282,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_basalt",
+   "prompt": "A hillside with a thick black rock layer lying on top of a pale cream limestone layer, clear straight boundary between them, desert ground.",
+   "seed": 9289,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_himalaya",
+   "prompt": "Very high snowy mountain peaks with a grey rock in front that has spiral sea shell fossils in it.",
+   "seed": 9296,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_ancient_sea",
+   "prompt": "Underwater scene of a warm shallow ancient sea with corals, sea lilies and a sandy bottom. No fish, no people.",
+   "seed": 9303,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_clay",
+   "prompt": "A round flat piece of brown modelling clay on a plastic board with a ribbed sea shell lying beside it on a school laboratory table. No people.",
+   "seed": 9310,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_plaster",
+   "prompt": "Close-up of a hand pouring white liquid plaster from a glass beaker into a shell-shaped hollow in brown clay. Only the hand is visible.",
+   "seed": 9317,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_rocklab",
+   "prompt": "A modern clean laboratory with a rock sample under a metal scientific instrument, a computer with a blank dark screen. No people.",
+   "seed": 9324,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_zircon",
+   "prompt": "One small dark red natural crystal with shiny faces on a white cloth beside metal tweezers.",
+   "seed": 9331,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_skull",
+   "prompt": "A fossil skull of a sabre-toothed cat with two very long curved upper teeth on a museum stand.",
+   "seed": 9338,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_museum",
+   "prompt": "A museum hall with glass cabinets full of rocks and a long fossil skeleton on a stand. No people, no mummies.",
+   "seed": 9345,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_jelly",
+   "prompt": "One transparent pink jellyfish swimming in dark blue water. No face.",
+   "seed": 9352,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_desert",
+   "prompt": "An empty dry yellow desert with dunes and cracked ground under a hot sun without a face. No plants, no people.",
+   "seed": 9359,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_nature",
+   "prompt": "A green land with a river, a sea shore, trees and exactly three animals far apart: one zebra, one elephant, one flamingo.",
+   "seed": 9366,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_carbon",
+   "prompt": "An old piece of dark wood and a small animal bone on a metal tray on a clean laboratory table beside gloves. No people.",
+   "seed": 9373,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_uranium",
+   "prompt": "A heavy dark grey rock with bright yellow mineral crust inside an open thick metal box on a laboratory table. No symbols.",
+   "seed": 9380,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_continents",
+   "prompt": "A view of planet Earth from space showing blue oceans, brown and green lands and white clouds, black sky.",
+   "seed": 9387,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_fish_fossil",
+   "prompt": "One fish skeleton fossil printed in a slab of pale beige stone, side view.",
+   "seed": 9394,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_clams",
+   "prompt": "A slab of brown rock with several ribbed fossil clam shells stuck in it.",
+   "seed": 9401,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
