@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: أسئلة نصوص الاستماع',
+    items: [
+      { text: '21 سؤالًا جديدًا في الدرس الأول من نصوص الاستماع (الوحدة الآن 277 سؤالًا)', links: [{ label: 'قيم تحمي شبابنا', href: 'map.html', ch: 'ap3u1' }] }
+    ] },
   { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: الوحدة الثانية',
     items: [
       { text: 'وحدة جديدة «نحو تفكير سليم»: 4 دروس و244 سؤالًا', links: [{ label: 'نحو تفكير سليم', href: 'map.html', ch: 'ap3u2' }] },
