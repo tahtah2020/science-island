@@ -674,7 +674,7 @@ window.CHAPTERS = [
     game: { href: 'arabic-morals.html', name: 'Field of Morals', nameAr: 'ميدان الأخلاق', icon: '🥋', hint: "The soft alif, Rashwan's noble choice, true friendship, Shawqi's poem, and the active or passive participle!", hintAr: 'الألف اللينة، وموقف رشوان النبيل، والصديق الوفي، وقصيدة شوقي، واسم الفاعل واسم المفعول!' },
     map: { img: 'arabic/assets/map_ap3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'arabic/assets/map_ap3u1.svg', quizBg: 'arabic/assets/bg_ap3u1.svg' },
-  { id: 'ap3u2', subject: 'arabic', grade: 'p3', n: 2, title: 'Towards Sound Thinking', titleAr: 'نحو تفكير سليم', icon: '💡', tint: '#fde7c2', ready: false, bookOrder: true, questMax: 22,
+  { id: 'ap3u2', subject: 'arabic', grade: 'p3', n: 2, title: 'Towards Sound Thinking', titleAr: 'نحو تفكير سليم', icon: '💡', tint: '#fde7c2', ready: true, bookOrder: true, questMax: 22,
     lessons: ['Listening: The Fruit of Reading', 'Reading: The Best of Blessings', 'Reading: The Best Companion (Ahmed Zaki)', 'Poem: The Crown of Virtues (Imam Ali ibn Abi Talib)'],
     lessonsAr: ['ثمرة القراءة (استماع)', 'أفضل النعم (قراءة)', 'خير جليس: أحمد زكي (قراءة)', 'تاج الفضائل: الإمام علي بن أبي طالب (شعر)'],
     questionsAr: 'arabic/questions_ap3u2_ar.js', art: 'arabic/ap3u2_art.js',
