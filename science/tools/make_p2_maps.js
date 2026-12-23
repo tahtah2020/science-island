@@ -184,3 +184,20 @@ const leafAt = (x, y, k, r = 0) => `<g transform="translate(${x} ${y}) rotate(${
   save('map_p3u2.svg', s);
   bg('bg_p3u2.svg', ['#e3d9f6', '#f0ecfa', '#fdf3da'], '#b9d39a', pylon(260, 830, 2) + pylon(620, 830, 1.5) + mill(860, 830, 1.8) + lampB(1120, 835, 1.7) + mill(1420, 830, 1.4));
 })();
+
+/* ---------- Prep 3 · Unit 3 · Diversity of traits: pea plants, a DNA ribbon, seeds, rabbits' meadow, a barn ---------- */
+(function () {
+  seed = 113;
+  const peaPlant = (x, y, k, c = '#a35cc4') => at(x, y, k, `<ellipse cy="3" rx="34" ry="7" fill="#000" opacity=".08"/><path d="M0 0V-120" stroke="#4f9a45" stroke-width="6" stroke-linecap="round"/>${[14, 38, 62, 86].map((a, i) => { const s = i % 2 ? 1 : -1; return `<ellipse cx="${s * 21}" cy="${-a - 6}" rx="20" ry="10" transform="rotate(${-s * 24} ${s * 21} ${-a - 6})" fill="#8ccf6e" stroke="#4f9a45" stroke-width="2.5"/>`; }).join('')}<g fill="${c}" stroke="#6b2f8a" stroke-width="2.5"><ellipse cx="-11" cy="-126" rx="13" ry="16"/><ellipse cx="11" cy="-126" rx="13" ry="16"/><path d="M-9 -120Q0 -98 9 -120Q0 -130 -9 -120Z"/></g>`);
+  const dna = (x, y, k) => { let a = '', b = '', r = ''; for (let i = 0; i <= 160; i += 5) { const u = 24 * Math.sin(i / 25), v = -i; a += (i ? 'L' : 'M') + f(u) + ' ' + v; b += (i ? 'L' : 'M') + f(-u) + ' ' + v; if (i % 10 === 5) r += `M${f(u)} ${v}H${f(-u)}`; } return at(x, y, k, `<path d="${r}" stroke="#4fae7c" stroke-width="4"/><path d="${a}" fill="none" stroke="#e2603f" stroke-width="7" stroke-linecap="round"/><path d="${b}" fill="none" stroke="#f2b134" stroke-width="7" stroke-linecap="round"/>`); };
+  const seedB = (x, y, k, c, e) => at(x, y, k, `<ellipse cy="26" rx="26" ry="6" fill="#000" opacity=".08"/><circle r="26" fill="${c}" stroke="${e}" stroke-width="4"/><ellipse cx="-9" cy="-10" rx="7" ry="4" fill="#fff" opacity=".6"/>`);
+  const barn = (x, y, k) => at(x, y, k, `<ellipse cy="4" rx="90" ry="11" fill="#000" opacity=".08"/><rect x="-70" y="-80" width="140" height="80" fill="#d9694f" stroke="#8f3a24" stroke-width="4"/><path d="M-84 -78L-50 -124H50L84 -78Z" fill="#a9523f" stroke="#6d2f22" stroke-width="4"/><rect x="-26" y="-52" width="52" height="52" fill="#fff3dc" stroke="#8f3a24" stroke-width="4"/><path d="M-26 -52L26 0M26 -52L-26 0" stroke="#8f3a24" stroke-width="4"/>`);
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#d8f0c4" opacity=".9"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#fbf0c4" opacity=".7"/>`;
+  for (let i = 0; i < 36; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#6fb46a');
+  let s = island([[0, '#cdebb9'], [.5, '#dff2cf'], [1, '#f6efc9']], ['#f3e6b8', '#dcecc8'], inside);
+  s += barn(1010, 430, 1.35) + dna(250, 640, 1.05) + dna(1100, 830, .95) + peaPlant(150, 1000, 1.2) + peaPlant(230, 1030, .95, '#ffffff') + peaPlant(1010, 1010, 1.1) + peaPlant(1090, 1020, .9, '#ffffff');
+  s += seedB(880, 330, .9, '#f6cf45', '#b98a1c') + seedB(830, 350, .75, '#8cc63f', '#55801f') + tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(200, 420, .7) + tree(330, 330, .8) + tree(470, 830, .75);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p3u3.svg', s);
+  bg('bg_p3u3.svg', ['#d3ecfb', '#e9f6e0', '#f6f0cf'], '#a9d59a', peaPlant(200, 830, 1.9) + peaPlant(330, 830, 1.5, '#ffffff') + dna(620, 830, 1.5) + barn(960, 830, 1.8) + peaPlant(1240, 830, 1.7) + tree(1430, 830, 1.5));
+})();

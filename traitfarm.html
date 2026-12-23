@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heredity Farm · Diversity of Traits in Living Organisms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t073436">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Heredity Farm.</noscript>
+<script src="firebase-config.js?v=20261223t073436"></script>
+<script src="chapters.js?v=20261223t073436"></script>
+<script src="common.js?v=20261223t073436"></script>
+<script src="science/p2_art.js?v=20261223t073436"></script>
+<script src="game_kit.js?v=20261223t073436"></script>
+<script>
+(() => {
+'use strict';
+/* Heredity Farm · the game of Prep 3, Unit 3 "Diversity of Traits in Living Organisms". Built on the shared game kit (game_kit.js).
+   The child is a breeder and a reserve ranger: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
+   Stage 1 (Warm Up): tap the hybrid (book page 68); join one pollen allele and one ovule allele to get a green seed (page 69).
+   Stage 2 (Missions): 1) seed orders: choose the two parents; boundary case: half the seeds green (pages 69, 74)
+                       2) Punnett square, then pots for 40 seeds at 3 : 1 (page 70)
+                       3) the rabbit meadow: carrying capacity counted from the food; boundary case: a drought (pages 76-77)
+                       4) moths before and after the smoke; misconception: a moth does not change its own colour (pages 79-80)
+                       5) milk cows, generation after generation (page 81), then a gene bank against lost diversity (page 82)
+   Optional challenge: two traits together, 9 : 3 : 3 : 1 (page 71). Hereditary diseases are only in the quiz (owner, Dec 2026).
+   Stage 3 (Speed Round): true or false on the whole unit.
+   Offspring numbers are the expected ones (exact ratios), so a cross always gives the same clear result.
+   Scenes are drawn in code; the pictures are generated (science/assets/p3g_*.webp, job p3u3 on branch images). */
+const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1;
+const W = (x, y, s, o) => A.label(x, y, s, o), L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const VW = 420, VH = 280, IMG = n => `science/assets/${n}.webp`;
+const INK = '#1f3d57', YEL = ['#f6cf45', '#b98a1c'], GRN = ['#8cc63f', '#55801f'];
+
+const sc = { mode: 'cards', won: 0, t: 0, pol: 'Y', ov: 'Y', seed: '', a: 1, b: 1, kids: [], want: 'all', cells: ['', '', '', ''], at: 0, grown: 0, white: 0, bloom: false,
+  pop: 40, patch: 8, eaten: 0, trunk: 0, moth: '', gone: false, bird: 0, nL: 5, nD: 5, milk: [10, 16, 12, 8], avg: 11, sel: -1, gen: 1, bank: false, sick: false, box: ['', '', '', ''], img: 'p3g_family' };
+const set = o => { Object.assign(sc, o); g.paint(); };
+
+/* the farm's shelf: five pots, one more in flower after each mission (what the child grows while playing) */
+const meter = () => `<rect x="${VW / 2 - 78}" y="4" width="156" height="34" rx="14" fill="#ffffff" stroke="#b9d9a6" stroke-width="2"/>` +
+  [0, 1, 2, 3, 4].map(i => { const x = VW / 2 - 58 + i * 29, on = i < sc.won; return `<path d="M${x - 8} 26H${x + 8}L${x + 5} 35H${x - 5}Z" fill="#c8743f"/>` + (on ? `<path d="M${x} 26V18" stroke="#4f9a45" stroke-width="2.5"/>${[0, 72, 144, 216, 288].map(r => `<circle cx="${f1(x + 4 * Math.cos(r / 57.3))}" cy="${f1(14 + 4 * Math.sin(r / 57.3))}" r="3.4" fill="#a35cc4"/>`).join('')}<circle cx="${x}" cy="14" r="2.6" fill="#ffd84a"/>` : `<path d="M${x} 26V22" stroke="#9cc58a" stroke-width="2.5"/>`); }).join('');
+const field = (y = 222) => `<rect width="${VW}" height="${VH}" fill="#e4f4fb"/><circle cx="380" cy="60" r="20" fill="#ffe27a"/><path d="M0 ${y - 22}Q110 ${y - 58} 220 ${y - 24}T420 ${y - 34}V${VH}H0Z" fill="#cfeab9"/><rect y="${y}" width="${VW}" height="${VH - y}" fill="#b98a5a"/>`;
+const pea = (x, y, r, c) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.5"/><ellipse cx="${f1(x - r * .35)}" cy="${f1(y - r * .4)}" rx="${f1(r * .26)}" ry="${f1(r * .16)}" fill="#fff" opacity=".6"/>`;
+const wrink = (x, y, r, c) => { let d = ''; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, b = a + .349, e = a + .698, p = (R, t) => f1(x + R * Math.cos(t)) + ' ' + f1(y + R * Math.sin(t)); d += (i ? '' : 'M' + p(r, a)) + 'Q' + p(r * 1.25, b) + ' ' + p(r, e); } return `<path d="${d}Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.2"/><path d="M${f1(x - r * .5)} ${f1(y)}q${f1(r * .25)} ${f1(-r * .5)} ${f1(r * .5)} 0t${f1(r * .5)} 0" fill="none" stroke="${c[1]}" stroke-width="1.8"/>`; };
+const col = gt => /Y/.test(gt) ? YEL : GRN;
+const chip = (x, y, s, r = 16, c = '#ffffff') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${L(x, y + r * .4, s, { fs: r * 1.15 })}`;
+const tag = (x, y, s, fs = 18) => `<rect x="${x - 27}" y="${y - 15}" width="54" height="28" rx="9" fill="#ffffff" stroke="${INK}" stroke-width="2.5"/>${L(x, y + 6, s, { fs })}`;
+const plant = (x, y, h = 78) => { let s = `<path d="M${x} ${y}V${y - h}" stroke="#4f9a45" stroke-width="5" stroke-linecap="round"/>`; for (let a = 12, i = 0; a < h; a += 18, i++) { const k = i % 2 ? 1 : -1; s += `<ellipse cx="${x + k * 15}" cy="${y - a - 4}" rx="14" ry="7" transform="rotate(${-k * 24} ${x + k * 15} ${y - a - 4})" fill="#8ccf6e" stroke="#4f9a45" stroke-width="2"/>`; } return s; };
+const bloom = (x, y, c, k = 1) => { const e = c === 'P' ? ['#a35cc4', '#6b2f8a'] : ['#ffffff', '#8a97a3']; return `<g transform="translate(${x} ${y}) scale(${k})" fill="${e[0]}" stroke="${e[1]}" stroke-width="2.2"><ellipse cx="-10" cy="-6" rx="12" ry="14"/><ellipse cx="10" cy="-6" rx="12" ry="14"/><path d="M-8 0Q0 18 8 0Q0 -8 -8 0Z"/></g>`; };
+
+/* ---------- warm-up ---------- */
+const GT = ['YY', 'Yy', 'yy'];
+function cardsScene() {
+  return field(236) + GT.map((k, i) => { const x = 80 + i * 130; return `<rect x="${x - 50}" y="70" width="100" height="140" rx="16" fill="#ffffff" stroke="#b9d9a6" stroke-width="3"/>${pea(x, 122, 28, col(k))}${L(x, 192, k, { fs: 26 })}`; }).join('');
+}
+const cardSpots = () => GT.map((k, i) => ({ id: k, name: k, ring: `<rect class="ring" x="${26 + i * 130}" y="66" width="108" height="148" rx="18"/>` }));
+function joinScene() {
+  const k = sc.t, px = 92 + 76 * k, ox = 328 - 76 * k;
+  let s = field(236) + W(92, 74, T('pollen grain', 'حبة لقاح'), { fs: 14 }) + W(328, 74, T('ovule', 'بويضة'), { fs: 14 });
+  if (sc.seed) s += pea(210, 142, 44, col(sc.seed)) + L(210, 216, sc.seed, { fs: 26 });
+  else s += `<circle cx="${f1(px)}" cy="138" r="38" fill="#fff0a8" stroke="#c99a1c" stroke-width="3" stroke-dasharray="5 4"/>${L(px, 150, sc.pol, { fs: 34 })}<ellipse cx="${f1(ox)}" cy="138" rx="40" ry="46" fill="#dff3cf" stroke="#5f9a45" stroke-width="3"/>${L(ox, 150, sc.ov, { fs: 34 })}` + (k < .1 ? L(210, 150, '+', { fs: 34 }) : '');
+  return s + `<rect x="150" y="238" width="120" height="34" rx="12" fill="#ffffff"/>${W(188, 260, T('Order:', 'المطلوب:'), { fs: 13 })}${pea(248, 255, 11, GRN)}`;
+}
+/* ---------- mission 1: choose the parents ---------- */
+function ordersScene() {
+  let s = field(150);
+  [[96, sc.a], [324, sc.b]].forEach(([x, i]) => { s += plant(x, 150, 74) + pea(x - 44, 116, 15, col(GT[i])) + tag(x + 44, 116, GT[i]); });
+  s += L(210, 126, '×', { fs: 36, fill: '#e2603f' });
+  s += `<path d="M52 214Q210 162 368 214Q210 266 52 214Z" fill="#a6d57d" stroke="#55801f" stroke-width="3"/>`;
+  if (sc.kids.length) sc.kids.forEach((k, i) => { if (i < sc.t * 8 + .01) s += pea(98 + i * 32, 214, 14, col(k)); });
+  else s += W(210, 220, T('the pod is still empty', 'القرن لسه فاضي'), { fs: 14 });
+  s += `<rect x="116" y="244" width="188" height="32" rx="12" fill="#ffffff" stroke="#e2a03f" stroke-width="2.5"/>`;
+  return s + (sc.want === 'all' ? [0, 1, 2, 3].map(i => pea(150 + i * 20, 260, 8, YEL)).join('') + W(262, 265, T('all yellow', 'كلها صفراء'), { fs: 13 }) : [0, 1, 2, 3].map(i => pea(150 + i * 20, 260, 8, i < 2 ? GRN : YEL)).join('') + W(262, 265, T('half green', 'نصفها أخضر'), { fs: 13 }));
+}
+/* ---------- mission 2: the Punnett square, then 40 pots ---------- */
+const TOP = ['P', 'p'], CELL = i => { const a = TOP[i % 2], b = TOP[i >> 1]; return a < b ? a + b : b + a; };
+function squareScene() {
+  let s = field(262); const x0 = 66, y0 = 96, z = 74;
+  s += `<rect x="${x0}" y="${y0}" width="${z * 2}" height="${z * 2}" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>`;
+  if (sc.at < 4 && sc.at >= 0) s += `<rect x="${x0 + sc.at % 2 * z + 3}" y="${y0 + (sc.at >> 1) * z + 3}" width="${z - 6}" height="${z - 6}" rx="8" fill="#fff0c2" stroke="#e2a03f" stroke-width="3" stroke-dasharray="6 4"/>`;
+  s += `<path d="M${x0 + z} ${y0}v${z * 2}M${x0} ${y0 + z}h${z * 2}" stroke="#c0392b" stroke-width="3"/>`;
+  TOP.forEach((k, i) => { s += chip(x0 + z * i + z / 2, 74, k, 15, sc.at < 4 && sc.at % 2 === i ? '#ffe08a' : '#ffffff') + chip(40, y0 + z * i + z / 2, k, 15, sc.at < 4 && sc.at >> 1 === i ? '#ffe08a' : '#ffffff'); });
+  sc.cells.forEach((c, i) => { if (c) s += L(x0 + (i % 2) * z + z / 2, y0 + (i >> 1) * z + z / 2 + 9, c, { fs: 25 }); });
+  [0, 1, 2, 3].forEach(i => { const x = 268 + (i % 2) * 90, y = 158 + (i >> 1) * 98; s += `<path d="M${x - 17} ${y - 20}h34l-6 22h-22z" fill="#c8743f" stroke="#8f4d23" stroke-width="2"/>`; if (sc.cells[i]) s += `<path d="M${x} ${y - 20}v-22" stroke="#4f9a45" stroke-width="4"/>` + bloom(x, y - 50, /P/.test(sc.cells[i]) ? 'P' : 'w', .95); });
+  return s;
+}
+function potsScene() {
+  let s = field(262) + W(210, 60, T('40 seeds from Pp × Pp', '40 بذرة ناتجة من تزاوج هجينين'), { fs: 15 });
+  for (let i = 0; i < 40; i++) { const x = 40 + (i % 10) * 38, y = 116 + (i / 10 | 0) * 40, w = i >= 40 - sc.white;
+    s += `<path d="M${x - 11} ${y - 8}h22l-4 17h-14z" fill="${w ? '#ffffff' : '#a35cc4'}" stroke="${w ? '#8a97a3' : '#6b2f8a'}" stroke-width="2"/>`;
+    if (sc.bloom) s += bloom(x, y - 16, i >= 30 ? 'w' : 'P', .55); }
+  return s;
+}
+/* ---------- mission 3: the rabbit meadow (one rabbit = 10, one patch of grass feeds 10) ---------- */
+const rabbit = (x, y, k = 1, c = '#c99a6b') => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#5f432a" stroke-width="2"><ellipse cx="0" cy="0" rx="15" ry="11" fill="${c}"/><circle cx="-14" cy="-2" r="4.5" fill="#fff"/><path d="M10 -14Q5 -32 11 -34Q17 -30 15 -14ZM17 -13Q18 -30 24 -30Q26 -24 21 -12Z" fill="${c}"/><circle cx="16" cy="-8" r="9" fill="${c}"/><circle cx="19" cy="-10" r="1.6" fill="#1f2a33" stroke="none"/></g>`;
+const grass = (x, y, on) => on ? `<path d="M${x - 16} ${y}q-2 -16 -8 -22M${x - 9} ${y}q0 -18 -3 -28M${x} ${y}V${y - 30}M${x + 9} ${y}q0 -18 3 -28M${x + 16} ${y}q2 -16 8 -22" fill="none" stroke="#3f9a4a" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${x - 12} ${y}l-4 -8M${x} ${y}v-9M${x + 12} ${y}l4 -8" stroke="#a8834f" stroke-width="3.5" stroke-linecap="round"/>`;
+function meadowScene() {
+  const dry = sc.patch < 8, left = Math.max(0, sc.patch - sc.eaten);
+  let s = `<rect width="${VW}" height="${VH}" fill="${dry ? '#fbeccb' : '#e4f4fb'}"/><rect y="84" width="${VW}" height="196" fill="${dry || left === 0 ? '#e6cf9a' : '#cfeab9'}"/>`;
+  for (let i = 0; i < 8; i++) s += grass(44 + i * 47, 120, i < left);
+  const n = sc.pop / 10; for (let i = 0; i < n; i++) s += rabbit(44 + (i % 7) * 56, 164 + (i / 7 | 0) * 42, .9);
+  s += `<rect x="92" y="240" width="236" height="34" rx="12" fill="#ffffff"/>` + W(210, 262, T(`${sc.pop} rabbits (each one stands for 10)`, `${sc.pop} أرنب (كل رسمة = 10 أرانب)`), { fs: 13 });
+  return s + W(210, 62, T('each patch feeds 10 rabbits', 'كل حزمة عشب تكفي 10 أرانب'), { fs: 14 });
+}
+/* ---------- mission 4: moths on a trunk ---------- */
+const moth = (x, y, dark, k = 1) => { const c = dark ? ['#3c3f45', '#17191c'] : ['#f3f0e6', '#a59f8c']; return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})" stroke="${c[1]}" stroke-width="2"><path d="M0 -6C-14 -26 -44 -22 -42 -4C-40 8 -20 10 0 4C20 10 40 8 42 -4C44 -22 14 -26 0 -6Z" fill="${c[0]}"/><path d="M0 2C-10 10 -22 22 -12 26C-4 28 0 16 0 8C0 16 4 28 12 26C22 22 10 10 0 2Z" fill="${c[0]}"/><ellipse cx="0" cy="3" rx="4" ry="13" fill="${c[1]}"/>${[-26, -14, 14, 26].map(a => `<circle cx="${a}" cy="-6" r="2.5" fill="${c[1]}" stroke="none"/>`).join('')}</g>`; };
+const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+function mothScene() {
+  const k = sc.trunk;
+  let s = `<rect width="${VW}" height="${VH}" fill="${mix('#dff1fb', '#a9adb3', k)}"/><rect y="236" width="${VW}" height="44" fill="${mix('#b9dd9c', '#8a8570', k)}"/>`;
+  if (k > 0) s += `<g opacity="${f1(k)}"><rect x="332" y="176" width="74" height="60" fill="#8a4b3a"/><rect x="344" y="116" width="16" height="62" fill="#8a4b3a"/><rect x="376" y="130" width="16" height="50" fill="#8a4b3a"/>${[[352, 104], [364, 84], [384, 116], [396, 96]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="#55595f"/>`).join('')}</g>`;
+  s += `<path d="M112 236Q132 150 118 44H304Q290 150 312 236Z" fill="${mix('#e6e2d3', '#33353a', k)}" stroke="${mix('#b5ae98', '#1c1d20', k)}" stroke-width="3"/>`;
+  if (k < 1) s += `<g opacity="${f1(1 - k)}">${[[146, 80, 16], [272, 104, 20], [156, 196, 18], [264, 210, 14], [214, 66, 13]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#cfdcb4" stroke="#a8ba86" stroke-width="2" stroke-dasharray="5 3"/>`).join('')}</g>`;
+  if (sc.moth && !sc.gone) s += moth(210, 146, sc.moth === 'D', 1.05);
+  const b = sc.bird; if (b > 0) { const x = 20 + 150 * b, y = 78 + 52 * b; s += `<g transform="translate(${f1(x)} ${f1(y)})" stroke="#4a3a30" stroke-width="2.5"><path d="M-34 6Q-50 0 -56 6L-34 14Z" fill="#7a5a45"/><ellipse cx="-12" cy="8" rx="26" ry="16" fill="#8a6a52"/><path d="M-20 2Q-22 -30 2 -34Q4 -10 -4 4Z" fill="#6b4f3c"/><circle cx="14" cy="0" r="12" fill="#e08a4a"/><path d="M25 -3L38 2L25 6Z" fill="#f2b134"/><circle cx="17" cy="-3" r="2.2" fill="#1f2a33" stroke="none"/></g>`; }
+  s += `<rect x="6" y="196" width="98" height="76" rx="12" fill="#ffffff" opacity=".95"/>` + moth(34, 218, false, .42) + W(78, 222, String(sc.nL), { fs: 18 }) + moth(34, 252, true, .42) + W(78, 256, String(sc.nD), { fs: 18 });
+  return s;
+}
+/* ---------- mission 5: cows ---------- */
+function cowScene() {
+  let s = field(256) + `<defs>${[0, 1, 2, 3].map(i => `<clipPath id="cw${i}"><rect x="${10 + i * 82}" y="84" width="76" height="76" rx="12"/></clipPath>`).join('')}</defs>`;
+  sc.milk.forEach((m, i) => { const x = 10 + i * 82; s += `<rect x="${x}" y="84" width="76" height="130" rx="12" fill="${sc.sel === i ? '#d9f5c6' : '#ffffff'}" stroke="${sc.sel === i ? '#2e9e6b' : '#b9d9a6'}" stroke-width="${sc.sel === i ? 4 : 2.5}"/><image href="${IMG('p3g_cow')}" x="${x}" y="84" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#cw${i})"${sc.sick ? ' opacity=".45"' : ''}/>${W(x + 38, 180, T(`cow ${i + 1}`, `بقرة ${i + 1}`), { fs: 13 })}${W(x + 38, 202, T(`${m} litres`, `${m} لتر`), { fs: 15, fill: '#23599f' })}`; });
+  const k = Math.min(1, sc.avg / 26);
+  s += `<rect x="352" y="84" width="54" height="130" rx="10" fill="#eef4f8" stroke="${INK}" stroke-width="3"/><rect x="355" y="${f1(211 - 124 * k)}" width="48" height="${f1(124 * k)}" rx="6" fill="#ffffff" stroke="#9fb3c4" stroke-width="1.5"/><path d="M346 ${f1(211 - 124 * 20 / 26)}H412" stroke="#e2603f" stroke-width="3.5" stroke-dasharray="7 4"/>`;
+  s += `<rect x="60" y="224" width="300" height="30" rx="12" fill="#ffffff"/>` + W(210, 244, T(`Generation ${sc.gen} · average ${sc.avg} litres · target 20`, `الجيل ${sc.gen} · المتوسط ${sc.avg} لتر · المطلوب 20`), { fs: 13 });
+  if (sc.bank) s += `<g transform="translate(378 60)"><rect x="-24" y="-8" width="48" height="26" rx="6" fill="#aeb9c2" stroke="${INK}" stroke-width="2.5"/>${[-12, 0, 12].map(a => `<rect x="${a - 3.5}" y="-16" width="7" height="18" rx="3" fill="#8fd0f0" stroke="${INK}" stroke-width="1.5"/>`).join('')}</g>`;
+  return s;
+}
+/* ---------- challenge: two traits, 16 cells ---------- */
+const GAM = ['RY', 'Ry', 'rY', 'ry'], KIND = i => { const a = GAM[i % 4] + GAM[i >> 2]; return (/R/.test(a) ? 0 : 2) + (/Y/.test(a) ? 0 : 1); };
+const seedK = (k, x, y, r) => (k < 2 ? pea : wrink)(x, y, r, k % 2 ? GRN : YEL);
+const KN = () => [T('round yellow', 'مستديرة صفراء'), T('round green', 'مستديرة خضراء'), T('wrinkled yellow', 'مجعدة صفراء'), T('wrinkled green', 'مجعدة خضراء')];
+function twoScene() {
+  let s = field(270); const x0 = 42, z = 47, y0 = 74;
+  s += `<rect x="${x0}" y="${y0}" width="${z * 4}" height="${z * 4}" fill="#ffffff" stroke="#8b3fa3" stroke-width="3"/>`;
+  for (let i = 1; i < 4; i++) s += `<path d="M${x0 + i * z} ${y0}v${z * 4}M${x0} ${y0 + i * z}h${z * 4}" stroke="#cbb2d8" stroke-width="2"/>`;
+  GAM.forEach((k, i) => { s += L(x0 + i * z + z / 2, 64, k, { fs: 15 }) + L(22, y0 + i * z + z / 2 + 5, k, { fs: 15 }); });
+  for (let i = 0; i < 16; i++) s += seedK(KIND(i), x0 + (i % 4) * z + z / 2, y0 + (i >> 2) * z + z / 2, 13);
+  KN().forEach((n, k) => { const y = 82 + k * 47; s += `<rect x="246" y="${y - 12}" width="164" height="42" rx="11" fill="${sc.at === k ? '#fff0c2' : '#ffffff'}" stroke="${sc.at === k ? '#e2a03f' : '#cbb2d8'}" stroke-width="2.5"/>${seedK(k, 268, y + 9, 12)}${W(326, y + 14, n, { fs: 12.5 })}${L(390, y + 16, sc.box[k] === '' ? '?' : sc.box[k], { fs: 19, fill: '#8b3fa3' })}`; });
+  return s;
+}
+let clipN = 0;
+function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#eef7ea"/><defs><clipPath id="${id}"><rect x="94" y="44" width="232" height="230" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="94" y="43" width="232" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="94" y="44" width="232" height="230" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
+const render = () => ({ cards: cardsScene, join: joinScene, orders: ordersScene, square: squareScene, pots: potsScene, meadow: meadowScene, moths: mothScene, cows: cowScene, two: twoScene, photo: photoScene })[sc.mode]() + meter();
+
+const g = G4Game({ ch: 'p3u3', logo: '🧬', title: ['Heredity Farm', 'مزرعة الصفات الوراثية'], sub: ['Unit 3 · Diversity of Traits in Living Organisms', 'الوحدة 3 · تنوع الصفات في الكائنات الحية'],
+  bg: 'science/assets/bg_p3u3.svg', bgc: '#d9f0cc', label: ['Reesho’s heredity farm', 'مزرعة الصفات الوراثية بتاعة ريشو'], render });
+const kw = g.kw;
+
+/* one hands-on job. buttons(): the tray now; right(): the next good move (for the automatic test); press(value) plays the move and returns true when the job is done */
+const job = (buttons, right, press) => g.act(done => {
+  let slips = 0;
+  const slip = () => { slips++; g.miss(); g.sfx.bad(); };
+  const show = () => g.setTray(buttons(), right()).forEach((b, i, all) => { b.onclick = async () => {
+    all.forEach(x => { x.disabled = true; }); g.sfx.tick();
+    if (await press(b.dataset.v, slip)) { g.addScore(slips ? 10 : 25); g.sfx.ok(); g.confetti(14); g.setTray(null); done(!slips); } else show();
+  }; });
+  show();
+});
+const win = async n => { set({ won: n }); await g.next(); };
+const B = (value, c, en, ar) => ({ label: T(en, ar), value, c });
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set({ mode: 'cards' });
+  g.say(T(`Welcome to the farm! ${kw('Y')} is yellow (dominant) and ${kw('y')} is green (recessive). Tap the ${kw('hybrid')} seed.`, P(`أهلًا بيك في المزرعة! ${kw('Y')} لون أصفر سائد، و${kw('y')} لون أخضر متنحي. اضغط على البذرة ${kw('الهجين')}.`, `أهلًا بيكي في المزرعة! ${kw('Y')} لون أصفر سائد، و${kw('y')} لون أخضر متنحي. اضغطي على البذرة ${kw('الهجين')}.`)), 'point');
+  await g.spot(cardSpots(), 'Yy', { hint: T('A hybrid carries two different alleles.', 'الهجين عنده أليلين مختلفين.'), ok: T(`Two different alleles, and the seed is yellow because ${kw('Y')} is dominant.`, `أليلين مختلفين، والبذرة صفرا لأن ${kw('Y')} هو السائد.`) });
+  set({ mode: 'join', pol: 'Y', ov: 'Y', seed: '', t: 0 });
+  g.say(T(`Now make a ${kw('green')} seed. Choose the allele in the pollen grain and in the ovule, then fertilize.`, P(`دلوقتي عايزين بذرة ${kw('خضرا')}. غيّر أليل حبة اللقاح وأليل البويضة، وبعدين اعمل الإخصاب.`, `دلوقتي عايزين بذرة ${kw('خضرا')}. غيّري أليل حبة اللقاح وأليل البويضة، وبعدين اعملي الإخصاب.`)), 'think');
+  const flip = c => c === 'Y' ? 'y' : 'Y';
+  await job(() => [B('p', 0, 'Change the pollen', 'غيّر حبة اللقاح'), B('o', 1, 'Change the ovule', 'غيّر البويضة'), B('go', 2, 'Fertilize', 'إخصاب')], () => sc.pol === 'Y' ? 'p' : sc.ov === 'Y' ? 'o' : 'go', async (v, slip) => {
+    if (v === 'p') { set({ pol: flip(sc.pol) }); return false; }
+    if (v === 'o') { set({ ov: flip(sc.ov) }); return false; }
+    await g.tween(800, k => { sc.t = k; }); set({ seed: [sc.pol, sc.ov].sort().join('') });
+    if (sc.seed === 'yy') { g.say(T(`Green! A recessive trait needs ${kw('two recessive alleles')}, one from each parent.`, `خضرا! الصفة المتنحية محتاجة ${kw('أليلين متنحيين')}، واحد من كل أب.`), 'celebrate'); return true; }
+    slip(); g.say(T('Yellow again! One dominant allele is enough to hide the green.', 'طلعت صفرا! أليل سائد واحد كفاية يخفي اللون الأخضر.'), 'sad'); await g.sleep(2000); set({ seed: '', t: 0 }); return false;
+  });
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+/* the 8 expected seeds of a cross, mixed */
+const cross = (a, b) => { const o = []; [...a].forEach(x => [...b].forEach(y => { const s = [x, y].sort().join(''); o.push(s, s); })); return [0, 5, 2, 7, 4, 1, 6, 3].map(i => o[i]); };
+async function mission1() {
+  const parents = () => [B('a', 0, 'Change plant 1', 'غيّر النبات الأول'), B('b', 1, 'Change plant 2', 'غيّر النبات التاني'), B('go', 2, 'Cross them', 'هجّن النباتين')];
+  const swap = v => { sc.kids = []; if (v === 'a') sc.a = (sc.a + 1) % 3; else sc.b = (sc.b + 1) % 3; g.paint(); return false; };
+  const grow = async () => { sc.kids = cross(GT[sc.a], GT[sc.b]); await g.tween(1500, k => { sc.t = k; }); return sc.kids.filter(k => k === 'yy').length; };
+  set({ mode: 'orders', a: 1, b: 1, kids: [], want: 'all', t: 0 });
+  g.say(T(`Mission 1: a customer wants ${kw('only yellow')} seeds, not one green. Choose the two parents.`, P(`المهمة 1: زبون عايز بذور ${kw('صفرا كلها')}، ولا بذرة خضرا. اختار النباتين الأبوين.`, `المهمة 1: زبون عايز بذور ${kw('صفرا كلها')}، ولا بذرة خضرا. اختاري النباتين الأبوين.`)), 'point');
+  await job(parents, () => (sc.a === 0 || sc.b === 0) ? 'go' : 'a', async (v, slip) => {
+    if (v !== 'go') return swap(v);
+    const n = await grow();
+    if (!n) { g.say(T(`All yellow! With a ${kw('pure dominant')} parent (YY), every seed gets at least one Y.`, `كلها صفرا! لما يكون فيه أب ${kw('سائد نقي')} (YY)، كل بذرة بتاخد منه Y.`), 'celebrate'); return true; }
+    slip(); g.say(n === 8 ? T('All green! Neither parent has a Y to give.', 'كلها خضرا! ولا أب فيهم عنده Y يديه.') : T('Green seeds appeared! Each parent hides a y allele behind its colour.', 'ظهرت بذور خضرا! كل أب فيهم عنده أليل y ممكن يديه للأبناء.'), 'sad'); return false;
+  });
+  await g.next();
+  set({ a: 0, b: 0, kids: [], want: 'half', t: 0 });
+  g.say(T(`A strange order: ${kw('half green, half yellow')}. Two pure plants will not do it…`, `طلبية غريبة: ${kw('النص أخضر والنص أصفر')}. نباتين نقيين مش هينفعوا…`), 'think');
+  await job(parents, () => { const s = GT[sc.a] + GT[sc.b]; if (s === 'Yyyy' || s === 'yyYy') return 'go'; return sc.a !== 1 ? 'a' : 'b'; }, async (v, slip) => {
+    if (v !== 'go') return swap(v);
+    const n = await grow();
+    if (n === 4) { g.say(T(`Exactly half! A ${kw('hybrid')} with a ${kw('recessive')} plant gives half and half.`, `النص بالظبط! تهجين نبات ${kw('هجين')} مع نبات ${kw('متنحي')} بيدي النص والنص.`), 'celebrate'); return true; }
+    slip(); g.say(T(`${n} green seeds out of 8. We need 4. Which parent should carry both letters?`, `طلع ${n} خضرا من 8، وإحنا عايزين 4. مين من الأبوين لازم يكون عنده الحرفين؟`), 'sad'); return false;
+  });
+  await win(1);
+}
+async function mission2() {
+  set({ mode: 'square', cells: ['', '', '', ''], at: 0 });
+  g.say(T(`Mission 2: two hybrid plants ${kw('Pp')}. Purple P is dominant, white p is recessive. Fill the yellow cell of the ${kw('Punnett square')}.`, P(`المهمة 2: نباتين هجين ${kw('Pp')}. الأرجواني P سائد، والأبيض p متنحي. املا الخانة الصفرا في ${kw('مربع بانيت')}.`, `المهمة 2: نباتين هجين ${kw('Pp')}. الأرجواني P سائد، والأبيض p متنحي. املي الخانة الصفرا في ${kw('مربع بانيت')}.`)), 'point');
+  await job(() => ['PP', 'Pp', 'pp'].map((v, c) => ({ label: v, value: v, c })), () => CELL(sc.at), async (v, slip) => {
+    if (v !== CELL(sc.at)) { const c = CELL(sc.at), at = sc.at, cells = sc.cells.slice(); cells[at] = v; set({ cells }); slip(); g.say(T(`This plant could not come from here: the letters above and beside the cell are ${kw(TOP[at % 2])} and ${kw(TOP[at >> 1])}.`, `النبات ده مايطلعش من هنا: الحرف اللي فوق الخانة ${kw(TOP[at % 2])} واللي جنبها ${kw(TOP[at >> 1])}.`), 'sad'); await g.sleep(2000); cells[at] = ''; set({ cells: cells.slice() }); return false; }
+    const cells = sc.cells.slice(); cells[sc.at] = v; g.sfx.ok(); set({ cells, at: sc.at + 1 });
+    if (sc.at < 4) return false;
+    g.say(T(`Three purple and one white: the ratio is ${kw('3 to 1')}.`, `تلاتة أرجواني وواحد أبيض: النسبة ${kw('3 إلى 1')}.`), 'celebrate'); return true;
+  });
+  await g.next();
+  set({ mode: 'pots', white: 0, bloom: false });
+  g.say(T(`Same parents, ${kw('40 seeds')}. Prepare white pots for the white flowers and leave the rest purple, then let them bloom.`, P(`نفس الأبوين، بس ${kw('40 بذرة')}. جهّز أصص بيضا على قد الأزهار البيضا المتوقعة، والباقي أرجواني، وبعدين خلّيها تزهّر.`, `نفس الأبوين، بس ${kw('40 بذرة')}. جهّزي أصص بيضا على قد الأزهار البيضا المتوقعة، والباقي أرجواني، وبعدين خلّيها تزهّر.`)), 'think');
+  await job(() => [B('up', 0, '5 more white pots', 'زوّد 5 أصص بيضا'), B('dn', 1, '5 fewer', 'قلّل 5'), B('go', 2, 'Let them bloom', 'خلّيها تزهّر')], () => sc.white < 10 ? 'up' : sc.white > 10 ? 'dn' : 'go', async (v, slip) => {
+    if (v === 'up') { set({ white: Math.min(40, sc.white + 5) }); return false; }
+    if (v === 'dn') { set({ white: Math.max(0, sc.white - 5) }); return false; }
+    set({ bloom: true }); await g.sleep(900);
+    if (sc.white === 10) { g.say(T(`Every flower matches its pot! One quarter of 40 is ${kw('10')}.`, `كل زهرة ماشية مع لون الأصيص! ربع الـ 40 يساوي ${kw('10')}.`), 'celebrate'); return true; }
+    slip(); g.say(T('Some flowers do not match their pots. How many cells of the square were white, out of four?', 'فيه أزهار لونها مش زي الأصيص. كام خانة من الأربعة في المربع كانت بيضا؟'), 'sad'); await g.sleep(2400); set({ bloom: false }); return false;
+  });
+  await win(2);
+}
+async function mission3() {
+  const tray = () => [B('up', 0, 'Bring 10 rabbits', 'هات 10 أرانب'), B('dn', 1, 'Move 10 away', 'انقل 10 لمكان تاني'), B('go', 2, 'Let a season pass', 'عدّي موسم')];
+  const play = async (v, slip, K, good) => {
+    if (v === 'up') { set({ pop: Math.min(140, sc.pop + 10) }); return false; }
+    if (v === 'dn') { set({ pop: Math.max(10, sc.pop - 10) }); return false; }
+    const p0 = sc.pop;
+    if (p0 === K) { await g.sleep(600); g.say(good, 'celebrate'); return true; }
+    slip();
+    if (p0 > K) { await g.tween(1400, k => { sc.eaten = Math.round(sc.patch * k); }); set({ pop: Math.max(10, Math.round(K / 20) * 10) }); g.say(T('The food ran out and the number crashed! There were more rabbits than the meadow can support.', 'العشب خلص والعدد انهار! الأرانب كانت أكتر من اللي المرج يقدر يدعمه.'), 'sad'); }
+    else g.say(T('Plenty of grass is left, so their number will keep growing. It is not stable yet.', 'لسه فيه عشب كتير زيادة، يعني العدد هيفضل يزيد. مش مستقر لسه.'), 'think');
+    await g.sleep(2600); set({ pop: p0, eaten: 0 }); return false;
+  };
+  set({ mode: 'meadow', patch: 8, pop: 40, eaten: 0 });
+  g.say(T(`Mission 3: you are the ranger. Set the number of rabbits to the ${kw('carrying capacity')} of the meadow, so that it stays stable.`, P(`المهمة 3: إنت مشرف المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`, `المهمة 3: إنتي مشرفة المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`)), 'point');
+  await job(tray, () => sc.pop < 80 ? 'up' : sc.pop > 80 ? 'dn' : 'go', (v, s) => play(v, s, 80, T(`Stable! 8 patches × 10 = ${kw('80 rabbits')}: the largest number the meadow can keep supporting.`, `مستقر! 8 حزم في 10 يساوي ${kw('80 أرنب')}: أقصى عدد المرج يقدر يدعمه باستمرار.`)));
+  await g.next();
+  set({ patch: 5, pop: 80, eaten: 0 });
+  g.say(T(`A ${kw('drought')} came and some of the grass dried up. The rabbits are still 80. What will you do?`, P(`حصل ${kw('جفاف')} وجزء من العشب نشف، والأرانب لسه 80. هتعمل إيه؟`, `حصل ${kw('جفاف')} وجزء من العشب نشف، والأرانب لسه 80. هتعملي إيه؟`)), 'think');
+  await job(tray, () => sc.pop < 50 ? 'up' : sc.pop > 50 ? 'dn' : 'go', (v, s) => play(v, s, 50, T(`Well done! When resources shrink, the carrying capacity shrinks too: ${kw('50 rabbits')} now.`, `${P('برافو عليك', 'برافو عليكي')}! لما الموارد تقل، السعة التحملية بتقل معاها: بقت ${kw('50 أرنب')}.`)));
+  await win(3);
+}
+async function mission4() {
+  const hunt = async () => { await g.tween(1100, k => { sc.bird = k; }); if (sc.seen) { set({ gone: true }); await g.sleep(500); } await g.tween(700, k => { sc.bird = 1 - k; }); sc.bird = 0; g.paint(); };
+  const two = () => [B('L', 0, 'Light moth', 'الفراشة الفاتحة'), B('D', 1, 'Dark moth', 'الفراشة الداكنة')];
+  set({ mode: 'moths', trunk: 0, moth: '', gone: false, bird: 0, nL: 5, nD: 5 });
+  g.say(T(`Mission 4: a hungry bird is coming! Which moth do we put on this trunk so that it ${kw('survives')}?`, P(`المهمة 4: طائر جعان جاي! نحط أي فراشة على الجذع ده علشان ${kw('تنجو')}؟`, `المهمة 4: طائر جعان جاي! نحط أي فراشة على الجذع ده علشان ${kw('تنجو')}؟`)), 'point');
+  const place = async (v, slip, safe, good, bad) => {
+    set({ moth: v, gone: false, seen: v !== safe }); await g.sleep(500); await hunt();
+    if (v === safe) { g.say(good, 'celebrate'); return true; }
+    slip(); g.say(bad, 'sad'); await g.sleep(1900); set({ moth: '', gone: false }); return false;
+  };
+  await job(two, () => 'L', (v, s) => place(v, s, 'L', T('The bird did not see it: its colour is like the trunk and the lichens.', 'الطائر ماشافهاش: لونها زي الجذع والأشنات.'), T('The bird saw it at once: a dark moth on a light trunk.', 'الطائر شافها على طول: فراشة داكنة على جذع فاتح.')));
+  set({ nL: 9, nD: 1 }); await g.next();
+  g.say(T(`Factories opened… Look at the trunk! ${kw('Which moth survives now?')}`, `المصانع اشتغلت… بص على الجذع! ${kw('أي فراشة هتنجو دلوقتي؟')}`), 'think');
+  set({ moth: '', gone: false }); await g.tween(1800, k => { sc.trunk = k; });
+  await job(two, () => 'D', (v, s) => place(v, s, 'D', T('The soot hid the dark moth. The environment changed, so the useful trait changed.', 'السواد خبّى الفراشة الداكنة. البيئة اتغيّرت، فالصفة المفيدة اتغيّرت.'), T('The light moth is now easy to see on the black trunk.', 'الفراشة الفاتحة بقت واضحة جدًا على الجذع الأسود.')));
+  await g.next();
+  set({ moth: 'L', gone: false });
+  g.say(T(`Most of our moths are still light! How do dark moths ${kw('become the majority')}?`, `أغلب الفراشات عندنا لسه فاتحة! إزاي الفراشات الداكنة ${kw('تبقى هي الأكتر')}؟`), 'think');
+  await job(() => [B('wait', 0, 'The light moth darkens itself', 'الفاتحة تغمّق لون نفسها'), B('gen', 1, 'Survivors breed, generation after generation', 'الناجية تتكاثر جيل بعد جيل')], () => 'gen', async (v, slip) => {
+    if (v === 'wait') { sc.seen = true; await hunt(); slip(); g.say(T('It waited, and its colour did not change! The environment gives no new traits, it only selects.', 'استنّت ولونها ماتغيّرش! البيئة مابتديش صفات جديدة، دي بتنتقي الموجود بس.'), 'sad'); await g.sleep(2200); set({ gone: false }); return false; }
+    set({ moth: 'D', gone: false }); for (const [a, b] of [[7, 3], [4, 6], [1, 9]]) { set({ nL: a, nD: b }); g.sfx.tick(); await g.sleep(700); }
+    g.say(T(`This is ${kw('natural selection')}: survivors pass their trait on, and it spreads slowly.`, `هو ده ${kw('الانتخاب الطبيعي')}: الناجي ينقل صفته لأبنائه، فتنتشر بالتدريج.`), 'celebrate'); return true;
+  });
+  await win(4);
+}
+async function mission5() {
+  const avg = a => Math.round(a.reduce((x, y) => x + y) / 4);
+  /* daughters of the chosen cow: close to her milk, mixed order; the best one never stands in the same place */
+  const next = (m, n) => { const r = [[-3, 1, 3, -1], [2, -2, 0, 4], [0, 3, -2, -1]][n % 3]; return r.map(d => Math.max(4, m + d)); };
+  let tries = 0;
+  set({ mode: 'cows', milk: [10, 16, 12, 6], avg: 11, gen: 1, sel: -1, bank: false, sick: false });
+  g.say(T(`Mission 5: raise the herd's average milk to ${kw('20 litres')}. Which cow do we breed from?`, `المهمة 5: عايزين متوسط لبن القطيع يوصل ${kw('20 لتر')}. نكاثر أي بقرة؟`), 'point');
+  await job(() => sc.milk.map((m, i) => B(String(i), i, `Cow ${i + 1}`, `بقرة ${i + 1}`)), () => String(sc.milk.indexOf(Math.max(...sc.milk))), async (v, slip) => {
+    const i = +v, m = sc.milk[i], best = m === Math.max(...sc.milk), old = sc.avg; set({ sel: i }); await g.sleep(800);
+    const milk = next(m, tries++), a = avg(milk); await g.tween(700, k => { sc.avg = Math.round(old + (a - old) * k); }); set({ milk, avg: a, gen: sc.gen + 1, sel: -1 });
+    if (a >= 20) { g.say(T(`Target reached! This is ${kw('artificial selection')}: people choose the desired trait and breed for it.`, `وصلنا للمطلوب! ده ${kw('الانتخاب الصناعي')}: الإنسان بيختار الصفة المرغوبة ويكاثر أصحابها.`), 'celebrate'); return true; }
+    if (best) g.say(T(`The average rose from ${old} to ${a}. Go on with the next generation.`, `المتوسط زاد من ${old} إلى ${a}. ${P('كمّل', 'كمّلي')} مع الجيل اللي بعده.`), 'thumbs');
+    else { slip(); g.say(T(`The daughters took after their mother: the average is ${a}. Read the litres before choosing.`, `البقرات الجديدة ورثت من أمها، والمتوسط بقى ${a}. ${P('بص', 'بصي')} على اللترات قبل الاختيار.`), 'sad'); }
+    return false;
+  });
+  await g.next();
+  g.say(T(`Now all the cows are alike. A new disease may come… What do we do with the ${kw('other breeds')}?`, `دلوقتي كل الأبقار شبه بعض، وممكن ييجي مرض جديد… نعمل إيه في ${kw('السلالات التانية')}؟`), 'think');
+  await job(() => [B('drop', 0, 'We no longer need them', 'مابقيناش محتاجينها'), B('bank', 1, 'Keep their gametes in a gene bank', 'نحفظ أمشاجها في بنك وراثي')], () => 'bank', async (v, slip) => {
+    if (v === 'bank') { set({ bank: true }); g.say(T(`Smart! ${kw('Gene banks')} keep gametes and important breeds, and protect diversity.`, `تفكير ممتاز! ${kw('البنوك الوراثية')} بتحفظ الأمشاج والسلالات المهمة وبتحمي التنوع.`), 'celebrate'); return true; }
+    slip(); set({ sick: true }); g.say(T('The disease came and all the cows fell ill together: there was no diversity in the herd.', 'المرض جه والأبقار كلها تعبت مع بعض، لأن القطيع مفيهوش تنوع وراثي.'), 'sad'); await g.sleep(2600); set({ sick: false }); return false;
+  });
+  await win(5);
+}
+/* optional: nothing is lost by skipping it */
+async function challenge() {
+  set({ mode: 'two', at: -1, box: ['', '', '', ''] });
+  g.say(T(`Extra challenge, only if you like: ${kw('two traits together')}, 16 cells. Shall we try?`, `تحدي إضافي لو ${P('حابب', 'حابة')}: ${kw('صفتين مع بعض')} في 16 خانة. نجرب؟`), 'wave');
+  let go = false;
+  await g.act(done => { g.setTray([B('yes', 1, 'Let’s try', 'يلا نجرب'), B('no', 3, 'Skip it', 'نعدّيه')], 'yes').forEach(b => { b.onclick = () => { go = b.dataset.v === 'yes'; g.setTray(null); done(true); }; }); });
+  if (!go) return;
+  set({ at: 0 });
+  g.say(T(`Both parents are ${kw('RrYy')}. Count each kind of seed in the square and write its number.`, P(`الأبوين الاتنين ${kw('RrYy')}. عدّ كل نوع بذور في المربع واختار عدده.`, `الأبوين الاتنين ${kw('RrYy')}. عدّي كل نوع بذور في المربع واختاري عدده.`)), 'point');
+  const N = ['9', '3', '3', '1'];
+  await job(() => ['1', '3', '4', '9'].map((v, c) => ({ label: v, value: v, c })), () => N[sc.at], async (v, slip) => {
+    if (v !== N[sc.at]) { slip(); g.say(T(`Count again: look only for the ${KN()[sc.at]} seeds.`, `${P('عدّ', 'عدّي')} تاني: ${P('دوّر', 'دوّري')} على البذور ال${KN()[sc.at].replace(' ', ' ال')} بس.`), 'sad'); return false; }
+    const box = sc.box.slice(); box[sc.at] = v; g.sfx.ok(); set({ box, at: sc.at + 1 });
+    if (sc.at < 4) return false;
+    g.say(T(`9, 3, 3, 1: each trait is inherited ${kw('independently')}. That is Mendel's second law.`, `9 و3 و3 و1: كل صفة بتتورث ${kw('مستقلة')} عن التانية. ده قانون مندل الثاني.`), 'celebrate'); return true;
+  });
+  await g.next();
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); await mission5(); await challenge(); }
+
+/* ---------- Stage 3 · Speed Round ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p3g_reserve', won: 5 });
+  const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic('p3g_' + n) });
+  const items = [
+    it('dna', 'y', 'Genetic information is stored in DNA', 'تُحفظ المعلومات الوراثية في الحمض النووي DNA', 'DNA is the genetic material.', 'الحمض النووي DNA هو المادة الوراثية.'),
+    it('peas', 'n', 'Mendel did his experiments on wheat', 'أجرى مندل تجاربه على نبات القمح', 'He used the pea plant.', 'أجراها على نبات البازلاء.'),
+    it('flowers', 'y', 'Purple flowers are dominant over white in peas', 'الأزهار الأرجوانية سائدة على البيضاء في البازلاء', 'The purple allele is the dominant one.', 'أليل اللون الأرجواني هو السائد.'),
+    it('family', 'n', 'A child takes all the genes from one parent', 'يأخذ الابن كل چيناته من أحد الأبوين فقط', 'One copy comes from each parent.', 'يأخذ نسخة من الأب ونسخة من الأم.'),
+    it('rabbits2', 'n', 'Populations grow for ever', 'تنمو الجماعات الحيوية إلى ما لا نهاية', 'Environmental resistance limits them.', 'المقاومة البيئية تحد من نموها.'),
+    it('gazelle', 'y', 'Scarce resources lower the size of a population', 'شح الموارد يقلل حجم الجماعة الحيوية', 'Fewer births, more deaths.', 'يقل التكاثر أو تزيد الوفيات.'),
+    it('finch', 'y', 'A strong beak is an inherited trait that can help survival', 'المنقار القوي صفة وراثية قد تساعد على البقاء', 'It breaks hard seeds.', 'يساعد على كسر البذور الصلبة.'),
+    it('hen', 'n', 'Choosing the best egg-laying hens is natural selection', 'اختيار الدجاج الأكثر بيضًا انتخاب طبيعي', 'People choose, so it is artificial selection.', 'الإنسان هو الذي اختار، فهو انتخاب صناعي.'),
+    it('tissue', 'y', 'Tissue culture is a modern technique', 'زراعة الأنسجة تقنية حديثة', 'It gives disease-free plants.', 'تنتج نباتات خالية من الأمراض.'),
+    it('bear', 'n', 'The cold gives an animal new traits', 'تمنح البيئة الباردة الحيوان صفات جديدة', 'The environment selects traits that already exist.', 'البيئة تنتقي الصفات الموجودة أصلًا.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
+    ask: T('True or false?', 'صح ولا خطأ؟'), intro: T('Speed Round! The whole unit. Is each sentence true or false?', 'جولة السرعة! من الوحدة كلها. كل جملة صح ولا خطأ؟'), think: T('True or false?', 'صح ولا خطأ؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! You run the farm today. Five missions, and each one makes a pot bloom on our shelf.`,
+    P(`أهلًا يا <b>${g.name()}</b>! إنت مدير المزرعة النهارده. قدامك خمس مهمات، وكل مهمة بتزهّر أصيص على الرف.`, `أهلًا يا <b>${g.name()}</b>! إنتي مديرة المزرعة النهارده. قدامك خمس مهمات، وكل مهمة بتزهّر أصيص على الرف.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('The farm is in bloom!', 'المزرعة زهّرت!'),
+    text: T('One dominant allele is enough to show its trait, two hybrids give 3 to 1, a population stops at the carrying capacity, nature selects the fittest, and people select the traits they want.',
+      'أليل سائد واحد يكفي لظهور صفته، وتزاوج هجينين يعطي 3 إلى 1، والجماعة تستقر عند السعة التحملية، والبيئة تنتقي الأكثر تكيفًا، والإنسان ينتقي الصفات المرغوبة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
