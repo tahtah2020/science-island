@@ -338,7 +338,7 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p3u3.svg', quizBg: 'science/assets/bg_p3u3.svg' },
   { id: 'p3u4', grade: 'p3', n: 4, title: "Dating Planet Earth", titleAr: "تأريخ كوكب الأرض", icon: '🪨', tint: '#fbe9cf', ready: true, bookOrder: true,
     lessons: ["The Fossil Record", "Geologic Time"], lessonsAr: ["السجل الحفري", "الأزمنة الجيولوجية"],
-    questionsAr: 'science/questions_p3u4_ar.js', art: 'science/p3_art.js', questMax: 24,
+    questions: 'science/questions_p3u4.js', questionsAr: 'science/questions_p3u4_ar.js', art: 'science/p3_art.js', questMax: 24,
     game: { href: 'digteam.html', name: 'Fossil Expedition', nameAr: 'بعثة البحث عن الحفريات', icon: '🦴', hint: 'Preserve a creature, cast a shell, match two cliffs and run the dating lab!', hintAr: 'احفظ الكائن، واصنع حفرية، واربط الجرفين، وشغّل معمل العمر!' },
     map: { img: 'science/assets/map_p3u4.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p3u4.svg', quizBg: 'science/assets/bg_p3u4.svg' },
