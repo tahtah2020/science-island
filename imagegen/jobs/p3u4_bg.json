@@ -1,0 +1,74 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  960,
+  640
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object or plant. NO extra creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3h_bg_shore",
+   "prompt": "A flat dry sandy shore filling the lower half of the picture, calm blue sea far away and a clear sky above. The sand is completely empty. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10100,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_ice",
+   "prompt": "Cut-away side view of frozen ground: a thin layer of white snow on top, below it one huge clear light-blue block of solid ice filling the lower two thirds, pale winter sky above. The ice is completely empty. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10113,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_mud",
+   "prompt": "Cut-away side view of the ground: pale sky above, and the lower two thirds is smooth dark brown wet mud in soft horizontal layers. The mud is completely empty, no stones, no roots. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10126,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_table",
+   "prompt": "A tidy wooden school laboratory table seen from the front filling the lower third, a plain light blue wall behind it. The table is completely empty. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10139,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_desert",
+   "prompt": "A wide yellow Egyptian desert with low sandstone hills far away on the horizon and a clear blue sky, flat empty sand in front. No sun. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10152,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_canyon",
+   "prompt": "A blue river flowing straight towards the viewer through the middle of a wide valley, sandy ground on both sides, distant pale hills, clear sky. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10165,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_sea",
+   "prompt": "Underwater scene: clear turquoise sea water above a flat sandy sea floor that fills the lower third, a few green sea plants at the far left and far right edges only. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10178,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_plain",
+   "prompt": "A flat bare grey rocky plain filling the lower third of the picture, wide pale blue sky with two small clouds above. Completely flat, no mountains. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10191,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3h_bg_lab",
+   "prompt": "The inside of a clean modern science laboratory: a long empty white table in front, soft blue-grey wall and shelves with a few glass bottles far behind, blurred. No screens, no writing. Wide empty scene for a game background: no people, no animals, no objects in the middle.",
+   "seed": 10204,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
