@@ -147,3 +147,7 @@ build('ap2u2', tree(200, 1000, 2) + tree(300, 1050, 1.4) + flower(1000, 300, 1.6
 /* Prep 2 · Unit 3 «علم وقيم»: books (reading), a trophy (the scholar), a pencil, flowers (growth), a tree, a gate (the school) */
 build('ap2u3', book(200, 1000, 1.8) + pencil(300, 1050, 1.3) + flower(1000, 300, 1.6) + book(250, 340, 1.4) + trophy(660, 1140, 1.5) + tree(1060, 520, 1.5) + gate(130, 580, 1.2),
   `${book(300, 770, 2.4)}${pencil(560, 790, 2)}${trophy(900, 770, 2)}${flower(1180, 790, 2)}`);
+
+/* Prep 3 · Unit 1 «قيم تحمي شبابنا»: a trophy (the champion), flowers (friendship), flags and a gate (building the homeland), a book, a tree */
+build('ap3u1', trophy(200, 1000, 1.9) + flower(300, 1050, 1.4) + flag(1000, 300, 1.6) + book(250, 340, 1.4) + tree(660, 1140, 1.5) + flower(1060, 520, 1.6) + gate(130, 580, 1.2),
+  `${trophy(300, 770, 2.3)}${flower(560, 790, 2.3)}${flag(900, 770, 2.1)}${book(1180, 790, 2)}`);

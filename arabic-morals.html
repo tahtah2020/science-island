@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field of Morals · Values That Protect Our Youth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Field of Morals.</noscript>
+<script src="firebase-config.js?v=20261223t141116"></script>
+<script src="chapters.js?v=20261223t141116"></script>
+<script src="common.js?v=20261223t141116"></script>
+<script src="game_kit.js?v=20261223t141116"></script>
+<script>
+(() => {
+'use strict';
+/* Field of Morals · the game of «قيم تحمي شبابنا» (Arabic prep 3, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the soft alif (ا or ى): pick the right spelling (lessons 2 and 3)
+   Stage 2 (Missions): 1 manners with parents (lesson 1) · 2 more precious than gold (lesson 2) · 3 friendship (lesson 3) · 4 a salute to youth (lesson 4) · 5 forming the active and passive participles (lessons 2-3)
+   Stage 3 (Speed Round): active participle or passive participle (lessons 2-3)
+   No people in the pictures (never draw Rashwan, Yamashita, Shawqi or Shawqi Daif). EVERY question has a generated picture (arabic/assets/p3a_*.webp), chosen so it never shows the answer. */
+
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'p3a_g_1' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap3u1', logo: '🥋', title: ['Field of Morals', 'ميدان الأخلاق'], sub: ['Unit 1 · Values That Protect Our Youth', 'الوحدة 1 · قيم تحمي شبابنا'],
+  bg: 'arabic/assets/bg_ap3u1.svg', bgc: '#d9efe9', label: ['Field of Morals', 'ميدان الأخلاق'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture goes with the sentence; the student picks the right spelling of the soft alif */
+const WORDS = [
+  ['p3a_g_4', '___ اللاعب الكرة نحو المرمى.', ['رمى', 'رما'], 'أصل الألف ياء (يرمي).', 'هات المضارع: هل ينتهي بياء أم بواو؟'],
+  ['p3a_g_7', '___ المؤمن ربه وقت الفجر.', ['دعا', 'دعى'], 'أصل الألف واو (يدعو).', 'هات المضارع: هل ينتهي بياء أم بواو؟'],
+  ['p3a_g_1', 'يتوكأ جدي على ___ غليظة.', ['عصا', 'عصى'], 'اسم ثلاثي أصل ألفه واو (عصوان).', 'هات المثنى من الكلمة.'],
+  ['p3a_g_8', 'تقابل الأصدقاء في ___ الثقافي.', ['المنتدى', 'المنتدا'], 'اسم غير ثلاثي، ولا ياء قبل الألف.', 'عُد أحرف الكلمة.'],
+  ['p3a_g_2', 'ذهبنا إلى ___ لزيارة المرضى.', ['مستشفى', 'مستشفا'], 'اسم غير ثلاثي، ولا ياء قبل الألف.', 'عُد أحرف الكلمة.'],
+  ['p3a_g_3', 'قدّم الصديق إلى صديقه ___ جميلة.', ['هدايا', 'هدايى'], 'سُبقت الألف بياء، فكُتبت قائمة.', 'انظر إلى الحرف قبل الألف.'],
+  ['p3a_g_6', '___ من مدن فلسطين.', ['يافا', 'يافى'], 'اسم أعجمي، وليس من الأسماء الخمسة المستثناة.', 'اسم مدينة، فتذكّر قاعدة الأسماء الأعجمية.'],
+  ['p3a_g_5', 'سافر خالد ___ فرنسا للدراسة.', ['إلى', 'إلا'], 'من الحروف الأربعة التي تُكتب بالياء.', 'المطلوب حرف جر.']
+];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Field of Morals! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك في ميدان الأخلاق! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ في ميدان الأخلاق! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Think of the origin of the alif.', hint), ok: T('Right!', `صحيح! ${why}`) });
+  }
+}
+const Q = (img, en, ar, options, hintEn, hintAr, okAr, face) => async () => {
+  set(img); g.say(T(en, ar), face || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right.', okAr || 'صحيح!') });
+};
+async function stage2() {
+  const run = async list => { for (const f of list) await f(); };
+  /* Mission 1 · manners with parents (lesson 1) */
+  await run([
+    Q('p3a_g_m1a', "Mission 1: when must we respect our parents?", "المهمة ١: متى يجب احترام الوالدين؟", ["عند الاتفاق والاختلاف", "عند الاتفاق فقط", "عند الحاجة فقط"], "Respect does not depend on agreeing.", "الاحترام لا يتوقف على الموافقة في الرأي.", "صحيح! نحترمهما في القول والفعل دائمًا.", 'point'),
+    Q('p3a_g_m1b', "How does a son express a different opinion?", "كيف يعبّر الابن عن رأي يخالف رأي والديه؟", ["بأسلوب يراعي مشاعرهما", "بصوت أعلى من صوتهما", "بترك الغرفة غاضبًا"], "Think of the effect of the words.", "فكّر في أثر الكلام في نفسيهما.", "صحيح! ويختار الوقت المناسب للنقاش."),
+    Q('p3a_g_m1c', "Parents may show love in different ways, but the aim is…", "يختلف أسلوب الأم عن أسلوب الأب في الحب، لكن الهدف:", ["واحد", "متغير", "مجهول"], "Both want good for their children.", "كلاهما يريد الخير لأبنائه.", "صحيح! وفهم ذلك يزيل سوء الفهم.")
+  ]);
+  /* Mission 2 · more precious than gold (lesson 2) */
+  await run([
+    Q('p3a_g_m2a', "Mission 2: what did Rashwan know about his rival before the match?", "المهمة ٢: ماذا علم رشوان عن منافسه قبل النزال؟", ["إصابته في ساقه اليمنى", "إصابته في ذراعه اليسرى", "انسحابه من المباراة"], "A weak point he could have attacked.", "نقطة ضعف كان يمكن أن يهاجمها.", "صحيح! وكانت إصابة بالغة.", 'point'),
+    Q('p3a_g_m2b', "What did Rashwan decide?", "ماذا قرر رشوان في النزال؟", ["ألا يهاجم القدم المصابة", "أن يركز على القدم المصابة", "أن يؤجل موعد النزال"], "A decision that shows mercy.", "قرار يدل على الرحمة بالمنافس.", "صحيح! فضّل الشرف على الفوز."),
+    Q('p3a_g_m2c', "Which medal did he win?", "على أي ميدالية حصل رشوان؟", ["الفضية", "الذهبية", "البرونزية"], "The medal of second place.", "ميدالية صاحب المركز الثاني.", "صحيح! لكن العالم احتفى به بطلًا للقيم."),
+    Q('p3a_g_m2d', "Which order did Japan give him?", "ما الوسام الذي منحته اليابان لرشوان؟", ["الشمس المشرقة", "نجمة الشرق", "الهلال الذهبي"], "Its name reminds you of the start of the day.", "اسمه يذكّر بأول النهار.", "صحيح! وهو من أرفع الأوسمة اليابانية.")
+  ]);
+  /* Mission 3 · friendship (lesson 3) */
+  await run([
+    Q('p3a_g_m3a', "Mission 3: who wrote «الصداقة»?", "المهمة ٣: من كاتب نص «الصداقة»؟", ["شوقي ضيف", "أحمد شوقي", "أحمد أمين"], "He headed the Arabic Language Academy.", "تولى رئاسة مجمع اللغة العربية.", "صحيح! وهو من محافظة دمياط.", 'point'),
+    Q('p3a_g_m3b', "The loyal friend protects you…", "الصديق الوفي يحفظك في:", ["حضورك وغيابك", "حضورك فقط", "الرخاء فقط"], "He is faithful in every case.", "هو أمين عليك في كل حال.", "صحيح! وفيّ في السراء والضراء."),
+    Q('p3a_g_m3c', "Why should we take our time when choosing a friend?", "لماذا نتروى في اختيار الصديق؟", ["خشية الوقوع فيمن لا يستحق", "خشية كثرة عدد الأصدقاء", "خشية الحديث مع الآخرين"], "Sweet words may deceive.", "قد تخدعنا الكلمات المعسولة.", "صحيح! فالصديق شريك في صياغة مستقبلك."),
+    Q('p3a_g_m3d', "The opposite of «الإيثار» is…", "ضد كلمة «الإيثار»:", ["الأنانية", "الشجاعة", "الوفاء"], "Loving oneself before others.", "حب النفس قبل الناس.", "صحيح! وعلى الإيثار تقوم الصداقة الصحيحة.")
+  ]);
+  /* Mission 4 · a salute to youth (lesson 4) */
+  await run([
+    Q('p3a_g_m4a', "Mission 4: what is the title of Ahmed Shawqi?", "المهمة ٤: بم لُقّب أحمد شوقي؟", ["أمير الشعراء", "شاعر النيل", "عميد الأدب العربي"], "It shows his rank among his peers.", "لقب يدل على مكانته بين أقرانه.", "صحيح! وهو رائد المسرح الشعري العربي.", 'point'),
+    Q('p3a_g_m4b', "In «جيد الزمان» the poet pictured time as…", "في «جيد الزمان» صوّر الشاعر الزمان:", ["إنسانًا له عنق", "طائرًا له جناح", "نهرًا له ضفتان"], "Remember the meaning of «جيد».", "تذكّر معنى كلمة «جيد».", 'صحيح!'),
+    Q('p3a_g_m4c', "On what do the youth build civilization, for the poet?", "علام يبني الشباب الحضارة في رأي الشاعر؟", ["على أسس العصر وروحه", "على تقليد الأمم الأخرى", "على المال وحده"], "Think of keeping up with civilization.", "فكّر في مواكبة ركب الحضارة.", "صحيح! فالشباب قادة المستقبل."),
+    Q('p3a_g_m4d', "«فابنوا» is a style of…", "«فابنوا» أسلوب إنشائي نوعه:", ["أمر", "استفهام", "نداء"], "The poet asks for an action.", "يطلب به الشاعر فعلًا.", "صحيح! وغرضه النصح والإرشاد.")
+  ]);
+  /* Mission 5 · forming the active and the passive participle (lessons 2-3) */
+  await run([
+    Q('p3a_g_m5c', "Mission 5: «أنت ___ يدك بالخير». The active participle of «مدّ» is…", "المهمة ٥: «أنت ___ يدك بالخير». اسم الفاعل من «مدّ»:", ["مادّ", "ممدود", "ممدّ"], "It is on the pattern «فاعل».", "فعل ثلاثي، فوزنه «فاعل».", 'صحيح!', 'point'),
+    Q('p3a_g_m5a', "The active participle of «استعار» is…", "«استعرت من صديق كتابًا». اسم الفاعل من «استعار»:", ["مُستعير", "مُستعار", "مُعير"], "The letter before the last takes a kasra.", "اكسر ما قبل الآخر.", "صحيح! والمُستعار هو الكتاب."),
+    Q('p3a_g_m5d', "The passive participle of «خِيط» is…", "«الثوب ___ بعناية». اسم المفعول من «خِيط»:", ["مَخيط", "مُخاط", "خائط"], "The present tense is «يخيط».", "المضارع: يخيط، فأصل العين ياء.", 'صحيح!'),
+    Q('p3a_g_m5b', "The passive participle of «شِيد» is…", "«حضارة الأجداد ___ بالجد والاجتهاد». اسم المفعول من «شِيد»:", ["مَشيدة", "مَشودة", "مُشادة"], "The present tense is «يشيد».", "المضارع: يشيد، فأصل العين ياء.", 'صحيح!')
+  ]);
+}
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`الوفيّ ${C('حافظ')} العهد`, 'f', 1], [`العلم ${C('مطلوب')} لكل إنسان`, 'm', 2], [`${C('المُحسِن')} إلى الفقراء أجره عظيم`, 'f', 3], [`الأمانة ${C('مصونة')}`, 'm', 4],
+  [`العاقل ${C('مُستجيب')} للنصيحة`, 'f', 5], [`ذو الخلق ${C('مُكرَم')} بين الناس`, 'm', 6], [`اللاعب ${C('مُشارِك')} في المباريات`, 'f', 7], [`الصدقة ${C('محفوظ')} أجرها عند الله`, 'm', 8],
+  [`الطالب ${C('مُجتهِد')} في دروسه`, 'f', 9], [`المجتمع ${C('مبنيّ')} على سواعد أبنائه`, 'm', 10], [`${C('قائل')} الحق شجاع`, 'f', 11], [`القيم ${C('المُرسَّخة')} في نفوس الصغار تدوم`, 'm', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/p3a_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('p3a_g_m2c');
+  await g.speedRound({ rounds: 12, items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'f' ? T('It names the doer: an active participle.', 'يدل على من قام بالفعل أو اتصف به، فهو اسم فاعل.') : T('It names what received the action: a passive participle.', 'يدل على من وقع عليه الفعل، فهو اسم مفعول.') })),
+    buttons: [{ label: T('Active · اسم فاعل', 'اسم فاعل'), value: 'f', c: 0 }, { label: T('Passive · اسم مفعول', 'اسم مفعول'), value: 'm', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة:'),
+    intro: T('Speed Round! Is the highlighted word an active participle (اسم فاعل) or a passive participle (اسم مفعول)?', 'جولة السرعة! هل الكلمة المظللة اسم فاعل أم اسم مفعول؟'),
+    think: T('Did it do the action, or receive it?', 'هل قام بالفعل أم وقع عليه الفعل؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Field of Morals: the soft alif, Rashwan's noble choice, true friendship, Shawqi's poem, and the two participles.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل ميدان الأخلاق: الألف اللينة، وموقف رشوان، والصديق الوفي، وقصيدة شوقي، واسم الفاعل واسم المفعول.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي ميدان الأخلاق: الألف اللينة، وموقف رشوان، والصديق الوفي، وقصيدة شوقي، واسم الفاعل واسم المفعول.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')),
+    text: T('You can now write the soft alif, tell the active participle from the passive one, and explain why morals are more precious than gold. Next, try the questions of this unit.',
+      P('أصبحت تكتب الألف اللينة، وتميّز اسم الفاعل من اسم المفعول، وتعرف لماذا الأخلاق أغلى من الذهب. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تكتبين الألف اللينة، وتميّزين اسم الفاعل من اسم المفعول، وتعرفين لماذا الأخلاق أغلى من الذهب. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
