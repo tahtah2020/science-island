@@ -1,0 +1,242 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object or plant. NO extra creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3g_family",
+   "prompt": "A happy modern Egyptian family sitting on a sofa: a father with short black hair and a moustache, a mother wearing a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap, a boy about ten and a girl about seven with long brown hair. Exactly four people.",
+   "seed": 8100,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_brothers",
+   "prompt": "Exactly three Egyptian brothers standing side by side in a garden, all clearly different: one tall with curly black hair, one shorter with straight brown hair, one with wavy hair and glasses. Boys only.",
+   "seed": 8107,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_dna",
+   "prompt": "A colourful plastic double-helix DNA model standing on a school laboratory table beside a microscope. No people.",
+   "seed": 8114,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_peas",
+   "prompt": "A green pea plant in a garden with several long green pods hanging from it, leaves and thin tendrils. No people.",
+   "seed": 8121,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_pollinate",
+   "prompt": "Close-up of a hand holding a small soft paintbrush touching the inside of a purple pea flower on a green plant. Only the hand is visible.",
+   "seed": 8128,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_greenhouse",
+   "prompt": "Inside a bright glass greenhouse with neat rows of young pea plants climbing on wooden sticks. No people.",
+   "seed": 8135,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_bloodtest",
+   "prompt": "A gloved hand holding one glass test tube with dark red liquid in a clean medical laboratory. Only the hand is visible.",
+   "seed": 8142,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_milk",
+   "prompt": "A glass of white milk and a clean baby feeding bottle filled with milk on a kitchen table. No people.",
+   "seed": 8149,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_counsel",
+   "prompt": "In a bright clinic, a grown-up male doctor about fifty in a white coat sits behind a desk talking with a young engaged couple sitting facing him: a young man with short black hair and a young woman wearing a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, not a single strand on the forehead, temples or cheeks; NO inner cap. Empty walls, plain papers. Exactly three people.",
+   "seed": 8156,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_sequencer",
+   "prompt": "A modern medical laboratory with a white analysis machine, small plastic tubes in a rack and a computer with a blank blue screen. No people.",
+   "seed": 8163,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_rabbits2",
+   "prompt": "Exactly two rabbits, one brown and one golden, sitting on fresh green grass in a wide empty meadow with plenty of clover. No people.",
+   "seed": 8170,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_rabbits_dry",
+   "prompt": "Exactly three thin rabbits, spaced apart, on dry cracked brown ground with only one tiny patch of short grass left. No people.",
+   "seed": 8177,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_reserve",
+   "prompt": "A wide protected nature reserve in Egypt: acacia trees, a small water pool, sandy hills with jagged rocky peaks, one gazelle drinking. No people, no signs.",
+   "seed": 8184,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_giraffes",
+   "prompt": "Exactly two giraffes beside one tall flat-topped acacia tree in the savanna: a tall giraffe with a long neck eating the leaves at the top, and a smaller giraffe with a shorter neck that cannot reach the leaves. No people.",
+   "seed": 8191,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_finch",
+   "prompt": "A small brown bird with a big thick strong beak on a branch, cracking a hard round nut with its beak. One bird only. No people.",
+   "seed": 8198,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_gazelle",
+   "prompt": "Exactly two weak gazelles, one lying down, on dry stony ground with thorny bushes. No people.",
+   "seed": 8205,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_lake",
+   "prompt": "A polluted lake with murky green water, floating plastic bottles and rubbish, one fish near the surface, a factory with smoking chimneys far away. No people.",
+   "seed": 8212,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_wheat",
+   "prompt": "A golden field of tall ripe wheat after heavy rain, dark clouds moving away, wet shining ground. No people.",
+   "seed": 8219,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_lichen",
+   "prompt": "Close-up of a light grey tree trunk covered with patches of pale green and yellow crusty leafy lichen. No insects, no people.",
+   "seed": 8226,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_moth_light",
+   "prompt": "One pale white speckled moth with open wings resting on a light grey tree trunk covered with pale green lichen, green field behind. One moth only. No people.",
+   "seed": 8233,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_moth_dark",
+   "prompt": "One dark charcoal-black moth with open wings resting on a soot-black tree trunk, grey smoky sky with factory chimneys behind. One moth only. No people.",
+   "seed": 8240,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_robin",
+   "prompt": "A small orange-breasted robin bird on a bare branch, looking to the side, grey sky. One bird only. No people.",
+   "seed": 8247,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_cow",
+   "prompt": "One black and white dairy cow with a large udder standing in a green meadow, side view. One cow only. No people.",
+   "seed": 8254,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_hen",
+   "prompt": "One brown hen beside a straw nest with several brown eggs in a farm. One hen only. No people.",
+   "seed": 8261,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_tomato",
+   "prompt": "A wooden crate of very big ripe red tomatoes beside a tomato plant in a field. No people.",
+   "seed": 8268,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_sheepdog",
+   "prompt": "One sheepdog guiding exactly two sheep on a green hill. No people.",
+   "seed": 8275,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_tissue",
+   "prompt": "Clear glass jars on a laboratory shelf, each holding a tiny green plant growing in clear jelly. No people.",
+   "seed": 8282,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_genebank",
+   "prompt": "A steel cold-storage tank with white cold mist rising out of its open lid and a rack of small sealed tubes being lifted by a gloved hand. Only the gloved hand is visible.",
+   "seed": 8289,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_bear",
+   "prompt": "One white polar bear with very thick fur walking on snow. One animal only. No people.",
+   "seed": 8296,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_farmer",
+   "prompt": "A grown-up Egyptian farmer man about forty with a moustache, in a plain galabeya, choosing the best wheat ears by hand in a field. One person only.",
+   "seed": 8303,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3g_factory",
+   "prompt": "An old brick factory with tall chimneys pouring black smoke over bare dark trees, grey sky. No people.",
+   "seed": 8310,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_rabbit_run",
+   "prompt": "One brown rabbit running fast across a green meadow, long stretched jump. One rabbit only. No people.",
+   "seed": 8317,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3g_flowers",
+   "prompt": "Two pea plants side by side in two clay pots: the left one has purple flowers, the right one has white flowers. No people.",
+   "seed": 8324,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
