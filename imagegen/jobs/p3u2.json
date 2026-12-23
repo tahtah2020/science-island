@@ -1,0 +1,249 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3e_torch",
+   "prompt": "A black handheld flashlight lying on a wooden table in a dim room, a wide warm beam of light coming out of it. No people.",
+   "seed": 6100,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_powerbank",
+   "prompt": "A plain black portable phone charger connected by a short cable to a smartphone with a blank dark screen, on a desk. No people.",
+   "seed": 6107,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_filament",
+   "prompt": "Close-up of a clear glass incandescent light bulb, the thin coiled wire inside glowing bright orange, held by two thicker straight copper-coloured support wires, dark background. No people.",
+   "seed": 6114,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_radio",
+   "prompt": "An old-fashioned plain wooden radio with one big round black knob, a grown-up hand turning the knob. Blank dial, no numbers. Only the hand is visible.",
+   "seed": 6121,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_pylons",
+   "prompt": "Two tall steel electricity pylons with long wires crossing a green field at sunset. No people.",
+   "seed": 6128,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_chain",
+   "prompt": "Close-up of a bicycle pedal, front gear wheel, metal chain and rear gear wheel on a green bicycle, side view. No people.",
+   "seed": 6135,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_racecars",
+   "prompt": "Exactly three colourful racing cars crossing a white line on a race track, seen from the side. Cars are ordinary realistic cars with plain windows and no faces. No people visible.",
+   "seed": 6142,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_ecar",
+   "prompt": "A plain white modern electric car plugged into a charging post by a cable, side view, ordinary realistic car, no face. No people.",
+   "seed": 6149,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_pendant",
+   "prompt": "Three glass hanging lamps glowing warmly from the ceiling of a living room. No people.",
+   "seed": 6156,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_overload",
+   "prompt": "A white power strip on a wooden floor crowded with many white plugs and tangled cables. No people, no fire.",
+   "seed": 6163,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_bulbs",
+   "prompt": "Two different unlit white household lamps standing side by side on a table: on the left a spiral twisted-tube compact fluorescent lamp, on the right a smooth round LED lamp. No people.",
+   "seed": 6170,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_kettle",
+   "prompt": "A plain steel electric kettle on a kitchen counter with steam rising from its spout, beside a glass of tea. No people.",
+   "seed": 6177,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_iron",
+   "prompt": "A plain electric clothes iron standing on an ironing board beside folded shirts. No people.",
+   "seed": 6184,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_towel",
+   "prompt": "Close-up of two grown-up hands being dried with a clean blue towel, kitchen background. Only the hands are visible.",
+   "seed": 6191,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_house",
+   "prompt": "A cosy living room at night with a ceiling fan, a floor lamp switched on and a television with a blank dark screen. No people.",
+   "seed": 6198,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_crane",
+   "prompt": "A scrap yard: a big yellow crane holding a large round flat grey metal disc on a cable, a bunch of rusty iron scrap pieces hanging under the disc. No people.",
+   "seed": 6205,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_compass",
+   "prompt": "A brass pocket compass lying on a wooden table with a straight copper wire stretched just above it, the wire connected to a small battery. Compass dial blank with one red and white needle, no letters.",
+   "seed": 6212,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_nail",
+   "prompt": "A large iron nail with copper wire wound tightly around it in a neat coil, the two wire ends joined to a battery, a few steel paper clips lying on the table below. No people.",
+   "seed": 6219,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_nailclips",
+   "prompt": "A large iron nail standing upright with copper wire wound around it in a coil, held by a wooden stand, a cluster of steel pins sticking to its lower tip. No people.",
+   "seed": 6226,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_horseshoe",
+   "prompt": "A red U-shaped horseshoe magnet with silver tips on a wooden table with several steel nails stuck to its tips. No people.",
+   "seed": 6233,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_fan",
+   "prompt": "A blue table fan with white blades on a table, blades slightly blurred as if turning. No people.",
+   "seed": 6240,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_blender",
+   "prompt": "A kitchen blender full of orange juice with orange slices beside it. No people.",
+   "seed": 6247,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_washer",
+   "prompt": "A white front-loading washing machine with colourful clothes inside its round door, in a bathroom. No people.",
+   "seed": 6254,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_drill",
+   "prompt": "A plain orange electric drill held by one grown-up hand, its bit touching a brick wall. Only the hand and forearm visible.",
+   "seed": 6261,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_screw",
+   "prompt": "A plain cordless electric screwdriver driving one small screw into a wooden board, held by one grown-up hand. Only the hand visible.",
+   "seed": 6268,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_wheel",
+   "prompt": "Inside a car, two grown-up hands holding a plain black steering wheel, a road visible through the windshield. Only hands and forearms visible. Blank dashboard, no numbers.",
+   "seed": 6275,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_bike",
+   "prompt": "Close-up of the front wheel of a red bicycle at night with a round front lamp shining a beam of light, and a small bottle-shaped metal dynamo touching the side of the tyre. No people.",
+   "seed": 6282,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_dam",
+   "prompt": "A large concrete dam with water rushing out into a river, electricity pylons on the hill. No people.",
+   "seed": 6289,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_wind",
+   "prompt": "Exactly three tall white wind turbines on a green hill under a blue sky. No people.",
+   "seed": 6296,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_genset",
+   "prompt": "A yellow portable emergency electric generator with a black frame and two wheels standing on a paved yard. No people.",
+   "seed": 6303,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_bell",
+   "prompt": "An old-fashioned round metal electric bell mounted on a wall, a small metal hammer beside the round gong. No people.",
+   "seed": 6310,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_toyfan",
+   "prompt": "A small silver toy motor with a red three-blade propeller, two thin wires joining it to one tiny lamp, on a white table, a finger about to spin the propeller. Only the finger visible.",
+   "seed": 6317,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3e_battery",
+   "prompt": "One plain cylindrical battery with a copper-coloured top and black body standing on a table. No writing.",
+   "seed": 6324,
+   "n": 1,
+   "ref": null
+  },
+  {
+   "file": "p3e_copper",
+   "prompt": "A coil of shiny bare copper wire on a workbench. No people.",
+   "seed": 6331,
+   "n": 1,
+   "ref": null
+  }
+ ]
+}
