@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t121610">
+<link rel="stylesheet" href="game_kit.css?v=20261223t123610">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Heredity Farm.</noscript>
-<script src="firebase-config.js?v=20261223t121610"></script>
-<script src="chapters.js?v=20261223t121610"></script>
-<script src="common.js?v=20261223t121610"></script>
-<script src="science/p2_art.js?v=20261223t121610"></script>
-<script src="game_kit.js?v=20261223t121610"></script>
+<script src="firebase-config.js?v=20261223t123610"></script>
+<script src="chapters.js?v=20261223t123610"></script>
+<script src="common.js?v=20261223t123610"></script>
+<script src="science/p2_art.js?v=20261223t123610"></script>
+<script src="game_kit.js?v=20261223t123610"></script>
 <script>
 (() => {
 'use strict';
@@ -141,7 +141,7 @@ function twoScene() {
   for (let i = 1; i < 4; i++) s += `<path d="M${x0 + i * z} ${y0}v${z * 4}M${x0} ${y0 + i * z}h${z * 4}" stroke="#cbb2d8" stroke-width="2"/>`;
   GAM.forEach((k, i) => { s += L(x0 + i * z + z / 2, 64, k, { fs: 15 }) + L(22, y0 + i * z + z / 2 + 5, k, { fs: 15 }); });
   for (let i = 0; i < 16; i++) s += seedK(KIND(i), x0 + (i % 4) * z + z / 2, y0 + (i >> 2) * z + z / 2, 13);
-  KN().forEach((n, k) => { const y = 82 + k * 47; s += `<rect x="246" y="${y - 12}" width="164" height="42" rx="11" fill="${sc.at === k ? '#fff0c2' : '#ffffff'}" stroke="${sc.at === k ? '#e2a03f' : '#cbb2d8'}" stroke-width="2.5"/>${seedK(k, 268, y + 9, 12)}${W(326, y + 14, n, { fs: 12.5 })}${L(390, y + 16, sc.box[k] === '' ? '?' : sc.box[k], { fs: 19, fill: '#8b3fa3' })}`; });
+  KN().forEach((n, k) => { const y = 82 + k * 47; s += `<rect x="246" y="${y - 12}" width="164" height="42" rx="11" fill="${sc.at === k ? '#fff0c2' : '#ffffff'}" stroke="${sc.at === k ? '#e2a03f' : '#cbb2d8'}" stroke-width="2.5"/>${seedK(k, 268, y + 9, 12)}${W(T(332, 326), y + 14, n, { fs: T(11, 12.5) })}${L(390, y + 16, sc.box[k] === '' ? '?' : sc.box[k], { fs: 19, fill: '#8b3fa3' })}`; });
   return s;
 }
 let clipN = 0;
@@ -194,12 +194,12 @@ async function mission1() {
   await job(parents, () => (sc.a === 0 || sc.b === 0) ? 'go' : 'a', async (v, slip) => {
     if (v !== 'go') return swap(v);
     const n = await grow();
-    if (!n) { g.say(T(`All yellow! With a ${kw('pure dominant')} parent (YY), every seed gets at least one Y.`, `كلها صفرا! لما يكون فيه أب ${kw('سائد نقي')} (YY)، كل بذرة بتاخد منه Y.`), 'celebrate'); return true; }
+    if (!n) { g.say(T(`All yellow! With a ${kw('purebred dominant')} parent (YY), every seed gets at least one Y.`, `كلها صفرا! لما يكون فيه أب ${kw('سائد نقي')} (YY)، كل بذرة بتاخد منه Y.`), 'celebrate'); return true; }
     slip(); g.say(n === 8 ? T('All green! Neither parent has a Y to give.', 'كلها خضرا! ولا أب فيهم عنده Y يديه.') : T('Green seeds appeared! Each parent hides a y allele behind its colour.', 'ظهرت بذور خضرا! كل أب فيهم عنده أليل y ممكن يديه للأبناء.'), 'sad'); return false;
   });
   await g.next();
   set({ a: 0, b: 0, kids: [], want: 'half', t: 0 });
-  g.say(T(`A strange order: ${kw('half green, half yellow')}. Two pure plants will not do it…`, `طلبية غريبة: ${kw('النص أخضر والنص أصفر')}. نباتين نقيين مش هينفعوا…`), 'think');
+  g.say(T(`A strange order: ${kw('half green, half yellow')}. Two purebred plants will not do it…`, `طلبية غريبة: ${kw('النص أخضر والنص أصفر')}. نباتين نقيين مش هينفعوا…`), 'think');
   await job(parents, () => { const s = GT[sc.a] + GT[sc.b]; if (s === 'Yyyy' || s === 'yyYy') return 'go'; return sc.a !== 1 ? 'a' : 'b'; }, async (v, slip) => {
     if (v !== 'go') return swap(v);
     const n = await grow();
@@ -215,7 +215,7 @@ async function mission2() {
     if (v !== CELL(sc.at)) { const c = CELL(sc.at), at = sc.at, cells = sc.cells.slice(); cells[at] = v; set({ cells }); slip(); g.say(T(`This plant could not come from here: the letters above and beside the cell are ${kw(TOP[at % 2])} and ${kw(TOP[at >> 1])}.`, `النبات ده مايطلعش من هنا: الحرف اللي فوق الخانة ${kw(TOP[at % 2])} واللي جنبها ${kw(TOP[at >> 1])}.`), 'sad'); await g.sleep(2000); cells[at] = ''; set({ cells: cells.slice() }); return false; }
     const cells = sc.cells.slice(); cells[sc.at] = v; g.sfx.ok(); set({ cells, at: sc.at + 1 });
     if (sc.at < 4) return false;
-    g.say(T(`Three purple and one white: the ratio is ${kw('3 to 1')}.`, `تلاتة أرجواني وواحد أبيض: النسبة ${kw('3 إلى 1')}.`), 'celebrate'); return true;
+    g.say(T(`Three purple and one white: the ratio is ${kw('3 : 1')}.`, `تلاتة أرجواني وواحد أبيض: النسبة ${kw('3 إلى 1')}.`), 'celebrate'); return true;
   });
   await g.next();
   set({ mode: 'pots', white: 0, bloom: false });
@@ -237,12 +237,12 @@ async function mission3() {
     const p0 = sc.pop;
     if (p0 === K) { await g.sleep(600); g.say(good, 'celebrate'); return true; }
     slip();
-    if (p0 > K) { await g.tween(1400, k => { sc.eaten = Math.round(sc.patch * k); }); set({ pop: Math.max(10, Math.round(K / 20) * 10) }); g.say(T('The food ran out and the number crashed! There were more rabbits than the meadow can support.', 'العشب خلص والعدد انهار! الأرانب كانت أكتر من اللي المرج يقدر يدعمه.'), 'sad'); }
+    if (p0 > K) { await g.tween(1400, k => { sc.eaten = Math.round(sc.patch * k); }); set({ pop: Math.max(10, Math.round(K / 20) * 10) }); g.say(T('The food ran out and the population collapsed! It had exceeded the carrying capacity of the meadow.', 'العشب خلص والعدد انهار! الأرانب كانت أكتر من اللي المرج يقدر يدعمه.'), 'sad'); }
     else g.say(T('Plenty of grass is left, so their number will keep growing. It is not stable yet.', 'لسه فيه عشب كتير زيادة، يعني العدد هيفضل يزيد. مش مستقر لسه.'), 'think');
     await g.sleep(2600); set({ pop: p0, eaten: 0 }); return false;
   };
   set({ mode: 'meadow', patch: 8, pop: 40, eaten: 0 });
-  g.say(T(`Mission 3: you are the ranger. Set the number of rabbits to the ${kw('carrying capacity')} of the meadow, so that it stays stable.`, P(`المهمة 3: إنت مشرف المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`, `المهمة 3: إنتي مشرفة المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`)), 'point');
+  g.say(T(`Mission 3: you are the ranger. Set the number of rabbits to the ${kw('carrying capacity')} of the meadow, so that the population stays stable.`, P(`المهمة 3: إنت مشرف المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`, `المهمة 3: إنتي مشرفة المحمية. خلّي عدد الأرانب يساوي ${kw('السعة التحملية')} للمرج علشان يفضل مستقر.`)), 'point');
   await job(tray, () => sc.pop < 80 ? 'up' : sc.pop > 80 ? 'dn' : 'go', (v, s) => play(v, s, 80, T(`Stable! 8 patches × 10 = ${kw('80 rabbits')}: the largest number the meadow can keep supporting.`, `مستقر! 8 حزم في 10 يساوي ${kw('80 أرنب')}: أقصى عدد المرج يقدر يدعمه باستمرار.`)));
   await g.next();
   set({ patch: 5, pop: 80, eaten: 0 });
@@ -264,14 +264,14 @@ async function mission4() {
   set({ nL: 9, nD: 1 }); await g.next();
   g.say(T(`Factories opened… Look at the trunk! ${kw('Which moth survives now?')}`, `المصانع اشتغلت… بص على الجذع! ${kw('أي فراشة هتنجو دلوقتي؟')}`), 'think');
   set({ moth: '', gone: false }); await g.tween(1800, k => { sc.trunk = k; });
-  await job(two, () => 'D', (v, s) => place(v, s, 'D', T('The soot hid the dark moth. The environment changed, so the useful trait changed.', 'السواد خبّى الفراشة الداكنة. البيئة اتغيّرت، فالصفة المفيدة اتغيّرت.'), T('The light moth is now easy to see on the black trunk.', 'الفراشة الفاتحة بقت واضحة جدًا على الجذع الأسود.')));
+  await job(two, () => 'D', (v, s) => place(v, s, 'D', T('The soot hid the dark moth. The environment changed, so the beneficial trait changed.', 'السواد خبّى الفراشة الداكنة. البيئة اتغيّرت، فالصفة المفيدة اتغيّرت.'), T('The light moth is now easy to see on the black trunk.', 'الفراشة الفاتحة بقت واضحة جدًا على الجذع الأسود.')));
   await g.next();
   set({ moth: 'L', gone: false });
   g.say(T(`Most of our moths are still light! How do dark moths ${kw('become the majority')}?`, `أغلب الفراشات عندنا لسه فاتحة! إزاي الفراشات الداكنة ${kw('تبقى هي الأكتر')}؟`), 'think');
   await job(() => [B('wait', 0, 'The light moth darkens itself', 'الفاتحة تغمّق لون نفسها'), B('gen', 1, 'Survivors breed, generation after generation', 'الناجية تتكاثر جيل بعد جيل')], () => 'gen', async (v, slip) => {
     if (v === 'wait') { sc.seen = true; await hunt(); slip(); g.say(T('It waited, and its colour did not change! The environment gives no new traits, it only selects.', 'استنّت ولونها ماتغيّرش! البيئة مابتديش صفات جديدة، دي بتنتقي الموجود بس.'), 'sad'); await g.sleep(2200); set({ gone: false }); return false; }
     set({ moth: 'D', gone: false }); for (const [a, b] of [[7, 3], [4, 6], [1, 9]]) { set({ nL: a, nD: b }); g.sfx.tick(); await g.sleep(700); }
-    g.say(T(`This is ${kw('natural selection')}: survivors pass their trait on, and it spreads slowly.`, `هو ده ${kw('الانتخاب الطبيعي')}: الناجي ينقل صفته لأبنائه، فتنتشر بالتدريج.`), 'celebrate'); return true;
+    g.say(T(`This is ${kw('natural selection')}: survivors pass their trait on to their offspring, and it gradually becomes more common.`, `هو ده ${kw('الانتخاب الطبيعي')}: الناجي ينقل صفته لأبنائه، فتنتشر بالتدريج.`), 'celebrate'); return true;
   });
   await win(4);
 }
@@ -281,11 +281,11 @@ async function mission5() {
   const next = (m, n) => { const r = [[-3, 1, 3, -1], [2, -2, 0, 4], [0, 3, -2, -1]][n % 3]; return r.map(d => Math.max(4, m + d)); };
   let tries = 0;
   set({ mode: 'cows', milk: [10, 16, 12, 6], avg: 11, gen: 1, sel: -1, bank: false, sick: false });
-  g.say(T(`Mission 5: raise the herd's average milk to ${kw('20 litres')}. Which cow do we breed from?`, `المهمة 5: عايزين متوسط لبن القطيع يوصل ${kw('20 لتر')}. نكاثر أي بقرة؟`), 'point');
+  g.say(T(`Mission 5: raise the herd's average milk production to ${kw('20 litres')}. Which cow do we breed from?`, `المهمة 5: عايزين متوسط لبن القطيع يوصل ${kw('20 لتر')}. نكاثر أي بقرة؟`), 'point');
   await job(() => sc.milk.map((m, i) => B(String(i), i, `Cow ${i + 1}`, `بقرة ${i + 1}`)), () => String(sc.milk.indexOf(Math.max(...sc.milk))), async (v, slip) => {
     const i = +v, m = sc.milk[i], best = m === Math.max(...sc.milk), old = sc.avg; set({ sel: i }); await g.sleep(800);
     const milk = next(m, tries++), a = avg(milk); await g.tween(700, k => { sc.avg = Math.round(old + (a - old) * k); }); set({ milk, avg: a, gen: sc.gen + 1, sel: -1 });
-    if (a >= 20) { g.say(T(`Target reached! This is ${kw('artificial selection')}: people choose the desired trait and breed for it.`, `وصلنا للمطلوب! ده ${kw('الانتخاب الصناعي')}: الإنسان بيختار الصفة المرغوبة ويكاثر أصحابها.`), 'celebrate'); return true; }
+    if (a >= 20) { g.say(T(`Target reached! This is ${kw('artificial selection')}: humans select the animals with the desirable trait and breed them.`, `وصلنا للمطلوب! ده ${kw('الانتخاب الصناعي')}: الإنسان بيختار الصفة المرغوبة ويكاثر أصحابها.`), 'celebrate'); return true; }
     if (best) g.say(T(`The average rose from ${old} to ${a}. Go on with the next generation.`, `المتوسط زاد من ${old} إلى ${a}. ${P('كمّل', 'كمّلي')} مع الجيل اللي بعده.`), 'thumbs');
     else { slip(); g.say(T(`The daughters took after their mother: the average is ${a}. Read the litres before choosing.`, `البقرات الجديدة ورثت من أمها، والمتوسط بقى ${a}. ${P('بص', 'بصي')} على اللترات قبل الاختيار.`), 'sad'); }
     return false;
@@ -293,8 +293,8 @@ async function mission5() {
   await g.next();
   g.say(T(`Now all the cows are alike. A new disease may come… What do we do with the ${kw('other breeds')}?`, `دلوقتي كل الأبقار شبه بعض، وممكن ييجي مرض جديد… نعمل إيه في ${kw('السلالات التانية')}؟`), 'think');
   await job(() => [B('drop', 0, 'We no longer need them', 'مابقيناش محتاجينها'), B('bank', 1, 'Keep their gametes in a gene bank', 'نحفظ أمشاجها في بنك وراثي')], () => 'bank', async (v, slip) => {
-    if (v === 'bank') { set({ bank: true }); g.say(T(`Smart! ${kw('Gene banks')} keep gametes and important breeds, and protect diversity.`, `تفكير ممتاز! ${kw('البنوك الوراثية')} بتحفظ الأمشاج والسلالات المهمة وبتحمي التنوع.`), 'celebrate'); return true; }
-    slip(); set({ sick: true }); g.say(T('The disease came and all the cows fell ill together: there was no diversity in the herd.', 'المرض جه والأبقار كلها تعبت مع بعض، لأن القطيع مفيهوش تنوع وراثي.'), 'sad'); await g.sleep(2600); set({ sick: false }); return false;
+    if (v === 'bank') { set({ bank: true }); g.say(T(`Smart! ${kw('Gene banks')} preserve important gametes and valuable breeds, and protect biodiversity.`, `تفكير ممتاز! ${kw('البنوك الوراثية')} بتحفظ الأمشاج والسلالات المهمة وبتحمي التنوع.`), 'celebrate'); return true; }
+    slip(); set({ sick: true }); g.say(T('The disease came and all the cows fell ill together: there was no genetic diversity in the herd.', 'المرض جه والأبقار كلها تعبت مع بعض، لأن القطيع مفيهوش تنوع وراثي.'), 'sad'); await g.sleep(2600); set({ sick: false }); return false;
   });
   await win(5);
 }
@@ -312,7 +312,7 @@ async function challenge() {
     if (v !== N[sc.at]) { slip(); g.say(T(`Count again: look only for the ${KN()[sc.at]} seeds.`, `${P('عدّ', 'عدّي')} تاني: ${P('دوّر', 'دوّري')} على البذور ال${KN()[sc.at].replace(' ', ' ال')} بس.`), 'sad'); return false; }
     const box = sc.box.slice(); box[sc.at] = v; g.sfx.ok(); set({ box, at: sc.at + 1 });
     if (sc.at < 4) return false;
-    g.say(T(`9, 3, 3, 1: each trait is inherited ${kw('independently')}. That is Mendel's second law.`, `9 و3 و3 و1: كل صفة بتتورث ${kw('مستقلة')} عن التانية. ده قانون مندل الثاني.`), 'celebrate'); return true;
+    g.say(T(`9, 3, 3, 1: each trait is inherited ${kw('independently')}. That is Mendel's second law, the Law of Independent Assortment.`, `9 و3 و3 و1: كل صفة بتتورث ${kw('مستقلة')} عن التانية. ده قانون مندل الثاني.`), 'celebrate'); return true;
   });
   await g.next();
 }
@@ -325,15 +325,15 @@ async function stage3() {
   const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic('p3g_' + n) });
   const items = [
     it('dna', 'y', 'Genetic information is stored in DNA', 'تُحفظ المعلومات الوراثية في الحمض النووي DNA', 'DNA is the genetic material.', 'الحمض النووي DNA هو المادة الوراثية.'),
-    it('peas', 'n', 'Mendel did his experiments on wheat', 'أجرى مندل تجاربه على نبات القمح', 'He used the pea plant.', 'أجراها على نبات البازلاء.'),
+    it('peas', 'n', 'Mendel conducted his experiments on wheat plants', 'أجرى مندل تجاربه على نبات القمح', 'He conducted them on pea plants.', 'أجراها على نبات البازلاء.'),
     it('flowers', 'y', 'Purple flowers are dominant over white in peas', 'الأزهار الأرجوانية سائدة على البيضاء في البازلاء', 'The purple allele is the dominant one.', 'أليل اللون الأرجواني هو السائد.'),
-    it('family', 'n', 'A child takes all the genes from one parent', 'يأخذ الابن كل چيناته من أحد الأبوين فقط', 'One copy comes from each parent.', 'يأخذ نسخة من الأب ونسخة من الأم.'),
-    it('rabbits2', 'n', 'Populations grow for ever', 'تنمو الجماعات الحيوية إلى ما لا نهاية', 'Environmental resistance limits them.', 'المقاومة البيئية تحد من نموها.'),
-    it('gazelle', 'y', 'Scarce resources lower the size of a population', 'شح الموارد يقلل حجم الجماعة الحيوية', 'Fewer births, more deaths.', 'يقل التكاثر أو تزيد الوفيات.'),
-    it('finch', 'y', 'A strong beak is an inherited trait that can help survival', 'المنقار القوي صفة وراثية قد تساعد على البقاء', 'It breaks hard seeds.', 'يساعد على كسر البذور الصلبة.'),
-    it('hen', 'n', 'Choosing the best egg-laying hens is natural selection', 'اختيار الدجاج الأكثر بيضًا انتخاب طبيعي', 'People choose, so it is artificial selection.', 'الإنسان هو الذي اختار، فهو انتخاب صناعي.'),
-    it('tissue', 'y', 'Tissue culture is a modern technique', 'زراعة الأنسجة تقنية حديثة', 'It gives disease-free plants.', 'تنتج نباتات خالية من الأمراض.'),
-    it('bear', 'n', 'The cold gives an animal new traits', 'تمنح البيئة الباردة الحيوان صفات جديدة', 'The environment selects traits that already exist.', 'البيئة تنتقي الصفات الموجودة أصلًا.')
+    it('family', 'n', 'A child gets both copies of each gene from one parent', 'يأخذ الابن كل چيناته من أحد الأبوين فقط', 'One copy comes from each parent.', 'يأخذ نسخة من الأب ونسخة من الأم.'),
+    it('rabbits2', 'n', 'Population growth continues indefinitely', 'تنمو الجماعات الحيوية إلى ما لا نهاية', 'Environmental resistance limits them.', 'المقاومة البيئية تحد من نموها.'),
+    it('gazelle', 'y', 'Resource scarcity makes the population size decline', 'شح الموارد يقلل حجم الجماعة الحيوية', 'Reproduction rates fall or mortality rates rise.', 'يقل التكاثر أو تزيد الوفيات.'),
+    it('finch', 'y', 'A strong beak is an inherited trait that can help survival', 'المنقار القوي صفة وراثية قد تساعد على البقاء', 'It helps the bird crack hard seeds.', 'يساعد على كسر البذور الصلبة.'),
+    it('hen', 'n', 'Selecting hens with higher egg-laying rates is natural selection', 'اختيار الدجاج الأكثر بيضًا انتخاب طبيعي', 'Humans select them, so it is artificial selection.', 'الإنسان هو الذي اختار، فهو انتخاب صناعي.'),
+    it('tissue', 'y', 'Tissue culture is a modern technique', 'زراعة الأنسجة تقنية حديثة', 'It helps produce disease-free plants.', 'تنتج نباتات خالية من الأمراض.'),
+    it('bear', 'n', 'A cold environment gives an animal new traits', 'تمنح البيئة الباردة الحيوان صفات جديدة', 'The environment selects traits that already exist.', 'البيئة تنتقي الصفات الموجودة أصلًا.')
   ];
   await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
     ask: T('True or false?', 'صح ولا خطأ؟'), intro: T('Speed Round! The whole unit. Is each sentence true or false?', 'جولة السرعة! من الوحدة كلها. كل جملة صح ولا خطأ؟'), think: T('True or false?', 'صح ولا خطأ؟') });
@@ -344,7 +344,7 @@ g.run({
     P(`أهلًا يا <b>${g.name()}</b>! إنت مدير المزرعة النهارده. قدامك خمس مهمات، وكل مهمة بتزهّر أصيص على الرف.`, `أهلًا يا <b>${g.name()}</b>! إنتي مديرة المزرعة النهارده. قدامك خمس مهمات، وكل مهمة بتزهّر أصيص على الرف.`)),
   stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
   done: { title: T('The farm is in bloom!', 'المزرعة زهّرت!'),
-    text: T('One dominant allele is enough to show its trait, two hybrids give 3 to 1, a population stops at the carrying capacity, nature selects the fittest, and people select the traits they want.',
+    text: T('One dominant allele is enough to show its trait, crossing two hybrids gives 3 : 1, population growth stops at the carrying capacity, the environment lets the best-adapted individuals survive, and humans select the desirable traits.',
       'أليل سائد واحد يكفي لظهور صفته، وتزاوج هجينين يعطي 3 إلى 1، والجماعة تستقر عند السعة التحملية، والبيئة تنتقي الأكثر تكيفًا، والإنسان ينتقي الصفات المرغوبة.') }
 }).catch(err => console.error(err));
 })();

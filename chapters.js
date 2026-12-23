@@ -332,7 +332,7 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p3u2.svg', quizBg: 'science/assets/bg_p3u2.svg' },
   { id: 'p3u3', grade: 'p3', n: 3, title: "Variation of Traits in Living Organisms", titleAr: "تنوع الصفات في الكائنات الحية", icon: '🧬', tint: '#e2f4dc', ready: true, bookOrder: true,
     lessons: ["Heredity and Variation of Traits", "Natural Selection and Artificial Selection"], lessonsAr: ["الوراثة وتنوع الصفات", "الانتخاب الطبيعي والانتخاب الصناعي"],
-    questionsAr: 'science/questions_p3u3_ar.js', art: 'science/p3_art.js', questMax: 24,
+    questions: 'science/questions_p3u3.js', questionsAr: 'science/questions_p3u3_ar.js', art: 'science/p3_art.js', questMax: 24,
     game: { href: 'traitfarm.html', name: 'Heredity Farm', nameAr: 'مزرعة الصفات الوراثية', icon: '🧬', hint: 'Breed peas, guard a rabbit meadow, hide the moths and raise a better herd!', hintAr: 'هجّن البازلاء، واحمِ مرج الأرانب، وخبّئ الفراشات، وحسّن سلالة الأبقار!' },
     map: { img: 'science/assets/map_p3u3.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p3u3.svg', quizBg: 'science/assets/bg_p3u3.svg' },
