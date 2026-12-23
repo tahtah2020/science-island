@@ -127,7 +127,7 @@ for (const f of files) {
       else if (v.type === 'table') { if (v.answer.length !== v.items.length || !v.answer.every(a => idx(a, v.cols.length))) err(at + ' table answer'); if (new Set(v.items).size !== v.items.length) err(at + ' table duplicate items'); v.cols.forEach((_, c) => { if (!v.answer.includes(c)) err(at + ' empty column'); }); }
       else if (v.type === 'tap') { if (!TAPS[v.diagram] || !TAPS[v.diagram].includes(v.answer)) err(at + ' tap target'); }
       else if (v.type === 'fix') { if (!v.q.includes(v.wrong)) err(at + ' wrong word not in sentence'); if (!v.answer) err(at + ' fix answer'); if ([...v.answer].filter(c => /\p{L}/u.test(c)).length > 18) err(at + ' answer too long for tiles'); }
-      else if (v.type === 'term') { if (!v.answer || [...v.answer].filter(c => /\p{L}/u.test(c)).length > 18) err(at + ' term answer'); }
+      else if (v.type === 'term') { if (!v.answer || [...v.answer].filter(c => /\p{L}/u.test(c)).length > 24 /* shown as choices, not letter tiles */) err(at + ' term answer'); }
       else if (v.type === 'num') {
         if (!/^\d+(\.\d+)?$/.test(String(v.answer))) err(at + ' num answer must be a plain number text');
         if (v.calc) { if (!/^[0-9+\-*/(). ]+$/.test(v.calc)) err(at + ' calc has odd characters'); else { let r; try { r = Function('return (' + v.calc + ')')(); } catch (e) { r = NaN; } if (!(Math.abs(r - Number(v.answer)) < 1e-9)) err(at + ' calc ' + v.calc + ' = ' + r + ' but answer is ' + v.answer); } }

@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الثانية بالإنجليزية',
+    items: [
+      { text: 'الوحدة الثانية متاحة الآن لمسار اللغات: 3 دروس و198 سؤالًا', links: [{ label: 'Electricity and Magnetism', href: 'map.html', ch: 'p3u2' }] },
+      { text: 'لعبة ورشة الكهرباء والمغناطيس بالإنجليزية بمصطلحات الكتاب', links: [{ label: 'Electricity and Magnetism Workshop', href: 'elecworkshop.html', ch: 'p3u2' }] }
+    ] },
   { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الأولى بالإنجليزية',
     items: [
       { text: 'الوحدة الأولى متاحة الآن لمسار اللغات: 3 دروس و185 سؤالًا', links: [{ label: 'Chemical Reactions and Their Environmental Impacts', href: 'map.html', ch: 'p3u1' }] },

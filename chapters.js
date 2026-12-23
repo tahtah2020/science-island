@@ -326,7 +326,7 @@ window.CHAPTERS = [
     cover: 'science/assets/map_p3u1.svg', quizBg: 'science/assets/bg_p3u1.svg' },
   { id: 'p3u2', grade: 'p3', n: 2, title: "Electricity and Magnetism", titleAr: "الكهربية والمغناطيسية", icon: '⚡', tint: '#ece3fb', ready: true, bookOrder: true,
     lessons: ["Electric Current", "Electric Circuits", "Electric and Magnetic Forces"], lessonsAr: ["التيار الكهربي", "الدوائر الكهربية", "القوى الكهربية والمغناطيسية"],
-    questionsAr: 'science/questions_p3u2_ar.js', art: 'science/p3_art.js', questMax: 24,
+    questions: 'science/questions_p3u2.js', questionsAr: 'science/questions_p3u2_ar.js', art: 'science/p3_art.js', questMax: 24,
     game: { href: 'elecworkshop.html', name: 'Electricity and Magnetism Workshop', nameAr: 'ورشة الكهرباء والمغناطيس', icon: '⚡', hint: 'Power a torch, wire a house, run a magnet crane and light the road!', hintAr: 'شغّل الكشاف، ووصّل كهرباء البيت، وارفع الخردة بالمغناطيس، وأضئ الطريق!' },
     map: { img: 'science/assets/map_p3u2.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p3u2.svg', quizBg: 'science/assets/bg_p3u2.svg' },

@@ -7,15 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t115807">
+<link rel="stylesheet" href="game_kit.css?v=20261223t121610">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Electricity and Magnetism Workshop.</noscript>
-<script src="firebase-config.js?v=20261223t115807"></script>
-<script src="chapters.js?v=20261223t115807"></script>
-<script src="common.js?v=20261223t115807"></script>
-<script src="science/p2_art.js?v=20261223t115807"></script>
-<script src="game_kit.js?v=20261223t115807"></script>
+<script src="firebase-config.js?v=20261223t121610"></script>
+<script src="chapters.js?v=20261223t121610"></script>
+<script src="common.js?v=20261223t121610"></script>
+<script src="science/p2_art.js?v=20261223t121610"></script>
+<script src="game_kit.js?v=20261223t121610"></script>
 <script>
 (() => {
 'use strict';
@@ -82,7 +82,7 @@ function torchScene() {
     s += wire('M44 120V76H92M292 120V104H150V90') + `<rect x="86" y="60" width="78" height="30" rx="7" fill="#4d6b88" stroke="${INK}" stroke-width="3"/><path d="M164 60L196 48V102L164 90Z" fill="#36506a" stroke="${INK}" stroke-width="3"/><circle cx="190" cy="75" r="11" fill="${sc.burnt ? '#23272b' : b > 0 ? '#fff3b0' : '#dfe8ef'}" stroke="${INK}" stroke-width="2.5"/>`;
   }
   if (sc.burnt) s += [0, 1, 2].map(i => `<path d="M${(bank ? 156 : 190) + i * 12} ${bank ? 42 : 50}q-7 -8 0 -15t0 -12" fill="none" stroke="#6b737b" stroke-width="4" stroke-linecap="round"/>`).join('');
-  return s + dial(360, 180, T('volt', 'ڤولت'), sc.volt, '#fff6dd') + W(360, 226, T('needs ', 'يحتاج ') + (bank ? '1.5' : '4.5'), { fs: 14 });
+  return s + dial(360, 180, T('volts', 'ڤولت'), sc.volt, '#fff6dd') + W(360, 226, T('needs ', 'يحتاج ') + (bank ? '1.5' : '4.5'), { fs: 14 });
 }
 /* ---------- mission 2a: three rooms ---------- */
 function houseScene() {
@@ -103,7 +103,7 @@ function ohmScene() {
   s += `<rect x="124" y="194" width="172" height="26" rx="6" fill="#4a4f57" stroke="#23272b" stroke-width="2.5"/>${Array.from({ length: 17 }, (_, i) => `<path d="M${132 + i * 10} 195V219" stroke="${132 + i * 10 <= x + 6 ? '#f0a05a' : '#8a6248'}" stroke-width="4"/>`).join('')}<rect x="${f1(x - 9)}" y="180" width="18" height="44" rx="5" fill="#2f6fb0" stroke="${INK}" stroke-width="2.5"/>${L(210, 246, sc.R + ' Ω', { fs: 18 })}`;
   s += `<rect x="182" y="78" width="56" height="12" rx="5" fill="#a8834f"/>` + bulb(210, 84, sc.lit, .62, sc.burnt);
   if (sc.burnt) s += [0, 1].map(i => `<path d="M${226 + i * 12} 44q-7 -8 0 -14" fill="none" stroke="#6b737b" stroke-width="4" stroke-linecap="round"/>`).join('');
-  return s + dial(360, 146, T('ampere', 'أمبير'), sc.amp, '#e6f2ff') + W(360, 246, T('lamp: 2 ampere', 'المصباح: 2 أمبير'), { fs: 13 });
+  return s + dial(360, 146, T('amperes', 'أمبير'), sc.amp, '#e6f2ff') + W(360, 246, T('bulb: 2 amperes', 'المصباح: 2 أمبير'), { fs: 13 });
 }
 /* ---------- mission 3: the scrap crane ---------- */
 const force = () => sc.turns * sc.cur / (sc.core === 'wood' ? 5 : 1);
@@ -177,26 +177,26 @@ const B = (value, c, en, ar) => ({ label: T(en, ar), value, c });
 /* ---------- Stage 1 · Warm Up ---------- */
 async function stage1() {
   set({ mode: 'loop', cell: false, on: false, t: 0 });
-  g.say(T(`Welcome to the workshop! This lamp is off. Work the circuit until it lights.`, P('أهلًا بيك في الورشة! المصباح ده مطفي. ظبّط الدائرة لحد ما ينور.', 'أهلًا بيكي في الورشة! المصباح ده مطفي. ظبّطي الدائرة لحد ما ينور.')), 'point');
+  g.say(T(`Welcome to the workshop! This light bulb is off. Work the circuit until it lights.`, P('أهلًا بيك في الورشة! المصباح ده مطفي. ظبّط الدائرة لحد ما ينور.', 'أهلًا بيكي في الورشة! المصباح ده مطفي. ظبّطي الدائرة لحد ما ينور.')), 'point');
   await job(() => [B('cell', 0, sc.cell ? 'Take the cell out' : 'Put the cell in', sc.cell ? 'شيل العمود' : 'ركّب العمود'), B('sw', 1, sc.on ? 'Open the switch' : 'Close the switch', sc.on ? 'افتح المفتاح' : 'اقفل المفتاح')],
     () => sc.cell ? 'sw' : 'cell', async v => {
       if (v === 'cell') set({ cell: !sc.cell }); else set({ on: !sc.on });
-      if (sc.cell && sc.on) { await g.tween(1500, k => { sc.t = k; }); g.say(T(`It lights! Current needs two things: ${kw('a source')} to push the charges and ${kw('a closed path')}.`, `نوّر! مرور التيار له شرطين: ${kw('مصدر كهربي')} يدفع الشحنات، و${kw('مسار مغلق')}.`), 'celebrate'); return true; }
+      if (sc.cell && sc.on) { await g.tween(1500, k => { sc.t = k; }); g.say(T(`It lights! Current needs two things: ${kw('a source')} to drive the charges and ${kw('a closed circuit')}.`, `نوّر! مرور التيار له شرطين: ${kw('مصدر كهربي')} يدفع الشحنات، و${kw('مسار مغلق')}.`), 'celebrate'); return true; }
       if (sc.on) g.say(T('The path is closed, but nothing pushes the charges.', 'المسار مقفول، بس مفيش حاجة بتدفع الشحنات.'), 'think');
       else if (sc.cell) g.say(T('There is a source now, but the path is still open.', 'بقى عندنا مصدر، بس المسار لسه مفتوح.'), 'think');
       return false;
     });
   await g.next();
   set({ mode: 'place' });
-  g.say(T(`We want the ${kw('current')} of the circuit. Where does the ${kw('ammeter')} go?`, P(`عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغط عليه.`, `عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغطي عليه.`)), 'think');
+  g.say(T(`We want the ${kw('current intensity')} in the circuit. Where does the ${kw('ammeter')} go?`, P(`عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغط عليه.`, `عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغطي عليه.`)), 'think');
   await g.spot(placeSpots(), 'a', { hint: T('The whole current must pass through it.', 'لازم التيار كله يعدّي من خلاله.'), ok: T(`The ammeter is connected ${kw('in series')}, inside the path itself.`, `الأميتر يوصل ${kw('على التوالي')}، يعني جوه المسار نفسه.`) });
   set({ mode: 'place' });
-  g.say(T(`Now the ${kw('voltage across the lamp')}. Where does the ${kw('voltmeter')} go?`, P(`دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغط عليه.`, `دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغطي عليه.`)), 'think');
-  await g.spot(placeSpots(), 'v', { hint: T('It touches the two ends of the lamp.', 'طرفاه يلمسوا طرفي المصباح.'), ok: T(`The voltmeter is connected ${kw('in parallel')} with the lamp.`, `الڤولتميتر يوصل ${kw('على التوازي')} مع المصباح.`) });
+  g.say(T(`Now the ${kw('potential difference across the light bulb')}. Where does the ${kw('voltmeter')} go?`, P(`دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغط عليه.`, `دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغطي عليه.`)), 'think');
+  await g.spot(placeSpots(), 'v', { hint: T('It touches the two ends of the light bulb.', 'طرفاه يلمسوا طرفي المصباح.'), ok: T(`The voltmeter is connected ${kw('in parallel')} with the light bulb.`, `الڤولتميتر يوصل ${kw('على التوازي')} مع المصباح.`) });
 }
 
 /* ---------- Stage 2 · Missions ---------- */
-const swapLabel = () => sc.ser ? B('swap', 2, 'Join in parallel', 'وصّل على التوازي') : B('swap', 2, 'Join in series', 'وصّل على التوالي');
+const swapLabel = () => sc.ser ? B('swap', 2, 'Connect in parallel', 'وصّل على التوازي') : B('swap', 2, 'Connect in series', 'وصّل على التوالي');
 async function mission1() {
   set({ mode: 'torch', dev: 'torch', n: 2, ser: false, lit: 0, burnt: false, volt: '' });
   g.say(T(`Mission 1: the torch needs ${kw('4.5 volts')}. Each cell gives 1.5 volts. Arrange the cells, then switch it on.`,
@@ -208,9 +208,9 @@ async function mission1() {
       if (v === 'swap') { set({ ser: !sc.ser }); return false; }
       const V = sc.ser ? sc.n * 1.5 : 1.5, k0 = Math.min(1, V / 4.5);
       await g.tween(900, k => { sc.lit = k0 * k * (V < 4.5 ? .6 : 1); }); sc.volt = String(V);
-      if (V === 4.5) { g.paint(); g.say(T(`4.5 volts exactly! In series the ${kw('forces add up')}: 1.5 × 3.`, `4.5 ڤولت بالظبط! على التوالي ${kw('القوى الدافعة بتتجمع')}: ${ltr('1.5 × 3 = 4.5')}.`), 'celebrate'); return true; }
+      if (V === 4.5) { g.paint(); g.say(T(`4.5 volts exactly! In series the ${kw('electromotive forces add up')}: 1.5 × 3.`, `4.5 ڤولت بالظبط! على التوالي ${kw('القوى الدافعة بتتجمع')}: ${ltr('1.5 × 3 = 4.5')}.`), 'celebrate'); return true; }
       slip();
-      if (V > 4.5) { set({ lit: 0, burnt: true }); g.say(T('Too much voltage: the lamp burned out. New lamp, try again.', 'الجهد زاد فالمصباح اتحرق. ركّبنا مصباح جديد، نجرب تاني.'), 'sad'); }
+      if (V > 4.5) { set({ lit: 0, burnt: true }); g.say(T('Too much voltage: the light bulb burned out. Here is a new one, try again.', 'الجهد زاد فالمصباح اتحرق. ركّبنا مصباح جديد، نجرب تاني.'), 'sad'); }
       else { g.paint(); g.say(sc.ser ? T('The light is weak: the voltage is still low.', 'الضوء ضعيف: الجهد لسه قليل.') : T('The light is weak. In parallel, all these cells give the voltage of one cell only.', 'الضوء ضعيف. على التوازي، كل الأعمدة دي بتدي جهد عمود واحد بس.'), 'sad'); }
       await g.sleep(2000); set({ lit: 0, burnt: false, volt: '' }); return false;
     });
@@ -225,8 +225,8 @@ async function mission1() {
   });
   await g.next();
   set({ mode: 'photo', img: 'p3e_radio' });
-  await ask(T('Turning this knob makes the sound louder or softer. What does it change inside?', 'لما نلف المفتاح ده الصوت بيعلى أو يوطى. إيه اللي بيتغير جوه الجهاز؟'), T('The resistance', 'قيمة المقاومة'), [T('The kind of metal', 'نوع المعدن'), T('The number of cells', 'عدد الأعمدة')],
-    T('It works like a rheostat.', 'بيشتغل زي الريوستات.'), T(`It is a ${kw('variable resistance')}: it changes the current, so the sound changes.`, `دي ${kw('مقاومة متغيرة')}: بتغيّر شدة التيار، فتتغير شدة الصوت.`));
+  await ask(T('Turning this knob makes the sound louder or softer. What does it change inside?', 'لما نلف المفتاح ده الصوت بيعلى أو يوطى. إيه اللي بيتغير جوه الجهاز؟'), T('The electric resistance', 'قيمة المقاومة'), [T('The kind of metal', 'نوع المعدن'), T('The number of cells', 'عدد الأعمدة')],
+    T('It works like a rheostat.', 'بيشتغل زي الريوستات.'), T(`It is a ${kw('variable resistor')}: it changes the current, so the sound changes.`, `دي ${kw('مقاومة متغيرة')}: بتغيّر شدة التيار، فتتغير شدة الصوت.`));
   await win(1);
 }
 /* rheostat: I = V / R; the lamp wants 2 A */
@@ -235,29 +235,29 @@ const ohmJob = () => job(() => [B('up', 0, 'More resistance +', 'زوّد الم
     if (v !== 'go') { set({ R: Math.max(2, Math.min(16, sc.R + (v === 'up' ? 2 : -2))) }); return false; }
     const I = sc.V / sc.R; sc.amp = String(Math.round(I * 100) / 100);
     await g.tween(900, k => { sc.lit = Math.min(1, I / 2) * k * (I < 2 ? .6 : 1); });
-    if (I === 2) { g.say(T(`2 amperes! ${sc.V} ÷ ${sc.R} = 2, that is ${kw('Ohm’s law')}.`, `2 أمبير! ${ltr(`${sc.V} ÷ ${sc.R} = 2`)}، وده ${kw('قانون أوم')}.`), 'celebrate'); return true; }
+    if (I === 2) { g.say(T(`2 amperes! ${sc.V} ÷ ${sc.R} = 2, that is ${kw('Ohm’s Law')}.`, `2 أمبير! ${ltr(`${sc.V} ÷ ${sc.R} = 2`)}، وده ${kw('قانون أوم')}.`), 'celebrate'); return true; }
     slip(); if (I > 2) set({ lit: 0, burnt: true });
-    g.say(I > 2 ? T('The current was too strong and burned the lamp. A bigger resistance lowers it.', 'التيار كان كبير فحرق المصباح. المقاومة الأكبر بتقلله.') : T('The current is weak, so the light is dim. The resistance is more than we need.', 'التيار ضعيف فالضوء خافت. المقاومة أكبر من المطلوب.'), 'sad');
+    g.say(I > 2 ? T('The current was too strong and burned the bulb. A greater resistance lowers it.', 'التيار كان كبير فحرق المصباح. المقاومة الأكبر بتقلله.') : T('The current is weak, so the light is dim. The resistance is more than we need.', 'التيار ضعيف فالضوء خافت. المقاومة أكبر من المطلوب.'), 'sad');
     await g.sleep(2000); set({ lit: 0, burnt: false, amp: '' }); return false;
   });
 async function mission2() {
   set({ mode: 'house', wire: '', dead: false });
-  g.say(T(`Mission 2: wire the three rooms. The middle lamp is old and will soon ${kw('burn out')}. The others must stay lit!`, P(`المهمة 2: وصّل كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`, `المهمة 2: وصّلي كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`)), 'point');
-  await job(() => [B('ser', 0, 'Join in series', 'وصّل على التوالي'), B('par', 2, 'Join in parallel', 'وصّل على التوازي')], () => 'par', async (v, slip) => {
+  g.say(T(`Mission 2: wire the three rooms. The middle light bulb is old and will soon ${kw('burn out')}. The others must stay lit!`, P(`المهمة 2: وصّل كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`, `المهمة 2: وصّلي كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`)), 'point');
+  await job(() => [B('ser', 0, 'Connect in series', 'وصّل على التوالي'), B('par', 2, 'Connect in parallel', 'وصّل على التوازي')], () => 'par', async (v, slip) => {
     set({ wire: v, dead: false }); await g.sleep(1400); set({ dead: true }); await g.sleep(500);
-    if (v === 'par') { g.say(T(`One lamp failed and the others are still on: in ${kw('parallel')} every lamp has its own path to the source.`, `مصباح تلف والباقي منوّر: على ${kw('التوازي')} لكل مصباح مسار مستقل مع المصدر.`), 'celebrate'); return true; }
+    if (v === 'par') { g.say(T(`One bulb failed and the others are still on: in ${kw('parallel')} each bulb has an independent path with the source.`, `مصباح تلف والباقي منوّر: على ${kw('التوازي')} لكل مصباح مسار مستقل مع المصدر.`), 'celebrate'); return true; }
     slip(); g.say(T('The whole house went dark! There is one path only, and it was cut.', 'البيت كله ضلّم! المسار واحد بس، واتقطع.'), 'sad'); await g.sleep(2200); set({ wire: '', dead: false }); return false;
   });
   await g.next();
   set({ mode: 'ohm', V: 12, R: 2, lit: 0, burnt: false, amp: '' });
-  g.say(T(`This lamp works at ${kw('2 amperes')}, and the battery is 12 volts. Set the rheostat, then close the circuit.`, P(`المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبط الريوستات، وبعدين اقفل الدائرة.`, `المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبطي الريوستات، وبعدين اقفلي الدائرة.`)), 'think');
+  g.say(T(`This light bulb works at ${kw('2 amperes')}, and the battery is 12 volts. Set the rheostat, then close the circuit.`, P(`المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبط الريوستات، وبعدين اقفل الدائرة.`, `المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبطي الريوستات، وبعدين اقفلي الدائرة.`)), 'think');
   await ohmJob(); await g.next();
   set({ mode: 'ohm', V: 24, R: 6, lit: 0, burnt: false, amp: '' });
   g.say(T('We changed the battery to 24 volts, and we still want 2 amperes. Is the same resistance right?', 'غيّرنا البطارية وبقت 24 ڤولت، ولسه عايزين 2 أمبير. هل المقاومة نفسها تنفع؟'), 'think');
   await ohmJob(); await g.next();
   set({ mode: 'photo', img: 'p3e_overload' });
-  await ask(T('Many high-power devices on one socket. What is the danger?', 'أجهزة كتير عالية القدرة على مقبس واحد. إيه الخطر؟'), T('The current grows and may start a fire', 'شدة التيار تزيد وقد يحدث حريق'), [T('The devices get cold', 'الأجهزة تبرد'), T('The meter stops counting', 'العداد يتوقف عن العد')],
-    T('Every new device draws more current through the same socket.', 'كل جهاز جديد بيسحب تيار زيادة من نفس المقبس.'), T(`This is ${kw('overloading')}. Spread the devices over several sockets.`, `ده اسمه ${kw('التحميل الزائد')}. نوزّع الأجهزة على أكتر من مقبس.`));
+  await ask(T('Several high-power appliances are connected to a single socket. What is the danger?', 'أجهزة كتير عالية القدرة على مقبس واحد. إيه الخطر؟'), T('The current increases and may cause a fire', 'شدة التيار تزيد وقد يحدث حريق'), [T('The appliances get cold', 'الأجهزة تبرد'), T('The meter stops counting', 'العداد يتوقف عن العد')],
+    T('Every new appliance draws more current through the same socket.', 'كل جهاز جديد بيسحب تيار زيادة من نفس المقبس.'), T(`This is ${kw('overloading')}. Spread the appliances over several sockets.`, `ده اسمه ${kw('التحميل الزائد')}. نوزّع الأجهزة على أكتر من مقبس.`));
   await win(2);
 }
 /* the crane: strength = turns × current; a wooden core makes it five times weaker (only the comparison matters) */
@@ -305,12 +305,12 @@ async function mission4() {
   });
   await g.next();
   set({ mode: 'bench', dev: 'gen', tried: false, flip: false, ang: 0, led: 0, hand: false });
-  g.say(T('No cell now! The same motor is joined to an LED lamp. Get light out of it.', P('مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّع منه نور.', 'مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّعي منه نور.')), 'think');
+  g.say(T('No cell now! The same motor is connected to an LED lamp. Get light out of it.', P('مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّع منه نور.', 'مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّعي منه نور.')), 'think');
   await job(() => [B('spin', 0, 'Spin the blades by hand', 'لفّ الريش بالإيد'), B('flip', 1, 'Swap the LED ends', 'اعكس طرفي الليد'), B('wait', 2, 'Leave it still', 'سيبه ساكن')], () => sc.flip ? 'spin' : sc.tried ? 'flip' : 'spin', async (v, slip) => {
     if (v === 'flip') { set({ flip: !sc.flip, led: 0 }); return false; }
-    if (v === 'wait') { slip(); g.say(T('No motion, no electricity. This device needs kinetic energy.', 'مفيش حركة، يبقى مفيش كهرباء. الجهاز محتاج طاقة حركية.'), 'sad'); return false; }
+    if (v === 'wait') { slip(); g.say(T('No motion, no electricity. This device needs mechanical (kinetic) energy.', 'مفيش حركة، يبقى مفيش كهرباء. الجهاز محتاج طاقة حركية.'), 'sad'); return false; }
     sc.hand = true; await spin(1800, 1100, k => { sc.led = sc.flip ? Math.sin(k * Math.PI) : 0; }); sc.tried = true; sc.led = sc.flip ? .7 : 0; set({ hand: false });
-    if (sc.flip) { g.say(T(`Light from motion! The motor became a ${kw('generator')}.`, `نور من الحركة! المحرك بقى ${kw('مولد كهربي')}.`), 'celebrate'); return true; }
+    if (sc.flip) { g.say(T(`Light from motion! The motor became an ${kw('electric generator')}.`, `نور من الحركة! المحرك بقى ${kw('مولد كهربي')}.`), 'celebrate'); return true; }
     g.say(T('The blades turned and the LED is still off. An LED lets current pass in one direction only…', 'الريش لفّت والليد لسه مطفي. الليد بيعدّي التيار في اتجاه واحد بس…'), 'think'); return false;
   });
   await g.next();
@@ -334,15 +334,15 @@ async function stage3() {
   const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic('p3e_' + n) });
   const items = [
     it('battery', 'n', 'A battery gives alternating current', 'البطارية تعطي تيارًا مترددًا', 'Its current is direct: constant, in one direction.', 'تعطي تيارًا مستمرًا له اتجاه واحد.'),
-    it('fan', 'y', 'A fan has an electric motor', 'في المروحة محرك كهربي', 'It turns electrical energy into kinetic energy.', 'يحول الطاقة الكهربية إلى حركية.'),
+    it('fan', 'y', 'A fan has an electric motor', 'في المروحة محرك كهربي', 'It converts electrical energy into kinetic energy.', 'يحول الطاقة الكهربية إلى حركية.'),
     it('copper', 'n', 'A longer wire has a smaller resistance', 'كلما زاد طول السلك قلت مقاومته', 'Resistance grows with length.', 'المقاومة تزداد بزيادة الطول.'),
     it('dam', 'y', 'Falling water can turn a generator', 'يمكن لمساقط المياه أن تدير مولدًا كهربيًا', 'It drives the turbines.', 'المياه تدير التوربينات.'),
     it('horseshoe', 'n', 'A permanent magnet needs a battery to work', 'المغناطيس الدائم يحتاج إلى بطارية ليعمل', 'The electromagnet is the one that needs current.', 'المغناطيس الكهربي هو الذي يحتاج إلى تيار.'),
     it('wheel', 'y', 'Turning a steering wheel is an example of torque', 'إدارة المقود مثال على عزم الازدواج', 'Two equal forces in opposite directions.', 'قوتان متساويتان ومتضادتان في الاتجاه.'),
-    it('kettle', 'n', 'Power is measured in volts', 'تقاس القدرة الكهربية بالڤولت', 'It is measured in watts.', 'تقاس بالوات.'),
-    it('bulbs', 'y', 'An LED lamp saves more energy than a compact fluorescent lamp', 'مصباح الليد أوفر من الفلورسنت المدمج', 'For nearly the same light it uses less energy.', 'يستهلك طاقة أقل لإضاءة متقاربة.'),
-    it('genset', 'n', 'A generator turns electricity into motion', 'المولد يحول الكهرباء إلى حركة', 'It turns motion into electricity.', 'المولد يحول الحركة إلى كهرباء.'),
-    it('screw', 'y', 'A low speed suits driving screws', 'السرعة المنخفضة تناسب ربط المسامير', 'It is accurate and protects the head of the screw.', 'تضمن الدقة ولا تتلف رأس المسمار.')
+    it('kettle', 'n', 'Electric power is measured in volts', 'تقاس القدرة الكهربية بالڤولت', 'It is measured in watts.', 'تقاس بالوات.'),
+    it('bulbs', 'y', 'An LED bulb consumes less energy than a CFL bulb', 'مصباح الليد أوفر من الفلورسنت المدمج', 'For nearly the same light intensity, it is more energy-efficient.', 'يستهلك طاقة أقل لإضاءة متقاربة.'),
+    it('genset', 'n', 'A generator converts electrical energy into motion', 'المولد يحول الكهرباء إلى حركة', 'It converts motion into electrical energy.', 'المولد يحول الحركة إلى كهرباء.'),
+    it('screw', 'y', 'A low speed suits tightening screws', 'السرعة المنخفضة تناسب ربط المسامير', 'It ensures accuracy and avoids damaging the screw head.', 'تضمن الدقة ولا تتلف رأس المسمار.')
   ];
   await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
     ask: T('True or false?', 'صح ولا خطأ؟'), intro: T('Speed Round! The whole unit. Is each sentence true or false?', 'جولة السرعة! من الوحدة كلها. كل جملة صح ولا خطأ؟'), think: T('True or false?', 'صح ولا خطأ؟') });
@@ -353,7 +353,7 @@ g.run({
     P(`أهلًا يا <b>${g.name()}</b>! إنت مهندس الورشة النهارده. قدامك أربع مهمات، وكل مهمة بتنوّر مصباح في اليافطة.`, `أهلًا يا <b>${g.name()}</b>! إنتي مهندسة الورشة النهارده. قدامك أربع مهمات، وكل مهمة بتنوّر مصباح في اليافطة.`)),
   stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
   done: { title: T('The workshop is lit!', 'الورشة نوّرت!'),
-    text: T('Cells in series add up, home devices are joined in parallel, the current equals the voltage divided by the resistance, an electromagnet works only with current, and a generator is a motor in reverse.',
+    text: T('The electromotive forces of cells in series add up, household appliances are connected in parallel, the current intensity equals the potential difference divided by the resistance, an electromagnet works only with a current, and a generator is a motor operated in reverse.',
       'أعمدة التوالي بتتجمع قوتها، وأجهزة البيت على التوازي، وشدة التيار تساوي فرق الجهد مقسومًا على المقاومة، والمغناطيس الكهربي يعمل بالتيار فقط، والمولد يعمل عكس المحرك.') }
 }).catch(err => console.error(err));
 })();
