@@ -1,0 +1,81 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. NO germs, NO bugs, NO small creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3e_torch_r",
+   "prompt": "A black handheld flashlight lying on a table pointing to the LEFT. A wide yellow cone of light shines out of its round front glass toward the LEFT side of the picture onto a dark wall. No light behind the flashlight. No people.",
+   "seed": 7300,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_bike_r",
+   "prompt": "A red bicycle parked at night seen from the side, its round front lamp switched on and shining a beam forward onto the road. No people.",
+   "seed": 7311,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_compass_r",
+   "prompt": "Top view of one round brass compass lying on a wooden table, its needle half red half white, the dial plain white and empty. One straight copper wire passes across the table right beside the compass. No people.",
+   "seed": 7322,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_drill_r",
+   "prompt": "Side view: an orange electric drill held horizontally by one grown-up hand from the right, its long steel bit going into a hole in a grey wall on the left, a little dust falling. Only hand and forearm visible.",
+   "seed": 7333,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_screw_r",
+   "prompt": "Side view: a small teal cordless screwdriver tool held upright by one grown-up hand, its bit pressing straight DOWN on the head of a screw that is half way into a flat wooden board lying on a table. Only the hand visible.",
+   "seed": 7344,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_nail_r",
+   "prompt": "A simple school experiment on a table: one long grey iron nail with shiny copper wire wound around its middle in many tight turns, the two ends of the wire run down to a separate black cylindrical battery lying beside it. Three paper clips lie on the table. No people.",
+   "seed": 7355,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_horseshoe_r",
+   "prompt": "One big red U-shaped horseshoe magnet with two silver ends, lying flat on a plain wooden table, nothing else in the picture. No people.",
+   "seed": 7366,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_overload_r",
+   "prompt": "A long white power strip with four sockets, and four thick black plugs pushed INTO the four sockets, tightly crowded side by side, black cables going away in all directions, on a wooden floor. No people, no fire.",
+   "seed": 7377,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_kettle_r",
+   "prompt": "A modern electric kettle, steel body, black plastic handle, standing on its round black power base with a power cable, on a kitchen counter, steam from the spout. No people.",
+   "seed": 7388,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3e_chain_r",
+   "prompt": "Side view of the lower part of a green bicycle: big front gear wheel with pedal in the middle and the rear wheel with a small gear on the left, both joined by one complete metal chain. No people.",
+   "seed": 7399,
+   "n": 3,
+   "ref": null
+  }
+ ]
+}
