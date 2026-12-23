@@ -1,0 +1,53 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people, no hands, no faces. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No domes, no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "p3c_g_m3c_r",
+   "prompt": "a wide desert landscape seen from a low hill: a grey asphalt road running to the horizon through yellow sand, with rectangular green crop fields on the left and on the right. No circles, no symbols, no signs.",
+   "seed": 8600,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3c_g_m1c_r",
+   "prompt": "a Y-shaped fork in a dirt road in a green meadow: one branch goes far away to a hill on the left, the other branch goes far away to a forest on the right. The two branches never meet again. No signpost.",
+   "seed": 8601,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3c_s_10_r",
+   "prompt": "freshly ploughed brown farm land with long straight furrows, green bushes along the horizon under a blue sky. No trees, no poles.",
+   "seed": 8602,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3c_g_m4c_r",
+   "prompt": "an open brass pocket compass with a lid, a star-shaped compass rose in the middle and a long red and blue needle, lying on a plain blank old paper. No letters, no numbers.",
+   "seed": 8603,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3c_g_7_r",
+   "prompt": "a calm flat blue sea with gentle small ripples, one small empty wooden rowing boat floating on the blue water, light yellow morning sky.",
+   "seed": 8604,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3c_s_12_r",
+   "prompt": "a study desk with one open blank notebook, a pile of three closed books with blank covers and a small potted plant beside a window, no computer, no lamp, no glass.",
+   "seed": 8605,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
