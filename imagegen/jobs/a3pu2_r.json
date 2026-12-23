@@ -1,0 +1,46 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration: thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. No people, no hands, no faces. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object. No domes, no pyramids, no hieroglyphs. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "p3b_g_m5a_r",
+   "prompt": "three separate metal gear wheels and one glowing yellow light bulb lying on a wooden table, simple clean shapes.",
+   "seed": 8600,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3b_s_5_r",
+   "prompt": "one big magnifying glass with a wooden handle lying on a blank old brown map paper, nothing else on the paper.",
+   "seed": 8607,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3b_s_12_r",
+   "prompt": "a small wooden boat floating on the water of a calm harbour, tied by a rope to a post of a wooden pier beside it, the boat is IN the water, not on the pier.",
+   "seed": 8614,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3b_s_7_r",
+   "prompt": "a street traffic light with exactly three round lights in a vertical row: dark red on top, bright glowing yellow in the middle, dark green at the bottom, at an empty road.",
+   "seed": 8621,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3b_s_3_r",
+   "prompt": "a wicker basket full of fresh fruit on a table: oranges, bananas, green grapes and one red apple, beside a glass of milk.",
+   "seed": 8628,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
