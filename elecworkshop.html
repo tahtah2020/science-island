@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity and Magnetism Workshop · Electricity and Magnetism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t073436">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Electricity and Magnetism Workshop.</noscript>
+<script src="firebase-config.js?v=20261223t073436"></script>
+<script src="chapters.js?v=20261223t073436"></script>
+<script src="common.js?v=20261223t073436"></script>
+<script src="science/p2_art.js?v=20261223t073436"></script>
+<script src="game_kit.js?v=20261223t073436"></script>
+<script>
+(() => {
+'use strict';
+/* Electricity and Magnetism Workshop · the game of Prep 3, Unit 2 "Electricity and Magnetism". Built on the shared game kit (game_kit.js).
+   The child WORKS the workshop: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
+   Stage 1 (Warm Up): close a circuit (a source AND a closed path, book page 36), place the ammeter and the voltmeter (pages 37, 39).
+   Stage 2 (Missions): 1) the torch: cells in series up to 4.5 V; boundary case: a power bank, where series is wrong (pages 40-41)
+                       2) the house: parallel lamps go on when one breaks (page 49); then Ohm's law with a rheostat, 12 V and 24 V (pages 47-48)
+                       3) the scrap crane: turns and current, let go by cutting the current; boundary case: a wooden core (pages 56-57); what a magnet attracts
+                       4) motor and generator: reverse a motor (page 60), light an LED by hand (page 61), a bicycle dynamo at night (page 62)
+   Stage 3 (Speed Round): true or false on the whole unit.
+   Scenes are drawn in code; the pictures are generated (science/assets/p3e_*.webp, job p3u2 on branch images). */
+const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1, at = A.at;
+const W = (x, y, s, o) => A.label(x, y, s, o), L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const ltr = s => '\u2066' + s.replace(/ /g, '\u00a0') + '\u2069';
+const VW = 420, VH = 280, IMG = n => `science/assets/${n}.webp`;
+const INK = '#1f3d57', COP = '#c8743f';
+
+const sc = { mode: 'loop', won: 0, t: 0, cell: false, on: false, n: 2, ser: false, lit: 0, burnt: false, volt: '', wire: '', dead: false, R: 2, V: 12, amp: '',
+  turns: 1, cur: 1, core: 'iron', lift: 0, need: 6, held: false, truck: 0, dir: 1, ang: 0, led: 0, flip: false, hand: false, dev: 'motor', speed: 0, beam: 0, img: 'p3e_torch' };
+const set = o => { Object.assign(sc, o); g.paint(); };
+
+/* the workshop's sign: four bulbs, one more lit after each mission (what the child builds while playing) */
+const meter = () => `<rect x="${VW / 2 - 66}" y="6" width="132" height="28" rx="14" fill="#ffffff" stroke="#cdbbe6" stroke-width="2"/>` +
+  [0, 1, 2, 3].map(i => { const x = VW / 2 - 45 + i * 30, on = i < sc.won; return `<circle cx="${x}" cy="17" r="8" fill="${on ? '#ffd84a' : '#e6e9ee'}" stroke="${on ? '#d79a12' : '#b7c3cd'}" stroke-width="2"/><rect x="${x - 4}" y="24" width="8" height="5" rx="1.5" fill="#8a97a3"/>`; }).join('');
+const room = (floor = 236) => `<rect width="${VW}" height="${VH}" fill="#f4effb"/><rect y="${floor}" width="${VW}" height="${VH - floor}" fill="#e2d8ef"/>`;
+const wire = (d, c = '#d5483a', w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* a cell lying down, + on the right side */
+const cell = (x, y, k = 1, w = 58) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="${-w / 2}" y="-12" width="${w}" height="24" rx="5" fill="#39434c" stroke="#1f2a33" stroke-width="2"/><rect x="${w / 2 - 20}" y="-12" width="20" height="24" rx="5" fill="#e0a43c" stroke="#1f2a33" stroke-width="2"/><rect x="${w / 2}" y="-5" width="5" height="10" rx="2" fill="#aeb9c2" stroke="#1f2a33" stroke-width="1.5"/>${L(w / 2 - 10, 6, '+', { fs: 16 })}${L(-w / 2 + 11, 5, '−', { fs: 16, fill: '#ffffff' })}</g>`;
+/* a bulb standing on its base. b: brightness 0…1; burnt: black glass */
+const bulb = (x, y, b, k = 1, burnt) => `<g transform="translate(${x} ${y}) scale(${k})">${b > 0 ? `<circle cy="-34" r="${f1(24 + 34 * b)}" fill="#ffe27a" opacity="${f1(.2 + .35 * b)}"/>` : ''}<path d="M-9 -12C-9 -20 -20 -24 -20 -38A20 20 0 0 1 20 -38C20 -24 9 -20 9 -12Z" fill="${burnt ? '#5a5f66' : b > 0 ? '#fff3b0' : '#eef4f8'}" stroke="#5b6976" stroke-width="2.6"/><path d="M-6 -14L-7 -36L0 -30L7 -36L6 -14" fill="none" stroke="${burnt ? '#23272b' : b > 0 ? '#f08a1d' : '#8a97a3'}" stroke-width="2.4"/><rect x="-10" y="-13" width="20" height="13" rx="3" fill="#aeb9c2" stroke="#5b6976" stroke-width="2"/></g>`;
+const dial = (x, y, s, v, c = '#ffffff') => `<rect x="${x - 34}" y="${y - 24}" width="68" height="48" rx="9" fill="${c}" stroke="${INK}" stroke-width="3"/>${L(x, y - 4, v === '' ? '– –' : v, { fs: 16 })}${L(x, y + 16, s, { fs: 13, fill: '#8b3fa3' })}`;
+
+/* ---------- warm-up: a simple loop ---------- */
+function loopScene() {
+  const run = sc.cell && sc.on;
+  let s = room() + wire('M92 90H328V206H92Z');
+  s += `<rect x="162" y="190" width="96" height="32" rx="8" fill="#fffaf0" stroke="#a8834f" stroke-width="3"/>` + (sc.cell ? cell(208, 206, 1.05) : W(210, 211, T('empty holder', 'حامل فارغ'), { fs: 12, fill: '#8a6a3a' }));
+  s += `<rect x="296" y="116" width="64" height="66" rx="9" fill="#6b7f92" stroke="#3f5163" stroke-width="2.5"/><path d="M328 128V136M328 162V172" stroke="#f4c25a" stroke-width="6" stroke-linecap="round"/><path d="M328 162L${sc.on ? 328 : 350} ${sc.on ? 134 : 138}" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>`;
+  s += `<rect x="182" y="84" width="56" height="12" rx="5" fill="#a8834f"/>` + bulb(210, 90, run ? 1 : 0, .85);
+  if (run) for (let i = 0; i < 9; i++) { const p = ((i / 9 + sc.t) % 1) * 704, q = p < 236 ? [92 + p, 90] : p < 352 ? [328, 90 + p - 236] : p < 588 ? [328 - (p - 352), 206] : [92, 206 - (p - 588)]; s += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4.5" fill="#ffd84a" stroke="#b87f10" stroke-width="1.5"/>`; }
+  return s;
+}
+/* three places for a meter: 1 in the wire, 2 across the lamp, 3 beside the circuit */
+function placeScene() {
+  const ring = (x, y, n) => `<rect x="${x - 30}" y="${y - 20}" width="60" height="40" rx="10" fill="#ffffff" stroke="#8b3fa3" stroke-width="3" stroke-dasharray="7 5"/>${L(x, y + 7, n, { fs: 20, fill: '#8b3fa3' })}`;
+  return room(262) + wire('M70 78H290V226H70Z') + wire('M140 78V136H220V78', '#2f6fb0') + `<rect x="152" y="72" width="56" height="12" rx="5" fill="#a8834f"/>` + bulb(180, 78, .8, .62) + cell(180, 226, 1.05) + ring(290, 160, '1') + ring(180, 136, '2') + ring(372, 226, '3');
+}
+const placeSpots = () => [[290, 160, 'a'], [180, 136, 'v'], [372, 226, 'x']].map(([x, y, id], i) => ({ id, name: T('Place ' + (i + 1), 'المكان ' + (i + 1)), ring: `<rect class="ring" x="${x - 36}" y="${y - 26}" width="72" height="52" rx="14"/>` }));
+
+/* ---------- mission 1: cells in a torch / a power bank ---------- */
+function torchScene() {
+  const bank = sc.dev === 'bank', n = sc.n;
+  let s = room(250);
+  if (sc.ser) { const w = Math.min(58, 230 / n - 7); s += wire(`M44 120V178H292V120`) + Array.from({ length: n }, (_, i) => cell(50 + (i + .5) * (236 / n), 178, 1, w)).join(''); }
+  else { const h = Math.min(34, 118 / n), y0 = 196 - (n - 1) * h / 2; s += wire(`M44 120V196H90M246 196H292V120M90 ${f1(y0)}V${f1(y0 + (n - 1) * h)}M246 ${f1(y0)}V${f1(y0 + (n - 1) * h)}`); for (let i = 0; i < n; i++) s += wire(`M90 ${f1(y0 + i * h)}H246`) + cell(168, f1(y0 + i * h), h < 28 ? .85 : 1); }
+  if (bank) {
+    s += wire('M44 120V86H110M292 120V86H226') + `<rect x="138" y="40" width="60" height="88" rx="10" fill="${sc.burnt ? '#5a5f66' : '#2b3947'}" stroke="#16202a" stroke-width="3" /><rect x="144" y="50" width="48" height="66" rx="4" fill="${sc.lit > 0 && !sc.burnt ? '#8fe0a4' : '#c9d6e0'}"/><rect x="110" y="80" width="28" height="12" rx="4" fill="#8a97a3"/><rect x="198" y="80" width="28" height="12" rx="4" fill="#8a97a3"/>`;
+    s += `<rect x="156" y="64" width="24" height="40" rx="4" fill="none" stroke="#1f3d57" stroke-width="3"/><rect x="163" y="59" width="10" height="5" fill="#1f3d57"/>` + (sc.lit > 0 && !sc.burnt ? `<rect x="159" y="${f1(101 - 34 * sc.lit)}" width="18" height="${f1(34 * sc.lit)}" fill="#2e9e6b"/>` : '');
+  } else {
+    const b = sc.lit;
+    if (b > 0) s += `<path d="M196 58L${f1(196 + 210 * b)} ${f1(74 - 34 * b)}V${f1(74 + 40 * b)}L196 92Z" fill="#ffe27a" opacity="${f1(.35 + .4 * b)}"/>`;
+    s += wire('M44 120V76H92M292 120V104H150V90') + `<rect x="86" y="60" width="78" height="30" rx="7" fill="#4d6b88" stroke="${INK}" stroke-width="3"/><path d="M164 60L196 48V102L164 90Z" fill="#36506a" stroke="${INK}" stroke-width="3"/><circle cx="190" cy="75" r="11" fill="${sc.burnt ? '#23272b' : b > 0 ? '#fff3b0' : '#dfe8ef'}" stroke="${INK}" stroke-width="2.5"/>`;
+  }
+  if (sc.burnt) s += [0, 1, 2].map(i => `<path d="M${(bank ? 156 : 190) + i * 12} ${bank ? 42 : 50}q-7 -8 0 -15t0 -12" fill="none" stroke="#6b737b" stroke-width="4" stroke-linecap="round"/>`).join('');
+  return s + dial(360, 180, T('volt', 'ڤولت'), sc.volt, '#fff6dd') + W(360, 226, T('needs ', 'يحتاج ') + (bank ? '1.5' : '4.5'), { fs: 14 });
+}
+/* ---------- mission 2a: three rooms ---------- */
+function houseScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#24385a"/><rect y="250" width="${VW}" height="30" fill="#3c5a4a"/><circle cx="378" cy="58" r="17" fill="#fff3c4"/><path d="M34 92L210 40L386 92Z" fill="#a9523f" stroke="#6d2f22" stroke-width="3"/><rect x="52" y="90" width="316" height="162" fill="#e8dcc8" stroke="#6d5a40" stroke-width="3"/>`;
+  const ok = [0, 1, 2].map(i => sc.wire === '' ? 0 : i === 1 && sc.dead ? 0 : sc.wire === 'ser' ? (sc.dead ? 0 : .35) : .9);
+  [0, 1, 2].forEach(i => { const x = 58 + i * 104; s += `<rect x="${x}" y="98" width="96" height="112" rx="4" fill="${ok[i] > .5 ? '#fff4c4' : ok[i] > 0 ? '#cfc4a0' : '#56617a'}" stroke="#6d5a40" stroke-width="2"/>`; });
+  if (sc.wire === 'par') s += wire('M70 236H350M70 222H350', '#d5483a', 3) + [0, 1, 2].map(i => wire(`M${98 + i * 104} 222V180M${114 + i * 104} 236V180`, '#d5483a', 3)).join('');
+  if (sc.wire === 'ser') s += wire('M70 236V180H350V236Z', '#d5483a', 3);
+  [0, 1, 2].forEach(i => { s += bulb(106 + i * 104, 184, ok[i], .95, i === 1 && sc.dead); if (i === 1 && sc.dead) s += `<path d="M196 130L224 162M224 130L196 162" stroke="#e2603f" stroke-width="6" stroke-linecap="round"/>`; });
+  return s + `<rect x="186" y="224" width="48" height="24" rx="6" fill="#4d6b88" stroke="#ffffff" stroke-width="2"/>${L(210, 242, '⚡', { fs: 15, fill: '#ffd84a' })}`;
+}
+/* ---------- mission 2b: Ohm's law with a rheostat ---------- */
+function ohmScene() {
+  let s = room(258) + wire('M60 84H360V206H60Z');
+  const two = sc.V > 12;
+  s += `<rect x="24" y="112" width="76" height="66" rx="9" fill="#e9902f" stroke="#7a4310" stroke-width="3"/><rect x="24" y="142" width="76" height="36" rx="9" fill="#39434c"/><rect x="54" y="103" width="12" height="10" fill="#aeb9c2" stroke="#5b6976" stroke-width="2"/>${L(62, 134, sc.V + ' V', { fs: 18 })}${two ? L(62, 166, '⚡⚡', { fs: 15, fill: '#ffd84a' }) : L(62, 166, '⚡', { fs: 15, fill: '#ffd84a' })}`;
+  const x = 130 + (sc.R - 2) * 11.5;
+  s += `<rect x="124" y="194" width="172" height="26" rx="6" fill="#4a4f57" stroke="#23272b" stroke-width="2.5"/>${Array.from({ length: 17 }, (_, i) => `<path d="M${132 + i * 10} 195V219" stroke="${132 + i * 10 <= x + 6 ? '#f0a05a' : '#8a6248'}" stroke-width="4"/>`).join('')}<rect x="${f1(x - 9)}" y="180" width="18" height="44" rx="5" fill="#2f6fb0" stroke="${INK}" stroke-width="2.5"/>${L(210, 246, sc.R + ' Ω', { fs: 18 })}`;
+  s += `<rect x="182" y="78" width="56" height="12" rx="5" fill="#a8834f"/>` + bulb(210, 84, sc.lit, .62, sc.burnt);
+  if (sc.burnt) s += [0, 1].map(i => `<path d="M${226 + i * 12} 44q-7 -8 0 -14" fill="none" stroke="#6b737b" stroke-width="4" stroke-linecap="round"/>`).join('');
+  return s + dial(360, 146, T('ampere', 'أمبير'), sc.amp, '#e6f2ff') + W(360, 246, T('lamp: 2 ampere', 'المصباح: 2 أمبير'), { fs: 13 });
+}
+/* ---------- mission 3: the scrap crane ---------- */
+const force = () => sc.turns * sc.cur / (sc.core === 'wood' ? 5 : 1);
+const scrap = (x, y, k) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})" stroke="#4a3a30" stroke-width="2"><rect x="-34" y="-16" width="30" height="16" fill="#9a6a4c"/><path d="M-6 0V-20H16V-12H4V0Z" fill="#7d8790"/><circle cx="24" cy="-10" r="10" fill="#a87450"/><circle cx="24" cy="-10" r="4" fill="#efe8f7"/><rect x="-20" y="-28" width="34" height="9" fill="#6f7a85" transform="rotate(-9)"/></g>`;
+function craneScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#e4f0fa"/><rect y="238" width="${VW}" height="42" fill="#d9c7a4"/>`;
+  const X = 150 + 128 * sc.truck, up = sc.lift, my = 152 - 34 * up;
+  s += `<path d="M34 238V62H330" fill="none" stroke="#e0a21e" stroke-width="13" stroke-linejoin="round"/><path d="M34 112L92 62" stroke="#e0a21e" stroke-width="8"/><rect x="14" y="226" width="42" height="14" fill="#8a6a1a"/><rect x="${f1(X - 13)}" y="56" width="26" height="14" rx="4" fill="#5b6976"/><path d="M${f1(X)} 68V${f1(my - 30)}" stroke="#5b6976" stroke-width="4"/>`;
+  /* the electromagnet: core + turns */
+  s += `<rect x="${f1(X - 12)}" y="${f1(my - 32)}" width="24" height="56" rx="4" fill="${sc.core === 'wood' ? '#c99a5b' : '#7d8790'}" stroke="#3f4a54" stroke-width="2.5"/><rect x="${f1(X - 24)}" y="${f1(my + 20)}" width="48" height="12" rx="4" fill="${sc.core === 'wood' ? '#c99a5b' : '#7d8790'}" stroke="#3f4a54" stroke-width="2.5"/>`;
+  for (let i = 0; i < sc.turns * 2; i++) s += `<path d="M${f1(X - 16)} ${f1(my - 27 + i * 5.6)}h32" stroke="${COP}" stroke-width="4.2" stroke-linecap="round"/>`;
+  if (sc.on && force() >= 1) [0, 1].forEach(i => { s += `<path d="M${f1(X - 30 - i * 11)} ${f1(my + 6)}q-9 12 0 26M${f1(X + 30 + i * 11)} ${f1(my + 6)}q9 12 0 26" fill="none" stroke="#8b3fa3" stroke-width="3" stroke-linecap="round" opacity="${f1(Math.min(1, force() / 9))}"/>`; });
+  /* truck */
+  s += `<g transform="translate(296 238)"><path d="M-60 -14V-44H26V-14Z" fill="#5f8fc0" stroke="${INK}" stroke-width="3"/><path d="M26 -14V-52H48L64 -34V-14Z" fill="#e2603f" stroke="#8f3a24" stroke-width="3"/><path d="M32 -46H45L56 -34H32Z" fill="#d6ecf7"/><circle cx="-38" cy="-8" r="12" fill="#39434c"/><circle cx="8" cy="-8" r="12" fill="#39434c"/><circle cx="46" cy="-8" r="12" fill="#39434c"/></g>`;
+  const big = sc.need > 6;
+  s += sc.held ? scrap(X, my + 32 + (big ? 32 : 26), big ? 1.1 : .9) : sc.dropped ? scrap(278, 196, big ? 1.1 : .9) : scrap(150, 238 - 22 * (sc.peek || 0), big ? 1.1 : .9);
+  s += `<rect x="324" y="78" width="92" height="62" rx="10" fill="#ffffff" stroke="#cdbbe6" stroke-width="2"/>${W(370, 98, T(`turns: ${sc.turns * 50}`, `اللفات: ${sc.turns * 50}`), { fs: 13 })}${W(370, 115, T(`current: ${sc.cur} A`, `التيار: ${sc.cur} أمبير`), { fs: 13 })}${W(370, 132, sc.core === 'wood' ? T('core: wood', 'القلب: خشب') : T('core: iron', 'القلب: حديد'), { fs: 13 })}`;
+  return s;
+}
+function pilesScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#e4f0fa"/><rect y="214" width="${VW}" height="66" fill="#d9c7a4"/><path d="M0 52H420" stroke="#e0a21e" stroke-width="13"/><path d="M210 52V80" stroke="#5b6976" stroke-width="4"/><rect x="198" y="78" width="24" height="44" rx="4" fill="#7d8790" stroke="#3f4a54" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M194 ${83 + i * 5.6}h32" stroke="${COP}" stroke-width="4.2" stroke-linecap="round"/>`).join('')}<rect x="186" y="118" width="48" height="12" rx="4" fill="#7d8790" stroke="#3f4a54" stroke-width="2.5"/>`;
+  s += [0, 1, 2, 3].map(i => `<ellipse cx="80" cy="${208 - i * 9}" rx="${38 - i * 3}" ry="9" fill="none" stroke="${COP}" stroke-width="6"/>`).join('') + `<g fill="#c99a5b" stroke="#80592a" stroke-width="2.5"><rect x="168" y="196" width="84" height="15"/><rect x="176" y="181" width="70" height="15"/><rect x="184" y="166" width="54" height="15"/></g>` + scrap(340, 214, 1.4);
+  return s + W(80, 246, T('Copper wire', 'سلك نحاس'), { fs: 15 }) + W(210, 246, T('Wood', 'خشب'), { fs: 15 }) + W(340, 246, T('Iron scrap', 'خردة حديد'), { fs: 15 });
+}
+const pileSpots = () => [[80, 'cu', T('Copper wire', 'سلك نحاس')], [210, 'wood', T('Wood', 'خشب')], [340, 'fe', T('Iron scrap', 'خردة حديد')]].map(([x, id, name]) => ({ id, name, ring: `<rect class="ring" x="${x - 60}" y="148" width="120" height="110" rx="16"/>` }));
+
+/* ---------- mission 4a, 4b: one toy motor on the bench ---------- */
+function benchScene() {
+  const gen = sc.dev === 'gen', X = 236, Y = 118;
+  let s = room(222) + wire(`M${X - 88} ${Y + 14}C${X - 130} ${Y + 40} 100 150 100 190`, '#d5483a') + wire(`M${X - 88} ${Y - 8}C${X - 170} ${Y - 20} 60 120 60 190`, '#2f3b46');
+  s += `<rect x="${X - 90}" y="${Y - 30}" width="80" height="60" rx="12" fill="#b9c4cd" stroke="#5b6976" stroke-width="3"/><path d="M${X - 72} ${Y - 30}V${Y + 30}M${X - 28} ${Y - 30}V${Y + 30}" stroke="#8a97a3" stroke-width="3"/><rect x="${X - 10}" y="${Y - 5}" width="26" height="10" fill="#7d8790"/><path d="M${X - 74} ${Y + 30}V222M${X - 26} ${Y + 30}V222" stroke="#a8834f" stroke-width="9"/>`;
+  s += `<g transform="translate(${X + 26} ${Y}) rotate(${f1(sc.ang)})">${[0, 120, 240].map(r => `<path transform="rotate(${r})" d="M0 0C-19 -20 -17 -56 0 -68C17 -56 11 -20 0 0Z" fill="#e2603f" stroke="#8f2f1c" stroke-width="2.5"/>`).join('')}<circle r="9" fill="#ffd84a" stroke="#8f6a10" stroke-width="2.5"/></g>`;
+  if (gen) s += (sc.hand ? `<path d="M${X + 72} ${Y - 78}q42 20 40 62" fill="none" stroke="#2e9e6b" stroke-width="6" stroke-linecap="round"/><path d="M${X + 112} ${Y - 4}l-10 -14l18 -2z" fill="#2e9e6b"/>` : '') +
+    `<g transform="translate(80 190)${sc.flip ? ' scale(-1 1)' : ''}">${sc.led > 0 ? `<circle cy="-24" r="${f1(20 + 28 * sc.led)}" fill="#8dffb0" opacity=".45"/>` : ''}<path d="M-13 0V-28A13 13 0 0 1 13 -28V0Z" fill="${sc.led > 0 ? '#5bff93' : '#cfe8d6'}" stroke="#2f7d4d" stroke-width="3"/><rect x="-17" y="-2" width="34" height="8" rx="2" fill="#2f7d4d"/><path d="M-20 6V0M20 6V0" stroke="#5b6976" stroke-width="3"/><rect x="8" y="-2" width="9" height="8" fill="#e2603f"/></g>` + W(80, 252, T('LED lamp', 'مصباح ليد'), { fs: 14 });
+  else s += `<g transform="translate(80 202)${sc.flip ? ' rotate(180)' : ''}"><rect x="-34" y="-13" width="68" height="26" rx="6" fill="#39434c" stroke="#1f2a33" stroke-width="2"/><rect x="12" y="-13" width="22" height="26" rx="6" fill="#e0a43c"/></g>${L(sc.flip ? 57 : 103, 208, '+', { fs: 18 })}${L(sc.flip ? 103 : 57, 207, '−', { fs: 18, fill: '#ffffff' })}` + W(80, 252, T('Cell', 'عمود كهربي'), { fs: 14 }) +
+    `<rect x="326" y="206" width="82" height="60" rx="12" fill="#ffffff" stroke="#2e9e6b" stroke-width="3"/>${W(367, 222, T('wanted', 'المطلوب'), { fs: 13 })}<path d="M349 250a18 14 0 0 1 34 -4" fill="none" stroke="#2e9e6b" stroke-width="5" stroke-linecap="round"/><path d="M386 253l-10 -7l12 -6z" fill="#2e9e6b"/>`;
+  return s;
+}
+/* ---------- mission 4c: a bicycle with a dynamo at night ---------- */
+function roadScene() {
+  const b = sc.beam, reach = 128 + b * 226;
+  let s = `<rect width="${VW}" height="${VH}" fill="#1c2b48"/><circle cx="60" cy="58" r="15" fill="#fff3c4"/>${[[120, 60], [190, 76], [300, 54], [372, 80]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#fff"/>`).join('')}<rect y="222" width="${VW}" height="58" fill="#3a4657"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${f1(((i * 84 - sc.t * 84 * sc.speed) % 504 + 504) % 504 - 60)}" y="250" width="44" height="6" rx="3" fill="#8f9bab"/>`).join('')}`;
+  if (b > 0) s += `<path d="M128 148L${f1(reach)} ${f1(196 - 20 * b)}V226H${f1(Math.max(150, reach - 150))}Z" fill="#ffe27a" opacity="${f1(.3 + .4 * b)}"/>`;
+  const seen = b >= .74; s += `<path d="M322 226q8 -28 30 -24q22 -2 26 24z" fill="${seen ? '#b9a58d' : '#2b3850'}" stroke="${seen ? '#6d5a40' : '#26324a'}" stroke-width="3"/>`;
+  const wh = x => `<circle cx="${x}" cy="198" r="28" fill="none" stroke="#0f1722" stroke-width="6"/><g transform="translate(${x} 198) rotate(${f1(sc.t * 360 * sc.speed)})" stroke="#aeb9c2" stroke-width="1.6"><path d="M-25 0H25M0 -25V25M-18 -18L18 18M18 -18L-18 18"/></g>`;
+  s += wh(36) + wh(112) + `<path d="M36 198L58 160H100L74 198Z M58 160L74 198M112 198L98 146" fill="none" stroke="#e2603f" stroke-width="6" stroke-linejoin="round"/><path d="M50 156H66M90 144H106" stroke="#dfe5ea" stroke-width="6" stroke-linecap="round"/><path d="M116 140L128 134V160L116 154Z" fill="#dfe5ea" stroke="#5b6976" stroke-width="2"/><rect x="118" y="164" width="11" height="20" rx="3" fill="#ffd84a" stroke="#8f6a10" stroke-width="2"/>`;
+  return s + `<rect x="300" y="100" width="108" height="46" rx="12" fill="#ffffff"/>${W(354, 118, T('Speed', 'السرعة'), { fs: 13 })}` + [0, 1, 2, 3].map(i => `<rect x="${312 + i * 22}" y="126" width="17" height="12" rx="4" fill="${i < sc.speed ? '#2e9e6b' : '#e1e8ee'}"/>`).join('');
+}
+let clipN = 0;
+function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#f4effb"/><defs><clipPath id="${id}"><rect x="92" y="40" width="236" height="232" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="92" y="38" width="236" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="92" y="40" width="236" height="232" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
+const render = () => ({ loop: loopScene, place: placeScene, torch: torchScene, house: houseScene, ohm: ohmScene, crane: craneScene, piles: pilesScene, bench: benchScene, road: roadScene, photo: photoScene })[sc.mode]() + meter();
+
+const g = G4Game({ ch: 'p3u2', logo: '⚡', title: ['Electricity and Magnetism Workshop', 'ورشة الكهرباء والمغناطيس'], sub: ['Unit 2 · Electricity and Magnetism', 'الوحدة 2 · الكهربية والمغناطيسية'],
+  bg: 'science/assets/bg_p3u2.svg', bgc: '#e6dcf6', label: ['Reesho’s electricity workshop', 'ورشة الكهرباء والمغناطيس بتاعة ريشو'], render });
+const kw = g.kw;
+
+/* one hands-on job. buttons(): the tray now; right(): the next good move (for the automatic test); press(value) plays the move and returns true when the job is done */
+const job = (buttons, right, press) => g.act(done => {
+  let slips = 0;
+  const slip = () => { slips++; g.miss(); g.sfx.bad(); };
+  const show = () => g.setTray(buttons(), right()).forEach((b, i, all) => { b.onclick = async () => {
+    all.forEach(x => { x.disabled = true; }); g.sfx.tick();
+    if (await press(b.dataset.v, slip)) { g.addScore(slips ? 10 : 25); g.sfx.ok(); g.confetti(14); g.setTray(null); done(!slips); } else show();
+  }; });
+  show();
+});
+const ask = (q, correct, wrong, hint, ok) => { g.say(q, 'think'); return g.choice({ options: [correct, ...wrong], correct, hint, ok }); };
+const win = async n => { set({ won: n }); await g.next(); };
+const B = (value, c, en, ar) => ({ label: T(en, ar), value, c });
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set({ mode: 'loop', cell: false, on: false, t: 0 });
+  g.say(T(`Welcome to the workshop! This lamp is off. Work the circuit until it lights.`, P('أهلًا بيك في الورشة! المصباح ده مطفي. ظبّط الدائرة لحد ما ينور.', 'أهلًا بيكي في الورشة! المصباح ده مطفي. ظبّطي الدائرة لحد ما ينور.')), 'point');
+  await job(() => [B('cell', 0, sc.cell ? 'Take the cell out' : 'Put the cell in', sc.cell ? 'شيل العمود' : 'ركّب العمود'), B('sw', 1, sc.on ? 'Open the switch' : 'Close the switch', sc.on ? 'افتح المفتاح' : 'اقفل المفتاح')],
+    () => sc.cell ? 'sw' : 'cell', async v => {
+      if (v === 'cell') set({ cell: !sc.cell }); else set({ on: !sc.on });
+      if (sc.cell && sc.on) { await g.tween(1500, k => { sc.t = k; }); g.say(T(`It lights! Current needs two things: ${kw('a source')} to push the charges and ${kw('a closed path')}.`, `نوّر! مرور التيار له شرطين: ${kw('مصدر كهربي')} يدفع الشحنات، و${kw('مسار مغلق')}.`), 'celebrate'); return true; }
+      if (sc.on) g.say(T('The path is closed, but nothing pushes the charges.', 'المسار مقفول، بس مفيش حاجة بتدفع الشحنات.'), 'think');
+      else if (sc.cell) g.say(T('There is a source now, but the path is still open.', 'بقى عندنا مصدر، بس المسار لسه مفتوح.'), 'think');
+      return false;
+    });
+  await g.next();
+  set({ mode: 'place' });
+  g.say(T(`We want the ${kw('current')} of the circuit. Where does the ${kw('ammeter')} go?`, P(`عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغط عليه.`, `عايزين نقيس ${kw('شدة التيار')}. نحط ${kw('الأميتر')} في أي مكان؟ اضغطي عليه.`)), 'think');
+  await g.spot(placeSpots(), 'a', { hint: T('The whole current must pass through it.', 'لازم التيار كله يعدّي من خلاله.'), ok: T(`The ammeter is connected ${kw('in series')}, inside the path itself.`, `الأميتر يوصل ${kw('على التوالي')}، يعني جوه المسار نفسه.`) });
+  set({ mode: 'place' });
+  g.say(T(`Now the ${kw('voltage across the lamp')}. Where does the ${kw('voltmeter')} go?`, P(`دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغط عليه.`, `دلوقتي عايزين ${kw('فرق الجهد بين طرفي المصباح')}. ${kw('الڤولتميتر')} يروح فين؟ اضغطي عليه.`)), 'think');
+  await g.spot(placeSpots(), 'v', { hint: T('It touches the two ends of the lamp.', 'طرفاه يلمسوا طرفي المصباح.'), ok: T(`The voltmeter is connected ${kw('in parallel')} with the lamp.`, `الڤولتميتر يوصل ${kw('على التوازي')} مع المصباح.`) });
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+const swapLabel = () => sc.ser ? B('swap', 2, 'Join in parallel', 'وصّل على التوازي') : B('swap', 2, 'Join in series', 'وصّل على التوالي');
+async function mission1() {
+  set({ mode: 'torch', dev: 'torch', n: 2, ser: false, lit: 0, burnt: false, volt: '' });
+  g.say(T(`Mission 1: the torch needs ${kw('4.5 volts')}. Each cell gives 1.5 volts. Arrange the cells, then switch it on.`,
+    P(`المهمة 1: الكشاف محتاج ${kw('4.5 ڤولت')}، وكل عمود قوته 1.5 ڤولت. رتّب الأعمدة، وبعدين شغّل.`, `المهمة 1: الكشاف محتاج ${kw('4.5 ڤولت')}، وكل عمود قوته 1.5 ڤولت. رتّبي الأعمدة، وبعدين شغّلي.`)), 'point');
+  await job(() => [B('add', 0, 'Add a cell', 'زوّد عمود'), B('del', 1, 'Remove a cell', 'شيل عمود'), swapLabel(), B('go', 3, 'Switch on', 'شغّل')],
+    () => !sc.ser ? 'swap' : sc.n < 3 ? 'add' : sc.n > 3 ? 'del' : 'go', async (v, slip) => {
+      if (v === 'add') { set({ n: Math.min(4, sc.n + 1) }); return false; }
+      if (v === 'del') { set({ n: Math.max(1, sc.n - 1) }); return false; }
+      if (v === 'swap') { set({ ser: !sc.ser }); return false; }
+      const V = sc.ser ? sc.n * 1.5 : 1.5, k0 = Math.min(1, V / 4.5);
+      await g.tween(900, k => { sc.lit = k0 * k * (V < 4.5 ? .6 : 1); }); sc.volt = String(V);
+      if (V === 4.5) { g.paint(); g.say(T(`4.5 volts exactly! In series the ${kw('forces add up')}: 1.5 × 3.`, `4.5 ڤولت بالظبط! على التوالي ${kw('القوى الدافعة بتتجمع')}: ${ltr('1.5 × 3 = 4.5')}.`), 'celebrate'); return true; }
+      slip();
+      if (V > 4.5) { set({ lit: 0, burnt: true }); g.say(T('Too much voltage: the lamp burned out. New lamp, try again.', 'الجهد زاد فالمصباح اتحرق. ركّبنا مصباح جديد، نجرب تاني.'), 'sad'); }
+      else { g.paint(); g.say(sc.ser ? T('The light is weak: the voltage is still low.', 'الضوء ضعيف: الجهد لسه قليل.') : T('The light is weak. In parallel, all these cells give the voltage of one cell only.', 'الضوء ضعيف. على التوازي، كل الأعمدة دي بتدي جهد عمود واحد بس.'), 'sad'); }
+      await g.sleep(2000); set({ lit: 0, burnt: false, volt: '' }); return false;
+    });
+  await g.next();
+  set({ mode: 'torch', dev: 'bank', n: 3, ser: true, lit: 0, burnt: false, volt: '' });
+  g.say(T(`A power bank now. We want all three cells, so that it lasts longer, but the device takes only ${kw('1.5 volts')}!`, `دلوقتي شاحن متنقل. عايزين التلات أعمدة كلهم علشان يشحن مرات أكتر، بس الجهاز ده بيستحمل ${kw('1.5 ڤولت')} بس!`), 'think');
+  await job(() => [swapLabel(), B('go', 3, 'Switch on', 'شغّل')], () => sc.ser ? 'swap' : 'go', async (v, slip) => {
+    if (v === 'swap') { set({ ser: !sc.ser }); return false; }
+    sc.volt = sc.ser ? '4.5' : '1.5';
+    if (!sc.ser) { await g.tween(1500, k => { sc.lit = k; }); g.say(T(`Charging safely! In ${kw('parallel')} the voltage stays that of one cell.`, `بيشحن بأمان! على ${kw('التوازي')} الجهد بيفضل زي عمود واحد.`), 'celebrate'); return true; }
+    slip(); set({ burnt: true }); g.say(T('4.5 volts burned the device. Series is not always the answer!', '4.5 ڤولت حرقت الجهاز. التوالي مش دايمًا هو الحل!'), 'sad'); await g.sleep(2000); set({ burnt: false, volt: '', lit: 0 }); return false;
+  });
+  await g.next();
+  set({ mode: 'photo', img: 'p3e_radio' });
+  await ask(T('Turning this knob makes the sound louder or softer. What does it change inside?', 'لما نلف المفتاح ده الصوت بيعلى أو يوطى. إيه اللي بيتغير جوه الجهاز؟'), T('The resistance', 'قيمة المقاومة'), [T('The kind of metal', 'نوع المعدن'), T('The number of cells', 'عدد الأعمدة')],
+    T('It works like a rheostat.', 'بيشتغل زي الريوستات.'), T(`It is a ${kw('variable resistance')}: it changes the current, so the sound changes.`, `دي ${kw('مقاومة متغيرة')}: بتغيّر شدة التيار، فتتغير شدة الصوت.`));
+  await win(1);
+}
+/* rheostat: I = V / R; the lamp wants 2 A */
+const ohmJob = () => job(() => [B('up', 0, 'More resistance +', 'زوّد المقاومة +'), B('down', 1, 'Less resistance −', 'قلّل المقاومة −'), B('go', 3, 'Close the circuit', 'اقفل الدائرة')],
+  () => sc.R * 2 < sc.V ? 'up' : sc.R * 2 > sc.V ? 'down' : 'go', async (v, slip) => {
+    if (v !== 'go') { set({ R: Math.max(2, Math.min(16, sc.R + (v === 'up' ? 2 : -2))) }); return false; }
+    const I = sc.V / sc.R; sc.amp = String(Math.round(I * 100) / 100);
+    await g.tween(900, k => { sc.lit = Math.min(1, I / 2) * k * (I < 2 ? .6 : 1); });
+    if (I === 2) { g.say(T(`2 amperes! ${sc.V} ÷ ${sc.R} = 2, that is ${kw('Ohm’s law')}.`, `2 أمبير! ${ltr(`${sc.V} ÷ ${sc.R} = 2`)}، وده ${kw('قانون أوم')}.`), 'celebrate'); return true; }
+    slip(); if (I > 2) set({ lit: 0, burnt: true });
+    g.say(I > 2 ? T('The current was too strong and burned the lamp. A bigger resistance lowers it.', 'التيار كان كبير فحرق المصباح. المقاومة الأكبر بتقلله.') : T('The current is weak, so the light is dim. The resistance is more than we need.', 'التيار ضعيف فالضوء خافت. المقاومة أكبر من المطلوب.'), 'sad');
+    await g.sleep(2000); set({ lit: 0, burnt: false, amp: '' }); return false;
+  });
+async function mission2() {
+  set({ mode: 'house', wire: '', dead: false });
+  g.say(T(`Mission 2: wire the three rooms. The middle lamp is old and will soon ${kw('burn out')}. The others must stay lit!`, P(`المهمة 2: وصّل كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`, `المهمة 2: وصّلي كهرباء الأوض التلاتة. مصباح الأوضة اللي في النص قديم و${kw('هيتلف قريب')}، وعايزين الباقي يفضل منوّر!`)), 'point');
+  await job(() => [B('ser', 0, 'Join in series', 'وصّل على التوالي'), B('par', 2, 'Join in parallel', 'وصّل على التوازي')], () => 'par', async (v, slip) => {
+    set({ wire: v, dead: false }); await g.sleep(1400); set({ dead: true }); await g.sleep(500);
+    if (v === 'par') { g.say(T(`One lamp failed and the others are still on: in ${kw('parallel')} every lamp has its own path to the source.`, `مصباح تلف والباقي منوّر: على ${kw('التوازي')} لكل مصباح مسار مستقل مع المصدر.`), 'celebrate'); return true; }
+    slip(); g.say(T('The whole house went dark! There is one path only, and it was cut.', 'البيت كله ضلّم! المسار واحد بس، واتقطع.'), 'sad'); await g.sleep(2200); set({ wire: '', dead: false }); return false;
+  });
+  await g.next();
+  set({ mode: 'ohm', V: 12, R: 2, lit: 0, burnt: false, amp: '' });
+  g.say(T(`This lamp works at ${kw('2 amperes')}, and the battery is 12 volts. Set the rheostat, then close the circuit.`, P(`المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبط الريوستات، وبعدين اقفل الدائرة.`, `المصباح ده بيشتغل على ${kw('2 أمبير')}، والبطارية 12 ڤولت. اضبطي الريوستات، وبعدين اقفلي الدائرة.`)), 'think');
+  await ohmJob(); await g.next();
+  set({ mode: 'ohm', V: 24, R: 6, lit: 0, burnt: false, amp: '' });
+  g.say(T('We changed the battery to 24 volts, and we still want 2 amperes. Is the same resistance right?', 'غيّرنا البطارية وبقت 24 ڤولت، ولسه عايزين 2 أمبير. هل المقاومة نفسها تنفع؟'), 'think');
+  await ohmJob(); await g.next();
+  set({ mode: 'photo', img: 'p3e_overload' });
+  await ask(T('Many high-power devices on one socket. What is the danger?', 'أجهزة كتير عالية القدرة على مقبس واحد. إيه الخطر؟'), T('The current grows and may start a fire', 'شدة التيار تزيد وقد يحدث حريق'), [T('The devices get cold', 'الأجهزة تبرد'), T('The meter stops counting', 'العداد يتوقف عن العد')],
+    T('Every new device draws more current through the same socket.', 'كل جهاز جديد بيسحب تيار زيادة من نفس المقبس.'), T(`This is ${kw('overloading')}. Spread the devices over several sockets.`, `ده اسمه ${kw('التحميل الزائد')}. نوزّع الأجهزة على أكتر من مقبس.`));
+  await win(2);
+}
+/* the crane: strength = turns × current; a wooden core makes it five times weaker (only the comparison matters) */
+const lift = (core) => job(() => [B('turns', 0, 'More turns', 'زوّد اللفات'), B('cur', 1, 'More current', 'زوّد التيار')].concat(core ? [B('core', 2, sc.core === 'wood' ? 'Use an iron core' : 'Use a wooden core', sc.core === 'wood' ? 'ركّب قلب حديد مطاوع' : 'ركّب قلب خشب')] : []).concat([B('go', 3, 'Lift the scrap', 'ارفع الخردة')]),
+  () => sc.core === 'wood' ? 'core' : force() >= sc.need ? 'go' : sc.turns < 4 ? 'turns' : 'cur', async (v, slip) => {
+    if (v === 'turns') { set({ turns: Math.min(4, sc.turns + 1) }); return false; }
+    if (v === 'cur') { set({ cur: Math.min(4, sc.cur + 1) }); return false; }
+    if (v === 'core') { set({ core: sc.core === 'wood' ? 'iron' : 'wood' }); return false; }
+    sc.on = true;
+    if (force() >= sc.need) { await g.tween(300, () => {}); sc.held = true; await g.tween(900, k => { sc.lift = k; }); await g.tween(1100, k => { sc.truck = k; }); g.say(T('It holds, and we are above the truck!', 'مسكها، وبقينا فوق العربية!'), 'celebrate'); return true; }
+    const p = Math.min(.8, force() / sc.need); await g.tween(700, k => { sc.peek = p * Math.sin(k * Math.PI); }); sc.peek = 0; sc.on = false; g.paint(); slip();
+    g.say(sc.core === 'wood' ? (sc.turns * sc.cur >= 9 ? T('So many turns and such a current, and still weak! Look at the core inside the coil.', P('لفات كتير وتيار كبير ولسه ضعيف! بص على القلب اللي جوه الملف.', 'لفات كتير وتيار كبير ولسه ضعيف! بصي على القلب اللي جوه الملف.')) : T('Too weak: the scrap fell. What makes the magnet stronger?', 'ضعيف، والخردة وقعت. إيه اللي يقوّي المغناطيس؟')) : T('Too weak: the scrap fell. What makes the magnet stronger?', 'ضعيف، والخردة وقعت. إيه اللي يقوّي المغناطيس؟'), 'sad'); return false;
+  });
+const dropIt = () => job(() => [B('more', 0, 'Raise the current', 'زوّد التيار'), B('cut', 1, 'Cut the current', 'اقطع التيار'), B('turns', 2, 'More turns', 'زوّد اللفات')], () => 'cut', async (v, slip) => {
+  if (v === 'cut') { set({ on: false, held: false, dropped: true }); g.say(T(`Down it goes! Without current the ${kw('soft iron')} loses its magnetism: a ${kw('temporary magnet')}.`, `نزلت! من غير تيار ${kw('الحديد المطاوع')} بيفقد مغنطته، علشان كده هو ${kw('مغناطيس مؤقت')}.`), 'celebrate'); return true; }
+  slip(); g.say(T('It holds even tighter! We want it to let go.', 'كده مسك فيها أكتر! إحنا عايزينه يسيبها.'), 'sad'); return false;
+});
+const crane0 = o => set(Object.assign({ mode: 'crane', on: false, held: false, dropped: false, lift: 0, truck: 0, peek: 0 }, o));
+async function mission3() {
+  crane0({ turns: 1, cur: 1, core: 'iron', need: 6 });
+  g.say(T(`Mission 3: the ${kw('electromagnet')} crane. Make it strong enough, then lift the scrap.`, P(`المهمة 3: ونش ${kw('المغناطيس الكهربي')}. قوّيه كفاية، وبعدين ارفع الخردة.`, `المهمة 3: ونش ${kw('المغناطيس الكهربي')}. قوّيه كفاية، وبعدين ارفعي الخردة.`)), 'point');
+  await lift(false); await g.next();
+  crane0({ on: true, held: true, lift: 1, truck: 1, turns: 3, cur: 2, core: 'iron', need: 6 });
+  g.say(T('The scrap hangs above the truck. How do we put it down?', 'الخردة متعلقة فوق العربية. ننزّلها إزاي؟'), 'think');
+  await dropIt(); await g.next();
+  crane0({ turns: 3, cur: 3, core: 'wood', need: 9 });
+  g.say(T('A heavier load, and another magnet: many turns and a strong current. Try it!', P('حمل أتقل، ومغناطيس تاني لفاته كتير وتياره كبير. جرّبه!', 'حمل أتقل، ومغناطيس تاني لفاته كتير وتياره كبير. جرّبيه!')), 'think');
+  await lift(true); await g.next();
+  set({ mode: 'piles' });
+  g.say(T('The magnet is at full strength. Which pile will it attract? Tap it.', P('المغناطيس دلوقتي في أقصى قوة. هيجذب أي كومة؟ اضغط عليها.', 'المغناطيس دلوقتي في أقصى قوة. هيجذب أي كومة؟ اضغطي عليها.')), 'think');
+  await g.spot(pileSpots(), 'fe', { hint: T('Strength is not enough: the material matters too.', 'القوة لوحدها مش كفاية، نوع المادة مهم كمان.'), ok: T(`Only ${kw('iron')} here is a magnetic material. That is how metal waste is sorted.`, `${kw('الحديد')} هو المادة المغناطيسية الوحيدة هنا. علشان كده بنستخدمه في فصل النفايات المعدنية.`) });
+  await win(3);
+}
+async function spin(ms, deg, fn) { const a0 = sc.ang; await g.tween(ms, k => { sc.ang = a0 + deg * k; if (fn) fn(k); }); sc.ang %= 360; }
+async function mission4() {
+  set({ mode: 'bench', dev: 'motor', flip: false, ang: 0, led: 0, hand: false });
+  g.say(T(`Mission 4: this ${kw('motor')} turns the wrong way! Make the blades follow the green arrow, then try it.`, P(`المهمة 4: ${kw('المحرك')} ده بيلف بالعكس! خلّي الريش تلف مع السهم الأخضر، وبعدين جرّب.`, `المهمة 4: ${kw('المحرك')} ده بيلف بالعكس! خلّي الريش تلف مع السهم الأخضر، وبعدين جرّبي.`)), 'point');
+  if (!g.reduceMotion) spin(1200, -500);
+  await job(() => [B('flip', 0, 'Turn the cell round', 'اعكس العمود'), B('fast', 1, 'Raise the current', 'زوّد التيار'), B('go', 3, 'Run it', 'شغّل المحرك')], () => sc.flip ? 'go' : 'flip', async (v, slip) => {
+    if (v === 'flip') { set({ flip: !sc.flip }); return false; }
+    if (v === 'fast' && !sc.flip) { slip(); await spin(1600, -1500); g.say(T('Faster, but still the wrong way! More current gives more torque, not another direction.', 'أسرع، بس لسه بالعكس! زيادة التيار بتزوّد العزم ومابتغيّرش الاتجاه.'), 'sad'); return false; }
+    await spin(1700, sc.flip ? 900 : -700);
+    if (sc.flip) { g.say(T(`With the current reversed, the ${kw('forces on the coil')} are reversed, so it turns the other way.`, `لما عكسنا اتجاه التيار انعكست ${kw('القوى على الملف')}، فلفّ في الاتجاه التاني.`), 'celebrate'); return true; }
+    slip(); g.say(T('Still against the arrow. The direction depends on the direction of the current.', 'لسه عكس السهم. اتجاه الدوران بيتوقف على اتجاه التيار.'), 'sad'); return false;
+  });
+  await g.next();
+  set({ mode: 'bench', dev: 'gen', tried: false, flip: false, ang: 0, led: 0, hand: false });
+  g.say(T('No cell now! The same motor is joined to an LED lamp. Get light out of it.', P('مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّع منه نور.', 'مفيش عمود دلوقتي! المحرك نفسه متوصل بمصباح ليد. طلّعي منه نور.')), 'think');
+  await job(() => [B('spin', 0, 'Spin the blades by hand', 'لفّ الريش بالإيد'), B('flip', 1, 'Swap the LED ends', 'اعكس طرفي الليد'), B('wait', 2, 'Leave it still', 'سيبه ساكن')], () => sc.flip ? 'spin' : sc.tried ? 'flip' : 'spin', async (v, slip) => {
+    if (v === 'flip') { set({ flip: !sc.flip, led: 0 }); return false; }
+    if (v === 'wait') { slip(); g.say(T('No motion, no electricity. This device needs kinetic energy.', 'مفيش حركة، يبقى مفيش كهرباء. الجهاز محتاج طاقة حركية.'), 'sad'); return false; }
+    sc.hand = true; await spin(1800, 1100, k => { sc.led = sc.flip ? Math.sin(k * Math.PI) : 0; }); sc.tried = true; sc.led = sc.flip ? .7 : 0; set({ hand: false });
+    if (sc.flip) { g.say(T(`Light from motion! The motor became a ${kw('generator')}.`, `نور من الحركة! المحرك بقى ${kw('مولد كهربي')}.`), 'celebrate'); return true; }
+    g.say(T('The blades turned and the LED is still off. An LED lets current pass in one direction only…', 'الريش لفّت والليد لسه مطفي. الليد بيعدّي التيار في اتجاه واحد بس…'), 'think'); return false;
+  });
+  await g.next();
+  set({ mode: 'road', speed: 1, beam: 0, t: 0 });
+  g.say(T(`Last one: a night road. The lamp runs on a ${kw('dynamo')}. Set the speed so that the light reaches the rock, then look.`, P(`آخر مهمة: طريق بالليل، والمصباح شغال ${kw('بالدينامو')}. اضبط السرعة لحد ما النور يوصل للصخرة، وبعدين بص على الطريق.`, `آخر مهمة: طريق بالليل، والمصباح شغال ${kw('بالدينامو')}. اضبطي السرعة لحد ما النور يوصل للصخرة، وبعدين بصي على الطريق.`)), 'point');
+  await job(() => [B('up', 0, 'Pedal faster', 'أسرع'), B('down', 1, 'Pedal slower', 'أبطأ'), B('go', 3, 'Look at the road', 'اكشف الطريق')], () => sc.speed < 3 ? 'up' : 'go', async (v, slip) => {
+    if (v !== 'go') { const b0 = sc.beam; sc.speed = Math.max(0, Math.min(4, sc.speed + (v === 'up' ? 1 : -1))); await g.tween(700, k => { sc.t = k; sc.beam = b0 + (sc.speed / 4 - b0) * k; });
+      if (!sc.speed) g.say(T('The bicycle stopped, and so did the light: there is no battery here.', 'الدراجة وقفت فالنور انطفى: مفيش بطارية هنا.'), 'think'); return false; }
+    const b1 = sc.speed / 4; await g.tween(1200, k => { sc.t = k; sc.beam = b1; });
+    if (sc.speed >= 3) { g.say(T(`We can see the rock! The faster the coil turns, the greater the ${kw('electromotive force')}.`, `الصخرة ظهرت! كل ما الملف يلف أسرع تزيد ${kw('القوة الدافعة الكهربية')}.`), 'celebrate'); return true; }
+    slip(); g.say(T('Something is there, but the light does not reach it. How do we get more from the dynamo?', 'فيه حاجة قدامنا والنور مش واصل لها. ناخد من الدينامو كهرباء أكتر إزاي؟'), 'sad'); return false;
+  });
+  await win(4);
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
+
+/* ---------- Stage 3 · Speed Round ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p3e_house', won: 4 });
+  const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic('p3e_' + n) });
+  const items = [
+    it('battery', 'n', 'A battery gives alternating current', 'البطارية تعطي تيارًا مترددًا', 'Its current is direct: constant, in one direction.', 'تعطي تيارًا مستمرًا له اتجاه واحد.'),
+    it('fan', 'y', 'A fan has an electric motor', 'في المروحة محرك كهربي', 'It turns electrical energy into kinetic energy.', 'يحول الطاقة الكهربية إلى حركية.'),
+    it('copper', 'n', 'A longer wire has a smaller resistance', 'كلما زاد طول السلك قلت مقاومته', 'Resistance grows with length.', 'المقاومة تزداد بزيادة الطول.'),
+    it('dam', 'y', 'Falling water can turn a generator', 'يمكن لمساقط المياه أن تدير مولدًا كهربيًا', 'It drives the turbines.', 'المياه تدير التوربينات.'),
+    it('horseshoe', 'n', 'A permanent magnet needs a battery to work', 'المغناطيس الدائم يحتاج إلى بطارية ليعمل', 'The electromagnet is the one that needs current.', 'المغناطيس الكهربي هو الذي يحتاج إلى تيار.'),
+    it('wheel', 'y', 'Turning a steering wheel is an example of torque', 'إدارة المقود مثال على عزم الازدواج', 'Two equal forces in opposite directions.', 'قوتان متساويتان ومتضادتان في الاتجاه.'),
+    it('kettle', 'n', 'Power is measured in volts', 'تقاس القدرة الكهربية بالڤولت', 'It is measured in watts.', 'تقاس بالوات.'),
+    it('bulbs', 'y', 'An LED lamp saves more energy than a compact fluorescent lamp', 'مصباح الليد أوفر من الفلورسنت المدمج', 'For nearly the same light it uses less energy.', 'يستهلك طاقة أقل لإضاءة متقاربة.'),
+    it('genset', 'n', 'A generator turns electricity into motion', 'المولد يحول الكهرباء إلى حركة', 'It turns motion into electricity.', 'المولد يحول الحركة إلى كهرباء.'),
+    it('screw', 'y', 'A low speed suits driving screws', 'السرعة المنخفضة تناسب ربط المسامير', 'It is accurate and protects the head of the screw.', 'تضمن الدقة ولا تتلف رأس المسمار.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
+    ask: T('True or false?', 'صح ولا خطأ؟'), intro: T('Speed Round! The whole unit. Is each sentence true or false?', 'جولة السرعة! من الوحدة كلها. كل جملة صح ولا خطأ؟'), think: T('True or false?', 'صح ولا خطأ؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! You run the workshop today. Four missions, and each one lights a bulb on our sign.`,
+    P(`أهلًا يا <b>${g.name()}</b>! إنت مهندس الورشة النهارده. قدامك أربع مهمات، وكل مهمة بتنوّر مصباح في اليافطة.`, `أهلًا يا <b>${g.name()}</b>! إنتي مهندسة الورشة النهارده. قدامك أربع مهمات، وكل مهمة بتنوّر مصباح في اليافطة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('The workshop is lit!', 'الورشة نوّرت!'),
+    text: T('Cells in series add up, home devices are joined in parallel, the current equals the voltage divided by the resistance, an electromagnet works only with current, and a generator is a motor in reverse.',
+      'أعمدة التوالي بتتجمع قوتها، وأجهزة البيت على التوازي، وشدة التيار تساوي فرق الجهد مقسومًا على المقاومة، والمغناطيس الكهربي يعمل بالتيار فقط، والمولد يعمل عكس المحرك.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

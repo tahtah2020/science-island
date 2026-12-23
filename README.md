@@ -306,11 +306,13 @@ Notes for the science review (Unit 1):
 - Not asked (no printed answer or open-ended): the four metals heated for 10 minutes (Lesson 3, Evaluation 1-2), copper or aluminium for cookware and why mercury is used in thermometers (page 28), why water is a large part of the human body, research activities and issues for discussion.
 
 ## Prep 3 (third year of preparatory school, opened 23 Dec 2026)
-Units, like Prep 1 and 2 (`UNIT_GRADES`). Only Science Unit 1 is open, Arabic track only: `questionsAr` from the Arabic ministry book (pp. 2-33). The Languages track shows it as "soon" until the English book arrives; units 2-4 are listed `ready: false` (their English names are our own translation).
+Units, like Prep 1 and 2 (`UNIT_GRADES`). Only Science Units 1 and 2 are open, Arabic track only: `questionsAr` from the Arabic ministry book (pp. 2-33). The Languages track shows it as "soon" until the English book arrives; units 3-4 are listed `ready: false` (their English names are our own translation).
 - `p3u1` «التفاعلات الكيميائية وآثارها البيئية»: `science/questions_p3u1_ar.js`, 38 ideas / 185 phrasings, letters A (lesson 1), B (lesson 2), C (lesson 3); Boss A15, B12, C10; bonus A16. Next free letters: D-Z. What was left out and why is in the file header.
 - `science/p3_art.js`: `p3Photo` only (pictures `science/assets/p3r_*.webp`, jobs `p3u1` and `p3u1_r` on branch `images`), attached with the `SCENE` / `ADD` tables at the end of the questions file.
 - Game `airstation.html` «محطة الهواء النظيف»: hands-on missions (recover a metal, neutralize, set a burner, route a gas) whose mistakes happen in the scene. It uses the new kit step `g.act(fn)` (a lab control worked until the job is done; counted as one step for resume) and draws with `P2ART` (`science/p2_art.js`).
 - Map and background: the last block of `science/tools/make_p2_maps.js`.
+- `p3u2` «الكهربية والمغناطيسية» (book pp. 34-63): `science/questions_p3u2_ar.js`, 40 ideas / 198 phrasings, letters D (lesson 1), E (lesson 2), F (lesson 3); Boss D13, E12, F12; bonus D14, F13. Next free letters: G-Z. Circuit symbols, circuits, wires and the Ohm graphs are drawn in code by `p3Fig` in `science/p3_art.js` (`q.pic.kind`); pictures `science/assets/p3e_*.webp` (jobs `p3u2`, `p3u2_r` on branch `images`).
+- Game `elecworkshop.html` «ورشة الكهرباء والمغناطيس»: torch (series to 4.5 V) and power bank (parallel), house wiring and a rheostat (Ohm's law), an electromagnet crane (turns, current, core, cut the current), motor / generator / bicycle dynamo. Map and background: the last block of `science/tools/make_p2_maps.js`.
 - Final review: for `p3`, `chapters.js` adds no final tests of a subject until every listed unit of it is `ready` (owner, 19 Dec 2026).
 
 ## Gems «جواهر» and Reesho's wardrobe

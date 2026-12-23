@@ -165,3 +165,22 @@ const leafAt = (x, y, k, r = 0) => `<g transform="translate(${x} ${y}) rotate(${
   save('map_p3u1.svg', s);
   bg('bg_p3u1.svg', ['#d3ecfb', '#e8f6f2', '#e4f3d8'], '#a9d59a', factory(300, 830, 1.8) + mill(620, 830, 1.8) + tree(860, 830, 1.5) + at(1120, 835, 2, P.beaker({ fill: '#7fcf86', level: .6 })) + mill(1420, 830, 1.4));
 })();
+
+/* ---------- Prep 3 · Unit 2 · Electricity and magnetism: pylons, wind mills, a battery, a big magnet and lamps ---------- */
+(function () {
+  seed = 97;
+  const pylon = (x, y, k) => at(x, y, k, `<path d="M-26 0L-6 -150H6L26 0M-20 -44L14 -92M20 -44L-14 -92M-14 -92L9 -128M14 -92L-9 -128M-44 -128H44M-34 -100H34" fill="none" stroke="#6f7a92" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${[-44, 44].map(a => `<circle cx="${a}" cy="-119" r="5" fill="#8b3fa3"/>`).join('')}`);
+  const mill = (x, y, k) => at(x, y, k, `<path d="M-5 0L-2 -120H2L5 0Z" fill="#fff" stroke="#9fb2c2" stroke-width="2.5"/>${[0, 120, 240].map(r => `<g transform="translate(0 -120) rotate(${r})"><path d="M-3 0Q-11 -34 0 -72Q7 -34 3 0Z" fill="#fff" stroke="#9fb2c2" stroke-width="2.5"/></g>`).join('')}<circle cy="-120" r="6" fill="#9fb2c2"/>`);
+  const lampB = (x, y, k) => at(x, y, k, `<circle cy="-62" r="58" fill="#ffe27a" opacity=".4"/><path d="M-16 -22C-16 -38 -36 -44 -36 -70A36 36 0 0 1 36 -70C36 -44 16 -38 16 -22Z" fill="#fff3b0" stroke="#b98a1c" stroke-width="4"/><path d="M-10 -24L-13 -64L0 -54L13 -64L10 -24" fill="none" stroke="#f08a1d" stroke-width="4"/><rect x="-18" y="-24" width="36" height="24" rx="5" fill="#aeb9c2" stroke="#5b6976" stroke-width="3"/>`);
+  const magnet = (x, y, k) => at(x, y, k, `<path d="M-46 0V-46A46 46 0 0 1 46 -46V0H20V-44A20 20 0 0 0 -20 -44V0Z" fill="#e2603f" stroke="#8f2f1c" stroke-width="4"/><path d="M-46 0V-20H-20V0ZM20 0V-20H46V0Z" fill="#e6ebf0" stroke="#5b6976" stroke-width="4"/>`);
+  const batt = (x, y, k) => at(x, y, k, `<ellipse cy="3" rx="40" ry="8" fill="#000" opacity=".08"/><rect x="-28" y="-92" width="56" height="92" rx="9" fill="#39434c" stroke="#1f2a33" stroke-width="4"/><rect x="-28" y="-92" width="56" height="32" rx="9" fill="#e0a43c" stroke="#1f2a33" stroke-width="4"/><rect x="-9" y="-102" width="18" height="11" rx="3" fill="#aeb9c2" stroke="#1f2a33" stroke-width="3"/><path d="M4 -52L-12 -26H0L-5 -8L13 -36H1Z" fill="#ffd84a"/>`);
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#eadff8" opacity=".85"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#fff1c9" opacity=".7"/>`;
+  for (let i = 0; i < 32; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#86b26a');
+  let s = island([[0, '#e3dbf6'], [.5, '#e4f1dd'], [1, '#fbf0cf']], ['#f3e6b8', '#ebe2f2'], inside);
+  s += pylon(1000, 460, 1.35) + pylon(1115, 560, 1) + mill(880, 330, 1.05) + mill(320, 350, .9);
+  s += batt(160, 1000, 1.5) + lampB(1030, 990, 1.4) + magnet(1115, 830, 1) + magnet(250, 640, 1.1);
+  s += tree(820, 1190, .8, ['#96d47c', '#5fae58']) + tree(200, 420, .7) + tree(470, 830, .75);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p3u2.svg', s);
+  bg('bg_p3u2.svg', ['#e3d9f6', '#f0ecfa', '#fdf3da'], '#b9d39a', pylon(260, 830, 2) + pylon(620, 830, 1.5) + mill(860, 830, 1.8) + lampB(1120, 835, 1.7) + mill(1420, 830, 1.4));
+})();
