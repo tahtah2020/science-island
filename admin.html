@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261223t092920">
+<link rel="stylesheet" href="common.css?v=20261223t095946">
 <style>
 /* Owner's page: students, backup, photos and the newest changes. */
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -50,6 +50,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     <div class="hud" id="hud" hidden>
       <span class="pill" id="whoIn"></span>
       <button class="pill" type="button" id="out" style="border:0;cursor:pointer;font:inherit;font-weight:800">خروج</button>
+      <button class="pill" type="button" id="bkGo" style="display:none;border:0;cursor:pointer;font-family:inherit">💾 نسخة احتياطية</button>
       <a class="pill" href="progress.html">لوحة المتابعة</a>
       <a class="pill" href="reviews.html">التقييمات</a>
       <a class="pill" href="index.html">الموقع</a>
@@ -74,6 +75,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       </div>
     </section>
     <div class="wrap" id="panel" hidden>
+    <p class="card sum" id="bkMsg" role="status" style="margin:0;padding:10px 16px" hidden></p>
     <section class="card" id="kidsAdmin">
       <h2>👨‍🎓 الطلاب</h2>
       <p>كل طالب له رمز استعادة: مستواه ونقاطه وآخر نشاط وشهاداته والأسئلة اللي محتاجة مراجعة. «التفاصيل» تفتح صفحة الطالب كاملة (الأنشطة، الامتحانات، الأخطاء بنصها، الشهادات).</p>
@@ -86,19 +88,6 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <p class="sum" id="kidsSum"></p>
       <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
       <p class="msg" id="kidsMsg" role="status"></p>
-    </section>
-    <section class="card" id="backupAdmin">
-      <h2>💾 نسخة احتياطية</h2>
-      <p>تنزّل على جهازك ملفًا واحدًا فيه تقدّم الطلاب، والنقاط، والتقييمات، والرسائل، والصور، والمعرض. قراءة فقط: لا تغيّر ولا تمسح شيئًا. الملف فيه بيانات أطفال، فاحفظه في مكان خاص.</p>
-      <button class="btn primary" type="button" id="bkGo">تنزيل نسخة احتياطية</button>
-      <p class="sum" id="bkLast"></p>
-      <p class="msg" id="bkMsg" role="status"></p>
-    </section>
-    <section class="card" id="starsAdmin">
-      <h2>⭐ نجوم متفوّق</h2>
-      <p>يضيف كل الطلاب الذين لهم رمز استعادة إلى القائمة بمجموع نقاطهم القديمة. لا يحذف أحدًا، ولا ينقص نقاط أحد.</p>
-      <button class="btn primary" type="button" id="starsFill">أضف نقاط كل الطلاب إلى القائمة</button>
-      <p class="msg" id="starsMsg" role="status"></p>
     </section>
     <section class="card" id="papersAdmin">
       <h2>✍️ أوراق الامتحان المقالي</h2>
@@ -121,10 +110,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261223t092920"></script>
-<script src="chapters.js?v=20261223t092920"></script>
-<script src="changes.js?v=20261223t092920"></script>
-<script src="common.js?v=20261223t092920"></script>
+<script src="firebase-config.js?v=20261223t095946"></script>
+<script src="chapters.js?v=20261223t095946"></script>
+<script src="changes.js?v=20261223t095946"></script>
+<script src="common.js?v=20261223t095946"></script>
 <script>
 (async () => {
   'use strict';
@@ -242,11 +231,11 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
      Any error stops it without a file; a group the published rules refuse is named in the message and in the file (`refused`).
      Not in it: duels, cups (the rules never list them) and the old per-chapter boards. Timestamps are kept as { __ts: ISO }. */
   const BK = 'si.admin.backup.v1';
-  const bkLast = () => { let v = null; try { v = JSON.parse(localStorage.getItem(BK)); } catch (e) {} $('#bkLast').textContent = v ? `آخر نسخة من هذا الجهاز: ${kidDay(v.t)} (${v.n} ملف)` : 'لم تُنزَّل نسخة من هذا الجهاز بعد.'; };
-  bkLast();
+  const bkLast = () => { let v = null; try { v = JSON.parse(localStorage.getItem(BK)); } catch (e) {} return v ? `آخر نسخة من هذا الجهاز: ${kidDay(v.t)} (${v.n} ملف)` : 'لم تُنزَّل نسخة من هذا الجهاز بعد.'; };
+  $('#bkGo').style.display = ''; $('#bkGo').title = bkLast();
   $('#bkGo').onclick = async () => {
-    if (!confirm('النسخة تقرأ كل الملفات (آلاف القراءات، وما زاد على الحد المجاني اليومي يُحاسب عليه بسنتات قليلة). تكمل؟')) return;
-    const b = $('#bkGo'), msg = (t, bad) => { $('#bkMsg').textContent = t; $('#bkMsg').style.color = bad ? '' : 'var(--ink)'; }, PAGE = 200;
+    if (!confirm(bkLast() + '\n\nالملف فيه بيانات أطفال، فاحفظه في مكان خاص.\n\nالنسخة تقرأ كل الملفات (آلاف القراءات، وما زاد على الحد المجاني اليومي يُحاسب عليه بسنتات قليلة). تكمل؟')) return;
+    const b = $('#bkGo'), msg = (t, bad) => { $('#bkMsg').hidden = false; $('#bkMsg').textContent = t; $('#bkMsg').style.color = bad ? '#b42318' : 'var(--ink)'; }, PAGE = 200;
     b.disabled = true;
     const plain = v => v && typeof v.toDate === 'function' ? { __ts: v.toDate().toISOString() }
       : Array.isArray(v) ? v.map(plain)
@@ -288,34 +277,11 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       try { localStorage.setItem(BK, JSON.stringify({ t: now.getTime(), n: total })); } catch (e) {}
-      bkLast();
+      b.title = bkLast();
       msg(`✅ تم. ${total} ملف، منها ${counts.progress} طالب. الحجم ${(blob.size / 1048576).toFixed(1)} ميجا. ستجد الملف في مجلد التنزيلات.` + (refused.length ? ` لم تسمح القواعد بقراءة: ${refused.join('، ')}.` : ''));
     } catch (e) {
       console.warn(e);
       msg('لم تكتمل النسخة ولم يُنزَّل أي ملف. تأكد من الإنترنت ثم أعد المحاولة.', true);
-    }
-    b.disabled = false;
-  };
-
-  /* ---------- «نجوم متفوّق»: put every child's saved points on the board (needs `allow list: if isOwner()` on progress) ---------- */
-  $('#starsFill').onclick = async () => {
-    const b = $('#starsFill'), msg = t => { $('#starsMsg').textContent = t; };
-    b.disabled = true; msg('جاري القراءة…');
-    try {
-      const ss = await fs.getDocs(fs.collection(db, 'progress'));
-      let added = 0, kept = 0, skipped = 0;
-      for (const d of ss.docs) {
-        const v = d.data(); let prof = {}; try { prof = JSON.parse(v.data || '{}'); } catch (e) {}
-        const name = String(v.name || '').replace(/\s+/g, ' ').trim().slice(0, 14), score = Math.min(SI.LB.CAP, Math.round(prof.xp || 0));
-        if (name.length < 2 || name.toLowerCase() === 'admin' || !score) { skipped++; continue; }
-        const ref = fs.doc(db, 'boards', SI.LB.board(), 'scores', d.id), cur = await fs.getDoc(ref);
-        if (cur.exists() && cur.data().score >= score) { kept++; continue; }
-        await fs.setDoc(ref, { name, score, at: fs.serverTimestamp() }); added++;
-      }
-      msg(`تم: أُضيف أو حُدّث ${added} طالب، و${kept} كانوا موجودين بنفس النقاط، وتُرك ${skipped} (بلا نقاط أو اسم غير صالح).`);
-    } catch (e) {
-      console.warn(e);
-      msg(e && e.code === 'permission-denied' ? 'قواعد قاعدة البيانات لا تسمح بعد بقراءة تقدّم الطلاب. انشر القواعد الجديدة ثم أعد المحاولة.' : 'تعذّر الإكمال. أعد المحاولة.');
     }
     b.disabled = false;
   };
