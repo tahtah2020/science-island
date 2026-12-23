@@ -1,0 +1,46 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: no cartoon faces on objects. NO extra creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3g_brothers_r",
+   "prompt": "Three smiling Egyptian brothers standing side by side in a garden, each with a complete friendly cartoon face (two eyes, nose, smiling mouth) and light brown skin: the tallest has short curly black hair, the middle one has straight brown hair, the youngest has wavy black hair and glasses. T-shirts and long trousers. Exactly three boys.",
+   "seed": 9100,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_lake_r",
+   "prompt": "A cutaway view of a dirty lake: the upper half shows the water surface with floating plastic bottles and a far factory with smoke; the lower half shows murky green UNDERWATER with one brown fish swimming under the surface. No people.",
+   "seed": 9111,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_sheepdog_r",
+   "prompt": "One black and white border collie dog standing on a green hill, side view, smooth long dog fur, alert, one white sheep far behind it. No people.",
+   "seed": 9122,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_rabbit_run_r",
+   "prompt": "One brown wild rabbit running fast to the right across a green meadow, side view, two long ears folded back on its head, small round fluffy white tail, legs stretched. One rabbit only. No people.",
+   "seed": 9133,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3g_wheat_r",
+   "prompt": "A wide field of golden ripe wheat with full heads under a blue sky with a few grey rain clouds in the distance, wet dark soil path in front with small puddles. No people.",
+   "seed": 9144,
+   "n": 3,
+   "ref": null
+  }
+ ]
+}
