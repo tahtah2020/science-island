@@ -667,7 +667,7 @@ window.CHAPTERS = [
     map: { img: 'arabic/assets/map_ap2u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'arabic/assets/map_ap2u3.svg', quizBg: 'arabic/assets/bg_ap2u3.svg' },
   /* Prep 3 Arabic: ministry book «اللغة العربية للصف الثالث الإعدادي», term 1: three units, titles from its contents pages (23 Dec 2026) */
-  { id: 'ap3u1', subject: 'arabic', grade: 'p3', n: 1, title: 'Values That Protect Our Youth', titleAr: 'قيم تحمي شبابنا', icon: '🥋', tint: '#d9efe9', ready: false, bookOrder: true, questMax: 22,
+  { id: 'ap3u1', subject: 'arabic', grade: 'p3', n: 1, title: 'Values That Protect Our Youth', titleAr: 'قيم تحمي شبابنا', icon: '🥋', tint: '#d9efe9', ready: true, bookOrder: true, questMax: 22,
     lessons: ['Listening: Good Manners with Parents', 'Reading: More Precious than Gold', 'Reading: Friendship (Shawqi Daif)', 'Poem: A Salute to Youth (Ahmed Shawqi)'],
     lessonsAr: ['آداب التعامل مع الوالدين (استماع)', 'أغلى من الذهب (قراءة)', 'الصداقة: شوقي ضيف (قراءة)', 'تحية للشباب: أحمد شوقي (شعر)'],
     questionsAr: 'arabic/questions_ap3u1_ar.js', art: 'arabic/ap3u1_art.js',

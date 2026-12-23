@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: الوحدة الأولى',
+    items: [
+      { text: 'وحدة جديدة «قيم تحمي شبابنا»: 4 دروس و256 سؤالًا', links: [{ label: 'قيم تحمي شبابنا', href: 'map.html', ch: 'ap3u1' }] },
+      { text: 'لعبة جديدة: ميدان الأخلاق', links: [{ label: 'ميدان الأخلاق', href: 'arabic-morals.html', ch: 'ap3u1' }] }
+    ] },
   { date: '2026-12-23', title: 'وقت أطول للأسئلة، وجولة السرعة بدون وقت',
     items: [
       { text: 'الأسئلة السريعة في صفحة الأسئلة: وقت أطول حسب طول السؤال (٢٠ أو ٢٥ ثانية، وللعلوم والرياضيات بالإنجليزية ٢٥ أو ٣٥ ثانية).' },
