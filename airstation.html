@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clean Air Station · Chemical Reactions and Their Environmental Effects</title>
+<title>Clean Air Station · Chemical Reactions and Their Environmental Impacts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t114042">
+<link rel="stylesheet" href="game_kit.css?v=20261223t115807">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Clean Air Station.</noscript>
-<script src="firebase-config.js?v=20261223t114042"></script>
-<script src="chapters.js?v=20261223t114042"></script>
-<script src="common.js?v=20261223t114042"></script>
-<script src="science/p2_art.js?v=20261223t114042"></script>
-<script src="game_kit.js?v=20261223t114042"></script>
+<script src="firebase-config.js?v=20261223t115807"></script>
+<script src="chapters.js?v=20261223t115807"></script>
+<script src="common.js?v=20261223t115807"></script>
+<script src="science/p2_art.js?v=20261223t115807"></script>
+<script src="game_kit.js?v=20261223t115807"></script>
 <script>
 (() => {
 'use strict';
-/* Clean Air Station · the game of Prep 3, Unit 1 "Chemical Reactions and Their Environmental Effects". Built on the shared game kit (game_kit.js).
+/* Clean Air Station · the game of Prep 3, Unit 1 "Chemical Reactions and Their Environmental Impacts". Built on the shared game kit (game_kit.js).
    The child WORKS the station: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
    Stage 1 (Warm Up): try four metals in dilute acid and read their activity from the bubbles (book pages 5-7).
-   Stage 2 (Missions): 1) choose the metal that recovers copper from copper sulfate, then silver from silver nitrate (pages 6, 8, 11);
+   Stage 2 (Missions): 1) choose the metal that recovers copper from copper sulphate, then silver from silver nitrate (pages 6, 8, 11);
                           boundary case: copper, which did nothing in the acid, does work with the silver solution
                        2) neutralize an alkali with acid, then an acid with alkali, watching the universal indicator (pages 9-10)
                        3) the burner valve: blue or yellow flame; boundary case: the holes are blocked, so opening the valve is not enough (pages 18-20)
-                       4) send each gas to the right device: catalytic converter or gas scrubber (pages 22-23)
+                       4) send each gas to the right device: catalytic converter or acid gas scrubber (pages 22-23)
    Stage 3 (Speed Round): smoking and its dangers, true or false (pages 25-32).
    Lab scenes are drawn in code; the pictures are generated (science/assets/p3r_*.webp, job p3u1 on branch images). */
 const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
@@ -61,7 +61,7 @@ function tubesScene() {
       for (let b = 0; b < M[k][3]; b++) { const y = 208 - ((b * 37 + sc.t * 90) % 84); s += `<circle cx="${f1(x - 14 + (b * 53) % 28)}" cy="${f1(y)}" r="${2 + b % 3}" fill="#fff" stroke="#6cbfe6" stroke-width="1"/>`; }
     }
     s += `<path d="M${x - 20} 62V196Q${x - 20} 216 ${x} 216Q${x + 20} 216 ${x + 20} 196V62" fill="none" stroke="#6aa9cc" stroke-width="3.4"/><path d="M${x - 25} 62H${x + 25}" stroke="#6aa9cc" stroke-width="4" stroke-linecap="round"/>`;
-    s += W(x, 264, mName(k), { fs: 14 });
+    s += W(x, 264, mName(k), { fs: T(11.5, 14) });
   });
   return s;
 }
@@ -75,7 +75,7 @@ function saltScene() {
     if (k > 0) { s += `<rect x="193" y="126" width="34" height="${f1(88)}" rx="6" fill="${dep}" opacity="${f1(k)}"/>`; for (let i = 0; i < 12; i++) s += `<circle cx="${150 + (i * 47) % 122}" cy="${f1(228 - (i % 3) * 5)}" r="${f1(5 * k)}" fill="${dep}"/>`; }
     s += W(210, 60, mName(sc.metal), { fs: 14 });
   }
-  return s + W(210, 266, cu ? T('Copper sulfate solution', 'محلول كبريتات النحاس') : T('Silver nitrate solution', 'محلول نترات الفضة'), { fs: 15 });
+  return s + W(210, 266, cu ? T('Copper sulphate solution', 'محلول كبريتات النحاس') : T('Silver nitrate solution', 'محلول نترات الفضة'), { fs: 15 });
 }
 /* ---------- mission 2: the universal indicator. ph runs from 0 (strong alkali) to 16 (strong acid); 8 is neutral ---------- */
 const SC = ['#6a3fb0', '#5f48b8', '#4f58c4', '#3f6bd0', '#3f82da', '#4a9ae2', '#5db3e6', '#4cc0cf', '#3fae49', '#a8d03a', '#dfdc30', '#f5d42c', '#f6bd2c', '#f49b2b', '#ef7a2c', '#e4552d', '#d4342c'];
@@ -126,7 +126,7 @@ let clipN = 0;
 function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#edf6fb"/><defs><clipPath id="${id}"><rect x="92" y="40" width="236" height="232" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="92" y="38" width="236" height="236" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="92" y="40" width="236" height="232" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
 const render = () => ({ tubes: tubesScene, salt: saltScene, neutral: neutralScene, flame: flameScene, gas: gasScene, photo: photoScene })[sc.mode]() + meter();
 
-const g = G4Game({ ch: 'p3u1', logo: '🏭', title: ['Clean Air Station', 'محطة الهواء النظيف'], sub: ['Unit 1 · Chemical Reactions and Their Environmental Effects', 'الوحدة 1 · التفاعلات الكيميائية وآثارها البيئية'],
+const g = G4Game({ ch: 'p3u1', logo: '🏭', title: ['Clean Air Station', 'محطة الهواء النظيف'], sub: ['Unit 1 · Chemical Reactions and Their Environmental Impacts', 'الوحدة 1 · التفاعلات الكيميائية وآثارها البيئية'],
   bg: 'science/assets/bg_p3u1.svg', bgc: '#d3ecfb', label: ['Reesho’s clean air station', 'محطة الهواء النظيف بتاعة ريشو'], render });
 const kw = g.kw;
 
@@ -162,12 +162,12 @@ async function stage1() {
   set({ used: { mg: true, zn: true, fe: true, cu: true } });
   g.say(T('All four are in. In which tube is the reaction the <b>fastest</b>? Tap it.', P('الأربعة نزلوا. في أي أنبوبة التفاعل <b>أسرع</b>؟ اضغط عليها.', 'الأربعة نزلوا. في أي أنبوبة التفاعل <b>أسرع</b>؟ اضغطي عليها.')), 'think');
   await g.spot(tubeSpots(), 'mg', { hint: T('Compare the number of bubbles.', P('قارن عدد الفقاعات.', 'قارني عدد الفقاعات.')),
-    ok: T(`${kw('Magnesium')} is the most active of the four: more bubbles in the same time.`, `${kw('الماغنسيوم')} أنشط الفلزات الأربعة: فقاعات أكتر في نفس الزمن.`) });
+    ok: T(`${kw('Magnesium')} is the most reactive of the four: more bubbles in the same time.`, `${kw('الماغنسيوم')} أنشط الفلزات الأربعة: فقاعات أكتر في نفس الزمن.`) });
   g.say(T('And which metal did <b>not</b> react at all? Tap it.', P('وأي فلز <b>لم يتفاعل</b> خالص؟ اضغط عليه.', 'وأي فلز <b>لم يتفاعل</b> خالص؟ اضغطي عليه.')), 'think');
   await g.spot(tubeSpots(), 'cu', { hint: T('Look for a tube with no bubbles.', P('دوّر على أنبوبة من غير فقاعات.', 'دوّري على أنبوبة من غير فقاعات.')),
-    ok: T(`${kw('Copper')} comes after hydrogen in the activity series, so it cannot replace the hydrogen of the acid.`, `${kw('النحاس')} يلي الهيدروجين في متسلسلة النشاط، فلا يمكنه أن يحل محل هيدروجين الحمض.`) });
+    ok: T(`${kw('Copper')} comes after hydrogen in the reactivity series, so it cannot replace the hydrogen of the acid.`, `${kw('النحاس')} يلي الهيدروجين في متسلسلة النشاط، فلا يمكنه أن يحل محل هيدروجين الحمض.`) });
   set({ mode: 'photo', img: 'p3r_mg' });
-  await ask(T('Magnesium is just as eager with oxygen. Which kind of reaction is 2Mg + O₂ → 2MgO?', `الماغنسيوم نشيط مع الأكسجين كمان. ما نوع التفاعل ${ltr('2Mg + O₂ → 2MgO')}؟`),
+  await ask(T('Magnesium is just as reactive with oxygen. Which kind of reaction is 2Mg + O₂ → 2MgO?', `الماغنسيوم نشيط مع الأكسجين كمان. ما نوع التفاعل ${ltr('2Mg + O₂ → 2MgO')}؟`),
     T('Direct combination', 'اتحاد مباشر'), [T('Decomposition', 'انحلال'), T('Double replacement', 'إحلال مزدوج')],
     T('Two substances before the arrow, one after it.', 'مادتين قبل السهم ومادة واحدة بعده.'),
     T(`Two substances joined into one compound: ${kw('direct combination')}.`, `مادتان اتحدتا وكوّنتا مركبًا واحدًا: ${kw('اتحاد مباشر')}.`));
@@ -182,11 +182,11 @@ const recover = (sol, list, good, why) => job(() => list.map((k, i) => ({ label:
 });
 async function mission1() {
   set({ mode: 'salt', sol: 'cu', metal: '', k: 0, react: false });
-  g.say(T(`Mission 1: a factory left this ${kw('blue copper sulfate')} water. Which metal will push the copper out so we can collect it?`,
+  g.say(T(`Mission 1: a factory left this ${kw('blue copper sulphate')} water. Which metal will push the copper out so we can collect it?`,
     P(`المهمة 1: مصنع ساب لنا المياه دي وفيها ${kw('كبريتات النحاس')}. اختر الفلز اللي يطرد النحاس من المحلول علشان نجمعه.`, `المهمة 1: مصنع ساب لنا المياه دي وفيها ${kw('كبريتات النحاس')}. اختاري الفلز اللي يطرد النحاس من المحلول علشان نجمعه.`)), 'point');
   await recover('cu', ['ag', 'zn', 'au'], 'zn', {
-    ok: T(`The blue colour fades and red copper settles: ${kw('zinc')} comes before copper in the activity series, so it replaces it.`, `اللون الأزرق يزول ويترسب النحاس الأحمر: ${kw('الخارصين')} يسبق النحاس في متسلسلة النشاط، فيحل محله.`),
-    no: n => T(`Nothing changed. ${n} comes after copper in the activity series. We need a metal before it.`, `المحلول زي ما هو! ${n} يلي النحاس في المتسلسلة. محتاجين فلز يسبق النحاس.`) });
+    ok: T(`The blue colour fades and red copper settles: ${kw('zinc')} comes before copper in the reactivity series, so it replaces it.`, `اللون الأزرق يزول ويترسب النحاس الأحمر: ${kw('الخارصين')} يسبق النحاس في متسلسلة النشاط، فيحل محله.`),
+    no: n => T(`Nothing changed. ${n} comes after copper in the reactivity series. We need a metal before it.`, `المحلول زي ما هو! ${n} يلي النحاس في المتسلسلة. محتاجين فلز يسبق النحاس.`) });
   await g.next();
   set({ metal: 'zn', react: true, k: 1 });   // also right after a resumed game
   await ask(T('Zn → Zn²⁺ + 2e⁻. What happened to the zinc?', `${ltr('Zn → Zn²⁺ + 2e⁻')}<br>إيه اللي حصل للخارصين؟`),
@@ -255,8 +255,8 @@ async function mission3() {
   g.say(T('Another stove. Its valve is wide open, but the flame is yellow! Fix it.', P('موقد تاني. صمامه مفتوح على الآخر، ومع ذلك لهبه أصفر! صلّحه.', 'موقد تاني. صمامه مفتوح على الآخر، ومع ذلك لهبه أصفر! صلّحيه.')), 'think');
   await burnerJob(true); await g.next();
   set({ mode: 'flame', air: 1, clog: false, soot: 1, heat: .3 });
-  await ask(T('Which poisonous gas with no colour or smell can come from this flame?', 'أي غاز سام بلا لون ولا رائحة ممكن يطلع من اللهب ده؟'),
-    T('Carbon monoxide', 'أول أكسيد الكربون'), [T('Carbon dioxide', 'ثاني أكسيد الكربون'), T('Water vapour', 'بخار الماء')],
+  await ask(T('Which toxic gas with no colour or smell can come from this flame?', 'أي غاز سام بلا لون ولا رائحة ممكن يطلع من اللهب ده؟'),
+    T('Carbon monoxide', 'أول أكسيد الكربون'), [T('Carbon dioxide', 'ثاني أكسيد الكربون'), T('Water vapor', 'بخار الماء')],
     T('It forms when there is not enough oxygen.', 'بيتكوّن لما الأكسجين يقل.'),
     T(`${kw('Carbon monoxide')} forms in incomplete combustion.`, `${kw('أول أكسيد الكربون')} يتكون عند الاحتراق غير التام.`));
   await win(3);
@@ -271,7 +271,7 @@ const route = (gas, good, ok, no) => { set({ mode: 'gas', gas, dev: '', out: 0 }
 async function mission4() {
   const noAcid = T('An acidic spray does not neutralize an acidic gas, so it came out of the chimney.', 'الرذاذ الحمضي لا يعادل غازًا حمضيًا، فخرج الغاز من المدخنة.');
   set({ mode: 'gas', gas: 'so2', dev: '', out: 0 });
-  g.say(T(`Mission 4: clean the smoke. This factory gives off ${kw('sulfur dioxide')}, an acidic gas. Which device do we fit?`,
+  g.say(T(`Mission 4: clean the smoke. This factory gives off ${kw('sulphur dioxide')}, an acidic gas. Which device do we fit?`,
     P(`المهمة 4: ننضّف الدخان. المصنع ده بيطلّع ${kw('ثاني أكسيد الكبريت')}، وهو غاز حمضي. ركّب الجهاز المناسب.`, `المهمة 4: ننضّف الدخان. المصنع ده بيطلّع ${kw('ثاني أكسيد الكبريت')}، وهو غاز حمضي. ركّبي الجهاز المناسب.`)), 'point');
   await route('so2', 'wash', T(`The ${kw('alkaline spray')} neutralized the acidic gas into safe salts.`, `${kw('الرذاذ القلوي')} عادل الغاز الحمضي، فترسب كأملاح آمنة.`),
     { acid: noAcid, conv: T('The converter treats carbon monoxide and nitrogen oxides in cars. This acidic gas got out.', 'المحول الحفزي بيعالج أول أكسيد الكربون وأكاسيد النيتروجين في السيارات. الغاز الحمضي ده خرج زي ما هو.') });
@@ -285,7 +285,7 @@ async function mission4() {
   await ask(T('Some smoke needs no device, only a better decision! What does burning rice straw form?', 'فيه دخان حله مش جهاز، حله قرار! حرق قش الأرز بيكوّن إيه؟'),
     T('The black cloud', 'السحابة السوداء'), [T('Pure oxygen', 'أكسجين نقي'), T('Hard water', 'الماء العسر')],
     T('Thick smoke with carbon particles.', 'دخان كثيف فيه جسيمات كربون.'),
-    T(`The ${kw('black cloud')} lowers visibility and makes breathing hard.`, `${kw('السحابة السوداء')} تقلل مدى الرؤية وتسبب صعوبة في التنفس.`));
+    T(`The ${kw('black cloud')} reduces visibility and makes breathing hard.`, `${kw('السحابة السوداء')} تقلل مدى الرؤية وتسبب صعوبة في التنفس.`));
   await win(4);
 }
 async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); }
@@ -297,10 +297,10 @@ async function stage3() {
   const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic(n) });
   const items = [
     it('p3r_passive', 'y', 'Smoke harms people who do not smoke', 'الدخان يضر غير المدخنين', 'This is passive smoking.', 'ده التدخين السلبي.'),
-    it('p3r_vape', 'n', 'Electronic smoking is safe', 'التدخين الإلكتروني آمن', 'It harms the lungs and the heart, and its nicotine speeds up addiction.', 'يسبب أضرارًا بالغة للرئتين والقلب، ونيكوتينه يسرّع الإدمان.'),
+    it('p3r_vape', 'n', 'Vaping is safe', 'التدخين الإلكتروني آمن', 'It harms the lungs and the heart, and its nicotine speeds up addiction.', 'يسبب أضرارًا بالغة للرئتين والقلب، ونيكوتينه يسرّع الإدمان.'),
     it('p3r_leaves', 'y', 'Tobacco leaves contain nicotine', 'أوراق التبغ تحتوي على النيكوتين', 'It is the substance that causes addiction.', 'هو المادة المسببة للإدمان.'),
     it('p3r_lungs', 'n', 'Tar makes the lungs more elastic', 'القطران يزيد مرونة الرئتين', 'The lungs lose their elasticity.', 'الرئتان تفقدان مرونتهما.'),
-    it('p3r_butts', 'y', 'Cigarette butts pollute water and soil', 'أعقاب السجائر تلوث الماء والتربة', 'Harmful chemicals leak out of them.', 'تتسرب منها مواد كيميائية ضارة.'),
+    it('p3r_butts', 'y', 'Cigarette butts pollute water and soil', 'أعقاب السجائر تلوث الماء والتربة', 'Harmful chemicals leach out of them.', 'تتسرب منها مواد كيميائية ضارة.'),
     it('p3r_blood', 'n', 'Carbon monoxide raises the oxygen in the blood', 'أول أكسيد الكربون يزيد الأكسجين في الدم', 'It binds to hemoglobin, so less oxygen is carried.', 'يرتبط بالهيموجلوبين فتقل نسبة الأكسجين المحمولة.'),
     it('p3r_ash', 'y', 'Cigarette ash contains minerals such as calcium', 'رماد السيجارة به معادن مثل الكالسيوم', 'They do not evaporate and give the ash its colour.', 'معادن غير متطايرة تعطي الرماد لونه.'),
     it('p3r_heart', 'n', 'Nicotine lowers the heart rate', 'النيكوتين يقلل ضربات القلب', 'It raises the heart rate and the blood pressure.', 'يزيد معدل ضربات القلب وضغط الدم.'),
@@ -318,7 +318,7 @@ g.run({
     P(`أهلًا يا <b>${g.name()}</b>! إنت مدير محطة الهواء النظيف النهارده. قدامك أربع مهمات، وكل مهمة بتخضّر ورقة شجر.`, `أهلًا يا <b>${g.name()}</b>! إنتي مديرة محطة الهواء النظيف النهارده. قدامك أربع مهمات، وكل مهمة بتخضّر ورقة شجر.`)),
   stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
   done: { title: T('The air is clean!', 'الهواء بقى نضيف!'),
-    text: T('The activity series predicts replacement reactions, neutralization gives a salt and water, enough oxygen gives complete combustion, and every gas has its device. The best protection from smoking is not to start.',
+    text: T('The reactivity series predicts replacement reactions, neutralization gives a salt and water, enough oxygen gives complete combustion, and every gas has its device. The best protection from smoking is not to start.',
       'متسلسلة النشاط بتتنبأ بتفاعلات الإحلال، والتعادل ينتج ملحًا وماء، والأكسجين الكافي يعطي احتراقًا تامًا، ولكل غاز جهاز يعالجه. وأفضل وقاية من التدخين ألا تبدأه أبدًا.') }
 }).catch(err => console.error(err));
 })();

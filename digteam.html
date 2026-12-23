@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fossil Expedition · History of Planet Earth</title>
+<title>Fossil Expedition · Dating Planet Earth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t114042">
+<link rel="stylesheet" href="game_kit.css?v=20261223t115807">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Fossil Expedition.</noscript>
-<script src="firebase-config.js?v=20261223t114042"></script>
-<script src="chapters.js?v=20261223t114042"></script>
-<script src="common.js?v=20261223t114042"></script>
-<script src="science/p2_art.js?v=20261223t114042"></script>
-<script src="game_kit.js?v=20261223t114042"></script>
+<script src="firebase-config.js?v=20261223t115807"></script>
+<script src="chapters.js?v=20261223t115807"></script>
+<script src="common.js?v=20261223t115807"></script>
+<script src="science/p2_art.js?v=20261223t115807"></script>
+<script src="game_kit.js?v=20261223t115807"></script>
 <script>
 (() => {
 'use strict';
-/* Fossil Expedition · the game of Prep 3, Unit 4 "History of Planet Earth". Built on the shared game kit (game_kit.js).
+/* Fossil Expedition · the game of Prep 3, Unit 4 "Dating Planet Earth". Built on the shared game kit (game_kit.js).
    The child leads a dig team: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
    Stage 1 (Warm Up): tap the trace fossil (book page 87); tap the oldest layer (pages 89, 99).
    Stage 2 (Missions): 1) preserve a fish: ice keeps the flesh; boundary case: mud too late (page 86)
@@ -143,7 +143,7 @@ let clipN = 0;
 function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#fbf0dc"/><defs><clipPath id="${id}"><rect x="94" y="44" width="232" height="230" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="94" y="43" width="232" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="94" y="44" width="232" height="230" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
 const render = () => ({ cards: cardsScene, layers: layersScene, keep: keepScene, clay: clayScene, cliffs: cliffsScene, guide: guideScene, pile: pileScene, peak: peakScene, lab: labScene, bones: bonesScene, photo: photoScene })[sc.mode]() + meter();
 
-const g = G4Game({ ch: 'p3u4', logo: '🦴', title: ['Fossil Expedition', 'بعثة البحث عن الحفريات'], sub: ['Unit 4 · History of Planet Earth', 'الوحدة 4 · تأريخ كوكب الأرض'],
+const g = G4Game({ ch: 'p3u4', logo: '🦴', title: ['Fossil Expedition', 'بعثة البحث عن الحفريات'], sub: ['Unit 4 · Dating Planet Earth', 'الوحدة 4 · تأريخ كوكب الأرض'],
   bg: 'science/assets/bg_p3u4.svg', bgc: '#f6e6c8', label: ['Reesho’s fossil expedition', 'بعثة ريشو للبحث عن الحفريات'], render });
 const kw = g.kw;
 
