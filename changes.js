@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: الوحدة الثالثة',
+    items: [
+      { text: 'وحدة جديدة «أنا والمستقبل»: 4 دروس و272 سؤالًا', links: [{ label: 'أنا والمستقبل', href: 'map.html', ch: 'ap3u3' }] },
+      { text: 'لعبة جديدة: ورشة المستقبل', links: [{ label: 'ورشة المستقبل', href: 'arabic-workshop.html', ch: 'ap3u3' }] },
+      { text: '14 سؤالًا جديدًا من نصوص الاستماع في الوحدة الثانية', links: [{ label: 'نحو تفكير سليم', href: 'map.html', ch: 'ap3u2' }] }
+    ] },
   { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: أسئلة نصوص الاستماع',
     items: [
       { text: '21 سؤالًا جديدًا في الدرس الأول من نصوص الاستماع (الوحدة الآن 277 سؤالًا)', links: [{ label: 'قيم تحمي شبابنا', href: 'map.html', ch: 'ap3u1' }] }

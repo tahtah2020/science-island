@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop of the Future · Me and the Future</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t230142">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Workshop of the Future.</noscript>
+<script src="firebase-config.js?v=20261223t230142"></script>
+<script src="chapters.js?v=20261223t230142"></script>
+<script src="common.js?v=20261223t230142"></script>
+<script src="game_kit.js?v=20261223t230142"></script>
+<script>
+(() => {
+'use strict';
+/* Workshop of the Future · the game of «أنا والمستقبل» (Arabic prep 3, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the hamza at the end of the word: pick the right spelling (lessons 2 and 3)
+   Stage 2 (Missions): 1 the future and the machine (lesson 1) · 2 your craft is in your hands (lesson 2) · 3 Egypt's farming future (lesson 3) · 4 make your glory (lesson 4) · 5 forming the noun of time and the noun of instrument (lessons 2-3)
+   Stage 3 (Speed Round): noun of time or noun of instrument (lessons 2-3)
+   No people in the pictures (never draw Al-Rusafi, Edison or Ibn Khaldun). EVERY question has a generated picture (arabic/assets/p3c_*.webp), chosen so it never shows the answer. */
+
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'p3c_g_1' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#dcd6f2"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#bdb2e3" stroke="#8f82c4" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#efecfa"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#b9b0dc" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap3u3', logo: '🚀', title: ['Workshop of the Future', 'ورشة المستقبل'], sub: ['Unit 3 · Me and the Future', 'الوحدة 3 · أنا والمستقبل'],
+  bg: 'arabic/assets/bg_ap3u3.svg', bgc: '#e4e0f5', label: ['Workshop of the Future', 'ورشة المستقبل'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture goes with the sentence; the student picks the right spelling of the hamza */
+const WORDS = [
+  ['p3c_g_1', '___ نهضة الوطن بالعمل.', ['تبدأ', 'تبدؤ'], 'قبلها فتح، فتُكتب على ألف.', 'انطق الدال: ما حركتها؟'],
+  ['p3c_g_8', 'يسهم العلم في ___ المستقبل.', ['بناء', 'بنائ'], 'قبلها حرف مد، فتُكتب على السطر.', 'انظر إلى الألف قبل الهمزة.'],
+  ['p3c_g_3', 'نستمتع بالهواء على ___ البحر.', ['شاطئ', 'شاطأ'], 'قبلها كسر، فتُكتب على ياء.', 'انطق الطاء: ما حركتها؟'],
+  ['p3c_g_4', 'إتقان العمل ___ من النجاح.', ['جزء', 'جزأ'], 'قبلها حرف ساكن، فتُكتب على السطر.', 'هل على الزاي حركة؟'],
+  ['p3c_g_2', 'لا يليق ___ بالعامل الماهر.', ['التباطؤ', 'التباطأ'], 'قبلها ضم، فتُكتب على واو.', 'انطق الطاء: ما حركتها؟'],
+  ['p3c_g_6', '___ العامل الدلو بالماء.', ['ملأ', 'ملئ'], 'قبلها فتح، فتُكتب على ألف.', 'من الذي ملأ الدلو؟ انطق اللام: ما حركتها؟'],
+  ['p3c_g_5', 'تمنحنا المدفأة ___ في الشتاء.', ['الدفء', 'الدفأ'], 'قبلها حرف ساكن، فتُكتب على السطر.', 'هل على الفاء حركة؟'],
+  ['p3c_g_7', 'البحر ___ في الصباح.', ['هادئ', 'هادؤ'], 'قبلها كسر، فتُكتب على ياء.', 'انطق الدال: ما حركتها؟']
+];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Workshop of the Future! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك في ورشة المستقبل! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ في ورشة المستقبل! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Think of the letter before the hamza.', hint), ok: T('Right!', `صحيح! ${why}`) });
+  }
+}
+const Q = (img, en, ar, options, hintEn, hintAr, okAr, face) => async () => {
+  set(img); g.say(T(en, ar), face || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right.', okAr || 'صحيح!') });
+};
+async function stage2() {
+  const run = async list => { for (const f of list) await f(); };
+  /* Mission 1 · the future and the machine (lesson 1) */
+  await run([
+    Q('p3c_g_m1a', "Mission 1: a machine can design a painting. Where does human creativity come from?", "المهمة ١: قد تصمم الآلة لوحة. من أين ينبع إبداع الإنسان؟", ["من وجدانه وتجاربه", "من البيانات الجامدة", "من سرعة الأجهزة"], "The machine has no heart.", "مصدره شيء لا تملكه الآلة.", "صحيح! وتلك هي النبضة الحية.", 'point'),
+    Q('p3c_g_m1b', "How did the text describe total reliance on the machine?", "بم وصف النص الاعتماد الكلي على الآلة؟", ["استقالة مبكرة لعقولنا", "بداية جديدة لمواهبنا", "انتصار كبير لأفكارنا"], "What if the mind leaves its job?", "ماذا لو ترك العقل عمله؟", "صحيح! فالآلة مساعد، وليست بديلًا."),
+    Q('p3c_g_m1c', "When is our choice a sound one?", "متى يكون اختيارنا سليمًا؟", ["إذا جمع بين الإمكانات والشغف", "إذا وافق ما اختاره الأصدقاء", "إذا قررته الآلة بدلًا منا"], "What you can do and what you love.", "ما تقدر عليه، مع ما تحبه.", "صحيح! ومعه إنصات لنصح أهل الخبرة.")
+  ]);
+  /* Mission 2 · your craft is in your hands (lesson 2) */
+  await run([
+    Q('p3c_g_m2a', "Mission 2: what does «رصين» mean?", "المهمة ٢: «نظام تعليمي فني رصين». معنى «رصين»:", ["محكم", "سريع", "مرن"], "Every part is in its place.", "كل جزء فيه في مكانه.", "صحيح! وهو سر تفوق الدول الصناعية.", 'point'),
+    Q('p3c_g_m2b', "Edison's teachers thought he was a slow learner. What supported him?", "ظن معلمو إديسون أنه بطيء التعلم. ما الذي دعمه؟", ["إيمان والدته بقدراته", "ثروة أسرته الكبيرة", "شهرة مدرسته القديمة"], "Someone at home did not give up on him.", "في بيته من لم يتخلَّ عنه.", "صحيح! فنما لديه حب التجربة والاكتشاف."),
+    Q('p3c_g_m2c', "Technical education is a bridge between…", "التعليم الفني جسر يربط بين:", ["العلم والتطبيق", "اللعب والراحة", "الحفظ والنسيان"], "You learn it, then you do it by hand.", "تتعلم، ثم تنفّذ بيدك.", "صحيح! فهو دراسة علمية وتدريب عملي."),
+    Q('p3c_g_m2d', "The singular of «سواعد» is…", "«ثمرة سواعد بارعة». مفرد «سواعد»:", ["ساعد", "مساعد", "سعيد"], "A part of the arm.", "جزء من الذراع.", "صحيح! والمراد بها الأيدي العاملة.")
+  ]);
+  /* Mission 3 · Egypt's future in farming (lesson 3) */
+  await run([
+    Q('p3c_g_m3a', "Mission 3: what is our country's future built with?", "المهمة ٣: بم يُبنى مستقبل بلادنا؟", ["بالتفكير والتخطيط والعمل", "بالأماني والأحلام الكثيرة", "بالحظ وانتظار المصادفة"], "Wishes alone do not grow wheat.", "هل ينبت القمح بالتمني؟", "صحيح! لا بالأماني وحدها.", 'point'),
+    Q('p3c_g_m3b', "What is the biggest challenge for these projects?", "ما التحدي الأكبر أمام المشروعات الزراعية؟", ["توفير مصادر ري دائمة", "نقص الأراضي الصحراوية", "كثرة الأيدي العاملة"], "No plant lives without it.", "ما الذي لا يحيا الزرع بدونه؟", "صحيح! وواجهته مصر بالمعالجة والري الحديث."),
+    Q('p3c_g_m3c', "The new cities ease «التكدس». What does it mean?", "تخفف المدن الجديدة «التكدس» في الوادي والدلتا. معنى «التكدس»:", ["التزاحم الشديد", "الجفاف الطويل", "البناء الحديث"], "Too many people in a small place.", "ناس كثيرون في مكان ضيق.", "صحيح! والطرق تربط الواحات بالموانئ."),
+    Q('p3c_g_m3d', "The opposite of «الجائر» in «السحب الجائر» is…", "مضاد «الجائر» في «السحب الجائر» من الآبار:", ["الرشيد", "الزائد", "الشديد"], "Using water wisely.", "استهلاك فيه عقل ونظام.", "صحيح! ولذلك تُراعى المسافات بين الآبار.")
+  ]);
+  /* Mission 4 · make your glory with your own hand (lesson 4) */
+  await run([
+    Q('p3c_g_m4a', "Mission 4: what does Al-Rusafi call for?", "المهمة ٤: إلى أي شيء يدعو الشاعر معروف الرصافي؟", ["بناء مجد جديد بالعمل", "الاكتفاء بمجد الآباء", "نسيان التاريخ كله"], "Think of the title of the lesson.", "راجع عنوان النص.", "صحيح! يضاف إلى المجد الموروث.", 'point'),
+    Q('p3c_g_m4b', "How are «طريف» and «تليد» related?", "ما العلاقة بين «طريف» و«تليد»؟", ["تضاد", "ترادف", "تعليل"], "One is new and the other is inherited.", "الأول حديث، والآخر موروث.", "صحيح! والتضاد يوضح المعنى ويؤكده."),
+    Q('p3c_g_m4c', "«فوجّه وجه عزمك» is what kind of style?", "«فوجّه وجه عزمك نحو آتٍ». أسلوب إنشائي نوعه:", ["أمر", "نهي", "استفهام"], "The poet asks you to do something.", "يطلب منك الشاعر أن تفعل.", "صحيح! وغرضه النصح والإرشاد."),
+    Q('p3c_g_m4d', "Who are the best of people for the poet?", "من خير الناس في نظر الشاعر؟", ["من جمع بين الأصل والإنجاز", "من اكتفى بنسب آبائه", "من افتخر بنفسه كثيرًا"], "An old honour with something new.", "شرف قديم، ومعه شيء جديد.", "صحيح! فتشهد له مكارمه.")
+  ]);
+  /* Mission 5 · forming the noun of time and the noun of instrument (lessons 2-3) */
+  await run([
+    Q('p3c_g_m5a', "Mission 5: the noun of time of «يغرِس» is…", "المهمة ٥: «الطفولة ___ القيم». اسم الزمان من «يغرِس»:", ["مَغرِس", "مَغرَس", "مِغرَس"], "The present tense has a kasra on its middle letter.", "المضارع مكسور العين.", "صحيح! على وزن «مفعِل».", 'point'),
+    Q('p3c_g_m5b', "The noun of time of «افتتح» is…", "«الصباح ___ الأعمال». اسم الزمان من «افتتح»:", ["مُفتتَح", "مُفتتِح", "مِفتاح"], "The letter before the last takes a fatha.", "ميم مضمومة، وافتح ما قبل الآخر.", "صحيح! لأنه من غير الثلاثي."),
+    Q('p3c_g_m5c', "The noun of instrument of «نشر» on «مِفعال» is…", "«قطع النجار الخشب بـ___». اسم الآلة من «نشر»:", ["المِنشار", "الناشِر", "المَنشور"], "It is on the pattern «مِفعال».", "على وزن «مِفعال».", "صحيح! ومثله: مِصباح، ومِقياس."),
+    Q('p3c_g_m5d', "Which noun of instrument has no verb?", "أي كلمة اسم آلة جامد، لا فعل له؟", ["فأس", "مِبرد", "مِكنسة"], "Try to find a verb for each word.", "حاول أن تجد فعلًا لكل كلمة.", "صحيح! ومثله: قلم، وسيف.")
+  ]);
+}
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`الربيع ${C('مَوسِم')} الزهور`, 't', 1],
+  [`قصّ الخياط القماش بـ${C('المِقص')}`, 'o', 2],
+  [`الفجر ${C('مَطلَع')} النور`, 't', 3],
+  [`حفظت الأم الطعام في ${C('الثلاجة')}`, 'o', 4],
+  [`الصباح ${C('مُنطلَق')} العمال`, 't', 5],
+  [`رأى البحار الجزيرة بـ${C('المِنظار')}`, 'o', 6],
+  [`المساء ${C('مُلتقى')} الأسرة`, 't', 7],
+  [`كتبت رسالة إلى صديقي بـ${C('القلم')}`, 'o', 8],
+  [`الليل ${C('مُستراح')} الأبدان`, 't', 9],
+  [`هيّأ الفلاح الأرض بـ${C('الفأس')}`, 'o', 10],
+  [`الخريف ${C('مَوعِد')} بدء الدراسة`, 't', 11],
+  [`أنجز الطالب بحثه بـ${C('الحاسوب')}`, 'o', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/p3c_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('p3c_g_2');
+  await g.speedRound({ rounds: 12, items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 't' ? T('It names the time of the action: a noun of time.', 'يدل على زمان وقوع الفعل، فهو اسم زمان.') : T('It names the tool of the action: a noun of instrument.', 'يدل على أداة يُؤدى بها الفعل، فهو اسم آلة.') })),
+    buttons: [{ label: T('Time · اسم زمان', 'اسم زمان'), value: 't', c: 0 }, { label: T('Instrument · اسم آلة', 'اسم آلة'), value: 'o', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة:'),
+    intro: T('Speed Round! Is the highlighted word a noun of time (اسم زمان) or a noun of instrument (اسم آلة)?', 'جولة السرعة! هل الكلمة المظللة اسم زمان أم اسم آلة؟'),
+    think: T('Does it tell you when, or with what?', 'هل تجيب عن «متى» أم عن «بمَ»؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Workshop of the Future: the final hamza, your craft, Egypt's farms, Al-Rusafi's poem, and the nouns of time and instrument.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل ورشة المستقبل: الهمزة المتطرفة، وحرفتك بين يديك، ومستقبل مصر في الزراعة، وقصيدة الرصافي، واسم الزمان واسم الآلة.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي ورشة المستقبل: الهمزة المتطرفة، وحرفتك بين يديك، ومستقبل مصر في الزراعة، وقصيدة الرصافي، واسم الزمان واسم الآلة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')),
+    text: T('You can now write the final hamza, tell the noun of time from the noun of instrument, and explain how the future is built with work. Next, try the questions of this unit.',
+      P('أصبحت تكتب الهمزة المتطرفة، وتميّز اسم الزمان من اسم الآلة، وتعرف كيف يُبنى المستقبل بالعمل. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تكتبين الهمزة المتطرفة، وتميّزين اسم الزمان من اسم الآلة، وتعرفين كيف يُبنى المستقبل بالعمل. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
