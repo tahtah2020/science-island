@@ -151,3 +151,8 @@ build('ap2u3', book(200, 1000, 1.8) + pencil(300, 1050, 1.3) + flower(1000, 300,
 /* Prep 3 · Unit 1 «قيم تحمي شبابنا»: a trophy (the champion), flowers (friendship), flags and a gate (building the homeland), a book, a tree */
 build('ap3u1', trophy(200, 1000, 1.9) + flower(300, 1050, 1.4) + flag(1000, 300, 1.6) + book(250, 340, 1.4) + tree(660, 1140, 1.5) + flower(1060, 520, 1.6) + gate(130, 580, 1.2),
   `${trophy(300, 770, 2.3)}${flower(560, 790, 2.3)}${flag(900, 770, 2.1)}${book(1180, 790, 2)}`);
+
+/* Prep 3 · Unit 2 «نحو تفكير سليم»: a lighthouse (the mind), books (reading), a hive (the creative mind in «نمل ونحل»), a pencil, a tree, a gate */
+const lighthouse = (x, y, k) => g(x, y, k, `${shadow}<path d="M0 -70l-70 -16v32zM0 -70l70 -16v32z" fill="#ffe08a" opacity=".75"/><path d="M-16 -52h32l8 80h-48z" fill="#fffaf0" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-18.5 -28h37l2 20h-41zM-22.5 12h45l1.6 16h-48.2z" fill="#e2603f"/><path d="M-16 -52h32l8 80h-48z" fill="none" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><rect x="-13" y="-82" width="26" height="28" rx="4" fill="#f2b134" stroke="${K}" stroke-width="3"/><path d="M-19 -82l19 -18l19 18z" fill="#e2603f" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`);
+build('ap3u2', lighthouse(200, 1000, 1.8) + book(310, 1060, 1.3) + hive(1000, 300, 1.5) + book(250, 340, 1.4) + lighthouse(660, 1130, 1.3) + tree(1060, 520, 1.5) + gate(130, 580, 1.2),
+  `${lighthouse(300, 770, 2.2)}${book(560, 790, 2.2)}${hive(900, 770, 2.1)}${pencil(1180, 790, 2)}`);

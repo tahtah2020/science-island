@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse of the Mind · Towards Sound Thinking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t210455">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Lighthouse of the Mind.</noscript>
+<script src="firebase-config.js?v=20261223t210455"></script>
+<script src="chapters.js?v=20261223t210455"></script>
+<script src="common.js?v=20261223t210455"></script>
+<script src="game_kit.js?v=20261223t210455"></script>
+<script>
+(() => {
+'use strict';
+/* Lighthouse of the Mind · the game of «نحو تفكير سليم» (Arabic prep 3, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the hamza at the start and in the middle of the word: pick the right spelling (lessons 2 and 3)
+   Stage 2 (Missions): 1 the fruit of reading (lesson 1) · 2 the best of blessings (lesson 2) · 3 the best companion (lesson 3) · 4 the crown of virtues (lesson 4) · 5 forming the exaggeration form and the noun of place (lessons 2-3)
+   Stage 3 (Speed Round): exaggeration form or noun of place (lessons 2-3)
+   No people in the pictures (never draw Imam Ali or Ahmed Zaki). EVERY question has a generated picture (arabic/assets/p3b_*.webp), chosen so it never shows the answer. */
+
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { mode: 'photo', img: 'p3b_g_1' };
+const VW = 420, VH = 280;
+const ground = `<rect y="214" width="${VW}" height="66" fill="#f3e3c0"/><path d="M0 238q100 -14 210 0t210 0v20q-100 14 -210 0t-210 0z" fill="#e8c98a" stroke="#c9a05a" stroke-width="2"/>`;
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#fdf1d8"/>` + ground + `<clipPath id="ph"><rect x="80" y="10" width="260" height="260" rx="22"/></clipPath><image href="arabic/assets/${sc.img}.webp" x="80" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="80" y="10" width="260" height="260" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ap3u2', logo: '💡', title: ['Lighthouse of the Mind', 'منارة العقل'], sub: ['Unit 2 · Towards Sound Thinking', 'الوحدة 2 · نحو تفكير سليم'],
+  bg: 'arabic/assets/bg_ap3u2.svg', bgc: '#fde7c2', label: ['Lighthouse of the Mind', 'منارة العقل'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+
+/* Warm Up: the picture goes with the sentence; the student picks the right spelling of the hamza */
+const WORDS = [
+  ['p3b_g_1', '___ الخرافة سببه قلة العلم.', ['انتشار', 'إنتشار'], 'همزة وصل، فتُكتب ألفًا بلا همزة.', 'مصدر فعل خماسي: انتشر.'],
+  ['p3b_g_8', 'يرتفع قدر الإنسان بحسن ___ عقله.', ['استخدام', 'إستخدام'], 'همزة وصل، فتُكتب ألفًا بلا همزة.', 'مصدر فعل سداسي: استخدم.'],
+  ['p3b_g_2', 'لا تنشر خبرًا قبل ___ من صدقه.', ['التأكد', 'التؤكد'], 'الهمزة مفتوحة بعد فتح، فتُكتب على ألف.', 'ما حركة الهمزة؟ وما حركة ما قبلها؟'],
+  ['p3b_g_6', 'وُضع على ___ الفائز تاج من الذهب.', ['رأس', 'رئس'], 'الهمزة ساكنة بعد فتح، فتُكتب على ألف.', 'الراء مفتوحة، والهمزة ساكنة.'],
+  ['p3b_g_3', 'التفكير الرشيد يقود إلى ___ واضحة.', ['رؤية', 'رأية'], 'الهمزة ساكنة بعد ضم، فتُكتب على واو.', 'انطق الراء: ما حركتها؟'],
+  ['p3b_g_4', '___ العامل واجبه بإخلاص.', ['يؤدي', 'يأدي'], 'الهمزة مفتوحة بعد ضم، فتُكتب على واو.', 'انطق الياء الأولى: ما حركتها؟'],
+  ['p3b_g_7', 'أصبحت ___ التعلم كثيرة.', ['وسائل', 'وساءل'], 'الهمزة مكسورة، فتُكتب على ياء.', 'ما حركة الهمزة نفسها؟'],
+  ['p3b_g_5', 'نتطلع إلى ___ نظيفة.', ['بيئة', 'بيأة'], 'الهمزة مسبوقة بياء ساكنة، فتُكتب على ياء.', 'انظر إلى الحرف قبل الهمزة.']
+];
+async function stage1() {
+  for (let i = 0; i < WORDS.length; i++) {
+    const [img, q, opts, why, hint] = WORDS[i];
+    set(img);
+    g.say(i === 0 ? T(`Welcome to the Lighthouse of the Mind! Look at the picture and pick the right spelling: ${q}`, P(`أهلًا بك في منارة العقل! انظر إلى الصورة، واختر الكتابة الصحيحة: ${kw(q)}`, `أهلًا بكِ في منارة العقل! انظري إلى الصورة، واختاري الكتابة الصحيحة: ${kw(q)}`))
+      : T(`And this one: ${q}`, `والآن: ${kw(q)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: opts, correct: opts[0], hint: T('Think of the vowels of the hamza and the letter before it.', hint), ok: T('Right!', `صحيح! ${why}`) });
+  }
+}
+const Q = (img, en, ar, options, hintEn, hintAr, okAr, face) => async () => {
+  set(img); g.say(T(en, ar), face || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right.', okAr || 'صحيح!') });
+};
+async function stage2() {
+  const run = async list => { for (const f of list) await f(); };
+  /* Mission 1 · the fruit of reading (lesson 1) */
+  await run([
+    Q('p3b_g_m1a', "Mission 1: what is the main idea of «ثمرة القراءة»?", "المهمة ١: ما الفكرة الرئيسة لنص «ثمرة القراءة»؟", ["القراءة الواعية تحمي العقول", "القراءة السريعة تكفي الطلاب", "البحث السريع يغني عن الكتب"], "Think of the benefit of understanding.", "ابحث عن فائدة الفهم والتأمل.", "صحيح! وتسهم في بناء الشخصية.", 'point'),
+    Q('p3b_g_m1b', "What may too much reliance on search engines bring to our minds?", "بم قد يصيب الاعتماد المفرط على محركات البحث عقولنا؟", ["بالكسل", "بالنشاط", "بالإبداع"], "What happens to a muscle we never use?", "ماذا يحدث لعضلة لا نستعملها؟", "صحيح! فالإجابة الجاهزة لا تدرّب العقل."),
+    Q('p3b_g_m1c', "«يحوّل المعرفة إلى سلوك نافع»: which value is this?", "القيمة المستفادة من «يحوّل المعرفة إلى سلوك نافع»:", ["تطبيق العلم", "حب الثقافة", "دقة الملاحظة"], "Behaviour is something we do.", "السلوك عمل نقوم به.", "صحيح! وهذه هي ثمرة القراءة.")
+  ]);
+  /* Mission 2 · the best of blessings (lesson 2) */
+  await run([
+    Q('p3b_g_m2a', "Mission 2: what does «يبدّد» mean?", "المهمة ٢: «العقل كالمصباح يبدّد ظلمات الجهل». معنى «يبدّد»:", ["يزيل", "يزيد", "يجمع"], "What does light do to darkness?", "ماذا يفعل الضوء بالظلام؟", "صحيح! يزيل ويمحو.", 'point'),
+    Q('p3b_g_m2b', "To what did Zaki Naguib Mahmoud compare the mind?", "بم شبّه زكي نجيب محمود العقل؟", ["بمنارة نضيئها", "بوعاء نملؤه", "بسيف نحمله"], "It shows us our own way.", "شيء يكشف لنا طريقنا.", "صحيح! فالعقل ليس وعاء نملؤه بأقوال غيرنا."),
+    Q('p3b_g_m2c', "What does a person with wrong thinking follow without checking?", "وراء أي شيء ينساق صاحب التفكير الخطأ دون تمحيص؟", ["الشائعات", "الأدلة", "الحقائق"], "News without a source.", "أخبار بلا مصدر.", "صحيح! فتصدر أحكامه مبتسرة."),
+    Q('p3b_g_m2d', "«يقبلها» and «يرفضها»: how are they related?", "العاقل يزن الفكرة قبل أن يقبلها أو يرفضها. ما العلاقة بين «يقبلها» و«يرفضها»؟", ["تضاد", "ترادف", "تجانس"], "Can you do both at once?", "هل يجتمع الفعلان معًا؟", "صحيح! والتضاد يوضح المعنى.")
+  ]);
+  /* Mission 3 · the best companion (lesson 3) */
+  await run([
+    Q('p3b_g_m3a', "Mission 3: who wrote «خير جليس»?", "المهمة ٣: من كاتب مقال «خير جليس»؟", ["أحمد زكي", "أحمد شوقي", "شوقي ضيف"], "An Egyptian scientist who studied chemistry.", "عالم مصري تخصص في الكيمياء.", "صحيح! من مقدمة كتابه «قصة السماوات والأرض».", 'point'),
+    Q('p3b_g_m3b', "Who are the silent friends the writer means?", "من الأصدقاء الذين يقصدهم الكاتب في «زحام صامت»؟", ["الكتب", "الجيران", "الزملاء"], "They call you without a voice.", "ينادونك بغير صوت.", "صحيح! ولا يحدّثك منهم إلا من حدّثته."),
+    Q('p3b_g_m3c', "Two young men graduated together. Why did one of them get ahead?", "تخرّج شابان بدرجات متقاربة، ثم تقدّم أحدهما. ما السبب؟", ["ما حصّله من معارف", "ما ناله من درجات", "ما اشتراه من ملابس"], "Look at his library at home.", "انظر إلى مكتبته في بيته.", "صحيح! فالقراءة سبيل النجاح."),
+    Q('p3b_g_m3d', "A synonym of «الأنس» is…", "مرادف كلمة «الأنس»:", ["الألفة", "الوحشة", "الثقة"], "A calm feeling with those we love.", "شعور بالطمأنينة مع من نحب.", "صحيح! ومضاده الوحشة.")
+  ]);
+  /* Mission 4 · the crown of virtues (lesson 4) */
+  await run([
+    Q('p3b_g_m4a', "Mission 4: what is the greatest blessing in the poem?", "المهمة ٤: ما أعظم نعمة ذكرتها قصيدة «تاج الفضائل»؟", ["العقل", "المال", "النسب"], "No other good thing comes near it.", "لا يقاربها شيء من الخيرات.", "صحيح! وهو تاج الفضائل.", 'point'),
+    Q('p3b_g_m4b', "In «يزين الفتى صحة عقله» the mind is pictured as…", "في «يزين الفتى صحة عقله» صُوّر العقل بـ:", ["الزينة", "السفينة", "السحابة"], "Something that makes its owner beautiful.", "شيء يجمّل صاحبه.", "صحيح! ومضاد «يزين» هو «يشين»."),
+    Q('p3b_g_m4c', "The tool of emphasis in «إنه على العقل يجري علمه» is…", "أداة التوكيد في «إنه على العقل يجري علمه»:", ["إنّ", "على", "الهاء"], "A particle at the start of the sentence.", "حرف ناسخ في أول الجملة.", "صحيح! ومعها تقديم ما حقه التأخير."),
+    Q('p3b_g_m4d', "Who is more able to face difficulties, for the poet?", "من الأقدر على مواجهة الصعوبات كما في البيت الأخير؟", ["صاحب العقل والشجاعة", "صاحب المال والنسب", "صاحب الحظ والشهرة"], "Remember the meaning of «نجدة».", "تذكّر معنى كلمة «نجدة».", "صحيح! ومعهما الجد والاجتهاد.")
+  ]);
+  /* Mission 5 · forming the exaggeration form and the noun of place (lessons 2-3) */
+  await run([
+    Q('p3b_g_m5a', "Mission 5: the exaggeration form of «فهم» on «فعّال» is…", "المهمة ٥: صيغة المبالغة من «فهم» على وزن «فعّال»:", ["فهّام", "فاهم", "مفهوم"], "Double the second letter.", "شدّد الحرف الثاني وزد ألفًا.", "صحيح! ومثلها: علّام، وبحّاث.", 'point'),
+    Q('p3b_g_m5b', "The exaggeration form of «أعان» is…", "«الصديق ___ لصديقه وقت الشدة». صيغة المبالغة من «أعان»:", ["مِعوان", "مُعين", "مُعان"], "It is on the pattern «مفعال».", "على وزن «مفعال».", "صحيح! وهي من فعل غير ثلاثي، وهذا قليل."),
+    Q('p3b_g_m5c', "The noun of place of «يقصِد» is…", "«المكتبة ___ المثقفين». اسم المكان من «يقصِد»:", ["مَقصِد", "مَقصَد", "مَقصود"], "The present tense has a kasra on its middle letter.", "المضارع مكسور العين.", "صحيح! على وزن «مفعِل»."),
+    Q('p3b_g_m5d', "The noun of place of «انطلق» is…", "«المدرسة ___ الرحلة». اسم المكان من «انطلق»:", ["مُنطلَق", "مُنطلِق", "مَطلَق"], "The letter before the last takes a fatha.", "ميم مضمومة، وافتح ما قبل الآخر.", "صحيح! ووزنه وزن اسم المفعول.")
+  ]);
+}
+const C = w => `<b style="color:#1f3d57;background:#ffe08a;border-radius:8px;padding:0 6px;box-shadow:0 0 0 2px #f2b134">${w}</b>`;
+const DM = [[`الشائعات ${C('هدّامة')} صرح الوطن`, 'f', 1],
+  [`العقل ${C('مَصنَع')} الإبداع`, 'm', 2],
+  [`المؤمن ${C('شكور')} لنعم ربه`, 'f', 3],
+  [`الكتاب الصادق ${C('مَرجِع')} للحائرين`, 'm', 4],
+  [`القارئ المتميز ${C('بحّاث')} عن الحقيقة`, 'f', 5],
+  [`الجهل ${C('مُنحدَر')} خطير`, 'm', 6],
+  [`صاحب العقل ${C('حَذِر')} من التسرع`, 'f', 7],
+  [`المكتبة ${C('مَقصِد')} المثقفين`, 'm', 8],
+  [`${C('مِضياع')} الفرص كثير الندم`, 'f', 9],
+  [`يجلس القارئ في ${C('مَجلِس')} هادئ`, 'm', 10],
+  [`كن ${C('نصوحًا')} للجميع`, 'f', 11],
+  [`العقل النيّر ${C('مُستقَر')} الحكمة`, 'm', 12]];
+const spic = n => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="arabic/assets/p3b_s_${n}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  set('p3b_g_m2c');
+  await g.speedRound({ rounds: 12, items: DM.map(([w, r, n]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(n), box: '0 0 100 100',
+      why: r === 'f' ? T('It shows that the action happens a lot: an exaggeration form.', 'تدل على كثرة حدوث الفعل، فهي صيغة مبالغة.') : T('It names the place of the action: a noun of place.', 'يدل على مكان وقوع الفعل، فهو اسم مكان.') })),
+    buttons: [{ label: T('Exaggeration · صيغة مبالغة', 'صيغة مبالغة'), value: 'f', c: 0 }, { label: T('Place · اسم مكان', 'اسم مكان'), value: 'm', c: 2 }],
+    ask: T('The highlighted word is…', 'الكلمة المظللة:'),
+    intro: T('Speed Round! Is the highlighted word an exaggeration form (صيغة مبالغة) or a noun of place (اسم مكان)?', 'جولة السرعة! هل الكلمة المظللة صيغة مبالغة أم اسم مكان؟'),
+    think: T('Does it show a lot of the action, or its place?', 'هل تدل على كثرة الفعل أم على مكانه؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Lighthouse of the Mind: the hamza, the best of blessings, the best companion, the crown of virtues, the exaggeration forms and the noun of place.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ادخل منارة العقل: الهمزة، وأفضل النعم، وخير جليس، وتاج الفضائل، وصيغ المبالغة واسم المكان.`,
+      `أهلًا يا <b>${g.name()}</b>! ادخلي منارة العقل: الهمزة، وأفضل النعم، وخير جليس، وتاج الفضائل، وصيغ المبالغة واسم المكان.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')),
+    text: T('You can now write the hamza, tell the exaggeration form from the noun of place, and explain why the mind is a lighthouse. Next, try the questions of this unit.',
+      P('أصبحت تكتب الهمزة في أول الكلمة ووسطها، وتميّز صيغة المبالغة من اسم المكان، وتعرف لماذا العقل منارة. جرّب الآن أسئلة الوحدة.',
+        'أصبحتِ تكتبين الهمزة في أول الكلمة ووسطها، وتميّزين صيغة المبالغة من اسم المكان، وتعرفين لماذا العقل منارة. جرّبي الآن أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
