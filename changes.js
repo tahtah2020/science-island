@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الرابعة',
+    items: [
+      { text: 'وحدة جديدة «تأريخ كوكب الأرض»: درسان و195 سؤالًا (المسار العربي)', links: [{ label: 'تأريخ كوكب الأرض', href: 'map.html', ch: 'p3u4' }] },
+      { text: 'لعبة جديدة: بعثة البحث عن الحفريات', links: [{ label: 'بعثة البحث عن الحفريات', href: 'digteam.html', ch: 'p3u4' }] }
+    ] },
   { date: '2026-12-23', title: 'لوحة الأدمن: ترتيب أبسط',
     items: [
       { text: 'النسخة الاحتياطية أصبحت زرًا صغيرًا في الشريط العلوي' },
