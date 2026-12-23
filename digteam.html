@@ -91,7 +91,7 @@ function cliffsScene() {
   let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><path d="M140 280Q210 240 280 280Z" fill="#7fc3e6"/>`;
   const col = (rows, x, rt) => rows.forEach(([c, k, t], i) => { const y = LY + i * LH, a = rt ? x - i * 4 : x, w = 136 + i * 4;
     s += `<rect x="${a}" y="${y}" width="${w}" height="${LH}" fill="${c}" stroke="${EDGE}" stroke-width="2"/>`;
-    if (k) s += put(k, a + w / 2 - 20, y + LH / 2, .88) + put(k, a + w / 2 + 28, y + LH / 2, .88);
+    if (k) s += put(k, a + w / 2 - (rt ? 42 : 20), y + LH / 2, .88) + put(k, a + w / 2 + (rt ? 6 : 28), y + LH / 2, .88);
     if (t) { const X = rt ? VW - 18 : 18; s += `<circle cx="${X}" cy="${y + LH / 2}" r="13" fill="${sc.done.includes(t) ? '#ffe08a' : '#ffffff'}" stroke="${INK}" stroke-width="2.5"/>${L(X, y + LH / 2 + 6, t, { fs: 16 })}`; } });
   col(LC, 0, false); col(RC, VW - 136, true);
   if (sc.link) s += `<path d="M142 ${LY + LH * 1.5}L282 ${LY + LH * .5}M154 ${LY + LH * 4.5}L266 ${LY + LH * 4.5}" stroke="#e2603f" stroke-width="3.5" stroke-dasharray="7 5"/>`;
