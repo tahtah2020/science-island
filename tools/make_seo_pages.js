@@ -129,6 +129,9 @@ const TG_ICON = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="tr
 const tgBox = place => `<a class="tg" href="https://t.me/motafawek" target="_blank" rel="noopener" data-tg="${place}"><span class="ic">${TG_ICON}</span><span class="t"><b>اشترك في قناة متفوّق على تليجرام</b><small>لولي الأمر: أسئلة مراجعة جديدة وتنبيه بكل وحدة ولعبة جديدة قبل الامتحانات</small></span><span class="go">اشترك</span></a>`;
 /* insert the box after the 3rd question (or at the end when fewer) */
 const withTg = (html, place) => { const parts = html.split('\n</section>'); if (parts.length > 4) { parts[2] += '\n</section>\n' + tgBox(place) + '\n<!--x-->'; return parts.join('\n</section>').replace('\n</section>\n<!--x-->', ''); } return html + '\n' + tgBox(place); };
+/* 23 Dec 2026, trial on the Prep 2 Science pages only: the same consent line as common.js. Without it Analytics starts a new session with
+   no source («Unassigned») when a visitor goes from a lesson page to play.html. Compare after a week, then all pages or none (ask the owner). */
+const CONSENT_PILOT = "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});";
 function shell({ title, desc, url, body, schema }) {
   return `<!doctype html>
 <html lang="ar" dir="rtl">
@@ -164,7 +167,7 @@ ${tgBox('lesson_footer')}
 </main>
 <script>
 (function(){try{if(location.protocol!=='https:'||/^(localhost|127\\.)/.test(location.hostname))return;
-window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};${/science-p2/.test(url) ? CONSENT_PILOT : ''}gtag('js',new Date());
 gtag('config','G-XP595P45PX',{allow_google_signals:false,allow_ad_personalization_signals:false});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-tg]');if(a)gtag('event','telegram_click',{from:a.dataset.tg,page:location.pathname})},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/play.html"]');if(a)gtag('event','play_click',{pos:a.dataset.pos||'other',page:location.pathname})},true);
