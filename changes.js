@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الرابعة بالإنجليزية',
+    items: [
+      { text: 'الوحدة الرابعة متاحة الآن لمسار اللغات: درسان و195 سؤالًا', links: [{ label: 'Dating Planet Earth', href: 'map.html', ch: 'p3u4' }] },
+      { text: 'لعبة بعثة البحث عن الحفريات بالإنجليزية بمصطلحات الكتاب', links: [{ label: 'Fossil Expedition', href: 'digteam.html', ch: 'p3u4' }] }
+    ] },
   { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الثالثة بالإنجليزية',
     items: [
       { text: 'الوحدة الثالثة متاحة الآن لمسار اللغات: درسان و207 أسئلة', links: [{ label: 'Variation of Traits in Living Organisms', href: 'map.html', ch: 'p3u3' }] },

@@ -115,12 +115,12 @@
     const p = (q && q.pic) || {}, w = 340, h = 210, C = '#1f3d57';
     const tx = (x, y, s, z = 18, c = C) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" fill="${c}" text-anchor="middle" font-family="Cairo,Nunito,sans-serif">${esc(s)}</text>`;
     const put = (f, x, y, k = 1) => f ? `<g transform="translate(${x} ${y}) scale(${k})">${FOS[f]}</g>` : '';
-    const tag = (x, y, s) => `<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${C}" stroke-width="2.5"/>` + tx(x, y + 6, s, 17);
+    const tag = (x, y, s, r = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${C}" stroke-width="2.5"/>` + tx(x, y + (r < 14 ? 5 : 6), s, r < 14 ? 14 : 17);
     const K = {
       strata: () => { const n = p.rows.length, H = 184 / n, k = Math.min(1, H / 36); let s = '';
         p.rows.forEach(([c, f, t], i) => { const y = 13 + i * H, a = 96 - i * 5, b = 270 + i * 4;
           s += `<path d="M${a} ${y}Q${(a + b) / 2} ${y + 5} ${b} ${y}L${b + 4} ${y + H}Q${(a + b) / 2} ${y + H + 5} ${a - 5} ${y + H}Z" fill="${c}" stroke="#6b4a33" stroke-width="2"/>` + [150, 200, 250].map(x => put(f, x, y + H / 2 + 2, k)).join('');
-          if (t) s += `<path d="M${a - 2} ${y + H / 2}H56" stroke="${C}" stroke-width="2.5"/>` + tag(42, y + H / 2, t); });
+          if (t) s += `<path d="M${a - 2} ${y + H / 2}H56" stroke="${C}" stroke-width="2.5"/>` + tag(42, y + H / 2, t, H < 30 ? 11 : 14); });   // thin layers: smaller circles, so two neighbours do not touch
         return s; },
       cliffs: () => { let s = ''; const col = (x, wd, rows, y0, H) => rows.forEach(([c, f, t], i) => { const y = y0 + i * H, l = x < 100;
           s += `<path d="M${l ? x : x - i * 4} ${y}H${l ? x + wd + i * 4 : x + wd}L${l ? x + wd + i * 4 + 4 : x + wd} ${y + H}H${l ? x : x - i * 4 - 4}Z" fill="${c}" stroke="#6b4a33" stroke-width="1.8"/>`;
