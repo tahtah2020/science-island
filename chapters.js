@@ -336,8 +336,12 @@ window.CHAPTERS = [
     game: { href: 'traitfarm.html', name: 'Heredity Farm', nameAr: 'مزرعة الصفات الوراثية', icon: '🧬', hint: 'Breed peas, guard a rabbit meadow, hide the moths and raise a better herd!', hintAr: 'هجّن البازلاء، واحمِ مرج الأرانب، وخبّئ الفراشات، وحسّن سلالة الأبقار!' },
     map: { img: 'science/assets/map_p3u3.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
     cover: 'science/assets/map_p3u3.svg', quizBg: 'science/assets/bg_p3u3.svg' },
-  { id: 'p3u4', grade: 'p3', n: 4, title: "History of Planet Earth", titleAr: "تأريخ كوكب الأرض", icon: '🪨', tint: '#fbe9cf', ready: false, bookOrder: true,
-    lessons: ["The Fossil Record", "Geological Eras"], lessonsAr: ["السجل الحفري", "الأزمنة الجيولوجية"] },
+  { id: 'p3u4', grade: 'p3', n: 4, title: "History of Planet Earth", titleAr: "تأريخ كوكب الأرض", icon: '🪨', tint: '#fbe9cf', ready: true, bookOrder: true,
+    lessons: ["The Fossil Record", "Geological Eras"], lessonsAr: ["السجل الحفري", "الأزمنة الجيولوجية"],
+    questionsAr: 'science/questions_p3u4_ar.js', art: 'science/p3_art.js', questMax: 24,
+    game: { href: 'digteam.html', name: 'Fossil Expedition', nameAr: 'بعثة البحث عن الحفريات', icon: '🦴', hint: 'Preserve a creature, cast a shell, match two cliffs and run the dating lab!', hintAr: 'احفظ الكائن، واصنع حفرية، واربط الجرفين، وشغّل معمل العمر!' },
+    map: { img: 'science/assets/map_p3u4.svg', stops: [[24.5, 82.5, 'right'], [62.1, 70, 'left'], [34.3, 52.9, 'right'], [65.4, 36.6, 'left'], [45.8, 15.6, 'below']] },
+    cover: 'science/assets/map_p3u4.svg', quizBg: 'science/assets/bg_p3u4.svg' },
 
   /* ---------- Math (school book 2026/2027, first term). Units, like the preparatory books (SI.isUnits: every Math chapter is a unit) ----------
      Grade 5, Unit 1: two concepts, 11 lessons. The English book file starts at Lesson 1, so the English unit title is the Arabic one translated. */
@@ -1386,6 +1390,8 @@ window.EXAMS = [
               [{ sec: 'verse', n: 3 }, { sec: 'hadith', n: 3 }, { sec: 'tf', n: 7 }, { sec: 'choose', n: 7 }]] },
 ];
 
+/* Prep 3 subjects whose final review the owner has approved (asked before opening, 19 Dec 2026). Add 'science' here to open it. */
+var P3_FINAL = [];
 /* Final review «المراجعة النهائية» (owner, 12 Dec 2026): short tests that together cover the whole term, for every grade and subject.
    Built here from window.CHAPTERS, so a unit that opens later gets its test by itself: one short test per unit («fr_<unit id>») and one on
    the whole term («fr_<grade><subject>», when the subject has two units or more). layout 'short' (quiz.html): 10 items, 1 mark each.
@@ -1399,7 +1405,7 @@ window.EXAMS = [
   });
   Object.keys(groups).forEach(k => {
     const [grade, subject] = k.split('|'), list = groups[k];
-    if (grade === 'p3' && list.some(c => !c.ready)) return;   // Prep 3 (new grade): no final review before every unit of the term is live (owner, 19 Dec 2026)
+    if (grade === 'p3' && (list.some(c => !c.ready) || !P3_FINAL.includes(subject))) return;   // Prep 3 (new grade): no final review before every unit of the term is live (owner, 19 Dec 2026)
     const base = { final: true, subject, grade, layout: 'short', of: 10 };
     if (list.length > 1) window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + grade + subject, minParts: 2, title: 'Final Review · The Whole Term', titleAr: 'المراجعة النهائية · المنهج كله', icon: '🏁', parts: list.map(c => ({ ch: c.id })) }));
     list.forEach(c => window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + c.id, minParts: 1, title: 'Short test: ' + c.title, titleAr: 'اختبار قصير: ' + (c.titleAr || c.title), icon: '🎯', parts: [{ ch: c.id }] })));

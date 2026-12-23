@@ -201,3 +201,21 @@ const leafAt = (x, y, k, r = 0) => `<g transform="translate(${x} ${y}) rotate(${
   save('map_p3u3.svg', s);
   bg('bg_p3u3.svg', ['#d3ecfb', '#e9f6e0', '#f6f0cf'], '#a9d59a', peaPlant(200, 830, 1.9) + peaPlant(330, 830, 1.5, '#ffffff') + dna(620, 830, 1.5) + barn(960, 830, 1.8) + peaPlant(1240, 830, 1.7) + tree(1430, 830, 1.5));
 })();
+
+/* ---------- Prep 3 · Unit 4 · History of planet Earth: layered cliffs, ammonites, bones, a volcano and a dig tent ---------- */
+(function () {
+  seed = 131;
+  const cliff = (x, y, k) => at(x, y, k, `<ellipse cy="4" rx="96" ry="11" fill="#000" opacity=".08"/>${[['#8f5a44', 92], ['#c9674b', 86], ['#e9c07a', 78], ['#b98a6a', 70], ['#f0dcae', 60]].map((r, i) => `<path d="M${-r[1]} ${-i * 28}L${-r[1] + 7} ${-i * 28 - 28}H${r[1] - 7}L${r[1]} ${-i * 28}Z" fill="${r[0]}" stroke="#6b4a33" stroke-width="4" stroke-linejoin="round"/>`).join('')}`);
+  const amm = (x, y, k) => at(x, y, k, `<ellipse cy="32" rx="30" ry="6" fill="#000" opacity=".08"/><circle r="32" fill="#d9a066" stroke="#5a3a22" stroke-width="4"/><path d="M0 0C8 -9 17 2 9 11C-2 22 -19 11 -17 -4C-15 -22 11 -26 21 -11" fill="none" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>`);
+  const bone = (x, y, k) => at(x, y, k, `<path d="M-34 -10H34C34 -28 56 -26 52 -8C62 0 58 20 44 18C36 24 34 14 34 10H-34C-34 28 -56 26 -52 8C-62 0 -58 -20 -44 -18C-36 -24 -34 -14 -34 -10Z" fill="#fffaf0" stroke="#7a6a55" stroke-width="4"/>`);
+  const volc = (x, y, k) => at(x, y, k, `<ellipse cy="4" rx="104" ry="11" fill="#000" opacity=".08"/><path d="M-100 0L-30 -128H30L100 0Z" fill="#8a6a5a" stroke="#4f3a30" stroke-width="4" stroke-linejoin="round"/><path d="M-30 -128H30L40 -108L22 -84L10 -104L-6 -70L-20 -100L-40 -108Z" fill="#f08a3c" stroke="#b5482a" stroke-width="3"/><circle cx="-10" cy="-156" r="20" fill="#c9c3c0"/><circle cx="16" cy="-172" r="26" fill="#d8d3d0"/>`);
+  const tent = (x, y, k) => at(x, y, k, `<ellipse cy="3" rx="76" ry="9" fill="#000" opacity=".08"/><path d="M-70 0L0 -92L70 0Z" fill="#7fc3b0" stroke="#2f6f60" stroke-width="4" stroke-linejoin="round"/><path d="M-20 0L0 -60L20 0Z" fill="#2f6f60"/>`);
+  let inside = `<ellipse cx="900" cy="330" rx="300" ry="200" fill="#f3d9ad" opacity=".85"/><ellipse cx="330" cy="1000" rx="280" ry="160" fill="#fbeccb" opacity=".8"/>`;
+  for (let i = 0; i < 24; i++) inside += tuft(f(90 + rnd() * 1040), f(140 + rnd() * 1040), '#b9a05a');
+  let s = island([[0, '#f6e0b5'], [.5, '#f3ead0'], [1, '#e6efcf']], ['#f3e6b8', '#efdcb8'], inside);
+  s += cliff(960, 440, 1.1) + volc(300, 380, .95) + amm(1030, 520, .9) + tent(180, 960, 1.2) + bone(330, 850, .75) + cliff(1040, 850, .85) + amm(960, 1010, 1.1) + bone(1060, 1010, .8) + bone(250, 660, .9) + amm(170, 600, .8);
+  s += tree(820, 1190, .8, ['#a9cf74', '#6fa558']) + tree(470, 830, .75);
+  s += cloud(140, 110, .8, .85) + cloud(560, 70, .7, .85) + '</svg>';
+  save('map_p3u4.svg', s);
+  bg('bg_p3u4.svg', ['#d3ecfb', '#fbf0d8', '#f6e0b5'], '#dcb983', cliff(260, 830, 2) + volc(640, 830, 1.5) + amm(880, 800, 1.6) + tent(1090, 830, 1.5) + cliff(1400, 830, 1.6));
+})();

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fossil Expedition · History of Planet Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261223t095946">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Fossil Expedition.</noscript>
+<script src="firebase-config.js?v=20261223t095946"></script>
+<script src="chapters.js?v=20261223t095946"></script>
+<script src="common.js?v=20261223t095946"></script>
+<script src="science/p2_art.js?v=20261223t095946"></script>
+<script src="science/p3_art.js?v=20261223t095946"></script>
+<script src="game_kit.js?v=20261223t095946"></script>
+<script>
+(() => {
+'use strict';
+/* Fossil Expedition · the game of Prep 3, Unit 4 "History of Planet Earth". Built on the shared game kit (game_kit.js).
+   The child leads a dig team: the result of every move, right or wrong, happens in the scene (site rule "Game design rules", Dec 2026).
+   Stage 1 (Warm Up): tap the trace fossil (book page 87); tap the oldest layer (pages 89, 99).
+   Stage 2 (Missions): 1) preserve a fish: ice keeps the flesh; boundary case: mud too late (page 86)
+                       2) clay and plaster: a mould, then a cast (pages 87-88)
+                       3) two far cliffs: match by the index fossil, not by the rock colour; order the layers; which fossil can be an index fossil (pages 99-100)
+                       4) rebuild a place from its layers: Abu Rawash, a third layer, the Himalayas (page 98)
+                       5) relative or absolute; find the half-life; two half-lives (pages 99-102)
+   Optional challenge: bones of a wing and a flipper (page 92). No human evolution in the game (owner, 23 Dec 2026).
+   Stage 3 (Speed Round): true or false on the whole unit.
+   Scenes are drawn in code (small fossils: window.P3FOS in science/p3_art.js); the pictures are generated (science/assets/p3h_*.webp, jobs p3u4 and p3u4_r on branch images). */
+const T = SI.T, G = SI.G, P = (m, f) => G(m, f || m);
+const A = window.P2ART, f1 = A.f1, FOS = window.P3FOS;
+const W = (x, y, s, o) => A.label(x, y, s, o), L = (x, y, s, o) => A.ltrText(x, y, s, o);
+const VW = 420, VH = 280, IMG = n => `science/assets/${n}.webp`;
+const INK = '#1f3d57', EDGE = '#6b4a33';
+const put = (f, x, y, k = 1) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${k})">${FOS[f]}</g>`;
+
+const sc = { mode: 'cards', won: 0, t: 0, at: -1, place: '', fish: 'whole', clay: 'flat', want: 'mould', done: [], link: false, pile: [], goal: [], up: 0, left: 16, years: 0, back: 0, tool: '', xray: false, img: 'p3h_museum' };
+const set = o => { Object.assign(sc, o); g.paint(); };
+
+/* the museum shelf: one more fossil after each mission (what the child collects while playing) */
+const SHELF = ['fish', 'shell', 'tri', 'amm', 'bone'];
+const meter = () => `<rect x="${VW / 2 - 98}" y="4" width="196" height="34" rx="12" fill="#ffffff" stroke="#d9bd85" stroke-width="2"/>` + SHELF.map((k, i) => { const x = VW / 2 - 74 + i * 37; return i < sc.won ? put(k, x, 21, .66) : `<circle cx="${x}" cy="21" r="10" fill="#f6ecd8" stroke="#d9bd85" stroke-width="2" stroke-dasharray="4 3"/>`; }).join('');
+const land = (y = 230) => `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><circle cx="384" cy="62" r="18" fill="#ffe27a"/><path d="M0 ${y}V${y - 30}L46 ${y - 54}H120L150 ${y - 30}H270L306 ${y - 62}H376L420 ${y - 34}V${y}Z" fill="#efd3a2"/><rect y="${y}" width="${VW}" height="${VH - y}" fill="#e2bd80"/>`;
+const plate = (x, y, w, h, s, fs = 13) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#ffffff" stroke="#d9bd85" stroke-width="2"/>${W(x + w / 2, y + h / 2 + fs * .36, s, { fs })}`;
+const ring = (x, y, w, h) => `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+
+/* ---------- warm-up ---------- */
+const CARDS = [['amber', 'p3h_amber', ['a golden stone with an insect', 'حجر ذهبي به حشرة']], ['foot', 'p3h_footprint', ['a shape pressed in rock', 'شكل غائر في الصخر']], ['fish', 'p3h_fish_fossil', ['a skeleton in rock', 'هيكل في صخر']]];
+const cardsScene = () => land() + CARDS.map(([k, im], i) => { const x = 20 + i * 130; return `<defs><clipPath id="cd${i}"><rect x="${x}" y="76" width="120" height="120" rx="14"/></clipPath></defs><image href="${IMG(im)}" x="${x}" y="76" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#cd${i})"/><rect x="${x}" y="76" width="120" height="120" rx="14" fill="none" stroke="#ffffff" stroke-width="5"/>`; }).join('');
+const cardSpots = () => CARDS.map(([k, , n], i) => ({ id: k, name: T(n[0], n[1]), ring: ring(16 + i * 130, 72, 128, 128) }));
+const LAY = [['#f3d58e', 'fish'], ['#b9c98a', 'amm'], ['#d9705c', 'shell'], ['#8fb7ad', 'tri']];
+const layersScene = () => land(262) + LAY.map(([c, k], i) => { const y = 66 + i * 49, a = 100 - i * 12; return `<path d="M${a} ${y}H${VW - a}L${VW - a + 12} ${y + 49}H${a - 12}Z" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/>` + [140, 210, 280].map(x => put(k, x, y + 25, 1)).join(''); }).join('');
+const laySpots = () => LAY.map(([, k], i) => ({ id: k, name: T(`layer ${i + 1} from the top`, `الطبقة ${i + 1} من أعلى`), ring: ring(92 - i * 12, 68 + i * 49, VW - 184 + i * 24, 45) }));
+
+/* ---------- mission 1: preserve a fish ---------- */
+const fishBody = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="#23577a" stroke-width="2.5"><path d="M-34 0L-56 -18V18Z" fill="#4d9ad8"/><ellipse rx="38" ry="19" fill="#7fc0ea"/><path d="M-6 -18Q4 -32 16 -16Z" fill="#4d9ad8"/><path d="M18 -14Q10 0 18 14" fill="none"/><circle cx="27" cy="-4" r="2.6" fill="#1f2a33" stroke="none"/></g>`;
+function keepScene() {
+  const p = sc.place, G0 = { ice: ['#cdeefb', '#6db4d6'], mud: ['#b98a5a', '#7a5431'], open: ['#efd3a2', '#c39a5c'], late: ['#b98a5a', '#7a5431'], '': ['#efd3a2', '#c39a5c'] }[p];
+  let s = `<rect width="${VW}" height="${VH}" fill="${p === 'ice' ? '#eaf7fd' : '#dff1fb'}"/><rect y="150" width="${VW}" height="130" fill="${G0[0]}" stroke="${G0[1]}" stroke-width="3"/>`;
+  const buried = p === 'ice' || p === 'mud' || p === 'late', y = buried ? 206 : sc.fish === 'bits' ? 160 : 136;
+  if (p === 'ice') s += `<path d="M40 176L80 166M330 190L380 176M60 250L110 238M320 252L360 244" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>`;
+  if (p === 'mud' || p === 'late') s += `<path d="M0 178Q210 168 420 178M0 238Q210 228 420 238" fill="none" stroke="#8f6238" stroke-width="3"/>`;
+  s += sc.fish === 'whole' ? fishBody(210, y, 1.25) : sc.fish === 'bones' ? put('fish', 210, y, 2.4) : sc.fish === 'bits' ? `<path d="M180 ${y}h12M206 ${y + 5}h9M230 ${y - 3}h11" stroke="#8a7a62" stroke-width="4" stroke-linecap="round"/>` : `<circle cx="210" cy="${y}" r="22" fill="none" stroke="#c39a5c" stroke-width="3" stroke-dasharray="6 5"/>`;
+  s += `<rect x="60" y="46" width="300" height="30" rx="12" fill="#ffffff" stroke="#e2a03f" stroke-width="2.5"/>` + W(210, 66, sc.want === 'flesh' ? T('Order: a whole fish with its soft flesh', 'المطلوب: سمكة كاملة بأنسجتها الرخوة') : T('Order: a fish skeleton in rock', 'المطلوب: هيكل سمكة في الصخر'), { fs: 13.5 });
+  if (sc.t > 0) s += `<rect x="110" y="86" width="200" height="16" rx="8" fill="#ffffff"/><rect x="110" y="86" width="${f1(200 * sc.t)}" height="16" rx="8" fill="#8b6bd0"/>` + W(210, 118, T('time passes…', 'الزمن يمر…'), { fs: 13 });
+  return s;
+}
+/* ---------- mission 2: clay, shell and plaster ---------- */
+const bigShell = (x, y, k, fill = '#ffe9d2', edge = '#8a5a3a') => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${edge}" stroke-width="3" stroke-linejoin="round"><path d="M0 40C-58 16 -56 -34 -24 -40Q0 -52 24 -40C56 -34 58 16 0 40Z" fill="${fill}"/><path d="M0 40L-34 -32M0 40L-13 -43M0 40L13 -43M0 40L34 -32" fill="none"/></g>`;
+function clayScene() {
+  const c = sc.clay;
+  let s = `<rect width="${VW}" height="${VH}" fill="#e9f3f7"/><rect y="226" width="${VW}" height="54" fill="#c9a36b"/><rect x="86" y="212" width="248" height="16" rx="6" fill="#ffffff" stroke="#9fb3c4" stroke-width="2.5"/><path d="M110 212Q104 100 160 96H260Q316 100 310 212Z" fill="#a9714a" stroke="#6b4128" stroke-width="3.5"/>`;
+  if (c === 'in' || c === 'over') s += bigShell(210, 156, 1);
+  if (c === 'over') s += `<path d="M146 158Q140 104 210 100Q280 104 274 158Q262 208 210 206Q158 208 146 158Z" fill="#ffffff" stroke="#b6c2cc" stroke-width="3" opacity=".88"/>`;
+  if (c === 'hollow') s += bigShell(210, 156, 1, '#7d4c2e', '#573320');
+  if (c === 'puddle') s += `<ellipse cx="210" cy="154" rx="66" ry="34" fill="#ffffff" stroke="#b6c2cc" stroke-width="3"/>`;
+  if (c === 'filled') s += bigShell(210, 156, 1, '#ffffff', '#9fb3c4');
+  if (c === 'flat' || c === 'puddle') s += bigShell(52, 170, .7);
+  if (c === 'hollow' || c === 'filled') s += bigShell(52, 170, .7);
+  s += `<path d="M352 214V150H396V214Z" fill="#ffffff" stroke="#6f8ea4" stroke-width="3"/>` + W(374, 188, T('plaster', 'جبس'), { fs: 13 });
+  return s + `<rect x="80" y="46" width="260" height="30" rx="12" fill="#ffffff" stroke="#e2a03f" stroke-width="2.5"/>` + W(210, 66, sc.want === 'mould' ? T('Order: a mould (impression)', 'المطلوب: حفرية طابع') : T('Order: a cast', 'المطلوب: حفرية قالب'), { fs: 14 });
+}
+/* ---------- mission 3: two far cliffs. Same order as Activity 3, page 100 (A = X layer, C above Y, D = Y layer, B below Y) ---------- */
+const LC = [['#b5533a'], ['#eab0b0', 'amm', 'A'], ['#7d9a3c'], ['#7d5a96'], ['#e58a3c', 'tri', ''], ['#5b9bd5', '', 'B']], RC = [['#e58a3c', 'amm', ''], ['#7d9a3c', '', 'C'], ['#eab0b0'], ['#d9bd85'], ['#c9b7a0', 'tri', 'D'], ['#7d5a96']];
+const LY = 50, LH = 37;
+function cliffsScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/><path d="M140 280Q210 240 280 280Z" fill="#7fc3e6"/>`;
+  const col = (rows, x, rt) => rows.forEach(([c, k, t], i) => { const y = LY + i * LH, a = rt ? x - i * 4 : x, w = 136 + i * 4;
+    s += `<rect x="${a}" y="${y}" width="${w}" height="${LH}" fill="${c}" stroke="${EDGE}" stroke-width="2"/>`;
+    if (k) s += put(k, a + w / 2 - 20, y + LH / 2, .88) + put(k, a + w / 2 + 28, y + LH / 2, .88);
+    if (t) { const X = rt ? VW - 18 : 18; s += `<circle cx="${X}" cy="${y + LH / 2}" r="13" fill="${sc.done.includes(t) ? '#ffe08a' : '#ffffff'}" stroke="${INK}" stroke-width="2.5"/>${L(X, y + LH / 2 + 6, t, { fs: 16 })}`; } });
+  col(LC, 0, false); col(RC, VW - 136, true);
+  if (sc.link) s += `<path d="M142 ${LY + LH * 1.5}L282 ${LY + LH * .5}M154 ${LY + LH * 4.5}L266 ${LY + LH * 4.5}" stroke="#e2603f" stroke-width="3.5" stroke-dasharray="7 5"/>`;
+  if (sc.at >= 0) s += `<rect x="2" y="${LY + sc.at * LH}" width="${134 + sc.at * 4}" height="${LH}" fill="none" stroke="#ffd21f" stroke-width="5"/>`;
+  if (sc.done.length) s += `<rect x="156" y="100" width="108" height="42" rx="12" fill="#ffffff" stroke="#d9bd85" stroke-width="2"/>` + W(210, 114, T('oldest first', 'من الأقدم'), { fs: 11 }) + L(210, 134, sc.done.join(' → '), { fs: 14 });
+  return s;
+}
+const cliffSpots = () => RC.map((r, i) => ({ id: 'r' + i, name: T(`right cliff, layer ${i + 1}`, `الجرف الأيمن، الطبقة ${i + 1}`), ring: ring(VW - 134 - i * 4, LY + i * LH + 2, 132 + i * 4, LH - 4) }));
+/* shell in every layer, trilobite in one layer only */
+const GUIDE = [['#f3d58e', 'shell'], ['#d9705c', 'shell', 'tri'], ['#b9c98a', 'shell'], ['#8fb7ad', 'shell']];
+const guideScene = () => land(262) + GUIDE.map(([c, k, k2], i) => { const y = 66 + i * 49; return `<rect x="70" y="${y}" width="280" height="49" fill="${c}" stroke="${EDGE}" stroke-width="2.5"/>` + put(k, 130, y + 25, 1) + (k2 ? put(k2, 280, y + 25, 1.1) : ''); }).join('');
+
+/* ---------- mission 4: rebuild the place ---------- */
+const ROCK = { sea: ['#efe3c2', 'shell'], volcano: ['#4d5259', ''], forest: ['#c08a55', 'leaf'] };
+const pileOf = (x, list, up = 0) => { let s = ''; list.forEach((k, i) => { const y = 232 - (i + 1) * 40 - up, r = ROCK[k]; s += `<rect x="${x}" y="${y}" width="150" height="40" fill="${r[0]}" stroke="${EDGE}" stroke-width="2.5"/>` + (r[1] ? [38, 76, 114].map(a => put(r[1], x + a, y + 20, .8)).join('') : `<path d="M${x + 20} ${y + 4}v32M${x + 52} ${y + 4}v32M${x + 84} ${y + 4}v32M${x + 116} ${y + 4}v32" stroke="#33373c" stroke-width="2.5"/>`); }); return s; };
+function pileScene() {
+  let s = land(232) + `<rect x="232" y="50" width="170" height="28" rx="11" fill="#fff0c2" stroke="#e2a03f" stroke-width="2"/>` + W(317, 69, T('the site today', 'الموقع النهارده'), { fs: 13 }) + pileOf(242, sc.goal) + `<rect x="18" y="50" width="170" height="28" rx="11" fill="#ffffff" stroke="#9fb3c4" stroke-width="2"/>` + W(103, 69, T('your story', 'الحكاية بتاعتك'), { fs: 13 }) + pileOf(28, sc.pile);
+  if (!sc.pile.length) s += `<rect x="28" y="192" width="150" height="40" rx="6" fill="none" stroke="#9a7a48" stroke-width="3" stroke-dasharray="7 5"/>`;
+  return s;
+}
+function peakScene() {
+  const u = sc.up, sea = sc.pile.includes('sea'), y = 214 - 96 * u;
+  let s = `<rect width="${VW}" height="${VH}" fill="#dff1fb"/>`;
+  s += `<path d="M0 280V214H${f1(110 + 40 * u)}L210 ${f1(y)}L${f1(310 - 40 * u)} 214H420V280Z" fill="#a7a19b" stroke="${EDGE}" stroke-width="3"/>`;
+  if (u > .6) s += `<path d="M210 ${f1(y)}L190 ${f1(y + 32)}L204 ${f1(y + 26)}L214 ${f1(y + 36)}L230 ${f1(y + 32)}Z" fill="#ffffff"/>`;
+  if (sea) s += [[-22, 52], [20, 50], [0, 66]].map(([a, b]) => put('amm', 210 + a, u ? y + b : 236 + (b - 56) * .4, .72)).join('');
+  if (sea && u < .1) s += `<rect y="128" width="${VW}" height="88" fill="#5fb3e0" opacity=".55"/><path d="M0 128q26 -9 52 0t52 0t52 0t52 0t52 0t52 0t52 0t56 0" fill="none" stroke="#2f86b8" stroke-width="3"/>`;
+  s += `<path d="M20 250H${f1(60 + 30 * u)}M400 250H${f1(360 - 30 * u)}" stroke="#e2603f" stroke-width="6"/><path d="M${f1(76 + 30 * u)} 250l-16 -10v20z M${f1(344 - 30 * u)} 250l16 -10v20z" fill="#e2603f"/>`;
+  return s + plate(70, 48, 280, 30, T('Goal: a high peak with sea fossils', 'المطلوب: قمة عالية بها حفريات بحرية'));
+}
+/* ---------- mission 5: the dating lab ---------- */
+function labScene() {
+  let s = `<rect width="${VW}" height="${VH}" fill="#e9eef7"/><rect y="250" width="${VW}" height="30" fill="#b9c4d6"/><path d="M34 236Q22 150 74 104Q130 66 186 104Q232 146 214 236Z" fill="#c9b7a0" stroke="${EDGE}" stroke-width="4"/>`;
+  for (let i = 0; i < 16; i++) { const x = 72 + (i % 4) * 36, y = 124 + (i >> 2) * 28, on = i < sc.left; s += `<circle cx="${x}" cy="${y}" r="11" fill="${on ? '#f08a3c' : '#c9d3da'}" stroke="${on ? '#9a4a14' : '#8a97a3'}" stroke-width="2.5"/>`; }
+  s += `<rect x="248" y="86" width="154" height="150" rx="16" fill="#26384a" stroke="#101a24" stroke-width="4"/>`;
+  if (sc.tool === 'ask') s += W(325, 150, T('How many', 'كام سنة'), { fs: 17, fill: '#ffe08a' }) + W(325, 178, T('years?', 'عمر الصخر؟'), { fs: 17, fill: '#ffe08a' });
+  else if (sc.tool === 'rel') s += W(325, 136, T('older than the', 'أقدم من اللي'), { fs: 15, fill: '#ffffff' }) + W(325, 160, T('layer above', 'فوقه'), { fs: 15, fill: '#ffffff' }) + W(325, 200, T('? years', '؟ سنة'), { fs: 20, fill: '#ff9d85' });
+  else s += W(325, 118, sc.tool === 'back' ? T('half-lives', 'فترات عمر النصف') : T('years passed', 'السنين اللي مرت'), { fs: 13, fill: '#cfe0ee' }) + L(325, 154, String(sc.tool === 'back' ? sc.back : sc.years), { fs: 28, fill: '#ffe08a' }) + W(325, 184, T('still radioactive', 'المشع المتبقي'), { fs: 13, fill: '#cfe0ee' }) + L(325, 216, `${sc.left} / 16`, { fs: 22, fill: '#ffb27a' });
+  return s + `<circle cx="44" cy="62" r="8" fill="#f08a3c" stroke="#9a4a14" stroke-width="2"/>` + W(100, 67, T('radioactive', 'عنصر مشع'), { fs: 12.5 }) + `<circle cx="172" cy="62" r="8" fill="#c9d3da" stroke="#8a97a3" stroke-width="2"/>` + W(226, 67, T('stable', 'ناتج مستقر'), { fs: 12.5 });
+}
+/* ---------- challenge: bones under the skin ---------- */
+const limb = { bat: x => `<g transform="translate(${x} 0)" fill="none" stroke-linecap="round"><path d="M-44 176L-14 146" stroke="#4d9ad8" stroke-width="8"/><path d="M-14 146L10 120M-10 150L14 124" stroke="#5aa84f" stroke-width="4.5"/><path d="M12 122L50 104M12 122L54 134M12 122L44 162M12 122L16 178" stroke="#e2a03f" stroke-width="4"/></g>`,
+  whale: x => `<g transform="translate(${x} 0)" fill="none" stroke-linecap="round"><path d="M-46 118L-26 126" stroke="#4d9ad8" stroke-width="13"/><path d="M-20 124L2 134M-24 134L-2 146" stroke="#5aa84f" stroke-width="7"/><path d="M6 134L46 134M6 138L50 150M4 143L44 166M0 148L26 176" stroke="#e2a03f" stroke-width="5" stroke-dasharray="10 4"/></g>`,
+  butterfly: x => `<g transform="translate(${x} 0)" fill="none" stroke="#7a86a8" stroke-width="2"><path d="M-44 182C-60 100 20 80 50 104C56 140 10 176 -44 182Z" fill="#dfe8ff"/><path d="M-44 182L30 98M-44 182L50 108M-44 182L44 132M-44 182L16 162"/></g>` };
+const LIMB = [['bat', ['bat wing', 'جناح الخفاش']], ['whale', ['whale flipper', 'زعنفة الحوت']], ['butterfly', ['butterfly wing', 'جناح الفراشة']]];
+const bonesScene = () => `<rect width="${VW}" height="${VH}" fill="#eaf0f8"/>` + LIMB.map(([k, n], i) => { const x = 72 + i * 138; return `<defs><clipPath id="lb${i}"><rect x="${x - 62}" y="74" width="124" height="124" rx="14"/></clipPath></defs><rect x="${x - 62}" y="74" width="124" height="124" rx="14" fill="#ffffff"/>` + (sc.xray ? limb[k](x) : `<image href="${IMG('p3h_' + k)}" x="${x - 62}" y="74" width="124" height="124" preserveAspectRatio="xMidYMid slice" clip-path="url(#lb${i})"/>`) + `<rect x="${x - 62}" y="74" width="124" height="124" rx="14" fill="none" stroke="#9fb3c4" stroke-width="3"/>` + W(x, 222, T(n[0], n[1]), { fs: 14 }); }).join('');
+let clipN = 0;
+function photoScene() { const id = 'pc' + (++clipN); return `<rect width="${VW}" height="${VH}" fill="#fbf0dc"/><defs><clipPath id="${id}"><rect x="94" y="44" width="232" height="230" rx="18"/></clipPath></defs><image href="${IMG(sc.img)}" x="94" y="43" width="232" height="232" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><rect x="94" y="44" width="232" height="230" rx="18" fill="none" stroke="#fff" stroke-width="5"/>`; }
+const render = () => ({ cards: cardsScene, layers: layersScene, keep: keepScene, clay: clayScene, cliffs: cliffsScene, guide: guideScene, pile: pileScene, peak: peakScene, lab: labScene, bones: bonesScene, photo: photoScene })[sc.mode]() + meter();
+
+const g = G4Game({ ch: 'p3u4', logo: '🦴', title: ['Fossil Expedition', 'بعثة البحث عن الحفريات'], sub: ['Unit 4 · History of Planet Earth', 'الوحدة 4 · تأريخ كوكب الأرض'],
+  bg: 'science/assets/bg_p3u4.svg', bgc: '#f6e6c8', label: ['Reesho’s fossil expedition', 'بعثة ريشو للبحث عن الحفريات'], render });
+const kw = g.kw;
+
+/* one hands-on job. buttons(): the tray now; right(): the next good move (for the automatic test); press(value) plays the move and returns true when the job is done */
+const job = (buttons, right, press) => g.act(done => {
+  let slips = 0;
+  const slip = () => { slips++; g.miss(); g.sfx.bad(); };
+  const show = () => g.setTray(buttons(), right()).forEach((b, i, all) => { b.onclick = async () => {
+    all.forEach(x => { x.disabled = true; }); g.sfx.tick();
+    if (await press(b.dataset.v, slip)) { g.addScore(slips ? 10 : 25); g.sfx.ok(); g.confetti(14); g.setTray(null); done(!slips); } else show();
+  }; });
+  show();
+});
+const win = async n => { set({ won: n }); await g.next(); };
+const B = (value, c, en, ar) => ({ label: T(en, ar), value, c });
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set({ mode: 'cards' });
+  g.say(T(`Welcome to the dig! One of these is a ${kw('trace fossil')}: not a part of the body. Tap it.`, P(`أهلًا بيك في البعثة! واحدة من دول ${kw('حفرية أثر')}، يعني مش جزء من جسم الكائن. اضغط عليها.`, `أهلًا بيكي في البعثة! واحدة من دول ${kw('حفرية أثر')}، يعني مش جزء من جسم الكائن. اضغطي عليها.`)), 'point');
+  await g.spot(cardSpots(), 'foot', { hint: T('Which one did the creature leave behind while walking?', 'أي واحدة الكائن سابها وهو ماشي؟'), ok: T('Yes! A footprint tells us about behaviour, and the body itself is gone.', 'مظبوط! أثر القدم بيحكي عن سلوك الكائن، والجسم نفسه مش موجود.') });
+  await g.next();
+  set({ mode: 'layers' });
+  g.say(T(`These layers were never disturbed. Tap the ${kw('oldest')} one.`, P(`الطبقات دي ماتعرضتش للتشوه. اضغط على ${kw('أقدم')} طبقة.`, `الطبقات دي ماتعرضتش للتشوه. اضغطي على ${kw('أقدم')} طبقة.`)), 'think');
+  await g.spot(laySpots(), 'tri', { hint: T('Which layer was laid down first?', 'أي طبقة اترسبت الأول؟'), ok: T(`Right! The oldest is at the bottom: the ${kw('law of superposition')}.`, `صح! الأقدم تحت والأحدث فوق: ده ${kw('قانون التعاقب الطبقي')}.`) });
+  await g.next();
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {
+  const wait = () => g.tween(1300, k => { sc.t = k; });
+  const reset = async () => { await g.sleep(2400); set({ place: '', fish: 'whole', t: 0 }); };
+  set({ mode: 'keep', place: '', fish: 'whole', want: 'flesh', t: 0 });
+  g.say(T(`Mission 1: a fish has just died. The museum wants it ${kw('whole, with its soft flesh')}. Where do we put it?`, `المهمة 1: سمكة لسه ميتة حالًا، والمتحف عايزها ${kw('كاملة بأنسجتها الرخوة')}. نحطها فين؟`), 'point');
+  await job(() => [B('open', 0, 'Leave it in the open', 'نسيبها في العراء'), B('mud', 1, 'Bury it in mud', 'ندفنها في الطين'), B('ice', 2, 'Permafrost', 'في الجليد الدائم')], () => 'ice', async (v, slip) => {
+    set({ place: v }); await g.sleep(500); await wait();
+    if (v === 'ice') { g.say(T(`Whole! ${kw('Ice')} protects even the soft flesh from decay.`, `كاملة زي ما هي! ${kw('الجليد')} حمى حتى الأنسجة الرخوة من التحلل.`), 'celebrate'); return true; }
+    slip(); set({ fish: v === 'open' ? 'bits' : 'bones' });
+    g.say(v === 'open' ? T('It decayed! Nothing protected it from the air.', 'اتحللت! مفيش حاجة حمتها وهي مكشوفة.') : T('The skeleton is fine, but the soft flesh has gone. The museum wants both.', 'الهيكل سليم، بس الأنسجة الرخوة راحت. والمتحف عايز الاتنين.'), 'sad'); await reset(); return false;
+  });
+  await g.next();
+  set({ place: '', fish: 'whole', want: 'bones', t: 0 });
+  g.say(T(`Now they want ${kw('a skeleton in rock')}. We will bury a fish in mud. ${kw('When')}?`, `دلوقتي عايزين ${kw('هيكل في الصخر')}. هندفن سمكة في الطين، بس ${kw('إمتى')}؟`), 'think');
+  await job(() => [B('late', 0, 'After it lies in the open for a year', 'بعد ما تفضل مكشوفة سنة'), B('mud', 1, 'At once', 'على طول')], () => 'mud', async (v, slip) => {
+    if (v === 'late') { set({ place: 'open' }); await wait(); set({ fish: 'bits' }); await g.sleep(700); set({ place: 'late' }); slip(); g.say(T('Too late! It fell apart before the mud covered it.', 'اتأخرنا! السمكة اتفككت قبل ما الطين يغطيها.'), 'sad'); await reset(); return false; }
+    set({ place: 'mud' }); await wait(); set({ fish: 'bones' }); g.say(T(`A fine fossil! ${kw('Quick burial')} in the right place is the secret.`, `حفرية ممتازة! السر هو ${kw('الدفن السريع')} في وسط مناسب.`), 'celebrate'); return true;
+  });
+  await win(1);
+}
+async function mission2() {
+  const tray = () => [B('press', 0, 'Press the shell in', 'اضغط القوقعة'), B('lift', 1, 'Take the shell out', 'انزع القوقعة'), B('pour', 2, 'Pour the plaster', 'صب الجبس'), B('give', 3, 'Hand it over', 'سلّم الحفرية')];
+  const right = () => sc.clay === 'flat' ? 'press' : sc.clay === 'in' ? 'lift' : sc.clay === 'hollow' ? (sc.want === 'mould' ? 'give' : 'pour') : 'give';
+  const play = async (v, slip) => {
+    const c = sc.clay, no = async (en, ar, back) => { slip(); g.say(T(en, ar), 'sad'); if (back) { await g.sleep(2500); set({ clay: back }); } return false; };
+    if (v === 'press') { if (c === 'flat') { set({ clay: 'in' }); return false; } return no('The shape is already there. What comes next?', 'الشكل اتعمل خلاص. إيه اللي بعده؟'); }
+    if (v === 'lift') { if (c === 'in') { set({ clay: 'hollow' }); return false; } return no('There is no shell in the clay now.', 'مفيش قوقعة جوه الصلصال دلوقتي.'); }
+    if (v === 'pour') {
+      if (c === 'hollow') { set({ clay: 'filled' }); return false; }
+      if (c === 'filled') return no('It is already full.', 'الفراغ اتملى خلاص.');
+      set({ clay: c === 'flat' ? 'puddle' : 'over' });
+      return c === 'flat' ? no('Just a flat patch: there was no hollow to fill!', 'طلع قرص مسطح بس: مفيش تجويف يملاه الجبس!', 'flat') : no('The plaster covered the shell. Its place is not empty yet!', 'الجبس غطى القوقعة نفسها، والمكان لسه مش فاضي!', 'in');
+    }
+    if (sc.want === 'mould' && c === 'hollow') { g.say(T(`That is a ${kw('mould')}: the outer shape pressed into the rock.`, `هو ده ${kw('الطابع')}: انطباع الشكل الخارجي للكائن.`), 'celebrate'); return true; }
+    if (sc.want === 'cast' && c === 'filled') { g.say(T(`That is a ${kw('cast')}! In nature, minerals or sediments fill the hollow instead of plaster.`, `هو ده ${kw('القالب')}! في الطبيعة، المعادن أو الرواسب هي اللي بتملا التجويف بدل الجبس.`), 'celebrate'); return true; }
+    if (sc.want === 'mould' && c === 'filled') return no('You filled it, so it became a cast. Start again and stop earlier.', 'التجويف اتملى فبقى قالب. نبدأ من الأول ونقف بدري شوية.', 'flat');
+    return no(c === 'hollow' ? 'This is only the hollow. A cast is solid.' : 'It is not a fossil model yet.', c === 'hollow' ? 'ده تجويف فاضي، والقالب جسم مصمت.' : 'لسه مابقاش نموذج حفرية.');
+  };
+  set({ mode: 'clay', clay: 'flat', want: 'mould' });
+  g.say(T(`Mission 2: make a ${kw('mould')} fossil from clay and a shell. Hand it over when it is ready.`, P(`المهمة 2: اعمل حفرية ${kw('طابع')} بالصلصال والقوقعة، وسلّمها لما تجهز.`, `المهمة 2: اعملي حفرية ${kw('طابع')} بالصلصال والقوقعة، وسلّميها لما تجهز.`)), 'point');
+  await job(tray, right, play); await g.next();
+  set({ clay: 'flat', want: 'cast' });
+  g.say(T(`Another order: a ${kw('cast')} of the same shell.`, `طلب تاني: حفرية ${kw('قالب')} لنفس القوقعة.`), 'think');
+  await job(tray, right, play); await win(2);
+}
+async function mission3() {
+  set({ mode: 'cliffs', at: 1, done: [], link: false });
+  g.say(T(`Mission 3: two cliffs, very far apart. Which layer on the right has the ${kw('same age')} as the marked one?`, P(`المهمة 3: جرفين بعاد جدًا عن بعض. اضغط على الطبقة اللي على اليمين ${kw('عمرها زي')} الطبقة المحددة.`, `المهمة 3: جرفين بعاد جدًا عن بعض. اضغطي على الطبقة اللي على اليمين ${kw('عمرها زي')} الطبقة المحددة.`)), 'point');
+  await g.spot(cliffSpots(), 'r0', { hint: T('Do not trust the colour of the rock. Look at the fossils.', 'لون الصخر بيخدع. بص على الحفريات.'), ok: T(`Yes! The same ${kw('index fossil')} means the same relative age, even if the rock is different.`, `أيوه! نفس ${kw('الحفرية المرشدة')} يعني نفس العمر النسبي، حتى لو نوع الصخر مختلف.`) });
+  await g.next();
+  set({ at: -1, link: true, done: [] });
+  const O = ['B', 'D', 'C', 'A'];
+  g.say(T(`Now order the four layers from the ${kw('oldest')} to the youngest. The dotted lines will help you.`, P(`دلوقتي رتّب الأربع طبقات من ${kw('الأقدم')} للأحدث. الخطوط المنقطة هتساعدك.`, `دلوقتي رتّبي الأربع طبقات من ${kw('الأقدم')} للأحدث. الخطوط المنقطة هتساعدك.`)), 'think');
+  await job(() => ['A', 'B', 'C', 'D'].map((v, c) => ({ label: v, value: v, c })), () => O[sc.done.length], async (v, slip) => {
+    if (sc.done.includes(v)) return false;
+    if (v !== O[sc.done.length]) { slip(); g.say(T(`Not ${kw(v)} yet: an older layer is still waiting. Compare its place with the dotted lines.`, `مش ${kw(v)} دلوقتي: لسه فيه طبقة أقدم منها. قارن مكانها بالخطوط المنقطة.`), 'sad'); return false; }
+    set({ done: sc.done.concat(v) }); if (sc.done.length < 4) return false;
+    g.say(T(`B, D, C, A: you joined two far cliffs into ${kw('one story')}.`, `B ثم D ثم C ثم A: ربطت جرفين بعاد في ${kw('حكاية واحدة')}.`), 'celebrate'); return true;
+  });
+  await g.next();
+  set({ mode: 'guide' });
+  g.say(T(`A new cliff with two kinds of fossils. Which one can be an ${kw('index fossil')}?`, P(`جرف جديد فيه نوعين حفريات. اضغط على النوع اللي ينفع ${kw('حفرية مرشدة')}.`, `جرف جديد فيه نوعين حفريات. اضغطي على النوع اللي ينفع ${kw('حفرية مرشدة')}.`)), 'think');
+  await g.spot([{ id: 'shell', name: T('the shells', 'الأصداف'), ring: ring(98, 68, 64, 192) }, { id: 'tri', name: T('the oval fossil', 'الحفرية البيضاوية'), ring: ring(246, 117, 68, 45) }], 'tri', { hint: T('A fossil found in every layer cannot point to one time.', 'الحفرية اللي في كل الطبقات ماتقدرش تحدد زمن واحد.'), ok: T('It lived for a short time only, so it points to one age.', 'عاشت مدة قصيرة، فبتحدد زمن معين.') });
+  await win(3);
+}
+async function mission4() {
+  const N = { sea: B('sea', 0, 'The sea covers it', 'البحر يغطي المنطقة'), volcano: B('volcano', 1, 'A volcano erupts', 'بركان يثور'), forest: B('forest', 2, 'Plants grow on land', 'يابسة فيها نباتات') };
+  const build = (keys, bad, good) => job(() => keys.map(k => N[k]), () => sc.goal[sc.pile.length], async (v, slip) => {
+    set({ pile: sc.pile.concat(v) }); await g.sleep(700); const i = sc.pile.length - 1;
+    if (sc.pile[i] !== sc.goal[i]) { slip(); g.say(bad, 'sad'); await g.sleep(2500); set({ pile: sc.pile.slice(0, i) }); return false; }
+    if (sc.pile.length < sc.goal.length) return false;
+    g.say(good, 'celebrate'); return true;
+  });
+  set({ mode: 'pile', pile: [], goal: ['sea', 'volcano'] });
+  g.say(T(`Mission 4: at Abu Rawash, black ${kw('basalt')} lies over ${kw('limestone')}. Rebuild the story: what happened first?`, `المهمة 4: في أبو رواش، ${kw('البازلت')} الأسود فوق ${kw('الحجر الجيري')}. نعيد الحكاية من الأول: إيه اللي حصل الأول؟`), 'point');
+  await build(['volcano', 'sea'], T('Your pile does not look like the site: this rock is not the lowest one there.', 'الطبقات بتاعتك مش شبه الموقع: الصخر ده مش هو اللي تحت خالص.'), T('First the sea and its limestone, then the sea went back and a volcano erupted.', 'الأول البحر والحجر الجيري، وبعدين البحر تراجع وثار البركان.'));
+  await g.next();
+  set({ pile: [], goal: ['forest', 'sea', 'volcano'] });
+  g.say(T('A site with three layers. Look at the fossils and start from the bottom.', P('موقع فيه 3 طبقات. بص على الحفريات وابدأ من تحت.', 'موقع فيه 3 طبقات. بصي على الحفريات وابدئي من تحت.')), 'think');
+  await build(['sea', 'volcano', 'forest'], T('That does not match the site. Which layer comes next, going up?', 'مش زي الموقع. وإحنا طالعين لفوق، أي طبقة عليها الدور؟'), T('Land with plants, then a sea, then a volcano: three environments in one place!', 'يابسة فيها نباتات، وبعدها بحر، وبعدها بركان: 3 بيئات في مكان واحد!'));
+  await g.next();
+  set({ mode: 'peak', pile: [], up: 0 });
+  g.say(T(`Sea fossils on top of the ${kw('Himalayas')}! How did they get there?`, `حفريات بحرية فوق قمم ${kw('الهيمالايا')}! وصلت هناك إزاي؟`), 'think');
+  await job(() => [B('up', 1, 'The plates collide', 'الصفائح تتصادم'), B('sea', 0, 'Creatures live and are buried in the sea', 'كائنات تعيش وتُدفن في البحر')], () => sc.pile.length ? 'up' : 'sea', async (v, slip) => {
+    if (v === 'sea') { set({ pile: ['sea'] }); return false; }
+    await g.tween(1500, k => { sc.up = k; });
+    if (sc.pile.length) { g.say(T(`The old sea floor rose with its fossils when the ${kw('plates collided')}.`, `قاع البحر القديم ارتفع بالحفريات اللي فيه لما ${kw('الصفائح اتصادمت')}.`), 'celebrate'); return true; }
+    slip(); g.say(T('A high mountain, but with no fossils! Sea fossils form only on the sea floor.', 'جبل عالي بس من غير حفريات! الحفريات البحرية بتتكون في قاع البحر بس.'), 'sad'); await g.sleep(2500); set({ up: 0 }); return false;
+  });
+  await win(4);
+}
+async function mission5() {
+  set({ mode: 'lab', tool: 'ask', left: 16, years: 0, back: 0 });
+  g.say(T(`Mission 5: the museum asks: ${kw('how many years')} old is this rock? Which method do we use?`, `المهمة 5: المتحف بيسأل: الصخر ده عمره ${kw('كام سنة')}؟ نستخدم أي طريقة؟`), 'point');
+  await job(() => [B('rel', 0, 'The order of the layers', 'ترتيب الطبقات'), B('abs', 1, 'Radioactive elements', 'العناصر المشعة')], () => 'abs', async (v, slip) => {
+    if (v === 'abs') { set({ tool: 'run' }); g.say(T(`Right: ${kw('absolute age')} comes from radioactivity.`, `صح: ${kw('العمر المطلق')} بنعرفه من النشاط الإشعاعي.`), 'celebrate'); return true; }
+    set({ tool: 'rel' }); slip(); g.say(T('The layers say “older” or “younger”, but give no number of years.', 'الطبقات بتقول أقدم أو أحدث بس، من غير عدد سنين.'), 'sad'); await g.sleep(2600); set({ tool: 'ask' }); return false;
+  });
+  await g.next();
+  const D = [16, 13, 10, 8, 6, 5, 4];
+  set({ tool: 'run', left: 16, years: 0 });
+  g.say(T(`Find the ${kw('half-life')}: let the time run, and stop the clock when half of the radioactive element is left.`, P(`عايزين ${kw('فترة عمر النصف')}: مرّر الزمن، وأوقف الساعة لما يتبقى نص العنصر المشع.`, `عايزين ${kw('فترة عمر النصف')}: مرّري الزمن، وأوقفي الساعة لما يتبقى نص العنصر المشع.`)), 'think');
+  await job(() => [B('go', 0, '1000 years pass', 'عدّي 1000 سنة'), B('stop', 3, 'Stop the clock', 'أوقف الساعة')], () => sc.left > 8 ? 'go' : 'stop', async (v, slip) => {
+    if (v === 'go') { const n = sc.years / 1000 + 1; if (n < D.length) { set({ years: n * 1000, left: D[n] }); return false; } slip(); g.say(T('Much too late. We start again.', 'عدّينا النص من زمان. نبدأ من الأول.'), 'sad'); await g.sleep(1800); set({ years: 0, left: 16 }); return false; }
+    if (sc.left === 8) { g.say(T(`8 out of 16! The half-life of this element is ${kw('3000 years')}.`, `8 من 16! فترة عمر النصف للعنصر ده ${kw('3000 سنة')}.`), 'celebrate'); return true; }
+    slip(); const l = sc.left; g.say(l > 8 ? T(`${l} are left out of 16: more than half. Too early!`, `لسه ${l} من 16، يعني أكتر من النص. بدري!`) : T(`Only ${l} are left out of 16: less than half. Too late!`, `فاضل ${l} بس من 16، يعني أقل من النص. اتأخرنا!`), 'sad'); await g.sleep(2400); if (l < 8) set({ years: 0, left: 16 }); return false;
+  });
+  await g.next();
+  set({ tool: 'back', left: 4, back: 0 });
+  g.say(T(`Another rock has only ${kw('4 out of 16')} left. Go back in time, one half-life at a time, until the rock was new.`, P(`صخر تاني فاضل فيه ${kw('4 من 16')} بس. ارجع بالزمن، كل مرة فترة عمر نصف، لحد ما الصخر كان جديد.`, `صخر تاني فاضل فيه ${kw('4 من 16')} بس. ارجعي بالزمن، كل مرة فترة عمر نصف، لحد ما الصخر كان جديد.`)), 'think');
+  await job(() => [B('b', 0, 'Go back one half-life', 'ارجع فترة عمر نصف'), B('stop', 3, 'The rock was new here', 'هنا الصخر كان جديد')], () => sc.left < 16 ? 'b' : 'stop', async (v, slip) => {
+    if (v === 'b') { if (sc.left < 16) { set({ left: sc.left * 2, back: sc.back + 1 }); return false; } slip(); g.say(T('All 16 are radioactive already: we cannot go further back.', 'الـ 16 كلهم مشعين خلاص، مفيش قبل كده.'), 'think'); return false; }
+    if (sc.left === 16) { g.say(T(`Two half-lives: 3000 + 3000 = ${kw('6000 years')} old.`, `فترتين: 3000 + 3000 يعني عمره ${kw('6000 سنة')}.`), 'celebrate'); return true; }
+    slip(); g.say(T('Some of it had already decayed here, so the rock was not new.', 'هنا كان فيه جزء اتحلل خلاص، يعني الصخر ماكانش جديد.'), 'sad'); return false;
+  });
+  await win(5);
+}
+/* optional: nothing is lost by skipping it */
+async function challenge() {
+  set({ mode: 'bones', xray: false });
+  g.say(T(`Extra challenge, only if you like: look ${kw('under the skin')}. Shall we try?`, `تحدي إضافي لو ${P('حابب', 'حابة')}: نبص على ${kw('العظام من جوه')}. نجرب؟`), 'wave');
+  let go = false;
+  await g.act(done => { g.setTray([B('yes', 1, 'Let’s try', 'يلا نجرب'), B('no', 3, 'Skip it', 'نعدّيه')], 'yes').forEach(b => { b.onclick = () => { go = b.dataset.v === 'yes'; g.setTray(null); done(true); }; }); });
+  if (!go) return;
+  g.say(T(`Which two have ${kw('homologous structures')}: the same basic build? Use the X-ray before you decide.`, P(`أي اتنين تراكيبهم ${kw('متماثلة')}، يعني نفس البناء الأساسي؟ استخدم الأشعة قبل ما تختار.`, `أي اتنين تراكيبهم ${kw('متماثلة')}، يعني نفس البناء الأساسي؟ استخدمي الأشعة قبل ما تختاري.`)), 'point');
+  await job(() => (sc.xray ? [] : [B('x', 3, 'X-ray', 'أشعة')]).concat([B('bb', 0, 'Bat and butterfly', 'الخفاش والفراشة'), B('bw', 1, 'Bat and whale', 'الخفاش والحوت'), B('wb', 2, 'Whale and butterfly', 'الحوت والفراشة')]), () => sc.xray ? 'bw' : 'x', async (v, slip) => {
+    if (v === 'x') { set({ xray: true }); return false; }
+    set({ xray: true });
+    if (v === 'bw') { g.say(T('One flies and one swims, but the bones are built in the same way. Same build, different job!', 'واحد بيطير والتاني بيعوم، بس العظام مبنية بنفس الطريقة. نفس التركيب ووظيفة مختلفة!'), 'celebrate'); return true; }
+    slip(); g.say(v === 'bb' ? T(`Both fly, but a butterfly wing has no bones. These are ${kw('analogous')} structures.`, `الاتنين بيطيروا، بس جناح الفراشة مفيهوش عظام. دي تراكيب ${kw('متناظرة')}.`) : T('The butterfly wing has no bones at all.', 'جناح الفراشة مفيهوش عظام خالص.'), 'sad'); return false;
+  });
+  await g.next();
+}
+async function stage2() { await mission1(); await mission2(); await mission3(); await mission4(); await mission5(); await challenge(); }
+
+/* ---------- Stage 3 · Speed Round ---------- */
+const pic = n => `<defs><clipPath id="sp${n}"><rect width="100" height="100" rx="12"/></clipPath></defs><image href="${IMG(n)}" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp${n})"/>`;
+async function stage3() {
+  set({ mode: 'photo', img: 'p3h_museum', won: 5 });
+  const it = (n, ans, en, ar, wen, war) => ({ t: T(en, ar), ans, why: T(wen, war), box: '0 0 100 100', pic: pic('p3h_' + n) });
+  const items = [
+    it('amber', 'y', 'Amber comes from hardened tree resin', 'ينتج الكهرمان عن تصلب راتنج الأشجار', 'Resin is sticky, then it hardens.', 'الراتنج مادة لزجة تفرزها الأشجار ثم تتصلب.'),
+    it('footprint', 'n', 'A footprint is a body fossil', 'أثر القدم من حفريات جسم الكائن', 'It is a trace fossil.', 'هو حفرية أثر.'),
+    it('logs', 'n', 'The petrified forest shows that Cairo was always dry', 'تدل الغابة المتحجرة على أن منطقتها كانت جافة دائمًا', 'It was a wet forest.', 'كانت غابة رطبة ثم تغير المناخ.'),
+    it('whale_bones', 'y', 'Wadi Al-Hitan was covered by an ancient sea', 'كان وادي الحيتان مغطى ببحر قديم', 'Whales live in the sea.', 'تدل على ذلك هياكل الحيتان.'),
+    it('layers', 'n', 'In undisturbed layers the youngest is at the bottom', 'في الطبقات التي لم تتشوه يكون الأحدث في الأسفل', 'The oldest is at the bottom.', 'الأقدم في الأسفل والأحدث في الأعلى.'),
+    it('trilobite', 'y', 'Trilobites are index fossils', 'ثلاثيات الفصوص من الحفريات المرشدة', 'Short time, wide spread.', 'عاشت مدى زمنيًا قصيرًا وانتشرت في مناطق واسعة.'),
+    it('volcano', 'y', 'Huge volcanic activity may cause a mass extinction', 'قد يسبب النشاط البركاني الهائل انقراضًا جماعيًا', 'It is one of the hypotheses.', 'هو إحدى فرضيات العلماء.'),
+    it('deer', 'n', 'Geographic isolation needs no barrier', 'يحدث الانعزال الجغرافي بلا حاجز طبيعي', 'A river, a valley or mountains.', 'يسببه نهر واسع أو جبال أو وادٍ عميق.'),
+    it('rocklab', 'n', 'Relative age gives the number of years', 'يعطينا العمر النسبي عدد السنوات', 'That is absolute age.', 'العمر المطلق هو الذي يتحدد بالسنوات.'),
+    it('butterfly', 'n', 'A butterfly wing is supported by bones', 'تدعم العظام جناح الفراشة', 'It extends from the outer skeleton.', 'هو امتداد للهيكل الخارجي.')
+  ];
+  await g.speedRound({ items, rounds: 8, buttons: [{ label: T('True', 'صح'), value: 'y', c: 2 }, { label: T('False', 'خطأ'), value: 'n', c: 0 }],
+    ask: T('True or false?', 'صح ولا خطأ؟'), intro: T('Speed Round! The whole unit. Is each sentence true or false?', 'جولة السرعة! من الوحدة كلها. كل جملة صح ولا خطأ؟'), think: T('True or false?', 'صح ولا خطأ؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! You lead the dig today. Five missions, and each one adds a fossil to our museum shelf.`,
+    P(`أهلًا يا <b>${g.name()}</b>! إنت قائد البعثة النهارده. قدامك خمس مهمات، وكل مهمة بتزوّد حفرية على رف المتحف.`, `أهلًا يا <b>${g.name()}</b>! إنتي قائدة البعثة النهارده. قدامك خمس مهمات، وكل مهمة بتزوّد حفرية على رف المتحف.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('The museum shelf is full!', 'رف المتحف اكتمل!'),
+    text: T('Quick burial protects a creature, the oldest layers are at the bottom, index fossils join far cliffs, rocks tell the story of old environments, and the half-life gives the years.',
+      'الدفن السريع يحمي بقايا الكائن، والطبقات الأقدم في الأسفل، والحفريات المرشدة تربط الطبقات المتباعدة، والصخور تحكي عن البيئات القديمة، وفترة عمر النصف تعطينا السنوات.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -95,5 +95,42 @@
     const inner = `<rect width="${w}" height="${h}" rx="14" fill="#eef7ea"/>` + (K[p.kind] ? K[p.kind]() : '');
     return p.plain ? inner : `<svg class="diagram" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(p.label || T('A drawing for the question', 'رسم للسؤال'))}">${inner}</svg>`;
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { p3Photo, p3Fig, p3Gen });
+  /* Small fossils drawn in code, shared with the game digteam.html (window.P3FOS). Each one is centred on 0,0 and about 40 wide. */
+  const FOS = {
+    amm: '<g fill="#d9a066" stroke="#5a3a22" stroke-width="2"><circle r="17"/><path d="M0 0C4 -5 9 1 5 6C-1 12 -10 6 -9 -2C-8 -12 6 -14 11 -6" fill="none" stroke-width="2.4"/><path d="M-16 -4L-9 -3M-13 -11L-7 -7M-5 -16L-3 -9M4 -16L4 -10M12 -12L8 -7M-15 6L-9 3M-9 14L-6 8M1 17L1 10M10 14L6 8" fill="none"/></g>',
+    tri: '<g fill="#a9713f" stroke="#4a2d18" stroke-width="2"><ellipse rx="19" ry="13"/><path d="M-19 -4H19M-19 4H19" fill="none"/><path d="M-9 -12V12M-3 -13V13M3 -13V13M9 -12V12" fill="none" stroke-width="1.6"/></g>',
+    shell: '<g fill="#fff3e0" stroke="#8a5a3a" stroke-width="2"><path d="M0 14C-20 6 -20 -12 -8 -14Q0 -18 8 -14C20 -12 20 6 0 14Z"/><path d="M0 14L-11 -12M0 14L-4 -15M0 14L4 -15M0 14L11 -12" fill="none"/></g>',
+    fish: '<g fill="none" stroke="#5a4632" stroke-width="2.6" stroke-linecap="round"><path d="M-16 0H14M-8 -8V8M-2 -9V9M4 -7V7M14 0L22 -8M14 0L22 8"/><path d="M-26 0L-16 -8V8Z" fill="#fff8e8"/></g>',
+    bone: '<g fill="#fffaf0" stroke="#7a6a55" stroke-width="2"><path d="M-14 -4H14C14 -12 24 -11 22 -3C26 0 24 9 18 8C15 10 14 6 14 4H-14C-14 12 -24 11 -22 3C-26 0 -24 -9 -18 -8C-15 -10 -14 -6 -14 -4Z"/></g>',
+    leaf: '<g fill="#7a8f4a" stroke="#3f4d22" stroke-width="2"><path d="M-20 0Q0 -18 20 0Q0 18 -20 0Z"/><path d="M-24 0H18M-8 0L-2 -7M-8 0L-2 7M2 0L8 -6M2 0L8 6" fill="none"/></g>',
+    drop: '<path d="M0 -14C8 -4 10 2 10 6A10 10 0 0 1 -10 6C-10 2 -8 -4 0 -14Z" fill="#b8405a" stroke="#6d1f33" stroke-width="2"/>',
+    seed: '<path d="M0 -12C9 -8 9 8 0 12C-9 8 -9 -8 0 -12ZM0 -12V12" fill="#8a4a22" stroke="#4a2410" stroke-width="2"/>'
+  };
+  window.P3FOS = FOS;
+  /* p3Geo: rock layers, two far cliffs, half-life squares and time units (Unit 4). q.pic = { kind, label, … }. No tap targets. */
+  function p3Geo(q) {
+    const p = (q && q.pic) || {}, w = 340, h = 210, C = '#1f3d57';
+    const tx = (x, y, s, z = 18, c = C) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" fill="${c}" text-anchor="middle" font-family="Cairo,Nunito,sans-serif">${esc(s)}</text>`;
+    const put = (f, x, y, k = 1) => f ? `<g transform="translate(${x} ${y}) scale(${k})">${FOS[f]}</g>` : '';
+    const tag = (x, y, s) => `<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${C}" stroke-width="2.5"/>` + tx(x, y + 6, s, 17);
+    const K = {
+      strata: () => { const n = p.rows.length, H = 184 / n, k = Math.min(1, H / 36); let s = '';
+        p.rows.forEach(([c, f, t], i) => { const y = 13 + i * H, a = 96 - i * 5, b = 270 + i * 4;
+          s += `<path d="M${a} ${y}Q${(a + b) / 2} ${y + 5} ${b} ${y}L${b + 4} ${y + H}Q${(a + b) / 2} ${y + H + 5} ${a - 5} ${y + H}Z" fill="${c}" stroke="#6b4a33" stroke-width="2"/>` + [150, 200, 250].map(x => put(f, x, y + H / 2 + 2, k)).join('');
+          if (t) s += `<path d="M${a - 2} ${y + H / 2}H56" stroke="${C}" stroke-width="2.5"/>` + tag(42, y + H / 2, t); });
+        return s; },
+      cliffs: () => { let s = ''; const col = (x, wd, rows, y0, H) => rows.forEach(([c, f, t], i) => { const y = y0 + i * H, l = x < 100;
+          s += `<path d="M${l ? x : x - i * 4} ${y}H${l ? x + wd + i * 4 : x + wd}L${l ? x + wd + i * 4 + 4 : x + wd} ${y + H}H${l ? x : x - i * 4 - 4}Z" fill="${c}" stroke="#6b4a33" stroke-width="1.8"/>`;
+          if (f) s += put(f, x + wd * (t && l ? .62 : .35), y + H / 2, .72) + (t ? '' : put(f, x + wd * .72, y + H / 2, .72));
+          if (t) s += tag(l ? x + 18 : x + wd - 18, y + H / 2, t); });
+        col(12, 84, [['#b5533a', '', ''], ['#eab0b0', 'drop', 'A'], ['#7d9a3c', '', ''], ['#7d5a96', '', ''], ['#e58a3c', 'seed', ''], ['#f3cf5b', '', ''], ['#5b9bd5', '', 'B']], 14, 26);
+        col(244, 84, [['#eab0b0', 'drop', ''], ['#7d9a3c', '', 'C'], ['#7d5a96', '', ''], ['#d9bd85', '', ''], ['#e58a3c', 'seed', 'D'], ['#5b9bd5', '', '']], 14, 30);
+        return s + `<path d="M104 53L140 44M200 38L238 30M124 131L144 126M196 134L222 146" stroke="${C}" stroke-width="2" stroke-dasharray="4 4"/>` + tag(170, 42, 'X') + tag(170, 130, 'Y'); },
+      decay: () => p.left.map((n, j) => { const x0 = j ? 26 : 206; let s = ''; for (let i = 0; i < 16; i++) s += `<rect x="${x0 + (i % 4) * 27}" y="${48 + (i >> 2) * 27}" width="24" height="24" rx="5" fill="${i < n ? '#f08a3c' : '#c9d3da'}" stroke="${i < n ? '#9a4a14' : '#8a97a3'}" stroke-width="2"/>`; return s + tx(x0 + 53, 34, j ? 'بعد زمن' : 'في البداية', 16); }).join('') + `<path d="M192 102H156" stroke="${C}" stroke-width="4"/><path d="M144 102l14 -8v16z" fill="${C}"/><rect x="66" y="172" width="18" height="18" rx="4" fill="#f08a3c" stroke="#9a4a14" stroke-width="2"/>` + tx(116, 187, 'مشع', 14) + `<rect x="186" y="172" width="18" height="18" rx="4" fill="#c9d3da" stroke="#8a97a3" stroke-width="2"/>` + tx(250, 187, 'ناتج مستقر', 14),
+      units: () => ['دهر', 'حقبة', 'عصر', 'زمن'].map((t, i) => { const x = 14 + i * 14, W = 312 - i * 76, y = 14 + i * 14, H = 182 - i * 28, q1 = i === p.at; return `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="14" fill="${['#cfe3f5', '#d9f0cc', '#fff0c2', '#ffd9cc'][i]}" stroke="${q1 ? '#e2603f' : C}" stroke-width="${q1 ? 4 : 2.5}"/>` + tx(x + W - 36, 111, q1 ? '؟' : t, q1 ? 30 : 18, q1 ? '#e2603f' : C); }).join('')
+    };
+    const inner = `<rect width="${w}" height="${h}" rx="14" fill="#fdf3e0"/>` + (K[p.kind] ? K[p.kind]() : '');
+    return p.plain ? inner : `<svg class="diagram" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(p.label || T('A drawing for the question', 'رسم للسؤال'))}">${inner}</svg>`;
+  }
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { p3Photo, p3Fig, p3Gen, p3Geo });
 })();
