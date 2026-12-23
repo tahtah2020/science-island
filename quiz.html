@@ -2130,6 +2130,7 @@ async function examMain() {
   if (!EX) { location.href = SI.CHAPTERS_PAGE; return; }
   if (EX.lang && (me.track || 'lang') !== 'ar') EX = Object.assign({}, EX, EX.lang);   // the Languages track's own paper shape (layout, of)
   EXAM_ID = EX.id;
+  lessonPlay();
   document.querySelectorAll('a[href="map.html"]').forEach(a => { a.href = SI.CHAPTERS_PAGE; const l = SI.isUnits() ? T('Back to the units', 'الرجوع إلى الوحدات') : T('Back to the chapters', 'الرجوع إلى الفصول'); a.title = l; if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', l); });
   $('.logo').textContent = EX.icon || '📝';
   $('#scorePill').firstElementChild.textContent = T('Marks', 'الدرجات');
@@ -2182,6 +2183,8 @@ async function examMain() {
   examResults(EX, res, total);
 }
 
+/* came from a search page (play.html): one «lesson_play» per arrival, in a lesson round or in a test */
+function lessonPlay() { try { const lp = JSON.parse(sessionStorage.getItem('si.lp') || 'null'); if (lp) { sessionStorage.removeItem('si.lp'); SI.ga('lesson_play', { lesson: lp.lesson, who: lp.who, from: lp.from || 'lesson' }); } } catch (e) {} }
 async function main() {
   const me = SI.player();
   const mode = LESSON_N ? 'lesson' : /^#rescue\b/.test(location.hash) ? 'rescue' : /^#(daily|review)$/.test(location.hash) ? location.hash.slice(1) : (/^#preview/.test(location.hash) && SI.isOwner()) ? 'preview' : 'quest';   // preview opens only after the owner signs in on admin.html
@@ -2191,7 +2194,7 @@ async function main() {
 
   if (mode === 'preview') return preview(set);
   if (mode === 'rescue') return rescueMain(set);
-  try { const lp = JSON.parse(sessionStorage.getItem('si.lp') || 'null'); if (lp) { sessionStorage.removeItem('si.lp'); SI.ga('lesson_play', { lesson: lp.lesson, who: lp.who, from: lp.from || 'lesson' }); } } catch (e) {}   // came from a search page (play.html)
+  lessonPlay();
   if (mode === 'lesson') {
     const list = buildLesson(LESSON_N);
     if (!list.length) { location.replace('quiz.html#quest'); return; }

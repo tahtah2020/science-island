@@ -31,7 +31,8 @@ body{font-family:"Cairo","Nunito",system-ui,sans-serif;display:flex;align-items:
   if (!SI.chReady(c)) { location.replace(SI.HOME); return; }
   SI.setChapter(c.id);
   try { sessionStorage.setItem('si.lp', JSON.stringify({ lesson: l, who: was, from: q.get('from') || 'lesson' })); } catch (e) {}   // quiz.html sends «lesson_play» (this page leaves before Analytics loads)
-  const ex = SI.examById(q.get('exam') || '');   // &exam=fr_p2science: a final-review page opens the whole-term test at once (18 Dec 2026)
+  const ex = q.get('exam') ? SI.examById(q.get('exam')) : null;   // no exam in the link = the lesson: examById('') gives the grade's first test (23 Dec 2026)
+    // &exam=fr_p2science: a final-review page opens the whole-term test at once (18 Dec 2026)
   if (ex && !ex.off && (ex.grade || 'g5') === SI.chGrade(c)) { location.replace('quiz.html#exam=' + ex.id); return; }
   location.replace('quiz.html' + (l && l <= (c.lessonsAr || c.lessons || []).length ? '#lesson=' + l : '#quest'));
 })();
