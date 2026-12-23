@@ -1,0 +1,67 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book science illustration, thick dark outlines, soft clean colours, bright friendly look, square picture, modern everyday setting. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object or plant. NO extra creatures. Absolutely no text, no letters, no numbers, no writing, no labels, no arrows, no symbols anywhere in the picture. No pyramids, no ancient Egyptian statues, no hieroglyphs. No pigs.",
+ "images": [
+  {
+   "file": "p3h_archaeo_r",
+   "prompt": "A prehistoric feathered reptile-bird, crow sized, dull brown and dark teal feathers, NOT a modern bird and NOT a parrot: a lizard-like snout with NO beak and small sharp teeth, a scaly head, small claws on the front edge of the wings, and a very long straight lizard tail with short feathers along both sides. Standing on a rock with its wings half open, side view.",
+   "seed": 9700,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3h_footprint_r",
+   "prompt": "Seen from directly above: a flat slab of brown rock with one dinosaur footprint pressed into it, a simple hollow shape like a bird track made of exactly three long pointed toes joined at the heel, dark shadow inside the hollow. No paw pads, no claws, no foot.",
+   "seed": 9711,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3h_basalt_r",
+   "prompt": "A desert cliff cut open so that its side shows exactly two thick rock layers: the upper layer is rough dark black-grey rock with cracks, the lower layer is smooth pale cream rock. Sandy ground in front, blue sky above. No plants, no picture frame.",
+   "seed": 9722,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_tar_r",
+   "prompt": "A pool of shiny sticky black tar in a dry yellow plain, with only three long straight leg bones and curved ribs of an elephant sticking out of the tar. NO skull, NO head, NO face, no people, no living animals.",
+   "seed": 9733,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_theropod_r",
+   "prompt": "One small dinosaur walking on two legs, its whole body covered with fluffy reddish brown FEATHERS like a chicken, a fan of long dark feathers at the end of its tail, feathered short arms with claws, a small crest of feathers on the head, a long lizard snout with no beak. Side view on dry ground.",
+   "seed": 9744,
+   "n": 3,
+   "ref": null
+  },
+  {
+   "file": "p3h_whale_r",
+   "prompt": "One humpback whale swimming under clear blue sea water, side view, smooth back with only one very small fin near the tail, one long side flipper, horizontal tail.",
+   "seed": 9755,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_tunnels_r",
+   "prompt": "A flat slab of beige rock with six thick smooth winding tube-shaped ridges crossing over each other like cooked spaghetti turned to stone. No branches, no plants, no roots, no animals.",
+   "seed": 9766,
+   "n": 2,
+   "ref": null
+  },
+  {
+   "file": "p3h_whale_bones_r",
+   "prompt": "A very long line of large round back bones (vertebrae) curving across yellow desert sand like a letter S, with a few big ribs beside them, orange sandstone hills far behind. NO skull, no head, no people.",
+   "seed": 9777,
+   "n": 2,
+   "ref": null
+  }
+ ]
+}
