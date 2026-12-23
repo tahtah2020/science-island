@@ -76,9 +76,6 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
 .kw{color:#c2410c;background:#fff0d9;border-radius:6px;padding:0 4px}
 .actions{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .choices{display:grid;gap:10px}
-.timer{height:14px;border-radius:99px;background:#dbe9f0;margin-top:12px;overflow:hidden}
-.timer i{display:block;height:100%;width:100%;background:var(--primary);border-radius:99px}
-.timer i.low{background:var(--coral)}
 
 /* tap spots on the scene */
 .shake{animation:shake .4s}

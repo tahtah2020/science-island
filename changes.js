@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-23', title: 'وقت أطول للأسئلة، وجولة السرعة بدون وقت',
+    items: [
+      { text: 'الأسئلة السريعة في صفحة الأسئلة: وقت أطول حسب طول السؤال (٢٠ أو ٢٥ ثانية، وللعلوم والرياضيات بالإنجليزية ٢٥ أو ٣٥ ثانية).' },
+      { text: 'جولة السرعة في ألعاب الوحدات: أُلغي التايمر، والإجابة الصحيحة ١٥ نقطة ثابتة.' }
+    ] },
   { date: '2026-12-23', title: 'علوم الصف الثالث الإعدادي: الوحدة الرابعة بالإنجليزية',
     items: [
       { text: 'الوحدة الرابعة متاحة الآن لمسار اللغات: درسان و195 سؤالًا', links: [{ label: 'Dating Planet Earth', href: 'map.html', ch: 'p3u4' }] },

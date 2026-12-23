@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Atom Lab.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="science/p1_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="science/p1_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -413,7 +413,7 @@ async function stage3() {
     items: some('element', 3).concat(some('compound', 3), some('mixture', 3)), rounds: 9,
     buttons: KIND.map((k, i) => ({ label: NAME[k], value: k, c: [0, 2, 3][i] })),
     ask: T('Element, compound or mixture?', 'عنصر، مركب، أم مخلوط؟'),
-    intro: T('Speed Round! I show you a substance. Is it an <b>element</b>, a <b>compound</b> or a <b>mixture</b>? Press the right button before time runs out. 9 rounds!', P('جولة السرعة! هوريك مادة. هل هي <b>عنصر</b> ولا <b>مركب</b> ولا <b>مخلوط</b>؟ اضغط على الزرار الصح قبل ما الوقت يخلص. ٩ جولات!', 'جولة السرعة! هوريكي مادة. هل هي <b>عنصر</b> ولا <b>مركب</b> ولا <b>مخلوط</b>؟ اضغطي على الزرار الصح قبل ما الوقت يخلص. ٩ جولات!')),
+    intro: T('Speed Round! I show you a substance. Is it an <b>element</b>, a <b>compound</b> or a <b>mixture</b>? Press the right button. 9 rounds!', P('جولة السرعة! هوريك مادة. هل هي <b>عنصر</b> ولا <b>مركب</b> ولا <b>مخلوط</b>؟ اضغط على الزرار الصح. ٩ جولات!', 'جولة السرعة! هوريكي مادة. هل هي <b>عنصر</b> ولا <b>مركب</b> ولا <b>مخلوط</b>؟ اضغطي على الزرار الصح. ٩ جولات!')),
     think: T('Element, compound or mixture?', 'عنصر، مركب، أم مخلوط؟'),
     show: () => { sc.hi = null; g.paint(); }, reveal: it => { sc.hi = it.ans; g.paint(); }
   });

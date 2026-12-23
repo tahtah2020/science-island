@@ -443,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -466,9 +466,12 @@ const CH = SI.chapter() || {};                             // the chapter being 
 if (CH.id && SI.contentAr(CH) && !AR) ['qtext', 'area', 'explain'].forEach(id => { const e = document.getElementById(id); if (e) { e.setAttribute('dir', 'rtl'); e.setAttribute('lang', 'ar'); } });
 const armSkin = (SI.chProf('ch1').game || {}).skin || 0;   // arm colour chosen in Arm Mechanic, used by the arm diagrams
 /* 1 Dec 2026 (owner's tester): a Languages-track child reads Maths/Science in English, often not his first language, so 12-14 s was too short.
-   Timed questions in English content of a non-English subject get at least 18 s (the English subject and Arabic content keep their times). */
+   READ_EN = English content of a non-English subject. */
 const READ_EN = !!CH.id && !SI.contentAr(CH) && SI.chSubject(CH) !== 'english';
-const secs = q => READ_EN ? Math.max(18, q.seconds || 0) : q.seconds;
+/* 23 Dec 2026 (owner): more time, by length. Short / long (more than 15 words with the options): 25 / 35 s for READ_EN, 20 / 25 s for the rest;
+   a longer time written in the question itself is kept. */
+const qWords = q => [q.story, q.q].concat(q.options, q.choices, q.cols, q.items).filter(x => typeof x === 'string').join(' ').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+const secs = q => Math.max(q.seconds || 0, qWords(q) > 15 ? (READ_EN ? 35 : 25) : (READ_EN ? 25 : 20));
 const DAY = 864e5, INTERVALS = [0, 1, 3, 7, 14];
 function recordCard(id, firstTry, chId) {
   SI.updateChProf(p => {

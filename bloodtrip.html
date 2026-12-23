@@ -7,18 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Blood Express.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="science/g6_body.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="science/g6_body.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -224,7 +224,7 @@ async function stage3() {
     items: some('heart', 2).concat(some('lungs', 2), some('kidneys', 2), some('bladder', 2)), rounds: 8,
     buttons: [{ label: NAME.heart, value: 'heart', c: 0 }, { label: NAME.lungs, value: 'lungs', c: 1 }, { label: NAME.kidneys, value: 'kidneys', c: 3 }, { label: NAME.bladder, value: 'bladder', c: 2 }],
     ask: T('Which organ is it?', `أي عضو هذا؟`),
-    intro: T('Speed Round! I will say something about one organ. Is it the <b>heart</b>, the <b>lungs</b>, the <b>kidneys</b> or the <b>bladder</b>? Press the right button before time runs out. 8 rounds!', `جولة السرعة! هقول معلومة عن عضو. هل هو <b>القلب</b> ولا <b>الرئتان</b> ولا <b>الكليتان</b> ولا <b>المثانة</b>؟ ${P('اضغط','اضغطي')} على الزرار الصح قبل ما الوقت يخلص. ٨ جولات!`),
+    intro: T('Speed Round! I will say something about one organ. Is it the <b>heart</b>, the <b>lungs</b>, the <b>kidneys</b> or the <b>bladder</b>? Press the right button. 8 rounds!', `جولة السرعة! هقول معلومة عن عضو. هل هو <b>القلب</b> ولا <b>الرئتان</b> ولا <b>الكليتان</b> ولا <b>المثانة</b>؟ ${P('اضغط','اضغطي')} على الزرار الصح. ٨ جولات!`),
     think: T('Heart, lungs, kidneys or bladder?', `القلب، الرئتان، الكليتان، أم المثانة؟`),
     show: it => show(it), reveal: it => { show(it); sc.hi = it.ans === 'kidneys' ? 'kidneys' : it.ans === 'bladder' ? 'bladder' : it.ans; g.paint(); }
   });

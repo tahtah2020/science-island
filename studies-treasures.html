@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>من فضلك شغّل JavaScript لتلعب رحلة كنوز مصر.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="studies/g5_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="studies/g5_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -204,7 +204,7 @@ async function stage3() {
     { t: 'محطة بنبان', ans: 'e', why: T('Solar energy.', 'طاقة شمسية.') }, { t: 'محطة جبل الزيت', ans: 'e', why: T('Wind energy.', 'طاقة رياح.') },
     { t: 'القطار الكهربائي السريع', ans: 't', why: T('Transport.', 'نقل ومواصلات.') }, { t: 'محور روض الفرج', ans: 't', why: T('Transport.', 'نقل ومواصلات.') },
     { t: 'محطة العين السخنة', ans: 'w', why: T('Desalination of sea water.', 'تحلية مياه البحر.') }, { t: 'محطة بحر البقر', ans: 'w', why: T('Recycling drainage water.', 'تدوير مياه الصرف.') }];
-  await g.speedRound({ items, rounds: 8, ms: 12000,
+  await g.speedRound({ items, rounds: 8,
     buttons: [{ label: T('Farming & fish', 'زراعي وسمكي'), value: 'a', c: 2 }, { label: T('Energy', 'طاقة'), value: 'e', c: 1 }, { label: T('Transport', 'نقل'), value: 't', c: 3 }, { label: T('Water', 'مياه'), value: 'w', c: 0 }],
     ask: T('Which field?', 'أي مجال؟'), intro: T('Speed Round! A project comes in. Press its field. Be quick!', 'جولة السرعة! هيظهر مشروع، اضغط على مجاله. بسرعة!'),
     think: T('Which field?', 'أي مجال؟') });

@@ -80,9 +80,6 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
 .dots{display:flex;gap:8px;justify-content:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:#dbe9f0}
 .dots i.on{background:var(--ok)}
-.timer{height:14px;border-radius:99px;background:#dbe9f0;margin-top:12px;overflow:hidden}
-.timer i{display:block;height:100%;width:100%;background:var(--primary);border-radius:99px}
-.timer i.low{background:var(--coral)}
 
 /* overlays */
 .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(143,211,238,.45);backdrop-filter:blur(4px)}
@@ -296,15 +293,14 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
         <div class="bubble" id="bubble" aria-live="polite"></div>
       </div>
       <div class="actions" id="actions"></div>
-      <div class="timer" id="timer" hidden><i></i></div>
     </aside>
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="science/ch3_art.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="science/ch3_art.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -634,20 +630,13 @@ const SETUPS = [
   { t: T('Seeds under water, with fertilizer added', 'بذور مغمورة في الماء، مع إضافة سماد'), c: { air: false }, why: T('The seeds are not exposed to air. Fertilizer does not help a seed to germinate.', 'البذور لا تتعرَّض للهواء. والسماد ليس من شروط الإنبات.') },
   { t: T('Dry cotton, in the refrigerator', 'قطن جاف، في الثلاجة'), c: { water: false, warm: false }, why: T('Two conditions are missing: water and an appropriate temperature.', 'شرطان مفقودان: الماء ودرجة الحرارة المناسبة.') }
 ];
-function timedPick(ms) {
+function timedPick() {
   return new Promise(res => {
-    const timer = $('#timer'), bar = timer.firstElementChild; timer.hidden = false; bar.style.width = '100%'; bar.classList.remove('low');
-    const t0 = performance.now(); let done = false;
+    let done = false;   // no time limit (owner, 23 Dec 2026)
     const yes = el('btnYes'), no = el('btnNo'); yes.disabled = no.disabled = false;
-    const end = r => { if (done) return; done = true; clearInterval(iv); yes.onclick = no.onclick = null; yes.disabled = no.disabled = true; timer.hidden = true; res(r); };
-    const iv = setInterval(() => {
-      const left = 1 - (performance.now() - t0) / ms;
-      bar.style.width = Math.max(0, left * 100) + '%'; bar.classList.toggle('low', left < .3);
-      if (left <= 0) end({ pick: null, timeout: true, left: 0 });
-    }, 50);
-    const left = () => Math.max(0, 1 - (performance.now() - t0) / ms);
-    yes.onclick = () => end({ pick: true, timeout: false, left: left() });
-    no.onclick = () => end({ pick: false, timeout: false, left: left() });
+    const end = r => { if (done) return; done = true; yes.onclick = no.onclick = null; yes.disabled = no.disabled = true; res(r); };
+    yes.onclick = () => end({ pick: true, left: .5 });
+    no.onclick = () => end({ pick: false, left: .5 });
   });
 }
 function veil(html) { const v = el('veil'); if (html == null) { v.hidden = true; return; } el('veilCard').innerHTML = html; v.hidden = false; }
@@ -657,7 +646,7 @@ async function stage3() {
   const ROUNDS = 8;
   sc.mode = 'one'; sc.one = Object.assign({}, FULL); sc.gOne = 0; setUI({ yesno: true }); render();
   el('btnYes').disabled = el('btnNo').disabled = true;
-  say(T(`Speed Round! I will describe a cup of seeds. Will the seeds <b>germinate</b> or not? Press the right button before time runs out. ${ROUNDS} rounds!`, G(`جولة السرعة! هوصف لك كوب فيه بذور. هل البذور <b>تنبت</b> ولا لأ؟ اضغط على الزرار الصح قبل ما الوقت يخلص. ${ROUNDS} جولات!`, `جولة السرعة! هوصف لك كوب فيه بذور. هل البذور <b>تنبت</b> ولا لأ؟ اضغطي على الزرار الصح قبل ما الوقت يخلص. ${ROUNDS} جولات!`)), 'point');
+  say(T(`Speed Round! I will describe a cup of seeds. Will the seeds <b>germinate</b> or not? Press the right button. ${ROUNDS} rounds!`, G(`جولة السرعة! هوصف لك كوب فيه بذور. هل البذور <b>تنبت</b> ولا لأ؟ اضغط على الزرار الصح. ${ROUNDS} جولات!`, `جولة السرعة! هوصف لك كوب فيه بذور. هل البذور <b>تنبت</b> ولا لأ؟ اضغطي على الزرار الصح. ${ROUNDS} جولات!`)), 'point');
   await nextBtn(T('Go! ▸', 'يلّا! ◂'));
   const yes = shuffle(SETUPS.filter(s => A.germinates(Object.assign({}, FULL, s.c)))).slice(0, 4), no = shuffle(SETUPS.filter(s => !A.germinates(Object.assign({}, FULL, s.c)))).slice(0, 4);
   const list = shuffle(yes.concat(no));
@@ -667,7 +656,7 @@ async function stage3() {
     sc.one = c; sc.gOne = 0; render();
     veil(`<small>${T(`Round ${i} of ${ROUNDS}`, `الجولة ${i} من ${ROUNDS}`)}</small><strong>${S.t}</strong><span>${T('Will these seeds germinate?', 'هل تنبت هذه البذور؟')}</span>`);
     say(T(`Think of the three conditions!`, G(`افتكر الشروط الثلاثة!`, `افتكري الشروط الثلاثة!`)), 'think');
-    const r = await timedPick(12000);
+    const r = await timedPick();
     veil(null);
     if (ans) tween(900, k => { sc.gOne = k; });
     const verdict = ans ? T('The seeds <b>germinate</b>.', 'البذور <b>تنبت</b>.') : T('The seeds <b>do not germinate</b>.', 'البذور <b>لا تنبت</b>.');
@@ -677,7 +666,7 @@ async function stage3() {
       say(T(`Correct! ${streak >= 3 ? `<b class="kw">Streak ×${streak}</b> ` : ''}${verdict} ${S.why}`, `صح! ${streak >= 3 ? `<b class="kw">سلسلة ×${streak}</b> ` : ''}${verdict} ${S.why}`), 'thumbs');
     } else {
       streak = 0; mistakes++; sfx.bad();
-      say(T(`${r.timeout ? 'Time’s up!' : 'Not quite.'} ${verdict} ${S.why}`, `${r.timeout ? 'الوقت خلص!' : G('قرّبت!', 'قرّبتي!')} ${verdict} ${S.why}`), 'sad');
+      say(T(`Not quite. ${verdict} ${S.why}`, `${G('قرّبت!', 'قرّبتي!')} ${verdict} ${S.why}`), 'sad');
     }
     await sleep(2600);
   }

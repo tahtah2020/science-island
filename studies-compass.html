@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Compass Trail.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="studies/g4_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="studies/g4_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -172,7 +172,7 @@ const ST = [
 async function stage3() {
   set('blank');
   await g.speedRound({ items: ST.map(([a, r, e]) => ({ t: `<span dir="rtl" lang="ar">${a}</span>`, ans: r,
-      why: r === 'f' ? T('A fact: it can be proved.', 'حقيقة: ممكن نثبتها.') : r === 'o' ? T('An opinion: a personal point of view.', 'رأي: وجهة نظر شخصية.') : T('A rumour: untrue news passed on with no known source.', 'شائعة: خبر غير صحيح بيتناقل من غير مصدر معروف.') })), rounds: 8, ms: 12000,
+      why: r === 'f' ? T('A fact: it can be proved.', 'حقيقة: ممكن نثبتها.') : r === 'o' ? T('An opinion: a personal point of view.', 'رأي: وجهة نظر شخصية.') : T('A rumour: untrue news passed on with no known source.', 'شائعة: خبر غير صحيح بيتناقل من غير مصدر معروف.') })), rounds: 8,
     buttons: [{ label: T('Fact', 'حقيقة'), value: 'f', c: 0 }, { label: T('Opinion', 'رأي'), value: 'o', c: 1 }, { label: T('Rumour', 'شائعة'), value: 'r', c: 2 }],
     ask: T('Fact, opinion or rumour?', 'حقيقة ولا رأي ولا شائعة؟'),
     intro: T('Speed Round! A sentence comes in. Press Fact if it can be proved, Opinion if it is a personal view, or Rumour if it is untrue news with no source.', 'جولة السرعة! هتظهر جملة. اضغط حقيقة لو ممكن تتثبت، ورأي لو وجهة نظر شخصية، وشائعة لو خبر غير صحيح من غير مصدر.'),

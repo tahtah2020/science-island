@@ -80,9 +80,6 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
 .dots{display:flex;gap:8px;justify-content:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:#dbe9f0}
 .dots i.on{background:var(--ok)}
-.timer{height:14px;border-radius:99px;background:#dbe9f0;margin-top:12px;overflow:hidden}
-.timer i{display:block;height:100%;width:100%;background:var(--primary);border-radius:99px}
-.timer i.low{background:var(--coral)}
 
 /* overlays */
 .overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(143,211,238,.45);backdrop-filter:blur(4px)}
@@ -326,15 +323,14 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
         <div class="bubble" id="bubble" aria-live="polite"></div>
       </div>
       <div class="actions" id="actions"></div>
-      <div class="timer" id="timer" hidden><i></i></div>
     </aside>
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="science/ch2_art.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="science/ch2_art.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -570,20 +566,13 @@ function askSet({ test, show, hint, ok, points = 20 }) {
 }
 
 /* timed choice for the speed round */
-function timedPick(ms) {
+function timedPick() {
   return new Promise(res => {
-    const timer = $('#timer'), bar = timer.firstElementChild; timer.hidden = false; bar.style.width = '100%'; bar.classList.remove('low');
-    const t0 = performance.now(); let done = false;
+    let done = false;   // no time limit (owner, 23 Dec 2026)
     const hot = el('btnHot'), cold = el('btnCold'); hot.disabled = cold.disabled = false;
-    const end = r => { if (done) return; done = true; clearInterval(iv); hot.onclick = cold.onclick = null; hot.disabled = cold.disabled = true; timer.hidden = true; res(r); };
-    const iv = setInterval(() => {
-      const left = 1 - (performance.now() - t0) / ms;
-      bar.style.width = Math.max(0, left * 100) + '%'; bar.classList.toggle('low', left < .3);
-      if (left <= 0) end({ pick: null, timeout: true, left: 0 });
-    }, 50);
-    const left = () => Math.max(0, 1 - (performance.now() - t0) / ms);
-    hot.onclick = () => end({ pick: 'hot', timeout: false, left: left() });
-    cold.onclick = () => end({ pick: 'cold', timeout: false, left: left() });
+    const end = r => { if (done) return; done = true; hot.onclick = cold.onclick = null; hot.disabled = cold.disabled = true; res(r); };
+    hot.onclick = () => end({ pick: 'hot', left: .5 });
+    cold.onclick = () => end({ pick: 'cold', left: .5 });
   });
 }
 function veil(html) { const v = el('veil'); if (html == null) { v.hidden = true; return; } el('veilCard').innerHTML = html; v.hidden = false; }
@@ -732,8 +721,8 @@ async function stage3() {
   const ROUNDS = 8, WORD = { hot: T('high', 'مرتفعة'), cold: T('low', 'منخفضة') };
   setUI({ year: false, info: false, hotcold: true }); lock(true); hideLizard = false; el('btnHot').disabled = el('btnCold').disabled = true;
   await tweenTo(.28, 500);
-  say(T(`Speed Round! I will show you a sentence. Does it happen when the temperature is <b>high</b> or <b>low</b>? Press the right button before time runs out. ${ROUNDS} rounds!`,
-    G(`جولة السرعة! هوريك جملة: بتحصل لما درجة الحرارة تكون <b>مرتفعة</b> ولا <b>منخفضة</b>؟ اضغط على الزرار الصح قبل ما الوقت يخلص. ${ROUNDS} جولات!`, `جولة السرعة! هوريكي جملة: بتحصل لما درجة الحرارة تكون <b>مرتفعة</b> ولا <b>منخفضة</b>؟ اضغطي على الزرار الصح قبل ما الوقت يخلص. ${ROUNDS} جولات!`)), 'point');
+  say(T(`Speed Round! I will show you a sentence. Does it happen when the temperature is <b>high</b> or <b>low</b>? Press the right button. ${ROUNDS} rounds!`,
+    G(`جولة السرعة! هوريك جملة: بتحصل لما درجة الحرارة تكون <b>مرتفعة</b> ولا <b>منخفضة</b>؟ اضغط على الزرار الصح. ${ROUNDS} جولات!`, `جولة السرعة! هوريكي جملة: بتحصل لما درجة الحرارة تكون <b>مرتفعة</b> ولا <b>منخفضة</b>؟ اضغطي على الزرار الصح. ${ROUNDS} جولات!`)), 'point');
   await nextBtn(T('Go! ▸', 'يلّا! ◂'));
   const hot = shuffle(FACTS.filter(f => f[0] === 'hot')).slice(0, 4), cold = shuffle(FACTS.filter(f => f[0] === 'cold')).slice(0, 4);
   const list = shuffle(hot.concat(cold));
@@ -742,7 +731,7 @@ async function stage3() {
     const [ans, text] = list[i - 1];
     veil(`<small>${T(`Round ${i} of ${ROUNDS}`, `الجولة ${i} من ${ROUNDS}`)}</small><strong>${text}</strong><span>${T('High or low temperature?', 'درجة الحرارة مرتفعة ولا منخفضة؟')}</span>`);
     say(T(`When does this happen?`, `ده بيحصل إمتى؟`), 'think');
-    const r = await timedPick(10000);
+    const r = await timedPick();
     veil(null);
     tweenTo(ans === 'hot' ? .5 : .97, 600);
     if (r.pick === ans) {
@@ -752,7 +741,7 @@ async function stage3() {
       say(T(`Correct! ${streak >= 3 ? `<b class="kw">Streak ×${streak}</b> ` : ''}“${text}” when the temperature is <b>${WORD[ans]}</b>.`, `صح! ${streak >= 3 ? `<b class="kw">سلسلة ×${streak}</b> ` : ''}«${text}» لما درجة الحرارة تكون <b>${WORD[ans]}</b>.`), 'thumbs');
     } else {
       streak = 0; mistakes++; sfx.bad();
-      say(T(`${r.timeout ? 'Time’s up!' : 'Not quite.'} “${text}” when the temperature is <b>${WORD[ans]}</b>.`, `${r.timeout ? 'الوقت خلص!' : G('قرّبت!', 'قرّبتي!')} «${text}» لما درجة الحرارة تكون <b>${WORD[ans]}</b>.`), 'sad');
+      say(T(`Not quite. “${text}” when the temperature is <b>${WORD[ans]}</b>.`, `${G('قرّبت!', 'قرّبتي!')} «${text}» لما درجة الحرارة تكون <b>${WORD[ans]}</b>.`), 'sad');
     }
     await sleep(2100);
   }

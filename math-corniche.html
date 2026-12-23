@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Corniche Tilers.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="math/m5_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="math/m5_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -201,7 +201,7 @@ async function stage3() {
   sign('?');
   await g.speedRound({ items: PR.map(([e, p, a, est, right]) => ({ t: L(`${e} = ${p}`), ans: a, e, p,
       why: a === 'y' ? T(`Estimate ${est}: close.`, `التقدير ${L(est)}: قريب.`) : T(`Estimate ${est}. The product is ${right}.`, `التقدير ${L(est)}. الناتج ${L(right)}.`) })),
-    rounds: 8, ms: 15000, buttons: BT, show: it => sign(`${it.e} = ${it.p}`, '', 26),
+    rounds: 8, buttons: BT, show: it => sign(`${it.e} = ${it.p}`, '', 26),
     ask: T('Reasonable or not?', 'معقول ولا غير معقول؟'), intro: T('Speed Round! A product appears on the sign. Estimate it in your head: is the answer reasonable?', 'جولة السرعة! هيظهر ناتج ضرب على اللافتة. قدّره في دماغك: الإجابة معقولة ولا لأ؟'),
     think: T('Estimate: reasonable or not?', 'قدّر: معقول ولا لأ؟') });
 }

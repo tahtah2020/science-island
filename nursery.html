@@ -7,18 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>Please turn on JavaScript to play Animal Nursery.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="science/ch7_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="science/ch7_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -193,7 +193,7 @@ async function stage3() {
     items: SPEED, rounds: 8,
     buttons: [{ label: T('Gives birth 🍼', 'يلد 🍼'), value: 'birth', c: 0 }, { label: T('Lays eggs 🥚', 'يضع البيض 🥚'), value: 'eggs', c: 2 }],
     ask: T('Gives birth or lays eggs?', 'يلد ولا يضع البيض؟'),
-    intro: T('Speed Round! I will show you an animal. Does it <b>give birth to babies</b> or <b>lay eggs</b>? Press the right button before time runs out. 8 rounds!', P('جولة السرعة! هوريك حيوان. هو <b>يلد صغاره</b> ولا <b>يضع البيض</b>؟ اضغط الزر الصح قبل ما الوقت يخلص. ٨ جولات!', 'جولة السرعة! هوريكي حيوان. هو <b>يلد صغاره</b> ولا <b>يضع البيض</b>؟ اضغطي الزر الصح قبل ما الوقت يخلص. ٨ جولات!')),
+    intro: T('Speed Round! I will show you an animal. Does it <b>give birth to babies</b> or <b>lay eggs</b>? Press the right button. 8 rounds!', P('جولة السرعة! هوريك حيوان. هو <b>يلد صغاره</b> ولا <b>يضع البيض</b>؟ اضغط الزر الصح. ٨ جولات!', 'جولة السرعة! هوريكي حيوان. هو <b>يلد صغاره</b> ولا <b>يضع البيض</b>؟ اضغطي الزر الصح. ٨ جولات!')),
     think: T('Gives birth or lays eggs?', 'يلد ولا يضع البيض؟'),
     show: it => { sc.one = it.id; g.paint(); }, reveal: () => {}
   });

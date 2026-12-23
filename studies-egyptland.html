@@ -8,18 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game_kit.css?v=20261223t141116">
+<link rel="stylesheet" href="game_kit.css?v=20261223t205913">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 <noscript>من فضلك شغّل JavaScript لتلعب رحلة في ربوع مصر.</noscript>
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
-<script src="studies/g4_art.js?v=20261223t141116"></script>
-<script src="game_kit.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
+<script src="studies/g4_art.js?v=20261223t205913"></script>
+<script src="game_kit.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -243,7 +243,7 @@ async function stage3() {
     { t: 'هرم زوسر المدرج', ans: 'c', why: T('In Saqqara, Giza.', 'في سقارة بالجيزة.') }, { t: 'معابد الكرنك', ans: 'l', why: T('In Luxor (Thebes).', 'في الأقصر (طيبة).') },
     { t: 'المسرح الروماني', ans: 'a', why: T('In Alexandria.', 'في الإسكندرية.') }, { t: 'دير سانت كاترين', ans: 's', why: T('In South Sinai.', 'في جنوب سيناء.') },
     { t: 'جبل سانت كاترين', ans: 's', why: T('In South Sinai.', 'في جنوب سيناء.') }, { t: 'أهرامات الجيزة', ans: 'c', why: T('In Giza.', 'في الجيزة.') }];
-  await g.speedRound({ items, rounds: 8, ms: 12000,
+  await g.speedRound({ items, rounds: 8,
     buttons: [{ label: T('Cairo & Giza', 'القاهرة والجيزة'), value: 'c', c: 2 }, { label: T('Luxor', 'الأقصر'), value: 'l', c: 1 }, { label: T('Alexandria', 'الإسكندرية'), value: 'a', c: 3 }, { label: T('South Sinai', 'جنوب سيناء'), value: 's', c: 0 }],
     ask: T('Where is it?', 'فين مكانه؟'), intro: T('Speed Round! A landmark comes in. Press where it is. Be quick!', 'جولة السرعة! هيظهر معلم، اضغط على مكانه. بسرعة!'),
     think: T('Where is it?', 'فين مكانه؟') });

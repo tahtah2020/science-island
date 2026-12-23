@@ -48,7 +48,6 @@
         <aside class="card coach">
           <div class="coachRow"><img id="robot" src="assets/parrot_wave.png" alt="${T('Reesho the parrot', 'البغبغان ريشو')}"><div class="bubble" id="bubble" aria-live="polite"></div></div>
           <div class="actions" id="actions"></div>
-          <div class="timer" id="timer" hidden><i></i></div>
         </aside>
       </main>`);
     document.body.appendChild(app);
@@ -203,26 +202,24 @@
         }; });
       });
     }
-    function timedPick(buttons, correct, ms) {
+    /* one answer per sentence, no time limit and no timer bar (owner, 23 Dec 2026); left: a fixed half of the old speed bonus (+5) */
+    function timedPick(buttons, correct) {
       return new Promise(res => {
-        const timer = $('#timer'), bar = timer.firstElementChild; timer.hidden = false; bar.style.width = '100%'; bar.classList.remove('low');
-        const bs = setTray(buttons, correct), t0 = performance.now(); let done = false;
-        const left = () => Math.max(0, 1 - (performance.now() - t0) / ms);
-        const end = (b, timeout) => {
-          if (done) return; done = true; clearInterval(iv); timer.hidden = true;
-          const right = !!b && b.dataset.v === String(correct);
+        const bs = setTray(buttons, correct); let done = false;
+        const end = b => {
+          if (done) return; done = true;
+          const right = b.dataset.v === String(correct);
           bs.forEach(x => { x.disabled = true; if (x.dataset.right) x.classList.add('good'); });
-          if (b && !right) b.classList.add('bad');
-          res({ right, timeout, left: timeout ? 0 : left() });
+          if (!right) b.classList.add('bad');
+          res({ right, left: .5 });
         };
-        const iv = setInterval(() => { const l = left(); bar.style.width = (l * 100) + '%'; bar.classList.toggle('low', l < .3); if (l <= 0) end(null, true); }, 50);
-        bs.forEach(b => { b.onclick = () => end(b, false); });
+        bs.forEach(b => { b.onclick = () => end(b); });
       });
     }
     function veil(html) { const v = $('#veil'); if (html == null) { v.hidden = true; return; } $('#veilCard').innerHTML = html; v.hidden = false; }
 
     /* ---------- Stage 3: the Speed Round. items: [{ t, ans, why, pic }] ; buttons: [{ label, value }] ---------- */
-    async function speedRound({ items, buttons, rounds = 8, ask, intro, think, ms = 12000, show, reveal }) {
+    async function speedRound({ items, buttons, rounds = 8, ask, intro, think, show, reveal }) {
       setTray(buttons, null).forEach(b => { b.disabled = true; });
       say(intro, 'point');
       await next(T('Go! ▸', 'يلّا! ◂'));
@@ -233,7 +230,7 @@
         if (show) show(it);
         veil(`<small>${T(`Round ${i + 1} of ${list.length}`, `الجولة ${i + 1} من ${list.length}`)}</small>${it.pic ? `<svg viewBox="${it.box || '0 0 120 90'}" aria-hidden="true">${it.pic}</svg>` : ''}<strong>${it.t}</strong><span>${ask}</span>`);
         say(think, 'think');
-        const r = await timedPick(buttons, it.ans, ms);
+        const r = await timedPick(buttons, it.ans);
         /* keep THIS item's picture on screen while Reesho gives the verdict; hiding the card showed the stage scene behind it,
            so the same picture appeared between every two rounds (owner, 11 Dec 2026) */
         veil(it.pic ? `<small>${T(`Round ${i + 1} of ${list.length}`, `الجولة ${i + 1} من ${list.length}`)}</small><svg viewBox="${it.box || '0 0 120 90'}" aria-hidden="true">${it.pic}</svg><strong>${it.t}</strong>` : null);
@@ -245,7 +242,7 @@
           say(T(`Correct! ${streak >= 3 ? `<b class="kw">Streak ×${streak}</b> ` : ''}${verdict}`, `صح! ${streak >= 3 ? `<b class="kw">سلسلة ×${streak}</b> ` : ''}${verdict}`), 'thumbs');
         } else {
           streak = 0; oops(); sfx.bad();
-          say(T(`${r.timeout ? 'Time’s up!' : 'Not quite.'} ${verdict}`, `${r.timeout ? 'الوقت خلص!' : G('قرّبت!', 'قرّبتي!')} ${verdict}`), 'sad');
+          say(T(`Not quite. ${verdict}`, `${G('قرّبت!', 'قرّبتي!')} ${verdict}`), 'sad');
         }
         await sleep(reduceMotion ? 1200 : 2500);
       }

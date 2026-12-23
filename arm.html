@@ -81,9 +81,6 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
 .dots{display:flex;gap:8px;justify-content:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:#dbe9f0}
 .dots i.on{background:var(--ok)}
-.timer{height:14px;border-radius:99px;background:#dbe9f0;margin-top:12px;overflow:hidden}
-.timer i{display:block;height:100%;width:100%;background:var(--primary);border-radius:99px}
-.timer i.low{background:var(--coral)}
 
 /* svg bits */
 .chip rect{fill:#fff;stroke:#9fc3d6;stroke-width:2.5}
@@ -359,14 +356,13 @@ html[dir=rtl] .bubble::before{left:auto;right:-12px;border-left:0;border-bottom:
         <div class="bubble" id="bubble" aria-live="polite"></div>
       </div>
       <div class="actions" id="actions"></div>
-      <div class="timer" id="timer" hidden><i></i></div>
     </aside>
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261223t141116"></script>
-<script src="chapters.js?v=20261223t141116"></script>
-<script src="common.js?v=20261223t141116"></script>
+<script src="firebase-config.js?v=20261223t205913"></script>
+<script src="chapters.js?v=20261223t205913"></script>
+<script src="common.js?v=20261223t205913"></script>
 <script>
 (() => {
 'use strict';
@@ -731,19 +727,13 @@ function askChoice({ options, correct, hint, ok, count = true, points = 20 }) {
   });
 }
 
-/* timed tap for the speed round */
-function timedTap(target, ms) {
+/* one tap for the speed round */
+function timedTap(target) {
   return new Promise(res => {
-    const timer = $('#timer'), bar = timer.firstElementChild; timer.hidden = false; bar.style.width = '100%'; bar.classList.remove('low');
-    const t0 = performance.now(); let done = false;
+    let done = false;   // no time limit (owner, 23 Dec 2026)
     setTappable(true);
-    const end = r => { if (done) return; done = true; clearInterval(iv); tapHandler = null; setTappable(false); timer.hidden = true; res(r); };
-    const iv = setInterval(() => {
-      const left = 1 - (performance.now() - t0) / ms;
-      bar.style.width = Math.max(0, left * 100) + '%'; bar.classList.toggle('low', left < .3);
-      if (left <= 0) end({ ok: false, timeout: true, left: 0 });
-    }, 50);
-    tapHandler = which => end({ ok: which === target, timeout: false, which, left: Math.max(0, 1 - (performance.now() - t0) / ms) });
+    const end = r => { if (done) return; done = true; tapHandler = null; setTappable(false); res(r); };
+    tapHandler = which => end({ ok: which === target, which, left: .5 });
   });
 }
 
@@ -846,7 +836,7 @@ async function stage3() {
   await banner(T('Stage 3', 'المرحلة ٣'), T('Speed Round', 'جولة السرعة'));
   const ROUNDS = 8;
   setUI({ chips: true, meters: false, controls: false }); lock(true); showBag(false); showBall(false);
-  say(T(`Speed Round! I will show an arm. <b>Tap the right muscle</b> before time runs out. ${ROUNDS} rounds!`, G(`جولة السرعة! هوريك ذراع، و<b>اضغط على العضلة الصح</b> قبل ما الوقت يخلص. ${ROUNDS} جولات!`, `جولة السرعة! هوريكي ذراع، و<b>اضغطي على العضلة الصح</b> قبل ما الوقت يخلص. ${ROUNDS} جولات!`)), 'point');
+  say(T(`Speed Round! I will show an arm. <b>Tap the right muscle</b>. ${ROUNDS} rounds!`, G(`جولة السرعة! هوريك ذراع، و<b>اضغط على العضلة الصح</b>. ${ROUNDS} جولات!`, `جولة السرعة! هوريكي ذراع، و<b>اضغطي على العضلة الصح</b>. ${ROUNDS} جولات!`)), 'point');
   await nextBtn(T('Go! ▸', 'يلّا! ◂'));
   let streak = 0, last = '';
   for (let i = 1; i <= ROUNDS; i++) {
@@ -858,7 +848,7 @@ async function stage3() {
     setMask(true);
     const target = ask === 'contracted' ? (bent ? 'in' : 'out') : (bent ? 'out' : 'in');
     say(T(`Round ${i} of ${ROUNDS}: Tap the muscle that is <b class="kw">${ask}</b>.`, G(`الجولة ${i} من ${ROUNDS}: اضغط على العضلة <b class="kw">${STATE[ask]}</b>.`, `الجولة ${i} من ${ROUNDS}: اضغطي على العضلة <b class="kw">${STATE[ask]}</b>.`)), 'point');
-    const r = await timedTap(target, 8000);
+    const r = await timedTap(target);
     setMask(false);
     if (r.ok) {
       streak++;
@@ -867,7 +857,7 @@ async function stage3() {
       say(T(`Correct! ${streak >= 3 ? `<b class="kw">Streak ×${streak}</b> ` : ''}The ${NAME[target]} is ${ask}.`, `صح! ${streak >= 3 ? `<b class="kw">سلسلة ×${streak}</b> ` : ''}${NAME[target]} هي ${STATE[ask]}.`), 'thumbs');
     } else {
       streak = 0; mistakes++; sfx.bad();
-      say(T(`${r.timeout ? 'Time’s up!' : 'Not quite.'} The ${NAME[target]} is ${ask}.`, `${r.timeout ? 'الوقت خلص!' : 'قرّبت!'} ${NAME[target]} هي ${STATE[ask]}.`), 'sad');
+      say(T(`Not quite. The ${NAME[target]} is ${ask}.`, `قرّبت! ${NAME[target]} هي ${STATE[ask]}.`), 'sad');
     }
     await sleep(1700);
   }
