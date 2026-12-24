@@ -443,9 +443,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261223t230142"></script>
-<script src="chapters.js?v=20261223t230142"></script>
-<script src="common.js?v=20261223t230142"></script>
+<script src="firebase-config.js?v=20261224t065153"></script>
+<script src="chapters.js?v=20261224t065153"></script>
+<script src="common.js?v=20261224t065153"></script>
 <script>
 (() => {
 'use strict';
@@ -1499,8 +1499,20 @@ function loadRun() {
 }
 const clearRun = () => SI.updateChProf(p => { p.run = null; });
 const BREAKS = [balloonBreak, fogBreak, popcornBreak, colorBreak];   // the Quest breaks take turns (owner, 12 Dec 2026)
+/* Where a Quest rests (question numbers, 1-based): after every 5th question before the Boss round; inside the Boss round ONE break only (owner, 24 Dec 2026):
+   at the first 5th question there, else in its middle (a round of 2-3 Boss questions only if 3 questions have passed since the last break). Never after the last Boss question. */
+function breakSpots(list) {
+  const isBoss = q => q.mode === 'boss', b0 = list.findIndex(isBoss), nB = list.filter(isBoss).length, end = b0 < 0 ? list.length - 1 : b0, spots = [];
+  for (let n = 5; n <= end; n += 5) spots.push(n);
+  if (nB) {
+    const first = (Math.floor(b0 / 5) + 1) * 5;
+    if (first < b0 + nB) spots.push(first); else { const mid = b0 + Math.ceil(nB / 2); if (nB >= 4 || (nB > 1 && mid - (spots[spots.length - 1] || 0) >= 3)) spots.push(mid); }
+  }
+  return spots;
+}
 async function playList(list, label, resume) {
   const brk0 = Math.floor(Math.random() * BREAKS.length);
+  const spots = label === 'quest' ? breakSpots(list) : [];
   const results = resume ? resume.results.slice() : [], missed = resume ? list.filter(q => resume.missed.includes(q.id)) : [];
   let firstRight = resume ? resume.firstRight : 0;
   for (let i = resume ? resume.i : 0; i < list.length; i++) {
@@ -1549,7 +1561,8 @@ async function playList(list, label, resume) {
     if (label === 'quest') saveRun(list, i + 1, results, missed, firstRight);   // leave now and the Quest continues from the next question
     await nextBtn(i === list.length - 1 ? T('Finish ▸', 'إنهاء ◂') : T('Next ▸', 'التالي ◂'));
     if (r.firstTry && streak > 0 && streak % 5 === 0) await mysteryBox();
-    if (label === 'quest' && (i + 1) % 5 === 0 && i < list.length - 1) await BREAKS[(brk0 + (i + 1) / 5 - 1) % BREAKS.length]((i + 1) / 5);   // no more than 5 questions in a row (owner, 12 Dec 2026)
+    const bk = spots.indexOf(i + 1);
+    if (bk >= 0) await BREAKS[(brk0 + bk) % BREAKS.length](bk + 1);   // see breakSpots()
     if (label === 'rescue' && RESCUE.left() <= 0) break;
   }
   return { results, missed, firstRight };

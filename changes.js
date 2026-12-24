@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-24', title: 'التحدي الكبير: استراحة واحدة فقط',
+    items: [
+      { text: 'في تحدي الوحدة: جولة التحدي الكبير فيها استراحة واحدة فقط (البالونات أو الضباب أو الفشار أو التلوين)، والأسئلة قبلها فيها استراحة بعد كل ٥ أسئلة' }
+    ] },
   { date: '2026-12-23', title: 'اللغة العربية للصف الثالث الإعدادي: الوحدة الثالثة',
     items: [
       { text: 'وحدة جديدة «أنا والمستقبل»: 4 دروس و272 سؤالًا', links: [{ label: 'أنا والمستقبل', href: 'map.html', ch: 'ap3u3' }] },
