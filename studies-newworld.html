@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>New World Voyage · Natural and Cultural Features of the New World Continents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261224t080912">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play New World Voyage.</noscript>
+<script src="firebase-config.js?v=20261224t080912"></script>
+<script src="chapters.js?v=20261224t080912"></script>
+<script src="common.js?v=20261224t080912"></script>
+<script src="studies/sp3u1_art.js?v=20261224t080912"></script>
+<script src="game_kit.js?v=20261224t080912"></script>
+<script>
+(() => {
+'use strict';
+/* New World Voyage · the game of Unit 1, «الملامح الطبيعية والحضارية لقارات العالم الجديد» (Social Studies, Prep 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the New World continents, the waters around them and the Panama Canal (lesson 1, pages 10-13).
+   Stage 2 (Missions): 1 North America · 2 South America · 3 Australia (lesson 1) · 4 the Maya · 5 the Inca (lesson 2)
+                       · 6 the voyages · 7 motives, Muslim scholars and results (lesson 3).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps come from studies/sp3u1_art.js (window.CH_DIAGRAMS + window.NW3); pictures are generated (studies/assets/nw3_*.webp, 24 Dec 2026),
+   chosen so they never show the answer. No explorer or any real person is drawn. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.NW3;
+const P = (m, f) => G(m, f || m);
+const VW = 320, VH = 320, PW = 320;
+const sc = { mode: 'map', map: 'nwConts', img: 'nw3_globe', mark: 'nwMag' };
+const PL = { pic: { plain: true } };
+function render() {
+  const [w, h] = sc.mode === 'photo' ? [PW, 300] : sc.mode === 'mark' ? A.markSize(sc.mark) : A.sizeOf(sc.map), sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let s = `<rect width="${w}" height="${h}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else if (sc.mode === 'mark') s += D.nwMark({ pic: { plain: true, mark: sc.mark } });
+  else s += `<clipPath id="ph"><rect x="20" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp3u1', logo: '⛵', title: ['New World Voyage', 'رحلة إلى العالم الجديد'], sub: ['Unit 1 · Natural and Cultural Features of the New World Continents', 'الوحدة 1 · الملامح الطبيعية والحضارية لقارات العالم الجديد'],
+  bg: 'studies/assets/bg_sp3u1.svg', bgc: '#dcefff', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setMark = mark => { Object.assign(sc, { mode: 'mark', mark }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = map => { const R = A.ringDefs(map); return Object.keys(R).map(id => { const r = R[id]; return { id, name: A.NAME[id], ring: `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>` }; }); };
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي ').replace(/يا مستكشف!/g, 'يا مستكشفة!'));
+/* tap a place on a map */
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, tp(ar)), pose || 'point');
+  await g.spot(rings(map), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture, or over a map with one marked place ('?nwMag'): options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  if (img[0] === '?') setMark(img.slice(1)); else setPhoto('nw3_' + img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: where is the New World? ---------- */
+async function stage1() {
+  await tapQ('nwConts', 'ctSA', 'Welcome, explorer! The New World has four continents. Tap South America.', 'أهلًا يا مستكشف! قارات العالم الجديد أربعة. اضغط على قارة أمريكا الجنوبية.',
+    ['Most of it lies south of the Equator, in the west.', 'معظمها جنوب دائرة الاستواء، في الغرب.'], ['Right!', 'صح! وفوقها أمريكا الشمالية، ثالث قارات العالم مساحة.']);
+  await tapQ('nwConts', 'ctAU', 'Now tap the smallest continent in the world.', 'دلوقتي اضغط على أصغر قارات العالم مساحة.',
+    ['It looks like a big island.', 'شكلها جزيرة كبيرة حواليها المياه.'], ['Right, Australia.', 'برافو! أستراليا.']);
+  await tapQ('nwSeas', 'nwAtl', 'Tap the ocean that separates the Americas from Europe and Africa.', 'اضغط على المحيط اللي بيفصل الأمريكتين عن أوروبا وإفريقيا.',
+    ['East of the Americas.', 'شرق الأمريكتين.'], ['Right, the Atlantic.', 'صح! المحيط الأطلنطي.']);
+  await tapQ('nwAusSeas', 'auWest', 'Tap the ocean that bounds Australia in the west.', 'اضغط على المحيط اللي بيحد أستراليا من الغرب.',
+    ['West is on the left.', 'الغرب على يسار الخريطة.'], ['Right, the Indian Ocean.', 'برافو! المحيط الهندي.']);
+  await tapQ('nwWater', 'nwPanama', 'Tap the number of the canal that joins the Atlantic and the Pacific.', 'اضغط على رقم القناة اللي بتربط بين المحيطين الأطلنطي والهادي.',
+    ['The narrowest part between the two continents.', 'عند أضيق جزء بين القارتين.'], ['Right, the Panama Canal.', 'صح! قناة بنما، وفّرت على السفن آلاف الكيلومترات.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · North America */
+  await tapQ('nwNorth', 'nwRocky', 'Mission 1: North America. Tap the Rocky Mountains.', 'المهمة ١: أمريكا الشمالية. اضغط على سلاسل جبال روكي.',
+    ['In the west of the continent.', 'في غرب القارة.'], ['Right!', 'صح! وجبال الأبلاش في الشرق.']);
+  await q('falls', 'The small rivers of the Labrador plateau have many waterfalls. What are they used for?', 'هضبة لبرادور أنهارها صغيرة وشلالاتها كتير. بيستخدموها في إيه؟',
+    ['توليد الطاقة الكهرومائية', 'ملاحة السفن الكبيرة', 'زراعة القطن'], ['Falling water turns turbines.', 'المياه وهي نازلة بقوة بتدوّر التوربينات.'], ['Right.', 'برافو! والهضبة في شمال شرق القارة.']);
+  await tapQ('nwNorth', 'nwPlain', 'Tap the Central Plains, between the two mountain chains.', 'اضغط على السهول الوسطى اللي بين السلسلتين الجبليتين.',
+    ['Between the east and the west mountains.', 'بين جبال الشرق وجبال الغرب.'], ['Right! The Mississippi flows there.', 'صح! وبيجري فيها نهر المسيسبي وروافده.']);
+  await tapQ('nwSeas', 'nwGulf', 'Tap the water body where the Mississippi ends.', 'اضغط على المسطح المائي اللي بيصب فيه نهر المسيسبي.',
+    ['Follow the river south.', 'النهر بيجري ناحية الجنوب.'], ['Right, the Gulf of Mexico.', 'برافو! خليج المكسيك.']);
+  await q('greenland', 'What is the largest island of North America?', 'إيه أكبر جزر أمريكا الشمالية مساحة؟',
+    ['جزيرة جرينلاند', 'جزيرة تسمانيا', 'جزر فوكلاند'], ['It is in the far north.', 'في أقصى الشمال الشرقي.'], ['Right.', 'صح! جرينلاند.']);
+
+  /* Mission 2 · South America */
+  await tapQ('nwSouth', 'nwAndes', 'Mission 2: South America. Tap the longest mountain chain in the world.', 'المهمة ٢: أمريكا الجنوبية. اضغط على أطول سلسلة جبلية في العالم.',
+    ['All along the west.', 'ممتدة بطول غرب القارة.'], ['Right, the Andes.', 'صح! جبال الإنديز، في غرب القارة.']);
+  await tapQ('nwSouth', 'nwBraz', 'Tap the largest plateau of South America.', 'اضغط على أكبر هضاب أمريكا الجنوبية مساحة.',
+    ['In the east.', 'في شرق القارة.'], ['Right, the Brazilian plateau.', 'برافو! هضبة البرازيل، غنية بالثروات المعدنية.']);
+  await q('amazon', 'Where does the Amazon River rise?', 'نهر الأمازون بينبع منين؟',
+    ['من جبال الإنديز', 'من هضبة البرازيل', 'من خليج المكسيك'], ['From the high west.', 'من المرتفعات اللي في الغرب.'], ['Right.', 'صح! وبيصب في المحيط الأطلنطي شرقًا.']);
+  await q('andes', 'The Andes are a world store of which two metals?', 'جبال الإنديز مخزن عالمي لأي معدنين؟',
+    ['النحاس والقصدير', 'اليورانيوم والحديد', 'الذهب والفوسفات'], ['Electric wires are made of one of them.', 'واحد منهم بنصنع منه أسلاك الكهرباء.'], ['Right.', 'برافو! ولأنها قريبة من الساحل، سهول المحيط الهادي هناك ضيقة جدًا.']);
+
+  /* Mission 3 · Australia */
+  await tapQ('nwAusRel', 'auDivide', 'Mission 3: Australia. Tap the Great Dividing Range.', 'المهمة ٣: أستراليا. اضغط على جبال الحاجز الكبير.',
+    ['In the east.', 'في شرق القارة.'], ['Right!', 'صح! وبتنبع منها الأنهار الكبرى.']);
+  await q('outback', 'What covers about two thirds of Australia?', 'إيه المظهر اللي بيشغل نحو ثلثي مساحة أستراليا؟',
+    ['هضبة غرب أستراليا', 'جبال الحاجز الكبير', 'السهول الفيضية'], ['It is mostly desert.', 'يغلب عليه الطابع الصحراوي.'], ['Right.', 'برافو! عشان كده بيغلب عليها المظهر الهضبي.']);
+  await q('dryriver', 'Why are flood plains limited in Australia?', 'ليه السهول الفيضية في أستراليا محدودة؟',
+    ['لقلة الأنهار الدائمة', 'لكثرة الأمطار', 'لارتفاع الجبال في الغرب'], ['Look at the river in the picture.', 'النهر اللي في الصورة فيه مياه طول السنة؟'], ['Right.', 'صح! معظم أنهارها موسمية الجريان.']);
+  await tapQ('nwAusRel', 'auTas', 'Tap the island of Tasmania.', 'اضغط على جزيرة تسمانيا.',
+    ['South-east of the continent.', 'جنوب شرق القارة.'], ['Right!', 'برافو! مشهورة بجمالها الطبيعي.']);
+
+  /* Mission 4 · the Maya */
+  await tapQ('nwCivs', 'nwMaya', 'Mission 4: travel back in time. Tap the place of the Maya civilization.', 'المهمة ٤: هنرجع بالزمن. اضغط على مكان حضارة المايا.',
+    ['The far south of North America.', 'في أقصى جنوب أمريكا الشمالية.'], ['Right!', 'صح! وكانت مدنًا مستقلة بتتحالف عند الحاجة.']);
+  await q('glyph', 'The Maya wrote with symbols like these. Which writing does theirs resemble?', 'المايا كتبوا برموز زي دي. كتابتهم بتشبه أي كتابة؟',
+    ['الهيروغليفية', 'اللاتينية', 'المسمارية'], ['The writing of the ancient Egyptians.', 'كتابة المصريين القدماء.'], ['Right.', 'برافو! كتابة تصويرية.']);
+  await q('observ', 'The Maya watched the stars carefully. What did this help them make?', 'المايا رصدوا النجوم والكواكب بدقة. ده ساعدهم يعملوا إيه؟',
+    ['نظامًا دقيقًا للتقويم', 'جسورًا معلقة', 'سفنًا كبيرة'], ['Something that counts days.', 'حاجة بنحسب بيها أيام السنة.'], ['Right.', 'صح! قسّموا السنة إلى ٣٦٥ يومًا.']);
+  await q('kukul', 'The pyramid of Kukulkan is in which country?', 'هرم كوكولكان موجود في أي دولة؟',
+    ['المكسيك', 'بيرو', 'مصر'], ['In the south of North America.', 'في جنوب أمريكا الشمالية.'], ['Right.', 'برافو! وفوقه معبد.']);
+
+  /* Mission 5 · the Inca */
+  await tapQ('nwCivs', 'nwInca', 'Mission 5: tap the place of the Inca civilization.', 'المهمة ٥: اضغط على مكان حضارة الإنكا.',
+    ['The west of South America.', 'في غرب أمريكا الجنوبية.'], ['Right!', 'صح! وكان حكمها مركزيًا قويًا.']);
+  await q('terraces', 'This is how the Inca farmed their mountain land. What is it called?', 'الصورة بتوضح إزاي الإنكا زرعوا بلادهم الجبلية. الطريقة دي اسمها إيه؟',
+    ['زراعة المدرجات', 'الزراعة المتنقلة', 'زراعة الوديان'], ['The slope looks like a staircase.', 'سفح الجبل في الصورة شكله زي السلم.'], ['Right.', 'برافو! وشقوا القنوات لجلب المياه.']);
+  await q('ropebridge', 'What were the Inca hanging bridges made of?', 'جسور الإنكا المعلقة كانت معمولة من إيه؟',
+    ['ألياف النباتات', 'الحديد', 'الأسمنت'], ['From their environment.', 'مادة من بيئتهم.'], ['Right.', 'صح! عشان يسهّلوا التنقل بين الجبال.']);
+  await q('quipu', 'What did the Inca use the quipu for?', 'الإنكا استخدموا «الكيبو» في إيه؟',
+    ['توثيق المعلومات', 'صيد الأسماك', 'تزيين القصور'], ['They were good at mathematics.', 'كانوا بارعين في الرياضيات.'], ['Right.', 'برافو! لأنهم ما عرفوش الكتابة التقليدية.']);
+  await q('machu', 'The old city of Machu Picchu belongs to which civilization?', 'مدينة «ماتشو بيتشو» الأثرية من آثار أي حضارة؟',
+    ['الإنكا', 'المايا', 'مصر القديمة'], ['It is in Peru.', 'موجودة في بيرو.'], ['Right.', 'صح! بكتل حجرية ضخمة منحوتة بدقة.']);
+
+  /* Mission 6 · the voyages */
+  await tapQ('nwRoutes', 'rtCol', 'Mission 6: set sail! Tap the route of Columbus, who crossed the Atlantic and came back.', 'المهمة ٦: ارفعوا الأشرعة! اضغط على خط رحلة كولومبوس اللي عبر الأطلنطي ورجع.',
+    ['The shortest route.', 'أقصر خط على الخريطة.'], ['Right!', 'صح! وصل جزر البهاما وافتكرها جزءًا من آسيا.']);
+  await q('globe', 'America was named after which explorer?', 'أمريكا اتسمّت على اسم أي مستكشف؟',
+    ['أميريجو فسبوتشي', 'كريستوفر كولومبوس', 'جيمس كوك'], ['He understood it was a new continent.', 'هو اللي أدرك إنها قارة مستقلة.'], ['Right.', 'برافو! أميريجو فسبوتشي.']);
+  await q('?nwMag', 'A Portuguese explorer entered the Pacific through this strait. What is its name?', 'مستكشف برتغالي دخل المحيط الهادي من المضيق ده. اسمه إيه؟',
+    ['مضيق ماجلان', 'مضيق بيرنج', 'مضيق جبل طارق'], ['It carries the name of the explorer.', 'المضيق على اسم المستكشف.'], ['Right.', 'صح! مضيق ماجلان.']);
+  await q('calmsea', 'What did Magellan’s voyage prove in practice?', 'رحلة ماجلان أثبتت إيه عمليًا؟',
+    ['كروية الأرض', 'دوران القمر', 'اتساع أستراليا'], ['The ships went all the way round and came back.', 'السفن لفّت ورجعت لنقطة البداية.'], ['Right.', 'برافو! أول رحلة بحرية حول العالم.']);
+  await tapQ('nwRoutes', 'rtCook', 'Tap the route of James Cook, who reached the east coast of Australia.', 'اضغط على خط رحلة جيمس كوك اللي وصل للساحل الشرقي لأستراليا.',
+    ['Look near Australia.', 'الخط اللي جنب أستراليا.'], ['Right!', 'صح! ورسم خرائط تفصيلية للساحل.']);
+
+  /* Mission 7 · motives, Muslim scholars and results */
+  await q('spices', 'Mission 7: why did Europeans look for new trade routes to India and East Asia?', 'المهمة ٧: ليه الأوروبيون دوّروا على طرق تجارية جديدة للهند وشرق آسيا؟',
+    ['لتجنب دفع رسوم المرور', 'لمشاهدة الأهرامات', 'للهروب من البرد'], ['Think of the lands on the old routes.', 'مين كان مسيطر على الطرق القديمة؟'], ['Right.', 'صح! وكمان للحصول على الذهب والفضة والتوابل.']);
+  await q('astrolabe', 'Who developed tools such as the astrolabe and the compass, which helped navigation?', 'مين طوّر أدوات زي الأسطرلاب والبوصلة اللي ساعدت الملاحة؟',
+    ['العلماء المسلمون', 'شعب الإنكا', 'شعب المايا'], ['Ahmad ibn Majid is one of them.', 'منهم أحمد بن ماجد.'], ['Right.', 'برافو! وأكدوا كمان كروية الأرض.']);
+  await q('cargo', 'After the discoveries the Atlantic Ocean changed from a barrier to…', 'بعد الكشوف، المحيط الأطلنطي اتحوّل من حاجز مائي إلى:',
+    ['طريق رئيسي للتجارة', 'بحيرة مغلقة', 'منطقة صيد فقط'], ['Ships carried cotton and sugar.', 'السفن كانت بتنقل القطن والسكر.'], ['Right.', 'صح! وازدهرت التجارة في أوروبا.']);
+  await q('emptyvillage', 'Many native people died of diseases that came with the Europeans. Why?', 'سكان أصليون كتير ماتوا بأمراض وصلت مع الأوروبيين. ليه؟',
+    ['لم تكن لديهم مناعة ضدها', 'كانوا يعيشون في الجبال', 'كانوا يهاجرون كثيرًا'], ['Their bodies had never met these diseases.', 'أجسامهم ما قابلتش الأمراض دي قبل كده.'], ['Right.', 'صح. وكمان فقدوا أراضيهم وتراجعت حضاراتهم.']);
+  await q('chain', 'What do we call buying and selling people and forcing them to work?', 'بيع البشر وشراؤهم وإجبارهم على العمل اسمه إيه؟',
+    ['تجارة الرقيق', 'المقايضة', 'الهجرة'], ['It takes away freedom and rights.', 'بتحرم الإنسان من حريته وحقوقه.'], ['Right.', 'صح. وتسببت في دمار اقتصادي واجتماعي لإفريقيا.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['أستراليا أكبر قارات العالم الجديد مساحة.', 'f', 'globe'], ['تغطي الغابات المطيرة مساحات كبيرة من سهول الأمازون.', 't', 'amazon'], ['تقع جبال الإنديز في أستراليا.', 'f', 'andes'],
+  ['تربط قناة بنما بين المحيطين الأطلنطي والهادي.', 't', 'canal'], ['بنى شعب المايا هرم كوكولكان.', 't', 'kukul'], ['استخدم الإنكا الجمل في النقل.', 'f', 'waterchannel'],
+  ['رفضت إسبانيا تمويل رحلة كولومبوس.', 'f', 'caravels'], ['سُمي المحيط الهادي بهذا الاسم لهدوء أمواجه.', 't', 'strait'], ['اكتشف كولومبوس قارة أستراليا.', 'f', 'bahamas'],
+  ['أسهم العلماء المسلمون في تقدم الملاحة البحرية.', 't', 'instruments']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/nw3_${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('nw3_caravels');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Sail to the New World: its continents, mountains and rivers, the Maya and the Inca, and the voyages of the explorers.`,
+    `أهلًا يا <b>${g.name()}</b>! يلا نبحر إلى العالم الجديد: قاراته وجباله وأنهاره، وحضارتي المايا والإنكا، ورحلات المستكشفين.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the New World continents, their landforms, the Maya and the Inca, and the voyages and their results. Next, try the questions of this unit.',
+      P('بقيت عارف قارات العالم الجديد ومظاهر سطحها، وحضارتي المايا والإنكا، ورحلات الكشوف ونتائجها. جرّب دلوقتي أسئلة الوحدة.',
+        'بقيتي عارفة قارات العالم الجديد ومظاهر سطحها، وحضارتي المايا والإنكا، ورحلات الكشوف ونتائجها. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-24', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الأولى',
+    items: [
+      { text: 'الوحدة الأولى «الملامح الطبيعية والحضارية لقارات العالم الجديد»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u1' }] },
+      { text: 'لعبة «رحلة إلى العالم الجديد»: القارات والجبال، والمايا والإنكا، ورحلات المستكشفين', links: [{ label: 'رحلة إلى العالم الجديد', href: 'studies-newworld.html', ch: 'sp3u1' }] }
+    ] },
   { date: '2026-12-24', title: 'التحدي الكبير: استراحة واحدة فقط',
     items: [
       { text: 'في تحدي الوحدة: جولة التحدي الكبير فيها استراحة واحدة فقط (البالونات أو الضباب أو الفشار أو التلوين)، والأسئلة قبلها فيها استراحة بعد كل ٥ أسئلة' }

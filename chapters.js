@@ -903,6 +903,19 @@ window.CHAPTERS = [
     map: { img: 'studies/assets/map_sp2u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sp2u4.svg', quizBg: 'studies/assets/bg_sp2u4.svg',
     lessonsAr: ['الحضارة اليونانية', 'الحضارة الرومانية والحقبة القبطية'] },
+  /* Social Studies · Prep 3 · Term 1 (ministry book «مصر وقارات العالم الجديد», one Arabic book for both tracks: only questionsAr).
+     Unit 1 (book pages 8-35): idea letters A (lesson 1), B (lesson 2), C (lesson 3); later units start at D. Maps in studies/sp3u1_art.js (Natural Earth coastlines). */
+  { id: 'sp3u1', subject: 'studies', grade: 'p3', n: 1, title: 'Natural and Cultural Features of the New World Continents', titleAr: 'الملامح الطبيعية والحضارية لقارات العالم الجديد', icon: '🌎', tint: '#dcefff', ready: true,
+    lessons: ['Location and Landforms of the New World Continents', 'Ancient Civilizations of the Americas', 'Geographical Discoveries of the New World Continents'],
+    bookOrder: true,
+    questionsAr: 'studies/questions_sp3u1_ar.js', art: 'studies/sp3u1_art.js', questMax: 24,
+    game: { href: 'studies-newworld.html', name: 'New World Voyage', nameAr: 'رحلة إلى العالم الجديد', icon: '⛵', hint: 'Find the New World continents, climb the Rockies and the Andes, visit the Maya and the Inca, then sail with Columbus, Magellan and Cook!', hintAr: 'حدّد قارات العالم الجديد، واصعد جبال روكي والإنديز، وزُر حضارتي المايا والإنكا، وأبحر مع كولومبوس وماجلان وكوك!' },
+    map: { img: 'studies/assets/map_sp3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'studies/assets/map_sp3u1.svg', quizBg: 'studies/assets/bg_sp3u1.svg',
+    lessonsAr: ['موقع ومظاهر سطح قارات العالم الجديد', 'الحضارات القديمة في الأمريكتين', 'الكشوف الجغرافية لقارات العالم الجديد'] },
+  { id: 'sp3u2', subject: 'studies', grade: 'p3', n: 2, title: 'Egypt under Muhammad Ali and His Successors', titleAr: 'مصر في عصر «محمد علي» وخلفائه', icon: '🏰', tint: '#dcefff', ready: false, lessons: ['Muhammad Ali Comes to Power', 'Muhammad Ali Builds the Modern State', 'Egypt under the Successors of Muhammad Ali'], lessonsAr: ['تولية «محمد علي» حكم مصر وتثبيت دعائم حكمه', '«محمد علي» وبناء الدولة الحديثة في مصر', 'مصر في عصر خلفاء «محمد علي»'] },
+  { id: 'sp3u3', subject: 'studies', grade: 'p3', n: 3, title: 'Ecosystems of the New World Continents', titleAr: 'النظم البيئية في قارات العالم الجديد', icon: '🌲', tint: '#dcefff', ready: false, lessons: ['Forest and Grassland Systems', 'Desert and Aquatic Ecosystems', 'Climate Change and Its Effect on Ecosystems'], lessonsAr: ['نظم الغابات والحشائش في قارات العالم الجديد', 'النظم البيئية الصحراوية والمائية في قارات العالم الجديد', 'التغير المناخي وتأثيره على النظم البيئية'] },
+  { id: 'sp3u4', subject: 'studies', grade: 'p3', n: 4, title: 'The National Movement against the British Occupation', titleAr: 'الحركة الوطنية في مواجهة الاحتلال البريطاني', icon: '📜', tint: '#dcefff', ready: false, lessons: ['The Urabi Revolution and the Start of the British Occupation', 'The National Movement: Mustafa Kamel and Mohamed Farid'], lessonsAr: ['الثورة العرابية وبداية الاحتلال البريطاني لمصر', 'كفاح الحركة الوطنية وبناء الوعي الوطني (مصطفى كامل ومحمد فريد)'] },
 
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:

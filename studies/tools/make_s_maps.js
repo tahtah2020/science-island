@@ -118,3 +118,7 @@ build('sp2u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'tree') + bld(1000, 28
 /* Prep 2 Unit 4 «الحضارات القديمة في قارة أوروبا وعلاقتها بمصر»: museum, library and trees with a compass rose */
 build('sp2u4', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'library') + bld(250, 330, 1.6, 'tree') + bld(660, 1140, 1.5, 'museum') + bld(1060, 480, 1.4, 'tree'),
   `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'museum')}${bld(760, 770, 2, 'tree')}`);
+
+/* Prep 3 Unit 1 «الملامح الطبيعية والحضارية لقارات العالم الجديد»: compass roses for the discoveries, a museum for the civilizations, trees and a market for trade */
+build('sp3u1', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'tree') + bld(250, 330, 1.6, 'museum') + bld(660, 1140, 1.5, 'market') + bld(1060, 480, 1.4, 'tree'),
+  `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'museum')}${bld(760, 770, 2, 'tree')}`);
