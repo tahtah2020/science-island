@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Builders of Modern Egypt · Egypt under Muhammad Ali and His Successors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261224t080912">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Builders of Modern Egypt.</noscript>
+<script src="firebase-config.js?v=20261224t080912"></script>
+<script src="chapters.js?v=20261224t080912"></script>
+<script src="common.js?v=20261224t080912"></script>
+<script src="studies/sp3u2_art.js?v=20261224t080912"></script>
+<script src="game_kit.js?v=20261224t080912"></script>
+<script>
+(() => {
+'use strict';
+/* Builders of Modern Egypt · the game of Unit 2, «مصر في عصر محمد علي وخلفائه» (Social Studies, Prep 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the cities of the story on the map (lesson 1, pages 38-41) and the places around Egypt (lesson 2, page 48).
+   Stage 2 (Missions): 1 the road to power · 2 the four challenges (lesson 1) · 3 army, farming and industry · 4 learning and building · 5 wars and the London treaty (lesson 2)
+                       · 6 Abbas, Said and the Suez Canal · 7 Ismail, the debts and foreign interference (lesson 3).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps come from studies/sp3u2_art.js (window.CH_DIAGRAMS + window.MH3); pictures are generated (studies/assets/mh3_*.webp, 24 Dec 2026),
+   places and things only: no ruler or any real person is drawn. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.MH3;
+const P = (m, f) => G(m, f || m);
+const VW = 320, VH = 320, PW = 320;
+const sc = { mode: 'map', map: 'mhCities', img: 'mh3_citadel', mark: 'mhMorea' };
+const PL = { pic: { plain: true } };
+function render() {
+  const [w, h] = sc.mode === 'photo' ? [PW, 300] : sc.mode === 'mark' ? A.markSize(sc.mark) : A.sizeOf(sc.map), sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let s = `<rect width="${w}" height="${h}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else if (sc.mode === 'mark') s += D.mhMark({ pic: { plain: true, mark: sc.mark } });
+  else s += `<clipPath id="ph"><rect x="20" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp3u2', logo: '🏰', title: ['Builders of Modern Egypt', 'بُناة مصر الحديثة'], sub: ['Unit 2 · Egypt under Muhammad Ali and His Successors', 'الوحدة 2 · مصر في عصر «محمد علي» وخلفائه'],
+  bg: 'studies/assets/bg_sp3u2.svg', bgc: '#dcefff', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setMark = mark => { Object.assign(sc, { mode: 'mark', mark }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = map => { const R = A.ringDefs(map); return Object.keys(R).map(id => { const r = R[id]; return { id, name: A.NAME[id], ring: `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>` }; }); };
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+/* tap a place on a map */
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, tp(ar)), pose || 'point');
+  await g.spot(rings(map), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture, or over a map with one marked place ('?mhMorea'): options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  if (img[0] === '?') setMark(img.slice(1)); else setPhoto('mh3_' + img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: the places of the story ---------- */
+async function stage1() {
+  await tapQ('mhCities', 'mhCairo', 'Welcome! Our story starts in the capital. Tap Cairo.', 'أهلًا! حكايتنا بتبدأ من العاصمة. اضغط على رقم القاهرة.',
+    ['On the Nile, just before it splits.', 'على النيل، قبل ما يتفرع لفرعين.'], ['Right!', 'صح! وفيها القلعة، مقر الحكم.']);
+  await tapQ('mhCities', 'mhAlex', 'British troops stayed in Alexandria after the French left. Tap it.', 'القوات الإنجليزية فضلت في الإسكندرية بعد خروج الفرنسيين. اضغط على رقمها.',
+    ['A big port, west of the Delta.', 'ميناء كبير غرب الدلتا.'], ['Right!', 'برافو! عشان يحموا طريق التجارة إلى الهند.']);
+  await tapQ('mhCities', 'mhSuez', 'Tap Suez, the port on the Red Sea side.', 'اضغط على رقم السويس، الميناء اللي ناحية البحر الأحمر.',
+    ['South-east on the map.', 'في الجنوب الشرقي من الخريطة.'], ['Right!', 'صح! هنرجعلها في حكاية القناة.']);
+  await tapQ('mhWars', 'mhSham', 'Now a bigger map. Tap the pin in the Levant (Sham).', 'دلوقتي خريطة أكبر. اضغط على الدبوس اللي في بلاد الشام.',
+    ['East coast of the Mediterranean.', 'على الساحل الشرقي للبحر المتوسط.'], ['Right!', 'برافو! وصلت لها قوات «محمد علي».']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · the road to power (lesson 1) */
+  await q('citadel', 'Mission 1: the road to power. Which three powers fought over Egypt after the French left?', 'المهمة ١: الطريق إلى الحكم. مين القوى التلاتة اللي اتصارعت على حكم مصر بعد الفرنسيين؟',
+    ['إنجلترا والعثمانيون والمماليك', 'إسبانيا والبرتغال والمماليك', 'روسيا وألمانيا والعثمانيون'], ['A European state, a great empire and a group inside Egypt.', 'دولة أوروبية، ودولة إسلامية كبيرة، وجماعة جوه مصر.'], ['Right.', 'صح! وكل قوة كانت بتدوّر على مصلحتها.']);
+  await q('taxcoins', 'Al-Bardisi collected heavy taxes by force. What did the Egyptians do?', 'البرديسي جمع ضرائب باهظة بالقوة. المصريين عملوا إيه؟',
+    ['ثاروا وتجمهروا في الأزهر', 'سافروا إلى أوروبا', 'انضموا إلى جنوده'], ['Did they accept the injustice?', 'هل رضيوا بالظلم؟'], ['Right.', 'برافو! و«محمد علي» وقف جنبهم وكسب ثقتهم.']);
+  await q('kaftan', 'The people’s leaders dressed Muhammad Ali in this robe. What did it mean?', 'زعماء الشعب لبّسوا «محمد علي» القفطان ده. معناه إيه؟',
+    ['أصبح واليًا على مصر', 'أصبح تاجر أقمشة', 'سيغادر البلاد'], ['Omar Makram and Sheikh al-Sharqawi did it.', 'اللي لبّسوه عمر مكرم والشيخ الشرقاوي، بعد ما رفضوا خورشيد باشا.'], ['Right.', 'صح! وانتصرت إرادة الشعب المصري.']);
+
+  /* Mission 2 · the four challenges (lesson 1) */
+  await q('letter', 'Mission 2: the challenges. The Sultan wanted to move him to Salonica. Who wrote to the Sultan to keep him?', 'المهمة ٢: التحديات. السلطان عايز ينقله إلى سالونيك. مين كتب للسلطان عشان يفضل في مصر؟',
+    ['المشايخ والعلماء', 'أمراء المماليك', 'القوات الإنجليزية'], ['The same people who chose him.', 'نفس الناس اللي اختاروه من الأول.'], ['Right.', 'برافو! والسلطان رجع في قراره.']);
+  await tapQ('mhCities', 'mhRashid', 'Fraser’s campaign lost here in 1807. Tap Rosetta (Rashid).', 'حملة فريزر اتهزمت هنا قدام الأهالي. اضغط على رقم رشيد.',
+    ['At the mouth of the western branch.', 'عند مصب فرع النيل الغربي.'], ['Right!', 'صح! بفضل بسالة أهل رشيد والحماد.']);
+  await tapQ('mhCities', 'mhDam', 'Omar Makram was exiled to Damietta. Tap it.', 'السيد عمر مكرم اتنفى إلى دمياط. اضغط على رقمها.',
+    ['At the mouth of the eastern branch.', 'عند مصب فرع النيل الشرقي.'], ['Right!', 'صح! لأن «محمد علي» كان عايز ينفرد بالحكم.']);
+  await q('gate', 'Why did Muhammad Ali want to get rid of the Mamluk princes?', 'ليه «محمد علي» كان عايز يتخلص من أمراء المماليك؟',
+    ['كانوا يهددون حكمه', 'كانوا يزرعون القطن', 'كانوا يبنون المدارس'], ['They thought they had the right to rule.', 'كانوا شايفين نفسهم أحق بحكم مصر.'], ['Right.', 'صح! وبعدهم ثبت حكمه.']);
+
+  /* Mission 3 · army, farming and industry (lesson 2) */
+  await q('council', 'Mission 3: the modern state. The Consultative Council’s opinion was…', 'المهمة ٣: الدولة الحديثة. رأي مجلس المشورة كان:',
+    ['استشاريًا فقط', 'ملزمًا للحاكم', 'سريًا دائمًا'], ['Who had the last word?', 'مين كان صاحب الكلمة الأخيرة؟'], ['Right.', 'برافو! الرأي النهائي كان لـ«محمد علي».']);
+  await q('cannons', 'Whom did Muhammad Ali rely on for his modern regular army?', '«محمد علي» اعتمد على مين في جيشه النظامي الحديث؟',
+    ['المصريين', 'المماليك', 'الإنجليز'], ['They proved their skill and strong will.', 'أثبتوا كفاءتهم وقوة عزيمتهم.'], ['Right.', 'صح! ودربهم على الأسلحة الحديثة.']);
+  await q('field', 'Under the monopoly system, who set the price of the crops?', 'في نظام الاحتكار، مين كان بيحدد سعر المحصول؟',
+    ['الدولة', 'الفلاح', 'التاجر'], ['It was the only owner of production and trade.', 'كانت المالك الوحيد للإنتاج والتجارة.'], ['Right.', 'برافو! زاد دخل الدولة، لكن الفلاح اتظلم.']);
+  await q('cotton', 'Muhammad Ali spread this new crop in Egypt. What is it?', '«محمد علي» دخّل المحصول ده مصر وتوسع فيه. إيه هو؟',
+    ['القطن طويل التيلة', 'قصب السكر', 'الأرز'], ['White bolls: clothes are made from it.', 'لوزاته بيضا وبنعمل منه الهدوم.'], ['Right.', 'صح! ومصر بقت من أهم الدول المنتجة له.']);
+  await q('barrage', 'How did the Delta Barrage help farming?', 'القناطر الخيرية فادت الزراعة إزاي؟',
+    ['ساعدت على الري الدائم', 'منعت زراعة القطن', 'نقلت المحاصيل إلى أوروبا'], ['Water became available all year.', 'المياه بقت موجودة طول السنة.'], ['Right.', 'برافو! بدأ إنشاؤها في عصر «محمد علي».']);
+
+  /* Mission 4 · learning and building (lesson 2) */
+  await q('press', 'Mission 4: learning. In which district was the Amiri Press set up?', 'المهمة ٤: العلم والعمران. المطبعة الأميرية اتعملت في أي حي؟',
+    ['بولاق', 'الزمالك', 'العتبة'], ['The first shipyard was there too.', 'نفس الحي اللي كان فيه أول مصنع للسفن.'], ['Right.', 'صح! لطبع الكتب والمنشورات.']);
+  await q('books', 'Which school was set up for translation into Arabic?', 'أنهي مدرسة اتعملت عشان الترجمة إلى العربية؟',
+    ['مدرسة الألسن', 'مدرسة الفرسان', 'المدرسة البحرية'], ['Its name means «languages».', 'اسمها معناه «اللغات».'], ['Right.', 'برافو! نقلت علوم أوروبا للغتنا.']);
+  await q('fort', 'Why did he build forts on the coasts?', 'ليه بنى الحصون والقلاع على السواحل؟',
+    ['لصد هجمات الأعداء', 'لتخزين الكتب', 'لزراعة القطن'], ['Remember Fraser’s campaign from the sea.', 'فاكرين حملة فريزر جت منين؟'], ['Right.', 'صح! لحماية حدود الدولة.']);
+
+  /* Mission 5 · wars and the London treaty (lesson 2) */
+  await tapQ('mhWars', 'mhMorea', 'Mission 5: the wars. Tap the Morea, in Greece.', 'المهمة ٥: الحروب. اضغط على دبوس المورة في اليونان.',
+    ['North-west of Egypt, across the sea.', 'شمال غرب مصر، الناحية التانية من البحر.'], ['Right!', 'صح! وقائد الأسطول كان إبراهيم باشا.']);
+  await q('wreck', 'What was the result of the battle of Navarino?', 'إيه نتيجة معركة نافارين؟',
+    ['انسحاب القوات المصرية', 'ضم اليونان إلى مصر', 'بناء القناطر الخيرية'], ['The fleet was destroyed. Could the troops stay?', 'الأسطول اتدمر. القوات تقدر تكمّل؟'], ['Right.', 'برافو! بعد تدخل إنجلترا وفرنسا وروسيا.']);
+  await q('timber', 'The governor of Acre refused to send this. Why did Muhammad Ali need it?', 'والي عكا رفض يبعت الأخشاب دي. «محمد علي» كان محتاجها ليه؟',
+    ['لإعادة بناء الأسطول', 'لبناء مدرسة الطب', 'لصنع المدافع'], ['Think of what was lost at Navarino.', 'إيه اللي راح في نافارين؟'], ['Right.', 'صح! وده كان السبب الظاهري لحروب الشام.']);
+  await q('treaty', 'What did the Treaty of London say about ruling Egypt?', 'معاهدة لندن قالت إيه عن حكم مصر؟',
+    ['وراثي في أسرة «محمد علي»', 'يعود إلى المماليك', 'ينتقل إلى إنجلترا'], ['His sons and grandsons ruled after him.', 'مين حكم بعده؟ أولاده وأحفاده.'], ['Right.', 'برافو! بشرط إن مصر تفضل ولاية عثمانية.']);
+
+  /* Mission 6 · Abbas, Said and the Suez Canal (lesson 3) */
+  await q('closedschool', 'Mission 6: the successors. Most schools and factories closed under which ruler?', 'المهمة ٦: خلفاء «محمد علي». معظم المدارس والمصانع اتقفلت في عصر مين؟',
+    ['عباس حلمي الأول', 'محمد سعيد باشا', 'الخديو إسماعيل'], ['He ruled right after Ibrahim Pasha.', 'حكم بعد إبراهيم باشا على طول.'], ['Right.', 'صح! عصره اتوصف بالجمود.']);
+  await tapQ('mhLines', 'mhRailA', 'He also started the first railway. Tap the Cairo–Alexandria line.', 'لكنه بدأ أول سكة حديد. اضغط على خط القاهرة – الإسكندرية.',
+    ['The black line going north-west.', 'خط أسود رايح ناحية الشمال الغربي.'], ['Right!', 'برافو! ومحمد سعيد باشا كمّله.']);
+  await q('field', 'Said Pasha’s Regulation (al-La’iha al-Sa’idiyya) gave the farmer which right?', 'اللائحة السعيدية ادّت الفلاح حق إيه؟',
+    ['توريث الأرض لأبنائه', 'السفر إلى أوروبا', 'ترك الزراعة'], ['His children benefit after him.', 'أولاده يستفيدوا بعده.'], ['Right.', 'صح! وبقى حر في بيع محاصيله.']);
+  await tapQ('mhCanal', 'mhLine', 'De Lesseps offered Said Pasha this project. Tap the Suez Canal.', 'دليسبس عرض المشروع ده على محمد سعيد باشا. اضغط على قناة السويس.',
+    ['It joins the two seas, from north to south.', 'بتوصل بين البحرين، من الشمال للجنوب.'], ['Right!', 'برافو! بين البحر المتوسط والبحر الأحمر.']);
+
+  /* Mission 7 · Ismail, the debts and foreign interference (lesson 3) */
+  await q('assembly', 'Mission 7: Khedive Ismail. How did the Consultative Council of Representatives help Egyptians?', 'المهمة ٧: الخديو إسماعيل. مجلس شورى النواب فاد المصريين في إيه؟',
+    ['زاد وعيهم السياسي', 'ألغى كل الضرائب', 'سدد ديون مصر'], ['They could talk about their problems.', 'قدروا يعبّروا عن مشكلاتهم.'], ['Right.', 'صح! مع إن دوره كان استشاري.']);
+  await q('ceremony', 'Ismail spent a great deal on parties like the opening of the Suez Canal. What was the result?', 'إسماعيل صرف كتير على حفلات زي افتتاح قناة السويس. النتيجة إيه؟',
+    ['زيادة الديون', 'زيادة إيرادات الدولة', 'انتهاء القروض'], ['Where did the money come from?', 'الفلوس كانت جاية منين؟ من الاقتراض.'], ['Right.', 'برافو! ومعاها فوائد عالية وسوء إدارة.']);
+  await q('shares', 'Egypt’s shares in the Suez Canal Company were sold to which country?', 'نصيب مصر من أسهم شركة قناة السويس اتباع لأي دولة؟',
+    ['إنجلترا', 'فرنسا', 'روسيا'], ['It wanted to secure the road to India.', 'كانت عايزة تأمّن طريق الهند.'], ['Right.', 'صح! عشان يسدد الديون.']);
+  await q('ledgers', 'In the Dual Control, the English controller watched the revenues. What did the French one watch?', 'في المراقبة الثنائية، المراقب الإنجليزي كان على الإيرادات. والفرنسي كان على إيه؟',
+    ['المصروفات', 'المدارس', 'الأسطول'], ['Money comes in, and money goes out.', 'فلوس داخلة، وفلوس خارجة.'], ['Right.', 'برافو! وده زوّد التدخل الأجنبي.']);
+  await q('throne', 'Who ruled Egypt after Ismail was deposed?', 'مين حكم مصر بعد خلع الخديو إسماعيل؟',
+    ['ابنه محمد توفيق', 'عمه محمد سعيد', 'نوبار باشا'], ['The rule stayed in the family.', 'الحكم فضل في الأسرة، وراح للجيل اللي بعده.'], ['Right.', 'صح! وكان ده تمهيدًا للاحتلال البريطاني.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['أرسلت إنجلترا حملة فريزر لتثبيت حكم «محمد علي».', 'f', 'warships'], ['كانت الأرض الزراعية في عصر «محمد علي» ملكًا للفلاحين.', 'f', 'field'], ['اهتم «محمد علي» بالصناعة لسد احتياجات الجيش.', 't', 'weaving'],
+  ['أنشأ «محمد علي» ترسانة لصناعة السفن في بولاق.', 't', 'shipyard'], ['منحت معاهدة لندن مصر استقلالًا تامًا.', 'f', 'treaty'], ['استكمل محمد سعيد باشا خط سكة حديد القاهرة والإسكندرية.', 't', 'train'],
+  ['اهتم محمد سعيد باشا بحفظ الآثار المصرية.', 't', 'antiquities'], ['بنى عباس حلمي الأول دار الأوبرا.', 'f', 'opera'], ['أُنشئت مصلحة البريد المصرية في عصر الخديو إسماعيل.', 't', 'post'],
+  ['رفض الخديو إسماعيل اللائحة الوطنية.', 'f', 'decree']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/mh3_${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('mh3_citadel');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Let us follow how modern Egypt was built: Muhammad Ali’s road to power, his army and schools, his wars, and the canal and the debts after him.`,
+    `أهلًا يا <b>${g.name()}</b>! يلا نشوف مصر الحديثة اتبنت إزاي: وصول «محمد علي» للحكم، وجيشه ومدارسه وحروبه، وبعده قناة السويس وأزمة الديون.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know how Muhammad Ali came to power, how he built the modern state, and what happened under his successors. Next, try the questions of this unit.',
+      P('بقيت عارف إزاي وصل «محمد علي» للحكم وبنى الدولة الحديثة، وإيه اللي حصل في عصر خلفائه. جرّب دلوقتي أسئلة الوحدة.',
+        'بقيتي عارفة إزاي وصل «محمد علي» للحكم وبنى الدولة الحديثة، وإيه اللي حصل في عصر خلفائه. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
