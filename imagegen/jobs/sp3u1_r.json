@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "sp3_missriver_r",
+   "seed": 6200,
+   "n": 3,
+   "ref": null,
+   "prompt": "New picture: No people at all. a very wide calm blue-green river in the middle of green flat land with low wooded banks, one long flat grey cargo barge full of brown grain pushed by a small white towboat, seen from slightly above. Ordinary realistic objects and landscapes: NO faces, NO eyes on any object. No Egyptian pyramids, no hieroglyphs, no flags, no crosses."
+  },
+  {
+   "file": "sp3_astrolabe_r",
+   "seed": 6201,
+   "n": 3,
+   "ref": null,
+   "prompt": "New picture: No people at all. close view of one round flat golden brass astrolabe hanging by a small ring and loop at its top, with an openwork curved metal star plate over a disc with thin circles and one straight ruler bar across the centre, on a dark blue cloth; NOT a compass, no needle, no letters. Ordinary realistic objects and landscapes: NO faces, NO eyes on any object. No Egyptian pyramids, no hieroglyphs, no flags, no crosses."
+  },
+  {
+   "file": "sp3_mayapalace_r",
+   "seed": 6202,
+   "n": 3,
+   "ref": null,
+   "prompt": "New picture: No people at all. a long low ancient Maya grey stone palace with a row of simple RECTANGULAR doorways (flat tops, NO arches), geometric stone carving above the doors, on a stepped stone platform in the jungle, empty. Ordinary realistic objects and landscapes: NO faces, NO eyes on any object. No Egyptian pyramids, no hieroglyphs, no flags, no crosses."
+  }
+ ]
+}
