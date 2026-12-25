@@ -196,6 +196,11 @@ const GEN2D = { blobs: ['#f9e3ef', '#dbeafb', '#e2f4dc', '#fbf3d6'], land: [[0, 
 build('ep2u4', badge3(120, 880, 1.4, 'p2a_artwork') + badge3(1010, 250, 1.4, 'p2a_fabric') + badge3(190, 330, 1.4, 'p2a_modern_sculpt') + badge3(640, 1150, 1.3, 'p2a_theatre') + badge3(1060, 640, 1.4, 'p2a_email_laptop') + badge3(150, 600, 1.2, 'p2a_gallery'),
   `${badge3(300, 760, 1.9, 'p2a_painter')}${badge3(760, 770, 1.7, 'p2a_boys_sailing')}${badge3(1180, 770, 1.8, 'p2a_guide_tourist')}`, GEN2D);
 
+/* ---------- Prep 2 · Unit 5 Around the World (generated pictures, 25 Dec 2026) ---------- */
+const GEN2E = { blobs: ['#d9effb', '#fbf3d6', '#e2f4dc', '#fde6d3'], land: [[0, '#d9effb'], [.5, '#e3efd8'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#c9e6fa', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
+build('ep2u5', badge3(120, 880, 1.4, 'p2w_fuji') + badge3(1010, 250, 1.4, 'p2w_bigben') + badge3(190, 330, 1.4, 'p2w_machu') + badge3(640, 1150, 1.3, 'p2w_souvenirs') + badge3(1060, 510, 1.4, 'p2w_petra') + badge3(150, 600, 1.2, 'p2w_chefchaouen'),
+  `${badge3(300, 760, 1.9, 'p2w_globe')}${badge3(760, 770, 1.7, 'p2w_arrive')}${badge3(1180, 770, 1.8, 'p2w_colosseum')}`, GEN2E);
+
 /* ---------- Prep 1 · Unit 1 Life in a Digital World (generated pictures, 22 Dec 2026) ---------- */
 const GEN1A = { blobs: ['#d9effb', '#e2f4dc', '#efe3fb', '#fbf3d6'], land: [[0, '#d9effb'], [.5, '#e3efd8'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#c9e6fa', '#fdf3dc', '#e4f1c8'], hill: ['#a9d68a', '#8fc874', '#b9c9f0'] };
 const LEARN1 = { blobs: ['#efe3fb', '#fbf3d6', '#dff3ea', '#e1effb'], land: [[0, '#efe3fb'], [.5, '#e3efc4'], [1, '#dff3ea']], sand: ['#f3e6b8', '#f6efd2'], sky: ['#e6defa', '#fdf3dc', '#e4f1c8'], hill: ['#bfe3a0', '#a9d68a', '#cdbdf0'] };

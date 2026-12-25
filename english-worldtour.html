@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Tour Passport · Prep 2 · Unit 5 · Around the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t155937">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play World Tour Passport!</noscript>
+<script src="firebase-config.js?v=20261225t155937"></script>
+<script src="chapters.js?v=20261225t155937"></script>
+<script src="common.js?v=20261225t155937"></script>
+<script src="english/p2_art.js?v=20261225t155937"></script>
+<script src="game_kit.js?v=20261225t155937"></script>
+<script>
+(() => {
+'use strict';
+/* World Tour Passport · the game of English Prep 2, Unit 5 "Around the World" (ministry book "English Preparatory 2", term 1, pp 72-86).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2w_*.webp). Every question shows a picture; the scene is set before every question.
+   Stage 1 (Warm Up): name the thing in the picture (souvenirs, mask, lagoon, glacier, trail; pp 75, 78).
+   Stage 2 (Missions): one per lesson. 1 Japan and Morocco · 2 A tour around Cairo, comparatives and superlatives · 3 Four amazing places
+                       4 the Hidden Island · 5 Let's Talk · 6 the social media post and the assessment.  Every mission puts a stamp in the passport.  ?m=N opens mission N.
+   Stage 3 (Speed Round): comparative or superlative? (pp 76, 83, 85). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['سافر', 'سافري'], ['سمّي', 'سمّي'], ['استعد', 'استعدي'], ['اعمل', 'اعملي'], ['وزور', 'وزوري'], ['واعمل', 'واعملي'], ['وشوف', 'وشوفي'], ['واستكشف', 'واستكشفي'], ['وتكلّم', 'وتكلّمي'], ['وكمّل', 'وكمّلي'], ['عايز تعرف', 'عايزة تعرفي'], ['بتنبهر', 'بتنبهري'], ['تفتكر', 'تفتكري']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+/* the passport: one round stamp per finished mission (drawn in code, pictures of the unit) */
+const STAMPS = ['p2w_fuji', 'p2w_museum', 'p2w_petra', 'p2w_waterfall', 'p2w_bigben', 'p2w_khan'];
+function passport() {
+  let s = bg('#dff0f7') + '<rect x="12" y="16" width="316" height="268" rx="16" fill="#23799f"/><rect x="22" y="26" width="296" height="248" rx="10" fill="#fffaf0"/><path d="M170 30V270" stroke="#d8c9a6" stroke-width="2" stroke-dasharray="5 5"/>';
+  STAMPS.forEach((f, i) => { const x = [70, 170, 270][i % 3], y = i < 3 ? 92 : 206, on = i < (sc.n || 0), id = 'st' + i;
+    s += on ? `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="38"/></clipPath><g transform="rotate(${[-8, 5, 9, 6, -7, 4][i]} ${x} ${y})"><circle cx="${x}" cy="${y}" r="45" fill="#fffaf0" stroke="#e2603f" stroke-width="3"/><circle cx="${x}" cy="${y}" r="41" fill="none" stroke="#e2603f" stroke-width="1.5" stroke-dasharray="4 3"/><image href="english/assets/${f}.webp" x="${x - 38}" y="${y - 38}" width="76" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></g>`
+      : `<circle cx="${x}" cy="${y}" r="43" fill="#f3ead2" stroke="#c9b98f" stroke-width="2" stroke-dasharray="6 6"/>`; });
+  return s;
+}
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'passport') return passport();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u5', logo: '🌍', title: ['World Tour Passport', 'جواز سفر حول العالم'], sub: ['Unit 5 · Around the World', 'الوحدة 5 · حول العالم'],
+  bg: 'english/assets/bg_ep2u5.svg', bgc: '#d9effb', label: ['Travel words, comparing, four amazing places, a story, a talk and a post', 'كلمات السفر والمقارنة وأربع أماكن وقصة وحوار ومنشور'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* one kind of question for words, one for comparing: [picture, lines, options, answer, hintEn, hintAr] */
+async function stamp(n, en, ar) { set('passport', { n }); g.say(T(en, ar), 'thumbs'); await g.next(); }
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('passport', { n: 0 });
+  g.say(T('Here is your passport! It has six empty places for stamps. First, name some things a traveler sees.', 'ده جواز سفرك! فيه ست أماكن فاضية للأختام. الأول، سمّي حاجات بيشوفها المسافر.'), 'wave');
+  await g.next();
+  const W = [['p2w_souvenirs', ['souvenirs', 'mummies', 'glacier'], 'souvenirs', 'Small things people buy to remember a trip.', 'حاجات صغيرة بنشتريها عشان نفتكر الرحلة.'],
+    ['p2w_mask', ['mask', 'trail', 'lagoon'], 'mask', 'A cover for the face.', 'حاجة بتغطي الوش.'],
+    ['p2w_lagoon', ['lagoon', 'trail', 'treasure'], 'lagoon', 'A small lake near the sea.', 'بحيرة صغيرة جنب البحر.'],
+    ['p2w_glacier', ['glacier', 'lagoon', 'souvenirs'], 'glacier', 'A large mass of ice that moves slowly.', 'كتلة تلج كبيرة بتتحرك ببطء.'],
+    ['p2w_trail', ['trail', 'glacier', 'mask'], 'trail', 'A path or way for walking.', 'طريق للمشي.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word is this?', 'أي كلمة دي؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Japan and Morocco, pp 73-74
+  set('photo', { img: 'p2w_blogger' });
+  g.say(T('Mission 1: travel with the blogger Rokaya to Japan and Morocco!', 'المهمة ١: سافر مع المدوّنة رقية لليابان والمغرب!'), 'point'); await g.next();
+  await gaps([['p2w_tokyo', ['Tokyo is the ___', 'city of Japan.'], ['capital', 'landmark', 'tradition'], 'capital', 'The main city of a country.', 'المدينة الرئيسية في البلد.'],
+    ['p2w_tea', ['In Tokyo, Rokaya joined', 'a tea ___.'], ['ceremony', 'population', 'continent'], 'ceremony', 'A special event with old customs.', 'مناسبة خاصة ليها عادات قديمة.'],
+    ['p2w_fuji', ['In Japan, she saw a famous', '___: Mount Fuji.'], ['landmark', 'population', 'ceremony'], 'landmark', 'A famous place people visit.', 'مكان مشهور الناس بتزوره.'],
+    ['p2w_tagine', ['In Morocco, she ate ___ food', 'like tagine.'], ['traditional', 'unforgettable', 'organized'], 'traditional', 'It comes from old customs.', 'من عادات البلد القديمة.'],
+    ['p2w_koutoubia', ['Morocco is a country in', 'the ___ of Africa.'], ['continent', 'capital', 'ceremony'], 'continent', 'A group of countries on one large land area.', 'مجموعة دول على أرض واحدة كبيرة.']]);
+  await stamp(1, 'Your first stamp: Japan and Morocco!', 'أول ختم: اليابان والمغرب!');
+}
+async function mission2() {   // A tour around Cairo, pp 75-76
+  set('photo', { img: 'p2w_guide' });
+  g.say(T('Mission 2: a tour around Cairo! First two words, then we compare things.', 'المهمة ٢: جولة في القاهرة! الأول كلمتين، وبعدين نقارن بين الحاجات.'), 'point'); await g.next();
+  await gaps([['p2w_treasure', ['Gold, silver and jewels', 'are a ___.'], ['treasure', 'mask', 'mummy'], 'treasure', 'A collection of valuable things.', 'مجموعة حاجات غالية.'],
+    ['p2w_museum', ['Something strange or unknown', 'is ___.'], ['mysterious', 'crowded', 'quiet'], 'mysterious', 'It makes you curious.', 'بيخليك عايز تعرف أكتر.'],
+    ['p2w_marrakech', ['Marrakech’s population is', '___ than Tokyo’s.'], ['smaller', 'smallest', 'small'], 'smaller', 'The word “than” compares two things.', 'كلمة than بتقارن بين حاجتين.'],
+    ['p2w_cairo', ['Cairo is the ___', 'city in Egypt.'], ['biggest', 'bigger', 'big'], 'biggest', 'It is compared with all the cities.', 'بنقارنها بكل المدن.'],
+    ['p2w_train', ['Traveling by train is', '___ comfortable than flying.'], ['more', 'most', 'the most'], 'more', 'Two ways to travel: look for “than”.', 'طريقتين للسفر: دوّر على than.'],
+    ['p2w_meal', ['That was the ___ expensive', 'meal I’ve ever had!'], ['most', 'more', 'much'], 'most', 'It is compared with all the meals.', 'بنقارنها بكل الوجبات.']]);
+  await stamp(2, 'Your second stamp: Cairo!', 'تاني ختم: القاهرة!');
+}
+async function mission3() {   // four amazing places, pp 77-78
+  set('photo', { img: 'p2w_globe' });
+  g.say(T('Mission 3: four amazing places around the world!', 'المهمة ٣: أربع أماكن رائعة حول العالم!'), 'point'); await g.next();
+  await gaps([['p2w_petra', ['Petra is an ancient city', '___ into red rocks.'], ['carved', 'trading', 'hiking'], 'carved', 'People cut it in the rocks.', 'الناس نحتوها في الصخر.'],
+    ['p2w_spices', ['Long ago, Petra was', 'a rich ___ city.'], ['trading', 'carved', 'geothermal'], 'trading', 'People bought and sold there.', 'الناس كانت بتبيع وتشتري فيها.'],
+    ['p2w_machu', ['Machu Picchu feels like', 'a lost city in the ___.'], ['clouds', 'desert', 'sea'], 'clouds', 'Look at the white things below it.', 'بص على الحاجات البيضا تحتها.'],
+    ['p2w_reykjavik', ['Reykjavik is the ___', 'of Iceland.'], ['capital', 'continent', 'glacier'], 'capital', 'The main city.', 'المدينة الرئيسية.'],
+    ['p2w_chefchaouen', ['Blue was believed to bring', '___ and happiness.'], ['peace', 'snow', 'silver'], 'peace', 'A calm, good feeling.', 'إحساس هادي وجميل.'],
+    ['p2w_album', ['I have great ___ of my trip.', 'I will never forget it.'], ['memories', 'destinations', 'trails'], 'memories', 'You keep them in your mind.', 'بتفضل في بالك.']]);
+  await stamp(3, 'Your third stamp: four amazing places!', 'تالت ختم: أربع أماكن رائعة!');
+}
+async function mission4() {   // the Hidden Island, pp 79-80
+  set('photo', { img: 'p2w_arrive' });
+  g.say(T('Mission 4: the four friends reach the Hidden Island!', 'المهمة ٤: الأربع أصحاب وصلوا الجزيرة المخفية!'), 'point'); await g.next();
+  await gaps([['p2w_arrive', ['They found colorful birds', 'and mysterious ___.'], ['caves', 'cars', 'schools'], 'caves', 'Dark openings in the rocks.', 'فتحات ضلمة في الصخور.'],
+    ['p2w_faris', ['Hany said: “Stay close', 'and ___.”'], ['safe', 'noisy', 'fast'], 'safe', 'He didn’t want anyone to get hurt.', 'مش عايز حد يتأذي.'],
+    ['p2w_malik', ['Malik used his creativity', 'to ___ maps.'], ['draw', 'tear', 'buy'], 'draw', 'He has a pencil and paper.', 'معاه قلم وورقة.'],
+    ['p2w_waterfall', ['They discovered shells', 'and ___ stones.'], ['shiny', 'tired', 'lazy'], 'shiny', 'The stones look bright.', 'الحجارة بتلمع.'],
+    ['p2w_sit', ['Sami said: “I feel free', 'to be ___.”'], ['myself', 'angry', 'alone'], 'myself', 'He isn’t shy with his friends.', 'مش مكسوف من أصحابه.'],
+    ['p2w_sit', ['Freedom is about ___', 'one another.'], ['respecting', 'leaving', 'ignoring'], 'respecting', 'It is a kind and polite way to treat others.', 'طريقة لطيفة ومؤدبة مع الناس.']]);
+  await stamp(4, 'Your fourth stamp: the Hidden Island!', 'رابع ختم: الجزيرة المخفية!');
+}
+async function mission5() {   // Let's Talk, pp 81-82
+  set('photo', { img: 'p2w_friends' });
+  g.say(T('Mission 5: Nada and Noura talk about their travels.', 'المهمة ٥: ندى ونورة بيتكلموا عن سفرهم.'), 'point'); await g.next();
+  await gaps([['p2w_colosseum', ['Noura: I ___ Italy', 'last summer.'], ['visited', 'have visited', 'visit'], 'visited', '“Last summer” is a finished time.', 'last summer وقت انتهى.'],
+    ['p2w_bigben', ['Nada: Big Ben is even more', '___ than the Colosseum!'], ['impressive', 'souvenir', 'peace'], 'impressive', 'It means you admire it very much.', 'يعني بتنبهر بيه.'],
+    ['p2w_necklace', ['Nada: It’s the most beautiful', '___ I’ve ever had.'], ['souvenir', 'landmark', 'continent'], 'souvenir', 'She bought it to remember her trip.', 'اشترتها عشان تفتكر رحلتها.'],
+    ['p2w_citadel', ['The Citadel was built to', '___ Cairo from attacks.'], ['protect', 'visit', 'sell'], 'protect', 'To keep the city safe.', 'عشان المدينة تفضل في أمان.'],
+    ['p2w_edfu', ['The temple in Edfu has', 'beautifully ___ statues.'], ['carved', 'local', 'peace'], 'carved', 'Artists cut them from stone.', 'الفنانين نحتوها من الحجر.'],
+    ['p2w_falcon', ['It’s made by a ___ artist', 'from Edfu.'], ['local', 'memory', 'peace'], 'local', 'He lives in the same area.', 'عايش في نفس المنطقة.']]);
+  await stamp(5, 'Your fifth stamp: travel talk!', 'خامس ختم: حوار السفر!');
+}
+async function mission6() {   // the social media post and the assessment, pp 83-85
+  set('photo', { img: 'p2w_post' });
+  g.say(T('Mission 6: help finish a social media post about a trip to Egypt!', 'المهمة ٦: ساعد في تكملة منشور عن رحلة في مصر!'), 'point'); await g.next();
+  await gaps([['p2w_airport', ['My trip was well ___', 'by a local travel agency.'], ['organized', 'curious', 'traditional'], 'organized', 'Everything was planned.', 'كل حاجة كانت مترتبة.'],
+    ['p2w_wedding', ['I watched a beautiful', 'marriage ___.'], ['ceremony', 'population', 'landmark'], 'ceremony', 'A special event.', 'مناسبة خاصة.'],
+    ['p2w_khan', ['I bought some ___', 'at Khan El-Khalili.'], ['souvenirs', 'ceremonies', 'capitals'], 'souvenirs', 'Small things to remember the trip.', 'حاجات صغيرة تفتكر بيها الرحلة.'],
+    ['p2w_eid', ['Giving gifts at Eid is', 'an important ___.'], ['tradition', 'capital', 'continent'], 'tradition', 'A custom people do regularly.', 'عادة الناس بتعملها دايمًا.'],
+    ['p2w_post', ['Start your post with', 'a ___ intro.'], ['catchy', 'boring', 'secret'], 'catchy', 'It gets people’s attention.', 'بتشد انتباه الناس.'],
+    ['p2w_taller', ['Sama is tall,', 'but Ahmed is ___.'], ['taller', 'tallest', 'the tallest'], 'taller', 'We compare two people.', 'بنقارن بين اتنين.']]);
+  await stamp(6, 'Your passport is full! Now get ready for the Speed Round.', 'جواز سفرك اتملى! استعد لجولة السرعة.');
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('passport', { n: 6 });
+  const buttons = [{ label: 'comparative', value: 'c', c: 0 }, { label: 'superlative', value: 's', c: 1 }];
+  const W = [['Canada is colder than Mexico.', 'c', 'canada'], ['Cairo is Africa’s largest city.', 's', 'cairo'],
+    ['Sama is tall, but Ahmed is taller.', 'c', 'taller'], ['This is the biggest museum in the city.', 's', 'museum'],
+    ['My hometown is quieter than Cairo.', 'c', 'town'], ['July is the hottest month in Egypt.', 's', 'hot'],
+    ['Petra is older than Machu Picchu.', 'c', 'petra'], ['It’s the most beautiful souvenir I’ve ever had.', 's', 'necklace'],
+    ['Big Ben is more impressive than the Colosseum.', 'c', 'bigben'], ['Salma is the most intelligent girl in the class.', 's', 'salma'],
+    ['Traveling by train is more comfortable than flying.', 'c', 'train'], ['That was the most expensive meal I’ve ever had!', 's', 'meal']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic('p2w_' + p), box: '0 0 100 100', why: ans === 'c' ? 'It compares two things: -er or more.' : 'It shows the best or least of a group: -est or most.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Comparative or superlative?', 'مقارنة ولا تفضيل؟'),
+    intro: T('Speed Round! Is the sentence a comparative (two things) or a superlative (the best or least of a group)? Be quick!', 'جولة السرعة! الجملة مقارنة بين حاجتين (comparative) ولا تفضيل على مجموعة (superlative)؟ بسرعة!'),
+    think: T('Two things, or a whole group?', 'حاجتين ولا مجموعة كاملة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! This is your World Tour Passport. Visit Japan and Morocco, tour Cairo, see four amazing places, explore the Hidden Island, talk about travel and finish a post. Every mission gives you a stamp! Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! ده جواز سفرك حول العالم. زور اليابان والمغرب، واعمل جولة في القاهرة، وشوف أربع أماكن رائعة، واستكشف الجزيرة المخفية، وتكلّم عن السفر وكمّل منشور. كل مهمة ليها ختم! ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('Your passport is full of stamps! You know the travel words, how to compare, the four amazing places, the Hidden Island and how to write a post. Next, try the questions of this unit.', 'جواز سفرك مليان أختام! بقيت تعرف كلمات السفر والمقارنة والأماكن الأربعة والجزيرة المخفية وكتابة المنشور. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
