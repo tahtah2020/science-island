@@ -225,3 +225,7 @@ build('ep1u6', badge3(120, 880, 1.4, 'p1g_t_sapling') + badge3(1010, 250, 1.4, '
 const REV1 = { blobs: ['#fdf0c8', '#dbeafb', '#d5efe6', '#fde6d3'], land: [[0, '#fdf0c8'], [.5, '#f8e3a6'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe3f8', '#fbf0d8', '#f8e3a6'], hill: ['#efd48c', '#e6c470', '#f5e3ae'] };
 build('ep1rev', badge3(120, 880, 1.4, 'p1d_t_keyboard') + badge3(1010, 250, 1.4, 'p1l_t_mindmap') + badge3(190, 330, 1.4, 'p1r_t_medal') + badge3(640, 1150, 1.3, 'p1s_t_target') + badge3(1070, 770, 1.4, 'p1j_t_gradcap') + badge3(150, 600, 1.2, 'p1g_t_sapling'),
   `${badge3(300, 760, 1.9, 'p1s_friends')}${badge3(760, 770, 1.7, 'p1r_t_globe')}${badge3(1180, 770, 1.8, 'p1s_pass_test')}`, REV1);
+/* ---------- Prep 3 · Unit 1 Personal Identity (generated pictures, 25 Dec 2026) ---------- */
+const IDENT3 = { blobs: ['#d9f0f2', '#fbf3d6', '#efe3fb', '#e2f4dc'], land: [[0, '#d9f0f2'], [.5, '#c9e8df'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#c8e8ee', '#fdf3dc', '#dff1e4'], hill: ['#a5d9c4', '#8ccab6', '#cfe3a0'] };
+build('ep3u1', badge3(120, 880, 1.4, 'p3i_proud_medal') + badge3(1010, 250, 1.4, 'p3i_nour_board') + badge3(190, 330, 1.4, 'p3i_curious_toy') + badge3(640, 1150, 1.3, 'p3i_write') + badge3(1070, 770, 1.4, 'p3i_garden') + badge3(150, 600, 1.2, 'p3i_nour_sketch'),
+  `${badge3(300, 760, 1.9, 'p3i_ahmed_mirror')}${badge3(760, 770, 1.7, 'p3i_hala_omar')}${badge3(1180, 770, 1.8, 'p3i_zeina_pot')}`, IDENT3);

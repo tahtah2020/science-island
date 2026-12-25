@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Identity Map · Prep 3 · Unit 1 · Personal Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t070945">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play My Identity Map!</noscript>
+<script src="firebase-config.js?v=20261225t070945"></script>
+<script src="chapters.js?v=20261225t070945"></script>
+<script src="common.js?v=20261225t070945"></script>
+<script src="english/p3_art.js?v=20261225t070945"></script>
+<script src="game_kit.js?v=20261225t070945"></script>
+<script>
+(() => {
+'use strict';
+/* My Identity Map · the game of English Prep 3, Unit 1 "Personal Identity" (ministry book, Prep 3, term 1, pp 13-25).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p3i_*.webp) plus a few of Prep 1-2. The scene is set before every question.
+   The child builds an Identity Map (Nour's project, p 18): each mission adds one picture to it.
+   Stage 1 (Warm Up): the word that fits the picture.
+   Stage 2 (Missions): 1 Beyond My Looks · 2 present perfect, since / for, passive · 3 The Mirror Moment · 4 The School Garden Project · 5 Let's Talk · 6 This Is Me.  ?m=N opens mission N.
+   Stage 3 (Speed Round): active or passive? */
+const G = SI.G;
+/* Arabic lines are simple formal Arabic; the few words that change for a girl pass through girl() */
+const GIRL = [['اختر', 'اختاري'], ['تعرّف', 'تعرّفي'], ['اكتب', 'اكتبي'], ['جرّب', 'جرّبي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP3ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'map') return mapSvg(sc.n || 0);
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep3u1', logo: '🪞', title: ['My Identity Map', 'خريطة هويتي'], sub: ['Unit 1 · Personal Identity', 'الوحدة 1 · الهوية الشخصية'],
+  bg: 'english/assets/bg_ep3u1.svg', bgc: '#d9f0f2', label: ['Identity words, the present perfect, two stories, a talk and a paragraph', 'كلمات الهوية والمضارع التام وقصتان وحوار وفقرة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- The Identity Map: it grows by one picture after every mission ---------- */
+const NODES = [['beliefs', 'المعتقدات', 'p3i_ahmed_family'], ['experiences', 'الخبرات', 'p3i_museum'], ['strengths', 'نقاط القوة', 'p3i_nour_board'],
+  ['dreams', 'الأحلام', 'p3i_garden'], ['respect', 'الاحترام', 'p3i_hala_omar'], ['values', 'القيم', 'p3i_write']];
+function mapSvg(n) {
+  const pos = [[62, 60], [170, 46], [278, 60], [62, 222], [170, 240], [278, 222]];
+  let s = bg('#e6f4f2');
+  pos.forEach(([x, y], i) => { s += `<line x1="170" y1="143" x2="${x}" y2="${y}" stroke="${i < n ? '#23799f' : '#b9cfd6'}" stroke-width="4" ${i < n ? '' : 'stroke-dasharray="6 7"'}/>`; });
+  s += `<circle cx="170" cy="143" r="37" fill="#fffaf0" stroke="#f2b134" stroke-width="5"/>` + txt(170, 151, SI.T('ME', 'أنا'), { fs: 24, w: 900 });
+  pos.forEach(([x, y], i) => {
+    if (i < n) s += E.tile(NODES[i][2], x, y, 72) + `<rect x="${x - 50}" y="${y + 27}" width="100" height="21" rx="10" fill="#23799f"/>` + txt(x, y + 42, NODES[i][0], { fs: 14, fill: '#fff' });
+    else s += `<rect x="${x - 36}" y="${y - 36}" width="72" height="72" rx="13" fill="#f7fbfb" stroke="#b9cfd6" stroke-width="3" stroke-dasharray="6 6"/>` + txt(x, y + 9, '?', { fs: 26, fill: '#b9cfd6' });
+  });
+  return s;
+}
+async function addToMap(n) {
+  set('map', { n });
+  const [en, ar] = NODES[n - 1];
+  g.say(n < 6 ? T(`Great! ${kw(en)} is now on your Identity Map. ${6 - n} to go!`, `رائع! أُضيفت كلمة ${L(kw(en))} (${ar}) إلى خريطة هويتك. الباقي: ${6 - n}`)
+    : T(`Your Identity Map is complete! ${kw(en)} was the last picture.`, `اكتملت خريطة هويتك! آخر صورة: ${L(kw(en))} (${ar}).`), 'celebrate');
+  await g.next();
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('map', { n: 0 });
+  g.say(T('Welcome! Nour’s teacher asked for an Identity Map. Let’s make yours! First, warm up: which word fits the picture?', P('أهلًا بك! طلبت معلمة نور خريطة للهوية. هيا نصنع خريطتك! أولًا التسخين: اختر الكلمة المناسبة للصورة.', 'أهلًا بكِ! طلبت معلمة نور خريطة للهوية. هيا نصنع خريطتك! أولًا التسخين: اختاري الكلمة المناسبة للصورة.')), 'wave');
+  await g.next();
+  const W = [['p2g_t_stressed', ['stressed', 'proud', 'curious'], 'stressed', 'He has too much work and he is worried.', 'لديه عمل كثير وهو قلق.'],
+    ['p3i_curious_toy', ['curious', 'stressed', 'honest'], 'curious', 'He wants to know how the toy works.', 'يريد أن يعرف كيف تعمل اللعبة.'],
+    ['p3i_proud_medal', ['proud', 'depressing', 'confused'], 'proud', 'She feels good about her success.', 'تشعر بالسعادة لنجاحها.'],
+    ['p1r_wallet', ['honest', 'popular', 'stressed'], 'honest', 'He gives back a wallet that is not his.', 'يعيد محفظة ليست له.'],
+    ['p1r_encourage', ['supportive', 'curious', 'indifferent'], 'supportive', 'She stands beside her sad friend.', 'تقف بجانب صديقتها الحزينة.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word fits the picture?', 'أي كلمة تناسب الصورة؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function start(img, en, ar) { set('photo', { img }); g.say(T(en, ar), 'point'); await g.next(); }
+async function mission1() {   // Beyond My Looks, pp 14-15
+  await start('p3i_ahmed_mirror', 'Mission 1: meet Ahmed. Who is he beyond his looks?', 'المهمة ١: تعرّف على أحمد. من هو وراء مظهره؟');
+  await gaps([['p3i_ahmed_family', ['My ___ is simple: my family', 'values hard work and kindness.'], ['background', 'confidence', 'strength'], 'background', 'It means where someone comes from.', 'تعني من أين يأتي الشخص.'],
+    ['p3i_ahmed_mirror', ['My ___ isn’t about', 'what others see.'], ['identity', 'homework', 'blazer'], 'identity', 'It means who a person is.', 'تعني من هو الشخص.'],
+    ['p3i_ahmed_phone', ['Sometimes I feel ___', 'from social media.'], ['stressed', 'unique', 'strength'], 'stressed', 'It is a worried, tired feeling.', 'شعور بالقلق والتعب.'],
+    ['p3i_goals', ['His ___ grew after he', 'scored three goals.'], ['confidence', 'background', 'stressed'], 'confidence', 'He believes in himself more now.', 'صار يثق بنفسه أكثر.'],
+    ['p3i_scientist', ['People ___ those who do', 'something useful.'], ['value', 'values', 'valuable'], 'value', 'You need a verb, and “people” is plural.', 'نحتاج إلى فعل، والفاعل جمع.']]);
+}
+async function mission2() {   // present perfect, p 17
+  await start('p3i_lesson', 'Mission 2: your experiences! Use have or has + the past participle. In the passive, add “been”.', 'المهمة ٢: خبراتك! نستخدم have أو has ثم التصريف الثالث، وفي المبني للمجهول نضيف been.');
+  await gaps([['p3i_english_girl', ['She ___ studied English', 'since she was a child.'], ['has', 'have', 'is'], 'has', 'The subject is “she”.', 'الفاعل هو she.'],
+    ['p3i_city', ['We have lived in this city', '___ 2017.'], ['since', 'for', 'yet'], 'since', '2017 is a point of time.', 'سنة 2017 نقطة زمنية محددة.'],
+    ['p1g_aswan', ['He has worked in Aswan', '___ three years.'], ['for', 'since', 'ever'], 'for', 'Three years is a period of time.', 'ثلاث سنوات مدة زمنية.'],
+    ['p3i_snow', ['He has never ___ snow.'], ['seen', 'saw', 'see'], 'seen', 'see – saw – … Use the third form.', 'نستخدم التصريف الثالث للفعل see.'],
+    ['p3i_museum', ['The museum has ___', 'by many tourists.'], ['been visited', 'visited', 'visit'], 'been visited', 'The word “by” tells us who did it: passive.', 'كلمة by تدل على من قام بالفعل: مبني للمجهول.'],
+    ['p3i_kitchen_raw', ['Lunch hasn’t ___ yet.'], ['been cooked', 'cooked', 'cook'], 'been cooked', 'Lunch cannot cook: someone cooks it.', 'الغداء لا يطبخ نفسه.']]);
+}
+async function mission3() {   // The Mirror Moment, pp 18-19
+  await start('p3i_nour_adjust', 'Mission 3: Nour’s first day in Grade 9.', 'المهمة ٣: أول يوم لنور في الصف التاسع.');
+  await gaps([['p3i_nour_adjust', ['Nour stood in front of', 'the mirror to ___.'], ['look at herself', 'draw her face', 'practice a play'], 'look at herself', 'She was adjusting her blazer.', 'كانت تعدّل سترتها.'],
+    ['p3i_nour_sketch', ['Nour didn’t love perfect faces.', 'She loved ___ ones.'], ['real', 'colorful', 'famous'], 'real', 'It is the opposite of “fake”.', 'عكس كلمة fake (مزيف).'],
+    ['p3i_nour_panic', ['When Ms. Hanan gave the project,', 'Nour felt ___.'], ['confused', 'angry', 'proud'], 'confused', 'She asked herself, “Who am I?”', 'سألت نفسها: من أنا؟'],
+    ['p3i_nour_clap', ['The class clapped, and', 'Leila ___ the portraits.'], ['liked', 'hated', 'broke'], 'liked', 'Leila gave a thumbs-up.', 'رفعت ليلى إبهامها.'],
+    ['p3i_nour_teacher', ['Ms. Hanan: “Being different', 'is your ___.”'], ['strength', 'weakness', 'problem'], 'strength', 'The teacher was happy with Nour’s work.', 'كانت المعلمة سعيدة بعمل نور.'],
+    ['p3i_new_school', ['New students should ___', 'to their new school.'], ['adjust', 'curious', 'strong'], 'adjust', 'After “should” you need a verb.', 'بعد should نحتاج إلى فعل.']]);
+}
+async function mission4() {   // The School Garden Project, pp 20-21
+  await start('p3i_playground', 'Mission 4: Zeina looks around her new school playground.', 'المهمة ٤: زينة تنظر إلى فناء مدرستها الجديدة.');
+  await gaps([['p3i_playground', ['The playground was large,', 'but ___ and gray.'], ['empty', 'green', 'beautiful'], 'empty', 'There were just a few old benches.', 'لم يكن فيه إلا مقاعد قديمة قليلة.'],
+    ['p3i_zeina_nancy', ['Nancy said: “It’s a little', '___.”'], ['depressing', 'proud', 'worth it'], 'depressing', 'The place made her feel sad.', 'المكان جعلها حزينة.'],
+    ['p3i_zeina_pot', ['Zeina didn’t know how to grow plants,', 'and she said so. She was ___.'], ['honest', 'dishonest', 'lazy'], 'honest', 'She told the truth.', 'قالت الحقيقة.'],
+    ['p3i_garden', ['Zeina imagined students being', '___ of the place.'], ['proud', 'afraid', 'tired'], 'proud', 'It is a good feeling about success.', 'شعور جميل بالنجاح.'],
+    ['p3i_zeina_pot', ['The idea wasn’t easy,', 'but it was ___.'], ['worth it', 'depressing', 'dishonest'], 'worth it', 'It deserved the time and the effort.', 'تستحق الوقت والجهد.']]);
+}
+async function mission5() {   // Let's Talk, pp 22-23
+  await start('p3i_hala_omar', 'Mission 5: Hala and Omar talk about respect.', 'المهمة ٥: هالة وعمر يتحدثان عن الاحترام.');
+  await gaps([['p3i_hala_omar', ['Everyone is ___ and special', 'in their own way.'], ['different', 'the same', 'strange'], 'different', 'No two people are alike.', 'لا يوجد شخصان متشابهان تمامًا.'],
+    ['p1s_ask_teacher', ['Many students have been ___', 'by their teachers.'], ['helped', 'help', 'helping'], 'helped', 'After “have been” use the past participle.', 'بعد have been نستخدم التصريف الثالث.'],
+    ['p3i_trusted', ['When people feel accepted,', 'their confidence ___.'], ['grows', 'stops', 'breaks'], 'grows', 'It becomes bigger.', 'تصبح أكبر.'],
+    ['p3i_nodding', ['Your friend is speaking.', 'Show respect: ___.'], ['nod and listen', 'look away', 'laugh at him'], 'nod and listen', 'Positive body language shows interest.', 'لغة الجسد الإيجابية تُظهر الاهتمام.'],
+    ['p3i_mariam_salma', ['“I feel more confident now.”', '“___”'], ['I can see that.', 'Go away.', 'I don’t care.'], 'I can see that.', 'Choose the friendly phrase.', P('اختر العبارة الودودة.', 'اختاري العبارة الودودة.')]]);
+}
+async function mission6() {   // This Is Me + Assessment Corner, pp 24-25
+  await start('p3i_write', 'Mission 6: write about your values, step by step.', 'المهمة ٦: اكتب عن قيمك خطوة بخطوة.');
+  await gaps([['p3i_write', ['“I stand for kindness.”', 'This is the ___ sentence.'], ['topic', 'ending', 'example'], 'topic', 'It comes first and tells what you describe.', 'تأتي أولًا وتوضح ما تصفه.'],
+    ['p3i_help_class', ['“___, I have helped', 'my classmates.”'], ['For example', 'Goodbye', 'Although'], 'For example', 'This part gives evidence.', 'هذا الجزء يقدّم دليلًا.'],
+    ['p3i_trusted', ['I have ___', 'by my friends.'], ['been trusted', 'trusted', 'trust'], 'been trusted', 'The friends do the action: passive.', 'الأصدقاء هم من قاموا بالفعل: مبني للمجهول.'],
+    ['p3i_notes', ['My friend was absent, ___', 'I have shared my notes with him.'], ['so', 'because', 'also'], 'so', 'The second part is the result.', 'الجزء الثاني هو النتيجة.'],
+    ['p3i_journalist', ['A journalist needs to be ___', 'to look for new news.'], ['curious', 'indifferent', 'lazy'], 'curious', 'He is interested in discovering new things.', 'يهتم باكتشاف أشياء جديدة.'],
+    ['p3i_horse', ['Have you ever ___', 'a horse?'], ['ridden', 'rode', 'ride'], 'ridden', 'ride – rode – … Use the third form.', 'نستخدم التصريف الثالث للفعل ride.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) { await MISSIONS[i](); await addToMap(i + 1); }
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('map', { n: 6 });
+  const buttons = [{ label: 'Active', value: 'a', c: 0 }, { label: 'Passive', value: 'p', c: 1 }];
+  const W = [['She has finished her work.', 'a', 'p3i_work_done'], ['The window has been broken.', 'p', 'p3i_window'], ['The homework has been done.', 'p', 'p3i_hw_done'],
+    ['We have gone to the market.', 'a', 'p3i_market'], ['The museum has been visited by many tourists.', 'p', 'p3i_museum'], ['The visitors have just left.', 'a', 'p3i_visitors'],
+    ['The lesson has been explained.', 'p', 'p3i_lesson'], ['My sister has broken her phone.', 'a', 'p3i_phone_broken'], ['They have just finished the science project.', 'a', 'p3i_science_proj'],
+    ['The task has been carried out already.', 'p', 'p3i_tasks'], ['She has been supported by her friends.', 'p', 'p1r_encourage'], ['I have shared my notes with my friend.', 'a', 'p3i_notes']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why: ans === 'a' ? 'Active: have / has + past participle.' : 'Passive: have / has + been + past participle.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Active or passive?', 'مبني للمعلوم أم للمجهول؟'),
+    intro: T('Speed Round! Is the sentence active (has finished) or passive (has been finished)? Be quick!', 'جولة السرعة! هل الجملة مبنية للمعلوم Active أم للمجهول Passive؟ كلمة been تساعدك. بسرعة!'),
+    think: T('Active or passive?', 'معلوم أم مجهول؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Nour’s teacher asked her class to make an Identity Map. Make yours: every mission adds a new picture to it. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! طلبت معلمة نور من الفصل أن يصنع كل طالب خريطة لهويته. ${P('اصنع', 'اصنعي')} خريطتك: كل مهمة تضيف إليها صورة جديدة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')), text: T('Your Identity Map is complete. You know the words of identity, the present perfect active and passive, and the stories of Ahmed, Nour and Zeina. Next, try the questions of this unit.', P('اكتملت خريطة هويتك. صرت تعرف كلمات الهوية، والمضارع التام المبني للمعلوم والمجهول، وقصص أحمد ونور وزينة. بعد ذلك جرّب أسئلة الوحدة.', 'اكتملت خريطة هويتك. صرتِ تعرفين كلمات الهوية، والمضارع التام المبني للمعلوم والمجهول، وقصص أحمد ونور وزينة. بعد ذلك جرّبي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
