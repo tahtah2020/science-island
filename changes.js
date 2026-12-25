@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'بطاقة مراجعة الترم المقفلة',
+    items: [
+      { text: 'كلمة «قريبًا» بجانب القفل بدل «مقفلة»' }
+    ] },
   { date: '2026-12-25', title: 'الإنجليزية · الصف الثالث الإعدادي: الوحدة السادسة',
     items: [
       { text: 'الوحدة السادسة «Why Do We Like Stories?»: ستة دروس، و205 صياغة بصور وتلميحات، والكلام المنقول وعناصر القصة', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u6' }] },
