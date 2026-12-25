@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting. Absolutely no text, no letters, no numbers, no logos, nothing written on any screen, sign, book or board. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object, machine or robot. No pyramids, no hieroglyphs. People are Egyptian with dark hair.",
+ "images": [
+  {
+   "file": "p3a_event_s",
+   "seed": 8800,
+   "n": 3,
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same people, faces, clothes, colours, room and drawing style. Change ONLY the feet of the girls: thick bright white socks completely cover their ankles and the top of their feet, with closed dark shoes over the socks; their long skirts reach down to the shoes; no bare skin on legs or feet.",
+   "ref": "imagegen/out/ep3u3/p3a_event_1.png"
+  },
+  {
+   "file": "p3a_confused_s",
+   "seed": 8801,
+   "n": 3,
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same people, faces, clothes, colours, room and drawing style. Change ONLY the feet of the girls: thick bright white socks completely cover their ankles and the top of their feet, with closed dark shoes over the socks; their long skirts reach down to the shoes; no bare skin on legs or feet.",
+   "ref": "imagegen/out/ep3u3/p3a_confused_2.png"
+  },
+  {
+   "file": "p3a_teacher_back_s",
+   "seed": 8802,
+   "n": 3,
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: the same people, faces, clothes, colours, room and drawing style. Change ONLY the feet of the girls: thick bright white socks completely cover their ankles and the top of their feet, with closed dark shoes over the socks; their long skirts reach down to the shoes; no bare skin on legs or feet.",
+   "ref": "imagegen/out/ep3u3/p3a_teacher_back_2.png"
+  }
+ ]
+}
