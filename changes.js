@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الرابعة',
+    items: [
+      { text: 'الوحدة الرابعة «Screen Time»: ستة دروس بأسئلة وصور وتلميحات، والأفعال الناقصة وأدوات الربط', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u4' }] },
+      { text: 'لعبة «ميزان الوقت»: كل مهمة تضع نشاطًا صحيًا في الكفة الأخرى حتى يعتدل الميزان', links: [{ label: 'ميزان الوقت', href: 'english-timescale.html', ch: 'ep3u4' }] }
+    ] },
   { date: '2026-12-25', title: 'التربية الإسلامية للصف الثالث الإعدادي: الوحدة الأولى',
     items: [
       { text: 'الوحدة الأولى «قيم الإسلام في بناء الفرد والمجتمع»: سبعة دروس، و314 سؤالًا، وتلميح لكل سؤال', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ip3u1' }] },
