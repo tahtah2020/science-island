@@ -245,3 +245,7 @@ build('ep3u4', badge3(120, 880, 1.4, 'p3t_timer') + badge3(1010, 250, 1.4, 'p3t_
 const DESIGN3 = { blobs: ['#fbf3d6', '#dbeafb', '#e2f4dc', '#fde6d3'], land: [[0, '#fbf3d6'], [.5, '#f6e3a8'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe6f8', '#fdf3d8', '#e6f1fb'], hill: ['#f2d98a', '#e8c86a', '#b9dcc4'] };
 build('ep3u5', badge3(120, 880, 1.4, 'p3d_cardbag') + badge3(1010, 250, 1.4, 'p3d_brainstorm') + badge3(190, 330, 1.4, 'p3d_zeina') + badge3(640, 1150, 1.3, 'p3d_designer') + badge3(1070, 770, 1.4, 'p3d_omarkarim') + badge3(150, 600, 1.2, 'p3d_build'),
   `${badge3(300, 760, 1.9, 'p3d_designer')}${badge3(760, 770, 1.7, 'p3d_brainstorm')}${badge3(1180, 770, 1.8, 'p3d_zeina')}`, DESIGN3);
+/* Prep 3 · Unit 6 "Why Do We Like Stories?" (25 Dec 2026) */
+const WHY3 = { blobs: ['#fde6d3', '#e2f4dc', '#fbf3d6', '#dbeafb'], land: [[0, '#fde6d3'], [.5, '#f8cfae'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#fbd9c0', '#fdf3dc', '#dff1e4'], hill: ['#a9dba6', '#8fcb93', '#f2c69c'] };
+build('ep3u6', badge3(120, 880, 1.4, 'p3s_fox_crow') + badge3(1010, 250, 1.4, 'p3s_openbook') + badge3(190, 330, 1.4, 'p3s_dog_bridge') + badge3(640, 1150, 1.3, 'p3s_dragon') + badge3(1070, 770, 1.4, 'p3s_folk') + badge3(150, 600, 1.2, 'p3s_knight'),
+  `${badge3(300, 760, 1.9, 'p3s_fox_crow')}${badge3(760, 770, 1.7, 'p3s_openbook')}${badge3(1180, 770, 1.8, 'p3s_dog_bridge')}`, WHY3);

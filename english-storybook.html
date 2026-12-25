@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reesho’s Storybook · Prep 3 · Unit 6 · Why Do We Like Stories?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t142002">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Reesho’s Storybook!</noscript>
+<script src="firebase-config.js?v=20261225t142002"></script>
+<script src="chapters.js?v=20261225t142002"></script>
+<script src="common.js?v=20261225t142002"></script>
+<script src="english/p3_art.js?v=20261225t142002"></script>
+<script src="game_kit.js?v=20261225t142002"></script>
+<script>
+(() => {
+'use strict';
+/* Reesho's Storybook · the game of English Prep 3, Unit 6 "Why Do We Like Stories?" (ministry book, Prep 3, term 1, pp 86-98).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p3s_*.webp) plus some of Units 4 and 5 (p3t_*, p3d_*). The scene is set before every question.
+   Reesho's book has empty pages: every mission adds one picture page to "The Clever Fox" (setting, characters, conflict, event, solution, lesson: Lesson 3 Tip 2 and Lesson 6 Tip). The book is drawn in code.
+   Stage 1 (Warm Up): the word that fits the picture.
+   Stage 2 (Missions): 1 The Power of Stories · 2 The Story That Helped Me (reported statements) · 3 Elements of A Story · 4 The School Garden Project, Chapter Six · 5 Let's Talk · 6 My Own Story.  ?m=N opens mission N.
+   Stage 3 (Speed Round): is the sentence (reported speech or past simple) right or wrong? */
+const G = SI.G;
+/* Arabic lines are simple formal Arabic; the few words that change for a girl pass through girl() */
+const GIRL = [['انتبه', 'انتبهي'], ['تعلّم', 'تعلّمي'], ['اختر', 'اختاري'], ['تعرّف', 'تعرّفي'], ['اكتب', 'اكتبي'], ['جرّب', 'جرّبي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP3ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  const fsAll = Math.min(22, ...sc.lines.map(l => Math.floor(290 / (String(l).replace('___', sc.fill || '_____').length * .56))));   // one letter size for both lines
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, fs = fsAll;
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'book') return bookSvg(sc.n || 0);
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+const g = G4Game({ ch: 'ep3u6', logo: '📖', title: ['Reesho’s Storybook', 'كتاب قصة ريشو'], sub: ['Unit 6 · Why Do We Like Stories?', 'الوحدة 6 · لماذا نحب القصص؟'],
+  bg: 'english/assets/bg_ep3u6.svg', bgc: '#fde6d3', label: ['Words about stories, reported statements, the elements of a story, a garden story, a talk and a story about a dog', 'كلمات عن القصص والكلام المنقول وعناصر القصة وقصة الحديقة وحوار وقصة عن كلب'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختر الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+
+/* ---------- The storybook: one picture page after every mission ---------- */
+const PAGES = [['p3s_forest', 'Setting', 'المكان والزمان'], ['p3s_fox_crow', 'Characters', 'الشخصيات'], ['p3s_fox_want', 'Conflict', 'المشكلة'], ['p3s_cheese_fall', 'Event', 'الحدث'], ['p3s_fox_run', 'Solution', 'الحل'], ['p3s_crow_sad', 'Lesson', 'الدرس المستفاد']];
+PAGES.forEach(p => { new Image().src = `english/assets/${p[0]}.webp`; });
+function bookSvg(n) {
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#fdeedd"/><rect y="250" width="${VW}" height="50" rx="14" fill="#d9b98c"/><rect y="250" width="${VW}" height="8" fill="#b98f5c"/>`;
+  s += `<rect x="10" y="14" width="320" height="226" rx="14" fill="#c65a3d" stroke="${INK}" stroke-width="3"/>`
+    + `<path d="M20 24 Q95 12 170 26 Q245 12 320 24 V230 Q245 218 170 232 Q95 218 20 230z" fill="#fffdf6" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/><path d="M170 26 V232" stroke="#d8c9a6" stroke-width="3"/>`;
+  PAGES.forEach(([f, name], i) => {
+    const page = i < 3 ? 0 : 1, k = i % 3, cx = page * 166 + [53, 122, 88][k], cy = k < 2 ? 74 : 168;   // two pages, three pictures on each
+    if (i < n) s += E.tile(f, cx, cy, 62) + txt(cx, cy + 46, name, { fs: 12, fill: '#a8432a' });
+    else s += `<rect x="${cx - 31}" y="${cy - 31}" width="62" height="62" rx="12" fill="#f6efdc" stroke="#cdbb92" stroke-width="2" stroke-dasharray="6 5"/>` + txt(cx, cy + 9, String(i + 1), { fs: 24, fill: '#cdbb92' });
+  });
+  s += `<image href="assets/parrot_${n >= 6 ? 'celebrate' : n ? 'thumbs' : 'think'}.png" x="268" y="206" width="70" height="86" preserveAspectRatio="xMidYMax meet"/>`;
+  s += `<rect x="24" y="264" width="236" height="28" rx="14" fill="#fffaf0"/>` + txt(142, 284, n ? `The Clever Fox: ${n} of 6` : 'an empty storybook', { fs: 16 });
+  return s;
+}
+async function addPage(n) {
+  set('book', { n });
+  const [, en, ar] = PAGES[n - 1], left = 6 - n;
+  g.say(n < 6 ? T(`Great! The book has a new page: ${kw(en)}. ${left} to go!`, `رائع! في الكتاب صفحة جديدة: ${L(kw(en))} (${ar}). الباقي: ${left}`)
+    : T(`The storybook is complete! The last page is the ${kw('lesson')}: don’t trust everyone who uses sweet words. Thank you!`, `اكتمل كتاب القصة! الصفحة الأخيرة هي ${L(kw('Lesson'))} (الدرس المستفاد): لا تصدق كل من يمدحك. شكرًا لك!`), 'celebrate');
+  await g.next();
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('book', { n: 0 });
+  g.say(T('I want to write a story, but the pages of my book are empty. Will you help me? First, warm up: which word fits the picture?', P('أريد كتابة قصة، لكن صفحات كتابي فارغة. هل تساعدني؟ أولًا التسخين: اختر الكلمة المناسبة للصورة.', 'أريد كتابة قصة، لكن صفحات كتابي فارغة. هل تساعدينني؟ أولًا التسخين: اختاري الكلمة المناسبة للصورة.')), 'think');
+  await g.next();
+  const W = [['p3s_forest', ['forest', 'desert', 'city'], 'forest', 'There are many trees.', 'فيها أشجار كثيرة.'],
+    ['p3s_dog_bridge', ['bridge', 'garden', 'school'], 'bridge', 'It goes over the water.', 'يمر فوق الماء.'],
+    ['p3s_debate', ['debate', 'match', 'song'], 'debate', 'Two students give different opinions.', 'طالبان لهما رأيان مختلفان.'],
+    ['p3s_empathy', ['empathy', 'greed', 'hunger'], 'empathy', 'He shares his friend’s feelings.', 'يشارك صديقه مشاعره.'],
+    ['p3s_adventure', ['adventure', 'homework', 'breakfast'], 'adventure', 'It is an exciting and dangerous trip.', 'رحلة مثيرة وخطرة.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word fits the picture?', 'أي كلمة تناسب الصورة؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function start(img, en, ar) { set('photo', { img }); g.say(T(en, ar), 'point'); await g.next(); }
+async function mission1() {   // The Power of Stories, pp 86-87
+  await start('p3s_read2', 'Mission 1: how do stories shape our thinking? Let’s find out!', 'المهمة ١: كيف تشكّل القصص تفكيرنا؟ لنكتشف!');
+  await gaps([['p3s_imagine', ['Stories ___', 'our imagination.'], ['spark', 'stop', 'hide'], 'spark', 'They make it start working.', 'تجعله يبدأ في العمل.'],
+    ['p3s_library', ['The library has ___', 'types of books.'], ['various', 'angry', 'stuck'], 'various', 'There are many different kinds.', 'فيها أنواع كثيرة مختلفة.'],
+    ['p3s_empathy', ['We develop ___ and', 'understand others.'], ['empathy', 'conflict', 'greed'], 'empathy', 'We share other people’s feelings.', 'نشارك الآخرين مشاعرهم.'],
+    ['p3s_wallet', ['Giving the wallet back', 'is the ___ thing to do.'], ['moral', 'greedy', 'unfair'], 'moral', 'It is the right behavior.', 'هو السلوك الصحيح.'],
+    ['p3d_views', ['They have different', 'points of ___.'], ['view', 'cheese', 'time'], 'view', 'Each one looks from another side.', 'كل واحد ينظر من جهة.']]);
+}
+async function mission2() {   // The Story That Helped Me: reported statements, pp 88-89
+  await start('p3s_omar_ali', 'Mission 2: Ali tells Omar how a story helped him. Let’s report what people said!', 'المهمة ٢: علي يحكي لعمر كيف ساعدته قصة. لننقل كلام الآخرين!');
+  await gaps([['p3s_calm', ['Ali took a deep breath', 'and stayed ___.'], ['calm', 'angry', 'greedy'], 'calm', 'He is relaxed.', 'هو هادئ.'],
+    ['p3s_tennis', ['He said that he', '___ tennis.'], ['played', 'plays', 'play'], 'played', 'After “said” the present becomes past.', 'بعد said يتحول المضارع إلى ماضٍ.'],
+    ['p3s_grandma', ['Sara said that she', '___ visit her grandmother.'], ['would', 'will', 'can'], 'would', 'It is the past of “will”.', 'هي ماضي will.'],
+    ['p3s_shopping', ['Ayman ___ Rodayna', 'she could go shopping.'], ['told', 'said', 'talked'], 'told', 'A person’s name comes after it.', 'يأتي بعدها اسم شخص.'],
+    ['p3s_science', ['Hana said that she', '___ studying science then.'], ['was', 'is', 'are'], 'was', '“Then” shows a past time.', 'كلمة then تدل على الماضي.'],
+    ['p3s_park', ['My friend said they were', 'going to the park ___ day.'], ['that', 'this', 'to'], 'that', 'How do we report “today”?', 'كيف ننقل كلمة today؟']]);
+}
+async function mission3() {   // Elements of A Story, pp 90-91
+  await start('p3s_retell', 'Mission 3: every story has elements. Let’s read about a clever fox!', 'المهمة ٣: لكل قصة عناصر. لنقرأ عن ثعلب ذكي!');
+  await tapIt('story6', 'stMeet', 'Tap the picture: the crow holds the cheese, and the fox looks up.', P('اضغط على الصورة: الغراب يمسك الجبن والثعلب ينظر إليه.', 'اضغطي على الصورة: الغراب يمسك الجبن والثعلب ينظر إليه.'), 'The food is still in the beak.', 'الطعام ما زال في المنقار.', 'The crow has a piece of cheese in her beak.');
+  await gaps([['p3s_forest', ['A far away forest is the', '___ of the story.'], ['setting', 'conflict', 'solution'], 'setting', 'It is the place.', 'هو المكان.'],
+    ['p3s_fox_crow', ['The fox and the crow', 'are the ___.'], ['characters', 'settings', 'solutions'], 'characters', 'They are the animals in the story.', 'هما حيوانا القصة.'],
+    ['p3s_fox_want', ['The fox wants the cheese.', 'This is the ___.'], ['conflict', 'setting', 'title'], 'conflict', 'It is the problem.', 'هي المشكلة.'],
+    ['p3s_cheese_fall', ['She opened her beak,', 'and the cheese ___ down.'], ['fell', 'fall', 'falls'], 'fell', 'Use the past simple.', 'نستخدم الماضي البسيط.'],
+    ['p3s_comic', ['Funny stories full of', 'humor are ___ stories.'], ['comic', 'historical', 'sad'], 'comic', 'The boy is laughing.', 'الولد يضحك.']]);
+}
+async function mission4() {   // The School Garden Project, Chapter Six, pp 92-93
+  await start('p3t_leader', 'Mission 4: a new year begins. What is Zeina’s new role?', 'المهمة ٤: بدأ عام جديد. ما دور زينة الجديد؟');
+  await gaps([['p3d_zeina', ['Zeina was chosen ___ of', 'the student council.'], ['president', 'driver', 'visitor'], 'president', 'She leads the council.', 'هي تقود المجلس.'],
+    ['p3d_truth', ['A real leader helps others', 'and is ___.'], ['honest', 'greedy', 'unfair'], 'honest', 'She tells the truth.', 'تقول الحقيقة.'],
+    ['p3s_bench_paint', ['Students added plants', 'and painted ___.'], ['benches', 'cars', 'phones'], 'benches', 'You sit on them.', 'نجلس عليها.'],
+    ['p3s_garden_read', ['They created ___ spaces', 'for reading.'], ['quiet', 'noisy', 'dark'], 'quiet', 'A reader needs a calm place.', 'القارئ يحتاج إلى مكان هادئ.'],
+    ['p3d_mic', ['You need ___ to try', 'something new.'], ['courage', 'cheese', 'trash'], 'courage', 'It is bravery.', 'هي الشجاعة.'],
+    ['p3t_fertilizer', ['Small ideas can lead', 'to big ___.'], ['changes', 'boxes', 'bones'], 'changes', 'A small plant becomes a tree.', 'النبتة الصغيرة تصير شجرة.']]);
+}
+async function mission5() {   // Let's Talk, pp 94-95
+  await start('p3s_sarah_amal', 'Mission 5: Sarah and Amal talk about stories. Let’s listen carefully!', 'المهمة ٥: سارة وأمل تتحدثان عن القصص. لننتبه إلى كلامهما!');
+  await gaps([['p3d_listen', ['Her teacher says stories', 'show various points of ___.'], ['view', 'plan', 'skill'], 'view', 'It is a way of looking at things.', 'هي طريقة النظر إلى الأشياء.'],
+    ['p3s_brother', ['Every good story has', 'a clear ___.'], ['solution', 'mistake', 'phone'], 'solution', 'It is how the problem ends.', 'هو نهاية المشكلة.'],
+    ['p3s_sarah_amal', ['Fictional stories can', 'carry deep ___.'], ['messages', 'boxes', 'bridges'], 'messages', 'They are important meanings.', 'هي معانٍ مهمة.'],
+    ['p3t_write', ['Stories help us think', 'more ___.'], ['critically', 'greedily', 'loudly'], 'critically', 'He thinks carefully.', 'يفكر بعناية.'],
+    ['p3s_omar_laila', ['When someone shares', 'a story, ___ carefully.'], ['listen', 'sleep', 'shout'], 'listen', 'Use your ears.', 'نستخدم الأذنين.']]);
+}
+async function mission6() {   // My Own Story + Assessment Corner, pp 96-98
+  await start('p3s_dog_bone', 'Mission 6: let’s complete “The Dog and his Shadow” and tell stories in the past!', 'المهمة ٦: لنكمل قصة الكلب وخياله، ونحكي بالماضي!');
+  await gaps([['p3s_dog_bone', ['A hungry dog found', 'a tasty ___.'], ['bone', 'stream', 'bridge'], 'bone', 'Dogs love it.', 'تحبه الكلاب.'],
+    ['p3s_dog_water', ['Being ___, he wanted', 'the other bone too.'], ['greedy', 'calm', 'honest'], 'greedy', 'He wants more than he needs.', 'يريد أكثر من حاجته.'],
+    ['p3s_dog_bark', ['He ___, and his bone', 'fell into the stream.'], ['barked', 'sang', 'slept'], 'barked', 'It is the sound of a dog.', 'هو صوت الكلب.'],
+    ['p3s_knight', ['Once upon a time, there', '___ a brave knight.'], ['was', 'were', 'is'], 'was', 'One person, in the past.', 'شخص واحد في الماضي.'],
+    ['p3s_dragon', ['One day, he ___ a dragon', 'over the hills.'], ['saw', 'sees', 'seen'], 'saw', 'Use the past simple.', 'نستخدم الماضي البسيط.'],
+    ['p3s_history', ['The story ___ his interest', 'in history.'], ['sparked', 'painted', 'barked'], 'sparked', 'It made his interest start.', 'جعلت اهتمامه يبدأ.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) { await MISSIONS[i](); await addPage(i + 1); }
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('book', { n: 6 });
+  const buttons = [{ label: 'Right ✓', value: 'r', c: 0 }, { label: 'Wrong ✗', value: 'w', c: 1 }];
+  const OK = 'The verb after “said” is in the past.', BACK = 'After “said” the verb goes one step back.', TOLD = 'Use “told” before a person and “said” without one.', PAST = 'We tell a story in the past simple.', TIME = '“Now” becomes “then”.';
+  const W = [['He said that he played tennis.', 'r', 'p3s_tennis', OK], ['They said they will go to Dahab.', 'w', 'p3s_dahab', BACK], ['Ayman told Rodayna she could go.', 'r', 'p3s_shopping', TOLD],
+    ['Sara said she will visit her grandmother.', 'w', 'p3s_grandma', BACK], ['Hana said she was studying then.', 'r', 'p3s_science', TIME], ['Ali said Omar about the debate.', 'w', 'p3s_omar_ali', TOLD],
+    ['The cheese fell down.', 'r', 'p3s_cheese_fall', PAST], ['One day, he see a dragon.', 'w', 'p3s_dragon', PAST], ['Malak said that she could help.', 'r', 'p3d_layla', OK],
+    ['She said that she love stories.', 'w', 'p3s_garden_read', BACK], ['He checked the walls every night.', 'r', 'p3s_knight_night', PAST], ['Once upon a time, there were a dog.', 'w', 'p3s_dog_bone', '“A dog” is one: there was.']];
+  const items = W.map(([t, ans, p, why]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Is the sentence right or wrong?', 'هل صيغة الجملة صحيحة أم خاطئة؟'),
+    intro: T('Speed Round! Is the sentence right or wrong? Look at “said”, “told”, and the tense of the verb. Be quick!', P('جولة السرعة! هل صيغة الجملة صحيحة أم خاطئة؟ انتبه إلى said وtold وزمن الفعل. بسرعة!', 'جولة السرعة! هل صيغة الجملة صحيحة أم خاطئة؟ انتبهي إلى said وtold وزمن الفعل. بسرعة!')),
+    think: T('Right or wrong?', 'صحيحة أم خاطئة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to my library. The pages of my storybook are empty: every mission adds one page. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! مرحبًا بك في مكتبتي. صفحات كتابي فارغة: كل مهمة تضيف صفحة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')), text: T('The storybook is complete! You know the words of the unit, reported statements, the elements of a story, and the end of Zeina’s story. Next, try the questions of this unit.', P('اكتمل كتاب القصة! صرت تعرف كلمات الوحدة، والكلام المنقول، وعناصر القصة، ونهاية قصة زينة. بعد ذلك جرّب أسئلة الوحدة.', 'اكتمل كتاب القصة! صرتِ تعرفين كلمات الوحدة، والكلام المنقول، وعناصر القصة، ونهاية قصة زينة. بعد ذلك جرّبي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

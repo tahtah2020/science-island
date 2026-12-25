@@ -43,6 +43,7 @@ const TAPS = { ch1Photo: [], ch2Photo: [], ch7Photo: [], ch8Photo: [], litmus: [
   mat8: ['m6Granite', 'm6Stones', 'm6Gold', 'm6Clay', 'm6Papyrus', 'm6Brick', 'm6Temple', 'm6Amulet'], mine3: ['n6Gold', 'n6Iron', 'n6Rock'], oo6: ['o6Spoon', 'o6Moon', 'o6Food', 'o6Wood', 'o6Book', 'o6Foot'], dev6: ['dvPhone', 'dvTablet', 'dvLaptop', 'dvHead', 'dvEmoji', 'dvGame'], pdev6: ['pdKey', 'pdMouse', 'pdHead', 'pdCam', 'pdMic', 'pdPrint'], pdev4: ['pdBoard', 'pdLap', 'pdSpeak', 'pdTab'], freq6: ['fqA', 'fqU', 'fqO', 'fqS', 'fqR', 'fqN'], freqMark: [], pstudy6: ['psMap', 'psChart', 'psNotes', 'psExp', 'psModel', 'psBooks'], prole6: ['prMicro', 'prGlobe', 'prMedal', 'prMed', 'prBooks', 'prUni'], pglob6: ['pgBot', 'pgGlo', 'pgBin', 'pgSap', 'pgTro', 'pgClo'], pfut6: ['pjStet', 'pjHelm', 'pjDes', 'pjBoard', 'pjCat', 'pjCap'], psmart6: ['pcCake', 'pcSign', 'pcTarget', 'pcAid', 'pcPipe', 'pcWet'], spider6: ['spMid', 'spBen', 'spDev', 'spApp', 'spStu', 'spMed'], spiderMark: [],
   ai6: ['aiVac', 'aiDog', 'aiFactory', 'aiHospital', 'aiCar', 'aiDrone'],
   design6: ['dsTalk', 'dsIdeas', 'dsBuild', 'dsTest', 'dsFix', 'dsDraw'],
+  story6: ['stMeet', 'stBridge', 'stFall', 'stWater', 'stRun', 'stBark'],
   time6: ['tmGame', 'tmTalk', 'tmBell', 'tmBall', 'tmRead', 'tmBed'],
   comm6: ['cmFace', 'cmFrus', 'cmAwk', 'cmGest', 'cmDist', 'cmText'],
   feel6: ['flStress', 'flProud', 'flCurious', 'flAdjust', 'flHonest', 'flSupport'], sec6: ['scLock', 'scSteps', 'scPass', 'scGear', 'scCloud', 'scUpdate'], ch6: ['chJam', 'chFlyover', 'chMonorail', 'chTunnel', 'chObstacle', 'chStress'],
