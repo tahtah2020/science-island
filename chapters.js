@@ -1195,7 +1195,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep2u5.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-worldtour.html', name: "World Tour Passport", nameAr: "جواز سفر حول العالم", icon: '🌍', hint: 'Fill your passport with six stamps: visit Japan and Morocco, tour Cairo, see four amazing places, explore the Hidden Island, talk about travel, finish a post, then race the Speed Round: comparative or superlative?', hintAr: 'املا جواز سفرك بست أختام: زور اليابان والمغرب، ولف في القاهرة، وشوف أربع أماكن رائعة، واستكشف الجزيرة المخفية، واتكلم عن السفر، وكمّل منشور، وبعدين جولة السرعة: مقارنة ولا تفضيل؟' },
     map: { img: 'english/assets/map_ep2u5.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep2u5.svg', quizBg: 'english/assets/bg_ep2u5.svg' },
-  { id: 'ep2u6', subject: 'english', grade: 'p2', n: 6, title: "Young Innovators", titleAr: "المبتكرون الصغار", icon: '💡', tint: '#fdf0c8', ready: false,
+  { id: 'ep2u6', subject: 'english', grade: 'p2', n: 6, title: "Young Innovators", titleAr: "المبتكرون الصغار", icon: '💡', tint: '#fdf0c8', ready: true,
     lessons: ["Making Your Ideas Happen", "Inspiring Innovators", "A Man of Impact", "Story Time: The Adventure of the Hidden Island, Chapter Three", "Let’s Talk", "A biography about Ahmed Idris"],
     lessonsAr: ["حوّل أفكارك إلى حقيقة", "مبتكرون ملهمون", "رجل ذو أثر", "وقت القصة: مغامرة الجزيرة المخفية، الفصل الثالث", "لنتحدث", "سيرة أحمد إدريس"],
     questions: 'english/questions_ep2u6.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,

@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الوحدة السادسة إنجليزي الصف الثاني الإعدادي: Young Innovators',
+    items: [
+      { text: '٦ دروس: ٣٢ فكرة و١٦٩ صياغة بالصور والتلميحات، منها الحالتان الشرطيتان الأولى والثانية' },
+      { text: 'لعبة «معمل الاختراعات»: قطعة جديدة من المضخة بعد كل مهمة', links: [{ label: 'اللعبة', href: 'english-inventionlab.html', ch: 'ep2u6' }] }
+    ] },
   { date: '2026-12-25', title: 'الإنجليزية · الصف الثاني الإعدادي: الوحدة الخامسة',
     items: [
       { text: 'الوحدة الخامسة «Around the World»: ستة دروس، و173 صياغة بصور وتلميحات، والمقارنة والتفضيل', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep2u5' }] },
