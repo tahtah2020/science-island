@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower of Values · Islamic Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t101604">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Tower of Values.</noscript>
+<script src="firebase-config.js?v=20261225t101604"></script>
+<script src="chapters.js?v=20261225t101604"></script>
+<script src="common.js?v=20261225t101604"></script>
+<script src="game_kit.js?v=20261225t101604"></script>
+<script>
+(() => {
+'use strict';
+/* Tower of Values «برج القيم» · the game of «قيم الإسلام في بناء الفرد والمجتمع» (Islamic Education Prep 3, unit 1). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): is there a madd munfasil? (lesson 3)
+   Stage 2 (Missions): one value per lesson; every finished mission lays one stone of the tower (7 stones)
+   Stage 3 (Speed Round): tawakkul or tawakul? (lesson 5)
+   Pictures islamic/assets/ip3_*.webp and earlier units: places and things only. Never drawn: the Prophet, any companion, Abu Hanifah, any person.
+   Lesson 4 is asked here in general words only (purity, Friday, wudu); its detailed causes stay in the quiz. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip2_mushaf', built: 0 };
+const VW = 420, VH = 280;
+const STONES = [['المغفرة', '#f6d9a8'], ['العدل', '#cfe3f2'], ['الترتيل', '#d9ecd0'], ['الطهارة', '#cdeaea'], ['التخطيط', '#f3d3c4'], ['العلم', '#e3d8f0'], ['المثابرة', '#f7e29b']];
+const ground = `<rect y="250" width="${VW}" height="30" fill="#e6dcc0"/>`;
+function tower() {
+  let s = `<rect x="4" y="252" width="84" height="8" rx="3" fill="#b79f6d"/>`;
+  STONES.forEach(([w, c], i) => {
+    const y = 218 - i * 34, on = i < sc.built;
+    s += `<rect x="8" y="${y}" width="76" height="32" rx="6" fill="${on ? c : '#fffaf0'}" stroke="${on ? '#8a7443' : '#d8cba6'}" stroke-width="2"${on ? '' : ' stroke-dasharray="5 4"'}/>`;
+    if (on) s += `<text x="46" y="${y + 22}" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="16" fill="#1f3d57">${w}</text>`;
+  });
+  return s;
+}
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#f3ecdc"/>` + ground + tower()
+    + `<clipPath id="ph"><rect x="122" y="10" width="260" height="260" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="122" y="10" width="260" height="260" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="122" y="10" width="260" height="260" rx="22" fill="none" stroke="#c9b98f" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ip3u1', logo: '🧱', title: ['Tower of Values', 'برج القيم'], sub: ['Unit 1 · Values of Islam', 'الوحدة 1 · قيم الإسلام'],
+  bg: 'islamic/assets/bg_ip3u1.svg', bgc: '#f3ecdc', label: ['Tower of Values', 'برج القيم'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: madd munfasil or not? [phrase, answer, hint, explanation] */
+const YES = 'مد منفصل', NO = 'ليس مدًّا منفصلًا';
+const WARM = [
+  ['﴿يَا أَيُّهَا﴾', YES, 'كم كلمة هنا؟ وبمَ تبدأ الثانية؟', 'الألف آخر «يا»، والهمزة أول «أيها».'],
+  ['﴿قَدْ أَفْلَحَ﴾', NO, 'هل آخر الكلمة الأولى حرف مد؟', 'الدال ليست من حروف المد.'],
+  ['﴿فِي أَنفُسِهِمْ﴾', YES, 'انظر إلى آخر «في».', 'الياء آخر «في»، والهمزة أول ما بعدها.'],
+  ['﴿جَاءَ﴾', NO, 'كم كلمة تراها؟', 'حرف المد والهمزة في كلمة واحدة.'],
+  ['﴿قَالُوا أَتَجْعَلُ﴾', YES, 'ما آخر صوت في «قالوا»؟', 'الواو آخر الأولى، والهمزة أول الثانية.'],
+  ['﴿السَّمَاءِ﴾', NO, 'كم كلمة تراها؟', 'حرف المد والهمزة في كلمة واحدة.'],
+  ['﴿وَلَوْلَا أَن﴾', YES, 'انظر إلى آخر الكلمة الأولى.', 'الألف آخر «لولا»، والهمزة أول «أن».'],
+  ['﴿رَبَّنَا إِنَّكَ﴾', YES, 'انظر إلى آخر «ربنا».', 'الألف آخر «ربنا»، والهمزة أول «إنك».']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, right, hint, why] = WARM[i];
+    set('ip2_mushaf');
+    g.say(i === 0 ? T(`Welcome to the Tower of Values! Is there a madd munfasil here? ${what}`, `أهلًا بك في برج القيم! هل هنا مد منفصل؟ ${kw(what)}`)
+      : T(`Next: ${what}`, `والآن: ${kw(what)}`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [YES, NO], correct: right, hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood) {
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr) });
+}
+const lay = n => { sc.built = n; g.paint(); };
+async function stage2() {
+  /* Mission 1 · Al-Ghafur */
+  await ask('ip3_door_light', 'Mission 1: Al-Ghafur means…', 'المهمة ١: نبدأ أساس البرج. اسم الله (الغفور) معناه:', ['كثير المغفرة', 'واسع الرزق', 'عالم الغيب'], 'Think of the verb.', 'اربطه بالفعل «غفر».', 'صح! يغفر الذنوب مهما عظمت.', 'point');
+  await ask('ip2c_sunrise_field', 'Complete the verse', 'أكمل: ﴿لَا ___ مِن رَّحْمَةِ اللَّهِ﴾', ['تَقْنَطُوا', 'تَفْرَحُوا', 'تَقْتَرِبُوا'], 'Do not despair.', 'معناها: لا تيأسوا.', 'برافو! من سورة الزمر.');
+  await ask('ip2b_dove_olive', 'Someone wronged you then apologised…', 'أساء إليك زميل ثم اعتذر. المؤمن باسم الله (الغفور):', ['يعفو عنه', 'ينتقم منه', 'يفضح خطأه'], 'How would you like to be treated?', 'هل تحب أن يغفر الله لك؟', 'صح! وضعنا حجر «المغفرة».');
+  lay(1);
+
+  /* Mission 2 · Al-Hashr */
+  await ask('ip2c_fortress', 'Mission 2: Banu al-Nadir trusted their forts, but…', 'المهمة ٢: هل نفعت الحصون بني النضير بعد أن خانوا العهد؟', ['لا، فالنصر من عند الله', 'نعم، منعتهم من الخروج', 'نعم، انتصروا بها'], 'Remember how the story ended.', 'تذكّر: خرجوا من ديارهم.', 'صح! الخيانة عاقبتها الهلاك.', 'point');
+  await ask('ip2_coin_pouch', 'Why is the fay divided?', 'بيّنت سورة الحشر تقسيم الفيء حتى لا ينتفع به:', ['الأغنياء وحدهم', 'الفقراء واليتامى', 'المهاجرون'], 'The verse says who should not keep it all.', '﴿كَيْ لَا يَكُونَ دُولَةً﴾ بين مَن؟', 'برافو! هذا هو العدل والتكافل.');
+  await ask('ip1c_shared_dates', 'The Ansar', 'قال تعالى في الأنصار: ﴿وَيُؤْثِرُونَ عَلَى أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ﴾. الخصاصة هي:', ['شدة الحاجة', 'كثرة المال', 'صلة الرحم'], 'They gave although they were poor.', 'أعطوا غيرهم رغم حالهم.', 'صح! وضعنا حجر «العدل».');
+  lay(2);
+
+  /* Mission 3 · the madd */
+  await ask('i5a_mushaf_open', 'Mission 3: the rule of the madd munfasil…', 'المهمة ٣: حكم المد المنفصل:', ['الجواز', 'الوجوب', 'المنع'], 'The reader has more than one way.', 'للقارئ فيه أكثر من وجه.', 'صح! يجوز قصره ومده.', 'point');
+  await ask('i5c_mushaf_light', 'Its length', 'عند مد المنفصل نمدّه بمقدار:', ['أربع حركات أو خمس', 'حركة واحدة', 'سبع حركات'], 'Between three and six.', 'أكثر من ثلاث وأقل من ست.', 'برافو!');
+  await ask('ip2_mushaf', 'Why is it called munfasil?', 'سُمّي منفصلًا لأن حرف المد والهمزة:', ['في كلمتين', 'في كلمة واحدة', 'في آيتين'], 'Munfasil = separated.', 'فكّر في معنى الانفصال.', 'صح! وضعنا حجر «الترتيل».');
+  lay(3);
+
+  /* Mission 4 · purity (general words only) */
+  await ask('ip2c_mosque_morning', 'Mission 4: ghusl is a sunnah before…', 'المهمة ٤: يُسن الغسل قبل الذهاب إلى:', ['صلاة الجمعة والعيد', 'السوق كل يوم', 'النوم كل ليلة'], 'Many people meet in the mosque.', 'يجتمع الناس فيهما في المسجد.', 'صح! حتى لا يتأذى أحد من رائحته.', 'point');
+  await ask('ip3_soap_towel', 'What turns washing into worship?', 'ما الذي يميز الغسل، وهو عبادة، عن الاستحمام المعتاد؟', ['النية', 'لون المنشفة', 'نوع الصابون'], 'It is in the heart.', 'شيء محله القلب.', 'برافو!');
+  await ask('ip1c_wudu_bowl', 'The hadith of purity', 'أكمل الحديث: «لَا يَقْبَلُ اللهُ صَلَاةً بِغَيْرِ ___»', ['طُهُورٍ', 'أَذَانٍ', 'جَمَاعَةٍ'], 'A condition of prayer.', 'شرط لصحة الصلاة.', 'صح! وضعنا حجر «الطهارة».');
+  lay(4);
+
+  /* Mission 5 · planning */
+  await ask('ip1b_night_valley', 'Mission 5: the guide of the Hijrah…', 'المهمة ٥: كان دليل النبي ' + PBUH + ' الماهر في طرق الهجرة:', ['عبد الله بن أريقط', 'سلمان الفارسي', 'أنس بن مالك'], 'He knew the roads.', 'ليس صاحب فكرة الخندق.', 'صح! اختار أهل الخبرة.', 'point');
+  await ask('ip1c_cave_out', 'How long in the cave?', 'بقي النبي ' + PBUH + ' في غار ثور حتى هدأت المطاردة:', ['ثلاثة أيام', 'يومًا واحدًا', 'أربعين يومًا'], 'Less than a week.', 'أقل من أسبوع.', 'برافو! انتظر اللحظة المناسبة.');
+  await ask('ip3_trench', 'Who suggested the trench?', 'أشار بحفر الخندق في غزوة الأحزاب:', ['سلمان الفارسي', 'أبو بكر الصديق', 'عبد الله بن أريقط'], 'He came from a far land.', 'صحابي نقل خبرة من بلاده البعيدة.', 'صح! وضعنا حجر «التخطيط».');
+  lay(5);
+
+  /* Mission 6 · Abu Hanifah (places and things only) */
+  await ask('ip3_kufa', 'Mission 6: Abu Hanifah was born in…', 'المهمة ٦: ولد الإمام أبو حنيفة عام ٨٠ هـ في:', ['الكوفة', 'مكة', 'المدينة'], 'His circle was in its mosque.', 'كان مجلس علمه في مسجدها.', 'صح! ولُقّب بالإمام الأعظم.', 'point');
+  await ask('i6b_cloth_market', 'What did he leave for knowledge?', 'ترك أبو حنيفة عمل أسرته وانصرف إلى:', ['طلب العلم', 'الزراعة', 'الصيد'], 'He became a great scholar.', 'كيف صار إمامًا؟', 'برافو! ترك التجارة ولازم أستاذه ثماني عشرة سنة.');
+  await ask('ip1c_cushions', 'When the truth appears…', 'في مجلس العلم إذا ظهر الحق في غير رأي أبي حنيفة:', ['رجع إليه دون عناد', 'أنهى المجلس', 'أخفاه عن تلاميذه'], 'He was humble.', 'فكّر في صفة التواضع.', 'صح! وضعنا حجر «العلم».');
+  lay(6);
+
+  /* Mission 7 · perseverance */
+  await ask('ip3_drops_stone', 'Mission 7: water wears the stone drop by drop', 'المهمة ٧: قطرات قليلة لا تنقطع تترك أثرها في الحجر. أي حديث يشبهها؟', ['«أدومها وإن قلّ»', '«كل بني آدم خطّاء»', '«الله ثالثهما»'], 'Small but steady.', 'ابحث عن معنى الاستمرار.', 'صح! القليل الدائم أحب إلى الله.', 'point');
+  await ask('ip2c_starry_sky', 'Why did the Prophet pray at night?', 'سُئل النبي ' + PBUH + ' عن طول قيامه بالليل، فقال: «أَفَلَا أَكُونُ عَبْدًا ___؟»', ['شَكُورًا', 'غَنِيًّا', 'قَوِيًّا'], 'Thanking Allah.', 'حمدًا لله على نعمه.', 'برافو!');
+  await ask('ip3_planner', 'What helps you persevere?', 'ما الذي يساعدك على الثبات على الطاعة؟', ['تنظيم الوقت', 'التسويف', 'كثرة النوم'], 'Every act has its time.', 'اجعل لكل عبادة موعدًا.', 'صح! وضعنا حجر «المثابرة»، واكتمل البرج!');
+  lay(7);
+}
+/* Speed Round: tawakkul or tawakul? [sentence, answer, picture] */
+const AD = [['طالب يذاكر جيدًا ثم يدعو الله', 'y', 'ip3_study_lamp'], ['فلاح لا يزرع أرضه ويقول: «الله سيرزقني»', 'n', 'ip1b_barren_farm'], ['طير تخرج في الصباح تبحث عن رزقها', 'y', 'ip3_birds_dawn'],
+  ['مريض يرفض الدواء ويقول: «سأشفى بدونه»', 'n', 'ip1c_medicine'], ['فلاح يزرع ويروي ثم يدعو الله', 'y', 'ip3_seed_row'], ['رجل يترك باب بيته مفتوحًا ليلًا ويقول: «الله يحفظه»', 'n', 'ip3_open_house_night'],
+  ['مسافر يجهز حقيبته ثم يتوكل على الله', 'y', 'i5c_suitcase'], ['طالب يلعب طوال الليل ويقول: «سأنجح بالدعاء»', 'n', 'i5b_s_games']];
+const WHY = { y: T('Effort first, then trust in Allah.', 'أخذ بالأسباب، واعتمد على الله.'), n: T('No effort was made.', 'ترك الأسباب، وهذا تواكل.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  sc.built = 7; set('ip3_birds_dawn');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Tawakkul ✅', 'توكّل ✅'), value: 'y', c: 0 }, { label: T('Tawakul ✋', 'تواكل ✋'), value: 'n', c: 2 }],
+    ask: T('Tawakkul or tawakul?', 'توكّل أم تواكل؟'),
+    intro: T('Speed Round! Trust with effort, or trust without effort?', P('جولة السرعة! توكّل أم تواكل؟ اختر بسرعة!', 'جولة السرعة! توكّل أم تواكل؟ اختاري بسرعة!')),
+    think: T('Was there any effort?', 'هل أخذ بالأسباب؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Build a tower of seven values. Every mission you finish lays one stone.`,
+    P(`أهلًا يا <b>${g.name()}</b>! ابنِ برجًا من سبع قيم. كل مهمة تنهيها تضع حجرًا في البرج.`,
+      `أهلًا يا <b>${g.name()}</b>! ابني برجًا من سبع قيم. كل مهمة تنهينها تضع حجرًا في البرج.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('Your tower is complete: forgiveness, justice, recitation, purity, planning, knowledge and perseverance. Next, try the questions of this unit.',
+      P('اكتمل برجك: المغفرة، والعدل، والترتيل، والطهارة، والتخطيط، والعلم، والمثابرة. جرّب الآن أسئلة هذه الوحدة.',
+        'اكتمل برجك: المغفرة، والعدل، والترتيل، والطهارة، والتخطيط، والعلم، والمثابرة. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

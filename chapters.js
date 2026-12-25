@@ -32,7 +32,7 @@ window.SUBJECTS = [
   { id: 'arabic', title: 'Arabic', titleAr: 'اللغة العربية', icon: '📖', tint: '#fbe3e3', dir: 'arabic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p1', 'p2', 'p3'] },
   { id: 'english', title: 'English', titleAr: 'اللغة الإنجليزية', icon: '🔤', tint: '#efe3fb', dir: 'english', lang: { lang: 'en', ar: 'en' } },
   { id: 'discover', title: 'Discover', titleAr: 'اكتشف', icon: '🧭', tint: '#fff3c4', dir: 'discover', grades: ['g1', 'g2', 'g3'] },
-  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p1', 'p2'] },   // 19 Dec 2026: p2 unit 1; 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
+  { id: 'islamic', title: 'Islamic Education', titleAr: 'التربية الدينية الإسلامية', icon: '🕌', tint: '#dff3ea', dir: 'islamic', lang: { lang: 'ar', ar: 'ar' }, grades: ['g3', 'g4', 'g5', 'g6', 'p1', 'p2', 'p3'] },   // 19 Dec 2026: p2 unit 1; 27 Nov 2026: g5 November test only (exam-only bank); 7 Dec 2026: g3 unit 1; 11 Dec 2026: g4 unit 1
 ];
 
 window.CHAPTERS = [
@@ -1363,6 +1363,16 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip2u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip2u3.svg', quizBg: 'islamic/assets/bg_ip2u3.svg',
     questionsAr: 'islamic/questions_ip2u3_ar.js', art: 'islamic/ip2u3_art.js' },
+  /* Islamic Education Prep 3 (one Arabic book for both tracks): 3 units in term 1 */
+  { id: 'ip3u1', subject: 'islamic', grade: 'p3', n: 1, title: 'Values of Islam in Building the Person and Society', titleAr: 'قيم الإسلام في بناء الفرد والمجتمع', icon: '🧱', tint: '#f3ecdc', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['The name of Allah Al-Ghafur', 'Surat Al-Hashr (1-10)', 'Tajweed: al-madd al-munfasil', 'Ghusl', 'Planning in the life of the Prophet', 'Imam Abu Hanifah', 'The Muslim perseveres in good deeds'],
+    lessonsAr: ['من أسماء الله الحسنى: الغفور', 'سورة الحشر (١–١٠)', 'المد المنفصل بسبب الهمزة', 'الغسل', 'التخطيط والأخذ بالأسباب في حياة الرسول ﷺ', 'الإمام أبو حنيفة', 'المسلم مثابر على الطاعات'],
+    game: { href: 'islamic-values.html', name: 'Tower of Values', nameAr: 'برج القيم', icon: '🧱', hint: 'Build a tower of seven values: Al-Ghafur, Surat Al-Hashr, the madd, purity, planning, Abu Hanifah and perseverance!', hintAr: 'ابنِ برجًا من سبع قيم: الغفور، وسورة الحشر، والمد المنفصل، والطهارة، والتخطيط، والإمام أبو حنيفة، والمثابرة!' },
+    map: { img: 'islamic/assets/map_ip3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ip3u1.svg', quizBg: 'islamic/assets/bg_ip3u1.svg',
+    questionsAr: 'islamic/questions_ip3u1_ar.js', art: 'islamic/ip3u1_art.js' },
+  { id: 'ip3u2', subject: 'islamic', grade: 'p3', n: 2, title: 'Islam: Religion and Life', titleAr: 'الإسلام دين وحياة', icon: '🌿', tint: '#e6f0e4', ready: false, bookOrder: true, lessons: [], lessonsAr: [] },
+  { id: 'ip3u3', subject: 'islamic', grade: 'p3', n: 3, title: 'Bearing Responsibility in Islam', titleAr: 'تحمل المسئولية في الإسلام', icon: '🤲', tint: '#e6ecf6', ready: false, bookOrder: true, lessons: [], lessonsAr: [] },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.
