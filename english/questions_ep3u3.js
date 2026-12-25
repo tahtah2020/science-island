@@ -118,7 +118,7 @@ IDEAS.push(
     variants: [
       mc('easy', 'What does the future simple passive describe?', 'actions that will be done in the future', ['actions that were done yesterday', 'actions that we do every day', 'actions that are happening now'], 'The name of the tense tells you the time.', T),
       mc('easy', 'How do we form the future simple passive?', 'will + be + past participle', ['will + past participle', 'will + be + verb + -ing', 'was + past participle'], 'Look at the model: “This project will be finished”.', T),
-      fill('easy', 'This project will ___ finished next Friday.', 'be', ['is', 'been'], 'After “will” use the infinitive.', plus(P('p3i_science_proj', 'Two children with a model house'), T12)),
+      fill('easy', 'This project will ___ finished next Friday.', 'be', ['is', 'been'], 'After “will” use the infinitive.', plus(P('p3a_project', 'Two children with a model house'), T12)),
       mc('medium', 'Which sentence is passive?', 'This project will be finished next Friday.', ['We will finish this project next Friday.', 'We will be at school next Friday.', 'We finished this project last Friday.'], 'In the passive, the subject doesn’t do the action.'),
       fill('medium', 'The exam papers will be ___ tomorrow.', 'checked', ['check', 'checking'], 'After “will be” in the passive use the past participle.', pic('exam_check'))
     ] },
@@ -156,7 +156,7 @@ IDEAS.push(
       mc('medium', 'My sister will clean the room. (passive)', 'The room will be cleaned by my sister.', ['My sister will be cleaned by the room.', 'The room will clean my sister.', 'The room was cleaned by my sister.'], 'Start with the thing, keep the future, and end with the person.', pic('clean_room')),
       mc('medium', 'The engineer will solve the problem. (passive)', 'The problem will be solved by the engineer.', ['The problem is solved by the engineer.', 'The problem will be solve by the engineer.', 'The engineer will be solved by the problem.'], 'Keep the same time: the future.', pic('engineer')),
       mc('medium', 'The report will be prepared by the manager. (active)', 'The manager will prepare the report.', ['The manager will be prepared the report.', 'The manager prepared the report.', 'The report will prepare the manager.'], 'Now the person comes first and does the action.', pic('manager')),
-      build('medium', ['This project', 'will be', 'finished', 'next Friday.'], ['finish'], 'Start with the thing, and end with the time.', P('p3i_science_proj', 'Two children with a model house'))
+      build('medium', ['This project', 'will be', 'finished', 'next Friday.'], ['finish'], 'Start with the thing, and end with the time.', P('p3a_project', 'Two children with a model house'))
     ] },
   { id: 'N7', lesson: 2, boss: true, concept: 'The future simple passive (Boss)',
     explain: 'Active: subject + will + infinitive. Passive: subject + will be + past participle (+ by …). Ask: does the subject do the action?',
