@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'التربية الإسلامية للصف الثالث الإعدادي: الوحدة الثانية',
+    items: [
+      { text: 'الوحدة الثانية «الإسلام دين وحياة»: سبعة دروس، و318 سؤالًا، وتلميح لكل سؤال', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ip3u2' }] },
+      { text: 'لعبة «طريق الفوانيس السبعة»: كل مهمة تضيء فانوسًا باسم قيمة', links: [{ label: 'طريق الفوانيس السبعة', href: 'islamic-lanterns.html', ch: 'ip3u2' }] }
+    ] },
   { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الرابعة',
     items: [
       { text: 'الوحدة الرابعة «Screen Time»: ستة دروس بأسئلة وصور وتلميحات، والأفعال الناقصة وأدوات الربط', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u4' }] },
