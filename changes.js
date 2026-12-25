@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الثالثة',
+    items: [
+      { text: 'الوحدة الثالثة «النظم البيئية في قارات العالم الجديد»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u3' }] },
+      { text: 'لعبة «حُرّاس بيئات العالم الجديد»: الغابات والحشائش والصحاري والمياه، وأثر التغير المناخي عليها', links: [{ label: 'حُرّاس بيئات العالم الجديد', href: 'studies-newworldeco.html', ch: 'sp3u3' }] }
+    ] },
   { date: '2026-12-25', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الثانية',
     items: [
       { text: 'الوحدة الثانية «مصر في عصر محمد علي وخلفائه»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u2' }] },
