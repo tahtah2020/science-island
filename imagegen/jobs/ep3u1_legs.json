@@ -1,0 +1,31 @@
+{
+ "model": "flux-2-klein-4b",
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting. Absolutely no text, no letters, no numbers, no logos, nothing written on any screen, sign, book or board. Ordinary realistic objects: NO faces, NO eyes on any object. No pyramids, no hieroglyphs. People are Egyptian with dark hair.",
+ "images": [
+  {
+   "file": "p3i_zeina_nancy_l",
+   "seed": 9700,
+   "n": 4,
+   "ref": "imagegen/refs/ep3u1/zeina_nancy.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: faces, hair, glasses, shirts, hands, objects, background and drawing style. Change ONLY the lower clothes of both girls: each girl now wears long loose navy blue trousers that cover the whole legs from the waist down to the black shoes. No bare skin on the legs, no short skirts."
+  },
+  {
+   "file": "p3i_zeina_pot_l",
+   "seed": 9711,
+   "n": 4,
+   "ref": "imagegen/refs/ep3u1/zeina_pot.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: faces, hair, glasses, shirts, hands, objects, background and drawing style. Change ONLY the lower clothes of both girls: each girl now wears long loose navy blue trousers that cover the whole legs from the waist down to the black shoes. No bare skin on the legs, no short skirts."
+  },
+  {
+   "file": "p3i_english_girl_l",
+   "seed": 9722,
+   "n": 3,
+   "ref": "imagegen/refs/ep3u1/english_girl.png",
+   "prompt": "Edit image 0. Keep EVERYTHING in image 0 exactly the same: faces, hair, glasses, shirts, hands, objects, background and drawing style. Change ONLY the feet: the girl now wears white socks that cover both feet and ankles completely. No bare feet."
+  }
+ ]
+}
