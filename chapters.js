@@ -1376,7 +1376,7 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip3u1.svg', quizBg: 'islamic/assets/bg_ip3u1.svg',
     questionsAr: 'islamic/questions_ip3u1_ar.js', art: 'islamic/ip3u1_art.js' },
-  { id: 'ip3u2', subject: 'islamic', grade: 'p3', n: 2, title: 'Islam: Religion and Life', titleAr: 'الإسلام دين وحياة', icon: '🏮', tint: '#e6f0e4', ready: false, bookOrder: true, questMax: 22,
+  { id: 'ip3u2', subject: 'islamic', grade: 'p3', n: 2, title: 'Islam: Religion and Life', titleAr: 'الإسلام دين وحياة', icon: '🏮', tint: '#e6f0e4', ready: true, bookOrder: true, questMax: 22,
     lessons: ['Words that do not suit a believer', 'Surat Al-Hashr (11-24)', 'Tajweed: al-madd al-arid lis-sukun', 'Times when prayer is not allowed', 'Shura: a way of life', 'Imam Malik ibn Anas', 'Trust in Allah: the way to success'],
     lessonsAr: ['أقوال لا تنسجم مع أخلاق المؤمن', 'سورة الحشر (١١–٢٤)', 'المد العارض للسكون', 'الأوقات المنهي عن الصلاة فيها', 'الشورى.. منهج حياة وبناء أمة', 'إمام دار الهجرة: مالك بن أنس', 'الثقة بالله طريق النجاح'],
     game: { href: 'islamic-lanterns.html', name: 'Road of Seven Lanterns', nameAr: 'طريق الفوانيس السبعة', icon: '🏮', hint: 'Light seven lanterns: good words, taqwa, recitation, prayer, shura, knowledge and trust in Allah!', hintAr: 'أضئ سبعة فوانيس: الكلمة الطيبة، والتقوى، والترتيل، والصلاة، والشورى، والعلم، والثقة بالله!' },
