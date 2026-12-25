@@ -1,0 +1,368 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "ec3_rubber",
+   "seed": 7300,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. a close view of one rubber tree trunk in a green tropical forest, a slanted spiral cut in the bark, white milky sap running down the cut into a small brown cup tied to the trunk. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_medforest",
+   "seed": 7301,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a forest of tall thin brown trunks with low green shrubs on a hill, the blue ocean and a rocky coast behind, mild sunny day. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_dryforest",
+   "seed": 7302,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a tropical forest in the dry season: broad trees that lost most of their leaves, dry yellow grass and fallen brown leaves, clear hot sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_forestfire",
+   "seed": 7303,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a wildfire burning at the edge of a green forest, orange flames and dark smoke rising, seen from far away. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_deciduous",
+   "seed": 7304,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a green deciduous broadleaf forest in summer, tall smooth grey trunks, bright green leaves, soft sunlight on the forest floor. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_conifer",
+   "seed": 7305,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. dark green pine and fir trees with pointed tops covering a steep mountain slope, thin white mist between them, grey rocky peaks behind, no snow on the trees. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_timber",
+   "seed": 7306,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a neat stack of cut pine logs beside a stack of wooden planks, and the unfinished wooden frame of a small house behind them. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_clearing",
+   "seed": 7307,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a forest edge where many trees were cut: rows of tree stumps in front, a ploughed field next to them and new small houses, a few remaining trees behind. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_jaguar",
+   "seed": 7308,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one jaguar with golden fur and black rosette spots sitting on a flat rock in dry grass, natural animal proportions, calm. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_croc",
+   "seed": 7309,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one large saltwater crocodile resting on a muddy river bank beside brown water, natural animal proportions, mouth closed. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_steppegrass",
+   "seed": 7310,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a wide flat plain covered with short coarse yellow-green tufts of rough grass, only one small tree far away, big sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_tallgrass",
+   "seed": 7311,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a wide plain covered with very tall dense green and golden grass waving in the wind, several scattered leafy trees, big sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_muskox",
+   "seed": 7312,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one musk ox standing on snow: a large heavy ox with very long shaggy dark brown wool hanging almost to the ground and two curved horns pointing down, natural animal proportions. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_condor",
+   "seed": 7313,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one Andean condor flying with very wide black wings with white patches, bald head and white collar, high above rocky snowy mountains. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_pasture",
+   "seed": 7314,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. exactly three brown cows grazing far apart on a wide fenced green pasture, a wheat field behind. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_saguaro",
+   "seed": 7315,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a desert with tall saguaro cactus columns with upward arms, dry grass, a line of high bare mountains behind. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_prickly",
+   "seed": 7316,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a prickly pear cactus with flat green oval pads and red fruits growing on dry sandy ground. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_tortoise",
+   "seed": 7317,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one desert tortoise with a domed brown shell walking on dry sandy stony ground, natural animal proportions. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_atacama",
+   "seed": 7318,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an extremely dry stony desert, brown rocks and cracked salt ground, no plants at all, a distant volcano-shaped jagged mountain range under a clear sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_icedesert",
+   "seed": 7319,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an endless flat plain of ice and snow, no plants at all, blue-white ice ridges, pale cold sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_lakestorm",
+   "seed": 7320,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. huge waves in a storm on a very wide lake, dark clouds, water splashing over a stone pier with a small lighthouse. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_titicaca",
+   "seed": 7321,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a deep blue lake high in the mountains, dry golden hills and green shrubs around it, snowy peaks far away, one small reed boat on the water. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_frog",
+   "seed": 7322,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one green-brown frog sitting on a wet stone at the edge of a lake with water plants, natural animal proportions. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_salmon",
+   "seed": 7323,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. one silver-pink salmon fish swimming in clear lake water above pebbles, natural animal proportions. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_reefair",
+   "seed": 7324,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a view from the air of a long chain of coral reefs in turquoise shallow sea, dark blue deep water around, no land, no boats. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_turtle",
+   "seed": 7325,
+   "n": 2,
+   "ref": null,
+   "prompt": "New picture: No people at all. one green sea turtle swimming in clear blue water, natural animal proportions. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_factory",
+   "seed": 7326,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a large industrial complex with several tall chimneys sending out thick grey smoke, cloudy sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_coalplant",
+   "seed": 7327,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an electricity power station: two chimneys with grey smoke, a big heap of black coal in front, electricity pylons beside it. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_concretecity",
+   "seed": 7328,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a dense modern city of grey concrete tower blocks and wide black asphalt roads, hot yellow hazy sky, no trees, no vehicles. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_volcano",
+   "seed": 7329,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. an erupting volcano with glowing lava streams on dark rocks and a big grey cloud of gas. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_thaw",
+   "seed": 7330,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. melting polar ice: a broken ice sheet with blue meltwater pools next to dark muddy brown soil. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_decay",
+   "seed": 7331,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a rotting fallen tree trunk and brown decaying leaves on dark forest soil with small mushrooms. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_drycrops",
+   "seed": 7332,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a farm field with withered brown maize plants and cracked dry soil under a hot sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_icepipes",
+   "seed": 7333,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a broken cracked asphalt road and a bent metal pipeline sinking into wet melting icy ground, snow patches around. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_erosion",
+   "seed": 7334,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. high sea waves breaking away the edge of a sandy coastal cliff, a broken wooden fence hanging at the edge, stormy sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_floodruins",
+   "seed": 7335,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. ancient stone columns and broken walls of an archaeological site standing in flood water, grey rainy sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_leaving",
+   "seed": 7336,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a small wooden cart loaded with tied bundles, blankets and old suitcases on a dirt road, cracked dry land behind and green hills far ahead. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_solarfield",
+   "seed": 7337,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. rows of blue solar panels in a sunny desert connected by electricity pylons and wires that go to the horizon. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_hall",
+   "seed": 7338,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a large empty modern conference hall with curved rows of desks and microphones, a big plain globe on a stand at the front, blank wall. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_greencity",
+   "seed": 7339,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a new modern city with elegant glass towers, wide green parks with palms, solar panels on roofs, clear blue sky. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_homesolar",
+   "seed": 7340,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a simple flat-roofed house with solar panels on the roof, small garden, sunny day. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_bicycle",
+   "seed": 7341,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. one parked bicycle on a clean cycle path beside a pavement with green trees. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_recycle",
+   "seed": 7342,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. three plain sorting bins in green, blue and yellow, with empty plastic bottles, paper and cans beside them, no symbols on the bins. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_sapling",
+   "seed": 7343,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a newly planted small tree sapling in dark soil, with a watering can and a small shovel beside it. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_ledbulb",
+   "seed": 7344,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. one modern energy-saving LED light bulb and a plain wall light switch with a power plug pulled out of a socket. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_smog",
+   "seed": 7345,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a city skyline hidden in thick brown-grey polluted air and haze, traffic fumes, dull sun. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_fishboats",
+   "seed": 7346,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. three small fishing boats with empty nets tied at a quiet pier, calm sea. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_drylake",
+   "seed": 7347,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a water reservoir that has almost dried up: wide cracked mud and a small pool of water left in the middle. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_dripfarm",
+   "seed": 7348,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a modern farm with drip irrigation pipes along rows of young green plants, a small solar panel and a weather sensor pole beside them. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_ebus",
+   "seed": 7349,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. one modern electric bus at a charging station in a clean street with trees, plain green bus without any text. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  },
+  {
+   "file": "ec3_beachbag",
+   "seed": 7350,
+   "n": 1,
+   "ref": null,
+   "prompt": "New picture: No people at all. a clean sandy beach with a tied sack full of collected plastic bottles and a pair of work gloves beside it, blue sea behind. Ordinary realistic objects and landscapes: NO faces, NO eyes, NO mouths on any object, sun, cloud, boat or plant. No pyramids, no hieroglyphs, no flags, no buildings with crosses."
+  }
+ ]
+}
