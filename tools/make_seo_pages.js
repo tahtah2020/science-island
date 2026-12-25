@@ -26,8 +26,8 @@ const W = load('chapters.js');
 const SUBJECTS = W.SUBJECTS || [];
 const CHAPTERS = W.CHAPTERS || [];
 const GRADES = { g1: 'الصف الأول الابتدائي', g2: 'الصف الثاني الابتدائي', g3: 'الصف الثالث الابتدائي', g4: 'الصف الرابع الابتدائي', g5: 'الصف الخامس الابتدائي', g6: 'الصف السادس الابتدائي', p1: 'الصف الأول الإعدادي', p2: 'الصف الثاني الإعدادي', p3: 'الصف الثالث الإعدادي' };
-const GRADE_ORDER = ['g3', 'g4', 'g5', 'g6', 'p1', 'p2'];
-const UNIT_GRADES = { p1: true, p2: true };
+const GRADE_ORDER = ['g3', 'g4', 'g5', 'g6', 'p1', 'p2', 'p3'];
+const UNIT_GRADES = { p1: true, p2: true, p3: true };
 const subj = c => c.subject || 'science';
 const grade = c => c.grade || 'g5';
 /* people search "علوم الصف الخامس" (no «ال»), so titles use the subject the way a search is written */
@@ -341,6 +341,7 @@ ${it.hint ? `<details class="mqh"><summary>💡 ${T('Need a hint?', 'محتاج 
 <div class="mqr" hidden><p class="mqs"></p><a class="cta" data-pos="mini" href="${play}">🎮 ${T('Keep going with Reesho', 'كمّل باقي الأسئلة مع ريشو')}</a></div>
 </section>`;
 }
+Object.assign(SEARCHED, require('./seo_searched_p3.js'));
 const searchedHtml = f => `<h2>أسئلة يبحث عنها الطلاب عن هذا الدرس</h2>\n` + f.map(([q, a]) => `<section class="q">\n<h3>${esc(q)}</h3>\n<div class="ans">الإجابة: ${esc(a)}</div>\n</section>`).join('\n');
 
 const pages = [];            // { url, priority }
