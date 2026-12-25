@@ -51,6 +51,15 @@ form{display:flex;flex-direction:column;gap:14px}
 .role{font:inherit;font-weight:900;font-size:17px;border:3px solid var(--line);background:#fff;color:var(--navy);border-radius:14px;padding:8px 6px;min-height:58px;cursor:pointer}
 .role[aria-pressed="true"]{border-color:var(--primary);background:#e3f1f7}
 .role:focus-visible,.f input:focus-visible,.f textarea:focus-visible{outline:3px solid #f7b267;outline-offset:2px}
+.kid{display:flex;flex-direction:column;gap:12px;border:3px solid #bfe8d6;background:#f4fbf7;border-radius:16px;padding:12px}
+.kid[hidden]{display:none}
+.kids{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.kids:empty{display:none}
+.kidB{font:inherit;font-weight:900;font-size:16px;border:3px solid var(--line);background:#fff;color:var(--navy);border-radius:14px;padding:6px 14px;min-height:48px;cursor:pointer}
+.kidB small{font-weight:700;font-size:13px;color:#5d7a8f;margin-inline-start:6px}
+.kidB[aria-pressed="true"]{border-color:var(--primary);background:#e3f1f7}
+.f select{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;color:var(--navy);background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px;min-height:54px}
+.f select:focus{outline:none;border-color:var(--primary)}
+.kidB:focus-visible,.f select:focus-visible{outline:3px solid #f7b267;outline-offset:2px}
 .trap{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#b42318;font-weight:800;font-size:15.5px;margin:0;min-height:1.3em}
 .sendRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -126,6 +135,19 @@ form{display:flex;flex-direction:column;gap:14px}
             <button class="role" type="button" data-role="other" aria-pressed="false">آخر<span class="en" style="text-align:center">Other</span></button>
           </div>
         </div>
+        <!-- the student the parent writes about (owner, 25 Dec 2026): only for «ولي أمر» -->
+        <div class="kid" id="kid">
+          <div class="f">
+            <label for="kidName">اسم الابن أو الابنة على الموقع<span class="en">Your child’s name on the site</span></label>
+            <div class="kids" id="kids" role="group" aria-label="الأبناء المسجلون على هذا الجهاز"></div>
+            <input id="kidName" name="kidName" maxlength="30" autocomplete="off" dir="auto">
+            <p class="hint" id="kidHint">اكتب الاسم كما يظهر على الموقع.</p>
+          </div>
+          <div class="f">
+            <label for="kidGrade">الصف<span class="en">Grade</span></label>
+            <select id="kidGrade" name="kidGrade"><option value="">اختر الصف</option></select>
+          </div>
+        </div>
         <div class="f">
           <label for="contact">رقم واتساب أو بريد إلكتروني<span class="en">WhatsApp number or email</span></label>
           <input id="contact" name="contact" maxlength="80" autocomplete="email" dir="ltr" inputmode="email" required>
@@ -133,7 +155,7 @@ form{display:flex;flex-direction:column;gap:14px}
         </div>
         <div class="f">
           <label for="text">الرسالة<span class="en">Your message</span></label>
-          <textarea id="text" name="text" maxlength="800" dir="auto" required></textarea>
+          <textarea id="text" name="text" maxlength="700" dir="auto" required></textarea>
         </div>
         <div class="trap" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" id="err" role="alert"></p>
@@ -161,9 +183,23 @@ form{display:flex;flex-direction:column;gap:14px}
   const clean = (v, n) => String(v == null ? '' : v).replace(/[ \t]+/g, ' ').trim().slice(0, n);
   let role = 'parent', busy = false;
   document.querySelectorAll('.role').forEach(b => b.onclick = () => {
-    role = b.dataset.role; document.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', x === b));
+    role = b.dataset.role; $('#kid').hidden = role !== 'parent'; document.querySelectorAll('.role').forEach(x => x.setAttribute('aria-pressed', x === b));
   });
-  ['name', 'contact', 'text'].forEach(id => $('#' + id).addEventListener('input', () => { $('#err').textContent = ''; }));
+  /* The student's name and grade (owner, 25 Dec 2026). Buttons = the players saved on THIS device only, never a list of the site's students.
+     They are sent as the first line of the message text, so the Firestore rules stay as they are; reviews.html shows that line as a tag. */
+  const GRADES = { g1: 'الأول الابتدائي', g2: 'الثاني الابتدائي', g3: 'الثالث الابتدائي', g4: 'الرابع الابتدائي', g5: 'الخامس الابتدائي', g6: 'السادس الابتدائي', p1: 'الأول الإعدادي', p2: 'الثاني الإعدادي', p3: 'الثالث الإعدادي' };
+  $('#kidGrade').insertAdjacentHTML('beforeend', Object.keys(GRADES).map(g => `<option value="${g}">${GRADES[g]}</option>`).join(''));
+  const kids = Object.values(SI.players() || {}).filter(p => p && !p.guest && p.name && p.name !== 'Admin').slice(0, 8);
+  const press = b => document.querySelectorAll('.kidB').forEach(x => x.setAttribute('aria-pressed', x === b));
+  kids.forEach(p => {
+    const b = document.createElement('button'), g = GRADES[p.grade || 'g5'] ? p.grade || 'g5' : ''; b.type = 'button'; b.className = 'kidB'; b.setAttribute('aria-pressed', 'false');
+    b.textContent = p.name + ' '; if (g) { const s = document.createElement('small'); s.textContent = GRADES[g]; b.appendChild(s); }
+    b.onclick = () => { $('#kidName').value = p.name; $('#kidGrade').value = g; press(b); $('#err').textContent = ''; };
+    $('#kids').appendChild(b); if (kids.length === 1) b.onclick();
+  });
+  if (kids.length) $('#kidHint').textContent = 'اضغط الاسم، أو اكتب اسمًا آخر كما يظهر على الموقع.';
+  $('#kidName').addEventListener('input', () => press(null));
+  ['kidName', 'kidGrade', 'name', 'contact', 'text'].forEach(id => $('#' + id).addEventListener('input', () => { $('#err').textContent = ''; }));
   /* a small brake against repeated sending from one device */
   const sentToday = () => { try { const o = JSON.parse(localStorage.getItem('si.msg') || '{}'); return o.day === SI.today() ? (o.n || 0) : 0; } catch (e) { return 0; } };
   const countSent = () => { try { localStorage.setItem('si.msg', JSON.stringify({ day: SI.today(), n: sentToday() + 1 })); } catch (e) {} };
@@ -171,9 +207,12 @@ form{display:flex;flex-direction:column;gap:14px}
   $('#form').addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;
     const err = t => { $('#err').textContent = t || ''; };
-    const name = clean($('#name').value, 40), contact = clean($('#contact').value, 80), text = String($('#text').value || '').trim().slice(0, 800);
+    const name = clean($('#name').value, 40), contact = clean($('#contact').value, 80), text = String($('#text').value || '').trim().slice(0, 700);
+    const kid = clean($('#kidName').value, 30).replace(/[·\n]/g, ' '), kg = $('#kidGrade').value;
     if ($('#website').value) return;                                  // filled only by robots
     if (!name) { err('اكتب اسمك من فضلك.'); $('#name').focus(); return; }
+    if (role === 'parent' && !kid) { err('اختر اسم الابن أو الابنة، أو اكتبه.'); $('#kidName').focus(); return; }
+    if (role === 'parent' && !GRADES[kg]) { err('اختر الصف من فضلك.'); $('#kidGrade').focus(); return; }
     if (contact.length < 5) { err('اكتب رقم واتساب أو بريدًا إلكترونيًا لنرد عليك.'); $('#contact').focus(); return; }
     if (text.length < 5) { err('اكتب رسالتك من فضلك.'); $('#text').focus(); return; }
     if (sentToday() >= 5) { err('أرسلت عدة رسائل اليوم. حاول غدًا من فضلك.'); return; }
@@ -182,7 +221,7 @@ form{display:flex;flex-direction:column;gap:14px}
       const db = await SI.LB.ready(); if (!db) throw new Error('offline');
       const fs = SI.LB._fs;
       await Promise.race([
-        fs.addDoc(fs.collection(db, 'messages'), { name, role, contact, text, at: fs.serverTimestamp() }),
+        fs.addDoc(fs.collection(db, 'messages'), { name, role, contact, text: role === 'parent' ? `الطالب: ${kid} · الصف ${GRADES[kg]}\n${text}` : text, at: fs.serverTimestamp() }),
         new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 12000))
       ]);
       countSent();

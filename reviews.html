@@ -240,14 +240,14 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
     const box = $('#listM');
     if (!messages.length) { box.innerHTML = '<li class="card empty">لم تصل أي رسالة بعد.</li>'; return; }
     box.innerHTML = messages.map(m => {
-      const c = String(m.contact || '').trim();
+      const c = String(m.contact || '').trim(), kid = m.role === 'parent' && /^الطالب: (.+) · (الصف [^\n]+)\n/.exec(m.text || '');   // first line written by contact.html (25 Dec 2026)
       const href = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) ? 'mailto:' + c : /^\+?[\d\s()-]{7,}$/.test(c) ? 'tel:' + c.replace(/[^\d+]/g, '') : '';
       return `<li class="card rv" data-id="${esc(m.id)}">
         <div class="face" aria-hidden="true">✉️</div>
         <div class="body">
         <div class="who"><b dir="auto">${esc(m.name || '—')}</b><span class="lab">${ROLES[m.role] || ''}</span></div>
-        <div class="tags">${m.at ? `<span class="tag">${esc(when(m.at))}</span>` : ''}</div>
-        <p class="say" dir="auto">${esc(m.text || '')}</p>
+        <div class="tags">${kid ? `<span class="tag grade">${esc(kid[2])}</span><span class="tag">الطالب: <bdi>${esc(kid[1])}</bdi></span>` : ''}${m.at ? `<span class="tag">${esc(when(m.at))}</span>` : ''}</div>
+        <p class="say" dir="auto">${esc(kid ? m.text.slice(kid[0].length) : m.text || '')}</p>
         ${c ? `<div class="contactLine">${href ? `<a href="${esc(href)}">${esc(c)}</a>` : esc(c)}</div>` : ''}
         <div class="acts"><button class="act del" type="button" data-act="delmsg">حذف</button></div>
         </div>
