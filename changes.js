@@ -3,6 +3,12 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'مراجعة الترم: دراسات الصف الثالث الإعدادي',
+    items: [
+      { text: 'كل أسئلة المراجعة العامة في الكتاب (ص 108–111): 105 بنود، مع أسئلة من الوحدات الأربع، ولكل سؤال تلميح' },
+      { text: 'خريطة صماء للأمريكتين بعشرة أرقام' },
+      { text: 'شاشة أسئلة المراجعات بالفصحى', links: [{ label: 'مراجعة الترم', href: 'map.html', ch: 'sp3rev' }] }
+    ] },
   { date: '2026-12-25', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الرابعة',
     items: [
       { text: 'الوحدة الرابعة «الحركة الوطنية في مواجهة الاحتلال البريطاني»: درسان بأسئلة وخرائط وتلميحات، وكل أسئلة الكتاب', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u4' }] },
