@@ -29,7 +29,7 @@
                        · 6 Mustafa Kamel in Egypt · 7 Mustafa Kamel abroad · 8 Mohamed Farid (lesson 2).
    Stage 3 (Speed Round): true or false? one picture per sentence.
    Maps come from studies/sp3u4_art.js (window.CH_DIAGRAMS + window.NM3); pictures are generated (studies/assets/nm3_*.webp and some mh3_*, 25 Dec 2026),
-   places and things only: no leader, ruler or any real person is drawn. The scene is set before EVERY question. */
+   nm3_p_* show ordinary people and the three leaders as approximate cartoons (owner, 25 Dec 2026); no ruler is drawn. The scene is set before EVERY question. */
 const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.NM3;
 const P = (m, f) => G(m, f || m);
 const VW = 320, VH = 320, PW = 320;
@@ -85,13 +85,13 @@ async function stage2() {
     ['الاطلاع على ميزانية الدولة', 'قيادة الجيش المصري', 'تعيين الخديو وعزله'], ['Look at these account books.', 'بص على دفاتر الحسابات دي.'], ['Right.', 'برافو! وبقى للأجانب نفوذ جوه الدولة.']);
   await q('uniform', 'Why were the Egyptian officers angry with Osman Rifqi?', 'الضباط المصريين كانوا غضبانين من عثمان رفقي ليه؟',
     ['فضّل الضباط الأتراك', 'فضّل الضباط المصريين', 'زاد عدد الجنود'], ['Who got the promotions?', 'مين اللي كان بياخد الترقيات؟'], ['Right.', 'صح! وده سبب عسكري للثورة.']);
-  await q('mh3_taxcoins', 'Heavy taxes and foreign debts are which kind of cause?', 'الضرائب الباهظة والديون الأجنبية أسباب من أي نوع؟',
+  await q('p_farmer', 'Heavy taxes and foreign debts are which kind of cause?', 'الضرائب الباهظة والديون الأجنبية أسباب من أي نوع؟',
     ['اقتصادية', 'عسكرية', 'سياسية'], ['It is all about money.', 'الموضوع كله فلوس.'], ['Right.', 'برافو! والفلاحين أكتر ناس اتظلموا.']);
 
   /* Mission 2 · Qasr al-Nil and Abdeen (lesson 1) */
   await q('nilebarracks', 'Mission 2: the revolution. Soldiers marched to Qasr al-Nil. What did they do?', 'المهمة ٢: الثورة. الجنود اتحركوا لقصر النيل. عملوا إيه؟',
     ['أنقذوا قادتهم من السجن', 'سلّموا أسلحتهم للخديو', 'طالبوا بعودة عثمان رفقي'], ['Urabi and his friends had been arrested.', 'عرابي وزمايله كانوا اتقبض عليهم.'], ['Right.', 'صح! والخديو اضطر يعفو عنهم.']);
-  await q('abdeen', 'On 9 September 1881 the army and the people came to Abdeen Square. Which one was a demand?', 'يوم ٩ سبتمبر ١٨٨١م الجيش والشعب وصلوا ميدان عابدين. أي واحد من دول كان من المطالب؟',
+  await q('p_urabi_abdeen', 'On 9 September 1881 the army and the people came to Abdeen Square. Which one was a demand?', 'يوم ٩ سبتمبر ١٨٨١م الجيش والشعب وصلوا ميدان عابدين. أي واحد من دول كان من المطالب؟',
     ['تشكيل مجلس نواب', 'زيادة نفوذ الأجانب', 'إلغاء الجيش'], ['They wanted the nation to have a voice.', 'كانوا عايزين الأمة يبقى لها صوت.'], ['Right.', 'برافو! ومعاه عزل وزارة رياض وزيادة الجيش.']);
   await q('mh3_assembly', 'The Khedive had to agree. What happened in December 1881?', 'الخديو اضطر يوافق. إيه اللي حصل في ديسمبر ١٨٨١م؟',
     ['انتخابات مجلس النواب', 'نفي أحمد عرابي', 'بيع أسهم القناة'], ['Look at the hall: who sits here?', 'بص على القاعة: مين بيقعد هنا؟'], ['Right.', 'صح! وده كان انتصار للحركة الوطنية.']);
@@ -123,9 +123,9 @@ async function stage2() {
     ['انتشار الأمية', 'زيادة البعثات', 'مجانية التعليم'], ['Fewer schools, and no longer free.', 'مدارس أقل، وبمصروفات.'], ['Right.', 'صح! عشان كده الزعماء اهتموا بالتعليم.']);
 
   /* Mission 6 · Mustafa Kamel in Egypt (lesson 2) */
-  await q('newspapers', 'Mission 6: Mustafa Kamel. What was his newspaper called?', 'المهمة ٦: مصطفى كامل. اسم جريدته إيه؟',
+  await q('p_kamel_desk', 'Mission 6: Mustafa Kamel. What was his newspaper called?', 'المهمة ٦: مصطفى كامل. اسم جريدته إيه؟',
     ['اللواء', 'الأهرام', 'الأخبار'], ['Its name means «the flag».', 'اسمها معناه الراية.'], ['Right.', 'برافو! نشر فيها خطبه ومقالاته.']);
-  await q('podium', 'He founded the National Party. What was its main demand?', 'أسس الحزب الوطني. مطلبه الأساسي كان إيه؟',
+  await q('p_kamel_speech', 'He founded the National Party. What was its main demand?', 'أسس الحزب الوطني. مطلبه الأساسي كان إيه؟',
     ['الجلاء عن مصر', 'زيادة الضرائب', 'مد امتياز القناة'], ['The occupiers must leave.', 'المحتل لازم يمشي.'], ['Right.', 'صح! خروج قوات الاحتلال من البلاد.']);
   await q('donation', 'Who paid for building the first Egyptian university?', 'مين اللي دفع تكاليف أول جامعة مصرية؟',
     ['المصريون بتبرعاتهم', 'المعتمد البريطاني', 'شركة القناة'], ['Coins and jewellery from everyone.', 'فلوس ودهب من كل الناس.'], ['Right.', 'برافو! وهي جامعة القاهرة دلوقتي.']);
@@ -145,14 +145,14 @@ async function stage2() {
     ['لحماية حقوق العمال', 'لمراقبة الصحف', 'لجمع الضرائب'], ['Think of the people who use these tools.', 'فكّر في الناس اللي بتستخدم الأدوات دي.'], ['Right.', 'صح! والعناية بشئونهم.']);
   await q('mh3_canalships', 'In 1910 the canal company asked for 40 more years. What did Farid do?', 'سنة ١٩١٠م شركة القناة طلبت مد امتيازها ٤٠ سنة. محمد فريد عمل إيه؟',
     ['قاد حملة وطنية للرفض', 'وافق على الطلب', 'اشترى أسهم الشركة'], ['He used the weapon of awareness.', 'استخدم سلاح الوعي.'], ['Right.', 'برافو! والحكومة اضطرت ترفض الطلب.']);
-  await q('conference', 'Then he travelled to Europe. How did he go on with the struggle?', 'بعدها سافر أوروبا. كمّل كفاحه إزاي؟',
+  await q('p_farid_conf', 'Then he travelled to Europe. How did he go on with the struggle?', 'بعدها سافر أوروبا. كمّل كفاحه إزاي؟',
     ['شارك في مؤتمرات دولية', 'ترك العمل الوطني', 'أيد الاتفاق الودي'], ['Look at the big table.', 'بص على الطاولة الكبيرة.'], ['Right.', 'صح! وفضل يشرح القضية المصرية لآخر عمره.']);
 }
 
 /* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
 const TF = [['كانت مظاهرة عابدين مظاهرة سلمية.', 't', 'abdeen'], ['وقفت بريطانيا وفرنسا على الحياد تجاه الثورة العرابية.', 'f', 'ironclads'], ['دافع الجنود والأهالي معًا عن الإسكندرية.', 't', 'ruinedfort'],
   ['من أسباب هزيمة التل الكبير نقص الجنود والعتاد.', 't', 'trench'], ['اهتم الاحتلال البريطاني بتطوير الصناعة الوطنية.', 'f', 'mh3_weaving'], ['توسع الاحتلال البريطاني في التعليم العالي.', 'f', 'classroom'],
-  ['وقّعت مصر وبريطانيا اتفاقية الحكم الثنائي للسودان.', 't', 'sudanriver'], ['أسس محمد فريد جريدة اللواء.', 'f', 'mh3_press'], ['تولى محمد فريد رئاسة الحزب الوطني بعد مصطفى كامل.', 't', 'notebook'],
+  ['وقّعت مصر وبريطانيا اتفاقية الحكم الثنائي للسودان.', 't', 'sudanriver'], ['أسس محمد فريد جريدة اللواء.', 'f', 'mh3_press'], ['تولى محمد فريد رئاسة الحزب الوطني بعد مصطفى كامل.', 't', 'p_farid'],
   ['كانت الصحافة حرة تمامًا في عهد محمد فريد.', 'f', 'newspapers']];
 const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
 const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${/^mh3_/.test(f) ? f : 'nm3_' + f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
