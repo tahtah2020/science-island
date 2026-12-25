@@ -148,3 +148,7 @@ build('ip1u3', mosque(170, 950, 1.4) + book(470, 1170, 1.3) + crescent(1000, 300
 /* Prep 3 · Unit 1 «قيم الإسلام في بناء الفرد والمجتمع»: lanterns, a book (Al-Hashr, the madd), palms (Madinah), a heart (Al-Ghafur), a mosque (Kufa), a crescent */
 build('ip3u1', heart(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + palm(230, 370, 1.5) + lantern(660, 1150, 1.3) + mosque(1060, 600, 1.3) + book(1060, 930, 1.2),
   `${mosque(300, 770, 2)}${lantern(600, 760, 2)}${palm(900, 770, 2.2)}${book(1180, 760, 2)}`);
+
+/* Prep 3 · Unit 2 «الإسلام دين وحياة»: lanterns (the game), books (Al-Hashr, the Muwatta), mosque (prayer times), palms (Madinah), a crescent, a heart (trust in Allah) */
+build('ip3u2', lantern(170, 950, 1.4) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + palm(230, 370, 1.5) + mosque(660, 1150, 1.2) + lantern(1060, 600, 1.4) + heart(1060, 930, 1.3),
+  `${lantern(300, 770, 2)}${palm(600, 770, 2.2)}${mosque(900, 770, 2)}${lantern(1180, 760, 2)}`);

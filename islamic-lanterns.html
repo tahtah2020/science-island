@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road of Seven Lanterns · Islamic Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t113156">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Road of Seven Lanterns.</noscript>
+<script src="firebase-config.js?v=20261225t113156"></script>
+<script src="chapters.js?v=20261225t113156"></script>
+<script src="common.js?v=20261225t113156"></script>
+<script src="game_kit.js?v=20261225t113156"></script>
+<script>
+(() => {
+'use strict';
+/* Road of Seven Lanterns «طريق الفوانيس السبعة» · the game of «الإسلام دين وحياة» (Islamic Education Prep 3, unit 2). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): when we stop on the word, is there a madd arid lis-sukun? (lesson 3)
+   Stage 2 (Missions): one value per lesson; every finished mission lights one lantern of the road (7 lanterns)
+   Stage 3 (Speed Round): words that suit a believer or not? (lesson 1)
+   Pictures islamic/assets/ip3b_*.webp and earlier units: places and things only. Never drawn: the Prophet, any companion, Imam Malik, any person. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip2_mushaf', lit: 0 };
+const VW = 420, VH = 280;
+const LAMPS = ['الكلمة الطيبة', 'التقوى', 'الترتيل', 'الصلاة', 'الشورى', 'العلم', 'الثقة بالله'];
+/* the road: seven lanterns on a rope; a lantern shows its name only when its mission is finished */
+function road() {
+  let s = `<path d="M20 4V276" stroke="#8a7443" stroke-width="3" stroke-linecap="round"/>`;
+  LAMPS.forEach((w, i) => {
+    const y = 262 - i * 38, on = i < sc.lit;
+    s += (on ? `<circle cx="20" cy="${y - 8}" r="19" fill="#f7d774" opacity=".45"/>` : '')
+      + `<path d="M13 ${y - 18}L20 ${y - 25}L27 ${y - 18}Z" fill="#b98a2f"/><rect x="12" y="${y - 18}" width="16" height="19" rx="4" fill="${on ? '#ffd55e' : '#5b6b86'}" stroke="#b98a2f" stroke-width="2"/><rect x="10" y="${y + 1}" width="20" height="4" rx="2" fill="#b98a2f"/>`
+      + (on ? `<ellipse cx="20" cy="${y - 8}" rx="3.4" ry="5.6" fill="#f0862e"/>` : '');
+    s += `<rect x="38" y="${y - 21}" width="100" height="28" rx="8" fill="${on ? '#fff3cd' : '#2c4166'}" stroke="${on ? '#e0b64c' : '#4a5f86'}" stroke-width="1.6"${on ? '' : ' stroke-dasharray="5 4"'}/>`;
+    if (on) s += `<text x="88" y="${y - 1}" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="15" fill="#1f3d57">${w}</text>`;
+  });
+  return s;
+}
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#22355a"/>` + road()
+    + `<clipPath id="ph"><rect x="148" y="8" width="264" height="264" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="148" y="8" width="264" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="148" y="8" width="264" height="264" rx="22" fill="none" stroke="#e0b64c" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ip3u2', logo: '🏮', title: ['Road of Seven Lanterns', 'طريق الفوانيس السبعة'], sub: ['Unit 2 · Islam: Religion and Life', 'الوحدة 2 · الإسلام دين وحياة'],
+  bg: 'islamic/assets/bg_ip3u2.svg', bgc: '#e6f0e4', label: ['Road of Seven Lanterns', 'طريق الفوانيس السبعة'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: stopping on the word, madd arid or not? [word, answer, hint, explanation] */
+const YES = 'فيها مد عارض', NO = 'ليس فيها مد عارض';
+const WARM = [
+  ['﴿الْعَالَمِينَ﴾', YES, 'ما الحرف الذي قبل النون الأخيرة؟', 'قبل النون ياء مدية، والنون سكنت للوقف.'],
+  ['﴿أَحَدٌ﴾', NO, 'ابحث عن ألف أو واو أو ياء قبل آخر حرف.', 'الحاء ليست من حروف المد.'],
+  ['﴿نَسْتَعِينُ﴾', YES, 'انظر إلى الحرف قبل الأخير.', 'قبل النون ياء مدية.'],
+  ['﴿الْفَلَقِ﴾', NO, 'انظر إلى الحرف قبل القاف.', 'اللام ليست من حروف المد.'],
+  ['﴿الْمُفْلِحُونَ﴾', YES, 'انظر إلى الحرف قبل النون.', 'قبل النون واو مدية.'],
+  ['﴿الصِّرَاطَ﴾', YES, 'انظر إلى الحرف قبل الطاء.', 'قبل الطاء ألف، والطاء سكنت للوقف.'],
+  ['﴿الْقَمَرُ﴾', NO, 'انظر إلى الحرف قبل الراء.', 'الميم ليست من حروف المد.'],
+  ['﴿السَّمِيعُ﴾', YES, 'انظر إلى الحرف قبل العين.', 'قبل العين ياء مدية.']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, right, hint, why] = WARM[i];
+    set(i % 2 ? 'i5a_mushaf_open' : 'ip2_mushaf');
+    g.say(i === 0 ? T(`Welcome to the road of lanterns! Stop on this word: ${what}. Is there a madd arid?`, `أهلًا بك في طريق الفوانيس! ${P('قف', 'قفي')} على كلمة ${kw(what)}. هل فيها مد عارض للسكون؟`)
+      : T(`Stop on: ${what}`, `${P('قف', 'قفي')} على كلمة ${kw(what)}:`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [YES, NO], correct: right, hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood, lit) {   // lit: this answer lights lantern number lit
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr), reveal: () => { if (lit) { sc.lit = lit; g.paint(); } } });
+}
+async function stage2() {
+  /* Mission 1 · good words */
+  await ask('i6c_pen', 'Mission 1: what do the angels record?', 'المهمة ١: نبدأ الطريق بالكلمة. ماذا تسجل الملائكة من كلام العبد؟', ['كل كلمة يقولها', 'الكلام الطيب فقط', 'كلام الصلاة فقط'], 'Nothing is left out.', '﴿مَا يَلْفِظُ مِن قَوْلٍ﴾: هل استثنت الآية شيئًا؟', 'صح! فلنختر كلماتنا بعناية.', 'point');
+  await ask('ip1c_day_night', 'Why do we not insult time?', 'لا يجوز سب الزمان، لأن الذي يقلب الليل والنهار هو:', ['الله (تعالى)', 'الزمن نفسه', 'حركة الرياح'], 'Who created time?', 'من خالق الزمان ومدبره؟', 'برافو! الزمان مخلوق من مخلوقات الله.');
+  await ask('ip3b_phone_bubbles', 'A question about religion you cannot answer', 'سألك زميل في رسالة عن حكم شرعي لا تعرفه. تكتب له:', ['لا أعلم، اسأل أهل العلم', 'أظنه جائزًا فلا تقلق', 'افعل ما يريحك'], 'Speak only with knowledge.', '﴿وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ﴾', 'صح! أضأنا فانوس «الكلمة الطيبة».', 'think', 1);
+
+  /* Mission 2 · Al-Hashr 11-24 */
+  await ask('ip3b_fort_gate_closed', 'Mission 2: did the hypocrites keep their promise?', 'المهمة ٢: وعد المنافقون بني النضير بالنصرة. هل وفوا بوعدهم؟', ['لا، كانوا كاذبين', 'نعم، خرجوا معهم', 'نعم، قاتلوا معهم'], 'How does verse 11 end?', 'بمَ ختمت الآية ١١ من سورة الحشر؟', 'صح! ﴿وَاللَّهُ يَشْهَدُ إِنَّهُمْ لَكَاذِبُونَ﴾', 'point');
+  await ask('ip3b_cracked_mountain', 'The example of the mountain', 'لو أنزل الله القرآن على جبل لرأيناه خاشعًا متصدعًا. يبين هذا المثل:', ['عظمة القرآن', 'ارتفاع الجبال', 'قدم الصخور'], 'It is about the words, not the rock.', 'المثل عن الكلام المنزل، لا عن الصخر.', 'برافو! فقلوبنا أولى بالخشوع.');
+  await ask('ip3_study_lamp', 'Complete the verse', 'أكمل: ﴿اتَّقُوا اللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ ___﴾', ['لِغَدٍ', 'لِقَوْمٍ', 'لِبَيْتٍ'], 'The Day of Judgement.', 'كلمة تشير إلى يوم القيامة.', 'صح! أضأنا فانوس «التقوى».', 'think', 2);
+
+  /* Mission 3 · the madd */
+  await ask('i5c_mushaf_light', 'Mission 3: what causes the madd arid?', 'المهمة ٣: سبب المد العارض للسكون هو:', ['الوقف على الكلمة', 'همزة بعد حرف المد', 'تشديد أول الكلمة'], 'When does the last letter become silent?', 'متى يسكن الحرف الأخير؟', 'صح! السكون عارض، وليس أصليًّا.', 'point');
+  await ask('ip2_mushaf', 'How many counts for tawassut?', 'مقدار (التوسط) في المد العارض للسكون:', ['أربع حركات', 'حركتان', 'ست حركات'], 'Between two and six.', 'هو بين القصر والطول.', 'برافو!');
+  await ask('i5a_mushaf_open', 'The longest way', 'أطول وجه في المد العارض مقداره ست حركات، واسمه:', ['الطول', 'القصر', 'الإدغام'], 'The opposite of short.', 'عكس القصر.', 'صح! أضأنا فانوس «الترتيل».', 'think', 3);
+
+  /* Mission 4 · times of prayer (the picture is read, not decoration) */
+  await ask('ip3b_sun_high', 'Mission 4: look at the sun in the picture', P('المهمة ٤: انظر إلى الصورة. الشمس في وسط السماء تمامًا. هذا وقت نهي اسمه:', 'المهمة ٤: انظري إلى الصورة. الشمس في وسط السماء تمامًا. هذا وقت نهي اسمه:'), ['الاستواء', 'الشروق', 'الغروب'], 'The sun is neither rising nor setting.', 'ليست الشمس عند الأفق الآن.', 'صح! ثم تزول الشمس ويدخل وقت الظهر.', 'point');
+  await ask('ip3b_rug_dawn', 'Until when after Fajr?', 'لا نصلي النافلة المطلقة بعد صلاة الفجر حتى:', ['تطلع الشمس', 'يؤذن العصر', 'تغرب الشمس'], 'The hadith of Abu Said.', '«ولا صلاة بعد صلاة الفجر حتى…»', 'برافو!');
+  await ask('ip2c_starry_sky', 'Why this rule?', 'من حِكم النهي عن الصلاة عند طلوع الشمس وغروبها:', ['عدم التشبه بعبدة الشمس', 'كثرة عدد الصلوات', 'توفير الجهد'], 'Some people bowed to the sun.', 'من كان يسجد في هذين الوقتين؟', 'صح! صيانة للتوحيد. أضأنا فانوس «الصلاة».', 'think', 4);
+
+  /* Mission 5 · shura */
+  await ask('ip3b_round_table', 'Mission 5: complete the verse', 'المهمة ٥: أكمل: ﴿وَأَمْرُهُمْ ___ بَيْنَهُمْ﴾', ['شُورَىٰ', 'خِلَافٌ', 'سِرٌّ'], 'They ask one another.', 'يسأل بعضهم رأي بعض.', 'صح! صفة من صفات المؤمنين.', 'point');
+  await ask('ip3b_uhud', 'The battle of Uhud', 'كان رأي النبي ' + PBUH + ' في غزوة أُحد البقاء في المدينة، وأراد أغلب الصحابة الخروج، فـ:', ['استجاب لرأيهم', 'خرج وحده', 'ألغى المشاورة'], 'He respected shura.', 'أراد أن يعلم الأمة احترام الشورى.', 'برافو! احترامًا لمبدأ الشورى.');
+  await ask('ip3b_seminar_empty', 'The one who is asked for advice…', 'أكمل الحديث: «الْمُسْتَشَارُ ___»', ['مُؤْتَمَنٌ', 'مُسَافِرٌ', 'مُسْتَعْجِلٌ'], 'He must be honest.', 'يقدم النصيحة بصدق ولا يغش.', 'صح! أضأنا فانوس «الشورى».', 'think', 5);
+
+  /* Mission 6 · Imam Malik (places and things only) */
+  await ask('i5b_madina_palms', 'Mission 6: Imam Malik is the imam of…', 'المهمة ٦: ولد الإمام مالك بن أنس عام ٩٣ هـ في المدينة المنورة، ولُقّب بإمام:', ['دار الهجرة', 'دار الندوة', 'دار الأرقم'], 'Where did the Prophet migrate to?', 'إلى أين انتقل المسلمون من مكة؟', 'صح! المدينة هي دار الهجرة.', 'point');
+  await ask('ip3b_manuscript', 'His famous book', 'كتاب الإمام مالك الذي جمع بين الحديث والفقه:', ['الموطأ', 'الفقه الأكبر', 'الجامع الصحيح'], 'Al-Fiqh al-Akbar is by Abu Hanifah.', '«الفقه الأكبر» درسته مع الإمام أبي حنيفة.', 'برافو!');
+  await ask('i6b_old_books', 'How did he treat hadiths?', 'قبل أن يستدل الإمام مالك بحديث كان:', ['يتحرى صحته', 'يسأل التجار', 'يختصر كلماته'], 'He was very careful.', 'كان شديد الدقة والورع.', 'صح! أضأنا فانوس «العلم».', 'think', 6);
+
+  /* Mission 7 · trust in Allah */
+  await ask('ip3b_nest', 'Mission 7: the bird leaves its nest every morning', 'المهمة ٧: تخرج الطير من عشها كل صباح في طلب رزقها. نتعلم منها:', ['السعي مع التوكل', 'انتظار الرزق', 'ترك العمل'], 'Does the bird stay in the nest?', 'هل تبقى الطير في العش؟', 'صح! «تغدو خماصًا وتروح بطانًا».', 'point');
+  await ask('ip1c_cave_in', 'In the cave', 'قال النبي ' + PBUH + ' لأبي بكر في الغار: «مَا ظَنُّكَ يَا أَبَا بَكْرٍ بِاثْنَيْنِ اللَّهُ ___»', ['ثَالِثُهُمَا', 'رَازِقُهُمَا', 'سَائِلُهُمَا'], 'Allah was with them.', 'الله معهما، فكم صار العدد؟', 'برافو! هذه هي الثقة الكاملة بالله.');
+  await ask('ip1c_medicine', 'When hardship comes…', 'المؤمن إذا أصابته ضراء، كالمرض:', ['صبر وأخذ بالأسباب', 'يئس من الشفاء', 'لام الأيام'], '«He is patient, and it is good for him».', '«فكان خيرًا له»: ماذا فعل؟', 'صح! أضأنا فانوس «الثقة بالله»، واكتمل الطريق!', 'think', 7);
+}
+/* Speed Round: words that suit a believer or not? [sentence, answer, picture] */
+const AD = [['قال لزميله بعد الامتحان: «أحسنت، بارك الله فيك»', 'y', 'ip2b_desk'], ['تأخر القطار فسبّ اليوم كله', 'n', 'ip2_s_train'], ['سُئل عن حكم لا يعرفه فقال: «لا أعلم»', 'y', 'ip2b_hadith_books'],
+  ['سخر من لاعب وقال: «كنت أمزح»', 'n', 'i3_s_ball'], ['شكر البائع بكلمة رقيقة', 'y', 'ip2_market'], ['نشر خبرًا عن جاره قبل أن يتثبت منه', 'n', 'ip1c_two_doors'],
+  ['دعا لزميله المريض بالشفاء', 'y', 'ip1c_medicine'], ['أفتى زملاءه في مسألة لم يدرسها', 'n', 'i6b_old_books']];
+const WHY = { y: T('A good word.', 'كلمة طيبة تنفع الناس.'), n: T('It does not suit a believer.', 'قول لا ينسجم مع أخلاق المؤمن.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  sc.lit = 7; set('ip2c_one_lantern');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Suits ✅', 'يليق ✅'), value: 'y', c: 0 }, { label: T('Does not ✋', 'لا يليق ✋'), value: 'n', c: 2 }],
+    ask: T('Does it suit a believer?', 'هل يليق بالمؤمن؟'),
+    intro: T('Speed Round! Does this suit a believer?', P('جولة السرعة! هل يليق هذا بأخلاق المؤمن؟ اختر بسرعة!', 'جولة السرعة! هل يليق هذا بأخلاق المؤمن؟ اختاري بسرعة!')),
+    think: T('Would this word help or hurt?', 'هل تنفع هذه الكلمة أم تؤذي؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! The road is dark. Every mission you finish lights one lantern.`,
+    P(`أهلًا يا <b>${g.name()}</b>! الطريق مظلم، وفيه سبعة فوانيس. كل مهمة تنهيها تضيء فانوسًا.`,
+      `أهلًا يا <b>${g.name()}</b>! الطريق مظلم، وفيه سبعة فوانيس. كل مهمة تنهينها تضيء فانوسًا.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('The whole road is lit: good words, taqwa, recitation, prayer, shura, knowledge and trust in Allah. Next, try the questions of this unit.',
+      P('أضأت الطريق كله: الكلمة الطيبة، والتقوى، والترتيل، والصلاة، والشورى، والعلم، والثقة بالله. جرّب الآن أسئلة هذه الوحدة.',
+        'أضأتِ الطريق كله: الكلمة الطيبة، والتقوى، والترتيل، والصلاة، والشورى، والعلم، والثقة بالله. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
