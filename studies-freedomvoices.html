@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Voices of Freedom · The National Movement against the British Occupation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t045447">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Voices of Freedom.</noscript>
+<script src="firebase-config.js?v=20261225t045447"></script>
+<script src="chapters.js?v=20261225t045447"></script>
+<script src="common.js?v=20261225t045447"></script>
+<script src="studies/sp3u4_art.js?v=20261225t045447"></script>
+<script src="game_kit.js?v=20261225t045447"></script>
+<script>
+(() => {
+'use strict';
+/* Voices of Freedom · the game of Unit 4, «الحركة الوطنية في مواجهة الاحتلال البريطاني» (Social Studies, Prep 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): the places of the story on the map of northern Egypt (pages 92-96).
+   Stage 2 (Missions): 1 why the revolution started · 2 Qasr al-Nil and Abdeen · 3 the joint notes · 4 the road of the invasion · 5 Egypt under the occupation (lesson 1)
+                       · 6 Mustafa Kamel in Egypt · 7 Mustafa Kamel abroad · 8 Mohamed Farid (lesson 2).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps come from studies/sp3u4_art.js (window.CH_DIAGRAMS + window.NM3); pictures are generated (studies/assets/nm3_*.webp and some mh3_*, 25 Dec 2026),
+   places and things only: no leader, ruler or any real person is drawn. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.NM3;
+const P = (m, f) => G(m, f || m);
+const VW = 320, VH = 320, PW = 320;
+const sc = { mode: 'map', map: 'nmCities', img: 'nm3_abdeen', mark: 'nmDen' };
+const PL = { pic: { plain: true } };
+function render() {
+  const [w, h] = sc.mode === 'photo' ? [PW, 300] : sc.mode === 'mark' ? A.markSize(sc.mark) : A.sizeOf(sc.map), sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let s = `<rect width="${w}" height="${h}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else if (sc.mode === 'mark') s += D.nmMark({ pic: { plain: true, mark: sc.mark } });
+  else s += `<clipPath id="ph"><rect x="20" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp3u4', logo: '📜', title: ['Voices of Freedom', 'أصوات الحرية'], sub: ['Unit 4 · The National Movement against the British Occupation', 'الوحدة 4 · الحركة الوطنية في مواجهة الاحتلال البريطاني'],
+  bg: 'studies/assets/bg_sp3u4.svg', bgc: '#dcefff', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setMark = mark => { Object.assign(sc, { mode: 'mark', mark }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = map => { const R = A.ringDefs(map); return Object.keys(R).map(id => { const r = R[id]; return { id, name: A.NAME[id], ring: `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>` }; }); };
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+/* tap a place on a map */
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, tp(ar)), pose || 'point');
+  await g.spot(rings(map), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture, or over a map with one marked place ('?nmDen'): options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  if (img[0] === '?') setMark(img.slice(1)); else setPhoto(/^mh3_/.test(img) ? img : 'nm3_' + img);
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: the places of the story ---------- */
+async function stage1() {
+  await tapQ('nmCities', 'nmCairo', 'Welcome! Our story starts in the capital. Tap Cairo.', 'أهلًا! حكايتنا بتبدأ من العاصمة. اضغط على رقم القاهرة.',
+    ['On the Nile, just before it splits.', 'على النيل، قبل ما يتفرع لفرعين.'], ['Right!', 'صح! وفيها ميدان عابدين.']);
+  await tapQ('nmCities', 'nmAlex', 'The foreign fleets sailed to this port. Tap Alexandria.', 'الأساطيل الأجنبية اتحركت ناحية الميناء ده. اضغط على رقم الإسكندرية.',
+    ['A big port, west of the Delta.', 'ميناء كبير غرب الدلتا.'], ['Right!', 'برافو! هنشوف إيه اللي حصل هناك.']);
+  await tapQ('nmCities', 'nmPort', 'Tap Port Said, at the northern mouth of the Suez Canal.', 'اضغط على رقم بورسعيد، عند المدخل الشمالي لقناة السويس.',
+    ['On the coast, east of the Delta.', 'على الساحل، شرق الدلتا.'], ['Right!', 'صح! القناة بتبدأ من عندها.']);
+  await tapQ('nmCities', 'nmIsm', 'Tap Ismailia, halfway down the canal.', 'اضغط على رقم الإسماعيلية، في وسط طريق القناة.',
+    ['Go south along the canal from Port Said.', 'انزل مع القناة من بورسعيد للجنوب.'], ['Right!', 'برافو! دلوقتي الخريطة بقت سهلة.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · why the revolution started (lesson 1) */
+  await q('constitution', 'Mission 1: why did Egyptians rise? Sherif Pasha asked the Khedive for…', 'المهمة ١: ليه المصريين ثاروا؟ شريف باشا طلب من الخديو توفيق:',
+    ['نظامًا دستوريًا', 'قروضًا جديدة', 'حكمًا مطلقًا'], ['The ministry answers to a council chosen by the nation.', 'الوزارة تتحاسب قدام مجلس تختاره الأمة.'], ['Right.', 'صح! والخديو رفض، فاستقال شريف باشا.']);
+  await q('mh3_ledgers', 'Riyad Pasha brought back the Dual Control. What did the two controllers get?', 'رياض باشا رجّع المراقبة الثنائية. الرقيبين الأجنبيين أخدوا حق إيه؟',
+    ['الاطلاع على ميزانية الدولة', 'قيادة الجيش المصري', 'تعيين الخديو وعزله'], ['Look at these account books.', 'بص على دفاتر الحسابات دي.'], ['Right.', 'برافو! وبقى للأجانب نفوذ جوه الدولة.']);
+  await q('uniform', 'Why were the Egyptian officers angry with Osman Rifqi?', 'الضباط المصريين كانوا غضبانين من عثمان رفقي ليه؟',
+    ['فضّل الضباط الأتراك', 'فضّل الضباط المصريين', 'زاد عدد الجنود'], ['Who got the promotions?', 'مين اللي كان بياخد الترقيات؟'], ['Right.', 'صح! وده سبب عسكري للثورة.']);
+  await q('mh3_taxcoins', 'Heavy taxes and foreign debts are which kind of cause?', 'الضرائب الباهظة والديون الأجنبية أسباب من أي نوع؟',
+    ['اقتصادية', 'عسكرية', 'سياسية'], ['It is all about money.', 'الموضوع كله فلوس.'], ['Right.', 'برافو! والفلاحين أكتر ناس اتظلموا.']);
+
+  /* Mission 2 · Qasr al-Nil and Abdeen (lesson 1) */
+  await q('nilebarracks', 'Mission 2: the revolution. Soldiers marched to Qasr al-Nil. What did they do?', 'المهمة ٢: الثورة. الجنود اتحركوا لقصر النيل. عملوا إيه؟',
+    ['أنقذوا قادتهم من السجن', 'سلّموا أسلحتهم للخديو', 'طالبوا بعودة عثمان رفقي'], ['Urabi and his friends had been arrested.', 'عرابي وزمايله كانوا اتقبض عليهم.'], ['Right.', 'صح! والخديو اضطر يعفو عنهم.']);
+  await q('abdeen', 'On 9 September 1881 the army and the people came to Abdeen Square. Which one was a demand?', 'يوم ٩ سبتمبر ١٨٨١م الجيش والشعب وصلوا ميدان عابدين. أي واحد من دول كان من المطالب؟',
+    ['تشكيل مجلس نواب', 'زيادة نفوذ الأجانب', 'إلغاء الجيش'], ['They wanted the nation to have a voice.', 'كانوا عايزين الأمة يبقى لها صوت.'], ['Right.', 'برافو! ومعاه عزل وزارة رياض وزيادة الجيش.']);
+  await q('mh3_assembly', 'The Khedive had to agree. What happened in December 1881?', 'الخديو اضطر يوافق. إيه اللي حصل في ديسمبر ١٨٨١م؟',
+    ['انتخابات مجلس النواب', 'نفي أحمد عرابي', 'بيع أسهم القناة'], ['Look at the hall: who sits here?', 'بص على القاعة: مين بيقعد هنا؟'], ['Right.', 'صح! وده كان انتصار للحركة الوطنية.']);
+
+  /* Mission 3 · the joint notes (lesson 1) */
+  await q('mh3_letter', 'Mission 3: the notes. Britain and France sent the First Joint Note. Whom did they support?', 'المهمة ٣: المذكرات. بريطانيا وفرنسا بعتوا المذكرة المشتركة الأولى. أعلنوا تأييدهم لمين؟',
+    ['الخديو توفيق', 'أحمد عرابي', 'مجلس النواب'], ['Not the national movement!', 'مش الحركة الوطنية!'], ['Right.', 'برافو! وده كان تدخل صريح في شئون مصر.']);
+  await q('emptydesk', 'What did the Second Joint Note demand about Urabi?', 'المذكرة المشتركة الثانية طلبت إيه عن أحمد عرابي؟',
+    ['إبعاده ونفيه', 'ترقيته', 'تعيينه رئيسًا للوزراء'], ['They were afraid of his popularity.', 'كانوا خايفين من شعبيته.'], ['Right.', 'صح! والحركة الوطنية رفضت المطالب.']);
+
+  /* Mission 4 · the road of the invasion (lesson 1) */
+  await q('alexfort', 'Mission 4: the war. The British admiral asked Egypt to hand over the forts of Alexandria. What did Egypt say?', 'المهمة ٤: الحرب. قائد الأسطول البريطاني طلب تسليم حصون الإسكندرية. مصر ردت بإيه؟',
+    ['رفضت الإنذار', 'سلّمت الحصون', 'طلبت قرضًا'], ['It held on to its right to defend the homeland.', 'تمسكت بحقها في الدفاع عن الوطن.'], ['Right.', 'برافو! وبعدها الأسطول قصف المدينة.']);
+  await tapQ('nmCities', 'nmKafr', 'The Egyptian army stopped the British here. Tap Kafr al-Dawwar.', 'الجيش المصري صد الإنجليز هنا. اضغط على رقم كفر الدوار.',
+    ['Close to Alexandria, a little inland.', 'قريبة من الإسكندرية، لجوه شوية.'], ['Right!', 'صح! فالإنجليز غيّروا خطتهم.']);
+  await tapQ('nmRoute', 'nmCanal', 'De Lesseps broke his promise and let them pass. Tap that part of the route.', 'دليسبس خالف تعهده وسابهم يعدّوا. اضغط على الجزء ده من الطريق.',
+    ['A waterway from north to south.', 'ممر مائي من الشمال للجنوب.'], ['Right!', 'برافو! دخلوا من ناحية الشرق.']);
+  await tapQ('nmCities', 'nmTell', 'The last battle was here. Tap Tell al-Kebir.', 'المعركة الأخيرة كانت هنا. اضغط على رقم التل الكبير.',
+    ['Between Ismailia and Cairo.', 'بين الإسماعيلية والقاهرة.'], ['Right!', 'صح! الجيش قاتل ببسالة، لكن اتهزم.']);
+  await tapQ('nmWorld', 'nmCey', 'Urabi and the leaders were exiled to Ceylon. Tap the island.', 'عرابي وزعماء الثورة اتنفوا لجزيرة سيلان. اضغط على رقمها.',
+    ['Far to the south-east, in the Indian Ocean.', 'بعيد في الجنوب الشرقي، في المحيط الهندي.'], ['Right!', 'برافو! لكن الكفاح ما وقفش.']);
+
+  /* Mission 5 · Egypt under the occupation (lesson 1) */
+  await q('crates', 'Mission 5: under occupation. What did Britain do to the Egyptian army first?', 'المهمة ٥: تحت الاحتلال. بريطانيا عملت إيه في الجيش المصري في الأول؟',
+    ['قلّصت عدده', 'زادت سلاحه', 'بنت له مصانع'], ['An occupier fears a strong army.', 'المحتل بيخاف من الجيش القوي.'], ['Right.', 'صح! لأن الجيش هو درع الأمان للدولة.']);
+  await q('cottonbales', 'Why did Britain care about growing cotton in Egypt?', 'ليه بريطانيا اهتمت بزراعة القطن في مصر؟',
+    ['لخدمة مصانعها', 'لتطوير مصانع مصر', 'لإغناء الفلاحين'], ['Where is the ship going?', 'السفينة دي رايحة فين؟'], ['Right.', 'برافو! وأهملت الصناعة الوطنية.']);
+  await q('schoolbell', 'What was the result of the occupation’s policy in education?', 'سياسة الاحتلال في التعليم نتيجتها إيه؟',
+    ['انتشار الأمية', 'زيادة البعثات', 'مجانية التعليم'], ['Fewer schools, and no longer free.', 'مدارس أقل، وبمصروفات.'], ['Right.', 'صح! عشان كده الزعماء اهتموا بالتعليم.']);
+
+  /* Mission 6 · Mustafa Kamel in Egypt (lesson 2) */
+  await q('newspapers', 'Mission 6: Mustafa Kamel. What was his newspaper called?', 'المهمة ٦: مصطفى كامل. اسم جريدته إيه؟',
+    ['اللواء', 'الأهرام', 'الأخبار'], ['Its name means «the flag».', 'اسمها معناه الراية.'], ['Right.', 'برافو! نشر فيها خطبه ومقالاته.']);
+  await q('podium', 'He founded the National Party. What was its main demand?', 'أسس الحزب الوطني. مطلبه الأساسي كان إيه؟',
+    ['الجلاء عن مصر', 'زيادة الضرائب', 'مد امتياز القناة'], ['The occupiers must leave.', 'المحتل لازم يمشي.'], ['Right.', 'صح! خروج قوات الاحتلال من البلاد.']);
+  await q('donation', 'Who paid for building the first Egyptian university?', 'مين اللي دفع تكاليف أول جامعة مصرية؟',
+    ['المصريون بتبرعاتهم', 'المعتمد البريطاني', 'شركة القناة'], ['Coins and jewellery from everyone.', 'فلوس ودهب من كل الناس.'], ['Right.', 'برافو! وهي جامعة القاهرة دلوقتي.']);
+
+  /* Mission 7 · Mustafa Kamel abroad (lesson 2) */
+  await tapQ('nmWorld', 'nmFra', 'Mission 7: abroad. He spoke to the deputies of France. Tap France.', 'المهمة ٧: بره مصر. خطب قدام نواب فرنسا. اضغط على رقمها.',
+    ['South of England, across the sea.', 'جنوب إنجلترا، الناحية التانية من البحر.'], ['Right!', 'صح! كان عايز يكسب الرأي العام الأوروبي.']);
+  await q('twopens', 'In 1904 England and France signed the Entente. What did France do next?', 'سنة ١٩٠٤م إنجلترا وفرنسا عقدوا الاتفاق الودي. فرنسا عملت إيه بعده؟',
+    ['تخلت عن الحركة الوطنية', 'حاربت إنجلترا في مصر', 'ساعدت عرابي على العودة'], ['She got influence in Morocco in return.', 'أخدت مقابل: النفوذ في المغرب.'], ['Right.', 'برافو! كل دولة دوّرت على مصلحتها.']);
+  await q('dovecote', 'British officers were hunting pigeons in this village in 1906. What is its name?', 'سنة ١٩٠٦م ضباط إنجليز كانوا بيصطادوا الحمام في القرية دي. اسمها إيه؟',
+    ['دنشواي', 'كفر الدوار', 'التل الكبير'], ['It is in Menoufia.', 'قرية في المنوفية.'], ['Right.', 'صح! ومصطفى كامل فضح اللي حصل قدام أوروبا.']);
+
+  /* Mission 8 · Mohamed Farid (lesson 2) */
+  await q('nightschool', 'Mission 8: Mohamed Farid. For whom did he open night schools?', 'المهمة ٨: محمد فريد. فتح المدارس الليلية لمين؟',
+    ['للفقراء والعمال', 'لأبناء الأمراء', 'للضباط الإنجليز'], ['People who work all day.', 'ناس بتشتغل طول النهار.'], ['Right.', 'برافو! ومجانًا كمان.']);
+  await q('tools', 'He helped set up trade unions. Why?', 'ساعد على إنشاء النقابات. ليه؟',
+    ['لحماية حقوق العمال', 'لمراقبة الصحف', 'لجمع الضرائب'], ['Think of the people who use these tools.', 'فكّر في الناس اللي بتستخدم الأدوات دي.'], ['Right.', 'صح! والعناية بشئونهم.']);
+  await q('mh3_canalships', 'In 1910 the canal company asked for 40 more years. What did Farid do?', 'سنة ١٩١٠م شركة القناة طلبت مد امتيازها ٤٠ سنة. محمد فريد عمل إيه؟',
+    ['قاد حملة وطنية للرفض', 'وافق على الطلب', 'اشترى أسهم الشركة'], ['He used the weapon of awareness.', 'استخدم سلاح الوعي.'], ['Right.', 'برافو! والحكومة اضطرت ترفض الطلب.']);
+  await q('conference', 'Then he travelled to Europe. How did he go on with the struggle?', 'بعدها سافر أوروبا. كمّل كفاحه إزاي؟',
+    ['شارك في مؤتمرات دولية', 'ترك العمل الوطني', 'أيد الاتفاق الودي'], ['Look at the big table.', 'بص على الطاولة الكبيرة.'], ['Right.', 'صح! وفضل يشرح القضية المصرية لآخر عمره.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['كانت مظاهرة عابدين مظاهرة سلمية.', 't', 'abdeen'], ['وقفت بريطانيا وفرنسا على الحياد تجاه الثورة العرابية.', 'f', 'ironclads'], ['دافع الجنود والأهالي معًا عن الإسكندرية.', 't', 'ruinedfort'],
+  ['من أسباب هزيمة التل الكبير نقص الجنود والعتاد.', 't', 'trench'], ['اهتم الاحتلال البريطاني بتطوير الصناعة الوطنية.', 'f', 'mh3_weaving'], ['توسع الاحتلال البريطاني في التعليم العالي.', 'f', 'classroom'],
+  ['وقّعت مصر وبريطانيا اتفاقية الحكم الثنائي للسودان.', 't', 'sudanriver'], ['أسس محمد فريد جريدة اللواء.', 'f', 'mh3_press'], ['تولى محمد فريد رئاسة الحزب الوطني بعد مصطفى كامل.', 't', 'notebook'],
+  ['كانت الصحافة حرة تمامًا في عهد محمد فريد.', 'f', 'newspapers']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${/^mh3_/.test(f) ? f : 'nm3_' + f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('nm3_abdeen');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Let us follow the voices of freedom in Egypt: the Urabi Revolution, the British occupation, then Mustafa Kamel and Mohamed Farid.`,
+    `أهلًا يا <b>${g.name()}</b>! يلا نسمع أصوات الحرية في مصر: الثورة العرابية، وبداية الاحتلال البريطاني، وبعدها كفاح مصطفى كامل ومحمد فريد.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know why the Urabi Revolution started, how the occupation began, and how the national movement fought back. Next, try the questions of this unit.',
+      P('بقيت عارف ليه قامت الثورة العرابية، وإزاي بدأ الاحتلال، وإزاي كافح مصطفى كامل ومحمد فريد. جرّب دلوقتي أسئلة الوحدة.',
+        'بقيتي عارفة ليه قامت الثورة العرابية، وإزاي بدأ الاحتلال، وإزاي كافح مصطفى كامل ومحمد فريد. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
