@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الثانية',
+    items: [
+      { text: 'الوحدة الثانية «مصر في عصر محمد علي وخلفائه»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u2' }] },
+      { text: 'لعبة «بُناة مصر الحديثة»: وصول محمد علي إلى الحكم، وبناء الدولة، وقناة السويس وأزمة الديون', links: [{ label: 'بُناة مصر الحديثة', href: 'studies-modernegypt.html', ch: 'sp3u2' }] }
+    ] },
   { date: '2026-12-24', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الأولى',
     items: [
       { text: 'الوحدة الأولى «الملامح الطبيعية والحضارية لقارات العالم الجديد»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u1' }] },
