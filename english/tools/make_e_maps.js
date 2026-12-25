@@ -229,3 +229,7 @@ build('ep1rev', badge3(120, 880, 1.4, 'p1d_t_keyboard') + badge3(1010, 250, 1.4,
 const IDENT3 = { blobs: ['#d9f0f2', '#fbf3d6', '#efe3fb', '#e2f4dc'], land: [[0, '#d9f0f2'], [.5, '#c9e8df'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#c8e8ee', '#fdf3dc', '#dff1e4'], hill: ['#a5d9c4', '#8ccab6', '#cfe3a0'] };
 build('ep3u1', badge3(120, 880, 1.4, 'p3i_proud_medal') + badge3(1010, 250, 1.4, 'p3i_nour_board') + badge3(190, 330, 1.4, 'p3i_curious_toy') + badge3(640, 1150, 1.3, 'p3i_write') + badge3(1070, 770, 1.4, 'p3i_garden') + badge3(150, 600, 1.2, 'p3i_nour_sketch'),
   `${badge3(300, 760, 1.9, 'p3i_ahmed_mirror')}${badge3(760, 770, 1.7, 'p3i_hala_omar')}${badge3(1180, 770, 1.8, 'p3i_zeina_pot')}`, IDENT3);
+/* Prep 3 · Unit 2 "Communication with Family and Friends" (25 Dec 2026) */
+const COMM3 = { blobs: ['#e2f4dc', '#dbeafb', '#fde6d3', '#fbf3d6'], land: [[0, '#e2f4dc'], [.5, '#cdeac9'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe8f8', '#fdf0dc', '#e2f4dc'], hill: ['#a9dba6', '#8fcb93', '#d5e6a4'] };
+build('ep3u2', badge3(120, 880, 1.4, 'p3c_bench_talk') + badge3(1010, 250, 1.4, 'p3c_garden_team') + badge3(190, 330, 1.4, 'p3c_mona_naglaa') + badge3(640, 1150, 1.3, 'p3c_handshake') + badge3(1070, 770, 1.4, 'p3c_zeina_council') + badge3(150, 600, 1.2, 'p3c_omar_mother'),
+  `${badge3(300, 760, 1.9, 'p3c_family_table')}${badge3(760, 770, 1.7, 'p3c_handshake')}${badge3(1180, 770, 1.8, 'p3c_garden_team')}`, COMM3);

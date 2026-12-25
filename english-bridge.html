@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bridge of Words · Prep 3 · Unit 2 · Communication with Family and Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t083733">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Bridge of Words!</noscript>
+<script src="firebase-config.js?v=20261225t083733"></script>
+<script src="chapters.js?v=20261225t083733"></script>
+<script src="common.js?v=20261225t083733"></script>
+<script src="english/p3_art.js?v=20261225t083733"></script>
+<script src="game_kit.js?v=20261225t083733"></script>
+<script>
+(() => {
+'use strict';
+/* The Bridge of Words · the game of English Prep 3, Unit 2 "Communication with Family and Friends" (ministry book, Prep 3, term 1, pp 28-39).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p3c_*.webp) plus a few of Prep 1-3. The scene is set before every question.
+   Reesho stands on one side of a river, his friends are on the other side: each mission adds one plank to the bridge, and he walks one plank further.
+   Stage 1 (Warm Up): the word that fits the picture.
+   Stage 2 (Missions): 1 Stay Connected · 2 the third conditional · 3 The Silent Dinner · 4 The School Garden Project, Chapter Two · 5 Let's Talk · 6 Staying Close.  ?m=N opens mission N.
+   Stage 3 (Speed Round): is the third conditional sentence right or wrong? */
+const G = SI.G;
+/* Arabic lines are simple formal Arabic; the few words that change for a girl pass through girl() */
+const GIRL = [['انتبه', 'انتبهي'], ['تعلّم', 'تعلّمي'], ['اختر', 'اختاري'], ['تعرّف', 'تعرّفي'], ['اكتب', 'اكتبي'], ['جرّب', 'جرّبي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP3ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'bridge') return bridgeSvg(sc.n || 0);
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep3u2', logo: '💬', title: ['The Bridge of Words', 'جسر التواصل'], sub: ['Unit 2 · Communication with Family and Friends', 'الوحدة 2 · التواصل مع الأسرة والأصدقاء'],
+  bg: 'english/assets/bg_ep3u2.svg', bgc: '#e2f4dc', label: ['Communication words, the third conditional, two stories, a talk and a paragraph', 'كلمات التواصل والحالة الشرطية الثالثة وقصتان وحوار وفقرة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختر الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- The bridge: one plank after every mission ---------- */
+const PLANKS = [['kind words', 'الكلمات الطيبة'], ['calm', 'الهدوء'], ['honesty', 'الصدق'], ['teamwork', 'العمل الجماعي'], ['listening', 'الإنصات'], ['courage', 'الشجاعة']];
+function bridgeSvg(n) {
+  const X0 = 62, W = 36, Y = 196, H = 84;
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#d9eefb"/><path d="M0 186 Q60 150 120 180 T240 176 T340 184 V214 H0Z" fill="#bfe3c4"/>`
+    + `<rect x="0" y="200" width="${VW}" height="100" rx="14" fill="#8fd3ee"/>`;
+  for (const [x, y] of [[90, 290], [150, 212], [210, 288], [250, 210]]) s += `<path d="M${x - 14} ${y}q7 -6 14 0t14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  s += `<path d="M0 190 H50 Q62 190 60 204 L56 300 H14 Q0 300 0 286Z" fill="#8fcb93" stroke="#6fae78" stroke-width="2"/><path d="M340 190 H292 Q278 190 280 204 L284 300 H326 Q340 300 340 286Z" fill="#8fcb93" stroke="#6fae78" stroke-width="2"/>`;
+  s += E.tile('p3c_handshake', 280, 74, 104);
+  s += `<path d="M52 ${Y + 6} H288 M52 ${Y + H - 6} H288" stroke="#a9825a" stroke-width="5" stroke-linecap="round"/>`;
+  PLANKS.forEach(([w], i) => {
+    const x = X0 + i * W, cx = x + W / 2, cy = Y + H / 2;
+    if (i < n) s += `<rect x="${x + 1}" y="${Y}" width="${W - 2}" height="${H}" rx="6" fill="#e0b27a" stroke="#a9825a" stroke-width="2.5"/><text transform="translate(${cx + 5} ${cy}) rotate(-90)" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="14" font-weight="900" fill="${INK}">${w}</text>`;
+    else s += `<rect x="${x + 2}" y="${Y + 2}" width="${W - 4}" height="${H - 4}" rx="6" fill="#ffffff" fill-opacity=".35" stroke="#5f9fbb" stroke-width="2" stroke-dasharray="5 5"/>`;
+  });
+  const rx = n >= 6 ? 262 : n ? X0 + (n - .5) * W : 30, size = n >= 6 ? 84 : 96;
+  s += `<image href="assets/parrot_${n >= 6 ? 'celebrate' : n ? 'thumbs' : 'point'}.png" x="${rx - size / 2}" y="${Y + (n && n < 6 ? 5 : 10) - size}" width="${size}" height="${size}" preserveAspectRatio="xMidYMax meet"/>`;
+  return s;
+}
+async function addPlank(n) {
+  set('bridge', { n });
+  const [en, ar] = PLANKS[n - 1], left = 6 - n;
+  g.say(n < 6 ? T(`Great! The plank ${kw(en)} is on the bridge. ${left} to go!`, `رائع! أُضيف لوح ${L(kw(en))} (${ar}) إلى الجسر. الباقي: ${left}`)
+    : T(`The bridge is complete! The last plank is ${kw(en)}. I can reach my friends now. Thank you!`, `اكتمل الجسر! اللوح الأخير: ${L(kw(en))} (${ar}). الآن أصل إلى أصدقائي. شكرًا لك!`), 'celebrate');
+  await g.next();
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('bridge', { n: 0 });
+  g.say(T('Welcome! My friends are on the other side of the river. Good communication builds bridges! Help me build one. First, warm up: which word fits the picture?', P('أهلًا بك! أصدقائي على الضفة الأخرى من النهر. التواصل الجيد يبني الجسور، فساعدني لنبني جسرًا! أولًا التسخين: اختر الكلمة المناسبة للصورة.', 'أهلًا بكِ! أصدقائي على الضفة الأخرى من النهر. التواصل الجيد يبني الجسور، فساعديني لنبني جسرًا! أولًا التسخين: اختاري الكلمة المناسبة للصورة.')), 'wave');
+  await g.next();
+  const W = [['p3c_siblings', ['siblings', 'classmates', 'parents'], 'siblings', 'They are brothers and a sister at home.', 'هم إخوة وأختهم في البيت.'],
+    ['p3c_bench_talk', ['face-to-face', 'online', 'silent'], 'face-to-face', 'They are together, and they talk.', 'هما معًا في المكان نفسه ويتحدثان.'],
+    ['p3c_awkward', ['awkward', 'supportive', 'cheerful'], 'awkward', 'They are uncomfortable and don’t know what to say.', 'لا يشعران بالراحة ولا يعرفان ماذا يقولان.'],
+    ['p3c_frustrated', ['frustrated', 'calm', 'proud'], 'frustrated', 'The wires don’t open, and he is annoyed.', 'الأسلاك متشابكة وهو متضايق.'],
+    ['p3c_quiet_lib', ['silence', 'laughter', 'argument'], 'silence', 'There is no sound in this room.', 'لا يوجد أي صوت في هذه القاعة.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word fits the picture?', 'أي كلمة تناسب الصورة؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function start(img, en, ar) { set('photo', { img }); g.say(T(en, ar), 'point'); await g.next(); }
+async function mission1() {   // Stay Connected, pp 28-29
+  await start('p3c_family_table', 'Mission 1: what makes relationships strong?', 'المهمة ١: ما الذي يجعل العلاقات قوية؟');
+  await gaps([['p3c_siblings', ['I have three ___:', 'two brothers and a sister.'], ['siblings', 'parents', 'friends'], 'siblings', 'One word for brothers and sisters.', 'كلمة واحدة تعني الإخوة والأخوات.'],
+    ['p3c_family_table', ['A ___ is a strong connection', 'between people.'], ['bond', 'conflict', 'message'], 'bond', 'It has four letters.', 'كلمة من أربعة أحرف.'],
+    ['p1r_encourage', ['To be ___ means giving', 'help or encouragement.'], ['supportive', 'distant', 'upset'], 'supportive', 'She stands beside her sad friend.', 'تقف بجانب صديقتها الحزينة.'],
+    ['p2f_unkind_post', ['Sometimes text messages', 'are ___.'], ['misunderstood', 'supportive', 'respectful'], 'misunderstood', 'She got the wrong idea from the message.', 'فهمت الرسالة فهمًا خاطئًا.'],
+    ['p3c_calm_talk', ['A calm, honest talk helps', 'to ___ a conflict.'], ['resolve', 'cause', 'forget'], 'resolve', 'It means to find a solution.', 'تعني إيجاد حل.']]);
+}
+async function mission2() {   // the third conditional, p 31
+  await start('p3c_train_leave', 'Mission 2: she can’t change the past! If + had + past participle, would have + past participle.', 'المهمة ٢: لا يمكنها تغيير الماضي! نستخدم had ثم التصريف الثالث بعد If، ونستخدم would have ثم التصريف الثالث في النتيجة.');
+  await gaps([['p2g_exam_desk', ['If I ___ studied hard,', 'I’d have passed the exam.'], ['had', 'have', 'has'], 'had', 'After “if” use the past perfect.', 'بعد If نستخدم الماضي التام.'],
+    ['p3c_train_leave', ['If she had left early, she', 'would have ___ the train.'], ['caught', 'catch', 'catching'], 'caught', 'Use the third form of “catch”.', 'نستخدم التصريف الثالث للفعل catch.'],
+    ['p3c_lost_map', ['If we had brought the map, we', '___ have gotten lost.'], ['wouldn’t', 'won’t', 'didn’t'], 'wouldn’t', 'Use the past of “will”.', 'نستخدم ماضي الفعل will.'],
+    ['p3c_car_bump', ['If he had driven carefully,', 'he ___ the accident.'], ['would have avoided', 'will have avoided', 'would avoid'], 'would have avoided', 'The accident is in the past.', 'الحادث وقع في الماضي.'],
+    ['p3c_wrong_shelf', ['If she ___ the', 'instructions, she wouldn’t', 'have done it incorrectly.'], ['had read', 'has read', 'reads'], 'had read', 'It is the if-part of the sentence.', 'هذا هو الجزء الذي يبدأ بكلمة If.'],
+    ['p3c_bus_leave', ['If we had left earlier,', 'we ___ the bus.'], ['would have caught', 'would have catch', 'will catch'], 'would have caught', 'Check the third form of the verb.', 'انتبه إلى التصريف الثالث للفعل.']]);
+}
+async function mission3() {   // The Silent Dinner, pp 32-33
+  await start('p3c_omar_silent', 'Mission 3: Omar is at the dinner table with his parents.', 'المهمة ٣: عمر على مائدة العشاء مع والديه.');
+  await gaps([['p3c_omar_silent', ['The room was filled', 'with ___.'], ['silence', 'music', 'laughter'], 'silence', 'Nobody was talking.', 'لم يكن أحد يتكلم.'],
+    ['p3c_family_busy', ['They became distant because', 'they were busy and ___.'], ['distracted', 'hungry', 'excited'], 'distracted', 'Their phones took their attention.', 'شغلتهم الهواتف عن بعضهم.'],
+    ['p3c_omar_speaks', ['Omar said: “I ___ how we', 'used to talk.”'], ['miss', 'hate', 'forget'], 'miss', 'He wants those days to come back.', 'يتمنى أن تعود تلك الأيام.'],
+    ['p3c_omar_mother', ['His mother said softly:', '“You’re ___.”'], ['right', 'wrong', 'late'], 'right', 'She agreed with him.', 'وافقته على كلامه.'],
+    ['p3c_omar_laugh', ['A few honest words helped', 'the family to ___.'], ['reconnect', 'argue', 'disappear'], 'reconnect', 'It means to be close again.', 'تعني أن يعودوا قريبين من بعضهم.']]);
+}
+async function mission4() {   // The School Garden Project, Chapter Two, pp 34-35
+  await start('p3c_zeina_research', 'Mission 4: Zeina takes responsibility for her garden idea.', 'المهمة ٤: زينة تتحمل مسؤولية فكرتها عن الحديقة.');
+  await gaps([['p3c_zeina_research', ['She researched school gardens and', 'wrote a simple ___.'], ['proposal', 'story', 'song'], 'proposal', 'It is a plan for others to consider.', 'خطة يفكر فيها الآخرون.'],
+    ['p3c_zeina_council', ['She showed ___ by speaking', 'at the student council meeting.'], ['courage', 'weakness', 'anger'], 'courage', 'Her hands were shaking, but she spoke.', 'كانت يداها ترتجفان لكنها تكلمت.'],
+    ['p3c_zeina_laughed', ['Zeina felt hurt, but she', '___ the comment.'], ['ignored', 'wrote', 'liked'], 'ignored', 'She did not let it stop her.', 'لم تسمح له بأن يوقفها.'],
+    ['p3c_zeina_hoda', ['Ms. Hoda liked Zeina’s', '___.'], ['determination', 'distraction', 'silence'], 'determination', 'Zeina did not give up.', 'زينة لم تستسلم.'],
+    ['p3c_nancy_tools', ['Many students had special ___:', 'Nancy was good with tools.'], ['talents', 'problems', 'comments'], 'talents', 'They are natural abilities.', 'هي قدرات طبيعية.'],
+    ['p3c_garden_team', ['The garden became their', '___ project.'], ['shared', 'secret', 'distant'], 'shared', 'It belongs to more than one person.', 'يخص أكثر من شخص.']]);
+}
+async function mission5() {   // Let's Talk, pp 36-37
+  await start('p3c_mona_naglaa', 'Mission 5: Mona and Naglaa talk about a misunderstanding.', 'المهمة ٥: منى ونجلاء تتحدثان عن سوء تفاهم.');
+  await gaps([['p3c_cousins_upset', ['If we had ___ better, we', 'wouldn’t have argued at all.'], ['communicated', 'communicate', 'communicating'], 'communicated', 'After “had” use the past participle.', 'بعد had نستخدم التصريف الثالث.'],
+    ['p3c_sisters_upset', ['If I had been more ___', 'with my sister, we wouldn’t', 'have ended up upset.'], ['honest', 'distant', 'angry'], 'honest', 'Mona didn’t say what she really felt.', 'لم تقل منى ما كانت تشعر به حقًا.'],
+    ['p3i_ahmed_listen', ['Conversation tip:', '___ first, then talk.'], ['Listen', 'Shout', 'Leave'], 'Listen', 'It shows the other person that you care.', 'يوضح للشخص الآخر أنك تهتم به.'],
+    ['p3c_calm_talk', ['“I totally get that” means', '“I completely ___”.'], ['understand', 'forget', 'refuse'], 'understand', 'Your friend’s idea is clear to you.', 'فكرة صديقك واضحة لك.'],
+    ['p3c_cousins_ok', ['Once people talk openly, it’s', 'easier to rebuild the ___.'], ['bond', 'conflict', 'silence'], 'bond', 'It is the connection between people.', 'هي الصلة بين الناس.']]);
+}
+async function mission6() {   // Staying Close + Assessment Corner, pp 38-39
+  await start('p3i_write', 'Mission 6: write about an experience, and learn from it.', 'المهمة ٦: اكتب عن تجربة وتعلّم منها.');
+  await gaps([['p3i_write', ['The paragraph starts', 'with the ___.'], ['introduction', 'closing sentence', 'lesson learned'], 'introduction', 'It tells the reader the topic.', 'توضح الموضوع للقارئ.'],
+    ['p3c_hungry_class', ['If she had eaten her', 'breakfast, she wouldn’t', 'have ___ hungry.'], ['been', 'be', 'was'], 'been', 'Use the third form of “be”.', 'نستخدم التصريف الثالث للفعل be.'],
+    ['p3c_say_sorry', ['It takes ___', 'to say sorry.'], ['courage', 'distance', 'silence'], 'courage', 'It is not easy, but he does it.', 'ليس الأمر سهلًا لكنه يفعله.'],
+    ['p3c_lost_match', ['They would have won the game', 'if they ___ more.'], ['had practiced', 'have practiced', 'would practice'], 'had practiced', 'The if-part comes second here.', 'الجزء الذي يبدأ بكلمة if جاء ثانيًا هنا.'],
+    ['p1s_angry_teacher', ['If I had done my homework, the', 'teacher ___ angry.'], ['wouldn’t have been', 'won’t have been', 'wouldn’t be'], 'wouldn’t have been', 'It is a negative result in the past.', 'نتيجة منفية في الماضي.'],
+    ['p3c_family_table', ['If we had stayed close, life would', 'have been more ___.'], ['meaningful', 'awkward', 'distant'], 'meaningful', 'It means “full of importance”.', 'تعني أن لها قيمة كبيرة.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) { await MISSIONS[i](); await addPlank(i + 1); }
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('bridge', { n: 6 });
+  const buttons = [{ label: 'Right ✓', value: 'r', c: 0 }, { label: 'Wrong ✗', value: 'w', c: 1 }];
+  const IF = 'After “if” use had + past participle.', RES = 'In the result use would have + past participle.', OK = 'If + had + p.p., would have + p.p.';
+  const W = [['If I had gone, I would have met her.', 'r', 'p1r_sad_boy', OK], ['If she had left early, she would have catch the train.', 'w', 'p3c_train_leave', RES], ['If it had rained, we wouldn’t have gone out.', 'r', 'p3i_park_ball', OK],
+    ['If we have brought the map, we wouldn’t have gotten lost.', 'w', 'p3c_lost_map', IF], ['If he had told me, I would have helped.', 'r', 'p3c_heavy_boxes', OK], ['If we had left earlier, we will catch the bus.', 'w', 'p3c_bus_leave', RES],
+    ['If he had driven carefully, he would have avoided the accident.', 'r', 'p3c_car_bump', OK], ['If Ahmed has studied more, he would have passed.', 'w', 'p1s_last_minute', IF], ['If she had eaten breakfast, she wouldn’t have been hungry.', 'r', 'p3c_hungry_class', OK],
+    ['If I had brought my umbrella, I won’t have gotten wet.', 'w', 'p2a_s_wet', RES], ['They would have won if they had practiced more.', 'r', 'p3c_lost_match', OK], ['If we had went to the museum, we would have seen it.', 'w', 'p3i_museum', IF]];
+  const items = W.map(([t, ans, p, why]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Is the sentence right or wrong?', 'هل صيغة الجملة صحيحة أم خاطئة؟'),
+    intro: T('Speed Round! Is the third conditional right or wrong? Look for “had” after “if”, and “would have” in the result. Be quick!', P('جولة السرعة! هل صيغة الحالة الشرطية الثالثة صحيحة أم خاطئة؟ ابحث عن had بعد if، وعن would have في النتيجة. بسرعة!', 'جولة السرعة! هل صيغة الحالة الشرطية الثالثة صحيحة أم خاطئة؟ ابحثي عن had بعد if، وعن would have في النتيجة. بسرعة!')),
+    think: T('Right or wrong?', 'صحيحة أم خاطئة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! A river is between me and my friends. Good words build bridges: every mission adds a new plank. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! بيني وبين أصدقائي نهر. الكلمات الطيبة تبني الجسور: كل مهمة تضيف لوحًا جديدًا. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')), text: T('The bridge is complete! You know the words of communication, the third conditional, and the stories of Omar, Zeina and Naglaa. Next, try the questions of this unit.', P('اكتمل الجسر! صرت تعرف كلمات التواصل، والحالة الشرطية الثالثة، وقصص عمر وزينة ونجلاء. بعد ذلك جرّب أسئلة الوحدة.', 'اكتمل الجسر! صرتِ تعرفين كلمات التواصل، والحالة الشرطية الثالثة، وقصص عمر وزينة ونجلاء. بعد ذلك جرّبي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
