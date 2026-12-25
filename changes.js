@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'مراجعة الترم للتربية الإسلامية للصف الثالث الإعدادي (مقفلة)',
+    items: [
+      { text: 'بطاقة «مراجعة الترم» مقفلة 🔒: الضغط عليها يعرض رابط قناة متفوّق على تليجرام', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ip3u3' }] }
+    ] },
   { date: '2026-12-25', title: 'التربية الإسلامية للصف الثالث الإعدادي: الوحدة الثالثة',
     items: [
       { text: 'الوحدة الثالثة «تحمل المسئولية في الإسلام»: سبعة دروس، و304 أسئلة، وتلميح لكل سؤال', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ip3u3' }] },

@@ -1395,6 +1395,12 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip3u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip3u3.svg', quizBg: 'islamic/assets/bg_ip3u3.svg',
     questionsAr: 'islamic/questions_ip3u3_ar.js', art: 'islamic/ip3u3_art.js' },
+  { id: 'ip3rev', subject: 'islamic', grade: 'p3', n: 4, review: true, topics: true, title: 'Term Review', titleAr: 'مراجعة الترم', icon: '🏆', tint: '#fdf0c8', ready: false,
+    lessons: ['Unit 1 · Islamic Values for the Individual and Society', 'Unit 2 · Islam, Religion and Life', 'Unit 3 · Bearing Responsibility in Islam'],
+    lessonsAr: ['الوحدة 1 · قيم الإسلام في بناء الفرد والمجتمع', 'الوحدة 2 · الإسلام دين وحياة', 'الوحدة 3 · تحمل المسئولية في الإسلام'],
+    questionsAr: 'islamic/questions_ip3rev_ar.js', art: 'islamic/ip3u3_art.js', bookOrder: true, questMax: 28,
+    map: { img: 'islamic/assets/map_ip3rev.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'left']] },
+    cover: 'islamic/assets/map_ip3rev.svg', quizBg: 'islamic/assets/bg_ip3rev.svg' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

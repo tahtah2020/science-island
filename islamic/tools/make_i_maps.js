@@ -156,3 +156,7 @@ build('ip3u2', lantern(170, 950, 1.4) + book(470, 1170, 1.3) + crescent(1000, 30
 /* Prep 3 · Unit 3 «تحمل المسئولية في الإسلام»: palms (the tree game), books (Al-Mujadila, Al-Risala), a crescent and a lantern (fasting), a mosque, a heart (mercy) */
 build('ip3u3', palm(170, 950, 1.5) + book(470, 1170, 1.3) + crescent(1000, 300, 1.3) + lantern(230, 370, 1.4) + heart(660, 1150, 1.4) + mosque(1060, 600, 1.2) + palm(1060, 930, 1.4),
   `${palm(300, 770, 2.2)}${mosque(600, 770, 2)}${book(900, 770, 2)}${palm(1180, 760, 2.2)}`);
+
+/* Prep 3 · term review: a sign of each unit (book, crescent, scales of words: lantern, palm, heart) round the mosque */
+build('ip3rev', book(190, 1000, 1.5) + lantern(1000, 290, 1.5) + palm(240, 340, 1.4) + heart(660, 1150, 1.4) + mosque(1060, 520, 1.3) + crescent(1010, 980, 1.4),
+  `${book(300, 770, 2)}${mosque(620, 770, 2.2)}${lantern(910, 760, 2)}${palm(1180, 760, 2.2)}`);

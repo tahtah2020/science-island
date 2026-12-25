@@ -1764,7 +1764,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     if (tgOpen) return tgOpen;
     o = o || {};
     [['rt-css', RATE_CSS], ['tg-css', TG_CSS]].forEach(([id, css]) => { if (!document.getElementById(id)) { const st = document.createElement('style'); st.id = id; st.textContent = css; document.head.appendChild(st); } });
-    const joined = tgJoined();
+    const joined = tgJoined() && !o.link;   // o.link: always show the channel button (a locked term review)
     tgMark('seen'); tgEvent('telegram_shown', from);
     return (tgOpen = new Promise(res => {
       const back = document.activeElement, ov = document.createElement('div'); ov.className = 'rt-ov';
@@ -1804,8 +1804,10 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     }));
   }
   /* a child tapped a chapter that is not open yet: Reesho says it is coming, and where the news will be */
-  function tgSoon(title) {
+  function tgSoon(title, review) {
     const t = `<b>${esc(title || '')}</b>`;
+    if (review) return tgAsk('soon', { asked: true, link: true,   // a locked term review (owner, 25 Dec 2026): the lock and the channel link
+      html: T(`🔒 ${t} is locked for now. We will announce its opening on the <b>Motafawek</b> channel on Telegram.`, `🔒 ${t} مقفلة الآن. سنعلن عن فتحها في قناة <b>متفوّق</b> على تليجرام.`) });
     return tgAsk('soon', { asked: true, html: tgJoined()
       ? T(`${t} is coming soon! I will announce it on the Telegram channel.`, `${t} جاي قريب! هنعلن عنه في قناة تليجرام.`)
       : T(`${t} is coming soon! Want to know as soon as it opens? Ask Mum or Dad to follow the <b>Motafawek</b> channel on Telegram.`,
