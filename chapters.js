@@ -1220,7 +1220,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep3u5.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-backpack.html', name: "The Backpack Lab", nameAr: "معمل الحقيبة", icon: '🎒', hint: 'Reesho wants to design a school backpack! Every mission adds one improvement: comfort, space, weight, safety, and style. Learn the words of design thinking, use sequence adverbs and imperatives, read about Omar and Karim and the end of Zeina’s garden, then race the Speed Round: right or wrong?', hintAr: 'ريشو يريد تصميم حقيبة مدرسية! كل مهمة تضيف تحسينًا: الراحة والمساحة والوزن والأمان والشكل. تعلّم كلمات التفكير التصميمي، واستخدم ظروف الترتيب والأمر والنهي، واقرأ عن عمر وكريم ونهاية قصة حديقة زينة، ثم جولة السرعة: صحيحة أم خاطئة؟' },
     map: { img: 'english/assets/map_ep3u5.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep3u5.svg', quizBg: 'english/assets/bg_ep3u5.svg' },
-  { id: 'ep3u6', subject: 'english', grade: 'p3', n: 6, title: 'Why Do We Like Stories?', titleAr: 'لماذا نحب القصص؟', icon: '📖', tint: '#fde6d3', ready: false,
+  { id: 'ep3u6', subject: 'english', grade: 'p3', n: 6, title: 'Why Do We Like Stories?', titleAr: 'لماذا نحب القصص؟', icon: '📖', tint: '#fde6d3', ready: true,
     lessons: ['The Power of Stories', 'The Story That Helped Me', 'Elements of A Story', 'Story Time: The School Garden Project (Chapter Six)', 'Let’s Talk', 'My Own Story'],
     lessonsAr: ['قوة القصص', 'القصة التي ساعدتني', 'عناصر القصة', 'وقت القصة: مشروع حديقة المدرسة (الفصل السادس)', 'لنتحدث', 'قصتي الخاصة'],
     questions: 'english/questions_ep3u6.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,

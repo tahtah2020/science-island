@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الإنجليزية · الصف الثالث الإعدادي: الوحدة السادسة',
+    items: [
+      { text: 'الوحدة السادسة «Why Do We Like Stories?»: ستة دروس، و205 صياغة بصور وتلميحات، والكلام المنقول وعناصر القصة', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u6' }] },
+      { text: 'لعبة «كتاب قصة ريشو»: كل مهمة تضيف صفحة مصورة إلى قصة الثعلب والغراب', links: [{ label: 'كتاب قصة ريشو', href: 'english-storybook.html', ch: 'ep3u6' }] }
+    ] },
   { date: '2026-12-25', title: 'مراجعة الترم للتربية الإسلامية للصف الثالث الإعدادي (مقفلة)',
     items: [
       { text: 'بطاقة «مراجعة الترم» مقفلة 🔒: الضغط عليها يعرض رابط قناة متفوّق على تليجرام', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ip3u3' }] }
