@@ -458,7 +458,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = SI.esc, T = SI.T, G = SI.G, AR = SI.isAr();
 /* owner, 22 Dec 2026: monthly tests and the final review speak formal Arabic only (no colloquial). F(formal, usual) picks the wording on the shared question screens. */
-const FORMAL = /^#exam\b/.test(location.hash), F = (formal, usual) => FORMAL ? formal : usual;
+const FORMAL = /^#exam\b/.test(location.hash) || !!(SI.chapter() || {}).review, F = (formal, usual) => FORMAL ? formal : usual;
 
 /* ---------- per-player review schedule (Leitner boxes), sound, mute ---------- */
 const CH = SI.chapter() || {};                             // the chapter being played (questions come from CH.questions)
@@ -1526,9 +1526,9 @@ async function playList(list, label, resume) {
     } else if (i === 0 && label === 'rescue') {
       say(T('Every right answer cuts one string. Let’s free your fish!', G('كل إجابة صح بتقطع خيط. يلّا نحرّر سمكتك!', 'كل إجابة صح بتقطع خيط. يلّا نحرّري سمكتك!')), 'point');
     } else if (i === 0) {
-      say(label === 'review' ? T('Let’s practise the tricky ones again!', 'يلّا نراجع الأسئلة الصعبة تاني!') : label === 'daily' ? T('Five quick ones. Let’s go!', 'خمسة سريعين. يلّا بينا!') : T('Read carefully and have fun!', G('اقرأ كويس واستمتع!', 'اقري كويس واستمتعي!')), 'point');
+      say(label === 'review' ? T('Let’s practise the tricky ones again!', F('هيا نراجع الأسئلة الصعبة مرة أخرى!', 'يلّا نراجع الأسئلة الصعبة تاني!')) : label === 'daily' ? T('Five quick ones. Let’s go!', F('خمسة أسئلة سريعة. هيا بنا!', 'خمسة سريعين. يلّا بينا!')) : T('Read carefully and have fun!', F(G('اقرأ جيدًا واستمتع!', 'اقرئي جيدًا واستمتعي!'), G('اقرأ كويس واستمتع!', 'اقري كويس واستمتعي!'))), 'point');
     } else {
-      say(q.mode === 'timed' ? T('Quick one! Watch the timer.', 'سؤال سريع! خلّي بالك من الوقت.') : q.style === 'story' ? T('Read the story first.', G('اقرأ القصة الأول.', 'اقري القصة الأول.')) : T('You can do it!', G('إنت تقدر!', 'إنتي تقدري!')), 'think');
+      say(q.mode === 'timed' ? T('Quick one! Watch the timer.', F(G('سؤال سريع! انتبه إلى الوقت.', 'سؤال سريع! انتبهي إلى الوقت.'), 'سؤال سريع! خلّي بالك من الوقت.')) : q.style === 'story' ? T('Read the story first.', G('اقرأ القصة الأول.', 'اقري القصة الأول.')) : T('You can do it!', F(G('أنت تستطيع!', 'أنتِ تستطيعين!'), G('إنت تقدر!', 'إنتي تقدري!'))), 'think');
     }
     header(q, i, list.length, results);
     if (label === 'rescue') RESCUE.count();

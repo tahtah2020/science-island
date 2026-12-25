@@ -131,3 +131,6 @@ build('sp3u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.8, 'tree') + bld(1000, 28
 /* Prep 3 Unit 4 «الحركة الوطنية في مواجهة الاحتلال البريطاني»: schools, the university library, mosques and houses of Cairo */
 build('sp3u4', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'library') + bld(1000, 280, 1.6, 'school') + bld(250, 330, 1.6, 'mosque') + bld(660, 1140, 1.5, 'house') + bld(1060, 480, 1.4, 'tree'),
   `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'library')}${bld(760, 770, 2, 'mosque')}`);
+/* Prep 3 term review «المراجعة العامة»: one building for each unit, with compass roses */
+build('sp3rev', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 280, 1.6, 'factory') + bld(250, 330, 1.6, 'tree') + bld(660, 1140, 1.5, 'library') + bld(1060, 480, 1.4, 'mosque'),
+  `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'library')}${bld(760, 770, 2, 'museum')}`);

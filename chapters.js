@@ -931,6 +931,13 @@ window.CHAPTERS = [
     game: { href: 'studies-freedomvoices.html', name: 'Voices of Freedom', nameAr: 'أصوات الحرية', icon: '📜', hint: 'Join the Urabi Revolution at Abdeen, trace the road of the invasion, then fight with words beside Mustafa Kamel and Mohamed Farid!', hintAr: 'شارك في مظاهرة عابدين، وتتبّع خط سير القوات البريطانية، ثم كافح بالكلمة مع مصطفى كامل ومحمد فريد!' },
     map: { img: 'studies/assets/map_sp3u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'studies/assets/map_sp3u4.svg', quizBg: 'studies/assets/bg_sp3u4.svg' },
+  /* Prep 3 Studies term review (book pages 108-111, 25 Dec 2026): lesson = the unit; every one of the 105 book items is asked. Built like ep1rev. */
+  { id: 'sp3rev', subject: 'studies', grade: 'p3', n: 5, review: true, topics: true, title: 'Term Review', titleAr: 'مراجعة الترم', icon: '🏆', tint: '#fdf0c8', ready: true,
+    lessons: ['Unit 1 · The New World Continents', 'Unit 2 · Egypt under Muhammad Ali and His Successors', 'Unit 3 · Ecosystems of the New World', 'Unit 4 · The National Movement'],
+    lessonsAr: ['الوحدة 1 · الملامح الطبيعية والحضارية لقارات العالم الجديد', 'الوحدة 2 · مصر في عصر محمد علي وخلفائه', 'الوحدة 3 · النظم البيئية في قارات العالم الجديد', 'الوحدة 4 · الحركة الوطنية في مواجهة الاحتلال البريطاني'],
+    questionsAr: 'studies/questions_sp3rev_ar.js', art: 'studies/sp3rev_art.js', bookOrder: true, questMax: 28,
+    map: { img: 'studies/assets/map_sp3rev.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'left']] },
+    cover: 'studies/assets/map_sp3rev.svg', quizBg: 'studies/assets/bg_sp3rev.svg' },
 
 
   /* English · Grade 4 · Term 1 (ministry book "English Primary 4", 2026/2027). One English book for both tracks:
