@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الأولى',
+    items: [
+      { text: 'الوحدة الأولى «Personal Identity»: ستة دروس بأسئلة وصور وتلميحات، ومراجعة تمهيدية إثرائية', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u1' }] },
+      { text: 'لعبة «خريطة هويتي»: كلمات الهوية، والمضارع التام المعلوم والمجهول، وقصتا نور وزينة', links: [{ label: 'خريطة هويتي', href: 'english-identitymap.html', ch: 'ep3u1' }] }
+    ] },
   { date: '2026-12-25', title: 'مراجعة الترم: دراسات الصف الثالث الإعدادي',
     items: [
       { text: 'كل أسئلة المراجعة العامة في الكتاب (ص 108–111): 105 بنود، مع أسئلة من الوحدات الأربع، ولكل سؤال تلميح' },
