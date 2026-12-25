@@ -1,0 +1,305 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright daylight. Square picture. Modern everyday Egyptian setting. Absolutely no text, no letters, no numbers, no logos, nothing written on any screen, sign, book or board. Ordinary realistic objects: NO faces, NO eyes, NO mouths on any object, machine or robot. No pyramids, no hieroglyphs. People are Egyptian with dark hair.",
+ "images": [
+  {
+   "file": "p3a_vacuum",
+   "seed": 7100,
+   "n": 1,
+   "prompt": "a round flat black robot vacuum cleaner cleaning the carpet of a tidy living room. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_dog",
+   "seed": 7103,
+   "n": 3,
+   "prompt": "a robot dog made of white metal parts walking on the grass in a park beside a happy Egyptian boy about twelve. The robot dog's head is a plain smooth white box with a blank dark front: NO eyes, NO mouth, NO face.",
+   "ref": null
+  },
+  {
+   "file": "p3a_factory",
+   "seed": 7106,
+   "n": 1,
+   "prompt": "an orange industrial robot arm in a factory putting green bottles into a cardboard box on a moving belt. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_hospital",
+   "seed": 7109,
+   "n": 2,
+   "prompt": "a hospital room: a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor rolls on wheels and brings a tray with a medicine bottle and a glass of water to a grown-up man lying in a hospital bed.",
+   "ref": null
+  },
+  {
+   "file": "p3a_surgery",
+   "seed": 7112,
+   "n": 2,
+   "prompt": "a clean hospital operating room: two grown-up surgeons in green gowns, green caps and masks stand beside a patient completely covered with a green sheet, and a white robot arm hangs above. No blood.",
+   "ref": null
+  },
+  {
+   "file": "p3a_car",
+   "seed": 7115,
+   "n": 2,
+   "prompt": "a white modern car driving by itself in a city street, seen from the front and side; the driver's seat behind the steering wheel is completely EMPTY, nobody in the car.",
+   "ref": null
+  },
+  {
+   "file": "p3a_drone",
+   "seed": 7118,
+   "n": 2,
+   "prompt": "a small grey drone with four propellers flying and carrying a brown cardboard box above the front door of a house. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_sad_boy",
+   "seed": 7121,
+   "n": 2,
+   "prompt": "an Egyptian boy about fourteen sits sadly on a sofa with his head down, and a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor stands still beside him, not touching him.",
+   "ref": null
+  },
+  {
+   "file": "p3a_engineers",
+   "seed": 7124,
+   "n": 2,
+   "prompt": "two grown-up Egyptian men about thirty in shirts sit at a table with a laptop connected by a cable to a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor. They are programming it. Workshop with tools.",
+   "ref": null
+  },
+  {
+   "file": "p3a_shop",
+   "seed": 7127,
+   "n": 2,
+   "prompt": "a bright shop window with one shiny white robot on display with a blank dark visor, NO eyes, NO face, and an Egyptian man outside looking with surprise at his small wallet.",
+   "ref": null
+  },
+  {
+   "file": "p3a_compose",
+   "seed": 7130,
+   "n": 1,
+   "prompt": "an Egyptian boy about fourteen sitting at an electric piano with headphones and a laptop, making music in his room.",
+   "ref": null
+  },
+  {
+   "file": "p3a_exam_check",
+   "seed": 7133,
+   "n": 1,
+   "prompt": "a grown-up Egyptian man teacher about forty with a moustache sits at a desk with a pile of papers and a red pen, checking them.",
+   "ref": null
+  },
+  {
+   "file": "p3a_essays",
+   "seed": 7136,
+   "n": 1,
+   "prompt": "a grown-up Egyptian man teacher about forty with a moustache giving a paper back to a boy student at his desk in a classroom.",
+   "ref": null
+  },
+  {
+   "file": "p3a_fix_car",
+   "seed": 7139,
+   "n": 1,
+   "prompt": "a grown-up Egyptian father about forty with a moustache standing beside his blue car with the hood open, holding a wrench in his hand.",
+   "ref": null
+  },
+  {
+   "file": "p3a_engineer",
+   "seed": 7142,
+   "n": 1,
+   "prompt": "a grown-up Egyptian man engineer about thirty-five with a yellow helmet looking at a big water machine with pipes, a tool in his hand, a small puddle on the floor.",
+   "ref": null
+  },
+  {
+   "file": "p3a_event",
+   "seed": 7145,
+   "n": 2,
+   "prompt": "a school hall decorated with coloured paper flags and rows of chairs, five Egyptian students walking in through the door happily; the girls wear long-sleeved tops and long skirts down to their ankles.",
+   "ref": null
+  },
+  {
+   "file": "p3a_clean_room",
+   "seed": 7148,
+   "n": 1,
+   "prompt": "an untidy bedroom with clothes and toys on the floor and an unmade bed, a broom and a bucket beside the door. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_lunch",
+   "seed": 7151,
+   "n": 1,
+   "prompt": "a dining table set for lunch with rice, chicken, salad and bread and four empty plates, sunny window. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_post_letter",
+   "seed": 7154,
+   "n": 1,
+   "prompt": "a hand holding a plain white envelope in front of a red post box in a street.",
+   "ref": null
+  },
+  {
+   "file": "p3a_manager",
+   "seed": 7157,
+   "n": 1,
+   "prompt": "a grown-up Egyptian man manager about forty-five in a suit sitting at an office desk typing on a laptop beside a folder with papers.",
+   "ref": null
+  },
+  {
+   "file": "p3a_sara_door",
+   "seed": 7160,
+   "n": 3,
+   "prompt": "a classroom seen from the back: Sara, an Egyptian girl about fourteen with a long dark braid, a white school shirt and a long navy skirt down to her ankles, stands in the doorway with wide surprised eyes; at the front of the room beside an empty green board stands a tall shiny silver robot teacher whose head is a smooth plain rounded silver helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor.",
+   "ref": null
+  },
+  {
+   "file": "p3a_confused",
+   "seed": 7163,
+   "n": 2,
+   "prompt": "four Egyptian students about fourteen at their school desks, seen from the front, with puzzled faces, one scratching his head and one with a hand on the chin. Boys in white shirts, the girl in a white shirt and a long skirt.",
+   "ref": null
+  },
+  {
+   "file": "p3a_sara_tablet",
+   "seed": 7166,
+   "n": 2,
+   "prompt": "Sara, an Egyptian girl about fourteen with a long dark braid, a white school shirt and a long navy skirt down to her ankles, sits at a school desk writing in a notebook next to a tablet.",
+   "ref": null
+  },
+  {
+   "file": "p3a_nader_math",
+   "seed": 7169,
+   "n": 2,
+   "prompt": "Nader, an Egyptian boy about fourteen with short curly dark hair, a white school shirt and navy trousers, sits at a school desk playing happily on a tablet that shows only simple coloured cubes and circles.",
+   "ref": null
+  },
+  {
+   "file": "p3a_homework",
+   "seed": 7172,
+   "n": 2,
+   "prompt": "at a teacher's desk a tall shiny silver robot teacher whose head is a smooth plain rounded silver helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor holds a student's open notebook, and an Egyptian boy in a white school shirt waits beside the desk.",
+   "ref": null
+  },
+  {
+   "file": "p3a_tired",
+   "seed": 7175,
+   "n": 3,
+   "prompt": "in a classroom an Egyptian girl about fourteen in a white shirt and a long navy skirt sits at her desk with her head resting on her hand, tired and sad, while a tall shiny silver robot teacher whose head is a smooth plain rounded silver helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor stands at the front pointing at the empty green board.",
+   "ref": null
+  },
+  {
+   "file": "p3a_teacher_back",
+   "seed": 7178,
+   "n": 2,
+   "prompt": "a kind grown-up Egyptian man teacher about forty with a moustache walks into a classroom smiling, and four happy students at their desks wave to him. The girls wear long skirts down to their ankles.",
+   "ref": null
+  },
+  {
+   "file": "p3a_donations",
+   "seed": 7181,
+   "n": 2,
+   "prompt": "Zeina, an Egyptian girl about fourteen with brown skin, round glasses, dark hair in a ponytail, a light blue school shirt and long loose navy trousers that cover the whole legs down to the shoes, holding a plain wooden donation box, talks politely to a grown-up Egyptian shopkeeper about fifty with a moustache in front of his vegetable shop, and he puts his hand in his pocket.",
+   "ref": null
+  },
+  {
+   "file": "p3a_rain_garden",
+   "seed": 7184,
+   "n": 1,
+   "prompt": "heavy rain on a small school garden: wooden boxes full of mud and water, small green plants bent and dying, grey sky. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_amal_upset",
+   "seed": 7187,
+   "n": 3,
+   "prompt": "heavy rain has stopped in a muddy school garden: Amal, an Egyptian girl about fourteen without glasses, dark hair tied back, a light blue school shirt and long loose navy trousers that cover the whole legs down to the shoes, looks down very sadly at a dead plant in a pot; Zeina, an Egyptian girl about fourteen with brown skin, round glasses, dark hair in a ponytail, a light blue school shirt and long loose navy trousers that cover the whole legs down to the shoes, stands beside her with a kind face and a hand on her shoulder. Two girls only.",
+   "ref": null
+  },
+  {
+   "file": "p3a_plant_book",
+   "seed": 7190,
+   "n": 2,
+   "prompt": "two Egyptian schoolgirls about fourteen at a library table reading a big open book with pictures of green plants: Zeina, an Egyptian girl about fourteen with brown skin, round glasses, dark hair in a ponytail, a light blue school shirt and long loose navy trousers that cover the whole legs down to the shoes; and a girl in a light blue shirt, long navy skirt and white hijab. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, NO inner cap.",
+   "ref": null
+  },
+  {
+   "file": "p3a_watering",
+   "seed": 7193,
+   "n": 2,
+   "prompt": "a school garden with wooden boxes of young green plants and thin black water pipes running along the plants, drops of water falling on the soil, sunny day. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_proud_garden",
+   "seed": 7196,
+   "n": 2,
+   "prompt": "four Egyptian schoolgirls about fourteen in light blue school shirts and long loose navy trousers down to the shoes stand proudly smiling in front of a beautiful green school garden with flowers and vegetables. One of them has round glasses and a ponytail.",
+   "ref": null
+  },
+  {
+   "file": "p3a_eman_ali",
+   "seed": 7199,
+   "n": 3,
+   "prompt": "Eman, an Egyptian schoolgirl about fourteen in a white shirt, a long blue skirt down to her ankles and a light blue hijab, holds a sheet with a simple drawing of a robot and talks to Ali, an Egyptian boy about fourteen in a light grey shirt and jeans, in a sunny school corridor. Two people only. She wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all, NO inner cap.",
+   "ref": null
+  },
+  {
+   "file": "p3a_home_robot",
+   "seed": 7202,
+   "n": 2,
+   "prompt": "in a home kitchen a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor carries clean plates to a table, a family house, no people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_control",
+   "seed": 7205,
+   "n": 2,
+   "prompt": "a grown-up Egyptian man about thirty-five in a blue shirt holds a remote control with one big red button and watches a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor lifting a box.",
+   "ref": null
+  },
+  {
+   "file": "p3a_future_class",
+   "seed": 7208,
+   "n": 2,
+   "prompt": "a bright modern classroom: an Egyptian man teacher about forty and a white helper robot whose head is a smooth plain rounded white helmet with a completely blank solid dark blue visor: absolutely NO eyes, NO mouth, NO face, no lights on the visor stand together near an empty white board, students seen from behind at their desks.",
+   "ref": null
+  },
+  {
+   "file": "p3a_safe_laptop",
+   "seed": 7211,
+   "n": 1,
+   "prompt": "a laptop on a desk with a big golden padlock on its screen and a blue shield behind it. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_medicines",
+   "seed": 7214,
+   "n": 1,
+   "prompt": "a clean laboratory table with small glass bottles of coloured medicine, white pills in a dish and a microscope. No people.",
+   "ref": null
+  },
+  {
+   "file": "p3a_nader_email",
+   "seed": 7217,
+   "n": 2,
+   "prompt": "Nader, an Egyptian boy about fourteen with short curly dark hair, a white school shirt and navy trousers, sits at a desk at home typing on a laptop, evening lamp.",
+   "ref": null
+  },
+  {
+   "file": "p3a_nader_airport",
+   "seed": 7220,
+   "n": 2,
+   "prompt": "Nader, an Egyptian boy about fourteen with short curly dark hair, a white school shirt and navy trousers, stands in an airport hall with a suitcase, a big plane outside the window.",
+   "ref": null
+  },
+  {
+   "file": "p3a_rules",
+   "seed": 7223,
+   "n": 1,
+   "prompt": "four grown-up Egyptian people in a meeting room around a table with papers and pens, talking seriously: three men in suits only and one man standing. No women.",
+   "ref": null
+  }
+ ]
+}
