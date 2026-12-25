@@ -3,7 +3,8 @@
    a few pictures of Prep 1 and Prep 2 are used again (p1r_*, p1s_*, p1g_*, p2g_*).
      Unit 2 "Communication with Family and Friends" (25 Dec 2026): p3c_*.webp (job ep3u2).
      Unit 3 "Artificial Intelligence" (25 Dec 2026): p3a_*.webp (job ep3u3); robots have no face and no eyes.
-     Tap pictures: feel6 (Unit 1), comm6 (Unit 2), ai6 (Unit 3).   photo: q.pic.src = ['p3i_museum', …], one to three pictures side by side for a single question.
+     Unit 4 "Screen Time" (25 Dec 2026): p3t_*.webp (job ep3u4); phones have no face and no eyes.
+     Tap pictures: feel6 (Unit 1), comm6 (Unit 2), ai6 (Unit 3), time6 (Unit 4).   photo: q.pic.src = ['p3i_museum', …], one to three pictures side by side for a single question.
    Every fig honours q.pic.plain (inner markup only, for the game scene) and q.pic.only = [ids]. Screen-reader names describe the picture, never the answer. */
 (function () {
   'use strict';
@@ -34,7 +35,10 @@
     cmDist: ['p1l_distracted', 'a boy looking at a television while his book is open'], cmText: ['p2e_emoji_chat', 'a boy alone on a sofa with a phone'],
     /* Unit 3 */
     aiVac: ['p3a_vacuum', 'a round machine on a carpet'], aiDog: ['p3a_dog', 'a boy and a machine with four legs in a park'], aiFactory: ['p3a_factory', 'a machine arm above bottles'],
-    aiHospital: ['p3a_hospital', 'a robot with a tray beside a bed'], aiCar: ['p3a_car', 'a white car in a street'], aiDrone: ['p3a_drone', 'a machine with propellers and a box']
+    aiHospital: ['p3a_hospital', 'a robot with a tray beside a bed'], aiCar: ['p3a_car', 'a white car in a street'], aiDrone: ['p3a_drone', 'a machine with propellers and a box'],
+    /* Unit 4 */
+    tmGame: ['p3t_game_sofa', 'a boy on a sofa in front of a television'], tmTalk: ['p3c_bench_talk', 'two boys on a bench looking at each other'], tmBell: ['p3t_bell_phone', 'a phone with small bubbles beside a notebook'],
+    tmBall: ['p3i_park_ball', 'children with a ball in a park'], tmRead: ['p3t_read_bed', 'a boy in bed under a lamp'], tmBed: ['p3t_phone_bed', 'a boy lying in bed in a dark room']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);
@@ -53,6 +57,7 @@
   const feel6 = gridFig(['flStress', 'flProud', 'flCurious', 'flAdjust', 'flHonest', 'flSupport'], 340, 240, 3, 100, 'Six pictures of people');
   const comm6 = gridFig(['cmFace', 'cmFrus', 'cmAwk', 'cmGest', 'cmDist', 'cmText'], 340, 240, 3, 100, 'Six pictures of people');
   const ai6 = gridFig(['aiVac', 'aiDog', 'aiFactory', 'aiHospital', 'aiCar', 'aiDrone'], 340, 240, 3, 100, 'Six pictures of machines');
+  const time6 = gridFig(['tmGame', 'tmTalk', 'tmBell', 'tmBall', 'tmRead', 'tmBed'], 340, 240, 3, 100, 'Six pictures of a day');
 
   function photo(q) {   // one to three pictures side by side for a single question
     const pic = (q && q.pic) || {}, src = pic.src || [], n = src.length || 1, w = 340, h = 160, gx = w / n, s = n === 1 ? 148 : 136;
@@ -60,6 +65,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { feel6, comm6, ai6, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { feel6, comm6, ai6, time6, photo });
   window.EP3ART = { PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();
