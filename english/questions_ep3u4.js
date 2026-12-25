@@ -29,9 +29,9 @@ const PIX = {
   visit: ['p3t_visitors', 'Boys at the gate of a garden'], weak: ['p3t_weak_plant', 'Two girls beside a plant'], mum: ['p3t_mother_son', 'A mother and her son on a sofa'], pals: ['p3t_two_friends', 'Two boys talking in a school yard'],
   timer: ['p3t_timer', 'A round object between a game controller and a book'], sw: ['p3t_light_switch', 'A hand at a switch on a wall'], jacket: ['p3t_jacket', 'A boy with a brown jacket and an open box'], solar: ['p3t_solar', 'A house with panels on its roof'],
   hall: ['p3t_museum_hall', 'Visitors in a big hall with a stone statue'], photo: ['p3t_photo_ask', 'Two boys in a school yard, one with a phone'], eraser: ['p3t_eraser', 'Two boys at their desks'], screens: ['p3t_screens', 'Three devices on a desk'], run: ['p3t_run_park', 'A boy in a park'],
-  lib: ['p3c_quiet_lib', 'A room with bookshelves and a table'], pass: ['p3a_safe_laptop', 'A laptop with a padlock'], bench: ['p3c_bench_talk', 'Two boys on a bench'],
-  meal: ['p3c_family_table', 'A family at a table'], laptop: ['p3a_nader_email', 'A boy with a laptop at a desk'], plan: ['p3i_tasks', 'A sheet with a list and a pen'], write: ['p3i_write', 'A boy writing at a desk'], ball: ['p3i_park_ball', 'Children with a ball in a park'],
-  garden: ['p3a_proud_garden', 'Four girls in front of a garden'], gate: ['p3i_new_school', 'Boys walking through a school gate'], lesson: ['p3i_lesson', 'A teacher and students in a classroom'], tv: ['p1l_distracted', 'A boy with an open book and a television']
+  lib: ['p3c_quiet_lib', 'A room with bookshelves and a table'], pass: ['p3a_safe_laptop', 'A laptop with a padlock'], bench: ['p3t_bench', 'Two boys on a bench'],
+  meal: ['p3t_meal', 'A family of four at a table'], laptop: ['p3t_laptop', 'A boy with a laptop at a desk'], plan: ['p3i_tasks', 'A sheet with a list and a pen'], write: ['p3t_write', 'A boy writing at a desk'], ball: ['p3t_ball', 'Boys with a ball in a park'],
+  garden: ['p3t_garden', 'Four girls in front of a garden'], gate: ['p3t_gate', 'Boys walking through a school gate'], lesson: ['p3t_lesson', 'A teacher and students in a classroom'], tv: ['p3t_tv_study', 'A boy with an open book and a television']
 };
 const pic = f => ({ fig: 'photo', pic: { src: [PIX[f][0]], label: PIX[f][1] } });
 const T = { mode: 'timed', seconds: 15 }, T12 = { mode: 'timed', seconds: 12 };
@@ -101,7 +101,7 @@ IDEAS.push(
     explain: 'Balance screen use with physical activity, face-to-face time with friends, and rest. Take short breaks, and do other activities away from screens. The main idea: screen time can be useful, but we need to balance it.',
     variants: [
       tap('Tap the picture of face-to-face time with a friend.', 'tmTalk', 'The two people look at each other, not at a screen.'),
-      tap('Tap the picture of a physical activity.', 'tmBall', 'The children move and run.'),
+      tap('Tap the picture of a physical activity.', 'tmBall', 'The boys move and run.'),
       mc('easy', 'What should you take to avoid the side effects?', 'short breaks', ['longer videos', 'more games', 'a new phone'], 'You stop for some minutes and rest.', T),
       mc('medium', 'What is the main idea of the text?', 'Screens can be useful, but we should balance our screen time.', ['Students should never use laptops or tablets for their homework.', 'Families should watch more movies together on the weekend.', 'Playing games for hours is the best way to learn new skills.'], 'Choose the sentence that covers all the paragraphs.'),
       mc('medium', 'Which activity helps you balance your screen use?', 'meeting friends in the park', ['changing from a phone to a tablet', 'watching TV after a computer game', 'scrolling in bed before you sleep'], 'Three of the activities still need a screen.')

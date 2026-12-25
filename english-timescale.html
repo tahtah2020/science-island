@@ -89,7 +89,7 @@ async function gaps(list) {
 const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
 
 /* ---------- The scale: one healthy activity after every mission (the phone has no face, no eyes) ---------- */
-const ACTS = [['a short break', 'استراحة قصيرة', 'p3t_timer'], ['a walk with friends', 'نزهة مع الأصدقاء', 'p3t_rain_walk'], ['a book before bedtime', 'كتاب قبل النوم', 'p3t_read_bed'], ['time in the garden', 'وقت في الحديقة', 'p3t_garden_lunch'], ['a family meal', 'وجبة مع الأسرة', 'p3c_family_table'], ['sport outside', 'رياضة في الهواء الطلق', 'p3i_park_ball']];
+const ACTS = [['a short break', 'استراحة قصيرة', 'p3t_timer'], ['a walk with friends', 'نزهة مع الأصدقاء', 'p3t_rain_walk'], ['a book before bedtime', 'كتاب قبل النوم', 'p3t_read_bed'], ['time in the garden', 'وقت في الحديقة', 'p3t_garden_lunch'], ['a family meal', 'وجبة مع الأسرة', 'p3t_meal'], ['sport outside', 'رياضة في الهواء الطلق', 'p3t_ball']];
 function scaleSvg(n) {
   const ang = (6 - n) * 2.6, r = ang * Math.PI / 180, cx = 146, cy = 56, arm = 84, dx = arm * Math.cos(r), dy = arm * Math.sin(r);
   const L0 = [cx - dx, cy + dy], R0 = [cx + dx, cy - dy], rope = 88, st = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
@@ -132,7 +132,7 @@ async function stage1() {
 async function start(img, en, ar) { set('photo', { img }); g.say(T(en, ar), 'point'); await g.next(); }
 async function mission1() {   // Screen Time, pp 60-61
   await start('p3t_screens', 'Mission 1: phones, computers, and TVs. Is all screen time the same? Let’s find out!', 'المهمة ١: هواتف وحواسيب وتلفاز. هل كل وقت الشاشة متشابه؟ لنعرف!');
-  await gaps([['p3a_nader_email', ['Doing schoolwork online', 'is ___ screen time.'], ['useful', 'harmful', 'boring'], 'useful', 'It helps you learn.', 'يساعدك على التعلّم.'],
+  await gaps([['p3t_laptop', ['Doing schoolwork online', 'is ___ screen time.'], ['useful', 'harmful', 'boring'], 'useful', 'It helps you learn.', 'يساعدك على التعلّم.'],
     ['p3t_game_sofa', ['Games and TV are', 'kinds of ___.'], ['entertainment', 'homework', 'health'], 'entertainment', 'We do them for fun.', 'نفعلها للمتعة.'],
     ['p3t_tired_eyes', ['Tired eyes are a side', '___ of too much screen time.'], ['effect', 'break', 'skill'], 'effect', 'It is a bad result.', 'هي نتيجة سيئة.'],
     ['p3t_run_park', ['Balance screen use with', '___ activity.'], ['physical', 'online', 'digital'], 'physical', 'It is related to the body.', 'كلمة تتعلق بالجسم.'],
@@ -153,10 +153,10 @@ async function mission3() {   // Balancing Screen Time, p 64
     ['p3t_bell_phone', ['I will turn off social', 'media ___.'], ['notifications', 'journals', 'hours'], 'notifications', 'They make sounds on the phone.', 'تُصدر أصواتًا على الهاتف.'],
     ['p3t_phone_drawer', ['I will keep my phone', '___ when I study.'], ['away', 'nearby', 'on'], 'away', 'Where is the hand putting it?', 'أين تضعه اليد؟'],
     ['p3t_read_bed', ['Before bedtime,', 'I will ___ a book.'], ['read', 'play', 'watch'], 'read', 'What do we do with books?', 'ماذا نفعل بالكتب؟'],
-    ['p3c_bench_talk', ['I plan to meet my', 'friends in ___.'], ['person', 'control', 'notifications'], 'person', 'It means face to face.', 'تعني وجهًا لوجه.']]);
+    ['p3t_bench', ['I plan to meet my', 'friends in ___.'], ['person', 'control', 'notifications'], 'person', 'It means face to face.', 'تعني وجهًا لوجه.']]);
 }
 async function mission4() {   // The School Garden Project, Chapter Four, pp 65-66
-  await start('p3a_proud_garden', 'Mission 4: after three months of hard work, Zeina’s garden finally looks amazing!', 'المهمة ٤: بعد ثلاثة أشهر من العمل الجاد أصبحت حديقة زينة رائعة!');
+  await start('p3t_garden', 'Mission 4: after three months of hard work, Zeina’s garden finally looks amazing!', 'المهمة ٤: بعد ثلاثة أشهر من العمل الجاد أصبحت حديقة زينة رائعة!');
   await gaps([['p3t_garden_lunch', ['Students started eating', 'lunch ___.'], ['outside', 'at home', 'in class'], 'outside', 'Look at the plants around them.', 'النباتات تحيط بهن.'],
     ['p3t_cafeteria', ['The cafeteria used the', 'garden ___.'], ['vegetables', 'chemicals', 'tools'], 'vegetables', 'Tomatoes and lettuce.', 'طماطم وخس.'],
     ['p3t_weak_plant', ['Zeina didn’t ___ anyone', 'for the weak plants.'], ['blame', 'help', 'visit'], 'blame', 'She didn’t say “It’s your mistake!”.', 'لم تقل لأحد: هذا خطؤك!'],
@@ -168,7 +168,7 @@ async function mission5() {   // Let's Talk, pp 67-68
   await start('p3t_mother_son', 'Mission 5: a mother and her son talk about screen time.', 'المهمة ٥: أم وابنها يتحدثان عن وقت الشاشة.');
   await gaps([['p3t_mother_son', ['Find a good ___ between', 'screens and other activities.'], ['balance', 'distraction', 'password'], 'balance', 'The two sides are in the right amount.', 'الجانبان بالقدر المناسب.'],
     ['p3t_timer', ['You could set a ___', 'for game time.'], ['timer', 'table', 'garden'], 'timer', 'It tells you when to stop.', 'يخبرك متى تتوقف.'],
-    ['p3c_family_table', ['You must avoid screens', 'during ___.'], ['meals', 'lessons', 'summer'], 'meals', 'The family is eating together.', 'الأسرة تأكل معًا.'],
+    ['p3t_meal', ['You must avoid screens', 'during ___.'], ['meals', 'lessons', 'summer'], 'meals', 'The family is eating together.', 'الأسرة تأكل معًا.'],
     ['p3t_light_switch', ['Turn the lights ___ when', 'you don’t need them.'], ['off', 'up', 'away'], 'off', 'We save electricity.', 'نوفر الكهرباء.'],
     ['p3t_tired_eyes', ['My eyes started to hurt, ___', 'I spend less time on screens.'], ['so', 'because', 'but'], 'so', 'The second part is the result.', 'الجزء الثاني هو النتيجة.']]);
 }
@@ -176,10 +176,10 @@ async function mission6() {   // Small Change + Assessment Corner, pp 69-70
   await start('p3t_museum_hall', 'Mission 6: a small change! Let’s write a blog post.', 'المهمة ٦: تغيير صغير! لنكتب مدونة.');
   await gaps([['p3t_museum_hall', ['I learned about the', 'Grand ___ Museum.'], ['Egyptian', 'online', 'connected'], 'Egyptian', 'It is in Giza.', 'يقع في الجيزة.'],
     ['p3i_tasks', ['My new ___ is to reduce', 'my screen time.'], ['goal', 'citizen', 'mood'], 'goal', 'It is something you want to achieve.', 'شيء تريد تحقيقه.'],
-    ['p3a_nader_email', ['Start your blog post with', 'an interesting ___.'], ['title', 'password', 'timer'], 'title', 'It is at the top of the page.', 'في أعلى الصفحة.'],
-    ['p3i_new_school', ['Students ___ come to', 'school on time.'], ['must', 'mustn’t', 'can’t'], 'must', 'It is a school rule.', 'هذه قاعدة مدرسية.'],
+    ['p3t_laptop', ['Start your blog post with', 'an interesting ___.'], ['title', 'password', 'timer'], 'title', 'It is at the top of the page.', 'في أعلى الصفحة.'],
+    ['p3t_gate', ['Students ___ come to', 'school on time.'], ['must', 'mustn’t', 'can’t'], 'must', 'It is a school rule.', 'هذه قاعدة مدرسية.'],
     ['p3t_eraser', ['“Can I use your eraser?”', '“Of course, you ___.”'], ['can', 'can’t', 'mustn’t'], 'can', '“Of course” means “yes”.', 'عبارة Of course تعني نعم.'],
-    ['p3i_lesson', ['Staying ___ in class', 'helps us learn more.'], ['focused', 'stressed', 'shocked'], 'focused', 'Not easily distracted.', 'أي لا يتشتت بسهولة.']]);
+    ['p3t_lesson', ['Staying ___ in class', 'helps us learn more.'], ['focused', 'stressed', 'shocked'], 'focused', 'Not easily distracted.', 'أي لا يتشتت بسهولة.']]);
 }
 const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
 async function stage2() {
@@ -195,7 +195,7 @@ async function stage3() {
   const W = [['You mustn’t make noise in the library.', 'r', 'p3c_quiet_lib', OK], ['You should to use a strong password.', 'w', 'p3a_safe_laptop', NO], ['Although it was raining, we went outside.', 'r', 'p3t_rain_walk', CON],
     ['We should helping elderly people.', 'w', 'p3t_help_old_man', NO], ['He can use my eraser.', 'r', 'p3t_eraser', OK], ['Although he was tired, but he finished.', 'w', 'p3t_tired_hw', TWO],
     ['I like pizza while my brother likes pasta.', 'r', 'p3t_pizza_pasta', CON], ['You mustn’t posting photos without asking.', 'w', 'p3t_photo_ask', NO], ['You could set a timer for game time.', 'r', 'p3t_timer', OK],
-    ['Students must to come on time.', 'w', 'p3i_new_school', NO], ['He is tired because he doesn’t sleep enough.', 'r', 'p3t_phone_bed', CON], ['He should reads a book before bedtime.', 'w', 'p3t_read_bed', NO]];
+    ['Students must to come on time.', 'w', 'p3t_gate', NO], ['He is tired because he doesn’t sleep enough.', 'r', 'p3t_phone_bed', CON], ['He should reads a book before bedtime.', 'w', 'p3t_read_bed', NO]];
   const items = W.map(([t, ans, p, why]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why }));
   await g.speedRound({ items, buttons, rounds: 10, ask: T('Is the sentence right or wrong?', 'هل صيغة الجملة صحيحة أم خاطئة؟'),
     intro: T('Speed Round! Is the sentence right or wrong? Look at the verb after must, can, should, and could, and count the connectors. Be quick!', P('جولة السرعة! هل صيغة الجملة صحيحة أم خاطئة؟ انتبه إلى الفعل بعد الفعل الناقص، وإلى عدد أدوات الربط. بسرعة!', 'جولة السرعة! هل صيغة الجملة صحيحة أم خاطئة؟ انتبهي إلى الفعل بعد الفعل الناقص، وإلى عدد أدوات الربط. بسرعة!')),

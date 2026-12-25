@@ -37,8 +37,8 @@
     aiVac: ['p3a_vacuum', 'a round machine on a carpet'], aiDog: ['p3a_dog', 'a boy and a machine with four legs in a park'], aiFactory: ['p3a_factory', 'a machine arm above bottles'],
     aiHospital: ['p3a_hospital', 'a robot with a tray beside a bed'], aiCar: ['p3a_car', 'a white car in a street'], aiDrone: ['p3a_drone', 'a machine with propellers and a box'],
     /* Unit 4 */
-    tmGame: ['p3t_game_sofa', 'a boy on a sofa in front of a television'], tmTalk: ['p3c_bench_talk', 'two boys on a bench looking at each other'], tmBell: ['p3t_bell_phone', 'a phone with small bubbles beside a notebook'],
-    tmBall: ['p3i_park_ball', 'children with a ball in a park'], tmRead: ['p3t_read_bed', 'a boy in bed under a lamp'], tmBed: ['p3t_phone_bed', 'a boy lying in bed in a dark room']
+    tmGame: ['p3t_game_sofa', 'a boy on a sofa in front of a television'], tmTalk: ['p3t_bench', 'two boys on a bench looking at each other'], tmBell: ['p3t_bell_phone', 'a phone with small bubbles beside a notebook'],
+    tmBall: ['p3t_ball', 'boys with a ball in a park'], tmRead: ['p3t_read_bed', 'a boy in bed under a lamp'], tmBed: ['p3t_phone_bed', 'a boy lying in bed in a dark room']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);

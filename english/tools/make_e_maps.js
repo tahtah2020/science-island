@@ -239,5 +239,5 @@ build('ep3u3', badge3(120, 880, 1.4, 'p3a_vacuum') + badge3(1010, 250, 1.4, 'p3a
   `${badge3(300, 760, 1.9, 'p3a_dog')}${badge3(760, 770, 1.7, 'p3a_eman_ali')}${badge3(1180, 770, 1.8, 'p3a_home_robot')}`, AI3);
 /* Prep 3 · Unit 4 "Screen Time" (25 Dec 2026) */
 const TIME3 = { blobs: ['#efe3fb', '#fbf3d6', '#e2f4dc', '#dbeafb'], land: [[0, '#efe3fb'], [.5, '#dcccf2'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#ddd0f6', '#fdf0dc', '#e9e2fb'], hill: ['#c3b0e8', '#ab95dc', '#b9dcc4'] };
-build('ep3u4', badge3(120, 880, 1.4, 'p3t_timer') + badge3(1010, 250, 1.4, 'p3t_monorail') + badge3(190, 330, 1.4, 'p3t_garden_lunch') + badge3(640, 1150, 1.3, 'p3t_read_bed') + badge3(1070, 770, 1.4, 'p3i_park_ball') + badge3(150, 600, 1.2, 'p3t_mother_son'),
+build('ep3u4', badge3(120, 880, 1.4, 'p3t_timer') + badge3(1010, 250, 1.4, 'p3t_monorail') + badge3(190, 330, 1.4, 'p3t_garden_lunch') + badge3(640, 1150, 1.3, 'p3t_read_bed') + badge3(1070, 770, 1.4, 'p3t_ball') + badge3(150, 600, 1.2, 'p3t_mother_son'),
   `${badge3(300, 760, 1.9, 'p3t_run_park')}${badge3(760, 770, 1.7, 'p3t_mother_son')}${badge3(1180, 770, 1.8, 'p3t_garden_lunch')}`, TIME3);
