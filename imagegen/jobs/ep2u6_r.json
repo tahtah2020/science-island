@@ -1,0 +1,32 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon illustration for a teenagers' school textbook, thick dark outlines, soft warm colours, simple clean shapes, realistic teenage body proportions with a normal-sized head. Square picture. Modern everyday Egyptian setting. Every person has light skin: fair or warm light wheat-coloured, never dark brown. Absolutely no text, no letters, no numbers, no logos, nothing written on any screen, sign, book, ticket or board. Ordinary realistic objects: NO faces, NO eyes, NO mouths on the sun or on any object, building or machine. No pyramids, no hieroglyphs.",
+ "images": [
+  {
+   "file": "p2i_camp",
+   "seed": 64000,
+   "n": 4,
+   "ref": null,
+   "prompt": "a quiet desert army camp: three sand-coloured tents and stacked sandbags on yellow sand under a clear sky, empty, no weapons, no flags No people."
+  },
+  {
+   "file": "p2i_old_ear",
+   "seed": 64013,
+   "n": 4,
+   "ref": null,
+   "prompt": "a grown-up old man about seventy with short white hair, a short white beard and light wheat-coloured skin, in a cream shirt, sits in an armchair and holds one open hand behind his ear because he can not hear well, leaning a little forward; his other hand rests on his knee. One man only. No people."
+  },
+  {
+   "file": "p2i_village4",
+   "seed": 64026,
+   "n": 4,
+   "ref": null,
+   "prompt": "on the LEFT four slim fourteen-year-old teenage boys, middle-school students and NOT small children, with warm light wheat-coloured skin, short dark brown hair and youthful teenage faces without beards stand in one row side by side: the first in a green T-shirt, the second in a yellow T-shirt, the third in a red T-shirt, the fourth in a blue T-shirt; long trousers. On the RIGHT two younger boys in white T-shirts sit on a stone bench and listen to them. A small Egyptian village with low beige houses and palm trees. Exactly six people. Each person has exactly two arms and two hands."
+  }
+ ]
+}
