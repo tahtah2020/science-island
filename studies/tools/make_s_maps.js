@@ -125,3 +125,6 @@ build('sp3u1', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'museum') + bld(1000, 
 /* Prep 3 Unit 2 «مصر في عصر محمد علي وخلفائه»: mosque, school, factory, library and market of the modern state */
 build('sp3u2', rose(990, 1010, 1.5) + bld(190, 1000, 1.7, 'mosque') + bld(1000, 280, 1.6, 'library') + bld(250, 330, 1.6, 'factory') + bld(660, 1140, 1.5, 'school') + bld(1060, 480, 1.4, 'tree'),
   `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'mosque')}${bld(760, 770, 2, 'school')}`);
+/* Prep 3 Unit 3 «النظم البيئية في قارات العالم الجديد»: trees of the forests with a compass rose */
+build('sp3u3', rose(990, 1010, 1.5) + bld(190, 1000, 1.8, 'tree') + bld(1000, 280, 1.7, 'tree') + bld(250, 330, 1.7, 'tree') + bld(660, 1140, 1.6, 'tree') + bld(1060, 480, 1.4, 'tree'),
+  `${rose(300, 720, 1.4)}${bld(1180, 770, 2.2, 'tree')}${bld(760, 770, 2, 'tree')}`);

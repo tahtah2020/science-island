@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>New World Ecosystem Rangers · Ecosystems of the New World Continents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t045447">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play New World Ecosystem Rangers.</noscript>
+<script src="firebase-config.js?v=20261225t045447"></script>
+<script src="chapters.js?v=20261225t045447"></script>
+<script src="common.js?v=20261225t045447"></script>
+<script src="studies/sp3u3_art.js?v=20261225t045447"></script>
+<script src="game_kit.js?v=20261225t045447"></script>
+<script>
+(() => {
+'use strict';
+/* New World Ecosystem Rangers · the game of Unit 3, «النظم البيئية في قارات العالم الجديد» (Social Studies, Prep 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): forests, grasslands, deserts and lakes on the maps (lessons 1 and 2).
+   Stage 2 (Missions): 1 forests · 2 grasslands and animals (lesson 1) · 3 deserts · 4 fresh water · 5 salt water (lesson 2) · 6 causes · 7 effects · 8 solutions of climate change (lesson 3).
+   Stage 3 (Speed Round): true or false? one picture per sentence.
+   Maps come from studies/sp3u3_art.js (window.CH_DIAGRAMS + window.EC3); pictures are generated (studies/assets/ec3_*.webp, 25 Dec 2026; some sp3_ and nw3_ from earlier units).
+   No person is drawn. The scene is set before EVERY question. */
+const T = SI.T, G = SI.G, D = window.CH_DIAGRAMS, A = window.EC3;
+const P = (m, f) => G(m, f || m);
+const VW = 320, VH = 320, PW = 320;
+const sc = { mode: 'map', map: 'eyForest', img: 'nw3_globe', mark: 'efRain' };
+const PL = { pic: { plain: true } };
+function render() {
+  const [w, h] = sc.mode === 'photo' ? [PW, 300] : sc.mode === 'mark' ? A.markSize(sc.mark) : A.sizeOf(sc.map), sv = document.getElementById('scene');
+  if (sv) sv.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let s = `<rect width="${w}" height="${h}" rx="14" fill="#fffaf0"/>`;
+  if (sc.mode === 'map') s += D[sc.map](PL);
+  else if (sc.mode === 'mark') s += D.eyMark({ pic: { plain: true, mark: sc.mark } });
+  else s += `<clipPath id="ph"><rect x="20" y="10" width="280" height="280" rx="22"/></clipPath><image href="studies/assets/${sc.img}.webp" x="20" y="10" width="280" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="20" y="10" width="280" height="280" rx="22" fill="none" stroke="#d8c9a6" stroke-width="4"/>`;
+  return s;
+}
+const g = G4Game({ ch: 'sp3u3', logo: '🌲', title: ['New World Ecosystem Rangers', 'حُرّاس بيئات العالم الجديد'], sub: ['Unit 3 · Ecosystems of the New World Continents', 'الوحدة 3 · النظم البيئية في قارات العالم الجديد'],
+  bg: 'studies/assets/bg_sp3u3.svg', bgc: '#dcefff', label: ['A map or a picture for each question', 'خريطة أو صورة لكل سؤال'], render, view: [VW, VH] });
+const setMap = map => { Object.assign(sc, { mode: 'map', map }); g.paint(); };
+const setMark = mark => { Object.assign(sc, { mode: 'mark', mark }); g.paint(); };
+const setPhoto = img => { Object.assign(sc, { mode: 'photo', img }); g.paint(); };
+const rings = map => { const R = A.ringDefs(map); return Object.keys(R).map(id => { const r = R[id]; return { id, name: A.NAME[id], ring: `<ellipse class="ring" cx="${r[0].toFixed(1)}" cy="${r[1].toFixed(1)}" rx="${r[2]}" ry="${r[3]}"/>` }; }); };
+const full = n => n.includes('_') ? n : 'ec3_' + n;
+const tp = s => P(s, s.replace(/اضغط /g, 'اضغطي '));
+/* tap a place on a map */
+async function tapQ(map, correct, en, ar, hint, ok, pose) {
+  setMap(map);
+  g.say(T(en, tp(ar)), pose || 'point');
+  await g.spot(rings(map), correct, { hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+/* a question with a picture, or over a map with one marked place ('?efRain'): options right answer first */
+async function q(img, en, ar, options, hint, ok, pose) {
+  if (img[0] === '?') setMark(img.slice(1)); else setPhoto(full(img));
+  g.say(T(en, ar), pose || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hint[0], hint[1]), ok: T(ok[0], ok[1]) });
+}
+
+/* ---------- Stage 1 · Warm Up: the places of the story ---------- */
+async function stage1() {
+  await tapQ('eyForest', 'efRain', 'Welcome, ranger! Every number is a kind of forest. Tap the tropical rainforests.', 'أهلًا في فريق الحراس! كل رقم هنا نوع من الغابات. اضغط على رقم الغابات المدارية المطيرة.',
+    ['The big area around the Equator.', 'المساحة الكبيرة حوالين دائرة الاستواء.'], ['Right!', 'صح! وأكبرها غابات الأمازون.']);
+  await tapQ('eyGrass', 'egTun', 'Now the grasslands. Tap the tundra, the cold grassland.', 'دلوقتي الحشائش. اضغط على رقم التندرا، الحشائش الباردة.',
+    ['The far north.', 'في أقصى الشمال.'], ['Right!', 'برافو! في شمال كندا وألاسكا.']);
+  await tapQ('eyDesert', 'edAta', 'Tap the Atacama Desert.', 'اضغط على رقم صحراء أتاكاما.',
+    ['On the west coast of South America, near the Tropic of Capricorn.', 'على الساحل الغربي لأمريكا الجنوبية، قرب مدار الجدي.'], ['Right!', 'صح! أكتر مناطق العالم جفافًا.']);
+  await tapQ('eyFresh', 'ewLakes', 'Tap the Great Lakes.', 'اضغط على رقم البحيرات العظمى.',
+    ['Between Canada and the United States.', 'بين كندا والولايات المتحدة.'], ['Right!', 'برافو! أكبر نظام لبحيرات المياه العذبة في العالم.']);
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function stage2() {
+  /* Mission 1 · forests (lesson 1) */
+  await q('nw3_amazon', 'Mission 1: the forests. Why are the Amazon forests called «the lungs of the world»?', 'المهمة ١: الغابات. ليه غابات الأمازون اسمها «رئة العالم»؟',
+    ['تنتج الأكسجين', 'تنتج الفحم', 'تزيد ملوحة البحار'], ['What do trees give to the air?', 'الشجر بيدّي للهوا إيه؟'], ['Right.', 'صح! وكمان بتمتص ثاني أكسيد الكربون.']);
+  await q('rubber', 'This white sap comes from a tree whose original home is the Amazon. Which tree?', 'العصارة البيضا دي من شجرة موطنها الأصلي الأمازون. إيه هي؟',
+    ['المطاط', 'الزيتون', 'التين'], ['Car tyres are made from it.', 'بنعمل منها إطارات العربيات.'], ['Right.', 'برافو! شجرة المطاط.']);
+  await tapQ('eyForest', 'efMed', 'Tap the Mediterranean forests, west of California.', 'اضغط على رقم غابات البحر المتوسط، غرب كاليفورنيا.',
+    ['A small area on the Pacific coast.', 'مساحة صغيرة على ساحل المحيط الهادي.'], ['Right!', 'صح! وموجودة كمان في وسط شيلي.']);
+  await q('conifer', 'What do we get from these coniferous forests for building?', 'الغابات الصنوبرية دي بناخد منها إيه للبناء؟',
+    ['الأخشاب', 'الأسمنت', 'الحديد'], ['Look at the tree trunks.', P('بص على جذوع الشجر.', 'بصي على جذوع الشجر.')], ['Right.', 'برافو! وبتدخل في الصناعات الخشبية.']);
+  await q('dryforest', 'Seasonal forests have summer rain. What comes after it?', 'الغابات الموسمية أمطارها في الصيف. وبعدها بييجي إيه؟',
+    ['فصل جفاف', 'ثلوج دائمة', 'أمطار طول العام'], ['Look at the leaves on the ground.', P('بص على الورق اللي واقع على الأرض.', 'بصي على الورق اللي واقع على الأرض.')], ['Right.', 'صح! وفيه بعض الأشجار بتتعرض للحرائق.']);
+
+  /* Mission 2 · grasslands and their animals (lesson 1) */
+  await q('jaguar', 'Mission 2: the grasslands. In which system does this famous animal of the Americas live?', 'المهمة ٢: الحشائش. الحيوان المشهور ده في الأمريكتين بيعيش في نظام إيه؟',
+    ['السافانا', 'التندرا', 'الصحاري الجليدية'], ['The hot grasslands.', 'الحشائش الحارة.'], ['Right.', 'صح! ده النمر الأمريكي.']);
+  await q('steppegrass', 'Rough grass with few trees. Which temperate grassland is it?', 'حشائش خشنة وأشجارها قليلة. دي أي نوع من الحشائش المعتدلة؟',
+    ['الإستبس', 'البراري', 'المانجروف'], ['The other kind is taller and denser.', 'النوع التاني أطول وأكثف.'], ['Right.', 'برافو! والبراري أطول وأكثف منها.']);
+  await q('muskox', 'This animal has the most expensive natural wool in the world. What is it?', 'الحيوان ده عنده أغلى صوف طبيعي في العالم. اسمه إيه؟',
+    ['ثور المسك', 'النمر الأمريكي', 'السلحفاة الصحراوية'], ['It lives in the cold tundra.', 'بيعيش في التندرا الباردة.'], ['Right.', 'صح! صوفه بيحميه من البرد.']);
+  await q('condor', 'One of the largest birds in the world. Which mountains is it named after?', 'من أكبر الطيور في العالم. اسمه على اسم جبال إيه؟',
+    ['الإنديز', 'روكي', 'الأبلاش'], ['The long range in the west of South America.', 'السلسلة الطويلة في غرب أمريكا الجنوبية.'], ['Right.', 'برافو! نسر الإنديز.']);
+
+  /* Mission 3 · deserts (lesson 2) */
+  await q('saguaro', 'Mission 3: the deserts. How do these plants live here?', 'المهمة ٣: الصحاري. النباتات دي بتعيش هنا إزاي؟',
+    ['تتكيف مع الجفاف', 'تشرب مياه مالحة', 'تنمو تحت الجليد'], ['There is very little water.', 'المياه هنا قليلة جدًا.'], ['Right.', 'صح! ده صبار الساجوارو.']);
+  await tapQ('eyDesert', 'edIce', 'Tap the cold (icy) desert.', 'اضغط على رقم الصحاري الباردة (الجليدية).',
+    ['A big island near the North Pole.', 'جزيرة كبيرة قرب القطب الشمالي.'], ['Right!', 'برافو! جزيرة جرينلاند.']);
+  await q('icedesert', 'Why do no plants grow in the cold desert?', 'ليه مفيش نباتات بتنمو في الصحاري الباردة؟',
+    ['المناخ قارس البرودة', 'الحرارة مرتفعة جدًا', 'الحيوانات أكلتها'], ['What covers the ground?', 'إيه اللي مغطي الأرض؟'], ['Right.', 'صح! المناخ لا يساعد على نمو أي نباتات.']);
+
+  /* Mission 4 · fresh water (lesson 2) */
+  await tapQ('eyLakes', 'elSup', 'Mission 4: fresh water. Tap Lake Superior, the largest freshwater lake.', 'المهمة ٤: المياه العذبة. اضغط على رقم سوبيريور، أكبر بحيرة عذبة في العالم.',
+    ['The largest one, in the north-west.', 'أكبر واحدة، في الشمال الغربي.'], ['Right!', 'برافو! أكبر بحيرة عذبة من حيث المساحة.']);
+  await q('lakestorm', 'Why do waves several metres high form on Lake Superior in storms?', 'ليه أمواج بحيرة سوبيريور بترتفع كام متر في العواصف؟',
+    ['لاتساع مساحتها', 'لقلة مياهها', 'لأنها متجمدة'], ['The wind blows over a very wide surface.', 'الريح بتمشي على سطح مياه واسع جدًا.'], ['Right.', 'صح! كل ما المساحة تزيد الأمواج تكبر.']);
+  await q('titicaca', 'What is special about Lake Titicaca in the Andes?', 'إيه اللي بيميز بحيرة تيتيكاكا في مرتفعات الإنديز؟',
+    ['أعلى بحيرة صالحة للملاحة', 'أكبر بحيرة مالحة', 'أقل بحيرة في الكائنات'], ['Look at the mountains around it.', P('بص على الجبال اللي حواليها.', 'بصي على الجبال اللي حواليها.')], ['Right.', 'برافو! في دولتي بيرو وبوليفيا.']);
+  await q('nw3_dryriver', 'The Darling River’s water level goes up and down. Why?', 'منسوب المياه في نهر دارلنج بيتذبذب. ليه؟',
+    ['قلة الأمطار وزيادة البخر', 'كثرة الثلوج', 'كثرة البحيرات حوله'], ['Think of Australia’s hot, dry inside.', P('افتكر إن وسط أستراليا حار وجاف.', 'افتكري إن وسط أستراليا حار وجاف.')], ['Right.', 'صح! عشان كده الأنهار هناك بتتأثر.']);
+
+  /* Mission 5 · salt water (lesson 2) */
+  await tapQ('eyAusW', 'eaReef', 'Mission 5: salt water. Tap the Great Barrier Reef.', 'المهمة ٥: المياه المالحة. اضغط على رقم الحاجز المرجاني العظيم.',
+    ['Red dots east of Australia.', 'نقط حمرا شرق أستراليا.'], ['Right!', 'برافو! أكبر نظام مرجاني في العالم.']);
+  await q('turtle', 'Why is the Great Barrier Reef important for this green turtle?', 'الحاجز المرجاني العظيم مهم للسلحفاة الخضراء دي ليه؟',
+    ['موئل يحميها من الانقراض', 'مكان بعيد عن الماء', 'مصدر للأخشاب'], ['Where does it live and feed?', 'بتعيش وتتغذى فين؟'], ['Right.', 'صح! موئل لكائنات كتير مهددة بالانقراض.']);
+  await q('sp3_mangrove', 'Which continent has the largest stretch of mangroves in the world?', 'أكبر امتداد للمانجروف في العالم موجود في أي قارة؟',
+    ['أمريكا الجنوبية', 'أستراليا', 'أمريكا الشمالية'], ['The Amazon flows there.', 'القارة اللي فيها مصب الأمازون.'], ['Right.', 'برافو! على سواحلها الشرقية والشمالية.']);
+  await tapQ('eySalt', 'esHud', 'Tap Hudson Bay.', 'اضغط على رقم خليج هدسن.',
+    ['A wide bay inside northern Canada.', 'خليج واسع جوه شمال كندا.'], ['Right!', 'صح! سواحل أمريكا الشمالية خلجانها كتير.']);
+
+  /* Mission 6 · the causes of climate change (lesson 3) */
+  await q('factory', 'Mission 6: climate change. What does this smoke increase in the air?', 'المهمة ٦: التغير المناخي. الدخان ده بيزوّد إيه في الهوا؟',
+    ['الغازات الدفيئة', 'الأكسجين', 'المياه العذبة'], ['Gases that trap heat.', 'غازات بتحبس الحرارة.'], ['Right.', 'صح! وده بيسبب الاحتباس الحراري.']);
+  await q('clearing', 'The trees were cut. Which gas increases?', 'الشجر اتقطع. أي غاز هيزيد؟',
+    ['ثاني أكسيد الكربون', 'الأكسجين', 'النيتروجين'], ['Trees used to absorb it.', 'الشجر كان بيمتصه.'], ['Right.', 'برافو! وده عامل بشري.']);
+  await q('volcano', 'Is the volcano a human or a natural factor?', 'البركان عامل بشري ولا طبيعي؟',
+    ['عامل طبيعي', 'عامل بشري'], ['Did a person make it erupt?', 'حد من الناس خلّاه يثور؟'], ['Right.', 'صح! وتأثيره محدود جدًا مقارنة بالأنشطة البشرية.']);
+
+  /* Mission 7 · the effects (lesson 3) */
+  await q('drycrops', 'Mission 7: the effects. What does this danger threaten?', 'المهمة ٧: الآثار. الخطر ده بيهدد إيه؟',
+    ['الأمن الغذائي', 'حركة الكواكب', 'عدد القارات'], ['Where does our food come from?', 'أكلنا بييجي منين؟'], ['Right.', 'صح! المحاصيل بتقل والآفات بتنتشر.']);
+  await q('smog', 'The air quality is bad. Which diseases increase?', 'جودة الهوا سيئة. أي أمراض بتزيد؟',
+    ['الأمراض التنفسية', 'كسور العظام', 'تسوس الأسنان'], ['Which organ does the air enter?', 'الهوا بيدخل أي عضو في جسمنا؟'], ['Right.', 'برافو! لازم نحافظ على الهوا نضيف.']);
+  await q('erosion', 'The sea level rises. What happens to the coasts?', 'مستوى سطح البحر بيرتفع. السواحل بيحصلها إيه؟',
+    ['تتآكل', 'تتسع', 'تتجمد'], ['Look at the edge of the land.', P('بص على حافة الأرض.', 'بصي على حافة الأرض.')], ['Right.', 'صح! وكمان النقل البحري بيتعطل.']);
+
+  /* Mission 8 · the solutions (lesson 3) */
+  await q('hall', 'Mission 8: the solutions. Which conference focused on «loss and damage»?', 'المهمة ٨: الحلول. أي مؤتمر اهتم بقضية «الخسائر والأضرار»؟',
+    ['شرم الشيخ', 'باريس', 'كيوتو'], ['A city in Egypt.', 'مدينة في مصر.'], ['Right.', 'برافو! مؤتمر COP27.']);
+  await q('solarfield', '«One Sun, One World, One Grid»: what does the initiative connect?', 'مبادرة «شمس واحدة، عالم واحد، شبكة واحدة» بتربط إيه ببعضه؟',
+    ['شبكات الكهرباء عبر القارات', 'قنوات الري بين الحقول', 'خطوط الطيران بين المدن'], ['Look at the wires.', P('بص على الأسلاك.', 'بصي على الأسلاك.')], ['Right.', 'صح! وشعارها «الشمس لا تغيب أبدًا».']);
+  await q('sapling', 'Your turn, ranger! Which campaign can you join with this?', P('دورك يا حارس البيئة! بالحاجات دي تقدر تشارك في أي حملة؟', 'دورك يا حارسة البيئة! بالحاجات دي تقدري تشاركي في أي حملة؟'),
+    ['التشجير', 'الصيد', 'البناء'], ['What will grow here?', 'إيه اللي هيكبر هنا؟'], ['Right.', 'برافو! كل شجرة بتمتص ثاني أكسيد الكربون.']);
+}
+
+/* ---------- Stage 3 · Speed Round: true or false? one picture per sentence ---------- */
+const TF = [['غابات الأمازون أكبر غابة مطيرة في العالم.', 't', 'nw3_amazon'], ['يوجد تمساح المياه المالحة في سافانا أستراليا.', 't', 'croc'], ['حشائش البراري أقصر من حشائش الإستبس.', 'f', 'tallgrass'],
+  ['صحراء أتاكاما أكثر مناطق العالم مطرًا.', 'f', 'atacama'], ['تعيش السلحفاة الصحراوية في صحاري أمريكا الشمالية.', 't', 'tortoise'], ['تتميز بحيرة تيتيكاكا ببعض أنواع البرمائيات.', 't', 'frog'],
+  ['يعيش سمك السلمون في بحيرة سوبيريور.', 't', 'salmon'], ['يصب نهر المسيسبي في المحيط الهندي.', 'f', 'nw3_missriver'], ['حرق الفحم يقلل من الاحتباس الحراري.', 'f', 'coalplant'],
+  ['ارتفاع حرارة المحيطات يضر بنشاط الصيد.', 't', 'fishboats'], ['المدن الخرسانية تخفض درجة الحرارة.', 'f', 'concretecity'], ['تنظيف الشواطئ من أدوار الفرد في حماية البيئة.', 't', 'beachbag']];
+const WHY = { t: T('True.', 'صح.'), f: T('False.', 'غلط.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="studies/assets/${full(f)}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  setPhoto('nw3_globe');
+  await g.speedRound({ items: TF.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('True', 'صح'), value: 't', c: 0 }, { label: T('False', 'غلط'), value: 'f', c: 2 }],
+    ask: T('This sentence is…', 'الجملة دي:'),
+    intro: T('Speed Round! A sentence appears. Is it true or false?', P('جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختار بسرعة!', 'جولة السرعة! هتظهر جملة. صح ولا غلط؟ اختاري بسرعة!')),
+    think: T('Remember the lesson.', P('افتكر الدرس.', 'افتكري الدرس.')) });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Join the rangers: find the forests, grasslands, deserts and waters of the New World, then see how climate change touches them and how we can help.`,
+    `أهلًا يا <b>${g.name()}</b>! ${P('انضم', 'انضمي')} لفريق الحراس: هنلف على الغابات والحشائش والصحاري والمياه في العالم الجديد، وبعدها نشوف التغير المناخي بيأثر عليها إزاي ونحميها إزاي.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('You know the ecosystems of the New World, where they are, and how climate change affects them. Next, try the questions of this unit.',
+      P('بقيت عارف النظم البيئية في العالم الجديد وأماكنها، والتغير المناخي بيأثر عليها إزاي. جرّب دلوقتي أسئلة الوحدة.',
+        'بقيتي عارفة النظم البيئية في العالم الجديد وأماكنها، والتغير المناخي بيأثر عليها إزاي. جرّبي دلوقتي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
