@@ -714,7 +714,8 @@ All files of a chapter except its game page go in its subject's folder (`science
 4. For the Arabic track add `questions_chN_ar.js` (same ids) and `questionsAr`, `titleAr`, `game.nameAr`, `game.hintAr` in `chapters.js`; wrap the game page's text in `SI.T()` / `data-ar`.
 
 ## SEO (Oct 2026)
-- Indexable pages: `index.html` and `contact.html` only (title, description, canonical, Open Graph, Twitter card; the home page also has JSON-LD `WebSite` + `Organization` and a static Arabic `#about` section so Google sees real text).
+- **`guide.html` «دليل ولي الأمر والمعلم» (owner, 25 Dec 2026):** 16 formal-Arabic points (source = school book, AI tools, possible mistakes, supervision, independence, tests, data). Linked from the home footer, `contact.html` and `parent.html`; never from lesson pages. Keep points 6 and 13 true when the parent page or the stored data change, and update its date line.
+- Indexable pages: `index.html`, `contact.html` and `guide.html` only (title, description, canonical, Open Graph, Twitter card; the home page also has JSON-LD `WebSite` + `Organization` and a static Arabic `#about` section so Google sees real text).
 - Every other page (chapters, map, quiz, champions, wardrobe and all game pages) carries `<meta name="robots" content="noindex,follow">`: without a player they redirect home, so they would look like thin duplicates. `admin.html` and `reviews.html` were already noindex. A new game page needs the same line after the viewport tag.
 - `robots.txt` (allows all, blocks `/tools/` and `/shots/`, points to the sitemap) and `sitemap.xml` (two URLs) sit at the root. Do not block noindex pages in `robots.txt`: Google must crawl them to see the tag. Add a URL to the sitemap only when the page is meant to appear in search.
 - Search Console: property `motafawek.com` (Domain, verified with a DNS TXT record in Cloudflare), then submit `https://motafawek.com/sitemap.xml`.

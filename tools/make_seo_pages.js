@@ -774,7 +774,7 @@ for (const k of hubKeys) {
 }
 
 /* sitemap.xml */
-const urls = [{ url: '/', priority: '1.0', freq: 'weekly' }, ...pages.map(p => ({ ...p, freq: 'monthly' })), { url: '/contact.html', priority: '0.3', freq: 'yearly' }];
+const urls = [{ url: '/', priority: '1.0', freq: 'weekly' }, ...pages.map(p => ({ ...p, freq: 'monthly' })), { url: '/contact.html', priority: '0.3', freq: 'yearly' }, { url: '/guide.html', priority: '0.3', freq: 'yearly' }];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${SITE}${u.url}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') + '\n</urlset>\n');
 

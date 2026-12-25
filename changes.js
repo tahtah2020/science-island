@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'دليل ولي الأمر والمعلم',
+    items: [
+      { text: 'صفحة جديدة: مصدر المحتوى، واستخدام الذكاء الاصطناعي، واحتمال الخطأ، والإشراف على الطالب، وبياناته', links: [{ label: 'افتح الدليل', href: 'guide.html' }] }
+    ] },
   { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الثانية',
     items: [
       { text: 'الوحدة الثانية «Communication with Family and Friends»: ستة دروس بأسئلة وصور وتلميحات، والحالة الشرطية الثالثة', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u2' }] },
