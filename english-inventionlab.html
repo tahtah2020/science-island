@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Invention Lab · Prep 2 · Unit 6 · Young Innovators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t191043">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Invention Lab!</noscript>
+<script src="firebase-config.js?v=20261225t191043"></script>
+<script src="chapters.js?v=20261225t191043"></script>
+<script src="common.js?v=20261225t191043"></script>
+<script src="english/p2_art.js?v=20261225t191043"></script>
+<script src="game_kit.js?v=20261225t191043"></script>
+<script>
+(() => {
+'use strict';
+/* The Invention Lab · the game of English Prep 2, Unit 6 "Young Innovators" (ministry book "English Preparatory 2", term 1, pp 87-98).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p2i_*.webp); no real person is drawn. Every question shows a picture; the scene is set before every question.
+   The story: build Asmaa's solar-powered water pump (p 96). Every mission adds one part (scene mode `pump`, drawn in code); after mission 6 the water runs and the field turns green.
+   Stage 1 (Warm Up): name the thing in the picture. Stage 2 (Missions): one per lesson. 1 from an idea to an invention · 2 the two conditionals · 3 a man of impact
+   4 the Hidden Island · 5 Let's Talk and Asmaa's project · 6 the biography and the assessment.  ?m=N opens mission N.
+   Stage 3 (Speed Round): possible (first conditional) or imaginary (second conditional)? (pp 91, 98). */
+const G = SI.G;
+/* Egyptian colloquial for a girl: every Arabic line passes through girl() (اختار → اختاري …) */
+const GIRL = [['ابنِ', 'ابني'], ['رتّب', 'رتّبي'], ['وابنِ', 'وابني'], ['صمّم', 'صمّمي'], ['واتعرّف', 'واتعرّفي'], ['اتعرّف', 'اتعرّفي'], ['وارجع', 'وارجعي'], ['ارجع', 'ارجعي'], ['وساعد', 'وساعدي'], ['تبني', 'تبني'], ['ركّب', 'ركّبي'], ['حسّن', 'حسّني'], ['اختار', 'اختاري'], ['اضغط', 'اضغطي'], ['بص', 'بصي'], ['اقرا', 'اقري'], ['كمّل', 'كمّلي'], ['زور', 'زوري'], ['دوّر', 'دوّري'], ['انزل', 'انزلي'], ['تغطس', 'تغطسي'],
+  ['جرّب', 'جرّبي'], ['اقضِ', 'اقضي'], ['اغطس', 'اغطسي'], ['تابع', 'تابعي'], ['بقيت', 'بقيتي'], ['تعرف', 'تعرفي'], ['تتكلم', 'تتكلمي'], ['تقرا', 'تقري'], ['تستخدم', 'تستخدمي'],
+  ['اهتم', 'اهتمي'], ['اعرف', 'اعرفي'], ['استكشف', 'استكشفي'], ['تفرّق', 'تفرّقي'], ['ركّز', 'ركّزي'], ['شوف', 'شوفي'], ['فكّر', 'فكّري'], ['قول', 'قولي'], ['ساعد', 'ساعدي'], ['استخدم', 'استخدمي'], ['واستخدم', 'واستخدمي'], ['سافر', 'سافري'], ['سمّي', 'سمّي'], ['استعد', 'استعدي'], ['اعمل', 'اعملي'], ['وزور', 'وزوري'], ['واعمل', 'واعملي'], ['وشوف', 'وشوفي'], ['واستكشف', 'واستكشفي'], ['وتكلّم', 'وتكلّمي'], ['وكمّل', 'وكمّلي'], ['عايز تعرف', 'عايزة تعرفي'], ['بتنبهر', 'بتنبهري'], ['تفتكر', 'تفتكري']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP2ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+/* the farm: Asmaa's pump grows by one part after each mission (drawn in code) */
+const PARTS = ['base', 'panel', 'sensor', 'tank', 'pump', 'pipes'];
+function farm() {
+  const n = sc.n || 0, on = k => PARTS.indexOf(k) < n, wet = n >= 6, D2 = 'fill="none" stroke="#a88b5c" stroke-width="2" stroke-dasharray="6 5"';
+  let s = '<clipPath id="fm"><rect width="340" height="300" rx="14"/></clipPath><g clip-path="url(#fm)"><rect width="340" height="300" fill="#cfeaf7"/><circle cx="300" cy="38" r="20" fill="#ffd45e"/>'
+    + `<path d="M0 150Q90 132 180 148T340 140V300H0Z" fill="${wet ? '#c9dc93' : '#ecd6a2'}"/><rect y="196" width="340" height="104" fill="${wet ? '#8a5f3c' : '#c99a63'}"/>`;
+  if (!wet) s += '<path d="M20 210l18 14-6 20M90 200l-10 22 16 18M150 232l22-10 8 24M236 204l-12 20 20 16M300 214l-16 14 10 22" fill="none" stroke="#a87a48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  // pipes along the rows
+  [232, 276].forEach(y => { s += on('pipes') ? `<path d="M176 190V${y}M16 ${y}H324" stroke="#4b5a66" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M176 190V${y}M16 ${y}H324" stroke="#6db9e8" stroke-width="3" stroke-linecap="round" fill="none"/>` : `<path d="M16 ${y}H324" ${D2}/>`; });
+  [232, 276].forEach(y => { for (let i = 0; i < 8; i++) { const x = 34 + i * 39;
+    s += wet ? `<path d="M${x} ${y - 4}V${y - 24}" stroke="#3f8f3a" stroke-width="3.5"/><path d="M${x} ${y - 14}q-13-2-14-14q13 0 14 14q1-13 14-14q0 12-14 14" fill="#5cb84f" stroke="#2f7030" stroke-width="1.5"/><path d="M${x + 8} ${y + 5}q-4 6 0 8q4-2 0-8" fill="#4aa8e0"/>`
+      : `<path d="M${x} ${y - 5}q1-8-5-13q9 1 7 7" fill="none" stroke="#b59a45" stroke-width="3" stroke-linecap="round"/>`; } });
+  // base
+  s += on('base') ? '<rect x="116" y="180" width="120" height="16" rx="3" fill="#b9bec4" stroke="#5a646e" stroke-width="2.5"/>' : `<rect x="116" y="180" width="120" height="16" rx="3" ${D2}/>`;
+  // solar panel
+  s += on('panel') ? '<path d="M66 122V196M50 196H82" stroke="#5a646e" stroke-width="6" stroke-linecap="round"/><path d="M24 74L98 60L112 116L38 132Z" fill="#23508f" stroke="#1f3d57" stroke-width="3" stroke-linejoin="round"/><path d="M48.700 69.300L62.700 126.700M73.300 64.700L87.300 121.300M28.700 93.300L102.700 78.700M33.300 112.700L107.300 97.300" stroke="#8fc0ee" stroke-width="2"/><path d="M106 118Q124 150 134 164" fill="none" stroke="#e2603f" stroke-width="3"/>' : `<path d="M24 74L98 60L112 116L38 132Z" ${D2}/>`;
+  // tank
+  s += on('tank') ? '<path d="M262 128V196M312 128V196M262 164H312" stroke="#5a646e" stroke-width="5"/><rect x="252" y="66" width="70" height="66" rx="9" fill="#f4f8fb" stroke="#5a646e" stroke-width="3"/><path d="M253.500 98Q270 92 287 98T320.500 98V123Q320 130.500 313 130.500H261Q253.500 130.500 253.500 123Z" fill="#8fd0f3"/><rect x="276" y="57" width="22" height="9" rx="3" fill="#5a646e"/>' : `<rect x="252" y="66" width="70" height="66" rx="9" ${D2}/>`;
+  // pump
+  s += on('pump') ? '<rect x="138" y="140" width="62" height="40" rx="9" fill="#2f86c9" stroke="#1f3d57" stroke-width="3"/><circle cx="158" cy="160" r="12" fill="#bfe0f7" stroke="#1f3d57" stroke-width="2.500"/><path d="M158 151V169M149 160H167" stroke="#1f3d57" stroke-width="2.500"/><rect x="180" y="124" width="12" height="18" fill="#2f86c9" stroke="#1f3d57" stroke-width="2.500"/><path d="M200 158H226V120H252" fill="none" stroke="#4b5a66" stroke-width="7" stroke-linejoin="round"/>' : `<rect x="138" y="140" width="62" height="40" rx="9" ${D2}/>`;
+  // sensor in the soil
+  s += on('sensor') ? '<path d="M222 200V218" stroke="#5a646e" stroke-width="4"/><rect x="209" y="180" width="26" height="20" rx="4" fill="#fff" stroke="#1f3d57" stroke-width="2.500"/><circle cx="222" cy="190" r="5" fill="#2e9e6b"/><path d="M213 175q9-8 18 0M208 169q14-12 28 0" fill="none" stroke="#2e9e6b" stroke-width="2.500" stroke-linecap="round"/>' : `<rect x="209" y="180" width="26" height="20" rx="4" ${D2}/>`;
+  return s + '</g>';
+}
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'pump') return farm();
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+
+
+
+const g = G4Game({ ch: 'ep2u6', logo: '💡', title: ['The Invention Lab', 'معمل الاختراعات'], sub: ['Unit 6 · Young Innovators', 'الوحدة 6 · المبتكرون الصغار'],
+  bg: 'english/assets/bg_ep2u6.svg', bgc: '#fdf0c8', label: ['Invention words, if sentences, a great engineer, a story, a talk and a biography', 'كلمات الاختراع وجمل if ومهندس عظيم وقصة وحوار وسيرة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختار الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* the farm scene after a mission: a new part of the pump */
+async function part(n, en, ar) { set('pump', { n }); g.say(T(en, ar), 'thumbs'); await g.next(); }
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('pump', { n: 0 });
+  g.say(T('This farm is dry! Asmaa wants to build a solar-powered water pump. Help her: every mission adds one part. First, name some things from the lab.', 'الأرض دي ناشفة! أسماء عايزة تعمل مضخة مية بالطاقة الشمسية. ساعد أسماء: كل مهمة بتضيف جزء. الأول، سمّي حاجات من المعمل.'), 'wave');
+  await g.next();
+  const W = [['p2i_t_model', ['model', 'medal', 'station'], 'model', 'A small copy we build to test an idea.', 'نسخة صغيرة بنعملها عشان نجرّب الفكرة.'],
+    ['p2i_t_plan', ['plan', 'sensor', 'victory'], 'plan', 'We draw it before we build.', 'بنرسمها قبل ما نبني.'],
+    ['p2i_t_solar', ['solar panel', 'hearing aid', 'train'], 'solar panel', 'It makes energy from the sun.', 'بيعمل طاقة من الشمس.'],
+    ['p2i_sensor_arm', ['sensor', 'plan', 'medal'], 'sensor', 'A tool that feels changes in the body.', 'أداة بتحس بالتغيرات في الجسم.'],
+    ['p2i_t_medal', ['medal', 'model', 'sensor'], 'medal', 'We give it to people we honor.', 'بنديها للي بنكرّمهم.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word is this?', 'أي كلمة دي؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function mission1() {   // Making Your Ideas Happen, pp 88-89
+  set('photo', { img: 'p2i_drip_tap' });
+  g.say(T('Mission 1: from an idea to an invention! Follow the steps.', 'المهمة ١: من الفكرة للاختراع! تابع الخطوات.'), 'point'); await g.next();
+  await gaps([['p2i_drip_tap', ['First, inventors', 'find a ___.'], ['problem', 'model', 'medal'], 'problem', 'Something in the kitchen is wrong.', 'في حاجة غلط في المطبخ.'],
+    ['p2i_plan_draw', ['Next, they draw pictures', 'and make a ___.'], ['plan', 'problem', 'version'], 'plan', 'It shows how the invention will work.', 'بتوضح الاختراع هيشتغل إزاي.'],
+    ['p2i_build_model', ['Then they build', 'a ___ of the idea.'], ['model', 'problem', 'plan'], 'model', 'It is small and made of simple stuff.', 'صغير ومعمول من حاجات بسيطة.'],
+    ['p2i_test_model', ['After that, they ___ it:', 'Is it safe?'], ['test', 'sell', 'forget'], 'test', 'They want to see if it works.', 'عايزين يشوفوا هو شغال ولا لأ.'],
+    ['p2i_fix_model', ['If it doesn’t work,', 'they ___ it.'], ['change', 'sell', 'leave'], 'change', 'They repair the wrong part, then test again.', 'بيصلّحوا الجزء الغلط ويجرّبوا تاني.'],
+    ['p2i_show_model', ['Finally, they may ___ it', 'to other people.'], ['show', 'hide', 'break'], 'show', 'Look at the two friends beside the table.', 'بص على الصاحبين اللي جنب الترابيزة.']]);
+  await part(1, 'Great! The base of the pump is ready.', 'رائع! قاعدة المضخة جاهزة.');
+}
+async function mission2() {   // first and second conditionals, pp 90-91
+  set('photo', { img: 'p2i_study_hard' });
+  g.say(T('Mission 2: “if” sentences! Possible: present + will. Imaginary: past + would.', 'المهمة ٢: جمل if! الممكن: مضارع مع will. الخيالي: ماضي مع would.'), 'point'); await g.next();
+  await gaps([['p2i_exam_happy', ['If you study, you', '___ the test.'], ['will pass', 'would pass', 'passed'], 'will pass', '“Study” is in the present.', 'study في المضارع.'],
+    ['p2i_help_clean', ['If you help me,', 'I ___ faster.'], ['will finish', 'would finish', 'finished'], 'will finish', '“Help” is in the present.', 'help في المضارع.'],
+    ['p2i_rain_home', ['If it rained tomorrow,', 'we ___ at home.'], ['would stay', 'will stay', 'stayed'], 'would stay', '“Rained” is in the past.', 'rained في الماضي.'],
+    ['p1r_plane', ['If I ___ a plane, I would', 'fly around the world.'], ['had', 'have', 'will have'], 'had', 'The other half has “would”.', 'النص التاني فيه would.'],
+    ['p2i_bird_watch', ['If I ___ a bird,', 'I would fly to school.'], ['were', 'am', 'will be'], 'were', 'It is imaginary: use the past of “be”.', 'ده خيال: استخدم ماضي be.'],
+    ['p2i_picnic_rain', ['If it ___ tomorrow, we', 'will cancel the picnic.'], ['rains', 'will rain', 'rain'], 'rains', 'No “will” after “if”, and “it” is singular.', 'مفيش will بعد if، وit مفرد.']]);
+  await part(2, 'The solar panel is up! It takes energy from the sun.', 'اللوح الشمسي اتركّب! بياخد الطاقة من الشمس.');
+}
+async function mission3() {   // A Man of Impact, p 92
+  set('photo', { img: 'p2i_station' });
+  g.say(T('Mission 3: meet the Egyptian engineer Hany Azer, a man of impact!', 'المهمة ٣: اتعرّف على المهندس المصري هاني عازر، رجل ترك أثرًا كبيرًا!'), 'point'); await g.next();
+  await gaps([['p2i_bridge_plan', ['Hany Azer is a famous', 'Egyptian ___.'], ['engineer', 'patient', 'sensor'], 'engineer', 'He plans stations and bridges.', 'بيخطط لمحطات وكباري.'],
+    ['p2i_station', ['He was the ___ engineer for', 'the Berlin Main Station.'], ['chief', 'young', 'poor'], 'chief', 'He was the head of the others.', 'كان رئيس المهندسين.'],
+    ['p2i_sensor_arm', ['Biomedical engineers use', '___ to help patients.'], ['sensors', 'trains', 'stations'], 'sensors', 'Small tools like the one on the arm.', 'أدوات صغيرة زي اللي على الدراع.'],
+    ['p2i_old_ear', ['Sensors can help people', 'with poor ___.'], ['hearing', 'cooking', 'drawing'], 'hearing', 'Look where the man puts his hand.', 'بص الراجل حاطط إيده فين.'],
+    ['p2i_young_inv', ['He is a role model: he', 'supports young ___.'], ['inventors', 'stations', 'sensors'], 'inventors', 'They make new things.', 'بيعملوا حاجات جديدة.']]);
+  await part(3, 'We added a sensor! It feels when the soil is dry.', 'ركّبنا حسّاس! بيعرف إمتى الأرض ناشفة.');
+}
+async function mission4() {   // the Hidden Island, Chapter Three, pp 93-94
+  set('photo', { img: 'p2i_leave_island' });
+  g.say(T('Mission 4: the four friends leave the Hidden Island. What did they learn about teamwork?', 'المهمة ٤: الأربع أصحاب سايبين الجزيرة المخفية. اتعلموا إيه عن العمل الجماعي؟'), 'point'); await g.next();
+  await gaps([['p2i_leave_island', ['They agreed that their', '___ grew stronger.'], ['friendship', 'hunger', 'boat'], 'friendship', 'It joins good friends.', 'بتجمع الأصحاب.'],
+    ['p2w_sit', ['Leadership is about caring', 'and helping others ___.'], ['shine', 'hide', 'cry'], 'shine', 'To do their best.', 'يعملوا أحسن ما عندهم.'],
+    ['p2w_malik', ['Malik said: “___ makes', 'every adventure more fun!”'], ['Creativity', 'Fear', 'Noise'], 'Creativity', 'New ideas, like the maps he drew.', 'أفكار جديدة، زي الخرايط اللي رسمها.'],
+    ['p2i_sail_home2', ['They sailed home, their', 'hearts full of ___.'], ['joy', 'fear', 'anger'], 'joy', 'Look at their faces.', 'بص على وشوشهم.'],
+    ['p2i_village4', ['Back in the village, they', '___ their story.'], ['shared', 'hid', 'forgot'], 'shared', 'The children are listening.', 'الأولاد بيسمعوا.'],
+    ['p2w_arrive', ['They became known as', '“The Island ___.”'], ['Explorers', 'Builders', 'Teachers'], 'Explorers', 'They discovered a new place.', 'اكتشفوا مكان جديد.']]);
+  await part(4, 'Teamwork! Together we put up the water tank.', 'عمل جماعي! ركّبنا خزان المية مع بعض.');
+}
+async function mission5() {   // Let's Talk, pp 95-96
+  set('photo', { img: 'p2i_zeina_lina' });
+  g.say(T('Mission 5: Zeina, Lina and Asmaa talk about their inventions.', 'المهمة ٥: زينة ولينا وأسماء بيتكلموا عن اختراعاتهم.'), 'point'); await g.next();
+  await gaps([['p2i_brainstorm', ['If we ___ together, we', 'might find a great idea.'], ['brainstorm', 'deadline', 'feedback'], 'brainstorm', 'Everyone says many ideas.', 'كل واحد بيقول أفكار كتير.'],
+    ['p2i_t_backpack', ['Lina: If I had more time, I', '___ this backpack.'], ['would design', 'will design', 'designed'], 'would design', '“Had” goes with …', 'had بتيجي مع إيه؟'],
+    ['p2i_asmaa_design', ['Asmaa’s pump takes energy', 'from the sun. It’s ___.'], ['solar-powered', 'secret', 'poor'], 'solar-powered', 'Look for the word about the sun’s energy.', 'الكلمة ليها علاقة بالشمس.'],
+    ['p2i_teacher_feedback', ['She needs some ___', 'from her teacher.'], ['feedback', 'deadline', 'victory'], 'feedback', 'His opinion helps her improve.', 'رأيه بيساعدها تتحسن.'],
+    ['p2i_t_hourglass', ['Manage your time, or you', 'may miss the ___.'], ['deadline', 'feedback', 'model'], 'deadline', 'The last time to finish.', 'آخر معاد للتسليم.'],
+    ['p2i_dry_farm', ['Asmaa wants to make', 'a ___ in dry areas.'], ['difference', 'deadline', 'station'], 'difference', 'She wants life there to be better.', 'عايزة الحياة هناك تبقى أحسن.']]);
+  await part(5, 'Asmaa’s pump is here! Only the pipes are left.', 'مضخة أسماء وصلت! فاضل المواسير بس.');
+}
+async function mission6() {   // a biography about Ahmed Idris + the assessment, pp 97-98
+  set('photo', { img: 'p2i_notebook' });
+  g.say(T('Mission 6: help finish the biography of the brave soldier Ahmed Idris!', 'المهمة ٦: ساعد في تكملة سيرة الجندي الشجاع أحمد إدريس!'), 'point'); await g.next();
+  await gaps([['p2i_camp', ['Ahmed Idris was a soldier', 'in the Egyptian ___.'], ['army', 'enemy', 'station'], 'army', 'All the soldiers of a country.', 'كل جنود البلد.'],
+    ['p2i_field_radio', ['He suggested the Nubian', 'language as a secret ___.'], ['code', 'medal', 'model'], 'code', 'Only friends understand it.', 'الأصحاب بس بيفهموه.'],
+    ['p2i_field_radio', ['The ___ could not', 'understand it.'], ['enemy', 'army', 'victory'], 'enemy', 'The other side in the war.', 'الطرف التاني في الحرب.'],
+    ['p2i_t_star', ['In 2017, he was', 'officially ___.'], ['honored', 'tested', 'secretly'], 'honored', 'He got the Order of the Sinai Star.', 'أخد وسام نجمة سيناء.'],
+    ['p2i_test_model', ['We need to ___ the model', 'before the final product.'], ['test', 'impact', 'honor'], 'test', 'Find out if it works.', 'نشوف هو شغال ولا لأ.'],
+    ['p2i_team_clock', ['If they had more time, they', '___ the project.'], ['would finish', 'will finish', 'finish'], 'would finish', '“Had” is in the past.', 'had في الماضي.']]);
+  await part(6, 'The water is running and the farm is green! Now get ready for the Speed Round.', 'المية ماشية والأرض بقت خضرا! استعد لجولة السرعة.');
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) await MISSIONS[i]();
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('pump', { n: 6 });
+  const buttons = [{ label: 'possible', value: 'p', c: 0 }, { label: 'imaginary', value: 'i', c: 1 }];
+  const W = [['If it rains, we will stay home.', 'p', 'p2i_rain_home'], ['If I had wings, I would fly.', 'i', 'p2i_wings'],
+    ['If you study, you will pass the test.', 'p', 'p2i_exam_happy'], ['If I were a bird, I would fly to school.', 'i', 'p2i_bird_watch'],
+    ['If I win the race, I will be happy.', 'p', 'p2i_race_win'], ['If I had a plane, I would fly around the world.', 'i', 'p1r_plane'],
+    ['If I finish my homework, I will play video games.', 'p', 'p2i_video_game'], ['If I had a car, I would drive to school.', 'i', 'p2i_red_car'],
+    ['If we win, we will take part in the World Cup.', 'p', 'p2i_team_cup'], ['If I had a time machine, I would visit the past.', 'i', 'p2i_time_machine'],
+    ['If you help me, I will finish faster.', 'p', 'p2i_help_clean'], ['If they had more time, they would finish the project.', 'i', 'p2i_team_clock']];
+  const items = W.map(([t, ans, p]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why: ans === 'p' ? 'Present + will: a real or possible situation.' : 'Past + would: an unreal or imaginary situation.' }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Possible or imaginary?', 'ممكن ولا خيالي؟'),
+    intro: T('Speed Round! Is the situation possible (will) or imaginary (would)? Be quick!', 'جولة السرعة! الموقف ممكن يحصل (will) ولا خيالي (would)؟ بسرعة!'),
+    think: T('Will or would?', 'will ولا would؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to the Invention Lab. Help Asmaa build a water pump that works with the sun: follow the steps of an invention, use “if”, meet a great engineer, sail home from the Hidden Island, talk about ideas and finish a biography. Every mission adds a part! Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! ده معمل الاختراعات. ساعد أسماء تعمل مضخة مية بتشتغل بالشمس: تابع خطوات الاختراع، واستخدم if، واتعرّف على مهندس عظيم، وارجع من الجزيرة المخفية، وتكلّم عن الأفكار، وكمّل سيرة. كل مهمة بتضيف جزء! ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')), text: T('The farm is green! You know the steps of an invention, the two “if” sentences, Hany Azer, the Island Explorers and Ahmed Idris’s smart idea. Next, try the questions of this unit.', 'الأرض بقت خضرا! بقيت تعرف خطوات الاختراع، وجملتين if، وهاني عازر، ومستكشفي الجزيرة، وفكرة أحمد إدريس الذكية. بعد كده جرّب أسئلة الوحدة.') }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
