@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Robot Workshop · Prep 3 · Unit 3 · Artificial Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t101604">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play The Robot Workshop!</noscript>
+<script src="firebase-config.js?v=20261225t101604"></script>
+<script src="chapters.js?v=20261225t101604"></script>
+<script src="common.js?v=20261225t101604"></script>
+<script src="english/p3_art.js?v=20261225t101604"></script>
+<script src="game_kit.js?v=20261225t101604"></script>
+<script>
+(() => {
+'use strict';
+/* The Robot Workshop · the game of English Prep 3, Unit 3 "Artificial Intelligence" (ministry book, Prep 3, term 1, pp 42-53).
+   Built on the shared game kit. Pictures: generated and reviewed (english/assets/p3a_*.webp) plus a few of Unit 1. The scene is set before every question.
+   Reesho builds a helper robot: each mission adds one part. The robot is drawn in code and has no face and no eyes.
+   Stage 1 (Warm Up): the word that fits the picture.
+   Stage 2 (Missions): 1 Artificial Intelligence · 2 the future simple passive · 3 A Robot Teacher · 4 The School Garden Project, Chapter Three · 5 Let's Talk · 6 Smart Robots.  ?m=N opens mission N.
+   Stage 3 (Speed Round): is the future sentence (active or passive) right or wrong? */
+const G = SI.G;
+/* Arabic lines are simple formal Arabic; the few words that change for a girl pass through girl() */
+const GIRL = [['انتبه', 'انتبهي'], ['تعلّم', 'تعلّمي'], ['اختر', 'اختاري'], ['تعرّف', 'تعرّفي'], ['اكتب', 'اكتبي'], ['جرّب', 'جرّبي']];
+const girl = s => GIRL.reduce((t, [m, f]) => t.replace(new RegExp('(^|[\\s«(،.!؟:])' + m + '(?=$|[\\s».،!؟:)])', 'g'), '$1' + f), s);
+const T = (en, ar) => SI.T(en, typeof ar === 'string' ? G(ar, girl(ar)) : ar);
+const E = EP3ART, D = window.CH_DIAGRAMS;
+const P = (m, f) => G(m, f || m);
+const L = s => `<span dir="ltr">${s}</span>`;
+const kw = s => `<b class="kw">${s}</b>`;
+const VW = 340, VH = 300, INK = '#1f3d57', FONT = 'Nunito, Cairo, sans-serif';
+const sc = {};
+const set = (mode, o) => { for (const k in sc) delete sc[k]; Object.assign(sc, { mode, lines: [], photos: [], fill: '' }, o || {}); g.paint(); };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.fill || INK}">${s}</text>`;
+const bg = (c = '#fbf6e6') => `<rect width="${VW}" height="${VH}" rx="14" fill="${c}"/>`;
+function cardSvg() {
+  const ph = sc.photos || [], top = ph.length ? 150 : 0;
+  let s = bg();
+  if (ph.length === 1) s += E.tile(ph[0], 170, 80, 138);
+  if (ph.length === 2) s += E.tile(ph[0], 92, 80, 134) + E.tile(ph[1], 248, 80, 134);
+  const t = top;
+  s += `<rect x="14" y="${t + 14}" width="312" height="${VH - t - 28}" rx="18" fill="#fffaf0" stroke="#d8c9a6" stroke-width="3"/>`;
+  const n = sc.lines.length, mid = t + (VH - t) / 2 + 8, y0 = mid - (n - 1) * 16;
+  sc.lines.forEach((line, i) => {
+    const parts = String(line).split('___'), y = y0 + i * 32, len = parts.join(sc.fill || '_____').length, fs = Math.min(22, Math.floor(290 / (len * .56)));
+    if (parts.length === 1) { s += txt(170, y, line, { fs }); return; }
+    const gap = sc.fill ? `<tspan fill="#2e9e6b">${sc.fill}</tspan>` : '<tspan fill="#e2603f">_____</tspan>';
+    s += `<text x="170" y="${y}" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="${fs}" font-weight="800" fill="${INK}">${parts[0]}${gap}${parts[1]}</text>`;
+  });
+  return s;
+}
+function bigPhoto() { return bg() + E.tile(sc.img, 170, 150, 270); }
+function render() {
+  const m = sc.mode;
+  if (m === 'photo') return bigPhoto();
+  if (m === 'grid') return bg() + `<g transform="translate(0 ${sc.dy || 30})">${D[sc.fig]({ pic: { plain: true } })}</g>`;
+  if (m === 'card') return cardSvg();
+  if (m === 'robot') return robotSvg(sc.n || 0);
+  return bg();
+}
+const ringsOf = (fig, dy = 30) => { const r = D[fig].rings({}); return Object.keys(r).map(id => { const [x, y, w, h] = r[id]; return { id, name: E.PH[id][1], ring: E.ringEl(x + w / 2, y + h / 2 + dy, w / 2, h / 2) }; }); };
+
+const g = G4Game({ ch: 'ep3u3', logo: '🤖', title: ['The Robot Workshop', 'ورشة الروبوت'], sub: ['Unit 3 · Artificial Intelligence', 'الوحدة 3 · الذكاء الاصطناعي'],
+  bg: 'english/assets/bg_ep3u3.svg', bgc: '#dbeafb', label: ['AI words, the future simple passive, two stories, a talk and an email', 'كلمات الذكاء الاصطناعي والمستقبل المبني للمجهول وقصتان وحوار ورسالة'], render, view: [VW, VH] });
+
+async function ask(mode, o, sayEn, sayAr, options, correct, hintEn, hintAr, okEn, okAr) {
+  set(mode, o);
+  g.say(T(sayEn, sayAr), 'think');
+  await g.choice({ options, correct, hint: T(hintEn, hintAr), ok: T(okEn, okAr), reveal: () => { if (sc.lines.some(l => String(l).includes('___'))) { sc.fill = correct; g.paint(); } } });
+}
+const line = (lines, ans) => lines.join(' ').replace('___', ans);
+async function tapIt(fig, id, en, ar, hEn, hAr, ok) {
+  const n = D[fig].rings({}); const k = Object.keys(n).length;
+  set('grid', { fig, dy: k <= 3 ? 85 : 30 });
+  g.say(T(en, ar), 'think');
+  await g.spot(ringsOf(fig, sc.dy), id, { hint: T(hEn, hAr), ok: T(ok, L(ok)) });
+}
+/* one gap sentence per picture: [picture, lines, options, answer, hintEn, hintAr] */
+async function gaps(list) {
+  for (const [f, lines, opts, ans, hEn, hAr] of list) await ask('card', { photos: [f], lines }, 'Choose the word.', P('اختر الكلمة.', 'اختاري الكلمة.'), opts, ans, hEn, hAr, line(lines, kw(ans)), L(line(lines, ans)));
+}
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="english/assets/${f}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#sp)"/>`;
+
+/* ---------- The robot: one part after every mission (no face, no eyes) ---------- */
+const PARTS = [['AI brain', 'الدماغ الذكي'], ['helping hands', 'اليدان المساعدتان'], ['lesson screen', 'شاشة الدروس'], ['strong wheels', 'العجلات القوية'], ['speaker', 'مكبر الصوت'], ['safety button', 'زر الأمان']];
+function robotSvg(n) {
+  const on = i => n >= i, gh = 'fill="#fff" fill-opacity=".4" stroke="#5f9fbb" stroke-width="2.5" stroke-dasharray="6 5"', so = c => `fill="${c}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
+  let s = `<rect width="${VW}" height="${VH}" rx="14" fill="#e6f1fb"/><rect y="244" width="${VW}" height="56" rx="14" fill="#d9b98c"/><rect y="244" width="${VW}" height="9" fill="#b98f5c"/>`;
+  s += `<rect x="16" y="26" width="66" height="92" rx="8" fill="#fbf6e6" stroke="#b98f5c" stroke-width="3"/><path d="M30 44v44M30 44h12M52 44v44M46 44h14v10h-14zM70 44v44" stroke="#8aa3b5" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  /* wheels, arms, head, body */
+  for (const x of [120, 180]) s += `<circle cx="${x}" cy="228" r="17" ${on(4) ? so('#4a6478') : gh}/>` + (on(4) ? `<circle cx="${x}" cy="228" r="6" fill="#bcd3e2"/>` : '');
+  for (const [x, d] of [[84, -1], [216, 1]]) s += on(2) ? `<path d="M${x} 142 L${x + d * 16} 172 L${x + d * 6} 192" fill="none" stroke="${INK}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} 142 L${x + d * 16} 172 L${x + d * 6} 192" fill="none" stroke="#9cc7e2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x + d * 6 - 9} 206 v-9 h18 v9" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<path d="M${x} 142 L${x + d * 16} 172 L${x + d * 6} 200" fill="none" stroke="#5f9fbb" stroke-width="3" stroke-dasharray="6 5"/>`;
+  s += `<rect x="140" y="98" width="20" height="16" ${so('#8aa3b5')}/><rect x="90" y="112" width="120" height="102" rx="18" ${so('#cfe3f2')}/>`;
+  s += `<rect x="108" y="36" width="84" height="64" rx="24" ${on(1) ? so('#cfe3f2') : gh}/>`;
+  if (on(1)) s += `<rect x="131" y="50" width="38" height="36" rx="6" fill="#2e9e6b" stroke="${INK}" stroke-width="2.5"/><path d="M125 59h6M125 68h6M125 77h6M169 59h6M169 68h6M169 77h6M141 44v6M150 44v6M159 44v6M141 86v6M150 86v6M159 86v6" stroke="${INK}" stroke-width="2.5"/><text x="150" y="74" text-anchor="middle" direction="ltr" font-family="${FONT}" font-size="17" font-weight="900" fill="#fff">AI</text>`;
+  s += `<rect x="104" y="124" width="92" height="42" rx="8" ${on(3) ? so('#1f3d57') : gh}/>`;
+  if (on(3)) s += `<path d="M116 136h42M116 145h58M116 154h32" stroke="#bfe8d6" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<circle cx="124" cy="190" r="13" ${on(5) ? so('#f2b134') : gh}/>` + (on(5) ? `<path d="M117 186h14M117 190h14M117 194h14" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` : '');
+  s += `<circle cx="176" cy="190" r="13" ${on(6) ? so('#e2603f') : gh}/>` + (on(6) ? `<path d="M176 183v7M171 186a7 7 0 1 0 10 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>` : '');
+  s += `<image href="assets/parrot_${n >= 6 ? 'celebrate' : n ? 'thumbs' : 'point'}.png" x="236" y="146" width="100" height="100" preserveAspectRatio="xMidYMax meet"/>`;
+  if (n) s += `<rect x="70" y="262" width="200" height="30" rx="15" fill="#fffaf0"/>` + txt(170, 283, PARTS[n - 1][0], { fs: 18 });
+  return s;
+}
+async function addPart(n) {
+  set('robot', { n });
+  const [en, ar] = PARTS[n - 1], left = 6 - n;
+  g.say(n < 6 ? T(`Great! The robot has a new part: ${kw(en)}. ${left} to go!`, `رائع! للروبوت قطعة جديدة: ${L(kw(en))} (${ar}). الباقي: ${left}`)
+    : T(`The robot is complete! The last part is the ${kw(en)}, because AI will be controlled by humans. Thank you!`, `اكتمل الروبوت! القطعة الأخيرة: ${L(kw(en))} (${ar})، لأن البشر هم من يتحكمون في الذكاء الاصطناعي. شكرًا لك!`), 'celebrate');
+  await g.next();
+}
+
+/* ---------- Stage 1 · Warm Up ---------- */
+async function stage1() {
+  set('robot', { n: 0 });
+  g.say(T('Welcome to my workshop! I want to build a helper robot, and I need you. First, warm up: which word fits the picture?', P('أهلًا بك في ورشتي! أريد أن أبني روبوتًا مساعدًا وأحتاج إليك. أولًا التسخين: اختر الكلمة المناسبة للصورة.', 'أهلًا بكِ في ورشتي! أريد أن أبني روبوتًا مساعدًا وأحتاج إليكِ. أولًا التسخين: اختاري الكلمة المناسبة للصورة.')), 'wave');
+  await g.next();
+  const W = [['p3a_vacuum', ['vacuum cleaner', 'drone', 'robot dog'], 'vacuum cleaner', 'It cleans the floor.', 'ينظف الأرض.'],
+    ['p3a_drone', ['drone', 'driverless car', 'factory'], 'drone', 'It flies and carries a box.', 'تطير وتحمل صندوقًا.'],
+    ['p3a_surgery', ['surgery', 'delivery', 'homework'], 'surgery', 'Doctors do it in a hospital.', 'يجريها الأطباء في المستشفى.'],
+    ['p3a_confused', ['confused', 'proud', 'creative'], 'confused', 'They are unsure and puzzled.', 'هم في حيرة وغير متأكدين.'],
+    ['p3a_compose', ['compose music', 'solve math problems', 'clean the room'], 'compose music', 'Look at the piano.', 'انتبه إلى البيانو.']];
+  for (const [f, opts, ans, hEn, hAr] of W) await ask('photo', { img: f }, 'Which word fits the picture?', 'أي كلمة تناسب الصورة؟', opts, ans, hEn, hAr, kw(ans), L(ans));
+}
+
+/* ---------- Stage 2 · Missions ---------- */
+async function start(img, en, ar) { set('photo', { img }); g.say(T(en, ar), 'point'); await g.next(); }
+async function mission1() {   // Artificial Intelligence, pp 42-43
+  await start('p3a_engineers', 'Mission 1: robots and AI are different. Let’s find out how!', 'المهمة ١: الروبوت والذكاء الاصطناعي مختلفان. لنعرف كيف!');
+  await gaps([['p3a_factory', ['A robot is a machine that', 'can move and do ___.'], ['tasks', 'emotions', 'limits'], 'tasks', 'They are jobs that need to be done.', 'هي أعمال يجب إنجازها.'],
+    ['p3a_dog', ['Robot dogs can walk and run.', 'They are more ___.'], ['advanced', 'basic', 'human'], 'advanced', 'It means modern and complex.', 'تعني حديثة ومعقدة التركيب.'],
+    ['p3a_vacuum', ['AI is the “___” that can', 'go inside a robot.'], ['brain', 'hand', 'wheel'], 'brain', 'It is the part that thinks.', 'هو الجزء الذي يفكر.'],
+    ['p3a_sad_boy', ['Robots can’t truly', 'understand ___.'], ['emotions', 'orders', 'machines'], 'emotions', 'The boy feels sad.', 'الولد يشعر بالحزن.'],
+    ['p3a_engineers', ['Robots often need ___', 'to program them.'], ['humans', 'drones', 'bottles'], 'humans', 'Look who is working with the laptop.', 'مَن الذي يعمل على الحاسوب؟']]);
+}
+async function mission2() {   // the future simple passive, p 45
+  await start('p3a_exam_check', 'Mission 2: the future simple passive is will + be + past participle. Use it when the subject doesn’t do the action.', 'المهمة ٢: المستقبل البسيط المبني للمجهول هو will ثم be ثم التصريف الثالث. نستخدمه عندما لا يقوم الفاعل بالفعل.');
+  await gaps([['p3i_science_proj', ['This project will ___ finished', 'next Friday.'], ['be', 'is', 'been'], 'be', 'After “will” use the infinitive.', 'بعد will نستخدم المصدر.'],
+    ['p3a_exam_check', ['The exam papers will be', '___ by the teacher.'], ['checked', 'check', 'checking'], 'checked', 'Use the past participle.', 'نستخدم التصريف الثالث.'],
+    ['p3a_post_letter', ['The letter will be', '___ next week.'], ['sent', 'send', 'sending'], 'sent', 'send – sent – …?', 'الفعل send غير منتظم.'],
+    ['p3a_lunch', ['Lunch ___', 'at 1 p.m.'], ['will be served', 'will serve', 'will served'], 'will be served', 'Lunch doesn’t do the action.', 'الغداء لا يقوم بالفعل.'],
+    ['p3a_fix_car', ['Father ___ his car', 'tomorrow.'], ['will fix', 'will be fixed', 'will fixed'], 'will fix', 'Here the subject does the action.', 'هنا الفاعل هو من يقوم بالفعل.'],
+    ['p3a_engineer', ['The problem ___', 'by the engineer.'], ['will be solved', 'will solve', 'will be solving'], 'will be solved', 'The word “by” shows who does it.', 'كلمة by توضح من يقوم بالفعل.']]);
+}
+async function mission3() {   // A Robot Teacher, pp 46-47
+  await start('p3a_sara_door', 'Mission 3: one rainy morning, Sara walks into her classroom.', 'المهمة ٣: في صباح ممطر تدخل سارة فصلها.');
+  await gaps([['p3a_sara_door', ['Sara saw something', '___ in the classroom.'], ['surprising', 'ordinary', 'normal'], 'surprising', 'She didn’t expect to see a robot.', 'لم تتوقع أن ترى روبوتًا.'],
+    ['p3a_sara_tablet', ['Sara was given extra', '___ practice.'], ['grammar', 'music', 'football'], 'grammar', 'It is about the rules of a language.', 'عن قواعد اللغة.'],
+    ['p3a_homework', ['All homework was', 'checked ___.'], ['instantly', 'slowly', 'never'], 'instantly', 'No one had to wait.', 'لم ينتظر أحد.'],
+    ['p3a_tired', ['The robot didn’t ___ when', 'students felt tired or sad.'], ['notice', 'quit', 'compose'], 'notice', 'It means to become aware of something.', 'تعني أن تنتبه إلى شيء.'],
+    ['p3a_teacher_back', ['Technology can’t ___', 'the care of a real teacher.'], ['replace', 'miss', 'wait'], 'replace', 'It can’t take the teacher’s place.', 'لا تأخذ مكان المعلم.']]);
+}
+async function mission4() {   // The School Garden Project, Chapter Three, pp 48-49
+  await start('p3a_rain_garden', 'Mission 4: Zeina’s garden project has started, but it isn’t easy.', 'المهمة ٤: بدأ مشروع حديقة زينة، لكنه ليس سهلًا.');
+  await gaps([['p3a_donations', ['Zeina asked the local', 'community for ___.'], ['donations', 'emotions', 'lessons'], 'donations', 'The team needed money.', 'كان الفريق يحتاج إلى المال.'],
+    ['p3a_rain_garden', ['It rained for two weeks, and', 'some plants ___.'], ['died', 'grew', 'danced'], 'died', 'Too much water is bad for them.', 'الماء الكثير يضر النباتات.'],
+    ['p3a_amal_upset', ['Amal said: “Maybe we', 'should just ___.”'], ['quit', 'start', 'win'], 'quit', 'She thought it was too hard.', 'رأت أن الأمر صعب جدًا.'],
+    ['p3a_plant_book', ['Which plants grow best', 'in their ___?'], ['climate', 'behavior', 'feedback'], 'climate', 'It is the usual weather in a place.', 'هو الطقس المعتاد في مكان ما.'],
+    ['p3a_watering', ['They built a better', 'watering ___.'], ['system', 'robot', 'story'], 'system', 'Its pipes work together.', 'أنابيبه تعمل معًا.'],
+    ['p3a_proud_garden', ['They solved the problems', 'together and felt ___.'], ['proud', 'upset', 'confused'], 'proud', 'Look at their faces.', 'انتبه إلى وجوههن.']]);
+}
+async function mission5() {   // Let's Talk, pp 50-51
+  await start('p3a_eman_ali', 'Mission 5: Eman and Ali talk about the future with AI.', 'المهمة ٥: إيمان وعلي يتحدثان عن المستقبل مع الذكاء الاصطناعي.');
+  await gaps([['p3a_home_robot', ['Robots will be ___ to help', 'people in different ways.'], ['customized', 'confused', 'disappointed'], 'customized', 'Changed to be the way you want.', 'أي معدّلة لتناسب ما تريد.'],
+    ['p3a_control', ['AI ___ by humans to', 'keep everyone safe.'], ['will be controlled', 'will control', 'will controlled'], 'will be controlled', 'The word “by” points to the passive.', 'كلمة by تدل على المبني للمجهول.'],
+    ['p3a_sad_boy', ['Understanding feelings is', 'one of AI’s ___.'], ['limits', 'jobs', 'homes'], 'limits', 'AI stops at this point.', 'هنا يتوقف الذكاء الاصطناعي.'],
+    ['p3a_eman_ali', ['Open-ended questions begin', 'with how, what, or ___.'], ['why', 'do', 'is'], 'why', 'The answer is not “yes” or “no”.', 'إجابته ليست نعم أو لا.'],
+    ['p3a_future_class', ['AI ___ our lives', 'in the future.'], ['will change', 'will be changed', 'will changed'], 'will change', 'AI does the action here.', 'الذكاء الاصطناعي هو من يقوم بالفعل هنا.']]);
+}
+async function mission6() {   // Smart Robots + Assessment Corner, pp 52-53
+  await start('p3a_nader_email', 'Mission 6: Nader writes an email to Sandy about the future use of AI.', 'المهمة ٦: نادر يكتب رسالة إلى ساندي عن استخدام الذكاء الاصطناعي في المستقبل.');
+  await gaps([['p3a_nader_email', ['Start your email to a friend', 'with: “___”'], ['Hi Sandy,', 'Best wishes,', 'Write back soon!'], 'Hi Sandy,', 'First you greet your friend.', 'أولًا التحية.'],
+    ['p3a_car', ['Cars will be ___', 'by computers.'], ['driven', 'drive', 'drove'], 'driven', 'drive – drove – …?', 'نستخدم التصريف الثالث للفعل drive.'],
+    ['p3a_medicines', ['New medicines ___', 'by AI.'], ['will be discovered', 'will discover', 'will discovered'], 'will be discovered', 'The medicines don’t do the action.', 'الأدوية لا تقوم بالفعل.'],
+    ['p3a_safe_laptop', ['Information will be ___', 'by special programs.'], ['protected', 'protect', 'protecting'], 'protected', 'Use the past participle.', 'نستخدم التصريف الثالث.'],
+    ['p3a_nader_airport', ['Nader will ___ to London', 'next week.'], ['travel', 'traveled', 'be traveled'], 'travel', 'Nader does the action.', 'نادر هو من يقوم بالفعل.'],
+    ['p3a_nader_email', ['Finish your email with:', '“___”'], ['Write back soon!', 'Hi Sandy,', 'How are you?'], 'Write back soon!', 'You want an answer from your friend.', 'تنتظر ردًا من صديقك.']]);
+}
+const MISSIONS = [mission1, mission2, mission3, mission4, mission5, mission6];
+async function stage2() {
+  const m = Math.max(1, Math.min(MISSIONS.length, parseInt(new URLSearchParams(location.search).get('m'), 10) || 1));
+  for (let i = m - 1; i < MISSIONS.length; i++) { await MISSIONS[i](); await addPart(i + 1); }
+}
+
+/* ---------- Stage 3 · Speed Round ---------- */
+async function stage3() {
+  set('robot', { n: 6 });
+  const buttons = [{ label: 'Right ✓', value: 'r', c: 0 }, { label: 'Wrong ✗', value: 'w', c: 1 }];
+  const OK = 'Passive: will be + past participle.', BE = 'Don’t forget “be”: will be + past participle.', PP = 'After “will be” use the past participle.', ACT = 'Active: will + infinitive.';
+  const W = [['Lunch will be served at 1 p.m.', 'r', 'p3a_lunch', OK], ['The test will corrected by the teacher.', 'w', 'p3a_exam_check', BE], ['The letter will be sent next week.', 'r', 'p3a_post_letter', OK],
+    ['The report will be preparing by the manager.', 'w', 'p3a_manager', PP], ['Father will fix his car tomorrow.', 'r', 'p3a_fix_car', ACT], ['Cars will be drive by computers.', 'w', 'p3a_car', PP],
+    ['Deliveries will be made by drones.', 'r', 'p3a_drone', OK], ['Nader will traveled to London next week.', 'w', 'p3a_nader_airport', ACT], ['New medicines will be discovered by AI.', 'r', 'p3a_medicines', OK],
+    ['Information will protected by programs.', 'w', 'p3a_safe_laptop', BE], ['The room will be cleaned by my sister.', 'r', 'p3a_clean_room', OK], ['All students will be invite to the event.', 'w', 'p3a_event', PP]];
+  const items = W.map(([t, ans, p, why]) => ({ t, ans, pic: spic(p), box: '0 0 100 100', why }));
+  await g.speedRound({ items, buttons, rounds: 10, ask: T('Is the sentence right or wrong?', 'هل صيغة الجملة صحيحة أم خاطئة؟'),
+    intro: T('Speed Round! Is the future sentence right or wrong? In the passive look for “will be” + past participle. Be quick!', P('جولة السرعة! هل صيغة المستقبل صحيحة أم خاطئة؟ في المبني للمجهول ابحث عن will be ثم التصريف الثالث. بسرعة!', 'جولة السرعة! هل صيغة المستقبل صحيحة أم خاطئة؟ في المبني للمجهول ابحثي عن will be ثم التصريف الثالث. بسرعة!')),
+    think: T('Right or wrong?', 'صحيحة أم خاطئة؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! Welcome to my workshop. We will build a helper robot: every mission adds a new part. Three stages: Warm Up, Missions and a Speed Round.`,
+    `أهلًا يا <b>${g.name()}</b>! مرحبًا في ورشتي. سنبني معًا روبوتًا مساعدًا: كل مهمة تضيف قطعة جديدة. ٣ مراحل: التسخين والمهمات وجولة السرعة.`),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('أحسنت!', 'أحسنتِ!')), text: T('The robot is ready! You know the words of AI, the future simple passive, and the stories of Sara and Zeina. Next, try the questions of this unit.', P('الروبوت جاهز! صرت تعرف كلمات الذكاء الاصطناعي، والمستقبل المبني للمجهول، وقصتي سارة وزينة. بعد ذلك جرّب أسئلة الوحدة.', 'الروبوت جاهز! صرتِ تعرفين كلمات الذكاء الاصطناعي، والمستقبل المبني للمجهول، وقصتي سارة وزينة. بعد ذلك جرّبي أسئلة الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>

@@ -233,3 +233,7 @@ build('ep3u1', badge3(120, 880, 1.4, 'p3i_proud_medal') + badge3(1010, 250, 1.4,
 const COMM3 = { blobs: ['#e2f4dc', '#dbeafb', '#fde6d3', '#fbf3d6'], land: [[0, '#e2f4dc'], [.5, '#cdeac9'], [1, '#fbf3d6']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe8f8', '#fdf0dc', '#e2f4dc'], hill: ['#a9dba6', '#8fcb93', '#d5e6a4'] };
 build('ep3u2', badge3(120, 880, 1.4, 'p3c_bench_talk') + badge3(1010, 250, 1.4, 'p3c_garden_team') + badge3(190, 330, 1.4, 'p3c_mona_naglaa') + badge3(640, 1150, 1.3, 'p3c_handshake') + badge3(1070, 770, 1.4, 'p3c_zeina_council') + badge3(150, 600, 1.2, 'p3c_omar_mother'),
   `${badge3(300, 760, 1.9, 'p3c_family_table')}${badge3(760, 770, 1.7, 'p3c_handshake')}${badge3(1180, 770, 1.8, 'p3c_garden_team')}`, COMM3);
+/* Prep 3 · Unit 3 "Artificial Intelligence" (25 Dec 2026) */
+const AI3 = { blobs: ['#dbeafb', '#e2f4dc', '#efe3fb', '#fbf3d6'], land: [[0, '#dbeafb'], [.5, '#c3def2'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#c8def5', '#eef4fd', '#e6e0fa'], hill: ['#a9cbe8', '#8db8dc', '#b9dcc4'] };
+build('ep3u3', badge3(120, 880, 1.4, 'p3a_vacuum') + badge3(1010, 250, 1.4, 'p3a_drone') + badge3(190, 330, 1.4, 'p3a_eman_ali') + badge3(640, 1150, 1.3, 'p3a_dog') + badge3(1070, 770, 1.4, 'p3a_proud_garden') + badge3(150, 600, 1.2, 'p3a_car'),
+  `${badge3(300, 760, 1.9, 'p3a_dog')}${badge3(760, 770, 1.7, 'p3a_eman_ali')}${badge3(1180, 770, 1.8, 'p3a_home_robot')}`, AI3);
