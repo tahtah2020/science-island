@@ -106,6 +106,11 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
 .row .r{font-weight:900;font-size:20px;text-align:center;font-variant-numeric:tabular-nums}
 .row .av{--s:44px}
 .row .who{min-width:0}
+.pd .nm,.row .nm,.near .nm{display:flex;align-items:center;gap:5px}.pd .nm{justify-content:center}
+.nm .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm::after{flex:none}
+.pd.me .nm::after,.row.me .nm::after{margin-inline-start:0}
+.gt{flex:none;display:inline-block;font:800 11px/1.5 "Nunito","Cairo",sans-serif;background:#e3f1f7;color:#23799f;border-radius:7px;padding:0 6px;vertical-align:2px}
+#detH .gt{margin-inline-start:6px}
 .row .nm{font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .sc{font-weight:900;font-size:18px;color:var(--primary-d);font-variant-numeric:tabular-nums;text-align:end}
 .row .gap{display:block;font-size:11.5px;font-weight:800;color:var(--ink)}
@@ -301,6 +306,9 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
     const inner = src ? `<img src="${esc(src)}" alt="">` : esc([...String(r.name || '?')][0] || '?');
     return `<span class="av ${tierOf(lvl)} ${extra}" style="--c:${colorOf(r.name)}">${inner}${pend}</span>`;
   }
+  /* grade tag beside the name (owner, 25 Dec 2026): G1-G6, P1-P3 on the all-grades boards only («أسبوع صفّي» is one grade). From the public card. */
+  const gradeOf = (r, k) => { const g = k === 'wgrade' ? '' : r.id === myId ? SI.grade() : (cards[r.id] || {}).grade; return /^(g[1-6]|p[1-3])$/.test(g || '') ? g.toUpperCase() : ''; };
+  const nameOf = (r, k) => { const g = gradeOf(r, k); return `<span class="n">${esc(r.name)}</span>${g ? `<span class="gt" dir="ltr">${g}</span>` : ''}`; };
   const badgesOf = (r, kind, i) => {
     const c = cards[r.id] || {}, list = LB.badgeList(c.bdg, c.g);
     return list.length ? `<div class="bdg">${list.slice(0, 3).map(b => `<span${b.vip ? ' class="vip"' : ''}>${esc(b.t)}</span>`).join('')}</div>` : '';
@@ -341,7 +349,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
     pod.innerHTML = '<img class="pyrReesho" src="assets/stars/reesho_crown.webp" alt="">' + [1, 0, 2].map(i => {
       const r = rows[i]; if (!r) return '<div></div>';
       return `<button type="button" class="pd p${i + 1}${r.id === myId ? ' me' : ''}" data-i="${i}"><div class="crownWrap">${i === 0 ? CROWN : ''}${avatar(r)}</div>
-        <div class="nm" data-you="${youTxt}">${esc(r.name)}</div><div class="sc">${r.score} ⭐</div>${badgesOf(r, k, i)}
+        <div class="nm" data-you="${youTxt}">${nameOf(r, k)}</div><div class="sc">${r.score} ⭐</div>${badgesOf(r, k, i)}
         <div class="step">${['🥇', '🥈', '🥉'][i]}</div></button>`;
     }).join('');
     const rest = rows.slice(3);
@@ -349,7 +357,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
     list.innerHTML = rest.map((r, j) => {
       const i = j + 3, up = rows[i - 1], gap = up.score - r.score;
       return `<li class="row${r.id === myId ? ' me' : ''}" data-i="${i}" tabindex="0" role="button"><span class="r">${rankOf(rows, i)}</span>${avatar(r)}
-        <div class="who"><div class="nm" data-you="${youTxt}">${esc(r.name)}</div>${badgesOf(r, k, i)}</div>
+        <div class="who"><div class="nm" data-you="${youTxt}">${nameOf(r, k)}</div>${badgesOf(r, k, i)}</div>
         <div class="sc">${r.score}<span class="gap">${gapTxt(rows, i)}</span><div class="bar"><i style="width:${Math.max(6, Math.round(100 * r.score / Math.max(1, up.score)))}%"></i></div></div></li>`;
     }).join('');
     document.querySelectorAll('#podium [data-i], #list [data-i]').forEach(el => {
@@ -361,7 +369,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
   function details(i, k) {
     const r = shown[i]; if (!r) return;
     $('#detAv').innerHTML = avatar(r);
-    $('#detH').textContent = `#${rankOf(shown, i)} · ${r.name}`;
+    $('#detH').innerHTML = `#${rankOf(shown, i)} · ${nameOf(r, k)}`;
     $('#detSc').textContent = `${r.score} ⭐`;
     $('#detBdg').innerHTML = badgesOf(r, k, i) || '';
     const up = shown[i - 1];
@@ -414,7 +422,7 @@ button.pd:focus-visible,.row:focus-visible{outline:3px solid #fff;outline-offset
     $('#nearList').innerHTML = list.map((r, j) => {
       const rank = m.rank + j - at, d = r.score - m.score;
       const note = r.id === myId ? T('you', SI.G('إنت', 'إنتي')) : d > 0 ? T(`${d + 1} to pass`, `باقي ${d + 1} وتسبقه`) : T(`${-d} behind you`, `وراك بـ ${-d}`);
-      return `<li class="${r.id === myId ? 'me' : ''}"><span class="r">#${rank}</span>${avatar(r)}<div style="min-width:0"><div class="nm">${esc(r.name)}</div><div class="nt">${note}</div></div><span class="sc">${r.score}</span></li>`;
+      return `<li class="${r.id === myId ? 'me' : ''}"><span class="r">#${rank}</span>${avatar(r)}<div style="min-width:0"><div class="nm">${nameOf(r, k)}</div><div class="nt">${note}</div></div><span class="sc">${r.score}</span></li>`;
     }).join('');
     box.hidden = false;
   }
