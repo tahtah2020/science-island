@@ -341,8 +341,10 @@ ${it.hint ? `<details class="mqh"><summary>💡 ${T('Need a hint?', 'محتاج 
 <div class="mqr" hidden><p class="mqs"></p><a class="cta" data-pos="mini" href="${play}">🎮 ${T('Keep going with Reesho', 'كمّل باقي الأسئلة مع ريشو')}</a></div>
 </section>`;
 }
-Object.assign(SEARCHED, require('./seo_searched_p3.js'));
-const searchedHtml = f => `<h2>أسئلة يبحث عنها الطلاب عن هذا الدرس</h2>\n` + f.map(([q, a]) => `<section class="q">\n<h3>${esc(q)}</h3>\n<div class="ans">الإجابة: ${esc(a)}</div>\n</section>`).join('\n');
+Object.assign(SEARCHED, require('./seo_searched_p3.js'), require('./seo_searched_p3b.js'));
+/* English questions (no Arabic letters) are shown left to right with an English answer label */
+const isLatin = t => !/[\u0600-\u06FF]/.test(t);
+const searchedHtml = (f, head) => `<h2>${head || 'أسئلة يبحث عنها الطلاب عن هذا الدرس'}</h2>\n` + f.map(([q, a]) => `<section class="q"${isLatin(q) ? ' dir="ltr" lang="en"' : ''}>\n<h3>${esc(q)}</h3>\n<div class="ans">${isLatin(q) ? 'Answer' : 'الإجابة'}: ${esc(a)}</div>\n</section>`).join('\n');
 
 const pages = [];            // { url, priority }
 const hubs = {};             // 'subject-grade' -> { subject, grade, units: [...] }
@@ -413,7 +415,7 @@ ${it.why ? `<p class="why">${esc(it.why)}</p>` : ''}
 <p class="lead">هذه الصفحة للطالب وولي الأمر: أسئلة تدريبية بإجاباتها على درس <strong>${esc(lessonName)}</strong> من ${uw} «${esc(c.titleAr)}» في ${esc(subAr)} ${esc(gradeAr)}، للمنهج المصري. جرّب أن تجيب أولًا ثم اقرأ الإجابة.</p>
 <a class="cta" data-pos="top" href="/play.html?ch=${c.id}&amp;l=${n}">🎮 العب أسئلة الدرس ده دلوقتي</a>
 <p class="cta-note">بدون تسجيل: تبدأ الأسئلة فورًا، وتكتب اسمك في الآخر لو حابب تحفظ نقاطك.</p>
-${S ? searchedHtml(S.faq) : ''}
+${S ? searchedHtml(S.faq, S.head) : ''}
 ${!S && items.length ? `<p class="lead"><strong>الخلاصة:</strong> ${esc(items[0].filled || (items[0].q + ' الإجابة: ' + items[0].a))}.</p>` : ''}
 ${miniQuiz(miniItems(ideas, s === 'english', slug), `/play.html?ch=${c.id}&amp;l=${n}&amp;from=mini`, s === 'english', s === 'english' ? '🎯 Try 3 quick questions' : '🎯 جرّب ٣ أسئلة سريعة على الدرس')}
 ${concepts.length ? `<h2>أهم ما يغطيه الدرس</h2>\n<ul class="links">${concepts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
