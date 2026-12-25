@@ -48,6 +48,12 @@ table.m{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixe
 .ln b{font-size:14.5px;font-weight:900;color:var(--navy);margin-inline-start:auto;direction:ltr}
 .ln .mini{flex:1;height:7px;border-radius:99px;background:var(--nobg);overflow:hidden;min-width:14px}
 .ln .mini i{display:block;height:100%;background:var(--ok)}
+.fx{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:2px 7px;border-radius:8px;font-size:11.5px;font-weight:800;line-height:1.5;background:var(--nobg);color:#5d7687;border:1.5px dashed var(--no)}
+.fx.ok{background:var(--ok);color:#fff;border:1.5px solid var(--ok)}
+.fx.wip{background:var(--wip);color:#4a3200;border:1.5px solid var(--wip)}
+.big .f{font-weight:800;font-size:13px;color:var(--ink);margin-top:6px;line-height:1.7}
+.fr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-weight:800;font-size:14px;color:var(--ink);margin-top:6px}
+.fr .fx{font-size:13px;padding:3px 10px;text-decoration:none}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:800;font-size:13.5px;color:var(--ink);margin-top:10px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .sq{width:16px;height:16px;border-radius:5px;display:inline-block}
@@ -90,7 +96,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
   <main class="wrap">
     <section class="box">
       <h1>خطة الترم الأول</h1>
-      <p class="lead">كل مادة في كل صف، من الأول الابتدائي إلى الثالث الإعدادي. الرقم يعني عدد الوحدات المنشورة من وحدات الترم، لمسار اللغات وللمسار العربي. اضغط أي خانة لترى أرقام الوحدات وتفتحها.</p>
+      <p class="lead">كل مادة في كل صف، من الأول الابتدائي إلى الثالث الإعدادي. الرقم يعني عدد الوحدات المنشورة من وحدات الترم، لمسار اللغات وللمسار العربي. اضغط أي خانة لترى أرقام الوحدات وتفتحها. وتحت الوحدات بندان لكل مادة: المراجعة النهائية وامتحان الترم.</p>
     </section>
 
     <section class="big" id="big"></section>
@@ -100,7 +106,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
       <div class="scroll"><table class="m" id="m"></table></div>
       <div class="key">
         <span><i class="sq" style="background:var(--ok)"></i>منشورة</span>
-        <span><i class="sq" style="background:var(--wip)"></i>قيد العمل</span>
+        <span><i class="sq" style="background:var(--wip)"></i>قيد العمل، أو جاهزة في مسار واحد فقط</span>
         <span><i class="sq" style="background:var(--nobg);border:2px dashed var(--no)"></i>لم تبدأ</span>
       </div>
     </section>
@@ -149,15 +155,37 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
     return { list, total, tracks };
   }
 
+  /* Final review and term exam of a subject and grade, per track (owner, 25 Dec 2026). Read live, nothing to update by hand:
+     review «المراجعة النهائية» = the term review chapter (review: true) or the whole-term test «fr_<grade><subject>» of window.EXAMS;
+     exam   «امتحان الترم»      = an entry of window.EXAMS with term: true, or an essay exam of window.ESSAY_EXAMS (off: true = still in work).
+     A new term exam only needs term: true (with grade, subject, and track when it is for one track). */
+  const FX = [['review', 'المراجعة النهائية'], ['exam', 'امتحان الترم']];
+  function finals(g, s, t) {
+    const mine = e => (e.grade || 'g5') === g && (e.subject || 'science') === s.id && (!e.track || shared(s) || e.track === t);
+    const test = (e, name) => {   // published only when every unit of the test is open in this track
+      const ps = (e.parts || []).filter(p => p.max == null), ok = ps.filter(p => { const c = ALLCH.find(x => x.id === p.ch); return c && c.ready && fileOf(c, s, t); }).length;
+      return { name, ex: e.id, st: !e.off && ps.length && ok === ps.length ? 'ok' : e.off || ok ? 'wip' : 'no' };
+    };
+    const review = ALLCH.filter(c => c.review && mine(c)).map(c => ({ name: 'مراجعة الكتاب', ch: c.id, st: st(c, s, t) }))
+      .concat((window.EXAMS || []).filter(e => e.id === 'fr_' + g + s.id).map(e => test(e, 'اختبار المنهج كله')));
+    const exam = (window.EXAMS || []).filter(e => e.term && mine(e)).map(e => test(e, e.titleAr))
+      .concat((window.ESSAY_EXAMS || []).filter(mine).map(e => ({ name: e.titleAr, href: e.off ? '' : 'essay.html#start', st: e.off ? 'wip' : 'ok' })));
+    const best = l => l.some(x => x.st === 'ok') ? 'ok' : l.some(x => x.st === 'wip') ? 'wip' : 'no';
+    return { review: { st: best(review), items: review.filter(x => x.st !== 'no') }, exam: { st: best(exam), items: exam.filter(x => x.st !== 'no') } };
+  }
+  const both = (g, s, d, k) => { const a = d.tracks.map(x => finals(g, s, x.t)[k].st); return a.every(x => x === 'ok') ? 'ok' : a.every(x => x === 'no') ? 'no' : 'wip'; };
+  const MARK = { ok: '✓', wip: '…', no: '–' }, WORD = { ok: 'منشورة', wip: 'قيد العمل', no: 'لم تبدأ' }, WORDM = { ok: 'منشور', wip: 'قيد العمل', no: 'لم يبدأ' };
+
   // summary per track (a shared book counts for both tracks)
-  const sum = { lang: [0, 0], ar: [0, 0] };
+  const sum = { lang: [0, 0], ar: [0, 0] }, fsum = { lang: { n: 0, review: 0, exam: 0 }, ar: { n: 0, review: 0, exam: 0 } };
   GRADES.forEach(([g]) => SUBJ.forEach(s => {
     const d = cellData(g, s); if (!d.total) return;
-    ['lang', 'ar'].forEach(t => { const tr = d.tracks.find(x => x.t === t) || d.tracks[0]; sum[t][0] += tr.done; sum[t][1] += d.total; });
+    ['lang', 'ar'].forEach(t => { const tr = d.tracks.find(x => x.t === t) || d.tracks[0]; sum[t][0] += tr.done; sum[t][1] += d.total;
+      const f = finals(g, s, tr.t); fsum[t].n++; FX.forEach(([k]) => { if (f[k].st === 'ok') fsum[t][k]++; }); });
   }));
   const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
   document.getElementById('big').innerHTML = [['lang', 'مسار اللغات'], ['ar', 'المسار العربي']].map(([t, n]) =>
-    `<div class="s"><div class="k">${n}: الوحدات المنشورة</div><div class="v">${sum[t][0]} <small>من ${sum[t][1]} (${pct(...sum[t])}%)</small></div><div class="bar"><i style="width:${pct(...sum[t])}%"></i></div></div>`).join('');
+    `<div class="s"><div class="k">${n}: الوحدات المنشورة</div><div class="v">${sum[t][0]} <small>من ${sum[t][1]} (${pct(...sum[t])}%)</small></div><div class="bar"><i style="width:${pct(...sum[t])}%"></i></div><div class="f">${FX.map(([k, l]) => `${l}: ${fsum[t][k]} من ${fsum[t].n} مادة`).join('<br>')}</div></div>`).join('');
 
   // the table
   const head = `<tr><th></th>${SUBJ.map(s => `<th>${s.icon || ''} ${s.titleAr}</th>`).join('')}</tr>`;
@@ -168,7 +196,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
       if (!d.total) return `<td><div class="cell none">لم يبدأ</div></td>`;
       const full = d.tracks.every(x => x.done === d.total);
       return `<td><button class="cell${full ? ' full' : ''}" data-g="${g}" data-s="${s.id}">${d.tracks.map(x =>
-        `<span class="ln">${x.label}<span class="mini"><i style="width:${pct(x.done, d.total)}%"></i></span><b>${x.done}/${d.total}</b></span>`).join('')}</button></td>`;
+        `<span class="ln">${x.label}<span class="mini"><i style="width:${pct(x.done, d.total)}%"></i></span><b>${x.done}/${d.total}</b></span>`).join('')}${FX.map(([k, l]) => { const v = both(g, s, d, k); return `<span class="fx ${v}" data-k="${k}">${l}<span>${MARK[v]}</span></span>`; }).join('')}</button></td>`;
     }).join('');
     const any = SUBJ.some(s => cellData(g, s).list.some(c => c.ready));
     return `<tr><th class="g">${name}${any ? '' : '<small>لم نبدأ بعد</small>'}</th>${cells}</tr>`;
@@ -233,20 +261,23 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
     const extra = Math.max(0, d.total - d.list.length);
     document.getElementById('dlgBody').innerHTML = `<h3>${s.icon || ''} ${s.titleAr} · ${gname}</h3>
       ${d.tracks.map(x => `<div><div class="trk">${x.label}: ${x.done} من ${d.total}</div><div class="units">${x.units.map((u, i) => sq(u, x.t, i)).join('')}${
-        Array.from({ length: extra }, (_, i) => `<span class="u no">${d.list.length + i + 1}</span>`).join('')}</div></div>`).join('')}
-      <p class="hint">اضغط رقم الوحدة لتراجع أسئلتها.</p>
+        Array.from({ length: extra }, (_, i) => `<span class="u no">${d.list.length + i + 1}</span>`).join('')}</div>${FX.map(([k, l]) => { const f = finals(g, s, x.t)[k], w = k === 'exam' ? WORDM : WORD;
+        return `<div class="fr">${l}: ${f.items.length ? f.items.map(it => { const tx = `${it.name} · ${(it.ch ? WORD : WORDM)[it.st]}`;
+          return it.ch ? `<a class="fx u2 ${it.st}" href="quiz.html#preview${lng(s)[x.t] === 'ar' ? '&lang=ar' : '&lang=en'}" data-ch="${it.ch}" data-g="${g}" data-t="${x.t}">${tx}</a>`
+            : it.ex || it.href ? `<a class="fx u2 ${it.st}" href="${it.href || 'quiz.html#exam=' + it.ex}" data-s="${s.id}" data-g="${g}" data-t="${x.t}">${tx}</a>` : `<span class="fx ${it.st}">${tx}</span>`; }).join('') : `<span class="fx no">${w.no}</span>`}</div>`; }).join('')}</div>`).join('')}
+      <p class="hint">اضغط رقم الوحدة لتراجع أسئلتها، أو اضغط المراجعة أو الامتحان لتفتحه.</p>
       <button class="btn close" type="button" style="align-self:flex-start">إغلاق</button>`;
     dlg.showModal();
   });
   dlg.addEventListener('click', e => {
     if (e.target === dlg || e.target.closest('.close')) return dlg.close();
-    const a = e.target.closest('a.u'); if (!a) return;
+    const a = e.target.closest('a.u, a.u2'); if (!a) return;
     // the preview needs a player of that grade and track, and the unit chosen
     const want = { name: 'Admin', grade: a.dataset.g, track: a.dataset.t };
     const all = SI.players ? SI.players() : {};
     const id = Object.keys(all).find(k => all[k].name === want.name && all[k].grade === want.grade && all[k].track === want.track);
     if (id && SI.usePlayer) SI.usePlayer(id); else SI.addPlayer(want);   // one Admin player per grade and track, reused
-    SI.setChapter(a.dataset.ch);
+    if (a.dataset.ch) SI.setChapter(a.dataset.ch); else if (SI.setSubject) SI.setSubject(a.dataset.s);
   });
 })();
 </script>
