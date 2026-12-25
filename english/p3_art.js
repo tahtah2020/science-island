@@ -4,7 +4,8 @@
      Unit 2 "Communication with Family and Friends" (25 Dec 2026): p3c_*.webp (job ep3u2).
      Unit 3 "Artificial Intelligence" (25 Dec 2026): p3a_*.webp (job ep3u3); robots have no face and no eyes.
      Unit 4 "Screen Time" (25 Dec 2026): p3t_*.webp (job ep3u4); phones have no face and no eyes.
-     Tap pictures: feel6 (Unit 1), comm6 (Unit 2), ai6 (Unit 3), time6 (Unit 4).   photo: q.pic.src = ['p3i_museum', …], one to three pictures side by side for a single question.
+     Unit 5 "Design Thinking" (25 Dec 2026): p3d_*.webp (job ep3u5); objects have no face and no eyes.
+     Tap pictures: design6 (Unit 5), feel6 (Unit 1), comm6 (Unit 2), ai6 (Unit 3), time6 (Unit 4).   photo: q.pic.src = ['p3i_museum', …], one to three pictures side by side for a single question.
    Every fig honours q.pic.plain (inner markup only, for the game scene) and q.pic.only = [ids]. Screen-reader names describe the picture, never the answer. */
 (function () {
   'use strict';
@@ -38,7 +39,10 @@
     aiHospital: ['p3a_hospital', 'a robot with a tray beside a bed'], aiCar: ['p3a_car', 'a white car in a street'], aiDrone: ['p3a_drone', 'a machine with propellers and a box'],
     /* Unit 4 */
     tmGame: ['p3t_game_sofa', 'a boy on a sofa in front of a television'], tmTalk: ['p3t_bench', 'two boys on a bench looking at each other'], tmBell: ['p3t_bell_phone', 'a phone with small bubbles beside a notebook'],
-    tmBall: ['p3t_ball', 'boys with a ball in a park'], tmRead: ['p3t_read_bed', 'a boy in bed under a lamp'], tmBed: ['p3t_phone_bed', 'a boy lying in bed in a dark room']
+    tmBall: ['p3t_ball', 'boys with a ball in a park'], tmRead: ['p3t_read_bed', 'a boy in bed under a lamp'], tmBed: ['p3t_phone_bed', 'a boy lying in bed in a dark room'],
+    /* Unit 5 */
+    dsTalk: ['p3d_interview', 'a boy with a notebook and an old man at a table'], dsIdeas: ['p3d_brainstorm', 'four boys around a table with coloured papers'], dsBuild: ['p3d_build', 'two hands with paper and glue'],
+    dsTest: ['p3d_test', 'two boys and a brown bag'], dsFix: ['p3d_fix', 'a boy with a tool and a small model'], dsDraw: ['p3d_designer', 'a boy with a pencil and a large sheet of paper']
   };
   function photoGrid(q, ids, w, h, cols, s, label) {
     const pic = (q && q.pic) || {}, plain = !!pic.plain, only = pic.only || ids, n = only.length, c = pic.cols || Math.min(cols, n), rows = Math.ceil(n / c);
@@ -58,6 +62,7 @@
   const comm6 = gridFig(['cmFace', 'cmFrus', 'cmAwk', 'cmGest', 'cmDist', 'cmText'], 340, 240, 3, 100, 'Six pictures of people');
   const ai6 = gridFig(['aiVac', 'aiDog', 'aiFactory', 'aiHospital', 'aiCar', 'aiDrone'], 340, 240, 3, 100, 'Six pictures of machines');
   const time6 = gridFig(['tmGame', 'tmTalk', 'tmBell', 'tmBall', 'tmRead', 'tmBed'], 340, 240, 3, 100, 'Six pictures of a day');
+  const design6 = gridFig(['dsTalk', 'dsIdeas', 'dsBuild', 'dsTest', 'dsFix', 'dsDraw'], 340, 240, 3, 100, 'Six pictures of designers at work');
 
   function photo(q) {   // one to three pictures side by side for a single question
     const pic = (q && q.pic) || {}, src = pic.src || [], n = src.length || 1, w = 340, h = 160, gx = w / n, s = n === 1 ? 148 : 136;
@@ -65,6 +70,6 @@
     src.forEach((f, i) => { out += tile(f, gx * i + gx / 2, h / 2, s); });
     return wrap(w, h, pic.label || 'A picture for the question', out, pic.plain);
   }
-  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { feel6, comm6, ai6, time6, photo });
+  window.CH_DIAGRAMS = Object.assign(window.CH_DIAGRAMS || {}, { feel6, comm6, ai6, time6, design6, photo });
   window.EP3ART = { PH, tile, photoGrid, ringEl, hot, f1, esc, INK, FONT, IMG };
 })();

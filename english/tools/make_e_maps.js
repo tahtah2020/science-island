@@ -241,3 +241,7 @@ build('ep3u3', badge3(120, 880, 1.4, 'p3a_vacuum') + badge3(1010, 250, 1.4, 'p3a
 const TIME3 = { blobs: ['#efe3fb', '#fbf3d6', '#e2f4dc', '#dbeafb'], land: [[0, '#efe3fb'], [.5, '#dcccf2'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#ddd0f6', '#fdf0dc', '#e9e2fb'], hill: ['#c3b0e8', '#ab95dc', '#b9dcc4'] };
 build('ep3u4', badge3(120, 880, 1.4, 'p3t_timer') + badge3(1010, 250, 1.4, 'p3t_monorail') + badge3(190, 330, 1.4, 'p3t_garden_lunch') + badge3(640, 1150, 1.3, 'p3t_read_bed') + badge3(1070, 770, 1.4, 'p3t_ball') + badge3(150, 600, 1.2, 'p3t_mother_son'),
   `${badge3(300, 760, 1.9, 'p3t_run_park')}${badge3(760, 770, 1.7, 'p3t_mother_son')}${badge3(1180, 770, 1.8, 'p3t_garden_lunch')}`, TIME3);
+/* Prep 3 · Unit 5 "Design Thinking" (25 Dec 2026) */
+const DESIGN3 = { blobs: ['#fbf3d6', '#dbeafb', '#e2f4dc', '#fde6d3'], land: [[0, '#fbf3d6'], [.5, '#f6e3a8'], [1, '#e2f4dc']], sand: ['#f3e6b8', '#f8efd2'], sky: ['#cfe6f8', '#fdf3d8', '#e6f1fb'], hill: ['#f2d98a', '#e8c86a', '#b9dcc4'] };
+build('ep3u5', badge3(120, 880, 1.4, 'p3d_cardbag') + badge3(1010, 250, 1.4, 'p3d_brainstorm') + badge3(190, 330, 1.4, 'p3d_zeina') + badge3(640, 1150, 1.3, 'p3d_designer') + badge3(1070, 770, 1.4, 'p3d_omarkarim') + badge3(150, 600, 1.2, 'p3d_build'),
+  `${badge3(300, 760, 1.9, 'p3d_designer')}${badge3(760, 770, 1.7, 'p3d_brainstorm')}${badge3(1180, 770, 1.8, 'p3d_zeina')}`, DESIGN3);
