@@ -1202,7 +1202,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep3u2.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-bridge.html', name: "The Bridge of Words", nameAr: "جسر التواصل", icon: '💬', hint: 'Reesho’s friends are across the river. Every mission adds a plank to the bridge: learn the words of communication, use the third conditional, read about Omar and Zeina, talk with Mona and Naglaa, then race the Speed Round: right or wrong?', hintAr: 'أصدقاء ريشو على الضفة الأخرى من النهر، وكل مهمة تضيف لوحًا إلى الجسر. تعلّم كلمات التواصل، واستخدم الحالة الشرطية الثالثة، واقرأ عن عمر وزينة، وتحدّث مع منى ونجلاء، ثم جولة السرعة: صحيحة أم خاطئة؟' },
     map: { img: 'english/assets/map_ep3u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep3u2.svg', quizBg: 'english/assets/bg_ep3u2.svg' },
-  { id: 'ep3u3', subject: 'english', grade: 'p3', n: 3, title: 'Artificial Intelligence', titleAr: 'الذكاء الاصطناعي', icon: '🤖', tint: '#dbeafb', ready: false,
+  { id: 'ep3u3', subject: 'english', grade: 'p3', n: 3, title: 'Artificial Intelligence', titleAr: 'الذكاء الاصطناعي', icon: '🤖', tint: '#dbeafb', ready: true,
     lessons: ['Artificial Intelligence', 'AI Technology', 'A Robot Teacher', 'Story Time: The School Garden Project (Chapter Three)', 'Let’s Talk', 'Smart Robots'],
     lessonsAr: ['الذكاء الاصطناعي', 'تكنولوجيا الذكاء الاصطناعي', 'المعلم الروبوت', 'وقت القصة: مشروع حديقة المدرسة (الفصل الثالث)', 'لنتحدث', 'الروبوتات الذكية'],
     questions: 'english/questions_ep3u3.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
