@@ -139,7 +139,8 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
   const GRADES = [['g1', 'الأول الابتدائي'], ['g2', 'الثاني الابتدائي'], ['g3', 'الثالث الابتدائي'], ['g4', 'الرابع الابتدائي'], ['g5', 'الخامس الابتدائي'], ['g6', 'السادس الابتدائي'],
                   ['p1', 'الأول الإعدادي'], ['p2', 'الثاني الإعدادي'], ['p3', 'الثالث الإعدادي']];
-  const SUBJ = window.SUBJECTS || [], ALLCH = window.CHAPTERS || [], CH = ALLCH.filter(c => !c.examOnly && !c.review);   // examOnly = a test's question bank, not a unit
+  const HIDDEN = ['discover'];   // columns hidden for now (owner, 25 Dec 2026): empty the list to show «اكتشف» again
+  const SUBJ = (window.SUBJECTS || []).filter(s => !HIDDEN.includes(s.id)), ALLCH = window.CHAPTERS || [], CH = ALLCH.filter(c => !c.examOnly && !c.review);   // examOnly = a test's question bank, not a unit
   const sub = c => c.subject || 'science', gr = c => c.grade || 'g5';
   const lng = s => s.lang || { lang: 'en', ar: 'ar' };
   const shared = s => lng(s).lang === lng(s).ar;          // one book for both tracks
