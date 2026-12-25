@@ -1,0 +1,60 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon children's-book illustration, thick dark outlines, soft warm colours, simple clean shapes, bright light. Square picture. Absolutely no text, no letters, no numbers, no writing, no logos anywhere in the picture.",
+ "images": [
+  {
+   "file": "nm3_p_urabi_abdeen",
+   "seed": 9700,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/urabi.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same army officer (broad face, thick black moustache, dark red fez, navy uniform with gold buttons and gold shoulder pieces) sits upright on ONE calm white horse in a wide sandy square, seen from the side, a row of soldiers in dark blue uniforms and red fezzes standing at rest behind him, a long two-storey cream palace with many windows far behind; the horse has four legs. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_urabi_camp",
+   "seed": 9713,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/urabi.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same army officer (broad face, thick black moustache, dark red fez, navy uniform with gold buttons and gold shoulder pieces) stands in an army camp and points at a blank map sheet on a wooden table, two other soldiers in dark blue uniforms and red fezzes listen, white tents and date palms behind. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_kamel_speech",
+   "seed": 9726,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/kamel.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same young man (slim face, thin upturned black moustache, NO glasses, dark red fez, black high-collar coat with silver embroidery) stands behind a wooden podium on a stage giving a speech with one hand raised, in front of him rows of seated listeners in red fezzes and suits seen from behind, red curtains; NO microphone. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_kamel_desk",
+   "seed": 9739,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/kamel.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same young man (slim face, thin upturned black moustache, NO glasses, dark red fez, black high-collar coat with silver embroidery) sits at a wooden desk writing on a blank sheet with a fountain pen, a stack of newspapers with plain grey lines beside him, a warm oil lamp, bookshelves behind. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_farid_conf",
+   "seed": 9752,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/farid.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same man (round face, small round GLASSES, thick black moustache, dark red fez, dark grey suit with waistcoat and tie) stands and speaks at a long table covered with green cloth in an elegant European hall, several seated men in dark suits without hats listen to him, chandelier, blank papers on the table. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_farid_workers",
+   "seed": 9765,
+   "n": 3,
+   "ref": "imagegen/refs/sp3u4/farid.png",
+   "prompt": "Use image 0 ONLY as a reference for the man's face, moustache, fez, clothes and the drawing style. Do NOT copy its plain background or pose. New scene: the same man (round face, small round GLASSES, thick black moustache, dark red fez, dark grey suit with waistcoat and tie) stands in a simple night classroom lit by oil lamps and talks kindly to seated grown-up working men in plain work shirts with blank notebooks, a completely EMPTY blackboard behind him, night sky in the window. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  },
+  {
+   "file": "nm3_p_students",
+   "seed": 9778,
+   "n": 3,
+   "ref": null,
+   "prompt": "New picture: An old-fashioned Egyptian classroom seen from the back-left corner: about eight schoolboys in simple long shirts and red fezzes sit at wooden double desks, seen from behind and in profile, ALL facing the front, a man teacher in a suit and red fez stands beside a completely EMPTY blackboard on the far wall and faces the class. Egypt around 1900, historical clothes. Correct hands with five fingers, natural friendly dignified faces, every person different. Ordinary objects have NO faces. No pyramids, no hieroglyphs, no flags, no writing, no weapons pointed at anyone."
+  }
+ ]
+}
