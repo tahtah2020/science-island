@@ -1214,7 +1214,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep3u4.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-timescale.html', name: "The Balance Scale", nameAr: "ميزان الوقت", icon: '⚖️', hint: 'The phone is too heavy! Help Reesho balance his day: every mission puts a healthy activity on the scale. Learn the words of screen time, use must, can, should and although, read about a new plan and Zeina’s garden, then race the Speed Round: right or wrong?', hintAr: 'الهاتف يُثقل الميزان! وازن يوم ريشو معه: كل مهمة تضع نشاطًا صحيًا في الكفة الأخرى. تعلّم كلمات وقت الشاشة، واستخدم الأفعال الناقصة وأدوات الربط، واقرأ عن الخطة الجديدة وحديقة زينة، ثم جولة السرعة: صحيحة أم خاطئة؟' },
     map: { img: 'english/assets/map_ep3u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep3u4.svg', quizBg: 'english/assets/bg_ep3u4.svg' },
-  { id: 'ep3u5', subject: 'english', grade: 'p3', n: 5, title: 'Design Thinking', titleAr: 'التفكير التصميمي', icon: '💡', tint: '#fbf3d6', ready: false,
+  { id: 'ep3u5', subject: 'english', grade: 'p3', n: 5, title: 'Design Thinking', titleAr: 'التفكير التصميمي', icon: '💡', tint: '#fbf3d6', ready: true,
     lessons: ['Think Like a Designer', 'Dream It, Build It', 'See through Their Eyes', 'Story Time: The School Garden Project (Chapter Five)', 'Let’s Talk', 'Try, Learn, and Improve'],
     lessonsAr: ['فكّر كمصمم', 'احلم به وابنه', 'انظر بعيونهم', 'وقت القصة: مشروع حديقة المدرسة (الفصل الخامس)', 'لنتحدث', 'جرّب وتعلّم وحسّن'],
     questions: 'english/questions_ep3u5.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
