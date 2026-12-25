@@ -1189,7 +1189,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep2u4.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-art.html', name: "Art Studio Trail", nameAr: "درب استوديو الفن", icon: '🎨', hint: 'Walk through the art studio: name the things, join sentences with because, so, but and although, meet the sculptor Mokhtar, sail to the Hidden Island, talk about modern art, finish an email, then race the Speed Round: reason or contrast?', hintAr: 'اتمشّى في استوديو الفن: سمّي الحاجات، واربط الجمل بـ because وso وbut وalthough، وتعرّف على النحّات مختار، وسافر للجزيرة المخفية، وتكلّم عن الفن الحديث، وكمّل إيميل، وبعدين جرّب جولة السرعة: سبب ولا تعارض؟' },
     map: { img: 'english/assets/map_ep2u4.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep2u4.svg', quizBg: 'english/assets/bg_ep2u4.svg' },
-  { id: 'ep2u5', subject: 'english', grade: 'p2', n: 5, title: 'Around the World', titleAr: 'حول العالم', icon: '🌍', tint: '#d9effb', ready: false,
+  { id: 'ep2u5', subject: 'english', grade: 'p2', n: 5, title: 'Around the World', titleAr: 'حول العالم', icon: '🌍', tint: '#d9effb', ready: true,
     lessons: ['Have You Ever Explored the World?', 'A Tour around Cairo', 'Around the World in Four Amazing Places', 'Story Time: The Adventure of the Hidden Island, Chapter Two', 'Let’s Talk', 'Come Explore with Us!'],
     lessonsAr: ['هل استكشفت العالم من قبل؟', 'جولة في القاهرة', 'حول العالم في أربعة أماكن رائعة', 'وقت القصة: مغامرة الجزيرة المخفية، الفصل الثاني', 'لنتحدث', 'تعالَ استكشف معنا!'],
     questions: 'english/questions_ep2u5.js', art: 'english/p2_art.js', bookOrder: true, questMax: 22,
