@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الثانية',
+    items: [
+      { text: 'الوحدة الثانية «Communication with Family and Friends»: ستة دروس بأسئلة وصور وتلميحات، والحالة الشرطية الثالثة', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u2' }] },
+      { text: 'لعبة «جسر التواصل»: كل مهمة تضيف لوحًا إلى الجسر حتى يصل ريشو إلى أصدقائه', links: [{ label: 'جسر التواصل', href: 'english-bridge.html', ch: 'ep3u2' }] }
+    ] },
   { date: '2026-12-25', title: 'الإنجليزية للصف الثالث الإعدادي: الوحدة الأولى',
     items: [
       { text: 'الوحدة الأولى «Personal Identity»: ستة دروس بأسئلة وصور وتلميحات، ومراجعة تمهيدية إثرائية', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'ep3u1' }] },

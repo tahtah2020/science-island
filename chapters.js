@@ -1196,7 +1196,7 @@ window.CHAPTERS = [
     questions: 'english/questions_ep3u1.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
     game: { href: 'english-identitymap.html', name: "My Identity Map", nameAr: "خريطة هويتي", icon: '🪞', hint: 'Like Nour’s class, build your Identity Map: every mission adds a new picture to it. Learn the words of identity, use the present perfect, read about Nour and Zeina, talk with friends, then race the Speed Round: active or passive?', hintAr: 'كوّن خريطة هويتك مثل نور: كل مهمة تضيف إليها صورة جديدة. تعلّم كلمات الهوية، واستخدم المضارع التام، واقرأ عن نور وزينة، وتحدّث مع الأصدقاء، ثم جولة السرعة: مبني للمعلوم أم للمجهول؟' },
     map: { img: 'english/assets/map_ep3u1.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep3u1.svg', quizBg: 'english/assets/bg_ep3u1.svg' },
-  { id: 'ep3u2', subject: 'english', grade: 'p3', n: 2, title: 'Communication with Family and Friends', titleAr: 'التواصل مع الأسرة والأصدقاء', icon: '💬', tint: '#e2f4dc', ready: false,
+  { id: 'ep3u2', subject: 'english', grade: 'p3', n: 2, title: 'Communication with Family and Friends', titleAr: 'التواصل مع الأسرة والأصدقاء', icon: '💬', tint: '#e2f4dc', ready: true,
     lessons: ['Stay Connected', 'Communication, Challenges and Solutions', 'The Silent Dinner', 'Story Time: The School Garden Project (Chapter Two)', 'Let’s Talk', 'Staying Close'],
     lessonsAr: ['ابقَ على تواصل', 'التواصل: تحديات وحلول', 'العشاء الصامت', 'وقت القصة: مشروع حديقة المدرسة (الفصل الثاني)', 'لنتحدث', 'البقاء قريبين'],
     questions: 'english/questions_ep3u2.js', art: 'english/p3_art.js', bookOrder: true, questMax: 22,
