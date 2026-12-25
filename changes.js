@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-25', title: 'تحسين أسئلة الدراسات للصف الثالث الإعدادي: الوحدة الثالثة',
+    items: [
+      { text: 'تعديل سؤال عدد الغازات الدفيئة، وشرح أوسع لأسئلة «ماذا يحدث إذا؟»', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u3' }] }
+    ] },
   { date: '2026-12-25', title: 'الدراسات الاجتماعية للصف الثالث الإعدادي: الوحدة الثالثة',
     items: [
       { text: 'الوحدة الثالثة «النظم البيئية في قارات العالم الجديد»: ٣ دروس بأسئلة وخرائط وتلميحات', links: [{ label: 'أسئلة الوحدة', href: 'map.html', ch: 'sp3u3' }] },
