@@ -1,0 +1,347 @@
+{
+ "model": "flux-2-klein-4b",
+ "ref": null,
+ "size": [
+  768,
+  768
+ ],
+ "style": "Style: flat cartoon illustration for a teenagers' school textbook, thick dark outlines, soft warm colours, simple clean shapes, realistic teenage body proportions with a normal-sized head. Square picture. Every person has light skin: fair or warm light wheat-coloured, never dark brown. Absolutely no text, no letters, no numbers, no logos, nothing written on any screen, sign, book, ticket or board. Ordinary realistic objects: NO faces, NO eyes, NO mouths on the sun or on any object, building or machine.",
+ "images": [
+  {
+   "file": "p2w_mask",
+   "seed": 52000,
+   "n": 3,
+   "ref": null,
+   "prompt": "one colourful carnival face mask with two empty eye holes and feathers on a small wooden stand on a table No people."
+  },
+  {
+   "file": "p2w_glacier",
+   "seed": 52013,
+   "n": 3,
+   "ref": null,
+   "prompt": "a huge blue-white glacier, a river of thick cracked ice, coming down slowly between dark mountains to cold water No people."
+  },
+  {
+   "file": "p2w_souvenirs",
+   "seed": 52026,
+   "n": 3,
+   "ref": null,
+   "prompt": "a shop table with small gifts for tourists: little camel figures, key rings, small painted plates, bracelets and tiny model pyramids No people."
+  },
+  {
+   "file": "p2w_lagoon",
+   "seed": 52039,
+   "n": 3,
+   "ref": null,
+   "prompt": "a small calm turquoise lake near the sea, separated from the blue sea by a thin strip of sand with a few palm trees, seen from above No people."
+  },
+  {
+   "file": "p2w_trail",
+   "seed": 52052,
+   "n": 3,
+   "ref": null,
+   "prompt": "a narrow stony walking path winding up through green mountains No people."
+  },
+  {
+   "file": "p2w_treasure",
+   "seed": 52065,
+   "n": 3,
+   "ref": null,
+   "prompt": "an open old wooden chest full of gold coins, silver cups and coloured jewels in a dim stone room No people."
+  },
+  {
+   "file": "p2w_globe",
+   "seed": 52078,
+   "n": 3,
+   "ref": null,
+   "prompt": "a round school globe with green land and blue sea beside a suitcase, a camera and a sun hat on a table No people."
+  },
+  {
+   "file": "p2w_tokyo",
+   "seed": 52104,
+   "n": 3,
+   "ref": null,
+   "prompt": "a very clean and tidy modern Japanese city street with tall glass towers, blossoming cherry trees, a neat zebra crossing and a few people waiting politely in a straight line; signs are plain blank coloured panels"
+  },
+  {
+   "file": "p2w_tea",
+   "seed": 52117,
+   "n": 3,
+   "ref": null,
+   "prompt": "a traditional Japanese tea room with straw mats and paper sliding doors; on a low wooden table a dark iron teapot, two green tea bowls and a bamboo whisk No people."
+  },
+  {
+   "file": "p2w_marrakech",
+   "seed": 52130,
+   "n": 3,
+   "ref": null,
+   "prompt": "a lively colourful old Moroccan market street with red-brown walls, hanging lamps, baskets of bright spices, carpets and a few shoppers in long Moroccan robes seen from behind"
+  },
+  {
+   "file": "p2w_tagine",
+   "seed": 52143,
+   "n": 3,
+   "ref": null,
+   "prompt": "a Moroccan tagine: a round brown clay dish with a tall cone-shaped clay lid beside it, full of steaming meat, vegetables and olives, on a patterned table No people."
+  },
+  {
+   "file": "p2w_fuji",
+   "seed": 52156,
+   "n": 3,
+   "ref": null,
+   "prompt": "Mount Fuji: one single wide symmetrical mountain with a snowy white top above a calm lake with pink cherry blossom branches in front No people."
+  },
+  {
+   "file": "p2w_koutoubia",
+   "seed": 52169,
+   "n": 3,
+   "ref": null,
+   "prompt": "the Koutoubia Mosque in Marrakech: one tall square red-brown sandstone minaret with arched windows and a small dome on top, beside a low mosque building, palm trees in front, blue sky No people."
+  },
+  {
+   "file": "p2w_oldcity",
+   "seed": 52182,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a green T-shirt, takes a photo with a camera held in both hands in an old stone street of historic Cairo with wooden lattice windows. One boy only. No pyramids. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_wedding",
+   "seed": 52195,
+   "n": 3,
+   "ref": null,
+   "prompt": "a decorated wedding stage with two golden chairs, white and pink flowers, hanging lanterns and drums on the floor in front No people."
+  },
+  {
+   "file": "p2w_cairo",
+   "seed": 52208,
+   "n": 3,
+   "ref": null,
+   "prompt": "a wide view of Cairo from above: the river Nile with a bridge and very many crowded plain flat-roofed beige apartment buildings and one tall lattice tower, no domes No people."
+  },
+  {
+   "file": "p2w_guide",
+   "seed": 52221,
+   "n": 3,
+   "ref": null,
+   "prompt": "a grown-up man guide about forty with a moustache and light wheat-coloured skin in a white shirt and beige hat points with one hand to the three Great Pyramids of Giza and talks to two teenage boys about fourteen in T-shirts with backpacks, who look at the pyramids; desert sand. Exactly three people. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_museum",
+   "seed": 52234,
+   "n": 3,
+   "ref": null,
+   "prompt": "a bright modern museum hall with glass cases showing gold jewellery and clay pots, and a tall ancient Egyptian stone statue No people."
+  },
+  {
+   "file": "p2w_hot",
+   "seed": 52247,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a white T-shirt, stands in a sunny street on a very hot day and drinks from a plain bottle of water with one hand; the other hand hangs at his side; bright yellow sun in the sky. One boy only. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_town",
+   "seed": 52260,
+   "n": 3,
+   "ref": null,
+   "prompt": "a quiet small Egyptian town street with a few low houses, green fields, palm trees and one parked bicycle, peaceful and empty No people. Modern everyday setting; no pyramids, no hieroglyphs."
+  },
+  {
+   "file": "p2w_meal",
+   "seed": 52273,
+   "n": 3,
+   "ref": null,
+   "prompt": "a fancy restaurant table with a big silver tray of grilled fish and prawns, side dishes, candles, folded napkins and crystal glasses No people."
+  },
+  {
+   "file": "p2w_train",
+   "seed": 52286,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a red T-shirt, sits relaxed in a big soft train seat beside a large window with green fields outside, both hands resting on a closed book in his lap. One boy only. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_salma",
+   "seed": 52299,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage girl, a middle-school student and NOT a small child, with warm light wheat-coloured skin, in a light blue headscarf (a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all), a long loose tunic and long loose trousers that cover the whole legs down to the shoes, smiles and holds a golden cup trophy with both hands in front of a classroom bookcase. One girl only. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_machu",
+   "seed": 52325,
+   "n": 3,
+   "ref": null,
+   "prompt": "Machu Picchu in Peru: ruins of grey stone walls without roofs on green grass terraces high on a mountain ridge, a steep pointed green peak behind, white clouds below No people."
+  },
+  {
+   "file": "p2w_bluelagoon",
+   "seed": 52338,
+   "n": 3,
+   "ref": null,
+   "prompt": "a warm milky-blue hot water pool with white steam between black volcanic rocks in Iceland, snowy hills behind No people."
+  },
+  {
+   "file": "p2w_reykjavik",
+   "seed": 52351,
+   "n": 3,
+   "ref": null,
+   "prompt": "a small northern harbour town at night with colourful houses, snow on the roofs, snowy mountains and green Northern Lights glowing in the dark sky No people."
+  },
+  {
+   "file": "p2w_chefchaouen",
+   "seed": 52364,
+   "n": 3,
+   "ref": null,
+   "prompt": "a narrow stepped street in a Moroccan mountain town where all the walls, doors and stairs are painted in shades of blue, with pots of red flowers No people."
+  },
+  {
+   "file": "p2w_carving",
+   "seed": 52377,
+   "n": 3,
+   "ref": null,
+   "prompt": "a grown-up man sculptor about forty with a moustache and light wheat-coloured skin in a brown apron cuts a big stone lion statue with a hammer in his right hand and a chisel in his left hand. One man only. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_spices",
+   "seed": 52390,
+   "n": 3,
+   "ref": null,
+   "prompt": "an old trading market: open sacks of red, yellow and orange spices beside folded rolls of shiny coloured silk, two camels resting behind No people."
+  },
+  {
+   "file": "p2w_album",
+   "seed": 52403,
+   "n": 3,
+   "ref": null,
+   "prompt": "an open photo album with small pictures of mountains and beaches, beside a camera and a dried flower on a wooden table No people."
+  },
+  {
+   "file": "p2w_waterfall",
+   "seed": 52429,
+   "n": 3,
+   "ref": null,
+   "prompt": "a hidden island place: a waterfall falling into a clear pool, seashells and shiny coloured stones on the sand in front, big green leaves around No people."
+  },
+  {
+   "file": "p2w_faris",
+   "seed": 52442,
+   "n": 3,
+   "ref": null,
+   "prompt": "three slim fourteen-year-old teenage boys, NOT small children, with warm light wheat-coloured skin and short dark brown hair, in blue, yellow and red T-shirts, long trousers and backpacks, walk in one line along a rocky jungle path; the first boy looks back at the others and holds up one open hand to slow them down. Exactly three boys. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_malik",
+   "seed": 52455,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a green T-shirt, sits on a rock in a jungle, holds a sheet of paper on a wooden board with his left hand and draws the outline of an island with a pencil in his right hand. One boy only. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_cave",
+   "seed": 52468,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a red T-shirt, with a backpack, stands at the entrance of a dark rocky cave half covered by hanging plants and shines a torch held in one hand into it; the other hand holds his backpack strap. Seen from behind and the side. One boy only. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_sit",
+   "seed": 52481,
+   "n": 3,
+   "ref": null,
+   "prompt": "four slim fourteen-year-old teenage boys, middle-school students and NOT small children, all with warm light wheat-coloured skin, short dark brown hair and youthful teenage faces without beards, in green, yellow, red and blue T-shirts and long trousers with backpacks, sit in a half circle on the grass beside a calm blue pool in a jungle, smiling and listening to one of them who is talking, hands resting on their knees. Exactly four boys. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_friends",
+   "seed": 52494,
+   "n": 3,
+   "ref": null,
+   "prompt": "two slim fourteen-year-old teenage girls, NOT small children, with warm light wheat-coloured skin, one in a light blue and one in a cream headscarf (each wears a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all), in long coats and long loose trousers down to the shoes, stand and talk happily on a tree-lined street. Exactly two girls. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_colosseum",
+   "seed": 52507,
+   "n": 3,
+   "ref": null,
+   "prompt": "the Colosseum in Rome: a huge old round stone amphitheatre with many rows of arches, one side higher than the other, under a blue sky No people."
+  },
+  {
+   "file": "p2w_bigben",
+   "seed": 52520,
+   "n": 3,
+   "ref": null,
+   "prompt": "the Big Ben clock tower in London beside the river Thames with a bridge; the round clock face has only two hands and small dots, no numbers No people."
+  },
+  {
+   "file": "p2w_necklace",
+   "seed": 52533,
+   "n": 3,
+   "ref": null,
+   "prompt": "a beautiful silver necklace with a blue stone in an open small gift box on a table No people."
+  },
+  {
+   "file": "p2w_citadel",
+   "seed": 52546,
+   "n": 3,
+   "ref": null,
+   "prompt": "the Citadel of Cairo: a big old stone fortress with strong round towers and high walls on a hill, a mosque with a large dome and two thin tall minarets behind the walls, golden light No people."
+  },
+  {
+   "file": "p2w_edfu",
+   "seed": 52559,
+   "n": 3,
+   "ref": null,
+   "prompt": "the front of a huge ancient Egyptian temple: two tall wide sandstone towers with carved standing figures and a gate between them, two falcon statues beside the gate No people."
+  },
+  {
+   "file": "p2w_falcon",
+   "seed": 52572,
+   "n": 3,
+   "ref": null,
+   "prompt": "a small black stone falcon statue, as a gift, in the open palm of one light-skinned hand that enters from the bottom edge of the picture, a market stall behind"
+  },
+  {
+   "file": "p2w_postcards",
+   "seed": 52585,
+   "n": 3,
+   "ref": null,
+   "prompt": "a fan of four plain postcards without writing on a table, showing colourful pictures of an ancient Egyptian temple at sunset No people."
+  },
+  {
+   "file": "p2w_post",
+   "seed": 52611,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a blue T-shirt, sits at a desk at home and types on a smartphone held in both hands, seen from the side, the phone screen faces him; a small plant on the desk. One boy only. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_taller",
+   "seed": 52624,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage girl, a middle-school student and NOT a small child, with warm light wheat-coloured skin, in a light blue headscarf (a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all), a long loose tunic and long loose trousers that cover the whole legs down to the shoes, stands beside a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a green T-shirt; the boy is clearly one head taller than the girl; both smile, arms hanging at their sides, school yard behind. Exactly two people. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_canada",
+   "seed": 52637,
+   "n": 3,
+   "ref": null,
+   "prompt": "a very cold snowy land with a frozen lake, snow-covered pine trees, a wooden cabin and high white mountains No people."
+  },
+  {
+   "file": "p2w_eid",
+   "seed": 52650,
+   "n": 3,
+   "ref": null,
+   "prompt": "a slim fourteen-year-old teenage boy, a middle-school student and NOT a small child, with warm light wheat-coloured skin, short dark brown hair and a youthful teenage face without a beard, in a white shirt, gives a wrapped gift box with a ribbon with both hands to a slim fourteen-year-old teenage girl, a middle-school student and NOT a small child, with warm light wheat-coloured skin, in a light blue headscarf (a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all), a long loose tunic and long loose trousers that cover the whole legs down to the shoes, in a living room decorated with hanging lanterns. Exactly two people. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  },
+  {
+   "file": "p2w_airport",
+   "seed": 52663,
+   "n": 3,
+   "ref": null,
+   "prompt": "a family from behind: a father with short black hair, a mother in a long coat and a cream headscarf (a proper Islamic hijab wrapped snugly around the whole head: it covers ALL of her hair, the hijab edge sits low on the forehead just above the eyebrows and wraps under the chin and over the neck; NO hair is visible at all) and a teenage boy, each pulling a suitcase towards a big airport window with a plane outside. Exactly three people. Modern everyday setting; no pyramids, no hieroglyphs. Each person has exactly two arms and two hands."
+  }
+ ]
+}
