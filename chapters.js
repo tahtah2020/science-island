@@ -1388,7 +1388,13 @@ window.CHAPTERS = [
     map: { img: 'islamic/assets/map_ip3u2.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
     cover: 'islamic/assets/map_ip3u2.svg', quizBg: 'islamic/assets/bg_ip3u2.svg',
     questionsAr: 'islamic/questions_ip3u2_ar.js', art: 'islamic/ip3u2_art.js' },
-  { id: 'ip3u3', subject: 'islamic', grade: 'p3', n: 3, title: 'Bearing Responsibility in Islam', titleAr: 'تحمل المسئولية في الإسلام', icon: '🤲', tint: '#e6ecf6', ready: false, bookOrder: true, lessons: [], lessonsAr: [] },
+  { id: 'ip3u3', subject: 'islamic', grade: 'p3', n: 3, title: 'Bearing Responsibility in Islam', titleAr: 'تحمل المسئولية في الإسلام', icon: '🌳', tint: '#e6ecf6', ready: true, bookOrder: true, questMax: 22,
+    lessons: ['Natural phenomena and faith in Allah', 'Surat Al-Mujadila (1-10)', 'Tajweed: al-madd al-lazim', 'Virtues and benefits of fasting', 'The Prophet’s advice to armies', 'Imam Al-Shafi‘i', 'Responsibility in Islam'],
+    lessonsAr: ['الظواهر الكونية وتقوية الإيمان بالله', 'سورة المجادلة (١–١٠)', 'المد اللازم', 'من فضائل الصيام وفوائده', 'وصية الرسول ﷺ للجيوش', 'الإمام الشافعي', 'المسئولية في الإسلام'],
+    game: { href: 'islamic-responsibility.html', name: 'Tree of Responsibility', nameAr: 'شجرة المسئولية', icon: '🌳', hint: 'Ripen seven fruits: reflection, justice, mastery, patience, mercy, knowledge and trustworthiness!', hintAr: 'أنضج سبع ثمرات: التفكر، والعدل، والإتقان، والصبر، والرحمة، والعلم، والأمانة!' },
+    map: { img: 'islamic/assets/map_ip3u3.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] },
+    cover: 'islamic/assets/map_ip3u3.svg', quizBg: 'islamic/assets/bg_ip3u3.svg',
+    questionsAr: 'islamic/questions_ip3u3_ar.js', art: 'islamic/ip3u3_art.js' },
 ];
 
 /* Monthly tests ("Reesho's Exam Hall", quiz.html#exam=ID): one paper of 20 marks drawn from several chapters at once.

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree of Responsibility · Islamic Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game_kit.css?v=20261225t121945">
+</head>
+<body>
+<noscript>Please turn on JavaScript to play Tree of Responsibility.</noscript>
+<script src="firebase-config.js?v=20261225t121945"></script>
+<script src="chapters.js?v=20261225t121945"></script>
+<script src="common.js?v=20261225t121945"></script>
+<script src="game_kit.js?v=20261225t121945"></script>
+<script>
+(() => {
+'use strict';
+/* Tree of Responsibility «شجرة المسئولية» · the game of «تحمل المسئولية في الإسلام» (Islamic Education Prep 3, unit 3). Built on the shared game kit (game_kit.js).
+   Stage 1 (Warm Up): is this madd lazim in a word (kalimi) or in the opening letters (harfi)? (lesson 3)
+   Stage 2 (Missions): one value per lesson; every finished mission ripens one fruit of the tree (7 fruits)
+   Stage 3 (Speed Round): responsible or not? (lesson 7)
+   Pictures islamic/assets/ip3c_*.webp and earlier units: places and things only, no battle scenes. Never drawn: the Prophet, any companion, Imam Al-Shafi'i, any person. */
+const T = SI.T, G = SI.G;
+const P = (m, f) => G(m, f || m);   // Arabic for a boy / for a girl
+const sc = { img: 'ip2_mushaf', lit: 0 };
+const VW = 420, VH = 280;
+const FRUITS = ['التفكر', 'العدل', 'الإتقان', 'الصبر', 'الرحمة', 'العلم', 'الأمانة'];
+/* the tree: seven branches on one trunk; a branch shows its value only when its mission is finished */
+function tree() {
+  let s = `<path d="M10 272C14 200 15 90 20 8C25 90 26 200 32 272Z" fill="#8a5a34"/><ellipse cx="22" cy="273" rx="26" ry="5" fill="#6f8f4a"/>`;
+  FRUITS.forEach((w, i) => {
+    const y = 250 - i * 37, on = i < sc.lit;
+    s += `<path d="M21 ${y + 8}Q28 ${y + 2} 40 ${y}" stroke="#8a5a34" stroke-width="4" fill="none" stroke-linecap="round"/>`
+      + `<path d="M36 ${y}Q44 ${y - 17} 70 ${y - 16}H124Q138 ${y - 14} 140 ${y}Q138 ${y + 14} 124 ${y + 15}H70Q44 ${y + 16} 36 ${y}Z" fill="${on ? '#5fae5b' : '#eef6ea'}" stroke="${on ? '#3d8440' : '#a9c6a0'}" stroke-width="1.8"${on ? '' : ' stroke-dasharray="5 4"'}/>`
+      + (on ? `<circle cx="54" cy="${y}" r="8.5" fill="#f0862e" stroke="#c9611a" stroke-width="1.5"/><path d="M54 ${y - 8}q3 -5 7 -4" stroke="#2f6b33" stroke-width="2" fill="none"/><text x="99" y="${y + 6}" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="16" fill="#ffffff">${w}</text>`
+        : `<circle cx="54" cy="${y}" r="6" fill="#cfe3c6"/>`);
+  });
+  return s;
+}
+function render() {
+  return `<rect width="${VW}" height="${VH}" fill="#d9edf5"/>` + tree()
+    + `<clipPath id="ph"><rect x="148" y="8" width="264" height="264" rx="22"/></clipPath><image href="islamic/assets/${sc.img}.webp" x="148" y="8" width="264" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph)"/><rect x="148" y="8" width="264" height="264" rx="22" fill="none" stroke="#5fae5b" stroke-width="4"/>`;
+}
+const g = G4Game({ ch: 'ip3u3', logo: '🌳', title: ['Tree of Responsibility', 'شجرة المسئولية'], sub: ['Unit 3 · Bearing Responsibility in Islam', 'الوحدة 3 · تحمل المسئولية في الإسلام'],
+  bg: 'islamic/assets/bg_ip3u3.svg', bgc: '#e6ecf6', label: ['Tree of Responsibility', 'شجرة المسئولية'], render });
+const set = img => { sc.img = img; g.paint(); };
+const kw = w => `<b>${w}</b>`;
+const PBUH = '(صلى الله عليه وسلم)';
+
+/* Warm Up: madd lazim in a word or in the opening letters? [word, answer, hint, explanation] */
+const KA = 'مد لازم كلمي', HA = 'مد لازم حرفي';
+const WARM = [
+  ['﴿الْحَاقَّةُ﴾', KA, 'هل هذه كلمة لها معنى، أم حروف نقرؤها حرفًا حرفًا؟', 'بعد الألف قاف مشددة في كلمة واحدة.'],
+  ['﴿الٓمٓ﴾', HA, 'بهذه الحروف تبدأ سورة البقرة.', 'حروف مقطعة في أول السورة.'],
+  ['﴿الطَّامَّةُ﴾', KA, 'ابحث عن الألف والشدة بعدها.', 'بعد الألف ميم مشددة.'],
+  ['﴿نٓ﴾', HA, 'بهذا الحرف تبدأ سورة القلم.', 'حرف في أول سورة القلم.'],
+  ['﴿الضَّالِّينَ﴾', KA, 'تقرؤها في آخر سورة الفاتحة.', 'بعد الألف لام مشددة.'],
+  ['﴿حمٓ﴾', HA, 'بها تبدأ سورة غافر.', 'حروف مقطعة في أول سورة غافر.'],
+  ['﴿الصَّاخَّةُ﴾', KA, 'ابحث عن الألف والشدة بعدها.', 'بعد الألف خاء مشددة.'],
+  ['﴿يسٓ﴾', HA, 'هي أول سورة يس.', 'حروف مقطعة في أول السورة.']];
+async function stage1() {
+  for (let i = 0; i < WARM.length; i++) {
+    const [what, right, hint, why] = WARM[i];
+    set(['ip2_mushaf', 'i5a_mushaf_open', 'i5c_mushaf_light'][i % 3]);
+    g.say(i === 0 ? T(`Welcome to the tree! Which kind of madd lazim is in ${what}?`, `أهلًا بك عند الشجرة! ${P('انظر', 'انظري')} إلى ${kw(what)}. ما نوع المد اللازم فيها؟`)
+      : T(`Which kind: ${what}`, `ما نوع المد اللازم في ${kw(what)}؟`), i === 0 ? 'point' : 'think');
+    await g.choice({ options: [KA, HA], correct: right, hint: T(hint, hint), ok: T('Right!', 'صح! ' + why) });
+  }
+}
+async function ask(img, en, ar, options, hintEn, hintAr, okAr, mood, lit) {   // lit: this answer ripens fruit number lit
+  set(img);
+  g.say(T(en, ar), mood || 'think');
+  await g.choice({ options, correct: options[0], hint: T(hintEn, hintAr), ok: T('Right!', okAr), reveal: () => { if (lit) { sc.lit = lit; g.paint(); } } });
+}
+async function stage2() {
+  /* Mission 1 · natural phenomena */
+  await ask('ip3c_volcano', 'Mission 1: what do volcanoes show us?', P('المهمة ١: انظر إلى الصورة. ماذا يتذكر المؤمن أمام هذا المشهد؟', 'المهمة ١: انظري إلى الصورة. ماذا يتذكر المؤمن أمام هذا المشهد؟'), ['أن القوة لله وحده', 'أن الطبيعة غاضبة', 'أن الإنسان أقوى'], 'Who controls the universe?', 'من يعجز البشر أمام قدرته؟', 'صح! ﴿وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ﴾', 'point');
+  await ask('ip3c_whirlwind', 'Which people were destroyed by the wind?', 'أهلك الله بالريح الصرصر العاتية قوم:', ['عاد', 'ثمود', 'لوط'], 'See Surat Al-Haqqah, verse 6.', 'تذكر الآية السادسة من سورة الحاقة: ﴿فَأُهْلِكُوا بِرِيحٍ﴾.', 'برافو! طغوا في الأرض فكانوا عبرة.');
+  await ask('ip3c_quake_road', 'What does a believer do?', 'سمعت خبر زلزال في بلد بعيد. ماذا يفعل المؤمن؟', ['يتفكر ويدعو الله', 'ييأس من النجاة', 'ينسى الأمر سريعًا'], 'Fear that wakes the heart.', 'خوف يوقظ القلب، لا خوف اليأس.', 'صح! نضجت ثمرة «التفكر».', 'think', 1);
+
+  /* Mission 2 · Al-Mujadila 1-10 */
+  await ask('ip2_home_simple', 'Mission 2: complete the verse', 'المهمة ٢: أكمل أول سورة المجادلة: ﴿قَدْ ___ اللَّهُ قَوْلَ الَّتِي تُجَادِلُكَ فِي زَوْجِهَا﴾', ['سَمِعَ', 'كَتَبَ', 'عَلِمَ'], 'What fits the word «speech»?', 'أي فعل يناسب كلمة «قول»؟', 'صح! سمع الله شكوى خولة (رضي الله عنها) وأنصفها.', 'point');
+  await ask('ip3c_bread_plates', 'Whoever cannot fast two months…', 'في كفارة الظهار، من لم يستطع صيام شهرين متتابعين يطعم:', ['ستين مسكينًا', 'ثلاثين مسكينًا', 'عشرة مساكين'], 'About the number of days in two months.', 'العدد يقارب عدد أيام الشهرين.', 'برافو! تتنوع الكفارة رحمة بالعباد.');
+  await ask('ip3c_two_chairs', 'Which secret talk is allowed?', 'جلس صديقان يتحدثان سرًّا. متى يكون حديثهما مما يرضي الله؟', ['إذا كان بالبر والتقوى', 'إذا سخرا من غائب', 'إذا أحزنا من يراهما'], 'Remember verse 9.', '﴿وَتَنَاجَوْا بِـ…﴾ في الآية التاسعة.', 'صح! نضجت ثمرة «العدل».', 'think', 2);
+
+  /* Mission 3 · the madd */
+  await ask('i5c_mushaf_light', 'Mission 3: how many counts?', 'المهمة ٣: كم حركة نمد المد اللازم؟', ['ست حركات', 'أربع حركات', 'حركتين'], 'The longest madd.', 'هو أطول المدود.', 'صح! من غير زيادة أو نقص.', 'point');
+  await ask('ip2_mushaf', 'What comes after the madd letter?', 'سبب المد اللازم أن يأتي بعد حرف المد سكون:', ['ثابت', 'عارض', 'مؤقت'], 'Stopping or continuing, it stays.', 'لا يتغير في الوقف ولا في الوصل.', 'برافو!');
+  await ask('i5a_mushaf_open', 'Which word has a madd lazim?', 'أي كلمة من سورة المجادلة فيها مد لازم؟', ['﴿يُحَادُّونَ﴾', '﴿بَصِيرٌ﴾', '﴿زَوْجِهَا﴾'], 'Look for a madd letter then a shadda.', 'ابحث عن ألف بعدها شدة.', 'صح! نضجت ثمرة «الإتقان».', 'think', 3);
+
+  /* Mission 4 · fasting */
+  await ask('i5a_iftar', 'Mission 4: why do we fast?', 'المهمة ٤: لماذا يصوم المسلم أولًا؟', ['طاعة لله', 'لإنقاص الوزن', 'لتوفير الطعام'], 'Fasting is worship.', 'الصيام عبادة قبل كل شيء.', 'صح! ثم تأتي الفوائد الأخرى.', 'point');
+  await ask('ip3c_health', 'A health benefit from the lesson', 'من فوائد الصيام للقلب كما ورد في الدرس أنه يقلل:', ['الدهون في الدم', 'شرب الماء', 'عدد النبضات'], 'It harms the blood vessels.', 'مادة تضر الأوعية الدموية إذا زادت.', 'برافو!');
+  await ask('i5a_night_mosque', 'The last ten nights', 'كان النبي ' + PBUH + ' إذا دخل العشر شد مئزره، وأحيا ليله، وأيقظ:', ['أهله', 'جيرانه', 'خدمه'], 'The people of his home.', 'من يعيشون معه في بيته.', 'صح! نضجت ثمرة «الصبر».', 'think', 4);
+
+  /* Mission 5 · advice to armies (no battle scenes) */
+  await ask('ip2_scroll_charter', 'Mission 5: a treaty was signed', 'المهمة ٥: كُتب عهد بين جيشين. بمَ يأمر الإسلام؟', ['الوفاء بالعهد', 'نقضه عند الحاجة', 'إخفاء الورقة'], '«Do not betray».', '«وَلَا تَغْدِرُوا».', 'صح! حتى مع من نختلف معه.', 'point');
+  await ask('ip3c_hermitage', 'Who lives in the hermitage?', 'في هذا المكان الهادئ رجل متفرغ للعبادة. كيف يُعامَل وقت الحرب؟', ['لا يُستهدف أبدًا', 'يُخرَج من مكانه', 'يُؤخذ ماله'], '«…nor the people of the hermitages».', '«وَلَا تَقْتُلُوا الْوِلْدَانَ، وَلَا أَصْحَابَ…»', 'برافو! يحمي الإسلام غير المقاتلين.');
+  await ask('ip3c_captive_care', 'A room prepared for a captive', 'هذه حجرة أُعدت لأسير جريح. ما القيمة الإسلامية التي تظهر فيها؟', ['الرحمة بالأسير', 'الانتقام منه', 'الخوف منه'], 'Look at what is on the floor.', P('انظر إلى ما وُضع في الحجرة.', 'انظري إلى ما وُضع في الحجرة.'), 'صح! نضجت ثمرة «الرحمة».', 'think', 5);
+
+  /* Mission 6 · Imam Al-Shafi'i (places and things only) */
+  await ask('ip3c_gaza', 'Mission 6: where was he born?', 'المهمة ٦: ولد الإمام الشافعي سنة ١٥٠ هـ في مدينة ساحلية بفلسطين، هي:', ['غزة', 'بغداد', 'البصرة'], 'Only one of them is in Palestine.', 'مدينة واحدة فقط منها في فلسطين.', 'صح! ثم انتقلت به أمه إلى مكة.', 'point');
+  await ask('ip3c_quill_book', 'His book on the principles of fiqh', 'وضع الشافعي أسس علم أصول الفقه في كتابه:', ['الرسالة', 'الموطأ', 'الكشاف'], 'Al-Muwatta is by Imam Malik.', '«الموطأ» درسته مع الإمام مالك.', 'برافو!');
+  await ask('ip3c_fustat', 'His last stop', 'استقر الشافعي أخيرًا على ضفاف هذا النهر، ودوّن مذهبه الجديد في:', ['مصر', 'العراق', 'الحجاز'], 'The Nile.', 'نهر النيل يجري في هذا البلد.', 'صح! نضجت ثمرة «العلم».', 'think', 6);
+
+  /* Mission 7 · responsibility */
+  await ask('ip3c_house_family', 'Mission 7: after myself, who?', 'المهمة ٧: المسلم مسئول عن نفسه أولًا، ثم عن:', ['أسرته', 'أمته', 'مدينته'], 'The people in this home.', 'من يجتمعون في هذا البيت؟', 'صح! ثم عن مجتمعه، ثم عن أمته.', 'point');
+  await ask('ip3c_broken_window', 'You broke the window…', 'كسرت الكرة النافذة ولم يرك أحد. ماذا تفعل؟', ['أعترف وأصلح الضرر', 'أبتعد بهدوء', 'أقول إنها الريح'], 'Bear the results of what you do.', 'المسئول يتحمل تبعات أفعاله.', 'برافو! هذه شجاعة.');
+  await ask('ip3c_clean_street', 'Complete the hadith', 'شارعنا مسئوليتنا جميعًا. أكمل: «كُلُّكُمْ رَاعٍ وَكُلُّكُمْ ___ عَنْ رَعِيَّتِهِ»', ['مَسْئُولٌ', 'غَائِبٌ', 'رَاضٍ'], 'The name of the tree.', 'كلمة من اسم الشجرة.', 'صح! نضجت ثمرة «الأمانة»، واكتملت الشجرة!', 'think', 7);
+}
+/* Speed Round: responsible or not? [sentence, answer, picture] */
+const AD = [['أغلق الصنبور جيدًا بعد الوضوء', 'y', 'ip1b_s_tap_off'], ['وجد حافظة نقود فاحتفظ بها لنفسه', 'n', 'ip1c_purse'], ['كسر النافذة فاعترف ودفع ثمن إصلاحها', 'y', 'ip3c_broken_window'],
+  ['أجّل واجباته كلها ثم لام أخاه', 'n', 'ip2b_desk'], ['نظف الشارع مع جيرانه', 'y', 'ip3c_clean_street'], ['رأى الماء يفيض فقال: لا يخصني', 'n', 'ip1b_running_tap'],
+  ['ذكّر والده بموعد الدواء', 'y', 'ip1c_medicine'], ['استعار كتابًا وأهمله حتى تمزق', 'n', 'ip3b_manuscript']];
+const WHY = { y: T('He did his duty.', 'أدى ما عليه بأمانة.'), n: T('He left his duty.', 'أهمل ما هو مسئول عنه.') };
+const spic = f => `<clipPath id="sp"><rect width="100" height="100" rx="12"/></clipPath><image href="islamic/assets/${f}.webp" width="100" height="100" clip-path="url(#sp)"/>`;
+async function stage3() {
+  sc.lit = 7; set('ip1c_foundation');
+  await g.speedRound({ items: AD.map(([w, r, f]) => ({ t: `<span dir="rtl" lang="ar">${w}</span>`, ans: r, pic: spic(f), box: '0 0 100 100', why: WHY[r] })), rounds: 8,
+    buttons: [{ label: T('Responsible ✅', 'مسئول ✅'), value: 'y', c: 0 }, { label: T('Not ✋', 'غير مسئول ✋'), value: 'n', c: 2 }],
+    ask: T('Is this responsible?', 'هل هذا تصرف مسئول؟'),
+    intro: T('Speed Round! Is this responsible?', P('جولة السرعة! هل هذا تصرف مسئول؟ اختر بسرعة!', 'جولة السرعة! هل هذا تصرف مسئول؟ اختاري بسرعة!')),
+    think: T('Did he do his duty?', 'هل أدى ما عليه؟') });
+}
+
+g.run({
+  intro: T(`Hi, <b>${g.name()}</b>! This tree has seven branches. Every mission you finish ripens one fruit.`,
+    P(`أهلًا يا <b>${g.name()}</b>! لهذه الشجرة سبعة أغصان. كل مهمة تنهيها تُنضج ثمرة.`,
+      `أهلًا يا <b>${g.name()}</b>! لهذه الشجرة سبعة أغصان. كل مهمة تنهينها تُنضج ثمرة.`)),
+  stages: [{ name: T('Warm Up', 'التسخين'), fn: stage1 }, { name: T('Missions', 'المهمات'), fn: stage2 }, { name: T('Speed Round', 'جولة السرعة'), fn: stage3 }],
+  done: { title: T('Well done!', P('برافو عليك!', 'برافو عليكي!')),
+    text: T('The whole tree is ripe: reflection, justice, mastery, patience, mercy, knowledge and trustworthiness. Next, try the questions of this unit.',
+      P('أثمرت الشجرة كلها: التفكر، والعدل، والإتقان، والصبر، والرحمة، والعلم، والأمانة. جرّب الآن أسئلة هذه الوحدة.',
+        'أثمرت الشجرة كلها: التفكر، والعدل، والإتقان، والصبر، والرحمة، والعلم، والأمانة. جرّبي الآن أسئلة هذه الوحدة.')) }
+}).catch(err => console.error(err));
+})();
+</script>
+</body>
+</html>
