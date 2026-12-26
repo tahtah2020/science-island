@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-26', title: 'مراجعة الترم للإنجليزية للصف الثاني الإعدادي (مقفلة)',
+    items: [
+      { text: 'بطاقة «مراجعة الترم» مقفلة 🔒 قريبًا: الضغط عليها يعرض رابط قناة متفوّق على تليجرام', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ep2u6' }] }
+    ] },
   { date: '2026-12-25', title: 'الوحدة السادسة إنجليزي الصف الثاني الإعدادي: Young Innovators',
     items: [
       { text: '٦ دروس: ٣٢ فكرة و١٦٩ صياغة بالصور والتلميحات، منها الحالتان الشرطيتان الأولى والثانية' },
