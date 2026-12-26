@@ -261,3 +261,6 @@ build('ep3u6', badge3(120, 880, 1.4, 'p3s_fox_crow') + badge3(1010, 250, 1.4, 'p
 /* Prep 3 · Term review (25 Dec 2026): one picture from every unit */
 build('ep3rev', badge3(120, 880, 1.4, 'p3t_timer') + badge3(1010, 250, 1.4, 'p3s_openbook') + badge3(190, 330, 1.4, 'p3d_brainstorm') + badge3(640, 1150, 1.3, 'p3a_drone') + badge3(1070, 770, 1.4, 'p3t_bench') + badge3(150, 600, 1.2, 'p3s_debate'),
   `${badge3(300, 760, 1.9, 'p3d_success')}${badge3(760, 770, 1.7, 'p3s_openbook')}${badge3(1180, 770, 1.8, 'p3t_garden')}`, REV1);
+/* Prep 2 · Term review (26 Dec 2026): one picture from every unit, no people */
+build('ep2rev', badge3(120, 880, 1.4, 'p2e_balance') + badge3(1010, 250, 1.4, 'p2f_magnifier_clue') + badge3(190, 330, 1.4, 'p2g_t_monorail') + badge3(640, 1150, 1.3, 'p2a_modern_sculpt') + badge3(1070, 770, 1.4, 'p2w_petra') + badge3(150, 600, 1.2, 'p2i_t_model'),
+  `${badge3(300, 760, 1.9, 'p2w_globe')}${badge3(760, 770, 1.7, 'p2e_smartphone')}${badge3(1180, 770, 1.8, 'p2i_t_solar')}`, REV1);
