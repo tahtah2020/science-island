@@ -1617,7 +1617,7 @@ window.ESSAY_EXAMS = [
    no track = one book for both tracks. To open an exam: add its page, then remove its line here. */
 window.TERM_EXAMS = [
   ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'arabic', grade })),
-  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
+  ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
   ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
   { subject: 'science', grade: 'g5', track: 'ar' }
 ].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e));
