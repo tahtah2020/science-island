@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'امتحانات الترم: بطاقات مقفلة «قريبًا»',
+    items: [
+      { text: 'بطاقة «تدريب على امتحان الترم» مقفلة 🔒 قريبًا: عربي الصفوف 3 إلى 6، ورياضيات 3 و4 و6، وعلوم الخامس (المسار العربي). الأسئلة لم تُرفع', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ag4u1' }] }
+    ] },
   { date: '2026-12-26', title: 'مراجعة الترم للإنجليزية للصف الثاني الإعدادي (مقفلة)',
     items: [
       { text: 'بطاقة «مراجعة الترم» مقفلة 🔒 قريبًا: الضغط عليها يعرض رابط قناة متفوّق على تليجرام', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ep2u6' }] }

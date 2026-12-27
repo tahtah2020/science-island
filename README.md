@@ -1038,6 +1038,12 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 - Monthly tests and the final review (`quiz.html#exam=…`) never use colloquial Arabic: questions, hints, messages, results. `F(formal, usual)` in `quiz.html` picks the wording on the shared question screens; `playExam`, `examResults`, `examMain` are formal only. `formalPage()` in `common.js` does the same for the WhatsApp button and the points notes.
 - Reesho's recorded voice in tests stays as everywhere else (owner, 22 Dec 2026): only the written text is formal. Games, Quest, Daily and Review keep Reesho's Egyptian Arabic.
 
+## Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026)
+- Rule: every finished term exam gets a card «🔒 قريبًا» on the site until the owner has reviewed the exams. Only the card is published: the questions stay in the private page (the repository is public).
+- `window.TERM_EXAMS` (end of `chapters.js`): Arabic g3-g6 (both tracks), Math g3, g4, g6 and Science g5 (Arabic track). Drawn by `chapters.html` (`.termLock`), a tap calls `SI.tg.soon(title, true)`; `progress.html` shows it in yellow. To open one: add its page, then remove its line.
+- The exams are private pages of the owner; their links are in his dashboard «متابعة امتحانات الترم», never here. Science g5 is `essay.html` (`ESSAY_EXAMS`, still `off: true`).
+- Prep Math is postponed for all three grades (owner, 27 Dec 2026); a Prep 1 exam exists as a private page and has no card.
+
 ## Essay exam «الامتحان المقالي» (22 Dec 2026)
 - `essay.html` + `science/essay_g5_ar.js` (Grade 5 Science, Arabic track, formal Arabic): the ministry's 2027 shape, 4 x 5 = 20 marks, 6 objective + 14 short essay. 60 questions checked against the school book, 3 for each place in the paper. A saved paper keeps only the question NUMBERS: add new questions at the end of a place, never reorder them.
 - Listed in `window.ESSAY_EXAMS` (chapters.js): `off: true` hides the card, `team: false` takes «فريق متفوّق» out of the choices.

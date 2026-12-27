@@ -1611,3 +1611,12 @@ window.ADVENTURES = [
 window.ESSAY_EXAMS = [
   { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'امتحان علوم الترم الأول', icon: '✍️', team: true, off: true }
 ];
+
+/* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
+   reviewed it. ONLY the card is here: the exam's questions are never put in the repository before he opens it. track: 'ar' = Arabic track only;
+   no track = one book for both tracks. To open an exam: add its page, then remove its line here. */
+window.TERM_EXAMS = [
+  ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'arabic', grade })),
+  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
+  { subject: 'science', grade: 'g5', track: 'ar' }
+].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e));
