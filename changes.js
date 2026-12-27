@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'مراجعة إنجليزي الثالث الإعدادي تُفتح بكود',
+    items: [
+      { text: 'مراجعة الترم للصف الثالث الإعدادي تُفتح بكود لكل طالب: مدة محددة وعدد أجهزة محدد', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ep3u6' }] },
+      { text: 'لوحة الإدارة: قسم «أكواد المراجعة» لإنشاء الأكواد وإيقافها وتمديدها', links: [{ label: 'لوحة الإدارة', href: 'admin.html' }] }
+    ] },
   { date: '2026-12-27', title: 'امتحان ترم علوم الصف الخامس (مسار اللغات): بطاقة مقفلة «قريبًا»',
     items: [
       { text: 'بطاقة «Term Exam Practice» مقفلة 🔒 Soon · قريبًا لعلوم الصف الخامس في مسار اللغات. الأسئلة لم تُرفع', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ch1' }] }
