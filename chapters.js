@@ -1244,7 +1244,7 @@ window.CHAPTERS = [
     game: { href: 'english-storybook.html', name: "Reesho’s Storybook", nameAr: "كتاب قصة ريشو", icon: '📖', hint: 'The pages of Reesho’s book are empty! Every mission adds one picture page to the story of the fox and the crow: setting, characters, conflict, event, solution, and lesson. Learn the words of the unit, report what people said, finish Zeina’s story, then race the Speed Round: right or wrong?', hintAr: 'صفحات كتاب ريشو فارغة! كل مهمة تضيف صفحة مصورة إلى قصة الثعلب والغراب: المكان والشخصيات والمشكلة والحدث والحل والدرس المستفاد. تعلّم كلمات الوحدة، وانقل كلام الآخرين، وأكمل قصة زينة، ثم جولة السرعة: صحيحة أم خاطئة؟' },
     map: { img: 'english/assets/map_ep3u6.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'below']] }, cover: 'english/assets/map_ep3u6.svg', quizBg: 'english/assets/bg_ep3u6.svg' },
   /* English Prep 3 term review: opens with a CODE since 27 Dec 2026 (vault: true, SI.vault in common.js, codes made on admin.html). Its questions are in Firestore (vault/ep3rev), uploaded from admin.html: NEVER add the questions file to this repo, it is public. */
-  { id: 'ep3rev', subject: 'english', grade: 'p3', n: 7, review: true, topics: true, title: 'Term Review', titleAr: 'مراجعة الترم', icon: '🏆', tint: '#fdf0c8', ready: true, vault: true, art: 'english/p3_art.js', bookOrder: true, questMax: 28,
+  { id: 'ep3rev', subject: 'english', grade: 'p3', n: 7, review: true, topics: true, title: 'Term Review', titleAr: 'مراجعة الترم', icon: '🏆', tint: '#fdf0c8', ready: true, vault: true, tests: true, art: 'english/p3_art.js', bookOrder: true, questMax: 28,
     lessons: ['Unit 1 · Personal Identity', 'Unit 2 · Communication with Family and Friends', 'Unit 3 · Artificial Intelligence', 'Unit 4 · Screen Time', 'Unit 5 · Design Thinking', 'Unit 6 · Why Do We Like Stories?', 'The Book’s Reviews'],
     lessonsAr: ['الوحدة 1 · الهوية الشخصية', 'الوحدة 2 · التواصل مع الأسرة والأصدقاء', 'الوحدة 3 · الذكاء الاصطناعي', 'الوحدة 4 · وقت الشاشة', 'الوحدة 5 · التفكير التصميمي', 'الوحدة 6 · لماذا نحب القصص؟', 'مراجعات الكتاب'],
     map: { img: 'english/assets/map_ep3rev.svg', stops: [[25, 82, 'right'], [62, 70, 'left'], [34, 53, 'right'], [65, 37, 'left'], [46, 16, 'left']] }, cover: 'english/assets/map_ep3rev.svg', quizBg: 'english/assets/bg_ep3rev.svg' },
@@ -1555,6 +1555,18 @@ var P3_FINAL = [];
     list.forEach(c => window.EXAMS.push(Object.assign({}, base, { id: 'fr_' + c.id, minParts: 1, title: 'Short test: ' + c.title, titleAr: 'اختبار قصير: ' + (c.titleAr || c.title), icon: '🎯', parts: [{ ch: c.id }] })));
   });
 })();
+
+/* A code review shown as short tests (owner, 28 Dec 2026): vault: true + tests: true. No map: after the code the student gets one folding box
+   like «المراجعة النهائية»: a test on the whole term («vt_<id>»), then one per part of the review (`lessons`, «vt_<id>_<n>»). Same short layout, 10 marks.
+   A part's name is «Unit 1 · Personal Identity»: the first half is the scope line, the second half the title. */
+(window.CHAPTERS || []).filter(c => c.vault && c.tests).forEach(c => {
+  const base = { final: true, vault: c.id, subject: c.subject, grade: c.grade, layout: 'short', of: 10, minParts: 1 };
+  window.EXAMS.push(Object.assign({}, base, { id: 'vt_' + c.id, title: 'Term Review · The Whole Term', titleAr: 'مراجعة الترم · المنهج كله', scope: 'All the units', scopeAr: 'كل الوحدات', icon: '🏁', parts: [{ ch: c.id }] }));
+  c.lessons.forEach((l, i) => {
+    const a = l.split(' · '), b = c.lessonsAr[i].split(' · ');
+    window.EXAMS.push(Object.assign({}, base, { id: 'vt_' + c.id + '_' + (i + 1), title: 'Short test: ' + a[a.length - 1], titleAr: 'اختبار قصير: ' + b[b.length - 1], scope: a[1] ? a[0] : 'Review 1 and Review 2', scopeAr: b[1] ? b[0] : 'المراجعة 1 والمراجعة 2', icon: '🎯', parts: [{ ch: c.id, lessons: [i + 1] }] }));
+  });
+});
 
 /* Adventures: story games beside the units (owner, Oct 2026). Each one shows as a big card on chapters.html (for its subject and grade,
    once its unit is open) and on the map of its unit. Progress is kept in SI.chProf(ch)[id]. Add one line per new adventure. */

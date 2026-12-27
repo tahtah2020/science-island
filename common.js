@@ -239,6 +239,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   function examScope(ex, parts) {
     parts = (parts || examParts(ex)).filter(p => p.max == null);
     if (!parts.length) return '';
+    if (ex.scope) return T(ex.scope, ex.scopeAr);
     if (parts.every(p => p.c.examOnly)) return T('The November syllabus', 'منهج شهر نوفمبر');   // a test's own question bank (not a unit): no unit number
     const c = parts[0].c;
     if (parts.length === 1 && parts[0].lessons) {
@@ -1439,6 +1440,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const W = {
         bad: ['This code is not correct. Check the letters and try again.', 'الكود غير صحيح. راجع الحروف والأرقام ثم حاول مرة أخرى.'],
         recovery: ['This looks like your recovery code. The review code starts with TR.', 'هذا يشبه رمز الاستعادة. كود المراجعة يبدأ بالحرفين TR.'],
+        code: ['This review opens with a code.', 'هذه المراجعة تُفتح بكود.'],
         other: ['This code is for another review.', 'هذا الكود لمراجعة أخرى.'],
         stopped: ['This code has been stopped. Contact us.', 'تم إيقاف هذا الكود. تواصل معنا.'],
         expired: ['This code has ended. Contact us to renew it.', 'انتهت مدة هذا الكود. تواصل معنا لتجديده.'],

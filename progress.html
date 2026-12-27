@@ -144,7 +144,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
   const sub = c => c.subject || 'science', gr = c => c.grade || 'g5';
   const lng = s => s.lang || { lang: 'en', ar: 'ar' };
   const shared = s => lng(s).lang === lng(s).ar;          // one book for both tracks
-  const fileOf = (c, s, t) => (lng(s)[t] === 'ar' ? c.questionsAr : c.questions) || null;
+  const fileOf = (c, s, t) => c.vault ? 'vault' : (lng(s)[t] === 'ar' ? c.questionsAr : c.questions) || null;
   const st = (c, s, t) => fileOf(c, s, t) ? (c.ready ? 'ok' : 'wip') : 'no';
 
   function cellData(g, s) {

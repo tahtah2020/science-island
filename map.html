@@ -135,6 +135,7 @@
   'use strict';
   const me = SI.requirePlayer(); if (!me) return;
   const CH = SI.requireChapter(); if (!CH) return;
+  if (CH.vault && CH.tests) { location.replace(SI.CHAPTERS_PAGE); return; }   // a code review shown as short tests has no map
   SI.applyTheme();
   const $ = s => document.querySelector(s), T = SI.T, AR = SI.isAr(), TITLE = SI.chTitle(CH);
   const P = SI.chProf(), now = Date.now();

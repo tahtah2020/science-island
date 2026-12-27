@@ -1975,9 +1975,9 @@ function buildPaper(pool, caps, last, layout) {
   const take = (test, want = 1, limit = 99, reuse = false) => {
     const list = shuffle(cands.filter(c => (reuse ? !usedV.has(c.I.ch + c.I.id + '.' + c.vi) : !used.has(c.I.id)) && test(c) && (perCh[c.I.ch] || 0) < (caps[c.I.ch] == null ? 99 : caps[c.I.ch])));
     if (!list.length) return null;
-    list.sort((x, y) => (gap(x, want) - gap(y, want)) || ((perCh[x.I.ch] || 0) - (perCh[y.I.ch] || 0)) || ((last[x.I.id] === x.vi) - (last[y.I.id] === y.vi)));   // the right level first, then spread over the chapters, new phrasings first
+    list.sort((x, y) => (gap(x, want) - gap(y, want)) || ((perCh[x.I.ch] || 0) - (perCh[y.I.ch] || 0)) || ((perCh[x.I.spread] || 0) - (perCh[y.I.spread] || 0)) || ((last[x.I.id] === x.vi) - (last[y.I.id] === y.vi)));   // the right level first, then spread over the chapters, new phrasings first
     if (gap(list[0], want) > limit) return null;   // a kind or family whose items are all too hard for this slot: try another kind
-    const c = list[0]; used.add(c.I.id); usedV.add(c.I.ch + c.I.id + '.' + c.vi); perCh[c.I.ch] = (perCh[c.I.ch] || 0) + 1; return c;
+    const c = list[0]; used.add(c.I.id); usedV.add(c.I.ch + c.I.id + '.' + c.vi); perCh[c.I.ch] = (perCh[c.I.ch] || 0) + 1; if (c.I.spread) perCh[c.I.spread] = (perCh[c.I.spread] || 0) + 1; return c;
   };
   const kinds = shuffle(['tf', 'mc', 'fill', 'term', 'multi', 'order', 'num']), fams = shuffle(['say', 'why', 'whatif', 'compare', 'figure', 'story']);
   const make = (c, n, part, marks) => c && Object.assign({ id: c.I.id, ch: c.I.ch, lesson: c.I.lesson, concept: c.I.concept, explain: c.I.explain, vi: c.vi }, c.v, c.v.explain ? { explain: c.v.explain, _ownEx: true } : {},
@@ -2077,7 +2077,7 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     recordCard(q.id, r.firstTry, q.ch); trackAnswer(q, r, 'exam'); SI.noteAnswer && SI.noteAnswer({ ch: q.ch, id: q.id, vi: q.vi, ok: r.firstTry, src: 'exam', ex: EXAM_ID });
     const got = r.firstTry || (r.correct && q.tries > 1) ? full : (r.correct && full > 1 ? 1 : 0);   // final review: right on the 2nd try = the full mark
     marks += got; perQ[q.exam.q - 1] += got; dots[i] = got === full;
-    const pc = perCh[q.ch] = perCh[q.ch] || { got: 0, of: 0 }; pc.got += got; pc.of += full;
+    const pk = EX && EX.vault ? 'L' + q.lesson : q.ch, pc = perCh[pk] = perCh[pk] || { got: 0, of: 0 };   // a code review: marks by its parts pc.got += got; pc.of += full;
     const ex = $('#explain');
     if (got === full) {
       addScore(got); sfx.ok(); SI.voice('ok'); confetti(12);
@@ -2109,7 +2109,9 @@ function examResults(EX, res, total) {
   const me = SI.player();
   say(pct >= .9 ? T(`Wonderful, ${esc(me.name)}! You are ready for the test!`, G(`رائع يا ${esc(me.name)}! أنت جاهز للامتحان!`, `رائع يا ${esc(me.name)}! أنتِ جاهزة للامتحان!`))
     : T(`Well done, ${esc(me.name)}! Practise the tricky parts, then try a new paper.`, G(`أحسنت يا ${esc(me.name)}! راجع الأجزاء الصعبة، ثم جرّب ورقة جديدة.`, `أحسنتِ يا ${esc(me.name)}! راجعي الأجزاء الصعبة، ثم جرّبي ورقة جديدة.`)), 'celebrate');
-  const byCh = Object.keys(res.perCh).sort((x, y) => (SI.chapterById(x) || {}).n - (SI.chapterById(y) || {}).n).map(id => {
+  const VC = EX.vault ? SI.chapterById(EX.vault) : null;
+  const byCh = VC ? Object.keys(res.perCh).sort().map(k => { const n = +k.slice(1), m = res.perCh[k]; return `<li><div class="r"><span>${esc(T(VC.lessons[n - 1], VC.lessonsAr[n - 1]))}: <b>${m.got} / ${m.of}</b></span></div><div class="bar"><i style="width:${Math.round(m.got / m.of * 100)}%"></i></div></li>`; }).join('')
+    : Object.keys(res.perCh).sort((x, y) => (SI.chapterById(x) || {}).n - (SI.chapterById(y) || {}).n).map(id => {
     const c = SI.chapterById(id) || {}, m = res.perCh[id], weak = m.got < m.of && SI.chReady(c);
     return `<li><div class="r"><span>${esc(SI.chTitle(c))}: <b>${m.got} / ${m.of}</b></span>${weak ? `<a href="map.html" data-ch="${id}">${T('Practise ▸', G('تدرّب ◂', 'تدرّبي ◂'))}</a>` : ''}</div><div class="bar"><i style="width:${Math.round(m.got / m.of * 100)}%"></i></div></li>`;
   }).join('');
@@ -2153,13 +2155,14 @@ async function examMain() {
   const title = T(EX.title, EX.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
   $('#title').textContent = hall; $('#subtitle').textContent = title; document.title = `${title} · ${hall}`;
   say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! مرحبًا بك في لجنة ريشو.`), 'wave');
+  if (EX.vault && !SI.vault.has(EX.vault)) throw Object.assign(new Error('review closed'), { vault: EX.vault, why: (SI.vault.saved(EX.vault) || {}).until <= Date.now() ? 'expired' : 'code' });
   const parts = SI.examParts(EX), pool = [], caps = {};
   for (const part of parts) {
     if (part.chance != null && Math.random() > part.chance) continue;   // a chapter the test only touches is not in every paper
-    const ideas = await SI.loadIdeas(part.c);
+    const ideas = await SI.loadIdeas(part.c).catch(e => { throw EX.vault ? Object.assign(e, { vault: EX.vault }) : e; });
     if (!ideas) continue;
     if (part.max != null) caps[part.c.id] = part.max;
-    ideas.forEach(I => { if ((I.bonus && !I.guide) || (part.lessons && !part.lessons.includes(I.lesson))) return; pool.push(Object.assign({}, I, { ch: part.c.id })); });   // not the enrichment columns
+    ideas.forEach(I => { if ((I.bonus && !I.guide) || (part.lessons && !part.lessons.includes(I.lesson))) return; pool.push(Object.assign({}, I, { ch: part.c.id }, EX.vault && !part.lessons ? { spread: 'L' + I.lesson } : {})); });   // not the enrichment columns
   }
   window.IDEAS = pool;
   const last = ((SI.prof().exams || {})[EX.id] || {}).lastVar || {};
@@ -2321,7 +2324,7 @@ async function mistakesMain() {
   const pick = open.slice(0, 10), byCh = {}, list = [];
   pick.forEach(m => { (byCh[m.ch] = byCh[m.ch] || []).push(m); });
   for (const id of Object.keys(byCh)) {
-    const ideas = await SI.loadIdeas(SI.chapterById(id)); if (!ideas) continue;
+    const ideas = await SI.loadIdeas(SI.chapterById(id)).catch(e => { if (e.why) return null; throw e; }); if (!ideas) continue;   // a code review that closed: leave its questions out
     byCh[id].forEach(m => {
       const I = ideas.find(x => x.id === m.id); if (!I || !I.variants.length) return;
       let vis = I.variants.map((_, i) => i); if (vis.length > 1) vis = vis.filter(i => i !== m.vi);
@@ -2353,8 +2356,14 @@ async function mistakesMain() {
 }
 window.addEventListener('hashchange', () => location.reload());
 const EXAM = /^#exam\b/.test(location.hash);
+/* the code was stopped, ended or is full: say why, and let the child write a code again */
+function vaultClosed(c, why) {
+  notice(T('The review is closed', 'المراجعة مغلقة'), SI.vault.why(why), `<a class="btn" href="chapters.html">${SI.chWords()}</a><button class="btn primary" type="button" id="vAgain">${T('Write the code', 'اكتب الكود')}</button>`);
+  const b = document.getElementById('vAgain'); if (b) b.onclick = () => SI.vault.ask(c);
+}
 const notReady = e => {
   console.error(e);
+  if (e.why && e.vault) return vaultClosed(SI.chapterById(e.vault), e.why);
   notice(T('Not ready yet', F('الاختبار غير جاهز الآن', 'لسه مش جاهز')), T('The questions could not be loaded. Check your connection and try again.', F('تعذّر تحميل الأسئلة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.')), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', F('حاول مرة أخرى', 'جرّب تاني'))}</button>`);
 };
 const MISTAKES = /^#mistakes\b/.test(location.hash);
@@ -2365,11 +2374,7 @@ else if (SI.requirePlayer() && ((/^#preview/.test(location.hash) && SI.isOwner()
   if (CH.quizBg) document.body.style.backgroundImage = `linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),url(${CH.quizBg})`;
   SI.loadQuestions().then(main).catch(e => {
     console.error(e);
-    if (CH.vault) {   // the code was stopped, ended or is full: say why, and let the child write a code again
-      notice(T('The review is closed', 'المراجعة مغلقة'), SI.vault.why(e.why), `<a class="btn" href="chapters.html">${SI.chWords()}</a><button class="btn primary" type="button" id="vAgain">${T('Write the code', 'اكتب الكود')}</button>`);
-      const b = document.getElementById('vAgain'); if (b) b.onclick = () => SI.vault.ask(CH);
-      return;
-    }
+    if (CH.vault) return vaultClosed(CH, e.why);
     notice(T('Not ready yet', 'لسه مش جاهز'), T('The questions could not be loaded. Check your connection and try again.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.'), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', 'جرّب تاني')}</button>`);
   });
 }

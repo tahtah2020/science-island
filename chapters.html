@@ -277,6 +277,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     $('#advs').classList.toggle('two', $('#advs').children.length > 1);
   }
   list.forEach(c => {
+    if (c.vault && c.tests && SI.chReady(c)) return;   // open with a code: its short tests are in a box above (vaultBox)
     const li = document.createElement('li');
     const s = SI.chapterStars(c.id); total += s.got; if (s.got) started = true;
     const tile = `<span class="tile" style="background-color:${c.tint || '#e3f1f7'}${c.cover ? `;background-image:url(${c.cover})` : ''}">${c.cover ? '' : c.icon || '📘'}<span class="n">${c.review ? '★' : c.n}</span></span>`;
@@ -294,7 +295,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     } else if (c.vault && c.ready) {   // opens with a code (27 Dec 2026, SI.vault)
       li.innerHTML = `<button type="button" class="ch off" aria-label="${chN}: ${esc(title)}, ${T('opens with a code', 'تُفتح بكود')}">${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta"><span>${lessons}</span><span class="soon">${SI.subjectId() === 'english' ? '🔒 Code · بكود' : T('🔒 Code', '🔒 بكود')}</span></span></span></button>`;
-      li.firstElementChild.onclick = () => { SI.sfx.tick(); SI.vault.ask(c, () => { SI.setChapter(c.id); location.href = 'map.html'; }); };
+      li.firstElementChild.onclick = () => { SI.sfx.tick(); SI.vault.ask(c, () => { if (!c.tests) { SI.setChapter(c.id); location.href = 'map.html'; return; } try { sessionStorage.setItem('si.vopen', c.id); } catch (e) {} location.reload(); }); };
     } else {
       li.innerHTML = `<button type="button" class="ch off" aria-label="${chN}: ${esc(title)}, ${T('coming soon', 'قريبًا')}">${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta">${(c.lessons || []).length ? `<span>${lessons}</span>` : ''}<span class="soon">${c.review ? (SI.subjectId() === 'english' ? '🔒 Soon · قريبًا' : T('🔒 Soon', '🔒 قريبًا')) : SI.subjectId() === 'english' ? 'Soon' : T('Soon · قريبًا', 'قريبًا')}</span></span></span></button>`;
@@ -322,6 +323,17 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     d.innerHTML = `<summary><span class="tile" aria-hidden="true">🎯</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${T('Final Review', 'المراجعة النهائية')}</b><span class="meta"><span class="fn"></span><span class="soon">${T('New', 'جديد')}</span></span></span><span class="go" aria-hidden="true">⌄</span></summary><div class="finalList"></div>`;
     $('#exams').prepend(d); finalBox = d; return d.querySelector('.finalList');
   };
+  /* a review opened with a code (SI.vault): the same folding box, with the days left; opened and shown at once right after the code */
+  const vBoxes = {};
+  const vaultBox = id => {
+    if (vBoxes[id]) return vBoxes[id];
+    const c = SI.chapterById(id), n = SI.exams().filter(e => e.vault === id).length, left = SI.vault.days(id), d = document.createElement('details');
+    d.className = 'final'; d.id = 'rev_' + id;
+    d.innerHTML = `<summary><span class="tile" aria-hidden="true">${c.icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(SI.chTitle(c))}</b><span class="meta"><span>${T(`${n} short tests · the whole term`, `${n} اختبارات قصيرة تغطي المنهج كله`)}</span><span class="vday${left <= 3 ? ' last' : ''}">🔑 ${T(`${left} days left`, `الأيام المتبقية: ${left}`)}</span></span></span><span class="go" aria-hidden="true">⌄</span></summary><div class="finalList"></div>`;
+    $('#exams').prepend(d);
+    try { if (sessionStorage.getItem('si.vopen') === id) { sessionStorage.removeItem('si.vopen'); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300); } } catch (e) {}
+    return (vBoxes[id] = d.querySelector('.finalList'));
+  };
   SI.exams().forEach(ex => {
     const parts = SI.examParts(ex).filter(p => p.max == null && SI.chReady(p.c)); if (parts.length < (ex.minParts || 2)) return;
     const E = (SI.prof().exams || {})[ex.id], title = T(ex.title, ex.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
@@ -333,7 +345,8 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
       <span class="meta"><span>${names} · ${exOf(ex) ? T(`${exOf(ex)} marks`, `${exOf(ex)} درجة`) : ex.layout === 'school' ? T('17 marks', '١٧ درجة') : T('20 marks', '٢٠ درجة')}</span>${E && E.plays ? `<span class="best">${T('Best', 'أعلى درجة')}: ${E.best} / ${E.of || ex.of || (ex.layout === 'school' ? 17 : 20)}</span>` : `<span class="soon">${T('New', 'جديد')}</span>`}</span></span>
       <span class="go" aria-hidden="true">›</span>`;
     a.onclick = () => SI.sfx.tick();
-    if (ex.final) { finalList().appendChild(a); finalN++; } else $('#exams').appendChild(a);
+    if (ex.vault) vaultBox(ex.vault).appendChild(a);
+    else if (ex.final) { finalList().appendChild(a); finalN++; } else $('#exams').appendChild(a);
   });
   /* essay exam (chapters.js: window.ESSAY_EXAMS): marked by a parent, a teacher or the team */
   (window.ESSAY_EXAMS || []).filter(e => !e.off && e.grade === SI.grade() && e.subject === SI.subjectId() && e.track === (SI.isAr() ? 'ar' : 'lang')).forEach(e => {
