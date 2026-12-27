@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'امتحان ترم علوم الصف الخامس (مسار اللغات): بطاقة مقفلة «قريبًا»',
+    items: [
+      { text: 'بطاقة «Term Exam Practice» مقفلة 🔒 Soon · قريبًا لعلوم الصف الخامس في مسار اللغات. الأسئلة لم تُرفع', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ch1' }] }
+    ] },
   { date: '2026-12-27', title: 'امتحان ترم رياضيات الصف الخامس (المسار العربي): بطاقة مقفلة «قريبًا»',
     items: [
       { text: 'بطاقة «تدريب على امتحان الترم» مقفلة 🔒 قريبًا لرياضيات الصف الخامس في المسار العربي. الأسئلة لم تُرفع', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'm5c1' }] }
