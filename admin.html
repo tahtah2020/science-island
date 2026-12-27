@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261227t220111">
+<link rel="stylesheet" href="common.css?v=20261227t220949">
 <style>
 /* Owner's page: students, backup, photos and the newest changes. */
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -107,13 +107,6 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <p class="msg" id="vMsg" role="status"></p>
       <ul id="vList" class="log"></ul>
     </section>
-    <section class="card" id="papersAdmin">
-      <h2>✍️ أوراق الامتحان المقالي</h2>
-      <p>الأوراق المرسلة إلى فريق متفوّق، الأقدم أولًا. وعد الطالب: خلال يومين. الأوراق التي مرّ عليها ٣٠ يومًا تُحذف عند فتح هذه الصفحة.</p>
-      <div class="bar"><button class="btn" type="button" id="paLoad">تحديث</button></div>
-      <ul id="paList" class="log"></ul>
-      <p class="msg" id="paMsg" role="status"></p>
-    </section>
     <section class="card" id="photosAdmin">
       <h2>📷 صور الطلاب بانتظار الموافقة</h2>
       <p>الصورة تظهر لكل الطلاب في «نجوم متفوّق» فقط بعد موافقتك. الرفض يمسح الصورة.</p>
@@ -128,10 +121,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261227t220111"></script>
-<script src="chapters.js?v=20261227t220111"></script>
-<script src="changes.js?v=20261227t220111"></script>
-<script src="common.js?v=20261227t220111"></script>
+<script src="firebase-config.js?v=20261227t220949"></script>
+<script src="chapters.js?v=20261227t220949"></script>
+<script src="changes.js?v=20261227t220949"></script>
+<script src="common.js?v=20261227t220949"></script>
 <script>
 (async () => {
   'use strict';
@@ -405,22 +398,13 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     load();
   })();
 
-  /* ---------- essay exam: papers sent to the team wait here (papers/{id}, essay.html); papers older than 30 days are deleted ---------- */
-  async function loadPapers() {
-    const box = $('#paList'), msg = t => { $('#paMsg').textContent = t; };
-    box.innerHTML = ''; msg('جاري التحميل…');
+  /* essay exam: its list was removed from this page (owner, 28 Dec 2026). Papers older than 30 days are still deleted here, as promised on essay.html */
+  (async () => {
     try {
-      const papers = fs.collection(db, 'papers');
-      const ss = await fs.getDocs(fs.query(papers, fs.where('to', '==', 'team'), fs.where('st', '==', 'sent'), fs.limit(100)));
-      const ms = v => v.at && v.at.toMillis ? v.at.toMillis() : 0, rows = ss.docs.map(d => ({ id: d.id, v: d.data() })).filter(r => Date.now() - ms(r.v) < 30 * 864e5).sort((a, b) => ms(a.v) - ms(b.v));
-      box.innerHTML = rows.map(r => { const h = Math.max(0, Math.floor((Date.now() - ms(r.v)) / 36e5)); return `<li><b>${esc(r.v.name || '')}</b> <span class="d">علوم خامسة · منذ ${h < 24 ? h + ' ساعة' : Math.floor(h / 24) + ' يوم'}${h >= 48 ? ' · متأخرة' : ''}</span> <a class="lk" target="_blank" href="essay.html#m=${esc(r.id)}">تصحيح ◂</a></li>`; }).join('');
-      msg(rows.length ? `${rows.length} ورقة تنتظر التصحيح.` : 'لا توجد أوراق تنتظر التصحيح.');
-      const old = await fs.getDocs(fs.query(papers, fs.where('at', '<', fs.Timestamp.fromMillis(Date.now() - 30 * 864e5)), fs.limit(200)));
+      const old = await fs.getDocs(fs.query(fs.collection(db, 'papers'), fs.where('at', '<', fs.Timestamp.fromMillis(Date.now() - 30 * 864e5)), fs.limit(200)));
       for (const d of old.docs) await fs.deleteDoc(d.ref);
-    } catch (e) { console.warn(e); msg(e && e.code === 'permission-denied' ? 'القواعد لا تسمح بعد بقراءة الأوراق. انشر القواعد الجديدة.' : 'تعذّر التحميل.'); }
-  }
-  $('#paLoad').onclick = loadPapers;
-  loadPapers();
+    } catch (e) { console.warn(e); }
+  })();
 
   /* ---------- what changed: the newest 10 only (owner, 22 Dec 2026) ---------- */
   $('#log').innerHTML = (window.CHANGES || []).slice(0, 10).map(c => `<li><span class="d">${esc(c.date)}</span><b>${esc(c.title)}</b><ul>${

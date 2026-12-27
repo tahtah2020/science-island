@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'لوحة الأدمن: حذف قسم أوراق الامتحان المقالي',
+    items: [
+      { text: 'حُذف القسم من لوحة الأدمن، وصفحة الامتحان المقالي كما هي' }
+    ] },
   { date: '2026-12-27', title: 'مراجعة إنجليزي الثالث الإعدادي تُفتح بكود',
     items: [
       { text: 'مراجعة الترم للصف الثالث الإعدادي تُفتح بكود لكل طالب: مدة محددة وعدد أجهزة محدد', links: [{ label: 'الوحدات', href: 'chapters.html', ch: 'ep3u6' }] },
