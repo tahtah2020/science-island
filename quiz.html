@@ -2077,7 +2077,7 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     recordCard(q.id, r.firstTry, q.ch); trackAnswer(q, r, 'exam'); SI.noteAnswer && SI.noteAnswer({ ch: q.ch, id: q.id, vi: q.vi, ok: r.firstTry, src: 'exam', ex: EXAM_ID });
     const got = r.firstTry || (r.correct && q.tries > 1) ? full : (r.correct && full > 1 ? 1 : 0);   // final review: right on the 2nd try = the full mark
     marks += got; perQ[q.exam.q - 1] += got; dots[i] = got === full;
-    const pk = EX && EX.vault ? 'L' + q.lesson : q.ch, pc = perCh[pk] = perCh[pk] || { got: 0, of: 0 };   // a code review: marks by its parts pc.got += got; pc.of += full;
+    const pk = EX && EX.vault ? 'L' + q.lesson : q.ch, pc = perCh[pk] = perCh[pk] || { got: 0, of: 0 };   /* a code review: marks by its parts */ pc.got += got; pc.of += full;
     const ex = $('#explain');
     if (got === full) {
       addScore(got); sfx.ok(); SI.voice('ok'); confetti(12);
@@ -2093,6 +2093,12 @@ async function playExam(paper, EX) {   // EX = the test from examMain (it was re
     await nextBtn(i === flat.length - 1 ? T('Hand in the paper ▸', 'سلّم الورقة ◂') : T('Next ▸', 'التالي ◂'));
   }
   return { marks, perQ, qMarks, perCh, wrong, flat };
+}
+/* owner, 28 Dec 2026: at the end of every paper of a code review, tell the student that there are more questions (window.IDEAS = this test's pool) */
+function moreNote(n) {
+  const all = (window.IDEAS || []).reduce((k, I) => k + (I.variants || []).length, 0);
+  return SI.vault.two(`There are more questions! This paper showed ${n} of the ${all} questions in this test. Choose “New paper”: the questions change every time.`,
+    G(`ما زال هناك المزيد! عرضت هذه الورقة ${n} من ${all} سؤالًا في هذا الاختبار. اختر «ورقة جديدة»، فالأسئلة تتغير في كل مرة.`, `ما زال هناك المزيد! عرضت هذه الورقة ${n} من ${all} سؤالًا في هذا الاختبار. اختاري «ورقة جديدة»، فالأسئلة تتغير في كل مرة.`));
 }
 function examResults(EX, res, total) {
   const pct = total ? res.marks / total : 0;
@@ -2127,6 +2133,7 @@ function examResults(EX, res, total) {
     ${(SI.parentBtn || (() => ''))(exLine)}
     ${levelBlock(gain)}
     <h3>${SI.isUnits() ? T('Marks by unit', 'الدرجات حسب الوحدة') : T('Marks by chapter', 'الدرجات حسب الفصل')}</h3><ul class="byc">${byCh}</ul>
+    ${VC ? `<p class="more" style="margin:12px 0;padding:10px 14px;border-radius:14px;background:#e3f1f7;color:#1f3d57;font-weight:800;line-height:1.7;text-align:center">🔄 ${moreNote(res.flat.length)}</p>` : ''}
     ${miss ? `<h3>${T('Look again at these', G('راجع هذه الأسئلة مرة أخرى', 'راجعي هذه الأسئلة مرة أخرى'))}</h3><ul class="miss">${miss}</ul>` : `<p style="text-align:center">${T('A perfect paper! 🎉', 'ورقة كاملة دون أي خطأ! 🎉')}</p>`}
     <div class="row acts">
       ${res.wrong.length ? `<a class="btn primary" href="quiz.html#mistakes">${T('Practise my mistakes', G('راجع أخطائي', 'راجعي أخطائي'))} (${res.wrong.length})</a>` : ''}
