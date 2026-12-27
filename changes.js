@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'أسئلة الأجزاء المقفلة: نشر مشفّر',
+    items: [
+      { text: 'زر «إنشاء المفتاح الرئيسي» في تبويب الأجزاء المقفلة، مرة واحدة لكل الموقع', links: [{ label: 'الأجزاء المقفلة', href: 'admin.html#locks' }] }
+    ] },
   { date: '2026-12-27', title: 'امتحان ترم دراسات الصف الخامس (للمسارين): بطاقة مقفلة «قريبًا»',
     items: [
       { text: 'بطاقة «تدريب على امتحان الترم» مقفلة 🔒 قريبًا في الدراسات الاجتماعية للصف الخامس، للمسارين', links: [{ label: 'الدراسات', href: 'chapters.html', ch: 'sg5u1' }] }
