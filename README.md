@@ -1040,7 +1040,7 @@ Every results panel (kit games `game_kit.js` `results()`, `quiz.html` `results()
 
 ## Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026)
 - Rule: every finished term exam gets a card «🔒 قريبًا» on the site until the owner has reviewed the exams. Only the card is published: the questions stay in the private page (the repository is public).
-- `window.TERM_EXAMS` (end of `chapters.js`): Arabic g3-g6 (both tracks), Math g3, g4, g6 and Science g5 (Arabic track). Drawn by `chapters.html` (`.termLock`), a tap calls `SI.tg.soon(title, true)`; `progress.html` shows it in yellow. To open one: add its page, then remove its line.
+- `window.TERM_EXAMS` (end of `chapters.js`): Arabic g3-g6 (both tracks), Math g3, g4, g6 (Arabic track), Math g3, g4, g5, g6 (Languages track, 28 Dec 2026) and Science g5 (Arabic track). Drawn by `chapters.html` (`.termLock`), a tap calls `SI.tg.soon(title, true)`; `progress.html` shows it in yellow. To open one: add its page, then remove its line.
 - The exams are private pages of the owner; their links are in his dashboard «متابعة امتحانات الترم», never here. Science g5 is `essay.html` (`ESSAY_EXAMS`, still `off: true`).
 - Prep Math is postponed for all three grades (owner, 27 Dec 2026); a Prep 1 exam exists as a private page and has no card.
 
