@@ -109,8 +109,9 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
         <button class="btn primary" type="submit" id="vNew">إنشاء كود</button></form>
       <p class="msg" id="vMsg" role="status"></p>
       <ul id="vList" class="log"></ul>
-      <details id="vFileBox" style="margin-top:14px"><summary class="sum" style="cursor:pointer">ملف الأسئلة: يُرفع مرة واحدة فقط</summary>
-        <p>لا ترفعه مع كل كود. ارفعه مرة واحدة لكل جزء، ثم مرة أخرى فقط إذا تغيّرت الأسئلة نفسها.</p>
+      <div id="vKeyBox" style="margin-top:14px" hidden><p class="sum" id="vKeyTxt"></p><button class="btn" type="button" id="vKey"></button></div>
+      <details id="vFileBox" style="margin-top:14px"><summary class="sum" style="cursor:pointer">رفع ملف الأسئلة يدويًا (إلى أن تُنشر الأسئلة مشفّرة)</summary>
+        <p>ارفعه مرة واحدة لكل جزء، ثم مرة أخرى فقط إذا تغيّرت الأسئلة نفسها.</p>
         <button class="btn" type="button" id="vUp">⬆️ رفع ملف الأسئلة</button><input type="file" id="vFile" accept=".js,text/javascript" hidden></details>
     </section>
     <section class="card locks" id="lockedAdmin">
@@ -353,13 +354,50 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     const fail = e => { console.warn(e); msg(e && e.code === 'permission-denied' ? 'القواعد لا تسمح بعد. انشر القواعد الجديدة أولًا.' : 'لم يتم الحفظ. تأكد من الإنترنت ثم أعد المحاولة.'); };
     const endOfDay = t => { const d = new Date(t); d.setHours(23, 59, 59, 0); return d.getTime(); };
     const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(8)); return 'TR' + Array.from(b, x => A[x % 32]).join(''); };
+    /* encrypted questions (28 Dec 2026, tools/lock.js). The master key is made here once: its private half stays in vault/_master, which only the owner reads
+       (no code can have rid «_master»); its public half goes to the repo (locked/master.pub). Opening this tab puts each published part's key in vault/<id>. */
+    const b64 = b => { let s = ''; new Uint8Array(b).forEach(x => { s += String.fromCharCode(x); }); return btoa(s); };
+    const M = fs.doc(db, 'vault', '_master'); let master = null;
+    async function readMaster() {
+      const d = await fs.getDocFromServer(M); master = d.exists() ? d.data() : null;
+      $('#vKeyBox').hidden = false;
+      $('#vKeyTxt').textContent = master ? '🗝️ المفتاح الرئيسي جاهز ومحفوظ. الجزء العام منه ليس سريًا.' : '🗝️ لنشر الأسئلة مشفّرة دون رفع ملفات: أنشئ المفتاح الرئيسي مرة واحدة فقط لكل الموقع.';
+      $('#vKey').textContent = master ? 'نسخ المفتاح العام' : 'إنشاء المفتاح الرئيسي';
+    }
+    const copyText = async (t, ok) => { try { await navigator.clipboard.writeText(t); msg(ok, 1); } catch (e) { prompt('انسخ النص:', t); } };
+    $('#vKey').onclick = async () => {
+      const b = $('#vKey'); b.disabled = true;
+      try {
+        await readMaster();   // never write over an existing key
+        if (!master) {
+          const kp = await crypto.subtle.generateKey({ name: 'RSA-OAEP', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
+          await fs.setDoc(M, { pub: b64(await crypto.subtle.exportKey('spki', kp.publicKey)), k: b64(await crypto.subtle.exportKey('pkcs8', kp.privateKey)), at: fs.serverTimestamp() });
+          await readMaster();
+        }
+        await copyText(master.pub, 'نُسخ المفتاح العام. الصقه في محادثة العمل على الموقع.');
+      } catch (e) { fail(e); }
+      b.disabled = false;
+    };
+    const files = {};
+    async function syncKey(r) {
+      if (!master) await readMaster();
+      if (!(r in files)) { const x = await fetch('locked/' + r + '.json?t=' + Date.now()); const ok = x.ok && /json/.test(x.headers.get('content-type') || ''); files[r] = ok ? await x.json() : null; }
+      const f = files[r]; if (!f || !master) return f;
+      const ref = fs.doc(db, 'vault', r), d = await fs.getDocFromServer(ref);
+      if (d.exists() && d.data().k && d.data().pub === f.pub) return f;
+      try { await fs.setDoc(ref, { k: b64(await SI.vault.unseal(master.k, f.priv)), pub: f.pub, n: f.n, at: fs.serverTimestamp() }); }
+      catch (e) { if (e && e.code) throw e; console.warn(e); }
+      return f;
+    }
     async function load() {
       const r = rid(); $('#vList').innerHTML = ''; $('#vState').textContent = ''; if (!r) { $('#vState').textContent = 'لا يوجد جزء جاهز للأكواد بعد.'; return; }
       try {
+        const enc = await syncKey(r);
         const [q, ss] = await Promise.all([fs.getDocFromServer(fs.doc(db, 'vault', r)), fs.getDocsFromServer(fs.query(fs.collection(db, 'codes'), fs.where('rid', '==', r)))]);
         if (r !== rid()) return;
         const v = q.exists() ? q.data() : null;
-        $('#vState').textContent = v ? `✅ الأسئلة مرفوعة: ${v.n} سؤال · ${day(v.at.toMillis())}` : '⚠️ لم تُرفع أسئلة هذا الجزء بعد. ارفع الملف من أسفل هذا القسم مرة واحدة قبل إرسال الأكواد.';
+        $('#vFileBox').hidden = !!enc;
+        $('#vState').textContent = enc && v && v.k ? `✅ الأسئلة مشفّرة ومنشورة مع الموقع: ${enc.n} سؤال. لا تحتاج إلى رفع ملف.` : enc ? '⚠️ الأسئلة منشورة، لكن مفتاحها لم يُحفظ. أنشئ المفتاح الرئيسي أو أعد تحميل الصفحة.' : v ? `✅ الأسئلة مرفوعة: ${v.n} سؤال · ${day(v.at.toMillis())}` : '⚠️ لم تُرفع أسئلة هذا الجزء بعد. ارفع الملف من أسفل هذا القسم مرة واحدة قبل إرسال الأكواد.';
         $('#vFileBox').open = !v;
         const rows = ss.docs.map(d => ({ code: d.id, v: d.data() })).sort((a, b) => b.v.at.toMillis() - a.v.at.toMillis());
         $('#vList').innerHTML = rows.length ? '' : '<li>لا توجد أكواد بعد.</li>';

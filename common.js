@@ -1432,8 +1432,19 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         try { d = await get(); } catch (x) { throw vErr(x.code === 'permission-denied' ? 'setup' : 'offline'); }
       }
       if (!d.exists()) throw vErr('empty');
-      const I = JSON.parse(d.data().q); if (!Array.isArray(I)) throw vErr('empty');
+      let I;
+      if (d.data().k) {   // encrypted questions (28 Dec 2026, tools/lock.js): the file is public, its key comes only with a valid code
+        let f; try { const r = await fetch(vq('locked/' + rid + '.json')); if (!r.ok) throw 0; f = await r.json(); } catch (e) { throw vErr('offline'); }
+        try { I = JSON.parse(new TextDecoder().decode(await this.unseal(d.data().k, f.q))); } catch (e) { console.warn(e); throw vErr('empty'); }
+      } else I = JSON.parse(d.data().q);
+      if (!Array.isArray(I)) throw vErr('empty');
       return (this._mem[rid] = I);
+    },
+    /* open a sealed text { w, i, d } (tools/lock.js) with a private key (pkcs8, base64) */
+    async unseal(key, x) {
+      const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), S = crypto.subtle, RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
+      const raw = await S.decrypt(RSA, await S.importKey('pkcs8', un(key), RSA, false, ['decrypt']), un(x.w));
+      return S.decrypt({ name: 'AES-GCM', iv: un(x.i) }, await S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), un(x.d));
     },
     /* formal Arabic (reviews); on an English page the Arabic line stays under the English one, for the parent */
     why(k) {
