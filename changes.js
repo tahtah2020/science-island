@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-27', title: 'امتحان ترم علوم الصف الرابع (مسار العربي): بطاقة مقفلة «قريبًا»',
+    items: [
+      { text: 'بطاقة «تدريب على امتحان الترم» مقفلة 🔒 قريبًا في علوم الصف الرابع، المسار العربي. النماذج في صفحة المالك الخاصة فقط' }
+    ] },
   { date: '2026-12-27', title: 'لوحة الأدمن: حذف قسم أوراق الامتحان المقالي',
     items: [
       { text: 'حُذف القسم من لوحة الأدمن، وصفحة الامتحان المقالي كما هي' }
