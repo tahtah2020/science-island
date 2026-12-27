@@ -18,7 +18,7 @@ const args = process.argv.slice(2), quick = args.includes('--quick'), gameOnly =
 const langOpt = (args[args.indexOf('--lang') + 1] || '').match(/^(ar|en)$/) && args.includes('--lang') ? args[args.indexOf('--lang') + 1] : null;
 const load = f => { const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, f), 'utf8'))(w); return w; };
 const CH = load('chapters.js').CHAPTERS;
-const ids = args.includes('--all') ? CH.filter(c => c.ready).map(c => c.id) : args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--lang');
+const ids = args.includes('--all') ? CH.filter(c => c.ready && !c.vault).map(c => c.id) : args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--lang');
 if (!ids.length) { console.log('usage: node tools/smoke_test.js <chapter id>… [--lang ar|en] [--quick] | --all'); process.exit(1); }
 const PAR = Math.max(1, +(process.argv.find(a => /^--par=\d+$/.test(a)) || '--par=6').slice(6));   // checks run at the same time
 const SIZES = quick ? [[390, 844]] : [[390, 844], [844, 390], [1366, 768]];

@@ -2365,6 +2365,11 @@ else if (SI.requirePlayer() && ((/^#preview/.test(location.hash) && SI.isOwner()
   if (CH.quizBg) document.body.style.backgroundImage = `linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),url(${CH.quizBg})`;
   SI.loadQuestions().then(main).catch(e => {
     console.error(e);
+    if (CH.vault) {   // the code was stopped, ended or is full: say why, and let the child write a code again
+      notice(T('The review is closed', 'المراجعة مغلقة'), SI.vault.why(e.why), `<a class="btn" href="chapters.html">${SI.chWords()}</a><button class="btn primary" type="button" id="vAgain">${T('Write the code', 'اكتب الكود')}</button>`);
+      const b = document.getElementById('vAgain'); if (b) b.onclick = () => SI.vault.ask(CH);
+      return;
+    }
     notice(T('Not ready yet', 'لسه مش جاهز'), T('The questions could not be loaded. Check your connection and try again.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.'), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', 'جرّب تاني')}</button>`);
   });
 }

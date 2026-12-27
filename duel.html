@@ -401,7 +401,7 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
   function chooser() {
     const me = SI.player(), g = me.grade, cur = SI.chapter();
     setLang(SI.isAr());
-    const units = SI.allChapters().filter(c => !c.examOnly && SI.chGrade(c) === g && SI.chReady(c)).sort((x, y) => (x.n || 0) - (y.n || 0));
+    const units = SI.allChapters().filter(c => !c.examOnly && !c.vault && SI.chGrade(c) === g && SI.chReady(c)).sort((x, y) => (x.n || 0) - (y.n || 0));
     const subs = (window.SUBJECTS || []).filter(sb => units.some(c => SI.chSubject(c) === sb.id));
     if (!subs.length) return fail('Your grade has no units ready yet.', 'صفّك لسه مفيهوش وحدات جاهزة.');
     const curOk = !!cur && units.includes(cur);

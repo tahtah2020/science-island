@@ -171,7 +171,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const subjectName = s => { s = s || subject(); return s ? T(s.title, s.titleAr) : ''; };
   /* the questions file this player reads for chapter c (null when there is none in that language) */
   const contentAr = c => { const L = (subjectById(chSubject(c)) || {}).lang; return L ? L[isAr() ? 'ar' : 'lang'] === 'ar' : isAr(); };
-  const qFile = c => (c ? (contentAr(c) ? c.questionsAr : c.questions) || null : null);
+  const qFile = c => (c ? (c.vault ? (vault.has(c.id) ? 'vault:' + c.id : null) : (contentAr(c) ? c.questionsAr : c.questions) || null) : null);   // vault: a paid/closed review, open only on a device with a valid code
   const allChapters = () => window.CHAPTERS || [];
   const chapters = () => allChapters().filter(c => !c.examOnly && chGrade(c) === grade() && chSubject(c) === subjectId());   // examOnly = a monthly test's question bank, never shown as a unit
   const chapterById = id => allChapters().find(c => c.id === id) || null;
@@ -208,6 +208,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       const src = qFile(c);   // the file of the player's track (Arabic-track players get the Arabic file)
       if (!src) return rej(new Error('This chapter has no questions yet.'));
       window.IDEAS = undefined;
+      if (c.vault) return loadIdeas(c).then(I => (I ? res(I) : rej(new Error('No questions in ' + src))), rej);
       const add = (file, ok, bad) => { const el = document.createElement('script'); el.src = vq(file); el.onload = ok; el.onerror = bad; document.head.appendChild(el); };
       const questions = () => add(src, () => (Array.isArray(window.IDEAS) ? res(window.IDEAS) : rej(new Error('No questions in ' + src))), () => rej(new Error('Could not load ' + src)));
       if (c.art && !window.CH_DIAGRAMS) add(c.art, questions, () => rej(new Error('Could not load ' + c.art)));   // the chapter's own tap pictures
@@ -223,6 +224,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     if (!src) return null;
     if (c.art && !loaded[c.art]) { await addScript(c.art); loaded[c.art] = true; }
     window.IDEAS = undefined;
+    if (c.vault) return (window.IDEAS = await vault.load(c.id));
     await addScript(src);
     return Array.isArray(window.IDEAS) ? window.IDEAS : null;
   }
@@ -1365,6 +1367,128 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   }
   sync.chip = codeChip; sync.info = codeInfo;
 
+  /* ---------- «مراجعة بكود» (27 Dec 2026): a review that opens only with a code made by the owner on admin.html ----------
+     chapters.js: vault: true (and NO questions file: the repo is public, so the file must never be committed).
+     Firestore: vault/{review} { q: the ideas as JSON text }, codes/{code} { rid, name, on, until, max, devs: { deviceId: time } },
+     passes/{deviceId}/r/{review} { code }. The rules check the code, its end date (server clock), «on» and the devices; this page only shows why.
+     Device id = an anonymous Firebase sign-in in its own app («vault»), so the owner's Google sign-in and the other saves are not touched.
+     The questions stay in memory only: nothing of them is kept on the device or by the service worker. */
+  const VKEY = 'si.vault', VDAY = 864e5;
+  const vAll = () => { try { return JSON.parse(localStorage.getItem(VKEY)) || {}; } catch (e) { return {}; } };
+  const vSet = (rid, v) => { const a = vAll(); if (v) a[rid] = v; else delete a[rid]; try { localStorage.setItem(VKEY, JSON.stringify(a)); } catch (e) {} };
+  const vErr = why => Object.assign(new Error('vault: ' + why), { why });
+  const vault = {
+    _c: null, _mem: {},
+    saved(rid) { return vAll()[rid] || null; },
+    has(rid) { const v = this.saved(rid); return !!(v && v.open && v.until > Date.now()); },
+    days(rid) { const v = this.saved(rid); return v ? Math.max(0, Math.ceil((v.until - Date.now()) / VDAY)) : 0; },
+    clean(t) {
+      return String(t || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    },
+    show(c) { return c ? c.slice(0, 2) + '-' + c.slice(2, 6) + '-' + c.slice(6) : ''; },
+    connect() {
+      return this._c || (this._c = (async () => {
+        const cfg = window.FIREBASE_CONFIG; if (!cfg || !cfg.projectId) throw vErr('offline');
+        const [app, fs, A] = await Promise.all(['app', 'firestore', 'auth'].map(m => import(FB + 'firebase-' + m + '.js')));
+        const ap = app.initializeApp(cfg, 'vault'), auth = A.getAuth(ap);
+        await auth.authStateReady();
+        const u = auth.currentUser || (await A.signInAnonymously(auth)).user;
+        return { fs, db: fs.getFirestore(ap), uid: u.uid };
+      })().catch(e => { this._c = null; console.warn(e); throw e.why ? e : vErr(/network/.test(e.code || '') || !e.code ? 'offline' : 'setup'); }));
+    },
+    /* check a code and register this device under it */
+    async open(rid, raw) {
+      const code = this.clean(raw);
+      if (/^[A-Z2-9]{8}$/.test(code) && !/^TR/.test(code)) throw vErr('recovery');
+      if (!/^TR[A-Z2-9]{8}$/.test(code)) throw vErr('bad');
+      const { fs, db, uid } = await this.connect(), ref = fs.doc(db, 'codes', code);
+      let v;
+      try { const d = await fs.getDocFromServer(ref); if (!d.exists()) { if ((this.saved(rid) || {}).code === code) vSet(rid, null); throw vErr('bad'); } v = d.data(); }
+      catch (e) { throw e.why ? e : vErr(e.code === 'permission-denied' ? 'setup' : 'offline'); }
+      const until = v.until.toMillis(), keep = open => vSet(rid, { code, until, open });
+      if (v.rid !== rid) throw vErr('other');
+      if (!v.on) { keep(false); throw vErr('stopped'); }
+      if (until <= Date.now()) { keep(false); throw vErr('expired'); }
+      const devs = v.devs || {};
+      try {
+        if (!devs[uid]) {
+          if (Object.keys(devs).length >= v.max) { keep(false); throw vErr('full'); }
+          await fs.updateDoc(ref, new fs.FieldPath('devs', uid), fs.serverTimestamp());
+        }
+        await fs.setDoc(fs.doc(db, 'passes', uid, 'r', rid), { code, at: fs.serverTimestamp() });
+      } catch (e) { if (e.why) throw e; console.warn(e); throw vErr(e.code === 'permission-denied' ? 'full' : 'offline'); }   // refused here = another device took the last place at the same moment
+      keep(true); return { until, days: this.days(rid) };
+    },
+    async load(rid) {
+      if (this._mem[rid]) return this._mem[rid];
+      const { fs, db } = await this.connect(), get = () => fs.getDocFromServer(fs.doc(db, 'vault', rid));
+      let d;
+      try { d = await get(); }
+      catch (e) {
+        if (e.code !== 'permission-denied') throw vErr('offline');
+        const s = this.saved(rid); if (!s) throw vErr('bad');
+        await this.open(rid, s.code);        // says why (stopped, expired, full), or registers again after the owner cleared the devices
+        try { d = await get(); } catch (x) { throw vErr(x.code === 'permission-denied' ? 'setup' : 'offline'); }
+      }
+      if (!d.exists()) throw vErr('empty');
+      const I = JSON.parse(d.data().q); if (!Array.isArray(I)) throw vErr('empty');
+      return (this._mem[rid] = I);
+    },
+    /* formal Arabic (reviews); on an English page the Arabic line stays under the English one, for the parent */
+    why(k) {
+      const W = {
+        bad: ['This code is not correct. Check the letters and try again.', 'الكود غير صحيح. راجع الحروف والأرقام ثم حاول مرة أخرى.'],
+        recovery: ['This looks like your recovery code. The review code starts with TR.', 'هذا يشبه رمز الاستعادة. كود المراجعة يبدأ بالحرفين TR.'],
+        other: ['This code is for another review.', 'هذا الكود لمراجعة أخرى.'],
+        stopped: ['This code has been stopped. Contact us.', 'تم إيقاف هذا الكود. تواصل معنا.'],
+        expired: ['This code has ended. Contact us to renew it.', 'انتهت مدة هذا الكود. تواصل معنا لتجديده.'],
+        full: ['This code is already used on the allowed number of devices. Contact us.', 'هذا الكود مستخدم على العدد المسموح من الأجهزة. تواصل معنا.'],
+        offline: ['Could not connect. Check the internet and try again.', 'تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.'],
+        empty: ['The review is not ready yet.', 'المراجعة غير جاهزة الآن.'],
+        setup: ['The review could not be opened now. Contact us.', 'تعذّر فتح المراجعة الآن. تواصل معنا.']
+      }[k] || ['Something went wrong. Try again.', 'حدث خطأ. حاول مرة أخرى.'];
+      return this.two(W[0], W[1]);
+    },
+    two(en, ar) { return isAr() ? ar : `${en}<br><span dir="rtl" lang="ar">${ar}</span>`; },
+    ask(c, done) {
+      codeCss();
+      const s = this.saved(c.id), o = document.createElement('div');
+      o.className = 'rt-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); if (isAr()) o.dir = 'rtl';
+      const nm = T(c.title, c.titleAr);
+      o.innerHTML = `<div class="rt-p" style="text-align:center"><h2 style="margin:4px 0 6px;font-size:20px">🔑 ${esc(nm)}</h2>
+        <p style="margin:6px 0 10px;line-height:1.6">${this.two('This review opens with a code. Write your code here.', 'هذه المراجعة تُفتح بكود. اكتب الكود هنا.')}</p>
+        <input class="rt-in" type="text" dir="ltr" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TR-____-____" value="${s ? esc(this.show(s.code)) : ''}" aria-label="${T('Review code', 'كود المراجعة')}" style="text-align:center;letter-spacing:1.5px">
+        <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;line-height:1.6">${s && !this.has(c.id) && s.until <= Date.now() ? this.why('expired') : ''}</p>
+        <div class="si-acts"><button class="btn" type="button" data-k="no">${T('Cancel', 'إلغاء')}</button><button class="btn primary" type="button" data-k="ok">${T('Open', 'فتح')}</button></div>
+        <p style="margin:12px 0 0;font-size:14px;line-height:1.6">${this.two('No code?', 'ليس لديك كود؟')} <a href="${TG_URL}" target="_blank" rel="noopener" data-tg="vault">${T('Motafawek on Telegram', 'قناة متفوّق على تليجرام')}</a></p></div>`;
+      document.body.appendChild(o);
+      const inp = o.querySelector('input'), msg = o.querySelector('.si-nmsg'), ok = o.querySelector('[data-k="ok"]'), close = () => o.remove();
+      const go = async () => {
+        if (ok.disabled) return;
+        ok.disabled = true; msg.innerHTML = '…';
+        try { const r = await this.open(c.id, inp.value); ga('vault_open', { chapter: c.id, result: 'ok' }); close(); if (done) done(r); else location.reload(); }
+        catch (e) { ga('vault_open', { chapter: c.id, result: e.why || 'error' }); msg.innerHTML = this.why(e.why); ok.disabled = false; }
+      };
+      ok.onclick = () => { sfx.tick(); go(); };
+      o.querySelector('[data-k="no"]').onclick = close;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); if (e.key === 'Escape') close(); });
+      o.addEventListener('click', e => { if (e.target === o) close(); });
+      inp.focus();
+    },
+    /* once a day in the last 3 days: ask the server first (the owner may have extended the code), then tell the child */
+    async warn() {
+      for (const c of chapters().filter(x => x.vault && this.has(x.id) && this.days(x.id) <= 3)) {
+        const s = this.saved(c.id); if (s.warn === today()) continue;
+        try { await this.open(c.id, s.code); } catch (e) { if (!this.has(c.id)) document.dispatchEvent(new CustomEvent('si-vault')); continue; }   // closed now: the page draws the locked card
+        const d = this.days(c.id); vSet(c.id, Object.assign(this.saved(c.id), { warn: today() }));
+        if (d > 3) { document.dispatchEvent(new CustomEvent('si-vault')); continue; }                          // extended: draw the new number of days
+        const left = d === 1 ? 'يوم واحد' : d === 2 ? 'يومان' : `${d} أيام`;
+        const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto"><p style="font-size:18px;line-height:1.7">${this.two(`Your code for <b>${esc(c.title)}</b> ends in ${d} day${d > 1 ? 's' : ''}.`, `باقٍ على انتهاء كود <b>${esc(c.titleAr)}</b>: ${left}.`)}</p><div class="acts"><button class="btn primary" type="button">${T('OK', 'حسنًا')}</button></div>`);
+        o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
+      }
+    }
+  };
+
   /* ---------- small UI helpers ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   ['wave', 'think', 'celebrate', 'thumbs', 'sad', 'point'].forEach(p => { const i = new Image(); i.src = `assets/parrot_${p}.png`; });
@@ -2200,7 +2324,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, chLabel, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
-    noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
+    vault, noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}
   applyLang();

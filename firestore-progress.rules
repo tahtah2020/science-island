@@ -266,5 +266,35 @@ service cloud.firestore {
         && !exists(/databases/$(database)/documents/papers/$(request.resource.data.last))
         && existsAfter(/databases/$(database)/documents/papers/$(request.resource.data.last));
     }
+    match /vault/{rid} {
+      allow read, write: if isOwner();
+      allow get: if request.auth != null
+        && exists(/databases/$(database)/documents/passes/$(request.auth.uid)/r/$(rid))
+        && get(/databases/$(database)/documents/codes/$(get(/databases/$(database)/documents/passes/$(request.auth.uid)/r/$(rid)).data.code)).data.rid == rid
+        && get(/databases/$(database)/documents/codes/$(get(/databases/$(database)/documents/passes/$(request.auth.uid)/r/$(rid)).data.code)).data.on == true
+        && request.time < get(/databases/$(database)/documents/codes/$(get(/databases/$(database)/documents/passes/$(request.auth.uid)/r/$(rid)).data.code)).data.until
+        && request.auth.uid in get(/databases/$(database)/documents/codes/$(get(/databases/$(database)/documents/passes/$(request.auth.uid)/r/$(rid)).data.code)).data.devs;
+    }
+    match /codes/{code} {
+      allow read, write: if isOwner();
+      allow get: if request.auth != null && code.matches('^TR[A-Z2-9]{8}$');
+      allow update: if request.auth != null && code.matches('^TR[A-Z2-9]{8}$')
+        && resource.data.on == true
+        && request.time < resource.data.until
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devs'])
+        && !(request.auth.uid in resource.data.devs)
+        && request.resource.data.devs.diff(resource.data.devs).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.devs[request.auth.uid] == request.time
+        && request.resource.data.devs.size() <= resource.data.max;
+    }
+    match /passes/{uid}/r/{rid} {
+      allow read, delete: if isOwner();
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['code', 'at'])
+        && request.resource.data.code is string && request.resource.data.code.matches('^TR[A-Z2-9]{8}$')
+        && request.resource.data.at == request.time
+        && get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.rid == rid
+        && uid in get(/databases/$(database)/documents/codes/$(request.resource.data.code)).data.devs;
+    }
   }
 }
