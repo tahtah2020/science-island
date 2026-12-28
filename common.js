@@ -171,7 +171,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   const subjectName = s => { s = s || subject(); return s ? T(s.title, s.titleAr) : ''; };
   /* the questions file this player reads for chapter c (null when there is none in that language) */
   const contentAr = c => { const L = (subjectById(chSubject(c)) || {}).lang; return L ? L[isAr() ? 'ar' : 'lang'] === 'ar' : isAr(); };
-  const qFile = c => (c ? (c.vault ? (vault.has(c.id) ? 'vault:' + c.id : null) : (contentAr(c) ? c.questionsAr : c.questions) || null) : null);   // vault: a paid/closed review, open only on a device with a valid code
+  const qFile = c => (c ? (sub.needs(c) ? null : c.vault ? (vault.has(c.id) ? 'vault:' + c.id : null) : (contentAr(c) ? c.questionsAr : c.questions) || null) : null);   // vault: a paid/closed review, open only on a device with a valid code
   const allChapters = () => window.CHAPTERS || [];
   const chapters = () => allChapters().filter(c => !c.examOnly && chGrade(c) === grade() && chSubject(c) === subjectId());   // examOnly = a monthly test's question bank, never shown as a unit
   const chapterById = id => allChapters().find(c => c.id === id) || null;
@@ -1260,7 +1260,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       return Object.assign({ ok: true }, player());
     }
   };
-  const SYNC_NEWER = new Set(['run', 'gameRun', 'nm']);   // nm = the child's chosen name { n, at }: the newest wins                     // unfinished runs: the newer one
+  const SYNC_NEWER = new Set(['run', 'gameRun', 'nm', 'sub']);   // sub = the subscription code { c, g, until, at }; nm = the child's chosen name { n, at }: the newest wins                     // unfinished runs: the newer one
   const SYNC_LOCAL = new Set(['cur', 'subj', 'worn', 'lastVar']);    // this device's choices
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   /* where the child stopped (chapter + subject): the side that changed it last */
@@ -1418,7 +1418,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         }
         await fs.setDoc(fs.doc(db, 'passes', uid, 'r', rid), { code, at: fs.serverTimestamp() });
       } catch (e) { if (e.why) throw e; console.warn(e); throw vErr(e.code === 'permission-denied' ? 'full' : 'offline'); }   // refused here = another device took the last place at the same moment
-      keep(true); return { until, days: this.days(rid) };
+      keep(true); if (/^pack_/.test(rid)) sub.note(rid, code, until);
+      return { until, days: this.days(rid) };
     },
     async load(rid) {
       if (this._mem[rid]) return this._mem[rid];
@@ -1447,7 +1448,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       return S.decrypt({ name: 'AES-GCM', iv: un(x.i) }, await S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), un(x.d));
     },
     /* formal Arabic (reviews); on an English page the Arabic line stays under the English one, for the parent */
-    why(k) {
+    why(k, pack) {
       const W = {
         bad: ['This code is not correct. Check the letters and try again.', 'الكود غير صحيح. راجع الحروف والأرقام ثم حاول مرة أخرى.'],
         recovery: ['This looks like your recovery code. The review code starts with TR.', 'هذا يشبه رمز الاستعادة. كود المراجعة يبدأ بالحرفين TR.'],
@@ -1460,18 +1461,22 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         empty: ['The review is not ready yet.', 'المراجعة غير جاهزة الآن.'],
         setup: ['The review could not be opened now. Contact us.', 'تعذّر فتح المراجعة الآن. تواصل معنا.']
       }[k] || ['Something went wrong. Try again.', 'حدث خطأ. حاول مرة أخرى.'];
+      const PK = { recovery: ['This looks like your recovery code. The subscription code starts with TR.', 'هذا يشبه رمز الاستعادة. كود الاشتراك يبدأ بالحرفين TR.'],
+        code: ['The final review is part of the subscription. It opens with a code.', 'المراجعة النهائية ضمن الاشتراك، وتُفتح بكود.'],
+        other: ['This code is not for your grade.', 'هذا الكود ليس لصفك.'] };
+      if (pack && PK[k]) return this.two(PK[k][0], PK[k][1]);
       return this.two(W[0], W[1]);
     },
     two(en, ar) { return isAr() ? ar : `${en}<br><span dir="rtl" lang="ar">${ar}</span>`; },
     ask(c, done) {
       codeCss();
-      const s = this.saved(c.id), o = document.createElement('div');
+      const mine = c.pack && prof().sub, s = this.saved(c.id) || (mine && 'pack_' + mine.g === c.id ? { code: mine.c, until: mine.until } : null), o = document.createElement('div');   // a second device of a subscriber: his code is already written
       o.className = 'rt-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); if (isAr()) o.dir = 'rtl';
       const nm = T(c.title, c.titleAr);
       o.innerHTML = `<div class="rt-p" style="text-align:center"><h2 style="margin:4px 0 6px;font-size:20px">🔑 ${esc(nm)}</h2>
-        <p style="margin:6px 0 10px;line-height:1.6">${this.two('This review opens with a code. Write your code here.', 'هذه المراجعة تُفتح بكود. اكتب الكود هنا.')}</p>
-        <input class="rt-in" type="text" dir="ltr" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TR-____-____" value="${s ? esc(this.show(s.code)) : ''}" aria-label="${T('Review code', 'كود المراجعة')}" style="text-align:center;letter-spacing:1.5px">
-        <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;line-height:1.6">${s && !this.has(c.id) && s.until <= Date.now() ? this.why('expired') : ''}</p>
+        <p style="margin:6px 0 10px;line-height:1.6">${c.pack ? this.two('One code opens the final review in all subjects, and the term exams as soon as they open.', 'كود واحد يفتح المراجعة النهائية في كل المواد، وامتحانات الترم فور إتاحتها. اكتب الكود هنا.') : this.two('This review opens with a code. Write your code here.', 'هذه المراجعة تُفتح بكود. اكتب الكود هنا.')}</p>
+        <input class="rt-in" type="text" dir="ltr" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TR-____-____" value="${s ? esc(this.show(s.code)) : ''}" aria-label="${c.pack ? T('Subscription code', 'كود الاشتراك') : T('Review code', 'كود المراجعة')}" style="text-align:center;letter-spacing:1.5px">
+        <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;line-height:1.6">${s && !this.has(c.id) && s.until <= Date.now() ? this.why('expired', c.pack) : ''}</p>
         <div class="si-acts"><button class="btn" type="button" data-k="no">${T('Cancel', 'إلغاء')}</button><button class="btn primary" type="button" data-k="ok">${T('Open', 'فتح')}</button></div>
         <p style="margin:12px 0 0;font-size:14px;line-height:1.6">${this.two('No code?', 'ليس لديك كود؟')} <a href="${TG_URL}" target="_blank" rel="noopener" data-tg="vault">${T('Motafawek on Telegram', 'قناة متفوّق على تليجرام')}</a></p></div>`;
       document.body.appendChild(o);
@@ -1480,7 +1485,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         if (ok.disabled) return;
         ok.disabled = true; msg.innerHTML = '…';
         try { const r = await this.open(c.id, inp.value); ga('vault_open', { chapter: c.id, result: 'ok' }); close(); if (done) done(r); else location.reload(); }
-        catch (e) { ga('vault_open', { chapter: c.id, result: e.why || 'error' }); msg.innerHTML = this.why(e.why); ok.disabled = false; }
+        catch (e) { ga('vault_open', { chapter: c.id, result: e.why || 'error' }); msg.innerHTML = this.why(e.why, c.pack); ok.disabled = false; }
       };
       ok.onclick = () => { sfx.tick(); go(); };
       o.querySelector('[data-k="no"]').onclick = close;
@@ -1499,6 +1504,61 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto"><p style="font-size:18px;line-height:1.7">${this.two(`Your code for <b>${esc(c.title)}</b> ends in ${d} day${d > 1 ? 's' : ''}.`, `باقٍ على انتهاء كود <b>${esc(c.titleAr)}</b>: ${left}.`)}</p><div class="acts"><button class="btn primary" type="button">${T('OK', 'حسنًا')}</button></div>`);
         o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
       }
+    }
+  };
+
+  /* ---------- the term subscription (28 Dec 2026; chapters.js: window.SUBSCRIPTION): one code for all the subjects of the grade ----------
+     Same codes, devices and rules as SI.vault, with rid «pack_<grade>». The final review asks the units' own (public) questions, so its lock is in the
+     page only. The code is also noted in the student's progress file (prof.sub), so parent.html knows that the student is a subscriber. */
+  const SUBTEST = 'si.subtest';
+  const sub = {
+    cfg() { return window.SUBSCRIPTION || { on: false, grades: [] }; },
+    /* the owner tries the locks on his own device before they are switched on (admin.html#locks) */
+    test(v) { try { if (v !== undefined) { if (v) localStorage.setItem(SUBTEST, '1'); else localStorage.removeItem(SUBTEST); } return isOwner() && localStorage.getItem(SUBTEST) === '1'; } catch (e) { return false; } },
+    on(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.on || this.test()); },
+    id(g) { return 'pack_' + (g || grade()); },
+    has(g) { return vault.has(this.id(g)); },
+    locked(g) { return this.on(g) && !this.has(g); },
+    days() { return vault.days(this.id()); },
+    needs(c) { return !!(c && c.review && !c.vault && this.locked(chGrade(c))); },   // a term review that is a chapter of its own
+    pack() { return { id: this.id(), pack: true, title: 'Term subscription', titleAr: 'اشتراك الترم' }; },
+    ask(done) { vault.ask(this.pack(), done); },
+    why() { const s = vault.saved(this.id()); return s && s.until <= Date.now() ? 'expired' : s && !s.open ? 'stopped' : 'code'; },
+    note(rid, code, until) { const s = prof().sub || {}; if (s.c !== code || s.until !== until) updateProf(p => { p.sub = { c: code, g: rid.slice(5), until, at: Date.now() }; }); },
+    /* at most once an hour: ask the server again, so a stopped or extended code shows; true = something changed. No internet = no change. */
+    async check() {
+      const id = this.id(), s = vault.saved(id); if (!this.on() || !vault.has(id) || Date.now() - (s.chk || 0) < 36e5) return false;
+      try { await Promise.race([vault.open(id, s.code), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 6000))]); }
+      catch (e) { return !vault.has(id); }
+      const n = vault.saved(id); vSet(id, Object.assign(n, { chk: Date.now(), warn: s.warn })); return n.until !== s.until;
+    },
+    async warn() {
+      if (await this.check()) { document.dispatchEvent(new CustomEvent('si-vault')); return; }
+      const id = this.id(), d = this.days(); if (!this.on() || !this.has() || d > 3 || vault.saved(id).warn === today()) return;
+      vSet(id, Object.assign(vault.saved(id), { warn: today() }));
+      const o = popup(`<img src="assets/parrot_point.png" alt="" style="height:120px;width:auto"><p style="font-size:18px;line-height:1.7">${vault.two(`Your subscription ends in ${d} day${d > 1 ? 's' : ''}.`, `باقٍ على انتهاء اشتراكك: ${d === 1 ? 'يوم واحد' : d === 2 ? 'يومان' : d + ' أيام'}.`)}</p><div class="acts"><button class="btn primary" type="button">${T('OK', 'حسنًا')}</button></div>`);
+      o.querySelector('button').onclick = () => { sfx.tick(); o.remove(); };
+    },
+    /* parent.html: may this parent see the report of the file f (sync.fetch)? { ok, paid?, free?: end time }. The free look starts at its first opening
+       and is kept in the student's file (prof.pf), so another phone does not get a second one. A connection problem never closes the report. */
+    async report(f) {
+      if (!this.on(f.grade)) return { ok: true };
+      const s = f.prof.sub, H = (this.cfg().freeHours || 24) * 36e5;
+      if (s && s.c && s.g === f.grade) {
+        let ok = s.until > Date.now();
+        try { const { fs, db } = await vault.connect(), d = await fs.getDocFromServer(fs.doc(db, 'codes', s.c)), v = d.exists() ? d.data() : null; ok = !!(v && v.on && v.rid === this.id(f.grade) && v.until.toMillis() > Date.now()); } catch (e) { console.warn(e); }
+        if (ok) return { ok: true, paid: true };
+      }
+      let t = f.prof.pf || 0;
+      if (!t) try {
+        const r = await sync.ref(f.code), F = LB._fs;
+        await F.runTransaction(LB._db, async tx => {
+          const d = await tx.get(r); if (!d.exists()) return;
+          const x = d.data(), p = JSON.parse(x.data || '{}') || {}; t = p.pf || 0; if (t) return;
+          t = p.pf = Date.now(); tx.set(r, Object.assign({}, x, { data: JSON.stringify(p), at: F.serverTimestamp() }));
+        });
+      } catch (e) { console.warn(e); return { ok: true }; }
+      return t && Date.now() < t + H ? { ok: true, free: t + H } : t ? { ok: false } : { ok: true };
     }
   };
 
@@ -2337,7 +2397,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, chLabel, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
-    vault, noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
+    vault, sub, noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
     gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}
   applyLang();

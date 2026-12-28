@@ -193,9 +193,24 @@ async function open(raw) {
     err.textContent = f.why === 'unknown' ? 'مفيش ملف بالرمز ده. اتأكد من الرمز من صفحة الفصول عند ابنك.' : 'مقدرناش نوصل للتقرير دلوقتي. اتأكد من النت وجرّب تاني.';
     err.hidden = false; return;
   }
+  const R = await SI.sub.report(f);   // the report is free once, then for subscribers (28 Dec 2026; does nothing while SUBSCRIPTION is off)
+  if (!R.ok) {
+    SI.ga('parent_blocked', { grade: f.grade });
+    const p = f.prof || {};
+    $('#report').innerHTML = `<section class="box" id="subBox"><h2>🔒 انتهت المشاهدة المجانية</h2>
+      <p class="lead">تقرير ${esc((p.nm && p.nm.n) || f.name)} متاح مرة واحدة مجانًا، وقد شاهدته من قبل. مع اشتراك الترم يظل التقرير مفتوحًا لك حتى نهاية الاشتراك.</p>
+      <p class="note">هل اشتركت بالفعل؟ اطلب من ${f.g === 'f' ? 'ابنتك أن تكتب' : 'ابنك أن يكتب'} كود الاشتراك في الموقع، ثم أعد فتح التقرير.</p>
+      <div class="acts"><a class="btn primary" href="${SI.tg.URL}" target="_blank" rel="noopener">تواصل معنا للاشتراك</a></div></section>`;
+    return;
+  }
   SI.ga('parent_view', { grade: f.grade, track: f.track });
   if (SI.ownerPing) SI.ownerPing('parent_view', { name: (f.prof && f.prof.nm && f.prof.nm.n) || f.name, grade: f.grade, key: code });
-  render(f, code).catch(e => { console.error(e); err.textContent = 'حصلت مشكلة في عرض التقرير. جرّب تاني.'; err.hidden = false; });
+  render(f, code).then(() => {
+    if (!R.free) return;
+    const n = document.createElement('section'); n.className = 'box'; n.id = 'freeNote';
+    n.innerHTML = `<p class="lead">👀 هذه مشاهدتك المجانية للتقرير، وتبقى مفتوحة حتى ${new Date(R.free).toLocaleString('ar-EG', { weekday: 'long', hour: 'numeric', minute: '2-digit' })}. بعدها يستمر التقرير للمشتركين.</p>`;
+    $('#report').prepend(n);
+  }).catch(e => { console.error(e); err.textContent = 'حصلت مشكلة في عرض التقرير. جرّب تاني.'; err.hidden = false; });
 }
 
 async function render(f, code) {

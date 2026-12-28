@@ -2173,6 +2173,10 @@ async function examMain() {
   $('#title').textContent = hall; $('#subtitle').textContent = title; document.title = `${title} · ${hall}`;
   say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! مرحبًا بك في لجنة ريشو.`), 'wave');
   if (EX.vault && !SI.vault.has(EX.vault)) throw Object.assign(new Error('review closed'), { vault: EX.vault, why: (SI.vault.saved(EX.vault) || {}).until <= Date.now() ? 'expired' : 'code' });
+  if (EX.final && !EX.vault && SI.sub.on(SI.chGrade(EX))) {   // the final review is part of the subscription (28 Dec 2026)
+    await SI.sub.check();
+    if (SI.sub.locked(SI.chGrade(EX))) throw Object.assign(new Error('review closed'), { pack: true, why: SI.sub.why() });
+  }
   const parts = SI.examParts(EX), pool = [], caps = {};
   for (const part of parts) {
     if (part.chance != null && Math.random() > part.chance) continue;   // a chapter the test only touches is not in every paper
@@ -2375,11 +2379,12 @@ window.addEventListener('hashchange', () => location.reload());
 const EXAM = /^#exam\b/.test(location.hash);
 /* the code was stopped, ended or is full: say why, and let the child write a code again */
 function vaultClosed(c, why) {
-  notice(T('The review is closed', 'المراجعة مغلقة'), SI.vault.why(why), `<a class="btn" href="chapters.html">${SI.chWords()}</a><button class="btn primary" type="button" id="vAgain">${T('Write the code', 'اكتب الكود')}</button>`);
+  notice(T('The review is closed', 'المراجعة مغلقة'), SI.vault.why(why, c.pack), `<a class="btn" href="chapters.html">${SI.chWords()}</a><button class="btn primary" type="button" id="vAgain">${T('Write the code', 'اكتب الكود')}</button>`);
   const b = document.getElementById('vAgain'); if (b) b.onclick = () => SI.vault.ask(c);
 }
 const notReady = e => {
   console.error(e);
+  if (e.pack) return vaultClosed(SI.sub.pack(), e.why);
   if (e.why && e.vault) return vaultClosed(SI.chapterById(e.vault), e.why);
   notice(T('Not ready yet', F('الاختبار غير جاهز الآن', 'لسه مش جاهز')), T('The questions could not be loaded. Check your connection and try again.', F('تعذّر تحميل الأسئلة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.')), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', F('حاول مرة أخرى', 'جرّب تاني'))}</button>`);
 };

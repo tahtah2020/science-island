@@ -1624,9 +1624,16 @@ window.ESSAY_EXAMS = [
   { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'امتحان علوم الترم الأول', icon: '✍️', team: true, off: true }
 ];
 
+/* The term subscription (owner, 28 Dec 2026): ONE code per student opens, for every subject of the grade, the final review and the term exams;
+   the parent's report is free once (freeHours from its first opening), then for subscribers only. Units and games stay free for everybody.
+   on: false = nothing is locked. Set on: true ONLY when the owner says so. grades: the grades it covers. until: the end date offered on admin.html.
+   Code: SI.sub in common.js, codes on admin.html#locks («اشتراك»), rid «pack_<grade>» in Firestore (same rules as the other codes). */
+window.SUBSCRIPTION = { on: false, grades: ['g5'], until: '2027-01-31', freeHours: 24 };
+
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
    reviewed it. ONLY the card is here: the exam's questions are never put in the repository before he opens it. track: 'ar' = Arabic track only;
-   no track = one book for both tracks. To open an exam: add its page, then remove its line here. */
+   no track = one book for both tracks. To open an exam for subscribers: add href: '<its page>' to its line
+   (chapters.html then asks for the subscription code; it stays «قريبًا» while SUBSCRIPTION is off for its grade). */
 window.TERM_EXAMS = [
   ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'arabic', grade })),
   ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),

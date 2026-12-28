@@ -99,7 +99,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </section>
     <section class="card locks" id="vaultAdmin">
       <h2>🔑 أكواد الأجزاء المقفلة</h2>
-      <p>كل كود يفتح جزءًا واحدًا (مراجعة أو وحدة أو امتحان ترم) لطالب واحد، حتى تاريخ انتهائه، وعلى عدد محدود من الأجهزة.</p>
+      <p>كل كود لطالب واحد: كود «الاشتراك» يفتح كل مواد الصف، وأي كود آخر يفتح جزءًا واحدًا، حتى تاريخ انتهائه، وعلى عدد محدود من الأجهزة.</p>
       <div class="bar"><label class="sum" for="vRev">الجزء:</label><select id="vRev"></select></div>
       <p class="sum" id="vState"></p>
       <form class="bar" id="vForm">
@@ -109,6 +109,8 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
         <button class="btn primary" type="submit" id="vNew">إنشاء كود</button></form>
       <p class="msg" id="vMsg" role="status"></p>
       <ul id="vList" class="log"></ul>
+      <p class="sum" id="subState" style="margin-top:14px"></p>
+      <label class="sum" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="subTest" style="width:22px;height:22px"> تجربة القفل على هذا الجهاز فقط</label>
       <div id="vKeyBox" style="margin-top:14px" hidden><p class="sum" id="vKeyTxt"></p><button class="btn" type="button" id="vKey"></button></div>
       <details id="vFileBox" style="margin-top:14px"><summary class="sum" style="cursor:pointer">رفع ملف الأسئلة يدويًا (إلى أن تُنشر الأسئلة مشفّرة)</summary>
         <p>ارفعه مرة واحدة لكل جزء، ثم مرة أخرى فقط إذا تغيّرت الأسئلة نفسها.</p>
@@ -336,11 +338,12 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
 
   /* ---------- «الأجزاء المقفلة» (27 Dec 2026; a tab since 28 Dec 2026): codes/{code} opens vault/{review} (SI.vault in common.js; chapters.js vault: true) ---------- */
   (() => {
-    const revs = (window.CHAPTERS || []).filter(c => c.vault), msg = (t, ok) => { $('#vMsg').textContent = t || ''; $('#vMsg').style.color = ok ? '#1d6b49' : '#b42318'; };
-    const sub = c => ((window.SUBJECTS || []).find(s => s.id === c.subject) || {}).titleAr || '', DAY = 864e5;
+    const SUB = SI.sub.cfg(), packs = (SUB.grades || []).map(g => ({ id: 'pack_' + g, pack: true, grade: g, titleAr: 'اشتراك الترم' }));   // one code for all the subjects of a grade (28 Dec 2026, SI.sub)
+    const revs = packs.concat((window.CHAPTERS || []).filter(c => c.vault)), msg = (t, ok) => { $('#vMsg').textContent = t || ''; $('#vMsg').style.color = ok ? '#1d6b49' : '#b42318'; };
+    const sub = c => c.pack ? 'كل المواد' : ((window.SUBJECTS || []).find(s => s.id === c.subject) || {}).titleAr || '', DAY = 864e5;
     const FULL = { p1: 'الصف الأول الإعدادي', p2: 'الصف الثاني الإعدادي', p3: 'الصف الثالث الإعدادي' }, title = c => `${c.titleAr} · ${sub(c)} · ${FULL[c.grade] || 'الصف ' + (GR_AR[c.grade] || c.grade) + ' الابتدائي'}`;
-    const kind = c => c.review ? 'مراجعة' : c.term ? 'امتحان ترم' : 'وحدة';
-    $('#vRev').innerHTML = ['مراجعة', 'وحدة', 'امتحان ترم'].map(k => { const l = revs.filter(c => kind(c) === k); return l.length ? `<optgroup label="${k}">${l.map(c => `<option value="${esc(c.id)}">${esc(title(c))}</option>`).join('')}</optgroup>` : ''; }).join('');
+    const kind = c => c.pack ? 'اشتراك' : c.review ? 'مراجعة' : c.term ? 'امتحان ترم' : 'وحدة';
+    $('#vRev').innerHTML = ['اشتراك', 'مراجعة', 'وحدة', 'امتحان ترم'].map(k => { const l = revs.filter(c => kind(c) === k); return l.length ? `<optgroup label="${k}">${l.map(c => `<option value="${esc(c.id)}">${esc(title(c))}</option>`).join('')}</optgroup>` : ''; }).join('');
     /* every closed part of the site: parts with a code first, then the «قريبًا» cards (chapters not ready, TERM_EXAMS) */
     {
       const tr = c => c.track === 'ar' ? 'عربي' : c.track === 'lang' ? 'لغات' : 'المساران';
@@ -392,12 +395,12 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     async function load() {
       const r = rid(); $('#vList').innerHTML = ''; $('#vState').textContent = ''; if (!r) { $('#vState').textContent = 'لا يوجد جزء جاهز للأكواد بعد.'; return; }
       try {
-        const enc = await syncKey(r);
+        const pack = /^pack_/.test(r), enc = await syncKey(r);
         const [q, ss] = await Promise.all([fs.getDocFromServer(fs.doc(db, 'vault', r)), fs.getDocsFromServer(fs.query(fs.collection(db, 'codes'), fs.where('rid', '==', r)))]);
         if (r !== rid()) return;
         const v = q.exists() ? q.data() : null;
-        $('#vFileBox').hidden = !!enc;
-        $('#vState').textContent = enc && v && v.k ? `✅ الأسئلة مشفّرة ومنشورة مع الموقع: ${enc.n} سؤال. لا تحتاج إلى رفع ملف.` : enc ? '⚠️ الأسئلة منشورة، لكن مفتاحها لم يُحفظ. أنشئ المفتاح الرئيسي أو أعد تحميل الصفحة.' : v ? `✅ الأسئلة مرفوعة: ${v.n} سؤال · ${day(v.at.toMillis())}` : '⚠️ لم تُرفع أسئلة هذا الجزء بعد. ارفع الملف من أسفل هذا القسم مرة واحدة قبل إرسال الأكواد.';
+        $('#vFileBox').hidden = !!enc || pack;
+        $('#vState').textContent = pack ? 'كود واحد للطالب يفتح المراجعة النهائية وامتحانات الترم الجاهزة في كل مواد الصف، ويُبقي تقرير ولي الأمر متاحًا حتى نهاية المدة.' : enc && v && v.k ? `✅ الأسئلة مشفّرة ومنشورة مع الموقع: ${enc.n} سؤال. لا تحتاج إلى رفع ملف.` : enc ? '⚠️ الأسئلة منشورة، لكن مفتاحها لم يُحفظ. أنشئ المفتاح الرئيسي أو أعد تحميل الصفحة.' : v ? `✅ الأسئلة مرفوعة: ${v.n} سؤال · ${day(v.at.toMillis())}` : '⚠️ لم تُرفع أسئلة هذا الجزء بعد. ارفع الملف من أسفل هذا القسم مرة واحدة قبل إرسال الأكواد.';
         $('#vFileBox').open = !v;
         const rows = ss.docs.map(d => ({ code: d.id, v: d.data() })).sort((a, b) => b.v.at.toMillis() - a.v.at.toMillis());
         $('#vList').innerHTML = rows.length ? '' : '<li>لا توجد أكواد بعد.</li>';
@@ -425,7 +428,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       $('#vList').appendChild(li);
     }
     async function copy(code, v) {
-      const c = revs.find(x => x.id === v.rid) || {}, t = `كود ${title(c)} للطالب ${v.name}:\n${SI.vault.show(code)}\n\nافتح الموقع، ثم اختر المادة، ثم اضغط بطاقة «${c.titleAr}» واكتب الكود:\nhttps://motafawek.com\n\nالكود صالح حتى ${day(v.until.toMillis())} وعلى ${v.max === 1 ? 'جهاز واحد' : v.max === 2 ? 'جهازين' : v.max + ' أجهزة'} فقط. افتحه دائمًا من المتصفح نفسه.`;
+      const c = revs.find(x => x.id === v.rid) || {}, t = `كود ${title(c)} للطالب ${v.name}:\n${SI.vault.show(code)}\n\n${c.pack ? 'افتح الموقع، ثم اختر أي مادة، ثم اضغط بطاقة «المراجعة النهائية» واكتب الكود مرة واحدة، فتُفتح كل المواد:' : `افتح الموقع، ثم اختر المادة، ثم اضغط بطاقة «${c.titleAr}» واكتب الكود:`}\nhttps://motafawek.com\n\nالكود صالح حتى ${day(v.until.toMillis())} وعلى ${v.max === 1 ? 'جهاز واحد' : v.max === 2 ? 'جهازين' : v.max + ' أجهزة'} فقط. افتحه دائمًا من المتصفح نفسه.`;
       try { await navigator.clipboard.writeText(t); msg('نُسخت الرسالة. الصقها للطالب.', 1); } catch (e) { prompt('انسخ الرسالة:', t); }
     }
     $('#vForm').onsubmit = async e => {
@@ -453,7 +456,12 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
         await load(); msg('تم رفع الأسئلة.', 1);
       } catch (e) { if (e && e.code) fail(e); else { console.warn(e); msg('تعذّرت قراءة الملف.'); } }
     };
-    $('#vRev').onchange = () => { msg(''); load(); };
+    /* a subscription ends on the term's last day (SUBSCRIPTION.until): the number of days is written for the owner; the other parts keep 30 */
+    const defDays = () => { const end = new Date(SUB.until + 'T23:59:59'), n = Math.round((end - endOfDay(Date.now())) / DAY) + 1; $('#vDays').value = /^pack_/.test(rid()) && n > 0 ? n : 30; };
+    $('#vRev').onchange = () => { msg(''); defDays(); load(); };
+    defDays();
+    $('#subState').textContent = SUB.on ? '🔒 قفل الاشتراك مفعّل لكل الطلاب في الصفوف المشمولة.' : '🔓 قفل الاشتراك متوقف: كل شيء مفتوح للطلاب الآن.';
+    $('#subTest').checked = SI.sub.test(); $('#subTest').onchange = e => { SI.sub.test(e.target.checked); };
     /* tabs of the top bar: #locks shows the closed parts, anything else the students, photos and changes; the codes are read only when the tab opens */
     let read = false;
     const tab = () => { const on = location.hash === '#locks'; $('#panel').dataset.tab = on ? 'locks' : 'main'; [['#tabLocks', on], ['#tabMain', !on]].forEach(([q, x]) => { if (x) $(q).setAttribute('aria-current', 'page'); else $(q).removeAttribute('aria-current'); }); if (on && !read) { read = true; load(); } window.scrollTo(0, 0); };

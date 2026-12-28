@@ -292,10 +292,10 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
         <span class="go" aria-hidden="true">${done ? T('✅ Done', SI.G('✅ خلّصتها', '✅ خلّصتيها')) : c.id === cur ? T('Continue ▸', 'كمّل ◂') : '›'}</span>`;
       a.onclick = () => { SI.setChapter(c.id); SI.sfx.tick(); };
       li.appendChild(a);
-    } else if (c.vault && c.ready) {   // opens with a code (27 Dec 2026, SI.vault)
+    } else if ((c.vault || SI.sub.needs(c)) && c.ready) {   // opens with a code (27 Dec 2026, SI.vault)
       li.innerHTML = `<button type="button" class="ch off" aria-label="${chN}: ${esc(title)}, ${T('opens with a code', 'تُفتح بكود')}">${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta"><span>${lessons}</span><span class="soon">${SI.subjectId() === 'english' ? '🔒 Code · بكود' : T('🔒 Code', '🔒 بكود')}</span></span></span></button>`;
-      li.firstElementChild.onclick = () => { SI.sfx.tick(); SI.vault.ask(c, () => { if (!c.tests) { SI.setChapter(c.id); location.href = 'map.html'; return; } try { sessionStorage.setItem('si.vopen', c.id); } catch (e) {} location.reload(); }); };
+      li.firstElementChild.onclick = () => { SI.sfx.tick(); if (!c.vault) return SI.sub.ask(); SI.vault.ask(c, () => { if (!c.tests) { SI.setChapter(c.id); location.href = 'map.html'; return; } try { sessionStorage.setItem('si.vopen', c.id); } catch (e) {} location.reload(); }); };
     } else {
       li.innerHTML = `<button type="button" class="ch off" aria-label="${chN}: ${esc(title)}, ${T('coming soon', 'قريبًا')}">${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta">${(c.lessons || []).length ? `<span>${lessons}</span>` : ''}<span class="soon">${c.review ? (SI.subjectId() === 'english' ? '🔒 Soon · قريبًا' : T('🔒 Soon', '🔒 قريبًا')) : SI.subjectId() === 'english' ? 'Soon' : T('Soon · قريبًا', 'قريبًا')}</span></span></span></button>`;
@@ -334,8 +334,18 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     try { if (sessionStorage.getItem('si.vopen') === id) { sessionStorage.removeItem('si.vopen'); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300); } } catch (e) {}
     return (vBoxes[id] = d.querySelector('.finalList'));
   };
+  /* the subscription (28 Dec 2026, SI.sub): the final review is one card with a lock until the student writes the code */
+  const subLock = SI.sub.locked(), askSub = () => { SI.sfx.tick(); SI.sub.ask(() => { try { sessionStorage.setItem('si.vopen', 'pack'); } catch (e) {} location.reload(); }); };
+  const lockCard = (icon, title) => {
+    const b = document.createElement('button'), code = SI.subjectId() === 'english' ? '🔒 Code · بكود' : T('🔒 Code', '🔒 بكود'); b.type = 'button'; b.className = 'ch exam termLock subLock';
+    b.setAttribute('aria-label', `${title}: ${T('opens with a code', 'تُفتح بكود')}`);
+    b.innerHTML = `<span class="tile" aria-hidden="true">${icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(title)}</b><span class="meta"><span class="soon">${code}</span></span></span>`;
+    b.onclick = askSub; return b;
+  };
+  let revLock = false;
   SI.exams().forEach(ex => {
     const parts = SI.examParts(ex).filter(p => p.max == null && SI.chReady(p.c)); if (parts.length < (ex.minParts || 2)) return;
+    if (subLock && ex.final && !ex.vault) { if (!revLock) { revLock = true; $('#exams').prepend(lockCard('🎯', T('Final Review', 'المراجعة النهائية'))); } return; }
     const E = (SI.prof().exams || {})[ex.id], title = T(ex.title, ex.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
     const names = SI.examScope(ex, parts);
     const a = document.createElement('a');
@@ -356,16 +366,26 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   });
   /* locked term exams (chapters.js: window.TERM_EXAMS): a card with the lock only; a tap shows the Telegram channel */
   (window.TERM_EXAMS || []).filter(e => e.grade === SI.grade() && e.subject === SI.subjectId() && (!e.track || e.track === (SI.isAr() ? 'ar' : 'lang'))).forEach(e => {
+    if (e.href && SI.sub.on()) {   // ready for subscribers
+      if (subLock) { $('#exams').appendChild(lockCard(e.icon, T(e.title, e.titleAr))); return; }
+      const a = document.createElement('a'); a.className = 'ch exam'; a.href = e.href; a.onclick = () => SI.sfx.tick();
+      a.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(T(e.title, e.titleAr))}</b><span class="meta"><span class="vday">🔑 ${T(`${SI.sub.days()} days left`, `الأيام المتبقية: ${SI.sub.days()}`)}</span></span></span><span class="go" aria-hidden="true">›</span>`;
+      $('#exams').appendChild(a); return;
+    }
     const b = document.createElement('button'), title = T(e.title, e.titleAr), soon = T('🔒 Soon · قريبًا', '🔒 قريبًا'); b.type = 'button'; b.className = 'ch exam termLock';
     b.setAttribute('aria-label', `${title}: ${T('locked, coming soon', 'مقفل، قريبًا')}`);
     b.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(title)}</b><span class="meta"><span class="soon">${soon}</span></span></span>`;
     b.onclick = () => { SI.sfx.tick(); SI.tg.soon(title, true); }; $('#exams').appendChild(b);
   });
+  if (finalBox && SI.sub.on()) {   // a subscriber: the days left instead of «جديد»; open at once right after the code
+    const n = SI.sub.days(), p = finalBox.querySelector('summary .soon'); p.className = 'vday' + (n <= 3 ? ' last' : ''); p.textContent = '🔑 ' + T(`${n} days left`, `الأيام المتبقية: ${n}`);
+    try { if (sessionStorage.getItem('si.vopen') === 'pack') { sessionStorage.removeItem('si.vopen'); finalBox.open = true; setTimeout(() => finalBox.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300); } } catch (e) {}
+  }
   if (finalBox) finalBox.querySelector('.fn').textContent = T(`${finalN} short tests · the whole term`, `${finalN} اختبارات قصيرة تغطي المنهج كله`);
   }
   render();
   document.addEventListener('si-vault', () => location.reload(), { once: true });
-  SI.vault.warn();
+  SI.vault.warn(); SI.sub.warn();
 
   /* one-time notice (19 Dec 2026): tells each child he/she can add a photo on the Stars page (approved by the owner first) */
   (function photoNote() {
