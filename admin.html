@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261228t111853">
+<link rel="stylesheet" href="common.css?v=20261228t211015">
 <style>
 /* Owner's page: students, backup, photos and the newest changes. */
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -135,10 +135,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261228t111853"></script>
-<script src="chapters.js?v=20261228t111853"></script>
-<script src="changes.js?v=20261228t111853"></script>
-<script src="common.js?v=20261228t111853"></script>
+<script src="firebase-config.js?v=20261228t211015"></script>
+<script src="chapters.js?v=20261228t211015"></script>
+<script src="changes.js?v=20261228t211015"></script>
+<script src="common.js?v=20261228t211015"></script>
 <script>
 (async () => {
   'use strict';
@@ -347,7 +347,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     /* every closed part of the site: parts with a code first, then the «قريبًا» cards (chapters not ready, TERM_EXAMS) */
     {
       const tr = c => c.track === 'ar' ? 'عربي' : c.track === 'lang' ? 'لغات' : 'المساران';
-      const row = (k, c, ok) => `<tr><td>${k}</td><td><b>${esc(c.titleAr || c.title)}</b></td><td>${esc(sub(c))}</td><td>${esc((FULL[c.grade] || (GR_AR[c.grade] || c.grade) + ' الابتدائي').replace('الصف ', ''))}</td><td>${tr(c)}</td><td>${ok ? `<button type="button" class="btn" data-go="${esc(c.id)}" style="min-height:36px;font-size:14px;padding:4px 10px">🔑 بكود</button>` : '<span class="vs off">🔒 قريبًا</span>'}</td></tr>`;
+      const row = (k, c, ok) => `<tr><td>${k}</td><td><b>${esc(c.titleAr || c.title)}</b></td><td>${esc(sub(c))}</td><td>${esc((FULL[c.grade] || (GR_AR[c.grade] || c.grade) + ' الابتدائي').replace('الصف ', ''))}</td><td>${tr(c)}</td><td>${ok ? `<button type="button" class="btn" data-go="${esc(c.id)}" style="min-height:36px;font-size:14px;padding:4px 10px">🔑 بكود</button>` : `<span class="vs off">🔒 قريبًا</span>${c.href ? ` <a class="btn" href="${esc(c.href)}" target="_blank" style="min-height:36px;font-size:14px;padding:4px 10px">👁️ معاينة</a>` : ''}`}</td></tr>`;
       $('#lkTable tbody').innerHTML = revs.map(c => row(kind(c), c, 1)).join('')
         + (window.CHAPTERS || []).filter(c => !c.ready && !c.vault && !c.examOnly && !c.hidden).map(c => row(kind(c), c)).join('')
         + (window.TERM_EXAMS || []).map(c => row('امتحان ترم', c)).join('');

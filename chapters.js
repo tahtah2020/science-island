@@ -1631,17 +1631,20 @@ window.ESSAY_EXAMS = [
 window.SUBSCRIPTION = { on: false, grades: ['g5'], until: '2027-01-31', freeHours: 24 };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
-   reviewed it. ONLY the card is here: the exam's questions are never put in the repository before he opens it. track: 'ar' = Arabic track only;
-   no track = one book for both tracks. To open an exam for subscribers: add href: '<its page>' to its line
-   (chapters.html then asks for the subscription code; it stays «قريبًا» while SUBSCRIPTION is off for its grade). */
+   reviewed it. track: 'ar' = Arabic track only; no track = one book for both tracks. id = the whole exam is on the site, sealed, in locked/<id>.json
+   (29 Dec 2026, tools/lock.js --exam; page exam.html#<id>); without id only the card is here. An exam with an id still says «قريبًا» while
+   SUBSCRIPTION is off for its grade; when it is on, the card asks for the subscription code. NEVER put a plain exam page in this public repository. */
 window.TERM_EXAMS = [
-  ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'arabic', grade })),
-  ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
-  ...['g3', 'g4', 'g5', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
+  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'arabic', grade })),
+  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
+  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
+  { id: 'te_g5_arabic', subject: 'arabic', grade: 'g5' },
+  { id: 'te_g5_math_ar', subject: 'math', grade: 'g5', track: 'ar' },
+  { id: 'te_g5_math_lang', subject: 'math', grade: 'g5', track: 'lang' },
   { subject: 'science', grade: 'g4', track: 'ar' },
-  { subject: 'science', grade: 'g5', track: 'ar' },
-  { subject: 'science', grade: 'g5', track: 'lang' },
-  { subject: 'studies', grade: 'g5' },
-  { subject: 'english', grade: 'g5' },
-  { subject: 'islamic', grade: 'g5' }
-].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e));
+  { id: 'te_g5_sci_ar', subject: 'science', grade: 'g5', track: 'ar' },
+  { id: 'te_g5_sci_lang', subject: 'science', grade: 'g5', track: 'lang' },
+  { id: 'te_g5_studies', subject: 'studies', grade: 'g5' },
+  { id: 'te_g5_english', subject: 'english', grade: 'g5' },
+  { id: 'te_g5_islamic', subject: 'islamic', grade: 'g5' }
+].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e.id ? { href: 'exam.html#' + e.id } : {}, e));
