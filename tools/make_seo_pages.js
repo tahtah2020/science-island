@@ -341,7 +341,7 @@ ${it.hint ? `<details class="mqh"><summary>💡 ${T('Need a hint?', 'محتاج 
 <div class="mqr" hidden><p class="mqs"></p><a class="cta" data-pos="mini" href="${play}">🎮 ${T('Keep going with Reesho', 'كمّل باقي الأسئلة مع ريشو')}</a></div>
 </section>`;
 }
-Object.assign(SEARCHED, require('./seo_searched_p3.js'), require('./seo_searched_p3b.js'));
+Object.assign(SEARCHED, require('./seo_searched_p3.js'), require('./seo_searched_p3b.js'), require('./seo_searched_p1b.js'));
 /* English questions (no Arabic letters) are shown left to right with an English answer label */
 const isLatin = t => !/[\u0600-\u06FF]/.test(t);
 const searchedHtml = (f, head) => `<h2>${head || 'أسئلة يبحث عنها الطلاب عن هذا الدرس'}</h2>\n` + f.map(([q, a]) => `<section class="q"${isLatin(q) ? ' dir="ltr" lang="en"' : ''}>\n<h3>${esc(q)}</h3>\n<div class="ans">${isLatin(q) ? 'Answer' : 'الإجابة'}: ${esc(a)}</div>\n</section>`).join('\n');
