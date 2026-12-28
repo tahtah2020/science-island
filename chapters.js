@@ -1641,5 +1641,7 @@ window.TERM_EXAMS = [
   { subject: 'science', grade: 'g4', track: 'ar' },
   { subject: 'science', grade: 'g5', track: 'ar' },
   { subject: 'science', grade: 'g5', track: 'lang' },
-  { subject: 'studies', grade: 'g5' }
+  { subject: 'studies', grade: 'g5' },
+  { subject: 'english', grade: 'g5' },
+  { subject: 'islamic', grade: 'g5' }
 ].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e));
