@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-28', title: 'امتحانات الترم: زر الإجابة النموذجية',
+    items: [
+      { text: 'في التدريب: زر «عرض الإجابة النموذجية» مع كل سؤال بجانب التلميح، في امتحانات الصف الخامس الثمانية' },
+      { text: 'الأسئلة التي تطلب سببين أو فضلين: الإجابات المطلوبة مكتوبة كاملة، وبعدها ما يُقبل أيضًا', links: [{ label: 'الأجزاء المقفلة', href: 'admin.html#locks' }] }
+    ] },
   { date: '2026-12-28', title: 'امتحانات الترم للصف الخامس الابتدائي: مرفوعة كاملة ومقفلة',
     items: [
       { text: '8 امتحانات، في كل منها خمسة نماذج، مشفّرة ومقفلة «قريبًا»، وللمالك زر «معاينة» في جدول الأجزاء المقفلة' },
