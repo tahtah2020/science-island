@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261228t212337">
+<link rel="stylesheet" href="common.css?v=20261228t212819">
 <style>
 /* Owner's progress board: the whole plan (every subject, Grade 1 to Prep 3, first term) in one table.
    Each cell = one subject in one grade: units published out of the term's units, for the Languages track and the Arabic track.
@@ -128,9 +128,9 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
-<script src="firebase-config.js?v=20261228t212337"></script>
-<script src="chapters.js?v=20261228t212337"></script>
-<script src="common.js?v=20261228t212337"></script>
+<script src="firebase-config.js?v=20261228t212819"></script>
+<script src="chapters.js?v=20261228t212819"></script>
+<script src="common.js?v=20261228t212819"></script>
 <script>
 (() => {
   /* Units in the first term of a subject and grade, when chapters.js does not list all of them yet: 'grade.subject': number.
@@ -158,7 +158,7 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
 
   /* Final review and term exam of a subject and grade, per track (owner, 25 Dec 2026). Read live, nothing to update by hand:
      review «المراجعة النهائية» = the term review chapter (review: true) or the whole-term test «fr_<grade><subject>» of window.EXAMS;
-     exam   «امتحان الترم»      = an entry of window.EXAMS with term: true, or an essay exam of window.ESSAY_EXAMS (off: true = still in work).
+     exam   «امتحان الترم»      = an entry of window.EXAMS with term: true.
      A new term exam only needs term: true (with grade, subject, and track when it is for one track). */
   const FX = [['review', 'المراجعة النهائية'], ['exam', 'امتحان الترم']];
   function finals(g, s, t) {
@@ -170,7 +170,6 @@ button.nv{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap
     const review = ALLCH.filter(c => c.review && mine(c)).map(c => ({ name: 'مراجعة الكتاب', ch: c.id, st: st(c, s, t) }))
       .concat((window.EXAMS || []).filter(e => e.id === 'fr_' + g + s.id).map(e => test(e, 'اختبار المنهج كله')));
     const exam = (window.EXAMS || []).filter(e => e.term && mine(e)).map(e => test(e, e.titleAr))
-      .concat((window.ESSAY_EXAMS || []).filter(mine).map(e => ({ name: e.titleAr, href: e.off ? '' : 'essay.html#start', st: e.off ? 'wip' : 'ok' })))
       .concat((window.TERM_EXAMS || []).filter(mine).map(e => ({ name: 'بطاقة مقفلة 🔒', href: '', st: 'wip' })));
     const best = l => l.some(x => x.st === 'ok') ? 'ok' : l.some(x => x.st === 'wip') ? 'wip' : 'no';
     return { review: { st: best(review), items: review.filter(x => x.st !== 'no') }, exam: { st: best(exam), items: exam.filter(x => x.st !== 'no') } };

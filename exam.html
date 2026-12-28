@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>متفوّق · تدريب على امتحان الترم</title>
-<link rel="stylesheet" href="common.css?v=20261228t212337">
+<link rel="stylesheet" href="common.css?v=20261228t212819">
 <style>
 body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xbox{background:rgba(255,250,240,.96);border-radius:22px;padding:24px;max-width:460px;text-align:center;color:#1f3d57;line-height:1.7}
@@ -14,12 +14,13 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 </head>
 <body>
 <main class="xbox" id="box" role="status"><p>…</p></main>
-<script src="firebase-config.js?v=20261228t212337"></script>
-<script src="chapters.js?v=20261228t212337"></script>
-<script src="common.js?v=20261228t212337"></script>
+<script src="firebase-config.js?v=20261228t212819"></script>
+<script src="chapters.js?v=20261228t212819"></script>
+<script src="common.js?v=20261228t212819"></script>
 <script>
 /* Term exams (29 Dec 2026): exam.html#<id of a TERM_EXAMS line>. The whole exam page is in locked/<id>.json, sealed (tools/lock.js --exam);
    its key comes only with a valid subscription code (vault/pack_<grade>), or to the owner signed in with Google (preview before opening).
+   Print: an exam page without its own print button ([data-pr]) gets one from inside().
    The opened page takes the place of this one. The owner's notice is shown before EVERY start and every print. */
 (() => {
   const id = decodeURIComponent(location.hash.slice(1)), e = (window.TERM_EXAMS || []).find(x => x.id === id), T = SI.T, box = document.getElementById('box');
@@ -32,7 +33,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     if (code) document.getElementById('cd').onclick = () => SI.sub.ask(() => location.reload());
   };
   /* runs inside the opened exam: the notice, the way back, and saving files (the exams ask window.claude for it) */
-  function inside(N) {
+  function inside(N, RAW) {
     window.claude = { use: async () => ({ save: ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } }) };
     document.addEventListener('DOMContentLoaded', () => {
       const en = document.documentElement.lang === 'en', L = en ? ['en', 'ar'] : ['ar'], W = N[L[0]], app = document.getElementById('app');
@@ -42,9 +43,60 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xn h2{margin:0 0 8px;font-size:21px;line-height:1.4}.xn p{margin:0 0 8px}.xn div+div{border-top:1px dashed #b9ccd8;padding-top:8px}.xn .xa{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;border:0;padding:0}
 .xn button{font:700 17px/1.4 Cairo,system-ui,sans-serif;min-height:48px;padding:8px 18px;border-radius:14px;border:2px solid #1b6182;background:#fff;color:#1b6182;cursor:pointer}.xn button.x1{background:#1b6182;color:#fff;flex:1 1 200px}
 .xback{display:block;width:fit-content;margin:10px auto 0;padding:9px 18px;font:700 16px/1.6 Cairo,system-ui,sans-serif;color:#14445e;background:rgba(255,255,255,.75);border-radius:12px;text-decoration:none}
-@media print{.xback,.xnv{display:none}}</style>`);
+.xpr{max-width:820px;margin:auto;padding:12px 16px 40px}.xpc{background:#fffaf0;color:#1f3d57;border-radius:18px;padding:16px 18px;margin:0 0 14px;font:16px/1.7 Cairo,system-ui,sans-serif}.xpc h1{font-size:24px;margin:8px 0}.xpc .xa{display:flex;flex-wrap:wrap;gap:10px}.xpc .xa[hidden]{display:none}
+.xpc button{color:#1b6182;border-color:#1b6182;background:#fff}.xpc button.x1{background:#1b6182;color:#fff}.xpp button{pointer-events:none}
+.xln i{display:block;height:34px;border-bottom:1.5px dotted #55636e}.xdt{display:inline-block;width:150px;border-bottom:2px dotted #14283a}.xnm{font-weight:700;margin:0 0 12px;overflow:hidden;white-space:nowrap}.xkh{background:#fff;color:#14283a;padding:10px 14px;border-radius:10px}.xkh small{display:block;font-size:15px;font-weight:600}
+@media print{@page{size:A4;margin:12mm}html,body{background:#fff!important}.xback,.xnv,.xpc{display:none!important}.xpr{max-width:none;padding:0}.xpp .sheet{border:0;outline:0;margin:0;padding:0;font-size:12pt;line-height:1.6}.xpp .sheet+.sheet{break-before:page}.xpp div:has(>.xkh) .sheet+.sheet{break-before:auto}
+.xpp .it,.xpp .sec,.xpp .tb,.xpp svg{break-inside:avoid}.xpp .sec,.xpp h3,.xpp .big{break-after:avoid}.xpp .tag,.xkh~.sheet+.sheet .head{display:none}.xpp .sol{background:#fff;border:1px solid #9fb0bb}.xpp .oval{print-color-adjust:exact}.xpp .ch button{min-height:0;padding-block:2px}.xln i{height:30px}.xkh{padding:0}}</style>`);
       app.insertAdjacentHTML('beforebegin', `<a class="xback" href="chapters.html">${W[5]}</a>`);
-      const back = document.querySelector('.xback'), show = () => { back.hidden = !app.querySelector('[data-m],[data-c]'); back.style.display = back.hidden ? 'none' : ''; };
+      const back = document.querySelector('.xback'), show = () => { addPrint(); back.hidden = !app.querySelector('[data-m],[data-c]'); back.style.display = back.hidden ? 'none' : ''; };
+      /* Print (owner, 29 Dec 2026: in every exam). An exam page without its own print button gets one here: a second copy of the exam runs in a hidden frame
+         with an empty memory (the pupil's answers are not touched), its paper and its model answers (training, #mb) are copied, and the browser prints them. */
+      const PT = en ? { b: 'Print', w: 'Preparing the paper…', t: 'Print ', p: 'Print the exam paper', k: 'Print the model answers (for the parent or the teacher)', h: 'Choose “Save as PDF” in the print window to keep a file. If the print window does not open, open the site in Chrome or Safari.', key: 'Model answers', keyFor: 'For the parent or the teacher', no: 'The paper could not be prepared. Try again.', n: 'Name: ..........................................................', m: 'Models' }
+        : { b: 'طباعة', w: 'جارٍ تجهيز الورقة…', t: 'طباعة ', p: 'طباعة ورقة الامتحان', k: 'طباعة نموذج الإجابة (لولي الأمر أو المعلم)', h: 'لحفظ الورقة ملفًا، اختر «حفظ بتنسيق PDF» من نافذة الطباعة. إذا لم تظهر النافذة، فافتح الموقع من متصفح كروم أو سفاري.', key: 'نموذج الإجابة', keyFor: 'لولي الأمر أو المعلم', no: 'تعذّر تجهيز الورقة. حاول مرة أخرى.', n: 'الاسم: ..........................................................', m: 'النماذج' };
+      const addPrint = () => app.querySelectorAll('.mod').forEach(c => {
+        const q = c.querySelector('[data-i],[data-c]'); if (!q || c.querySelector('[data-pr]')) return;
+        const b = document.createElement('button'); b.dataset.pr = q.dataset.i || q.dataset.c; b.textContent = PT.b; b.onclick = () => printing(b.dataset.pr, c.querySelector('h2').textContent); q.parentNode.append(b);
+      });
+      const copyOf = i => new Promise((done, bad) => {
+        const f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.style.cssText = 'position:absolute;left:-3000px;top:0;width:900px;height:900px;border:0';
+        f.srcdoc = RAW.replace(/<\/head>|<body[^>]*>|<style/i, m => `<script>Object.defineProperty(window,'localStorage',{value:{getItem(){return null},setItem(){}}})<\/script>` + m);
+        f.onload = () => { try {
+          const A = f.contentDocument.getElementById('app'), tap = q => { const e = A.querySelector(q); if (!e) throw new Error('no ' + q); e.click(); };
+          tap(`[data-m="exam"][data-i="${i}"]`);
+          const paper = [...A.querySelectorAll('.sheet')].map(x => document.importNode(x, true)), sols = [], n = A.querySelectorAll('.sheet .it').length;
+          tap('#hm'); tap(`[data-r="${i}"]`); tap(`[data-m="train"][data-i="${i}"]`);
+          for (let k = 0; k < n; k++) { tap('#mb'); sols.push([...A.querySelectorAll('.sheet .sol')].pop().innerHTML); if (k < n - 1) tap('#nx'); }
+          f.remove(); done({ paper, sols });
+        } catch (e) { f.remove(); bad(e); } };
+        document.body.append(f);
+      });
+      const lines = n => `<div class="xln">${'<i></i>'.repeat(n)}</div>`;
+      function printing(i, nm) {
+        const o = document.createElement('div'), y = scrollY, title = document.title; o.className = 'xpr';
+        o.innerHTML = `<div class="xpc"><button type="button" class="x0">${PT.m}</button><h1>${PT.t}${nm}</h1><p role="status">${PT.w}</p><div class="xa" hidden><button type="button" class="x1">${PT.p}</button><button type="button" class="x2">${PT.k}</button></div></div><div class="xpp"></div>`;
+        app.style.display = back.style.display = 'none'; document.body.append(o); scrollTo(0, 0);
+        const q = x => o.querySelector(x), shut = () => { o.remove(); app.style.display = ''; show(); scrollTo(0, y); };
+        q('.x0').onclick = shut; q('.x0').focus({ preventScroll: true });
+        copyOf(i).then(({ paper, sols }) => {
+          const P = document.createElement('div'), K = document.createElement('div');
+          paper.forEach(x => { K.append(x.cloneNode(true)); P.append(x); });
+          [P, K].forEach(D => { D.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); D.querySelectorAll('.pp,.it .nt').forEach(e => e.remove()); });   // .nt inside a question = word count and notes about the device
+          P.querySelectorAll('details').forEach(e => e.remove());   // the listening text is printed with the model answers only
+          P.querySelectorAll('.it').forEach(e => { if (!e.querySelector('textarea,input,.ch,.opt')) e.insertAdjacentHTML('beforeend', lines(4)); });   // handwriting
+          P.querySelectorAll('textarea').forEach(e => { e.outerHTML = lines(Math.max(2, e.rows || 2)); });
+          P.querySelectorAll('.it').forEach(e => { if (e.querySelector('input')) e.insertAdjacentHTML('beforeend', lines(3)); });
+          P.querySelectorAll('input').forEach(e => { e.outerHTML = '<span class="xdt"></span>'; });
+          P.querySelector('.sheet .head').insertAdjacentHTML('afterend', `<p class="xnm">${PT.n}</p>`);
+          K.querySelectorAll('.it').forEach((e, k) => { e.querySelectorAll('.ch,.st,textarea,input,.opt').forEach(z => z.remove()); e.insertAdjacentHTML('beforeend', `<div class="sol">${sols[k]}</div>`); });
+          K.querySelectorAll('.tx,.po,.oval').forEach(e => { if (!e.closest('details')) e.remove(); }); K.querySelectorAll('details').forEach(e => { const d = document.createElement('div'); d.innerHTML = e.innerHTML.replace(/<(\/?)summary/g, '<$1b'); e.replaceWith(d); });
+          K.insertAdjacentHTML('afterbegin', `<h2 class="xkh">${PT.key}: ${nm}<small>${PT.keyFor}</small></h2>`);
+          const go = (D, t) => { q('.xpp').replaceChildren(D); document.title = `${title} - ${nm}${t}`; print(); };
+          addEventListener('afterprint', () => { document.title = title; });
+          q('.xpp').replaceChildren(P); q('[role=status]').textContent = PT.h; q('.xa').hidden = false;
+          q('.x1').onclick = () => go(P, ''); q('.x2').onclick = () => go(K, ' - ' + PT.key);
+        }).catch(e => { console.warn(e); q('[role=status]').textContent = PT.no; });
+      }
       new MutationObserver(show).observe(app, { childList: true }); show();
       let pass = null;
       addEventListener('click', ev => {
@@ -73,7 +125,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     try {
       const html = await SI.vault.exam(SI.sub.id(e.grade), id);
       SI.ga('exam_open', { exam: id });
-      const add = `<script>(${inside})(${JSON.stringify(NOTICE)})<\/script>`;
+      const add = `<script>(${inside})(${JSON.stringify(NOTICE)}, ${JSON.stringify(html).replace(/</g, '\\u003c')})<\/script>`;
       document.open(); document.write(html.replace(/<\/head>|<body[^>]*>|<style/i, m => add + m)); document.close();
     } catch (x) {
       console.warn(x);

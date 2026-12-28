@@ -1618,12 +1618,6 @@ window.ADVENTURES = [
     title: 'Treasure Underground', titleAr: 'كنز تحت الأرض', hint: 'Dig layer by layer (tenths, hundredths, thousandths) to the fox’s treasure', hintAr: 'احفر طبقة طبقة (أعشار، أجزاء من مئة، أجزاء من ألف) لحد كنز الثعلب' }
 ];
 
-/* Essay exams «الامتحان المقالي» (essay.html, 22 Dec 2026): shown on chapters.html to the grade, subject and track named here.
-   off: true hides the card (the page still opens by its address). team: false takes «فريق متفوّق» (the owner's own marking, at most 10 papers a day) out of the choices. */
-window.ESSAY_EXAMS = [
-  { id: 'sci5', subject: 'science', grade: 'g5', track: 'ar', titleAr: 'امتحان علوم الترم الأول', icon: '✍️', team: true, off: true }
-];
-
 /* The term subscription (owner, 28 Dec 2026): ONE code per student opens, for every subject of the grade, the final review and the term exams;
    the parent's report is free once (freeHours from its first opening), then for subscribers only. Units and games stay free for everybody.
    on: false = nothing is locked. Set on: true ONLY when the owner says so. grades: the grades it covers. until: the end date offered on admin.html.
