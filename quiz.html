@@ -347,6 +347,7 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
 .numpad button:focus-visible{outline:3px solid #f7b267;outline-offset:2px}
 .badge.exam{background:#1f3d57;color:#fff}
 .opt.was .num.tick{background:var(--ink)!important;border-color:var(--ink);color:#fff}
+.qtext .ctx{display:block;font-size:.78em;font-weight:800;color:#7b3fa0;margin-bottom:6px}
 .qtext .lead{display:block;font-size:.68em;font-weight:900;color:var(--primary-d);margin-bottom:2px}
 /* exam result sheet */
 .sheet{max-width:560px;text-align:start}
@@ -443,9 +444,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261228t081121"></script>
-<script src="chapters.js?v=20261228t081121"></script>
-<script src="common.js?v=20261228t081121"></script>
+<script src="firebase-config.js?v=20261228t103208"></script>
+<script src="chapters.js?v=20261228t103208"></script>
+<script src="common.js?v=20261228t103208"></script>
 <script>
 (() => {
 'use strict';
@@ -709,14 +710,23 @@ function termOpts(q) {
   return (q._termOpts = out);
 }
 
+/* the place a question rests on (story or text + book page, «…, Chapter Two (Unit 2, p 35): …») is written on its own line in its own colour */
+const CTX_RE = /^([^\n:?]{3,170}\bpp? ?\d+(?:[-–]\d+)?\)?):\s+(?=\S)/;
+function splitCtx(q) {
+  const m = typeof q.q === 'string' && q.q.match(CTX_RE); if (!m) return null;
+  const c = SI.chapterById(q.ch || CH.id) || {};
+  return { ctx: c.story ? m[1].replace(/^Story Time(?=,)/, c.story) : m[1], q: q.q.slice(m[0].length) };   // chapters.js story: the story's real name
+}
+
 function ask(q) {
   return new Promise(resolve => {
     const area = $('#area'); area.innerHTML = '';
     const qt = $('#qtext'); qt.className = 'qtext' + (q.style === 'story' ? ' story' : '');
     keyHandler = null;
     const lead = LEAD[q.type === 'build' ? q.style : q.type];
-    qt.innerHTML = (lead ? `<span class="lead">${lead}</span>` : '') + (q.type === 'fill' ? esc(q.q).replace(/\u2066([^\u2069]*___[^\u2069]*)\u2069/, '<bdi dir="ltr">$1</bdi>').replace('___', '<span class="gap" id="gap">&nbsp;</span>')
-      : q.type === 'fix' ? esc(q.q).replace(esc(q.wrong), `<u class="wrong">${esc(q.wrong)}</u>`) : esc(q.q));
+    const cx = splitCtx(q), qs = cx ? cx.q : q.q;
+    qt.innerHTML = (cx ? `<span class="ctx">${esc(cx.ctx)}</span>` : '') + (lead ? `<span class="lead">${lead}</span>` : '') + (q.type === 'fill' ? esc(qs).replace(/\u2066([^\u2069]*___[^\u2069]*)\u2069/, '<bdi dir="ltr">$1</bdi>').replace('___', '<span class="gap" id="gap">&nbsp;</span>')
+      : q.type === 'fix' ? esc(qs).replace(esc(q.wrong), `<u class="wrong">${esc(q.wrong)}</u>`) : esc(qs));
     if (q.fig && q.type !== 'tap') { const fg = (window.CH_DIAGRAMS || {})[q.fig]; if (fg) area.appendChild(mk('div', 'diagramWrap', fg(q))); }   // a picture above the question (Math: grids, place value chart, number line)
     const ex = $('#explain'); ex.hidden = true; ex.className = 'explain';
     document.querySelectorAll('.why-btn, .why-box').forEach(n => n.remove());

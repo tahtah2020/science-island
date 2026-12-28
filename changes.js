@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-28', title: 'سياق السؤال بلون مختلف',
+    items: [
+      { text: 'اسم القصة ورقم الصفحة يظهران في سطر مستقل بلون بنفسجي فوق نص السؤال، واسم القصة في مراجعة إنجليزي ٣ إعدادي: The School Garden Project' }
+    ] },
   { date: '2026-12-28', title: 'مراجعة إنجليزي الثالث الإعدادي: أسئلة مشفّرة مع السياق',
     items: [
       { text: '105 أسئلة تذكر القصة أو النص ورقم الصفحة', links: [{ label: 'الأجزاء المقفلة', href: 'admin.html#locks' }] }
