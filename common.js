@@ -1486,7 +1486,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         setup: ['The review could not be opened now. Contact us.', 'تعذّر فتح المراجعة الآن. تواصل معنا.']
       }[k] || ['Something went wrong. Try again.', 'حدث خطأ. حاول مرة أخرى.'];
       const PK = { recovery: ['This looks like your recovery code. The subscription code starts with TR.', 'هذا يشبه رمز الاستعادة. كود الاشتراك يبدأ بالحرفين TR.'],
-        code: ['The final review is part of the subscription. It opens with a code.', 'المراجعة النهائية ضمن الاشتراك، وتُفتح بكود.'],
+        code: ['The final review and the term exams are part of the subscription. They open with a code.', 'المراجعة النهائية وامتحانات الترم ضمن الاشتراك، وتُفتح بكود.'],
         other: ['This code is not for your grade.', 'هذا الكود ليس لصفك.'] };
       if (pack && PK[k]) return this.two(PK[k][0], PK[k][1]);
       return this.two(W[0], W[1]);
@@ -1498,11 +1498,11 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       o.className = 'rt-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); if (isAr()) o.dir = 'rtl';
       const nm = T(c.title, c.titleAr);
       o.innerHTML = `<div class="rt-p" style="text-align:center"><h2 style="margin:4px 0 6px;font-size:20px">🔑 ${esc(nm)}</h2>
-        <p style="margin:6px 0 10px;line-height:1.6">${c.pack ? this.two('One code opens the final review in all subjects, and the term exams as soon as they open.', 'كود واحد يفتح المراجعة النهائية في كل المواد، وامتحانات الترم فور إتاحتها. اكتب الكود هنا.') : this.two('This review opens with a code. Write your code here.', 'هذه المراجعة تُفتح بكود. اكتب الكود هنا.')}</p>
+        <p style="margin:6px 0 10px;line-height:1.6">${c.pack ? this.two('One code opens the final review in all subjects, and the term exams. Write your code here.', 'كود واحد يفتح المراجعة النهائية وامتحانات الترم في كل المواد. اكتب الكود هنا.') : this.two('This review opens with a code. Write your code here.', 'هذه المراجعة تُفتح بكود. اكتب الكود هنا.')}</p>
         <input class="rt-in" type="text" dir="ltr" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TR-____-____" value="${s ? esc(this.show(s.code)) : ''}" aria-label="${c.pack ? T('Subscription code', 'كود الاشتراك') : T('Review code', 'كود المراجعة')}" style="text-align:center;letter-spacing:1.5px">
         <p class="si-nmsg" role="alert" style="min-height:1.4em;margin:8px 0;color:#c2410c;font-weight:800;line-height:1.6">${s && !this.has(c.id) && s.until <= Date.now() ? this.why('expired', c.pack) : ''}</p>
         <div class="si-acts"><button class="btn" type="button" data-k="no">${T('Cancel', 'إلغاء')}</button><button class="btn primary" type="button" data-k="ok">${T('Open', 'فتح')}</button></div>
-        <p style="margin:12px 0 0;font-size:14px;line-height:1.6">${this.two('No code?', 'ليس لديك كود؟')} <a href="${TG_URL}" target="_blank" rel="noopener" data-tg="vault">${T('Motafawek on Telegram', 'قناة متفوّق على تليجرام')}</a></p></div>`;
+        <p style="margin:12px 0 0;font-size:14px;line-height:1.6">${this.two('No code?', 'ليس لديك كود؟')} <a href="${c.pack ? sub.wa() : TG_URL}" target="_blank" rel="noopener" data-tg="vault">${c.pack ? T('A parent can subscribe on WhatsApp', 'يشترك ولي الأمر عبر واتساب') : T('Motafawek on Telegram', 'قناة متفوّق على تليجرام')}</a></p></div>`;
       document.body.appendChild(o);
       const inp = o.querySelector('input'), msg = o.querySelector('.si-nmsg'), ok = o.querySelector('[data-k="ok"]'), close = () => o.remove();
       const go = async () => {
@@ -1541,6 +1541,17 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     test(v) { try { if (v !== undefined) { if (v) localStorage.setItem(SUBTEST, '1'); else localStorage.removeItem(SUBTEST); } return isOwner() && localStorage.getItem(SUBTEST) === '1'; } catch (e) { return false; } },
     on(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.on || this.test()); },
     id(g) { return 'pack_' + (g || grade()); },
+    /* the subscription contact: the site's WhatsApp with a ready message */
+    wa(text) { const n = this.cfg().wa; return n ? `https://wa.me/${n}?text=${encodeURIComponent(text || 'أريد الاشتراك في متفوّق بلس حتى نهاية الترم.')}` : TG_URL; },
+    /* friend challenges a non-subscriber may still start today (per player on this device); Infinity = no limit */
+    duels(use) {
+      if (!this.locked() || !this.cfg().duels) return Infinity;
+      const K = 'si.duelDay', me = (player() || {}).id || '-'; let m = {};
+      try { m = JSON.parse(localStorage.getItem(K) || '{}') || {}; } catch (e) {}
+      if (m.d !== today()) m = { d: today(), n: {} };
+      if (use) { m.n[me] = (m.n[me] || 0) + 1; try { localStorage.setItem(K, JSON.stringify(m)); } catch (e) {} }
+      return Math.max(0, this.cfg().duels - (m.n[me] || 0));
+    },
     has(g) { return vault.has(this.id(g)); },
     locked(g) { return this.on(g) && !this.has(g); },
     days() { return vault.days(this.id()); },

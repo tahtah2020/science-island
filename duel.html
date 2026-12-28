@@ -397,6 +397,11 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
     throw new Error('no code');
   }
 
+  /* the free plan starts SUBSCRIPTION.duels challenges a day (29 Dec 2026). A friend who opens a link, a cup sent back and Reesho are never counted */
+  const noMore = () => fail('You started 3 challenges today. Come back tomorrow, or play against Reesho now. You can always join a friend’s challenge from his link.',
+    'بدأت ٣ تحديات اليوم. تعال غدًا لتحديات جديدة، أو العب ضد ريشو الآن. وتستطيع دائمًا دخول تحدي صديقك من الرابط الذي يرسله.',
+    `<a class="btn big bot" href="duel.html?r=${Date.now()}#new">🦜 ${T('Play against Reesho', 'العب ضد ريشو')}</a>`);
+
   /* ---------- 1. choose the part: three big choices, then (if wanted) unit tiles and lesson chips ---------- */
   function chooser() {
     const me = SI.player(), g = me.grade, cur = SI.chapter();
@@ -448,10 +453,10 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
       cnt.textContent = n >= 8 ? T(`${n >= 100 ? '100+' : n} questions ready ✓ · 60 seconds`, `${n >= 100 ? '+100' : n} سؤال جاهز ✓ · ٦٠ ثانية`) : T('Too few questions here: add a unit or a lesson.', 'الأسئلة هنا قليلة: زوّد وحدة أو درس.');
       mk.disabled = bt.disabled = cb.disabled = n < 8;
       if (!db) { mk.disabled = cb.disabled = true; cnt.textContent += ' · ' + T('A friend challenge needs the internet.', 'تحدي صاحبك محتاج إنترنت.'); }
-      mk.onclick = async () => { mk.disabled = true;
-        try { const code = await create(room.ch, room.ls, lang); history.replaceState(null, '', '#d=' + code); room2(code, 'a'); }
+      mk.onclick = async () => { if (!SI.sub.duels()) return noMore(); mk.disabled = true;
+        try { const code = await create(room.ch, room.ls, lang); SI.sub.duels(true); history.replaceState(null, '', '#d=' + code); room2(code, 'a'); }
         catch (e) { console.warn(e); fail('Could not start the challenge. Check the internet and try again.', 'معرفناش نبدأ التحدي. اتأكد من النت وجرّب تاني.'); } };
-      cb.onclick = () => playCup(room);
+      cb.onclick = () => { if (!SI.sub.duels()) return noMore(); SI.sub.duels(true); playCup(room); };
       bt.onclick = () => { ga('duel_bot', { chapter: room.ch }); playBot(Object.assign({}, room, { seed: Math.floor(Math.random() * 1e9), secs: SECS })); };
     };
     draw();
@@ -697,8 +702,8 @@ input.nm{width:100%;font:800 19px Cairo,sans-serif;padding:12px;border-radius:14
         ${!SI.player() ? `<div class="card"><p class="muted">${T('Make your own player on Motafawek to keep your points.', 'اعمل لاعب ليك في متفوّق عشان نقطك تتحفظ.')}</p></div>` : ''}`);
       const mc2 = $('#mkcup2'); if (mc2) mc2.onclick = () => { stopNet(); ga('cup_from_duel', { from: 'left' }); playCup({ ch: d.ch, ls: d.ls, lang: d.lang }); };
       const ab = $('#againBot'); if (ab) ab.onclick = () => playBot({ ch: d.ch, ls: d.ls, lang: d.lang, seed: Math.floor(Math.random() * 1e9), secs: SECS });
-      const ag = $('#again'); if (ag) ag.onclick = async () => { ag.disabled = true;
-        try { const nc = await create(d.ch, d.ls, d.lang, left ? '' : d.bn); if (!left) await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); stopNet(); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
+      const ag = $('#again'); if (ag) ag.onclick = async () => { if (!SI.sub.duels()) { stopNet(); return noMore(); } ag.disabled = true;
+        try { const nc = await create(d.ch, d.ls, d.lang, left ? '' : d.bn); SI.sub.duels(true); if (!left) await fs.updateDoc(ref(code), { nx: nc, at: fs.serverTimestamp() }); stopNet(); location.hash = 'd=' + nc; location.reload(); } catch (e) { ag.disabled = false; } };
     }
     const onChange = () => {
       if (!d) return;
