@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-29', title: 'عربي الرابع: نصوص كتاب المدرسة',
+    items: [
+      { text: 'امتحان الترم في عربي الرابع بنصوص كتاب المدرسة مشكّلة، وأسئلة صواب أم خطأ أكثر (ما زال «قريبًا»)' },
+      { text: 'الطباعة: نص القراءة يبقى كاملًا في صفحة واحدة' }
+    ] },
   { date: '2026-12-29', title: 'Grade 4 term exams: answer-all instruction',
     items: [
       { text: '«أجب عن جميع الأسئلة» at the top of the Grade 4 Arabic, Math and Science exams (still «قريبًا»)' }

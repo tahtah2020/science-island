@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>متفوّق · تدريب على امتحان الترم</title>
-<link rel="stylesheet" href="common.css?v=20261229t151556">
+<link rel="stylesheet" href="common.css?v=20261229t175226">
 <style>
 body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xbox{background:rgba(255,250,240,.96);border-radius:22px;padding:24px;max-width:460px;text-align:center;color:#1f3d57;line-height:1.7}
@@ -14,9 +14,9 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 </head>
 <body>
 <main class="xbox" id="box" role="status"><p>…</p></main>
-<script src="firebase-config.js?v=20261229t151556"></script>
-<script src="chapters.js?v=20261229t151556"></script>
-<script src="common.js?v=20261229t151556"></script>
+<script src="firebase-config.js?v=20261229t175226"></script>
+<script src="chapters.js?v=20261229t175226"></script>
+<script src="common.js?v=20261229t175226"></script>
 <script>
 /* Term exams (29 Dec 2026): exam.html#<id of a TERM_EXAMS line>. The whole exam page is in locked/<id>.json, sealed (tools/lock.js --exam);
    its key comes only with a valid subscription code (vault/pack_<grade>), or to the owner signed in with Google (preview before opening).
@@ -81,7 +81,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xln i{display:block;height:34px;border-bottom:1.5px dotted #55636e}.xdt{display:inline-block;width:150px;border-bottom:2px dotted #14283a}.xnm{font-weight:700;margin:0 0 12px;overflow:hidden;white-space:nowrap}.xkh{background:#fff;color:#14283a;padding:10px 14px;border-radius:10px}.xkh small{display:block;font-size:15px;font-weight:600}
 .xurl{text-align:center;font:700 17px/1.4 Cairo,Arial,sans-serif;color:#1b6182;margin:0 0 12px}
 @media print{@page{size:A4;margin:12mm;@bottom-center{content:"motafawek.com";font:700 10pt Arial,sans-serif;color:#1b6182}}html,body{background:#fff!important}.xback,.xnv,.xpc{display:none!important}.xpr{max-width:none;padding:0}.xpp .sheet{border:0;outline:0;margin:0;padding:0;font-size:12pt;line-height:1.6}.xpp .sheet+.sheet{break-before:page}.xpp div:has(>.xkh) .sheet+.sheet{break-before:auto}
-.xpp .it,.xpp .sec,.xpp .tb,.xpp svg{break-inside:avoid}.xpp .sec,.xpp h3,.xpp .big{break-after:avoid}.xpp .tag,.xkh~.sheet+.sheet .head{display:none}.xpp .sol{background:#fff;border:1px solid #9fb0bb}.xpp .oval{print-color-adjust:exact}.xpp .ch button{min-height:0;padding-block:2px}.xln i{height:30px}.xkh{padding:0}}</style>`);
+.xpp .it,.xpp .sec,.xpp .tb,.xpp .tx,.xpp .po,.xpp svg{break-inside:avoid}.xpp p:has(+.tx){break-after:avoid}.xpp .tx+.nt{break-before:avoid}.xpp .sec,.xpp h3,.xpp .big{break-after:avoid}.xpp .tag,.xkh~.sheet+.sheet .head{display:none}.xpp .sol{background:#fff;border:1px solid #9fb0bb}.xpp .oval{print-color-adjust:exact}.xpp .ch button{min-height:0;padding-block:2px}.xln i{height:28px}.xkh{padding:0}}</style>`);
       app.insertAdjacentHTML('beforebegin', `<a class="xback" href="chapters.html">${W[5]}</a>`);
       const back = document.querySelector('.xback'), cert = () => {
         const list = app.querySelector('.list'), n = five().length; if (!list || !n || app.querySelector('.xct')) return;
