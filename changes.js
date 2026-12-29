@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-29', title: 'رابط الموقع على أوراق الامتحانات',
+    items: [
+      { text: 'كل ورقة امتحان تُطبع أو تُحفظ ملفًا من الموقع تحمل رابط الموقع' }
+    ] },
   { date: '2026-12-29', title: 'تشغيل قواعد الاشتراك للصف الخامس',
     items: [
       { text: 'تقرير ولي الأمر مرة واحدة مجانًا لغير المشترك، وتحدي الأصحاب ٣ مرات يوميًا. كلاهما غير محدود للمشترك', links: [{ label: 'صفحة الاشتراك', href: 'subscribe.html' }] }

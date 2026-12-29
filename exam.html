@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>متفوّق · تدريب على امتحان الترم</title>
-<link rel="stylesheet" href="common.css?v=20261229t063816">
+<link rel="stylesheet" href="common.css?v=20261229t111036">
 <style>
 body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xbox{background:rgba(255,250,240,.96);border-radius:22px;padding:24px;max-width:460px;text-align:center;color:#1f3d57;line-height:1.7}
@@ -14,9 +14,9 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 </head>
 <body>
 <main class="xbox" id="box" role="status"><p>…</p></main>
-<script src="firebase-config.js?v=20261229t063816"></script>
-<script src="chapters.js?v=20261229t063816"></script>
-<script src="common.js?v=20261229t063816"></script>
+<script src="firebase-config.js?v=20261229t111036"></script>
+<script src="chapters.js?v=20261229t111036"></script>
+<script src="common.js?v=20261229t111036"></script>
 <script>
 /* Term exams (29 Dec 2026): exam.html#<id of a TERM_EXAMS line>. The whole exam page is in locked/<id>.json, sealed (tools/lock.js --exam);
    its key comes only with a valid subscription code (vault/pack_<grade>), or to the owner signed in with Google (preview before opening).
@@ -50,6 +50,23 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
       } catch (e) { console.warn(e); }
       return keep.call(this, k, v);
     };
+    /* the site's address on every paper (owner, 29 Dec 2026). Exams that save a PDF build it with jsPDF (window.jspdf, loaded on demand):
+       its constructor is wrapped as it loads, and output() writes «motafawek.com» at the foot of every page first.
+       A page that prints the address itself sets window.__mtwUrl = 1 (Grade 4 Studies and the exams after it). */
+    const URL_TXT = 'motafawek.com', stamp = J => {
+      if (!J || J.__mtw) return J;
+      const W = function (...a) { const d = new J(...a), out = d.output; let done = 0;
+        d.output = function (...x) { if (!done && !window.__mtwUrl) { done = 1; try { const n = d.getNumberOfPages(), w = d.internal.pageSize.getWidth(), h = d.internal.pageSize.getHeight();
+          for (let k = 1; k <= n; k++) { d.setPage(k); d.setFont('helvetica', 'bold'); d.setFontSize(11); d.setTextColor(27, 97, 130); d.text(URL_TXT, w / 2, h - 3, { align: 'center' }); } } catch (e) { console.warn(e); } }
+          return out.apply(d, x); };
+        return d; };
+      Object.assign(W, J); W.API = J.API; W.prototype = J.prototype; W.__mtw = 1; return W;
+    };
+    if (!window.jspdf) Object.defineProperty(window, 'jspdf', { configurable: true, get: () => undefined, set(o) {
+      let J = o && o.jsPDF && stamp(o.jsPDF);
+      if (o) Object.defineProperty(o, 'jsPDF', { configurable: true, enumerable: true, get: () => J, set: v => { J = stamp(v); } });
+      Object.defineProperty(window, 'jspdf', { configurable: true, writable: true, enumerable: true, value: o });
+    } });
     window.claude = { use: async () => ({ save: ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } }) };
     document.addEventListener('DOMContentLoaded', () => {
       const en = document.documentElement.lang === 'en', L = en ? ['en', 'ar'] : ['ar'], W = N[L[0]], app = document.getElementById('app');
@@ -62,7 +79,8 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xpr{max-width:820px;margin:auto;padding:12px 16px 40px}.xpc{background:#fffaf0;color:#1f3d57;border-radius:18px;padding:16px 18px;margin:0 0 14px;font:16px/1.7 Cairo,system-ui,sans-serif}.xpc h1{font-size:24px;margin:8px 0}.xpc .xa{display:flex;flex-wrap:wrap;gap:10px}.xpc .xa[hidden]{display:none}
 .xpc button{color:#1b6182;border-color:#1b6182;background:#fff}.xpc button.x1{background:#1b6182;color:#fff}.xpp button{pointer-events:none}
 .xln i{display:block;height:34px;border-bottom:1.5px dotted #55636e}.xdt{display:inline-block;width:150px;border-bottom:2px dotted #14283a}.xnm{font-weight:700;margin:0 0 12px;overflow:hidden;white-space:nowrap}.xkh{background:#fff;color:#14283a;padding:10px 14px;border-radius:10px}.xkh small{display:block;font-size:15px;font-weight:600}
-@media print{@page{size:A4;margin:12mm}html,body{background:#fff!important}.xback,.xnv,.xpc{display:none!important}.xpr{max-width:none;padding:0}.xpp .sheet{border:0;outline:0;margin:0;padding:0;font-size:12pt;line-height:1.6}.xpp .sheet+.sheet{break-before:page}.xpp div:has(>.xkh) .sheet+.sheet{break-before:auto}
+.xurl{text-align:center;font:700 17px/1.4 Cairo,Arial,sans-serif;color:#1b6182;margin:0 0 12px}
+@media print{@page{size:A4;margin:12mm;@bottom-center{content:"motafawek.com";font:700 10pt Arial,sans-serif;color:#1b6182}}html,body{background:#fff!important}.xback,.xnv,.xpc{display:none!important}.xpr{max-width:none;padding:0}.xpp .sheet{border:0;outline:0;margin:0;padding:0;font-size:12pt;line-height:1.6}.xpp .sheet+.sheet{break-before:page}.xpp div:has(>.xkh) .sheet+.sheet{break-before:auto}
 .xpp .it,.xpp .sec,.xpp .tb,.xpp svg{break-inside:avoid}.xpp .sec,.xpp h3,.xpp .big{break-after:avoid}.xpp .tag,.xkh~.sheet+.sheet .head{display:none}.xpp .sol{background:#fff;border:1px solid #9fb0bb}.xpp .oval{print-color-adjust:exact}.xpp .ch button{min-height:0;padding-block:2px}.xln i{height:30px}.xkh{padding:0}}</style>`);
       app.insertAdjacentHTML('beforebegin', `<a class="xback" href="chapters.html">${W[5]}</a>`);
       const back = document.querySelector('.xback'), cert = () => {
@@ -109,10 +127,10 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
           P.querySelectorAll('textarea').forEach(e => { e.outerHTML = lines(Math.max(2, e.rows || 2)); });
           P.querySelectorAll('.it').forEach(e => { if (e.querySelector('input')) e.insertAdjacentHTML('beforeend', lines(3)); });
           P.querySelectorAll('input').forEach(e => { e.outerHTML = '<span class="xdt"></span>'; });
-          P.querySelector('.sheet .head').insertAdjacentHTML('afterend', `<p class="xnm">${PT.n}</p>`);
+          P.querySelector('.sheet .head').insertAdjacentHTML('afterend', `<p class="xnm">${PT.n}</p><p class="xurl" dir="ltr">${URL_TXT}</p>`);
           K.querySelectorAll('.it').forEach((e, k) => { e.querySelectorAll('.ch,.st,textarea,input,.opt').forEach(z => z.remove()); e.insertAdjacentHTML('beforeend', `<div class="sol">${sols[k]}</div>`); });
           K.querySelectorAll('.tx,.po,.oval').forEach(e => { if (!e.closest('details')) e.remove(); }); K.querySelectorAll('details').forEach(e => { const d = document.createElement('div'); d.innerHTML = e.innerHTML.replace(/<(\/?)summary/g, '<$1b'); e.replaceWith(d); });
-          K.insertAdjacentHTML('afterbegin', `<h2 class="xkh">${PT.key}: ${nm}<small>${PT.keyFor}</small></h2>`);
+          K.insertAdjacentHTML('afterbegin', `<h2 class="xkh">${PT.key}: ${nm}<small>${PT.keyFor}</small></h2><p class="xurl" dir="ltr">${URL_TXT}</p>`);
           const go = (D, t) => { q('.xpp').replaceChildren(D); document.title = `${title} - ${nm}${t}`; print(); };
           addEventListener('afterprint', () => { document.title = title; });
           q('.xpp').replaceChildren(P); q('[role=status]').textContent = PT.h; q('.xa').hidden = false;
