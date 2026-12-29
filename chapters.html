@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261229t141938">
+<link rel="stylesheet" href="common.css?v=20261229t143813">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -182,9 +182,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261229t141938"></script>
-<script src="chapters.js?v=20261229t141938"></script>
-<script src="common.js?v=20261229t141938"></script>
+<script src="firebase-config.js?v=20261229t143813"></script>
+<script src="chapters.js?v=20261229t143813"></script>
+<script src="common.js?v=20261229t143813"></script>
 <script>
 (() => {
   'use strict';
@@ -342,9 +342,17 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     b.innerHTML = `<span class="tile" aria-hidden="true">${icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(title)}</b><span class="meta"><span class="soon">${code}</span></span></span>`;
     b.onclick = askSub; return b;
   };
+  /* the final review «🔒 قريبًا» (chapters.js FINAL_SOON): one locked card, a tap shows the Telegram channel, like the locked term exams */
+  const finalSoon = SI.sub.soon(), soonCard = () => {
+    const b = document.createElement('button'), title = T('Final Review', 'المراجعة النهائية'), soon = T('🔒 Soon · قريبًا', '🔒 قريبًا'); b.type = 'button'; b.className = 'ch exam termLock';
+    b.setAttribute('aria-label', `${title}: ${T('locked, coming soon', 'مقفل، قريبًا')}`);
+    b.innerHTML = `<span class="tile" aria-hidden="true">🎯</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(title)}</b><span class="meta"><span class="soon">${soon}</span></span></span>`;
+    b.onclick = () => { SI.sfx.tick(); SI.tg.soon(title, true); }; return b;
+  };
   let revLock = false;
   SI.exams().forEach(ex => {
     const parts = SI.examParts(ex).filter(p => p.max == null && SI.chReady(p.c)); if (parts.length < (ex.minParts || 2)) return;
+    if (finalSoon && ex.final && !ex.vault) { if (!revLock) { revLock = true; $('#exams').prepend(soonCard()); } return; }
     if (subLock && ex.final && !ex.vault) { if (!revLock) { revLock = true; $('#exams').prepend(lockCard('🎯', T('Final Review', 'المراجعة النهائية'))); } return; }
     const E = (SI.prof().exams || {})[ex.id], title = T(ex.title, ex.titleAr), hall = T('Reesho’s Exam Hall', 'لجنة ريشو');
     const names = SI.examScope(ex, parts);

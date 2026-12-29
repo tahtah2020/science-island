@@ -1624,6 +1624,9 @@ window.ADVENTURES = [
    review: true = the final review of these grades is for subscribers only (owner, 29 Dec 2026), also while on is false.   exams: true = the sealed term exams of these grades are sold now (29 Dec 2026): their cards lead to subscribe.html and
    the code opens them, even while on is false and the rest stays open.   duels: friend challenges + cups a day that a non-subscriber may start (29 Dec 2026). wa: the site's WhatsApp for subscriptions.
    Code: SI.sub in common.js, codes on admin.html#locks («اشتراك»), rid «pack_<grade>» in Firestore (same rules as the other codes). */
+/* Final review «🔒 قريبًا» (owner, 29 Dec 2026: «اغلق المراجعه النهائيه» for Grade 4): in these grades the final review of every subject and track is one locked card
+   with the Telegram message, and quiz.html#exam=fr_… says «قريبًا». The owner (signed-in device) still sees and plays it. Remove the grade to open it again. */
+window.FINAL_SOON = ['g4'];
 window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has

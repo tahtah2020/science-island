@@ -1545,6 +1545,8 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     /* the final review is for subscribers only (SUBSCRIPTION.review), also while the other locks are off */
     review(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.review || this.on(g)); },
     shut(g) { return this.review(g) && !this.has(g); },
+    /* the final review of this grade is «قريبًا» for everyone but the owner (chapters.js FINAL_SOON, 29 Dec 2026) */
+    soon(g) { return (window.FINAL_SOON || []).includes(g || grade()) && !isOwner(); },
     id(g) { return 'pack_' + (g || grade()); },
     /* the subscription contact: the site's WhatsApp with a ready message */
     wa(text) { const n = this.cfg().wa; return n ? `https://wa.me/${n}?text=${encodeURIComponent(text || 'أريد الاشتراك في متفوّق بلس حتى نهاية الترم.')}` : TG_URL; },

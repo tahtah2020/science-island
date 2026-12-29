@@ -444,9 +444,9 @@ html[dir=rtl] .helpline{text-transform:none;letter-spacing:0}
   </main>
 </div>
 
-<script src="firebase-config.js?v=20261229t141938"></script>
-<script src="chapters.js?v=20261229t141938"></script>
-<script src="common.js?v=20261229t141938"></script>
+<script src="firebase-config.js?v=20261229t143813"></script>
+<script src="chapters.js?v=20261229t143813"></script>
+<script src="common.js?v=20261229t143813"></script>
 <script>
 (() => {
 'use strict';
@@ -2173,6 +2173,7 @@ async function examMain() {
   $('#title').textContent = hall; $('#subtitle').textContent = title; document.title = `${title} · ${hall}`;
   say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! مرحبًا بك في لجنة ريشو.`), 'wave');
   if (EX.vault && !SI.vault.has(EX.vault)) throw Object.assign(new Error('review closed'), { vault: EX.vault, why: (SI.vault.saved(EX.vault) || {}).until <= Date.now() ? 'expired' : 'code' });
+  if (EX.final && !EX.vault && SI.sub.soon(SI.chGrade(EX))) throw Object.assign(new Error('review soon'), { soon: true });   // chapters.js FINAL_SOON (29 Dec 2026)
   if (EX.final && !EX.vault && SI.sub.review(SI.chGrade(EX))) {   // the final review is part of the subscription (28 Dec 2026)
     await SI.sub.check();
     if (SI.sub.shut(SI.chGrade(EX))) throw Object.assign(new Error('review closed'), { pack: true, why: SI.sub.why() });
@@ -2384,6 +2385,7 @@ function vaultClosed(c, why) {
 }
 const notReady = e => {
   console.error(e);
+  if (e.soon) return notice(T('🔒 Coming soon', '🔒 قريبًا'), T('The final review of this grade opens soon. We will announce it on the Motafawek channel on Telegram.', 'ستُفتح المراجعة النهائية لهذا الصف قريبًا، وسنعلن عن موعدها في قناة متفوّق على تليجرام.'), `<a class="btn" href="chapters.html">${SI.chWords()}</a>`);
   if (e.pack) return vaultClosed(SI.sub.pack(), e.why);
   if (e.why && e.vault) return vaultClosed(SI.chapterById(e.vault), e.why);
   notice(T('Not ready yet', F('الاختبار غير جاهز الآن', 'لسه مش جاهز')), T('The questions could not be loaded. Check your connection and try again.', F('تعذّر تحميل الأسئلة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.', 'مقدرناش نحمّل الأسئلة. اتأكد من النت وجرّب تاني.')), `<a class="btn primary" href="chapters.html">${SI.chWords()}</a><button class="btn" type="button" onclick="location.reload()">${T('Try again', F('حاول مرة أخرى', 'جرّب تاني'))}</button>`);
