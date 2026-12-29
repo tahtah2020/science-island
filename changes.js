@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-29', title: 'صفحة الاشتراك وشهادة إتمام التدريب (الصف الخامس)',
+    items: [
+      { text: 'صفحة اشتراك متفوّق بلس، وكل قفل في الصف الخامس ينقل إليها' },
+      { text: 'امتحانات الترم للصف الخامس تُفتح بكود الاشتراك، ومعها شهادة إتمام التدريب', links: [{ label: 'صفحة الاشتراك', href: 'subscribe.html' }] }
+    ] },
   { date: '2026-12-29', title: 'تحليل اليوم في لوحة الأدمن',
     items: [
       { text: 'تبويب «📊 تحليل اليوم»: أكثر الصفوف دخولًا وتفاعلًا، والمواد والمسار والساعات والوحدات، لليوم والأيام الستة السابقة، دون أسماء.' },
