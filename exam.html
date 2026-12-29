@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>متفوّق · تدريب على امتحان الترم</title>
-<link rel="stylesheet" href="common.css?v=20261229t040254">
+<link rel="stylesheet" href="common.css?v=20261229t040838">
 <style>
 body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xbox{background:rgba(255,250,240,.96);border-radius:22px;padding:24px;max-width:460px;text-align:center;color:#1f3d57;line-height:1.7}
@@ -14,14 +14,14 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 </head>
 <body>
 <main class="xbox" id="box" role="status"><p>…</p></main>
-<script src="firebase-config.js?v=20261229t040254"></script>
-<script src="chapters.js?v=20261229t040254"></script>
-<script src="common.js?v=20261229t040254"></script>
+<script src="firebase-config.js?v=20261229t040838"></script>
+<script src="chapters.js?v=20261229t040838"></script>
+<script src="common.js?v=20261229t040838"></script>
 <script>
 /* Term exams (29 Dec 2026): exam.html#<id of a TERM_EXAMS line>. The whole exam page is in locked/<id>.json, sealed (tools/lock.js --exam);
    its key comes only with a valid subscription code (vault/pack_<grade>), or to the owner signed in with Google (preview before opening).
    Print: an exam page without its own print button ([data-pr]) gets one from inside().
-   The opened page takes the place of this one. The owner's notice is shown before EVERY start and every print. */
+   The opened page takes the place of this one. The owner's notice is shown once on a device, when the first exam is opened. */
 (() => {
   const id = decodeURIComponent(location.hash.slice(1)), e = (window.TERM_EXAMS || []).find(x => x.id === id), T = SI.T, box = document.getElementById('box');
   const NOTICE = {
@@ -98,19 +98,15 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
         }).catch(e => { console.warn(e); q('[role=status]').textContent = PT.no; });
       }
       new MutationObserver(show).observe(app, { childList: true }); show();
-      let pass = null;
-      addEventListener('click', ev => {
-        const b = ev.target.closest && ev.target.closest('#app [data-m],#app [data-pr]'); if (!b) return;
-        if (pass === b) { pass = null; return; }
-        ev.preventDefault(); ev.stopImmediatePropagation();
-        const o = document.createElement('div'); o.className = 'xnv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'xnh');
-        o.innerHTML = `<div class="xn"><h2 id="xnh">${W[0]}</h2>${txt}<div class="xa"><button class="x1" type="button">${W[3]}</button><button class="x0" type="button">${W[4]}</button></div></div>`;
-        document.body.append(o); const [ok, no] = o.querySelectorAll('button');
-        const shut = () => { o.remove(); b.focus(); };
-        ok.onclick = () => { o.remove(); pass = b; b.click(); }; no.onclick = shut;
-        o.onkeydown = k => { if (k.key === 'Escape') shut(); if (k.key === 'Tab') { k.preventDefault(); (document.activeElement === ok ? no : ok).focus(); } };
-        ok.focus({ preventScroll: true });
-      }, true);
+      /* the notice: ONCE on a device, when the first exam is opened (owner, 29 Dec 2026), not at every exam, start or print */
+      const SEEN = 'si.examNotice'; let seen = false; try { seen = !!localStorage.getItem(SEEN); } catch (e) {}
+      if (seen) return;
+      const o = document.createElement('div'); o.className = 'xnv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'xnh');
+      o.innerHTML = `<div class="xn"><h2 id="xnh">${W[0]}</h2>${txt}<div class="xa"><button class="x1" type="button">${W[3]}</button><button class="x0" type="button">${W[4]}</button></div></div>`;
+      document.body.append(o); const [ok, no] = o.querySelectorAll('button');
+      ok.onclick = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} o.remove(); }; no.onclick = () => { location.href = 'chapters.html'; };
+      o.onkeydown = k => { if (k.key === 'Tab') { k.preventDefault(); (document.activeElement === ok ? no : ok).focus(); } };
+      ok.focus({ preventScroll: true });
     });
   }
   (async () => {
