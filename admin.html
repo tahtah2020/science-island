@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261229t040838">
+<link rel="stylesheet" href="common.css?v=20261229t041324">
 <style>
 /* Owner's page: students, backup, photos and the newest changes. */
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -27,7 +27,15 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
 .bar .btn[aria-pressed="true"]{background:var(--primary);color:#fff;box-shadow:0 4px 0 var(--primary-d)}
 .bar select{font:inherit;font-weight:800;font-size:15px;border:3px solid var(--line);border-radius:14px;padding:6px 10px;background:#fff;color:var(--navy)}
 .sum{font-weight:800;font-size:14.5px;color:var(--ink)}
-#panel[data-tab="locks"]>:not(.locks),#panel:not([data-tab="locks"])>.locks{display:none}
+#panel[data-tab="locks"]>:not(.locks),#panel:not([data-tab="locks"])>.locks,#panel[data-tab="stats"]>:not(.stats),#panel:not([data-tab="stats"])>.stats{display:none}
+#panel>#bkMsg:not([hidden]){display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 12px}
+.tile{background:#fff;border:2px solid var(--line);border-inline-start:8px solid var(--c);border-radius:16px;padding:8px 14px}.tile b{display:block;font-size:30px;font-weight:900;line-height:1.3}.tile span{font-weight:800;font-size:14px;color:var(--ink)}
+.stGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.stBox{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0}.stBox h3{margin:0;font-size:17px;font-weight:900}.stBox .hint{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink)}
+.hb{display:grid;grid-template-columns:118px 1fr 78px;gap:8px;align-items:center;min-height:32px;font-weight:800;font-size:14px}.hb i{display:block;height:18px;min-width:3px;border-radius:4px 0 0 4px;background:var(--c)}.hb b{font-weight:900;white-space:nowrap}.hb.few{opacity:.55}
+.hrs{display:flex;align-items:flex-end;gap:2px;height:130px;direction:ltr;border-bottom:2px solid var(--line)}.hrs i{flex:1;background:#257de0;border-radius:4px 4px 0 0}.hrl{display:flex;direction:ltr;font-size:12px;font-weight:800;color:var(--ink)}.hrl span{flex:1 1 0;width:0;white-space:nowrap}
+.lead{background:#fff7dc;border:2px solid #f2d27a;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-weight:800;line-height:1.8}
 .hud .pill[aria-current="page"]{background:var(--primary);color:#fff}
 .vin{font:inherit;font-weight:800;border:3px solid var(--line);border-radius:14px;padding:6px 10px;min-width:150px;background:#fff;color:var(--navy)}.vin.n{min-width:0;width:78px}
 .vc{font-family:"Nunito",monospace;font-weight:900;letter-spacing:1px;direction:ltr;unicode-bidi:isolate;background:#e3f1f7;border-radius:8px;padding:1px 8px}
@@ -57,6 +65,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <span class="pill" id="whoIn"></span>
       <button class="pill" type="button" id="out" style="border:0;cursor:pointer;font:inherit;font-weight:800">خروج</button>
       <a class="pill" id="tabMain" href="#main">👨‍🎓 الطلاب</a>
+      <a class="pill" id="tabStats" href="#stats">📊 تحليل اليوم</a>
       <a class="pill" id="tabLocks" href="#locks">🔒 الأجزاء المقفلة</a>
       <button class="pill" type="button" id="bkGo" style="display:none;border:0;cursor:pointer;font-family:inherit">💾 نسخة احتياطية</button>
       <a class="pill" href="progress.html">لوحة المتابعة</a>
@@ -97,6 +106,12 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       <div style="overflow:auto"><table class="kids" id="kidsTable" hidden><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>المسار</th><th>المستوى</th><th>النقاط</th><th>آخر نشاط</th><th>الشهادات</th><th>أسئلة للمراجعة</th><th></th></tr></thead><tbody></tbody></table></div>
       <p class="msg" id="kidsMsg" role="status"></p>
     </section>
+    <section class="card stats" id="statsAdmin">
+      <h2>📊 تحليل طلاب اليوم</h2>
+      <div class="bar"><select id="stDay" aria-label="اليوم"></select><button class="btn" type="button" id="stGo">تحديث</button></div>
+      <p class="msg" id="stMsg" role="status"></p>
+      <div id="stOut"></div>
+    </section>
     <section class="card locks" id="vaultAdmin">
       <h2>🔑 أكواد الأجزاء المقفلة</h2>
       <p>كل كود لطالب واحد: كود «الاشتراك» يفتح كل مواد الصف، وأي كود آخر يفتح جزءًا واحدًا، حتى تاريخ انتهائه، وعلى عدد محدود من الأجهزة.</p>
@@ -135,10 +150,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261229t040838"></script>
-<script src="chapters.js?v=20261229t040838"></script>
-<script src="changes.js?v=20261229t040838"></script>
-<script src="common.js?v=20261229t040838"></script>
+<script src="firebase-config.js?v=20261229t041324"></script>
+<script src="chapters.js?v=20261229t041324"></script>
+<script src="changes.js?v=20261229t041324"></script>
+<script src="common.js?v=20261229t041324"></script>
 <script>
 (async () => {
   'use strict';
@@ -251,6 +266,58 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   $('#kidsFull').onclick = () => { if (confirm('القراءة الكاملة تقرأ كل ملفات الطلاب (نحو ٨٧٠ قراءة من الحصة اليومية المجانية ٥٠ ألفاً). تكمل؟')) loadKids(true); };
   ['kidsGrade', 'kidsDay', 'kidsFind', 'kidsSort'].forEach(id => $('#' + id).addEventListener('input', drawKids));
 
+  /* ---------- «تحليل اليوم» (29 Dec 2026, owner): which grades came in and how much they did on one day. Totals only, no names.
+     Reads only the progress files saved since the start of the chosen day (about one read per child of that day).
+     «دخل» = same count as the students list (last save or a finished activity on that day); «نشاط» = one entry of profile.log. ---------- */
+  const ST_C = { g3: '#257de0', g4: '#f47230', g5: '#00b894', g6: '#f2a600', p1: '#ee7fac', p2: '#008a17', p3: '#6a4ce2', g1: '#ec4647', g2: '#8a8f98' };
+  let stFrom = Infinity, stRows = [], stSeen = false;
+  const nf = (n, d = 0) => Number(n).toLocaleString('ar-EG', { maximumFractionDigits: d });
+  function openStats() {
+    if (stSeen) return; stSeen = true;
+    $('#stDay').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return `<option value="${dayKey(d.getTime())}">${i === 0 ? 'اليوم · ' : i === 1 ? 'أمس · ' : ''}${d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' })}</option>`; }).join('');
+    $('#stDay').onchange = () => stats(false); $('#stGo').onclick = () => stats(true); stats(true);
+  }
+  async function stats(fresh) {
+    const day = $('#stDay').value, [y, m, d] = day.split('-').map(Number), from = new Date(y, m - 1, d).getTime(), msg = t => { $('#stMsg').textContent = t; };
+    $('#stGo').disabled = $('#stDay').disabled = true;
+    try {
+      if (fresh || from < stFrom) {
+        msg('جاري القراءة…');
+        const ss = await fs.getDocsFromServer(fs.query(fs.collection(db, 'progress'), fs.where('at', '>=', fs.Timestamp.fromMillis(from))));
+        stRows = ss.docs.map(x => { const v = x.data(), P = SI.sync.unpack(v).prof; return { name: String((P.nm && P.nm.n) || v.name || '').trim(), grade: v.grade || '', track: v.track, at: v.at && v.at.toMillis ? v.at.toMillis() : 0, log: Array.isArray(P.log) ? P.log : [] }; }).filter(k => k.name && k.name.toLowerCase() !== 'admin');
+        stFrom = from;
+      }
+      msg(''); drawStats(day);
+    } catch (e) { console.warn(e); msg(`تعذّر التحميل. سبب العطل: ${(e && (e.code || e.message)) || 'غير معروف'}`); }
+    $('#stGo').disabled = $('#stDay').disabled = false;
+  }
+  function drawStats(day) {
+    const K = stRows.map(k => ({ grade: k.grade, track: k.track, at: k.at, acts: k.log.filter(e => dayKey(+e.t) === day) })).filter(k => k.acts.length || dayKey(k.at) === day);
+    if (!K.length) { $('#stOut').innerHTML = '<p class="lead">لا يوجد طلاب في هذا اليوم.</p>'; return; }
+    const FULL = { g1: 'الأول الابتدائي', g2: 'الثاني الابتدائي', g3: 'الثالث الابتدائي', g4: 'الرابع الابتدائي', g5: 'الخامس الابتدائي', g6: 'السادس الابتدائي', p1: 'الأول الإعدادي', p2: 'الثاني الإعدادي', p3: 'الثالث الإعدادي' };
+    const sum = L => { const a = L.flatMap(k => k.acts), q = a.filter(e => e.of > 0 && e.ok != null && e.ok <= e.of); return { n: L.length, on: L.filter(k => k.acts.length).length, a: a.length, avg: a.length / (L.length || 1), of: q.reduce((s, e) => s + e.of, 0), ok: q.reduce((s, e) => s + e.ok, 0) }; };
+    const G = [...new Set(K.map(k => k.grade))].map(g => Object.assign({ id: g, name: FULL[g] || g || 'غير محدد', c: ST_C[g] || '#8a8f98' }, sum(K.filter(k => k.grade === g))));
+    const T = sum(K), MIN = 5, pct = x => x.of ? nf(x.ok / x.of * 100) + '٪' : '—';
+    const byN = G.slice().sort((a, b) => b.n - a.n), byA = G.slice().sort((a, b) => (b.n >= MIN) - (a.n >= MIN) || b.avg - a.avg);
+    const bars = (L, val, lab, few) => { const mx = Math.max(...L.map(val), 1e-9); return L.map(x => `<div class="hb${few && x.n < MIN ? ' few' : ''}" style="--c:${x.c}" title="${esc(x.name)}: ${lab(x)}"><span>${esc(x.name)}</span><i style="width:${val(x) / mx * 100}%"></i><b>${lab(x)}</b></div>`).join(''); };
+    const count = f => { const M = {}; K.forEach(k => k.acts.forEach(e => { const id = f(e, k); if (id) M[id] = (M[id] || 0) + 1; })); return Object.entries(M).sort((a, b) => b[1] - a[1]); };
+    const subj = id => ((window.SUBJECTS || []).find(s => s.id === id) || {}).titleAr || id;
+    const S = count(e => e.sj).map(([id, n]) => ({ name: subj(id), n, c: '#257de0' })), U = count(e => e.ch).slice(0, 8);
+    const TR = [['عربي', 'ar', '#f47230'], ['لغات', 'lang', '#257de0']].map(([name, id, c]) => Object.assign({ name, c }, sum(K.filter(k => (k.track === 'ar' ? 'ar' : 'lang') === id))));
+    const H = Array(24).fill(0); K.forEach(k => k.acts.forEach(e => H[new Date(+e.t).getHours()]++)); const hm = Math.max(...H, 1), hr = h => `${nf(h % 12 || 12)} ${h < 12 ? 'ص' : 'م'}`;
+    const box = (t, h, b) => `<div class="stBox"><h3>${t}</h3><p class="hint">${h}</p>${b}</div>`, best = byA[0], pk = H.indexOf(Math.max(...H));
+    $('#stOut').innerHTML = `<div class="tiles">${[['دخلوا الموقع', nf(T.n), '#257de0'], ['أكملوا نشاطًا واحدًا على الأقل', nf(T.on), '#00b894'], ['كل الأنشطة المكتملة', nf(T.a), '#f47230'], ['متوسط الأنشطة لكل طالب', nf(T.avg, 1), '#6a4ce2'], ['صح من أول مرة', pct(T), '#f2a600']].map(([l, v, c]) => `<div class="tile" style="--c:${c}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      <p class="lead">🚪 الأكثر دخولًا: ${esc(byN[0].name)} (${nf(byN[0].n)} طالب، ${nf(byN[0].n / T.n * 100)}٪ من الكل).${best.n >= MIN && best.a ? `<br>🔥 الأكثر تفاعلًا: ${esc(best.name)} (${nf(best.avg, 1)} نشاط لكل طالب).` : ''}${T.a ? `<br>🕐 أنشط ساعة: ${hr(pk)}.` : ''}</p>
+      <div class="stGrid">${box('عدد الطلاب في كل صف', 'من دخل الموقع في هذا اليوم', bars(byN, x => x.n, x => nf(x.n)))}
+      ${box('تفاعل كل صف', `متوسط الأنشطة المكتملة لكل طالب دخل. الصف الباهت فيه أقل من ${nf(MIN)} طلاب، فلا يدخل في الترتيب`, bars(byA, x => x.avg, x => nf(x.avg, 1), true))}
+      ${box('المواد', 'عدد الأنشطة المكتملة', S.length ? bars(S, x => x.n, x => nf(x.n)) : '—')}
+      ${box('المسار', 'عدد الطلاب', bars(TR, x => x.n, x => nf(x.n)))}
+      ${box('ساعات النشاط', 'عدد الأنشطة المكتملة في كل ساعة، بتوقيت جهازك', `<div class="hrs">${H.map((n, h) => `<i style="height:${n / hm * 100}%" title="${hr(h)}: ${nf(n)}"></i>`).join('')}</div><div class="hrl">${H.map((_, h) => `<span>${h % 6 ? '' : hr(h)}</span>`).join('')}</div>`)}
+      ${box('أكثر الوحدات نشاطًا', 'عدد الأنشطة المكتملة', U.length ? `<table class="kids" style="font-size:13.5px"><tbody>${U.map(([id, n]) => { const c = SI.chapterById(id) || {}; return `<tr><td style="white-space:normal">${esc(c.titleAr || c.title || id)}<br><small>${esc(subj(c.subject || 'science'))} · ${esc(FULL[c.grade || 'g5'] || '')}</small></td><td><b>${nf(n)}</b></td></tr>`; }).join('')}</tbody></table>` : '—')}</div>
+      <div class="stBox" style="margin-top:12px;overflow:auto"><h3>كل الأرقام</h3><table class="kids"><thead><tr><th>الصف</th><th>دخلوا</th><th>أكملوا نشاطًا</th><th>الأنشطة</th><th>لكل طالب</th><th>صح من أول مرة</th></tr></thead><tbody>${byN.map(x => `<tr><td>${esc(x.name)}</td><td>${nf(x.n)}</td><td>${nf(x.on)}</td><td>${nf(x.a)}</td><td>${nf(x.avg, 1)}</td><td>${pct(x)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="hint sum">يشمل الطلاب المحفوظ تقدّمهم على الإنترنت فقط.${day !== dayKey(Date.now()) ? ' في الأيام السابقة لا يظهر من دخل دون إكمال نشاط ثم عاد في يوم لاحق.' : ''}</p>`;
+  }
+
   /* ---------- «نسخة احتياطية» (22 Dec 2026): read everything the rules let the owner list and save it as one JSON file on this device.
      Always from the server (getDocsFromServer): getDocs answers with an empty list when offline and the file would look complete.
      Any error stops it without a file; a group the published rules refuse is named in the message and in the file (`refused`).
@@ -261,17 +328,21 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
   $('#bkGo').onclick = async () => {
     if (!confirm(bkLast() + '\n\nالملف فيه بيانات أطفال، فاحفظه في مكان خاص.\n\nالنسخة تقرأ كل الملفات (آلاف القراءات، وما زاد على الحد المجاني اليومي يُحاسب عليه بسنتات قليلة). تكمل؟')) return;
     const b = $('#bkGo'), msg = (t, bad) => { $('#bkMsg').hidden = false; $('#bkMsg').textContent = t; $('#bkMsg').style.color = bad ? '#b42318' : 'var(--ink)'; }, PAGE = 200;
-    b.disabled = true;
+    b.disabled = true; msg('جاري القراءة…'); $('#bkMsg').scrollIntoView({ block: 'center' });
     const plain = v => v && typeof v.toDate === 'function' ? { __ts: v.toDate().toISOString() }
       : Array.isArray(v) ? v.map(plain)
       : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v;
-    const parts = [], counts = {}, refused = [];
+    const parts = [], counts = {}, refused = [], failed = [];
     let total = 0;
     const read = async (group, path) => {
       const col = fs.collection(db, ...path); let last = null;
       for (;;) {
         const c = [fs.orderBy(fs.documentId()), fs.limit(PAGE)]; if (last) c.splice(1, 0, fs.startAfter(last));
-        const ss = await fs.getDocsFromServer(fs.query(col, ...c));
+        let ss;
+        for (let n = 1; ; n++) {   // a slow or dropped connection: three tries, except when the rules refuse
+          try { ss = await fs.getDocsFromServer(fs.query(col, ...c)); break; }
+          catch (e) { if (n >= 3 || (e && e.code === 'permission-denied')) { if (e) e.group = group; throw e; } await new Promise(r => setTimeout(r, 1500 * n)); }
+        }
         ss.docs.forEach(d => { parts.push((total ? ',\n' : '') + JSON.stringify({ path: path.join('/') + '/' + d.id, data: plain(d.data()) })); total++; });
         counts[group] = (counts[group] || 0) + ss.docs.length;
         msg(`جاري القراءة… ${total} ملف`);
@@ -293,20 +364,20 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
       ];
       for (const [group, paths] of jobs) {
         try { for (let i = 0; i < paths.length; i += 6) await Promise.all(paths.slice(i, i + 6).map(p => read(group, p))); }
-        catch (e) { if (group !== 'progress' && e && e.code === 'permission-denied') refused.push(group); else throw e; }
+        catch (e) { if (group !== 'progress' && e && e.code === 'permission-denied') refused.push(group); else if (group !== 'progress') failed.push(`${group} (${(e && e.code) || 'error'})`); else throw e; }
       }
       if (!counts.progress) throw new Error('no progress files');
       const now = new Date(), name = `motafawek-backup_${dayKey(now.getTime())}_${String(now.getHours()).padStart(2, '0')}-${String(now.getMinutes()).padStart(2, '0')}.json`;
-      const head = JSON.stringify({ v: 1, project: window.FIREBASE_CONFIG.projectId, made: now.toISOString(), total, counts, refused });
+      const head = JSON.stringify({ v: 1, project: window.FIREBASE_CONFIG.projectId, made: now.toISOString(), total, counts, refused, failed });
       const blob = new Blob([head.slice(0, -1) + ',"docs":[\n', ...parts, '\n]}\n'], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      try { localStorage.setItem(BK, JSON.stringify({ t: now.getTime(), n: total })); } catch (e) {}
+      if (!failed.length) try { localStorage.setItem(BK, JSON.stringify({ t: now.getTime(), n: total })); } catch (e) {}
       b.title = bkLast();
-      msg(`✅ تم. ${total} ملف، منها ${counts.progress} طالب. الحجم ${(blob.size / 1048576).toFixed(1)} ميجا. ستجد الملف في مجلد التنزيلات.` + (refused.length ? ` لم تسمح القواعد بقراءة: ${refused.join('، ')}.` : ''));
+      msg(`${failed.length ? '⚠️ نُزّل الملف لكنه ناقص.' : '✅ تم.'} ${total} ملف، منها ${counts.progress} طالب. الحجم ${(blob.size / 1048576).toFixed(1)} ميجا. ستجد الملف في مجلد التنزيلات.` + (refused.length ? ` لم تسمح القواعد بقراءة: ${refused.join('، ')}.` : '') + (failed.length ? ` تعذّرت قراءة: ${failed.join('، ')}.` : ''), failed.length > 0);
     } catch (e) {
       console.warn(e);
-      msg('لم تكتمل النسخة ولم يُنزَّل أي ملف. تأكد من الإنترنت ثم أعد المحاولة.', true);
+      msg(`لم تكتمل النسخة ولم يُنزَّل أي ملف. توقفت عند ${total} ملف. سبب العطل: ${(e && (e.code || e.message)) || 'غير معروف'}${e && e.group ? ' · ' + e.group : ''}`, true);
     }
     b.disabled = false;
   };
@@ -464,7 +535,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     $('#subTest').checked = SI.sub.test(); $('#subTest').onchange = e => { SI.sub.test(e.target.checked); };
     /* tabs of the top bar: #locks shows the closed parts, anything else the students, photos and changes; the codes are read only when the tab opens */
     let read = false;
-    const tab = () => { const on = location.hash === '#locks'; $('#panel').dataset.tab = on ? 'locks' : 'main'; [['#tabLocks', on], ['#tabMain', !on]].forEach(([q, x]) => { if (x) $(q).setAttribute('aria-current', 'page'); else $(q).removeAttribute('aria-current'); }); if (on && !read) { read = true; load(); } window.scrollTo(0, 0); };
+    const tab = () => { const on = location.hash === '#locks', st = location.hash === '#stats'; $('#panel').dataset.tab = on ? 'locks' : st ? 'stats' : 'main'; if (st) openStats(); [['#tabLocks', on], ['#tabStats', st], ['#tabMain', !on && !st]].forEach(([q, x]) => { if (x) $(q).setAttribute('aria-current', 'page'); else $(q).removeAttribute('aria-current'); }); if (on && !read) { read = true; load(); } window.scrollTo(0, 0); };
     addEventListener('hashchange', tab); tab();
   })();
 
