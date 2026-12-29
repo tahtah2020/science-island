@@ -33,7 +33,23 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     if (code) document.getElementById('cd').onclick = () => SI.sub.ask(() => location.reload());
   };
   /* runs inside the opened exam: the notice, the way back, and saving files (the exams ask window.claude for it) */
-  function inside(N, RAW) {
+  function inside(N, RAW, ME) {
+    /* «شهادة إتمام التدريب» (29 Dec 2026): a model counts when it is handed in as an exam with 10 answers or more. Kept per student in si.examDone
+       { player: { exam: [0, 2, …] } }; with all five, the exam's home shows the certificate (drawn by chapters.html#cert=<exam>). */
+    const DK = 'si.examDone', five = () => { try { return (JSON.parse(localStorage.getItem(DK) || '{}')[ME.p] || {})[ME.id] || []; } catch (e) { return []; } };
+    const keep = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      try {
+        const now = k !== DK && String(v).includes('"done":1') && JSON.parse(v), old = now && now.a ? (JSON.parse(this.getItem(k) || '{}') || {}).a || {} : null;
+        if (old) for (const i of '01234') {
+          const x = now.a[i], o = old[i];
+          if (!x || !x.done || x.m !== 'exam' || (o && o.done) || five().includes(+i)) continue;
+          if (Object.values(x.a || {}).filter(y => y != null && y !== '' && JSON.stringify(y) !== '{}' && JSON.stringify(y) !== '[]').length < 10) continue;
+          const all = JSON.parse(this.getItem(DK) || '{}') || {}, me = all[ME.p] = all[ME.p] || {}; (me[ME.id] = me[ME.id] || []).push(+i); keep.call(this, DK, JSON.stringify(all));
+        }
+      } catch (e) { console.warn(e); }
+      return keep.call(this, k, v);
+    };
     window.claude = { use: async () => ({ save: ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } }) };
     document.addEventListener('DOMContentLoaded', () => {
       const en = document.documentElement.lang === 'en', L = en ? ['en', 'ar'] : ['ar'], W = N[L[0]], app = document.getElementById('app');
@@ -49,7 +65,13 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 @media print{@page{size:A4;margin:12mm}html,body{background:#fff!important}.xback,.xnv,.xpc{display:none!important}.xpr{max-width:none;padding:0}.xpp .sheet{border:0;outline:0;margin:0;padding:0;font-size:12pt;line-height:1.6}.xpp .sheet+.sheet{break-before:page}.xpp div:has(>.xkh) .sheet+.sheet{break-before:auto}
 .xpp .it,.xpp .sec,.xpp .tb,.xpp svg{break-inside:avoid}.xpp .sec,.xpp h3,.xpp .big{break-after:avoid}.xpp .tag,.xkh~.sheet+.sheet .head{display:none}.xpp .sol{background:#fff;border:1px solid #9fb0bb}.xpp .oval{print-color-adjust:exact}.xpp .ch button{min-height:0;padding-block:2px}.xln i{height:30px}.xkh{padding:0}}</style>`);
       app.insertAdjacentHTML('beforebegin', `<a class="xback" href="chapters.html">${W[5]}</a>`);
-      const back = document.querySelector('.xback'), show = () => { addPrint(); back.hidden = !app.querySelector('[data-m],[data-c]'); back.style.display = back.hidden ? 'none' : ''; };
+      const back = document.querySelector('.xback'), cert = () => {
+        const list = app.querySelector('.list'), n = five().length; if (!list || !n || app.querySelector('.xct')) return;
+        const c = document.createElement('div'); c.className = 'card xct'; c.style.cssText = 'margin-top:14px;text-align:center';
+        c.innerHTML = n >= 5 ? `<p><b>${en ? 'You finished the five models.' : 'أتممت النماذج الخمسة.'}</b></p><a class="wa" style="background:#1b6182" href="chapters.html#cert=${ME.id}">🎓 ${en ? 'Your certificate' : 'شهادة إتمام التدريب'}</a>`
+          : `<p style="margin:0">🎓 ${en ? `Finished: ${n} of 5 models. Finish all five to get your certificate.` : `أتممت ${'٠١٢٣٤'[n]} من ٥ نماذج. أكملها لتحصل على شهادة إتمام التدريب.`}</p>`;
+        list.after(c);
+      }, show = () => { addPrint(); cert(); back.hidden = !app.querySelector('[data-m],[data-c]'); back.style.display = back.hidden ? 'none' : ''; };
       /* Print (owner, 29 Dec 2026: in every exam). An exam page without its own print button gets one here: a second copy of the exam runs in a hidden frame
          with an empty memory (the pupil's answers are not touched), its paper and its model answers (training, #mb) are copied, and the browser prints them. */
       const PT = en ? { b: 'Print', w: 'Preparing the paper…', t: 'Print ', p: 'Print the exam paper', k: 'Print the model answers (for the parent or the teacher)', h: 'Choose “Save as PDF” in the print window to keep a file. If the print window does not open, open the site in Chrome or Safari.', key: 'Model answers', keyFor: 'For the parent or the teacher', no: 'The paper could not be prepared. Try again.', n: 'Name: ..........................................................', m: 'Models' }
@@ -121,7 +143,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     try {
       const html = await SI.vault.exam(SI.sub.id(e.grade), id);
       SI.ga('exam_open', { exam: id });
-      const add = `<script>(${inside})(${JSON.stringify(NOTICE)}, ${JSON.stringify(html).replace(/</g, '\\u003c')})<\/script>`;
+      const add = `<script>(${inside})(${JSON.stringify(NOTICE)}, ${JSON.stringify(html).replace(/</g, '\\u003c')}, ${JSON.stringify({ id, p: (SI.player() || {}).id || '-' })})<\/script>`;
       document.open(); document.write(html.replace(/<\/head>|<body[^>]*>|<style/i, m => add + m)); document.close();
     } catch (x) {
       console.warn(x);

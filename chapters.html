@@ -380,6 +380,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   render();
   document.addEventListener('si-vault', () => location.reload(), { once: true });
   SI.vault.warn(); SI.sub.warn();
+  { const m = /^#cert=(\w+)$/.exec(location.hash); if (m) { history.replaceState(null, '', location.pathname); SI.trainCert(m[1]); } }
 
   /* one-time notice (19 Dec 2026): tells each child he/she can add a photo on the Stars page (approved by the owner first) */
   (function photoNote() {

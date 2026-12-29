@@ -2240,7 +2240,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     return certFontsP;
   }
   /* who = { name, grade, g } of another child (parent page); date = when it was earned (default today); pct null = gold from 3 stars */
-  async function certCanvas({ ch, pct, kind = 'land', lang, who, date }) {
+  async function certCanvas({ ch, pct, kind = 'land', lang, who, date, train }) {
     const L = CERT_LAY[kind], lvl = lvOf(pct) || 'silver', AR = (lang || (isAr() ? 'ar' : 'en')) === 'ar', t = (en, ar) => (AR ? ar : en), p = who || player() || {}, c = ch || chapterById(prof().cur);
     const cv = document.createElement('canvas'); cv.width = L.w; cv.height = L.h; const x = cv.getContext('2d'), W = L.w, H = L.h, Y = L.y;
     await certFonts();
@@ -2258,21 +2258,27 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     const GR = GRADES[p.grade || grade()] || GRADES.g5, sj = subjectById(chSubject(c)) || subject(), sjn = sj ? t(sj.title, sj.titleAr || sj.title) : '';
     const chTxt = AR ? (c.titleAr || c.title) : c.title, name = (p.name || '').trim();
     const [rx, ry, rw] = L.ribbon;
-    fit(t('Certificate of Achievement', 'شهادة تقدير'), W * (AR ? .07 : .062), ry - .004, rw, navy, 900, rx);
+    fit(train ? t('Certificate of Completion', 'شهادة إتمام') : t('Certificate of Achievement', 'شهادة تقدير'), W * (AR ? .07 : .062), ry - .004, rw, navy, 900, rx);
     fit(t('This certificate is proudly awarded to', 'تُمنح هذه الشهادة بكل فخر إلى'), W * .028, Y.to, L.wide, soft, 700);
     fit(name || t('Our champion', 'بطلنا'), W * (AR ? .09 : .078), Y.name, L.wide, navy);
     rule(Y.rule, L.wlow * .8);
-    fit(t('for successfully completing the questions of', g('لإتمامه أسئلة', 'لإتمامها أسئلة')), W * .028, Y.for, L.wlow, soft, 700);
+    fit(train ? t('for completing the practice for', g('لإتمامه التدريب على', 'لإتمامها التدريب على')) : t('for successfully completing the questions of', g('لإتمامه أسئلة', 'لإتمامها أسئلة')), W * .028, Y.for, L.wlow, soft, 700);
     fit(`«${chTxt}»`, W * .05, Y.ch, L.wlow, accent);
     fit(`${sjn}  ·  ${t(GR[0], GR[1])}`, W * .027, Y.sub, L.wlow, soft, 700);
-    fit(pct == null ? t(`with a grade of ${word}`, `${g('وحصل', 'وحصلت')} على تقدير ${word}`) : t(`with a grade of ${word} (${pc})`, `${g('وحصل', 'وحصلت')} على تقدير ${word} بنسبة ${pc}`), W * .036, Y.grade, L.wlow, navy);
-    const [sx, sy, sr] = L.stamp; x.direction = 'ltr'; fit(pc, W * .03, sy, sr * 1.7, accent, 900, sx);
+    if (train) fit(t('Five exam models', 'خمسة نماذج للامتحان'), W * .036, Y.grade, L.wlow, navy);
+    else fit(pct == null ? t(`with a grade of ${word}`, `${g('وحصل', 'وحصلت')} على تقدير ${word}`) : t(`with a grade of ${word} (${pc})`, `${g('وحصل', 'وحصلت')} على تقدير ${word} بنسبة ${pc}`), W * .036, Y.grade, L.wlow, navy);
+    const [sx, sy, sr] = L.stamp; x.direction = 'ltr'; fit(train ? '✓' : pc, W * .03, sy, sr * 1.7, accent, 900, sx);
     const d = date ? new Date(date) : new Date(), ds = d.toLocaleDateString(AR ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
     fit(ds, W * .024, Y.foot, .2, soft, 700, .665);
     fit('motafawek.com', W * .024, Y.foot, .2, soft, 800, .335);
     return new Promise(r => cv.toBlob(r, 'image/png'));
   }
-  function certDialog({ ch, pct, who, date }) {
+  /* the certificate of the five term-exam models (exam.html, chapters.html#cert=<exam id>); no mark on it: many of these exams give none */
+  function trainCert(id) {
+    const e = (window.TERM_EXAMS || []).find(x => x.id === id), p = player(); let m = {}; try { m = JSON.parse(localStorage.getItem('si.examDone') || '{}'); } catch (x) {}
+    if (e && p && ((m[p.id] || {})[id] || []).length >= 5) certDialog({ ch: { id, subject: e.subject, grade: e.grade, title: 'Term exam', titleAr: 'امتحان الترم الأول' }, pct: null, train: true });
+  }
+  function certDialog({ ch, pct, who, date, train }) {
     if (!lvOf(pct)) return;
     const T = who ? (en, ar) => ar : T0;   // the parent page is Arabic
     const o = document.createElement('div'); o.setAttribute('role', 'dialog');
@@ -2293,18 +2299,18 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     async function make() {
       const my = ++seq; mark(); bs.disabled = bd.disabled = true;
       try {
-        const [l, q] = await Promise.all([certCanvas({ ch, pct, kind: 'land', lang, who, date }), certCanvas({ ch, pct, kind: 'sq', lang, who, date })]);
+        const [l, q] = await Promise.all([certCanvas({ ch, pct, kind: 'land', lang, who, date, train }), certCanvas({ ch, pct, kind: 'sq', lang, who, date, train })]);
         if (my !== seq) return; land = l; sq = q;
         pic.innerHTML = ''; const im = new Image(); im.src = URL.createObjectURL(land); im.alt = T('Your certificate', 'شهادتك'); im.style.cssText = 'width:100%;border-radius:12px;display:block'; pic.appendChild(im); bs.disabled = bd.disabled = false;
       } catch (e) { pic.textContent = T('Sorry, the certificate could not be made. Try again.', 'معلش، مقدرناش نجهّز الشهادة. حاول تاني.'); }
     }
     o.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (lang !== b.dataset.l) { lang = b.dataset.l; make(); } });
-    const certPing = () => { const cc = ch || chapterById(prof().cur) || {}; ownerPing('certificate', { key: cc.id || '', name: who && who.name, grade: who && who.grade, info: `${who ? '(من صفحة ولي الأمر) ' : ''}${lvOf(pct) === 'gold' ? 'ذهبية «ممتاز»' : 'فضية «جيد جدًّا»'} ${pct}% · ${cc.titleAr || cc.title || ''}` }); };
+    const certPing = () => { const cc = ch || chapterById(prof().cur) || {}; ownerPing('certificate', { key: cc.id || '', name: who && who.name, grade: who && who.grade, info: `${who ? '(من صفحة ولي الأمر) ' : ''}${train ? 'إتمام التدريب' : (lvOf(pct) === 'gold' ? 'ذهبية «ممتاز»' : 'فضية «جيد جدًّا»') + ' ' + pct + '%'} · ${cc.titleAr || cc.title || ''}` }); };
     bd.onclick = () => { if (land) { download(land, nm('print-' + lang)); ga('certificate', { method: 'download', level: lvOf(pct), pct: pct || 0, lang, from: who ? 'parent' : pageFile() }); certPing(); } };
     bs.onclick = async () => {
       if (!sq) return; const file = new File([sq], nm('share-' + lang), { type: 'image/png' }); let method = 'download';
       try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { method = 'native_image'; await navigator.share({ files: [file], text: shareText({ ch }) + ' ' + SHARE_URL }); }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { method = 'native_image'; await navigator.share({ files: [file], text: (train ? T('I finished the five term-exam practice models on Motafawek:', 'أتممت التدريب على خمسة نماذج لامتحان الترم في متفوّق:') : shareText({ ch })) + ' ' + SHARE_URL }); }
         else download(sq, nm('share-' + lang));
         ga('certificate', { method, level: lvOf(pct), pct: pct || 0, lang, from: who ? 'parent' : pageFile() });
         certPing();
@@ -2433,7 +2439,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     grade, gradeName, chGrade, isUnits, chWord, chWords, chLabel, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
     vault, sub, noteAnswer, openMisses, parentLink, parentReport, parentBtn, wireParent, whatsapp, ownerPing, FB_URL, FB_ICON,
-    gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
+    gender, G, setGender, share, shareText, shareCard, shareBtn, wireShare, certLevel, certCanvas, certDialog, trainCert, certBtn, wireCert, certsOf, saveCerts, certsDialog, visit, greet, bye, VOICE_TEXT, navMenu, NET_DAYS, NET_STRINGS, inNet, checkNet, freeNet, fishState, fishLine };
   try { checkNet(); } catch (e) {}
   applyLang();
   sync.auto();
