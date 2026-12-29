@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>متفوّق · تدريب على امتحان الترم</title>
-<link rel="stylesheet" href="common.css?v=20261228t212819">
+<link rel="stylesheet" href="common.css?v=20261229t040254">
 <style>
 body{min-height:100svh;display:grid;place-items:center;padding:20px}
 .xbox{background:rgba(255,250,240,.96);border-radius:22px;padding:24px;max-width:460px;text-align:center;color:#1f3d57;line-height:1.7}
@@ -14,9 +14,9 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 </head>
 <body>
 <main class="xbox" id="box" role="status"><p>…</p></main>
-<script src="firebase-config.js?v=20261228t212819"></script>
-<script src="chapters.js?v=20261228t212819"></script>
-<script src="common.js?v=20261228t212819"></script>
+<script src="firebase-config.js?v=20261229t040254"></script>
+<script src="chapters.js?v=20261229t040254"></script>
+<script src="common.js?v=20261229t040254"></script>
 <script>
 /* Term exams (29 Dec 2026): exam.html#<id of a TERM_EXAMS line>. The whole exam page is in locked/<id>.json, sealed (tools/lock.js --exam);
    its key comes only with a valid subscription code (vault/pack_<grade>), or to the owner signed in with Google (preview before opening).
@@ -25,8 +25,8 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
 (() => {
   const id = decodeURIComponent(location.hash.slice(1)), e = (window.TERM_EXAMS || []).find(x => x.id === id), T = SI.T, box = document.getElementById('box');
   const NOTICE = {
-    ar: ['تنويه مهم قبل بدء الامتحان', 'صيغت هذه الامتحانات وفقًا لمواصفات الامتحانات الصادرة عن وزارة التربية والتعليم، وتمت الاستعانة بأدوات الذكاء الاصطناعي في صياغة الأسئلة وتصميمها.', 'وقد توجد أخطاء غير مقصودة؛ لذا يجب على أولياء الأمور والمعلمين مراجعة الأسئلة وإجابات الطلاب والتأكد من صحتها.', 'قرأت التنويه، متابعة', 'رجوع', 'العودة إلى متفوّق'],
-    en: ['Important notice before you start', 'These exams follow the exam specifications of the Ministry of Education. Artificial intelligence tools helped in writing and designing the questions.', 'There may be unintended mistakes, so parents and teachers must review the questions and the students’ answers and make sure they are correct.', 'I have read the notice. Continue', 'Back', 'Back to Motafawek']
+    ar: ['قبل أن نبدأ 🌟', 'أُعدّت هذه النماذج للتدريب وفق مواصفات امتحانات وزارة التربية والتعليم، واستعنّا بأدوات الذكاء الاصطناعي في صياغة الأسئلة وتصميمها.', 'وقد يرد فيها خطأ غير مقصود، لذلك نرجو من ولي الأمر أو المعلم مراجعة الأسئلة والإجابات مع الطالب. وتسعدنا ملاحظاتكم لتحسينها.', 'حسنًا، لنبدأ', 'رجوع', 'العودة إلى متفوّق'],
+    en: ['Before we start 🌟', 'These practice models follow the exam specifications of the Ministry of Education, and we used artificial intelligence tools to help write and design the questions.', 'There may be an unintended mistake, so we kindly ask a parent or teacher to go over the questions and answers with the student. We are happy to receive your notes to improve them.', 'OK, let’s start', 'Back', 'Back to Motafawek']
   };
   const say = (h, p, code) => {
     box.innerHTML = `<img src="assets/parrot_point.png" alt=""><h1>${h}</h1><p>${p}</p><div class="acts">${code ? `<button class="btn primary" type="button" id="cd">🔑 ${T('Write the code', 'كتابة الكود')}</button>` : ''}<a class="btn" href="chapters.html">${T('Back', 'رجوع')}</a></div>`;
@@ -37,9 +37,9 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     window.claude = { use: async () => ({ save: ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); } }) };
     document.addEventListener('DOMContentLoaded', () => {
       const en = document.documentElement.lang === 'en', L = en ? ['en', 'ar'] : ['ar'], W = N[L[0]], app = document.getElementById('app');
-      const txt = L.map(k => `<div lang="${k}" dir="${k === 'ar' ? 'rtl' : 'ltr'}"><p>${N[k][1]}</p><p><b>${N[k][2]}</b></p></div>`).join('');
+      const txt = L.map(k => `<div lang="${k}" dir="${k === 'ar' ? 'rtl' : 'ltr'}"><p>${N[k][1]}</p><p>${N[k][2]}</p></div>`).join('');
       document.head.insertAdjacentHTML('beforeend', `<style>.xnv{position:fixed;inset:0;z-index:99;background:rgba(20,40,58,.62);display:grid;place-items:center;padding:16px;overflow:auto}
-.xn{background:#fffaf0;color:#1f3d57;border-radius:20px;padding:20px;max-width:520px;max-height:calc(100svh - 32px);overflow:auto;font:17px/1.75 Cairo,system-ui,sans-serif;text-align:start;border-top:8px solid #f2b134}
+.xn{background:#fffaf0;color:#1f3d57;border-radius:20px;padding:20px;max-width:520px;max-height:calc(100svh - 32px);overflow:auto;font:17px/1.75 Cairo,system-ui,sans-serif;text-align:start;border-top:8px solid #8fcfb0}
 .xn h2{margin:0 0 8px;font-size:21px;line-height:1.4}.xn p{margin:0 0 8px}.xn div+div{border-top:1px dashed #b9ccd8;padding-top:8px}.xn .xa{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;border:0;padding:0}
 .xn button{font:700 17px/1.4 Cairo,system-ui,sans-serif;min-height:48px;padding:8px 18px;border-radius:14px;border:2px solid #1b6182;background:#fff;color:#1b6182;cursor:pointer}.xn button.x1{background:#1b6182;color:#fff;flex:1 1 200px}
 .xback{display:block;width:fit-content;margin:10px auto 0;padding:9px 18px;font:700 16px/1.6 Cairo,system-ui,sans-serif;color:#14445e;background:rgba(255,255,255,.75);border-radius:12px;text-decoration:none}
@@ -104,7 +104,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
         if (pass === b) { pass = null; return; }
         ev.preventDefault(); ev.stopImmediatePropagation();
         const o = document.createElement('div'); o.className = 'xnv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'xnh');
-        o.innerHTML = `<div class="xn"><h2 id="xnh">⚠️ ${W[0]}</h2>${txt}<div class="xa"><button class="x1" type="button">${W[3]}</button><button class="x0" type="button">${W[4]}</button></div></div>`;
+        o.innerHTML = `<div class="xn"><h2 id="xnh">${W[0]}</h2>${txt}<div class="xa"><button class="x1" type="button">${W[3]}</button><button class="x0" type="button">${W[4]}</button></div></div>`;
         document.body.append(o); const [ok, no] = o.querySelectorAll('button');
         const shut = () => { o.remove(); b.focus(); };
         ok.onclick = () => { o.remove(); pass = b; b.click(); }; no.onclick = shut;

@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-29', title: 'امتحانات الترم: تنويه أهدأ لأولياء الأمور',
+    items: [
+      { text: 'صياغة ألطف للتنويه قبل بدء الامتحان، بلون أخضر هادئ', links: [{ label: 'الأجزاء المقفلة', href: 'admin.html#locks' }] }
+    ] },
   { date: '2026-12-28', title: 'امتحانات الترم: الطباعة في كل الامتحانات',
     items: [
       { text: 'زر «طباعة» لورقة الامتحان ونموذج الإجابة في امتحانات الصف الخامس الثمانية، ويُضاف تلقائيًا إلى أي امتحان يُرفع لاحقًا' },
