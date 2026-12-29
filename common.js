@@ -1486,7 +1486,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         setup: ['The review could not be opened now. Contact us.', 'تعذّر فتح المراجعة الآن. تواصل معنا.']
       }[k] || ['Something went wrong. Try again.', 'حدث خطأ. حاول مرة أخرى.'];
       const PK = { recovery: ['This looks like your recovery code. The subscription code starts with TR.', 'هذا يشبه رمز الاستعادة. كود الاشتراك يبدأ بالحرفين TR.'],
-        code: sub.on() ? ['The final review and the term exams are part of the subscription. They open with a code.', 'المراجعة النهائية وامتحانات الترم ضمن الاشتراك، وتُفتح بكود.'] : ['The term exams are part of the subscription. They open with a code.', 'امتحانات الترم ضمن الاشتراك، وتُفتح بكود.'],
+        code: sub.review() ? ['The final review and the term exams are part of the subscription. They open with a code.', 'المراجعة النهائية وامتحانات الترم ضمن الاشتراك، وتُفتح بكود.'] : ['The term exams are part of the subscription. They open with a code.', 'امتحانات الترم ضمن الاشتراك، وتُفتح بكود.'],
         other: ['This code is not for your grade.', 'هذا الكود ليس لصفك.'] };
       if (pack && PK[k]) return this.two(PK[k][0], PK[k][1]);
       return this.two(W[0], W[1]);
@@ -1542,6 +1542,9 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     on(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.on || this.test()); },
     /* the sealed term exams are sold (SUBSCRIPTION.exams), also while the other locks are off */
     exams(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.exams || this.on(g)); },
+    /* the final review is for subscribers only (SUBSCRIPTION.review), also while the other locks are off */
+    review(g) { const c = this.cfg(); return (c.grades || []).includes(g || grade()) && (!!c.review || this.on(g)); },
+    shut(g) { return this.review(g) && !this.has(g); },
     id(g) { return 'pack_' + (g || grade()); },
     /* the subscription contact: the site's WhatsApp with a ready message */
     wa(text) { const n = this.cfg().wa; return n ? `https://wa.me/${n}?text=${encodeURIComponent(text || 'أريد الاشتراك في متفوّق بلس حتى نهاية الترم.')}` : TG_URL; },
@@ -1557,7 +1560,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     has(g) { return vault.has(this.id(g)); },
     locked(g) { return this.on(g) && !this.has(g); },
     days() { return vault.days(this.id()); },
-    needs(c) { return !!(c && c.review && !c.vault && this.locked(chGrade(c))); },   // a term review that is a chapter of its own
+    needs(c) { return !!(c && c.review && !c.vault && this.shut(chGrade(c))); },   // a term review that is a chapter of its own
     pack() { return { id: this.id(), pack: true, title: 'Term subscription', titleAr: 'اشتراك الترم' }; },
     ask(done) { vault.ask(this.pack(), done); },
     why() { const s = vault.saved(this.id()); return s && s.until <= Date.now() ? 'expired' : s && !s.open ? 'stopped' : 'code'; },

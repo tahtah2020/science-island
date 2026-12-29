@@ -2173,9 +2173,9 @@ async function examMain() {
   $('#title').textContent = hall; $('#subtitle').textContent = title; document.title = `${title} · ${hall}`;
   say(T(`Hi, ${esc(me.name)}! Welcome to my exam hall.`, `أهلًا يا ${esc(me.name)}! مرحبًا بك في لجنة ريشو.`), 'wave');
   if (EX.vault && !SI.vault.has(EX.vault)) throw Object.assign(new Error('review closed'), { vault: EX.vault, why: (SI.vault.saved(EX.vault) || {}).until <= Date.now() ? 'expired' : 'code' });
-  if (EX.final && !EX.vault && SI.sub.on(SI.chGrade(EX))) {   // the final review is part of the subscription (28 Dec 2026)
+  if (EX.final && !EX.vault && SI.sub.review(SI.chGrade(EX))) {   // the final review is part of the subscription (28 Dec 2026)
     await SI.sub.check();
-    if (SI.sub.locked(SI.chGrade(EX))) throw Object.assign(new Error('review closed'), { pack: true, why: SI.sub.why() });
+    if (SI.sub.shut(SI.chGrade(EX))) throw Object.assign(new Error('review closed'), { pack: true, why: SI.sub.why() });
   }
   const parts = SI.examParts(EX), pool = [], caps = {};
   for (const part of parts) {

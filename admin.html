@@ -531,7 +531,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     const defDays = () => { const end = new Date(SUB.until + 'T23:59:59'), n = Math.round((end - endOfDay(Date.now())) / DAY) + 1; $('#vDays').value = /^pack_/.test(rid()) && n > 0 ? n : 30; };
     $('#vRev').onchange = () => { msg(''); defDays(); load(); };
     defDays();
-    $('#subState').textContent = SUB.on ? '🔒 قفل الاشتراك مفعّل لكل الطلاب في الصفوف المشمولة.' : '🔓 قفل الاشتراك متوقف: كل شيء مفتوح للطلاب الآن.';
+    $('#subState').textContent = SUB.on ? '🔒 قفل الاشتراك مفعّل لكل الطلاب في الصفوف المشمولة.' : (SUB.review ? '🔒 المراجعة النهائية وامتحانات الترم للمشتركين فقط في الصفوف المشمولة. 🔓 تقرير ولي الأمر والتحديات مفتوحة للجميع الآن.' : '🔓 قفل الاشتراك متوقف: كل شيء مفتوح للطلاب الآن.');
     $('#subTest').checked = SI.sub.test(); $('#subTest').onchange = e => { SI.sub.test(e.target.checked); };
     /* tabs of the top bar: #locks shows the closed parts, anything else the students, photos and changes; the codes are read only when the tab opens */
     let read = false;

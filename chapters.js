@@ -1621,10 +1621,10 @@ window.ADVENTURES = [
 /* The term subscription (owner, 28 Dec 2026): ONE code per student opens, for every subject of the grade, the final review and the term exams;
    the parent's report is free once (freeHours from its first opening), then for subscribers only. Units and games stay free for everybody.
    on: false = nothing is locked. Set on: true ONLY when the owner says so. grades: the grades it covers. until: the end date offered on admin.html.
-   exams: true = the sealed term exams of these grades are sold now (29 Dec 2026): their cards lead to subscribe.html and
+   review: true = the final review of these grades is for subscribers only (owner, 29 Dec 2026), also while on is false.   exams: true = the sealed term exams of these grades are sold now (29 Dec 2026): their cards lead to subscribe.html and
    the code opens them, even while on is false and the rest stays open.   duels: friend challenges + cups a day that a non-subscriber may start (29 Dec 2026). wa: the site's WhatsApp for subscriptions.
    Code: SI.sub in common.js, codes on admin.html#locks («اشتراك»), rid «pack_<grade>» in Firestore (same rules as the other codes). */
-window.SUBSCRIPTION = { on: false, exams: true, grades: ['g5'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
+window.SUBSCRIPTION = { on: false, exams: true, review: true, grades: ['g5'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
    reviewed it. track: 'ar' = Arabic track only; no track = one book for both tracks. id = the whole exam is on the site, sealed, in locked/<id>.json

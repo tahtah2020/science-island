@@ -335,7 +335,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     return (vBoxes[id] = d.querySelector('.finalList'));
   };
   /* the subscription (28 Dec 2026, SI.sub): the final review is one card with a lock until the student writes the code */
-  const subLock = SI.sub.locked(), askSub = () => { SI.sfx.tick(); location.href = 'subscribe.html'; };   // the lock leads to the subscription page, which also takes the code (owner, 29 Dec 2026)
+  const subLock = SI.sub.shut(), askSub = () => { SI.sfx.tick(); location.href = 'subscribe.html'; };   // the lock leads to the subscription page, which also takes the code (owner, 29 Dec 2026)
   const lockCard = (icon, title) => {
     const b = document.createElement('button'), code = SI.subjectId() === 'english' ? '🔒 Code · بكود' : T('🔒 Code', '🔒 بكود'); b.type = 'button'; b.className = 'ch exam termLock subLock';
     b.setAttribute('aria-label', `${title}: ${T('opens with a code', 'تُفتح بكود')}`);
@@ -371,7 +371,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
     b.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(title)}</b><span class="meta"><span class="soon">${soon}</span></span></span>`;
     b.onclick = () => { SI.sfx.tick(); SI.tg.soon(title, true); }; $('#exams').appendChild(b);
   });
-  if (finalBox && SI.sub.on()) {   // a subscriber: the days left instead of «جديد»; open at once right after the code
+  if (finalBox && SI.sub.review()) {   // a subscriber: the days left instead of «جديد»; open at once right after the code
     const n = SI.sub.days(), p = finalBox.querySelector('summary .soon'); p.className = 'vday' + (n <= 3 ? ' last' : ''); p.textContent = '🔑 ' + T(`${n} days left`, `الأيام المتبقية: ${n}`);
     try { if (sessionStorage.getItem('si.vopen') === 'pack') { sessionStorage.removeItem('si.vopen'); finalBox.open = true; setTimeout(() => finalBox.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300); } } catch (e) {}
   }
