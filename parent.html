@@ -200,7 +200,7 @@ async function open(raw) {
     $('#report').innerHTML = `<section class="box" id="subBox"><h2>🔒 انتهت المشاهدة المجانية</h2>
       <p class="lead">تقرير ${esc((p.nm && p.nm.n) || f.name)} متاح مرة واحدة مجانًا، وقد شاهدته من قبل. مع اشتراك الترم يظل التقرير مفتوحًا لك حتى نهاية الاشتراك.</p>
       <p class="note">هل اشتركت بالفعل؟ اطلب من ${f.g === 'f' ? 'ابنتك أن تكتب' : 'ابنك أن يكتب'} كود الاشتراك في الموقع، ثم أعد فتح التقرير.</p>
-      <div class="acts"><a class="btn primary" href="${SI.sub.wa()}" target="_blank" rel="noopener">تواصل معنا للاشتراك</a></div></section>`;
+      <div class="acts"><a class="btn primary" href="subscribe.html">طريقة الاشتراك</a></div></section>`;
     return;
   }
   SI.ga('parent_view', { grade: f.grade, track: f.track });

@@ -29,7 +29,7 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     en: ['Before we start 🌟', 'These practice models follow the exam specifications of the Ministry of Education, and we used artificial intelligence tools to help write and design the questions.', 'There may be an unintended mistake, so we kindly ask a parent or teacher to go over the questions and answers with the student. We are happy to receive your notes to improve them.', 'OK, let’s start', 'Back', 'Back to Motafawek']
   };
   const say = (h, p, code) => {
-    box.innerHTML = `<img src="assets/parrot_point.png" alt=""><h1>${h}</h1><p>${p}</p><div class="acts">${code ? `<button class="btn primary" type="button" id="cd">🔑 ${T('Write the code', 'كتابة الكود')}</button>` : ''}<a class="btn" href="chapters.html">${T('Back', 'رجوع')}</a></div>`;
+    box.innerHTML = `<img src="assets/parrot_point.png" alt=""><h1>${h}</h1><p>${p}</p><div class="acts">${code ? `<button class="btn primary" type="button" id="cd">🔑 ${T('Write the code', 'كتابة الكود')}</button><a class="btn" href="subscribe.html">${T('How to subscribe', 'طريقة الاشتراك')}</a>` : ''}<a class="btn" href="chapters.html">${T('Back', 'رجوع')}</a></div>`;
     if (code) document.getElementById('cd').onclick = () => SI.sub.ask(() => location.reload());
   };
   /* runs inside the opened exam: the notice, the way back, and saving files (the exams ask window.claude for it) */
@@ -135,9 +135,9 @@ body{min-height:100svh;display:grid;place-items:center;padding:20px}
     if (!e || !e.href) return say(T('Exam not found', 'الامتحان غير موجود'), T('Go back and choose the exam again.', 'ارجع واختر الامتحان من جديد.'));
     const title = SI.esc(T(e.title, e.titleAr)), own = SI.isOwner();
     if (!own) {
-      if (!SI.sub.on(e.grade)) return say('🔒 ' + title, T('Soon', 'قريبًا'));
+      if (!SI.sub.exams(e.grade)) return say('🔒 ' + title, T('Soon', 'قريبًا'));
       if (SI.grade() !== e.grade) return say('🔒 ' + title, T('This exam is for another grade.', 'هذا الامتحان لصف آخر.'));
-      if (SI.sub.locked(e.grade)) return say('🔒 ' + title, SI.vault.why(SI.sub.why(), true), true);
+      if (!SI.sub.has(e.grade)) return say('🔒 ' + title, SI.vault.why(SI.sub.why(), true), true);
     }
     box.innerHTML = `<p>${T('Opening the exam…', 'جارٍ فتح الامتحان…')}</p>`;
     try {
