@@ -1631,13 +1631,19 @@ window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5'], unt
    (29 Dec 2026, tools/lock.js --exam; page exam.html#<id>); without id only the card is here. An exam with an id still says «قريبًا» while
    SUBSCRIPTION is off for its grade; when it is on, the card asks for the subscription code. NEVER put a plain exam page in this public repository. */
 window.TERM_EXAMS = [
-  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'arabic', grade })),
-  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
-  ...['g3', 'g4', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
+  ...['g3', 'g6'].map(grade => ({ subject: 'arabic', grade })),
+  ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
+  ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
+  { id: 'te_g4_arabic', subject: 'arabic', grade: 'g4' },
+  { id: 'te_g4_math_ar', subject: 'math', grade: 'g4', track: 'ar' },
+  { id: 'te_g4_math_lang', subject: 'math', grade: 'g4', track: 'lang' },
+  { id: 'te_g4_sci_ar', subject: 'science', grade: 'g4', track: 'ar' },
+  { id: 'te_g4_sci_lang', subject: 'science', grade: 'g4', track: 'lang' },
+  { id: 'te_g4_studies', subject: 'studies', grade: 'g4' },
+  { id: 'te_g4_islamic', subject: 'islamic', grade: 'g4' },
   { id: 'te_g5_arabic', subject: 'arabic', grade: 'g5' },
   { id: 'te_g5_math_ar', subject: 'math', grade: 'g5', track: 'ar' },
   { id: 'te_g5_math_lang', subject: 'math', grade: 'g5', track: 'lang' },
-  { subject: 'science', grade: 'g4', track: 'ar' },
   { id: 'te_g5_sci_ar', subject: 'science', grade: 'g5', track: 'ar' },
   { id: 'te_g5_sci_lang', subject: 'science', grade: 'g5', track: 'lang' },
   { id: 'te_g5_studies', subject: 'studies', grade: 'g5' },

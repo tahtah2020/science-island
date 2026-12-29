@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-29', title: 'Grade 4 term exams: sealed and locked',
+    items: [
+      { text: 'Seven Grade 4 term exams (Arabic, Math both tracks, Science both tracks, Studies, Islamic) are on the site, sealed, still «قريبًا»' },
+      { text: 'Locks tab: a pack key for every grade with sealed exams, so the owner can preview them' }
+    ] },
   { date: '2026-12-29', title: 'رابط الموقع على أوراق الامتحانات',
     items: [
       { text: 'كل ورقة امتحان تُطبع أو تُحفظ ملفًا من الموقع تحمل رابط الموقع' }

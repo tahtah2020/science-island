@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261229t111036">
+<link rel="stylesheet" href="common.css?v=20261229t141938">
 <style>
 /* Owner's page: students, backup, photos and the newest changes. */
 body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -150,10 +150,10 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     </div>
   </main>
 </div>
-<script src="firebase-config.js?v=20261229t111036"></script>
-<script src="chapters.js?v=20261229t111036"></script>
-<script src="changes.js?v=20261229t111036"></script>
-<script src="common.js?v=20261229t111036"></script>
+<script src="firebase-config.js?v=20261229t141938"></script>
+<script src="chapters.js?v=20261229t141938"></script>
+<script src="changes.js?v=20261229t141938"></script>
+<script src="common.js?v=20261229t141938"></script>
 <script>
 (async () => {
   'use strict';
@@ -409,7 +409,8 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
 
   /* ---------- «الأجزاء المقفلة» (27 Dec 2026; a tab since 28 Dec 2026): codes/{code} opens vault/{review} (SI.vault in common.js; chapters.js vault: true) ---------- */
   (() => {
-    const SUB = SI.sub.cfg(), packs = (SUB.grades || []).map(g => ({ id: 'pack_' + g, pack: true, grade: g, titleAr: 'اشتراك الترم' }));   // one code for all the subjects of a grade (28 Dec 2026, SI.sub)
+    const SUB = SI.sub.cfg(), packs = [...new Set((SUB.grades || []).concat((window.TERM_EXAMS || []).filter(e => e.id).map(e => e.grade)))].map(g => ({ id: 'pack_' + g, pack: true, grade: g, titleAr: 'اشتراك الترم' }));   // one code for all the subjects of a grade (28 Dec 2026, SI.sub)
+    /* a grade whose exams are sealed but not yet sold (not in SUBSCRIPTION.grades) gets its pack too, so its key reaches vault/pack_<grade> and the owner can preview (29 Dec 2026) */
     const revs = packs.concat((window.CHAPTERS || []).filter(c => c.vault)), msg = (t, ok) => { $('#vMsg').textContent = t || ''; $('#vMsg').style.color = ok ? '#1d6b49' : '#b42318'; };
     const sub = c => c.pack ? 'كل المواد' : ((window.SUBJECTS || []).find(s => s.id === c.subject) || {}).titleAr || '', DAY = 864e5;
     const FULL = { p1: 'الصف الأول الإعدادي', p2: 'الصف الثاني الإعدادي', p3: 'الصف الثالث الإعدادي' }, title = c => `${c.titleAr} · ${sub(c)} · ${FULL[c.grade] || 'الصف ' + (GR_AR[c.grade] || c.grade) + ' الابتدائي'}`;
@@ -535,7 +536,7 @@ h2{margin:0 0 10px;font-size:21px;font-weight:900}
     $('#subTest').checked = SI.sub.test(); $('#subTest').onchange = e => { SI.sub.test(e.target.checked); };
     /* tabs of the top bar: #locks shows the closed parts, anything else the students, photos and changes; the codes are read only when the tab opens */
     let read = false;
-    const tab = () => { const on = location.hash === '#locks', st = location.hash === '#stats'; $('#panel').dataset.tab = on ? 'locks' : st ? 'stats' : 'main'; if (st) openStats(); [['#tabLocks', on], ['#tabStats', st], ['#tabMain', !on && !st]].forEach(([q, x]) => { if (x) $(q).setAttribute('aria-current', 'page'); else $(q).removeAttribute('aria-current'); }); if (on && !read) { read = true; load(); } window.scrollTo(0, 0); };
+    const tab = () => { const on = location.hash === '#locks', st = location.hash === '#stats'; $('#panel').dataset.tab = on ? 'locks' : st ? 'stats' : 'main'; if (st) openStats(); [['#tabLocks', on], ['#tabStats', st], ['#tabMain', !on && !st]].forEach(([q, x]) => { if (x) $(q).setAttribute('aria-current', 'page'); else $(q).removeAttribute('aria-current'); }); if (on && !read) { read = true; load(); packs.forEach(p => syncKey(p.id).catch(e => console.warn(e))); } window.scrollTo(0, 0); };
     addEventListener('hashchange', tab); tab();
   })();
 
