@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-30', title: 'امتحان الترم في اللغة العربية للصف السادس «قريبًا»',
+    items: [
+      { text: 'خمسة نماذج لامتحان الترم في اللغة العربية للصف السادس، نصوصها وأبياتها من كتاب المدرسة، مرفوعة مقفولة حتى يراجعها صاحب الموقع' }
+    ] },
   { date: '2026-12-30', title: 'المراجعة النهائية للصف السادس «قريبًا»',
     items: [
       { text: 'المراجعة النهائية لكل مواد الصف السادس مقفولة بعلامة «🔒 قريبًا» حتى يفتحها صاحب الموقع' }

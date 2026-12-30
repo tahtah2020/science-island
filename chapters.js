@@ -1634,7 +1634,8 @@ window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4'
    (29 Dec 2026, tools/lock.js --exam; page exam.html#<id>); without id only the card is here. An exam with an id still says «قريبًا» while
    SUBSCRIPTION is off for its grade; when it is on, the card asks for the subscription code. NEVER put a plain exam page in this public repository. */
 window.TERM_EXAMS = [
-  ...['g3', 'g6'].map(grade => ({ subject: 'arabic', grade })),
+  { subject: 'arabic', grade: 'g3' },
+  { id: 'te_g6_arabic', subject: 'arabic', grade: 'g6' },
   ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
   ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
   { id: 'te_g4_arabic', subject: 'arabic', grade: 'g4' },
