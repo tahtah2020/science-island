@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اشتراك متفوّق بلس</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="اشتراك متفوّق بلس للصف الخامس الابتدائي: امتحانات الترم والمراجعة النهائية ومتابعة ولي الأمر حتى نهاية الترم الأول.">
+<meta name="description" content="اشتراك متفوّق بلس للصفين الرابع والخامس الابتدائي: امتحانات الترم والمراجعة النهائية ومتابعة ولي الأمر حتى نهاية الترم الأول.">
 <link rel="icon" href="assets/parrot_wave.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ h1,h2,h3{line-height:1.3;margin:0;font-weight:900}h1{font-size:clamp(30px,5.2vw,
 <p class="note"><a href="chapters.html">العودة إلى الموقع</a></p>
 <header class="band hero"><div class="in">
 <div class="say"><h1>متفوّق بلس: استعداد أفضل لامتحان الترم</h1>
-<p>للصف الخامس الابتدائي، عربي ولغات. المراجعة النهائية وامتحانات الترم في كل المواد بكود واحد، مع متابعة مستوى ابنك في أي وقت.</p>
+<p>للصفين الرابع والخامس الابتدائي، عربي ولغات. المراجعة النهائية وامتحانات الترم في كل المواد بكود واحد، مع متابعة مستوى ابنك في أي وقت.</p>
 <div class="price"><b>٤٩</b><span>جنيهًا لمتفوّق بلس حتى نهاية الترم، عرض لفترة محدودة</span></div>
 <div class="two"><a class="btn" href="#join">اشترك الآن</a><button class="btn two" type="button" data-code>معي كود</button></div></div>
 <div class="show"><div class="rep"><small>مثال من صفحة متابعة ولي الأمر</small><h3>يوسف</h3><small>الصف الخامس</small>
@@ -124,36 +124,37 @@ dl{display:grid;gap:0;margin:16px 0}dl div{display:flex;justify-content:space-be
 
 
 
-<script src="firebase-config.js?v=20261230t143055"></script>
-<script src="chapters.js?v=20261230t143055"></script>
-<script src="common.js?v=20261230t143055"></script>
+<script src="firebase-config.js?v=20261230t184508"></script>
+<script src="chapters.js?v=20261230t184508"></script>
+<script src="common.js?v=20261230t184508"></script>
 <script>{
 /* The subscription page (owner, 29 Dec 2026): every lock of the site leads here. The order is a ready WhatsApp message (SUBSCRIPTION.wa); nothing is stored
    or sent by the page. «معي كود» opens the code window. While SUBSCRIPTION.on is false the review, the parent page and the challenges are open to all,
    and the table says so. Prices: PR. The exam-night sheet is NOT announced until it exists for every subject. */
 const $=i=>document.getElementById(i),C=SI.sub.cfg(),ON=!!C.on,now='متاحة للجميع حاليًا';
-const A=[['كل الوحدات والألعاب','متاحة','متاحة'],['تدريب الأخطاء','متاح','متاح'],['المراجعة النهائية',ON||C.review?'غير متاحة':now,'٣٦ اختبارًا قصيرًا في ٦ مواد'],['امتحانات الترم','غير متاحة','٥ نماذج في كل مادة، مع نموذج الإجابة'],['طباعة الامتحانات','غير متاحة','ورقة الامتحان ونموذج الإجابة للحل بالقلم في البيت'],['شهادة إتمام التدريب','غير متاحة','عند إنهاء النماذج الخمسة في أي مادة'],['متابعة ولي الأمر',ON?'مرة واحدة':now,'طوال مدة الاشتراك'],['اتحدى صاحبك',ON?'٣ مرات يوميًا':'متاح للجميع حاليًا','غير محدود']];
+const A=[['كل الوحدات والألعاب','متاحة','متاحة'],['تدريب الأخطاء','متاح','متاح'],['المراجعة النهائية',ON||C.review?'غير متاحة':now,'اختبارات قصيرة في كل المواد'],['امتحانات الترم','غير متاحة','٥ نماذج في كل مادة، مع نموذج الإجابة'],['طباعة الامتحانات','غير متاحة','ورقة الامتحان ونموذج الإجابة للحل بالقلم في البيت'],['شهادة إتمام التدريب','غير متاحة','عند إنهاء النماذج الخمسة في أي مادة'],['متابعة ولي الأمر',ON?'مرة واحدة':now,'طوال مدة الاشتراك'],['اتحدى صاحبك',ON?'٣ مرات يوميًا':'متاح للجميع حاليًا','غير محدود']];
 $('svc').innerHTML=A.map(a=>`<tr><th scope="row">${a[0]}</th><td>${a[1]}</td><td>${a[2]}</td></tr>`).join('');
 const G5='الخامس الابتدائي',GN={g1:'الأول الابتدائي',g2:'الثاني الابتدائي',g3:'الثالث الابتدائي',g4:'الرابع الابتدائي',g5:G5,g6:'السادس الابتدائي',p1:'الأول الإعدادي',p2:'الثاني الإعدادي',p3:'الثالث الإعدادي'},P=['٤٩','٨٩','١٢٩'],W=['طالب واحد','طالبان','٣ طلاب'],esc=SI.esc;
-const cur=(SI.player()||{}).id,K=Object.entries(SI.players()).map(([id,p])=>({...p,id})).filter(p=>!p.guest&&p.name&&p.name!=='Admin').map(p=>({id:p.id,n:p.name,t:p.track==='ar'?'عربي':'لغات',g:GN[p.grade]||'',ok:(C.grades||[]).includes(p.grade)})).sort((a,b)=>b.ok-a.ok);
+const cur=(SI.player()||{}).id,K=Object.entries(SI.players()).map(([id,p])=>({...p,id})).filter(p=>!p.guest&&p.name&&p.name!=='Admin').map(p=>({id:p.id,n:p.name,t:p.track==='ar'?'عربي':'لغات',gr:p.grade,g:GN[p.grade]||'',ok:(C.grades||[]).includes(p.grade)})).sort((a,b)=>b.ok-a.ok);
 $('kids').innerHTML=K.map((k,i)=>`<label for="k${i}"><input type="checkbox" id="k${i}"${k.ok?(k.id===cur||K.filter(x=>x.ok).length===1?' checked':''):' disabled'}><span><b>${esc(k.n)}</b><small>${k.g}، ${k.t}${k.ok?'':'. الاشتراك لهذا الصف قريبًا'}</small></span></label>`).join('');
+const GS=(C.grades||[]).slice().sort(),G0=GS.includes((SI.player()||{}).grade)?SI.player().grade:GS[0];
 let X=[],sent=false;
-const picked=()=>[...K.filter((k,i)=>$('k'+i).checked).map(k=>[k.n,G5,k.t]),...X.map(x=>[x.n.trim(),G5,x.t])];
-function rows(){$('new').innerHTML=X.map((x,i)=>`<fieldset class="g"><legend>بيانات الطالب</legend><label class="f n" for="n${i}">اسم الطالب<input id="n${i}" data-i="${i}" data-k="n" maxlength="40" autocomplete="off"></label><p class="f" style="font-weight:700;margin-top:0">الصف<br><b style="font-weight:900;line-height:50px">${G5}</b></p><label class="f" for="t${i}">المسار<select id="t${i}" data-i="${i}" data-k="t"><option>عربي</option><option>لغات</option></select></label><button class="rm" type="button" data-rm="${i}">حذف هذا الطالب</button></fieldset>`).join('');
- X.forEach((x,i)=>{for(const k of['n','t'])$(k+i).value=x[k]})}
+const picked=()=>[...K.filter((k,i)=>$('k'+i).checked).map(k=>[k.n,k.g,k.t]),...X.map(x=>[x.n.trim(),GN[x.g]||G5,x.t])];
+function rows(){$('new').innerHTML=X.map((x,i)=>`<fieldset class="g"><legend>بيانات الطالب</legend><label class="f n" for="n${i}">اسم الطالب<input id="n${i}" data-i="${i}" data-k="n" maxlength="40" autocomplete="off"></label><label class="f" for="g${i}">الصف<select id="g${i}" data-i="${i}" data-k="g">${GS.map(g=>`<option value="${g}">${GN[g]}</option>`).join('')}</select></label><label class="f" for="t${i}">المسار<select id="t${i}" data-i="${i}" data-k="t"><option>عربي</option><option>لغات</option></select></label><button class="rm" type="button" data-rm="${i}">حذف هذا الطالب</button></fieldset>`).join('');
+ X.forEach((x,i)=>{for(const k of['n','t','g'])$(k+i).value=x[k]})}
 function draw(){const n=picked().length;$('add').hidden=n>2;
  $('pr').innerHTML=P.map((p,i)=>`<li class="${i===n-1?'on':''}">${W[i]}<b>${p} جنيهًا</b></li>`).join('');$('s2').hidden=!sent;
  if(sent){$('msg').textContent=`أريد الاشتراك في متفوّق بلس حتى نهاية الترم.\nالباقة: ${W[n-1]} (${P[n-1]} جنيهًا)\n${picked().map(k=>k.join('، ')).join('\n')}`;$('wa').href=SI.sub.wa($('msg').textContent)}}
 const err=(t,x)=>{$('e1').textContent=t;$('e1').hidden=!t;if(x&&$(x))$(x).focus()};
 $('s1').oninput=e=>{const t=e.target;if(t.dataset.k)X[t.dataset.i][t.dataset.k]=t.value;sent=false;err('');draw()};
-$('add').onclick=()=>{X.push({n:'',t:'عربي'});sent=false;rows();draw();$('n'+(X.length-1)).focus()};
+$('add').onclick=()=>{X.push({n:'',t:'عربي',g:G0});sent=false;rows();draw();$('n'+(X.length-1)).focus()};
 $('new').onclick=e=>{const r=e.target.dataset.rm;if(r===undefined)return;X.splice(+r,1);sent=false;err('');rows();draw();($('add').hidden?$('go'):$('add')).focus()};
 $('s1').onsubmit=e=>{e.preventDefault();sent=false;const n=picked().length,a=X.findIndex(x=>!x.n.trim());
  if(!n)err('اختر طالبًا واحدًا على الأقل، أو أضف طالبًا.',K.some(k=>k.ok)?'k0':'add');else if(n>3)err('أكبر باقة لثلاثة طلاب. أزل أحد الطلاب.');else if(a>=0)err('اكتب اسم الطالب.','n'+a);else if(!$('c1').checked)err('نحتاج إلى موافقتك أولًا.','c1');else{err('');sent=true}draw();
  if(sent){SI.ga('sub_request',{students:n});window.open($('wa').href,'_blank','noopener');$('wn').focus()}};
 $('wa').onclick=()=>SI.ga('sub_whatsapp',{students:picked().length});
 document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{const p=SI.player();if(!p||p.guest){location.href='index.html';return}
- if(!SI.sub.exams()){alert('الكود متاح الآن للصف الخامس الابتدائي فقط. اختر الطالب من الصفحة الرئيسية أولًا.');return}
+ if(!SI.sub.exams()){alert('الكود متاح الآن للصفين '+GS.map(g=>GN[g].replace(' الابتدائي','')).join(' و')+' الابتدائي فقط. اختر الطالب من الصفحة الرئيسية أولًا.');return}
  SI.sub.ask(()=>{try{sessionStorage.setItem('si.vopen','pack')}catch(e){}location.href='chapters.html'})});
 rows();draw();
 }</script></body></html>
