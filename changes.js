@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-30', title: 'امتحان الترم: إسلامية الرابع',
+    items: [
+      { text: 'إسلامية الرابع: رقم صفحة الكتاب تحت كل إجابة اختيار، وأسئلة جديدة تقلل التكرار، وإعادة صياغة سؤال وظيفة الرسل، ثم قفل الامتحان من جديد' }
+    ] },
   { date: '2026-12-30', title: 'امتحان الترم: دراسات الرابع',
     items: [
       { text: 'دراسات الرابع: ألوان العلم كما في الكتاب، وموضع جزيرة شدوان على الخريطة، وثلاثة أسئلة جديدة تقلل التكرار، ثم قفل الامتحان من جديد' }
