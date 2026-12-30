@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2026-12-30', title: 'امتحان الترم: علوم الرابع',
+    items: [
+      { text: 'علوم الرابع (المساران): تصحيح سؤال قياس ارتفاع النبات، وتقليل تكرار الأسئلة، وصياغة من الكتاب المدرسي، ثم قفل الامتحانين من جديد' }
+    ] },
   { date: '2026-12-30', title: 'امتحان الترم: عربي الرابع',
     items: [
       { text: 'نماذج العربي للصف الرابع بعد مراجعة صاحب الموقع: نص القصيدة مطبوع، وسؤال الفكرة الرئيسة، وبنود نحو بدل بنود الترقيم، ونص نموذج ٥ من صفحة واحدة. ما زال مقفولًا «قريبًا».' }
