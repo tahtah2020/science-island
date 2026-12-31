@@ -720,6 +720,9 @@ ${exam.map(([n, l]) => `<h3 class="kind">${n.split(':')[0]}</h3>\n<ol>${l.map(it
   console.log(`final review ${key}: ${count} questions + model exam of ${examN} (${exam.map(e => e[1].length).join(', ')})`);
 }
 
+/* term-exam specification pages with links to the paid subscription (owner, 31 Dec 2026): tools/seo_term_exams.js */
+const TERM_PAGES = require('./seo_term_exams.js')({ W, GRADES, SITE, TODAY, out, pages, FULL, esc, shell, crumbs, breadcrumbSchema, ORG, subjAr, fs, path });
+
 /* previous / next links inside each unit, written after all lessons of the unit exist */
 for (const hub of Object.values(hubs)) {
   for (const unit of hub.units) {
@@ -790,7 +793,7 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# متفوّق · Motafawek
 - [امتحانات نوفمبر لكل الصفوف](${SITE}/lessons/november.html)
 ${novGrades.map(g => `- [امتحانات شهر نوفمبر ${GRADES[g]}](${SITE}/lessons/november-${g}.html)`).join('\n')}
 
-## الدروس والأسئلة التدريبية بالإجابات
+${TERM_PAGES.length ? `## مواصفات امتحانات الترم الأول 2027\n${TERM_PAGES.filter(u => /term-exams-/.test(u)).map(u => `- [مواصفات امتحانات ${GRADES[u.match(/(g\d)\.html/)[1]]}](${SITE}${u})`).join('\n')}\n\n` : ''}## الدروس والأسئلة التدريبية بالإجابات
 - [كل الدروس](${SITE}/lessons/)
 ${hubKeys.map(k => `- [${subjAr(hubs[k].s)} ${GRADES[hubs[k].g]}](${SITE}/lessons/${k}.html)`).join('\n')}
 
