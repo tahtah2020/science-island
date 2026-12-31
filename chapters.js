@@ -1626,8 +1626,8 @@ window.ADVENTURES = [
    Code: SI.sub in common.js, codes on admin.html#locks («اشتراك»), rid «pack_<grade>» in Firestore (same rules as the other codes). */
 /* Final review «🔒 قريبًا» (owner, 29 Dec 2026: «اغلق المراجعه النهائيه» for Grade 4): in these grades the final review of every subject and track is one locked card
    with the Telegram message, and quiz.html#exam=fr_… says «قريبًا». The owner (signed-in device) still sees and plays it. Remove the grade to open it again. */
-window.FINAL_SOON = ['g6'];   /* Grade 6 closed at the owner's word, 30 Dec 2026 («مع التأكد من إغلاق المراجعه والامتحان») */
-window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
+window.FINAL_SOON = [];   /* Grade 6 was closed on 30 Dec 2026 and joined the paid subscription on 31 Dec 2026 («استبدل قفل المراجعه والامتحان بصفحة الاشتراك المدفوع») */
+window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4', 'g6'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
    reviewed it. track: 'ar' = Arabic track only; no track = one book for both tracks. id = the whole exam is on the site, sealed, in locked/<id>.json
@@ -1639,8 +1639,12 @@ window.TERM_EXAMS = [
   { id: 'te_g6_english', subject: 'english', grade: 'g6' },
   { id: 'te_g6_sci_ar', subject: 'science', grade: 'g6', track: 'ar' },
   { id: 'te_g6_sci_lang', subject: 'science', grade: 'g6', track: 'lang' },
-  ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
-  ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
+  { id: 'te_g6_math_ar', subject: 'math', grade: 'g6', track: 'ar' },
+  { id: 'te_g6_math_lang', subject: 'math', grade: 'g6', track: 'lang' },
+  { id: 'te_g6_studies', subject: 'studies', grade: 'g6' },
+  { id: 'te_g6_islamic', subject: 'islamic', grade: 'g6' },
+  { subject: 'math', grade: 'g3', track: 'ar' },
+  { subject: 'math', grade: 'g3', track: 'lang' },
   { id: 'te_g4_arabic', subject: 'arabic', grade: 'g4' },
   { id: 'te_g4_math_ar', subject: 'math', grade: 'g4', track: 'ar' },
   { id: 'te_g4_math_lang', subject: 'math', grade: 'g4', track: 'lang' },

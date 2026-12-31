@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اشتراك متفوّق بلس</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="اشتراك متفوّق بلس للصفين الرابع والخامس الابتدائي: امتحانات الترم والمراجعة النهائية ومتابعة ولي الأمر حتى نهاية الترم الأول.">
+<meta name="description" content="اشتراك متفوّق بلس للصفوف الرابع والخامس والسادس الابتدائي: امتحانات الترم والمراجعة النهائية ومتابعة ولي الأمر حتى نهاية الترم الأول.">
 <link rel="icon" href="assets/parrot_wave.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ h1,h2,h3{line-height:1.3;margin:0;font-weight:900}h1{font-size:clamp(30px,5.2vw,
 <p class="note"><a href="chapters.html">العودة إلى الموقع</a></p>
 <header class="band hero"><div class="in">
 <div class="say"><h1>متفوّق بلس: استعداد أفضل لامتحان الترم</h1>
-<p>للصفين الرابع والخامس الابتدائي، عربي ولغات. المراجعة النهائية وامتحانات الترم في كل المواد بكود واحد، مع متابعة مستوى ابنك في أي وقت.</p>
+<p>للصفوف الرابع والخامس والسادس الابتدائي، عربي ولغات. المراجعة النهائية وامتحانات الترم في كل المواد بكود واحد، مع متابعة مستوى ابنك في أي وقت.</p>
 <div class="price"><b>٤٩</b><span>جنيهًا لمتفوّق بلس حتى نهاية الترم، عرض لفترة محدودة</span></div>
 <div class="two"><a class="btn" href="#join">اشترك الآن</a><button class="btn two" type="button" data-code>معي كود</button></div></div>
 <div class="show"><div class="rep"><small>مثال من صفحة متابعة ولي الأمر</small><h3>يوسف</h3><small>الصف الخامس</small>
@@ -124,9 +124,9 @@ dl{display:grid;gap:0;margin:16px 0}dl div{display:flex;justify-content:space-be
 
 
 
-<script src="firebase-config.js?v=20261231t124306"></script>
-<script src="chapters.js?v=20261231t124306"></script>
-<script src="common.js?v=20261231t124306"></script>
+<script src="firebase-config.js?v=20261231t124932"></script>
+<script src="chapters.js?v=20261231t124932"></script>
+<script src="common.js?v=20261231t124932"></script>
 <script>{
 /* The subscription page (owner, 29 Dec 2026): every lock of the site leads here. The order is a ready WhatsApp message (SUBSCRIPTION.wa); nothing is stored
    or sent by the page. «معي كود» opens the code window. While SUBSCRIPTION.on is false the review, the parent page and the challenges are open to all,
@@ -154,7 +154,7 @@ $('s1').onsubmit=e=>{e.preventDefault();sent=false;const n=picked().length,a=X.f
  if(sent){SI.ga('sub_request',{students:n});window.open($('wa').href,'_blank','noopener');$('wn').focus()}};
 $('wa').onclick=()=>SI.ga('sub_whatsapp',{students:picked().length});
 document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{const p=SI.player();if(!p||p.guest){location.href='index.html';return}
- if(!SI.sub.exams()){alert('الكود متاح الآن للصفين '+GS.map(g=>GN[g].replace(' الابتدائي','')).join(' و')+' الابتدائي فقط. اختر الطالب من الصفحة الرئيسية أولًا.');return}
+ if(!SI.sub.exams()){alert('الكود متاح الآن '+(GS.length>2?'للصفوف ':'للصفين ')+GS.map(g=>GN[g].replace(' الابتدائي','')).join(' و')+' الابتدائي فقط. اختر الطالب من الصفحة الرئيسية أولًا.');return}
  SI.sub.ask(()=>{try{sessionStorage.setItem('si.vopen','pack')}catch(e){}location.href='chapters.html'})});
 rows();draw();
 }</script></body></html>
