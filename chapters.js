@@ -1638,6 +1638,7 @@ window.TERM_EXAMS = [
   { id: 'te_g6_arabic', subject: 'arabic', grade: 'g6' },
   { id: 'te_g6_english', subject: 'english', grade: 'g6' },
   { id: 'te_g6_sci_ar', subject: 'science', grade: 'g6', track: 'ar' },
+  { id: 'te_g6_sci_lang', subject: 'science', grade: 'g6', track: 'lang' },
   ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'ar' })),
   ...['g3', 'g6'].map(grade => ({ subject: 'math', grade, track: 'lang' })),
   { id: 'te_g4_arabic', subject: 'arabic', grade: 'g4' },
