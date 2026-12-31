@@ -1630,7 +1630,7 @@ window.ADVENTURES = [
    picture (index/chapters, every 7 days, common.js install.promo) and the «put your photo in the Stars» note (chapters.html) do not open.
    Set true to bring them back. Windows that open only after a press are not affected. */
 window.AUTO_POPUPS = false;
-window.FINAL_SOON = [];   /* Grade 6 was closed on 30 Dec 2026 and joined the paid subscription on 31 Dec 2026 («استبدل قفل المراجعه والامتحان بصفحة الاشتراك المدفوع») */
+window.FINAL_SOON = ['p1', 'p2', 'p3'];   /* Prep 1-3 closed on 31 Dec 2026 (owner): the final tests and the term reviews */   /* Grade 6 was closed on 30 Dec 2026 and joined the paid subscription on 31 Dec 2026 («استبدل قفل المراجعه والامتحان بصفحة الاشتراك المدفوع») */
 window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4', 'g6'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has

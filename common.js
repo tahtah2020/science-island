@@ -1562,7 +1562,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     has(g) { return vault.has(this.id(g)); },
     locked(g) { return this.on(g) && !this.has(g); },
     days() { return vault.days(this.id()); },
-    needs(c) { return !!(c && c.review && !c.vault && this.shut(chGrade(c))); },   // a term review that is a chapter of its own
+    needs(c) { return !!(c && c.review && !c.vault && (this.soon(chGrade(c)) || this.shut(chGrade(c)))); },   // a term review that is a chapter of its own
     pack() { return { id: this.id(), pack: true, title: 'Term subscription', titleAr: 'اشتراك الترم' }; },
     ask(done) { vault.ask(this.pack(), done); },
     why() { const s = vault.saved(this.id()); return s && s.until <= Date.now() ? 'expired' : s && !s.open ? 'stopped' : 'code'; },

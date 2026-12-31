@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20261231t201637">
+<link rel="stylesheet" href="common.css?v=20261231t202017">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -182,9 +182,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20261231t201637"></script>
-<script src="chapters.js?v=20261231t201637"></script>
-<script src="common.js?v=20261231t201637"></script>
+<script src="firebase-config.js?v=20261231t202017"></script>
+<script src="chapters.js?v=20261231t202017"></script>
+<script src="common.js?v=20261231t202017"></script>
 <script>
 (() => {
   'use strict';
@@ -292,7 +292,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
         <span class="go" aria-hidden="true">${done ? T('✅ Done', SI.G('✅ خلّصتها', '✅ خلّصتيها')) : c.id === cur ? T('Continue ▸', 'كمّل ◂') : '›'}</span>`;
       a.onclick = () => { SI.setChapter(c.id); SI.sfx.tick(); };
       li.appendChild(a);
-    } else if ((c.vault || SI.sub.needs(c)) && c.ready) {   // opens with a code (27 Dec 2026, SI.vault)
+    } else if ((c.vault || SI.sub.needs(c)) && c.ready && !(c.review && SI.sub.soon())) {   // opens with a code (27 Dec 2026, SI.vault)
       li.innerHTML = `<button type="button" class="ch off" aria-label="${chN}: ${esc(title)}, ${T('opens with a code', 'تُفتح بكود')}">${tile}<span class="tx"><span class="k">${chN}</span><b>${esc(title)}</b>
         <span class="meta"><span>${lessons}</span><span class="soon">${SI.subjectId() === 'english' ? '🔒 Code · بكود' : T('🔒 Code', '🔒 بكود')}</span></span></span></button>`;
       li.firstElementChild.onclick = () => { SI.sfx.tick(); if (!c.vault) { location.href = 'subscribe.html'; return; } SI.vault.ask(c, () => { if (!c.tests) { SI.setChapter(c.id); location.href = 'map.html'; return; } try { sessionStorage.setItem('si.vopen', c.id); } catch (e) {} location.reload(); }); };
