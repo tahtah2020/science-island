@@ -2417,6 +2417,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     function promo() {
       const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase().replace(/\.html$/, '');
       if (!/^(index|chapters)$/.test(page) || standalone()) return;
+      if (window.AUTO_POPUPS === false) return;   // switched off by the owner (chapters.js)
       if (!player()) return;   // a new visitor chooses the grade first (owner, 22 Dec 2026); the window waits for chapters.html
       try { if (+localStorage.getItem(PROMO_KEY) > Date.now()) return; } catch (e) { return; }
       const im = new Image(); im.src = 'assets/install_promo.webp';

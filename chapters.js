@@ -1626,6 +1626,10 @@ window.ADVENTURES = [
    Code: SI.sub in common.js, codes on admin.html#locks («اشتراك»), rid «pack_<grade>» in Firestore (same rules as the other codes). */
 /* Final review «🔒 قريبًا» (owner, 29 Dec 2026: «اغلق المراجعه النهائيه» for Grade 4): in these grades the final review of every subject and track is one locked card
    with the Telegram message, and quiz.html#exam=fr_… says «قريبًا». The owner (signed-in device) still sees and plays it. Remove the grade to open it again. */
+/* Windows that open by themselves when a page loads (owner, 31 Dec 2026: «النوافذ التى تفتح مع الموقع … الغيها حاليا»): false = the install-app
+   picture (index/chapters, every 7 days, common.js install.promo) and the «put your photo in the Stars» note (chapters.html) do not open.
+   Set true to bring them back. Windows that open only after a press are not affected. */
+window.AUTO_POPUPS = false;
 window.FINAL_SOON = [];   /* Grade 6 was closed on 30 Dec 2026 and joined the paid subscription on 31 Dec 2026 («استبدل قفل المراجعه والامتحان بصفحة الاشتراك المدفوع») */
 window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4', 'g6'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
