@@ -1640,6 +1640,7 @@ window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4'
 window.TERM_EXAMS = [
   { subject: 'arabic', grade: 'g3' },
   { id: 'te_g6_arabic', subject: 'arabic', grade: 'g6' },
+  { id: 'te_p2_arabic', subject: 'arabic', grade: 'p2' },
   { id: 'te_g6_english', subject: 'english', grade: 'g6' },
   { id: 'te_g6_sci_ar', subject: 'science', grade: 'g6', track: 'ar' },
   { id: 'te_g6_sci_lang', subject: 'science', grade: 'g6', track: 'lang' },
