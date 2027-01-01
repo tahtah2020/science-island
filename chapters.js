@@ -1645,6 +1645,7 @@ window.TERM_EXAMS = [
   { id: 'te_p2_sci_ar', subject: 'science', grade: 'p2', track: 'ar' },
   { id: 'te_p2_sci_lang', subject: 'science', grade: 'p2', track: 'lang' },
   { id: 'te_p2_islamic', subject: 'islamic', grade: 'p2' },
+  { id: 'te_p2_studies', subject: 'studies', grade: 'p2' },
   { id: 'te_g6_english', subject: 'english', grade: 'g6' },
   { id: 'te_g6_sci_ar', subject: 'science', grade: 'g6', track: 'ar' },
   { id: 'te_g6_sci_lang', subject: 'science', grade: 'g6', track: 'lang' },

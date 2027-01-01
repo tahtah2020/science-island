@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'امتحان الدراسات للثاني الإعدادي مقفل «قريبًا»',
+    items: [
+      { text: 'خمسة نماذج لامتحان الترم في الدراسات الاجتماعية للصف الثاني الإعدادي، مقفلة حتى المراجعة' }
+    ] },
   { date: '2027-01-01', title: 'تحسين صفحات الدروس والفهرسة',
     items: [
       { text: 'ترتيب الإجابات الصحيحة أصبح موزعًا في 274 صفحة درس لم تظهر في جوجل بعد' },
