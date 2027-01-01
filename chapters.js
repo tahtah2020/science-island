@@ -1634,7 +1634,7 @@ window.FINAL_SOON = ['p1', 'p3'];   /* Prep 1-3 closed on 31 Dec 2026 (owner): t
 window.SUBSCRIPTION = { on: true, exams: true, review: true, grades: ['g5', 'g4', 'g6', 'p2'], until: '2027-01-31', freeHours: 24, duels: 3, wa: '201020112620' };
 
 /* Locked term exams «تدريب على امتحان الترم» (owner, 27 Dec 2026): every finished term exam is announced as a card «🔒 قريبًا» until the owner has
-   reviewed it. track: 'ar' = Arabic track only; no track = one book for both tracks. id = the whole exam is on the site, sealed, in locked/<id>.json
+   reviewed it. soon: true = this exam stays «قريبًا» even where its grade is in the subscription (only the owner opens it). track: 'ar' = Arabic track only; no track = one book for both tracks. id = the whole exam is on the site, sealed, in locked/<id>.json
    (29 Dec 2026, tools/lock.js --exam; page exam.html#<id>); without id only the card is here. An exam with an id still says «قريبًا» while
    SUBSCRIPTION is off for its grade; when it is on, the card asks for the subscription code. NEVER put a plain exam page in this public repository. */
 window.TERM_EXAMS = [
@@ -1669,5 +1669,6 @@ window.TERM_EXAMS = [
   { id: 'te_g5_sci_lang', subject: 'science', grade: 'g5', track: 'lang' },
   { id: 'te_g5_studies', subject: 'studies', grade: 'g5' },
   { id: 'te_g5_english', subject: 'english', grade: 'g5' },
+  { id: 'te_g5_english_cp', subject: 'english', grade: 'g5', soon: true, title: 'Term Exam Practice: Connect Plus', titleAr: 'تدريب على امتحان الترم: منهج Connect Plus' },   /* Connect Plus (advanced level, experimental schools), 1 Jan 2027: a second English branch of Grade 5; soon: true = «قريبًا» for everybody but the owner until he has reviewed it */
   { id: 'te_g5_islamic', subject: 'islamic', grade: 'g5' }
 ].map(e => Object.assign({ title: 'Term Exam Practice', titleAr: 'تدريب على امتحان الترم', icon: '📝' }, e.id ? { href: 'exam.html#' + e.id } : {}, e));

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20270101t123108">
+<link rel="stylesheet" href="common.css?v=20270101t185755">
 <style>
 .wrap{max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .intro{display:flex;align-items:center;gap:12px}
@@ -182,9 +182,9 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   </main>
 </div>
 <noscript>Please turn on JavaScript to play.</noscript>
-<script src="firebase-config.js?v=20270101t123108"></script>
-<script src="chapters.js?v=20270101t123108"></script>
-<script src="common.js?v=20270101t123108"></script>
+<script src="firebase-config.js?v=20270101t185755"></script>
+<script src="chapters.js?v=20270101t185755"></script>
+<script src="common.js?v=20270101t185755"></script>
 <script>
 (() => {
   'use strict';
@@ -368,7 +368,7 @@ html[dir=rtl] .subj button{padding:7px 9px 7px 15px}
   });
   /* locked term exams (chapters.js: window.TERM_EXAMS): a card with the lock only; a tap shows the Telegram channel */
   (window.TERM_EXAMS || []).filter(e => e.grade === SI.grade() && e.subject === SI.subjectId() && (!e.track || e.track === (SI.isAr() ? 'ar' : 'lang'))).forEach(e => {
-    if (e.href && SI.sub.exams()) {   // ready for subscribers
+    if (e.href && SI.sub.exams() && (!e.soon || SI.isOwner())) {   // ready for subscribers (soon: true = still «قريبًا» until the owner has reviewed it)
       if (!SI.sub.has()) { $('#exams').appendChild(lockCard(e.icon, T(e.title, e.titleAr))); return; }
       const a = document.createElement('a'); a.className = 'ch exam'; a.href = e.href; a.onclick = () => SI.sfx.tick();
       a.innerHTML = `<span class="tile" aria-hidden="true">${e.icon}</span><span class="tx"><span class="k">${T('Reesho’s Exam Hall', 'لجنة ريشو')}</span><b>${esc(T(e.title, e.titleAr))}</b><span class="meta"><span class="vday">🔑 ${T(`${SI.sub.days()} days left`, `الأيام المتبقية: ${SI.sub.days()}`)}</span></span></span><span class="go" aria-hidden="true">›</span>`;

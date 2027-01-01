@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'Grade 5 English: Connect Plus term exam (locked)',
+    items: [
+      { text: 'A second English branch for Grade 5: five Connect Plus models, locked «قريبًا» until the owner has reviewed them' }
+    ] },
   { date: '2027-01-01', title: 'اشتراك متفوّق بلس للمرحلة الإعدادية',
     items: [
       { text: 'المراجعة النهائية وامتحانات الترم للصف الثاني الإعدادي تُفتح بكود الاشتراك' },
