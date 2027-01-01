@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'امتحان الترم: عربي الثاني الإعدادي (قريبًا)',
+    items: [
+      { text: 'تصحيح سطر الشرح في ثلاثة أسئلة من نماذج عربي الثاني الإعدادي' }
+    ] },
   { date: '2027-01-01', title: 'تصحيح ملاحظات امتحان علوم الثاني الإعدادي',
     items: [
       { text: 'تصحيح إحالة صفحة في ملاحظة إجابة مستنتجة، وحذف ملاحظة داخلية، وإعادة قفل الامتحانين' }
