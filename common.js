@@ -1486,7 +1486,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
         setup: ['The review could not be opened now. Contact us.', 'تعذّر فتح المراجعة الآن. تواصل معنا.']
       }[k] || ['Something went wrong. Try again.', 'حدث خطأ. حاول مرة أخرى.'];
       const PK = { recovery: ['This looks like your recovery code. The subscription code starts with TR.', 'هذا يشبه رمز الاستعادة. كود الاشتراك يبدأ بالحرفين TR.'],
-        code: sub.review() ? ['The final review and the term exams are part of the subscription. They open with a code.', 'المراجعة النهائية وامتحانات الترم ضمن الاشتراك، وتُفتح بكود.'] : ['The term exams are part of the subscription. They open with a code.', 'امتحانات الترم ضمن الاشتراك، وتُفتح بكود.'],
+        code: sub.review() && !sub.soon() ? ['The final review and the term exams are part of the subscription. They open with a code.', 'المراجعة النهائية وامتحانات الترم ضمن الاشتراك، وتُفتح بكود.'] : ['The term exams are part of the subscription. They open with a code.', 'امتحانات الترم ضمن الاشتراك، وتُفتح بكود.'],
         other: ['This code is not for your grade.', 'هذا الكود ليس لصفك.'] };
       if (pack && PK[k]) return this.two(PK[k][0], PK[k][1]);
       return this.two(W[0], W[1]);

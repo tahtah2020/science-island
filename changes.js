@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'اشتراك متفوّق بلس للمرحلة الإعدادية',
+    items: [
+      { text: 'المراجعة النهائية وامتحانات الترم للصف الثاني الإعدادي تُفتح بكود الاشتراك' },
+      { text: 'صفحة الاشتراك تعرض أسعار المرحلة الإعدادية لتلاميذها', links: [{ label: 'صفحة الاشتراك', href: 'subscribe.html?s=prep' }] }
+    ] },
   { date: '2027-01-01', title: 'امتحان الترم: عربي الثاني الإعدادي (قريبًا)',
     items: [
       { text: 'اختيارات الكتاب نفسها في سؤالين من النموذج الرابع' }
