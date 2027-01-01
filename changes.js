@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'تحسين صفحات الدروس والفهرسة',
+    items: [
+      { text: 'ترتيب الإجابات الصحيحة أصبح موزعًا في 274 صفحة درس لم تظهر في جوجل بعد' },
+      { text: 'منع فهرسة 104 صفحات ألعاب، واللعب كما هو' }
+    ] },
   { date: '2027-01-01', title: 'تصحيح امتحان علوم الثاني الإعدادي',
     items: [
       { text: 'أربعة تصحيحات من مراجعة المالك في المسارين، والامتحانان ما زالا مقفلين «قريبًا»' }
