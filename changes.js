@@ -3,6 +3,11 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'تصحيح نصوص تقرير ولي الأمر',
+    items: [
+      { text: 'رسالة القفل والدليل يذكران المشاهدة المجانية لمدة ٢٤ ساعة', links: [{ label: 'الدليل', href: 'guide.html' }] },
+      { text: 'جدول الاشتراك: متابعة ولي الأمر متاح يوم واحد فقط، وللمشترك متاح ٣٠ يومًا', links: [{ label: 'صفحة الاشتراك', href: 'subscribe.html' }] }
+    ] },
   { date: '2027-01-01', title: 'نافذة «جديد متفوّق» قبل مغادرة الموقع',
     items: [
       { text: 'نافذة تسجيل لولي الأمر (اسم الطالب والصف والواتساب والبريد) قبل المغادرة، وزر «سجّل ليصلك الجديد» في القائمة', links: [{ label: 'معاينة النافذة', href: 'index.html?news=1' }] },
