@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'تصحيح اسم درس في التربية الإسلامية للثاني الإعدادي',
+    items: [
+      { text: 'اسم الدرس الأول في الوحدة الثالثة أصبح «التوحيد أساس الحرية» كما في كتاب الوزارة' }
+    ] },
   { date: '2027-01-01', title: 'تصحيح امتحان التربية الإسلامية للثاني الإعدادي',
     items: [
       { text: 'إحالة درس سورة الجمعة (١ - ٨) أصبحت ص ٣٥ - ٣٧، واسم الدرس «التوحيد أساس الحرية»، والامتحان ما زال مقفلًا «قريبًا»' }
