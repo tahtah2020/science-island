@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-01', title: 'Prep 2 English term exam: owner notes',
+    items: [
+      { text: 'تصحيح خمس ملاحظات في امتحان الإنجليزي للثاني الإعدادي، ويبقى مقفلًا' }
+    ] },
   { date: '2026-12-31', title: 'Prep 2 English term exam (locked)',
     items: [
       { text: 'تدريب امتحان الترم في الإنجليزي للثاني الإعدادي: خمسة نماذج، مقفلة بعلامة قريبًا حتى المراجعة' }
