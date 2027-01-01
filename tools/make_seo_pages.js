@@ -196,8 +196,11 @@ const breadcrumbSchema = list => ({ '@type': 'BreadcrumbList', itemListElement: 
 
 /* ---------- build ---------- */
 const out = path.join(ROOT, 'lessons');
+/* November pages are live in Google: keep the published files when their tests are switched off (off: true), instead of deleting them */
+const KEEP = (fs.existsSync(out) ? fs.readdirSync(out) : []).filter(f => /^november(-g\d)?\.html$|-review-\w*nov\.html$/.test(f)).map(f => [f, fs.readFileSync(path.join(out, f))]);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
+for (const [f, buf] of KEEP) fs.writeFileSync(path.join(out, f), buf);
 
 const FULL = [];             // every page's Q&A, written to llms-full.txt
 
@@ -763,6 +766,8 @@ for (const k of hubKeys) {
   pages.push({ url, priority: '0.8' });
 }
 
+/* the November pages stay linked after their tests are switched off (off: true) */
+const novLinked = GRADE_ORDER.filter(g => fs.existsSync(path.join(out, `november-${g}.html`)));
 {
   const url = '/lessons/', bc = [['الرئيسية', '/'], ['الدروس', null]];
   const title = 'أسئلة وألعاب لكل دروس المنهج المصري: علوم ورياضيات ودراسات | متفوّق';
@@ -771,8 +776,10 @@ for (const k of hubKeys) {
     const ks = hubKeys.filter(k => hubs[k].g === g); if (!ks.length) return '';
     return `<h2>${esc(GRADES[g])}</h2>\n<ul class="grid">${ks.map(k => `<li><a href="/lessons/${k}.html">${esc(subjAr(hubs[k].s))} – ${esc(GRADES[g])}</a></li>`).join('')}</ul>`;
   }).join('\n');
-  const novBox = novGrades.length ? `<h2>امتحانات شهر نوفمبر 2026 بالإجابات</h2>\n<ul class="grid">${novGrades.map(g => `<li><a href="/lessons/november-${g}.html">امتحانات نوفمبر ${esc(GRADES[g])}</a></li>`).join('')}</ul>\n` : '';
-  const body = `${crumbs(bc)}\n<h1>أسئلة وألعاب لكل دروس المنهج المصري</h1>\n<p class="lead">متفوّق موقع للتعلم باللعب. اختر صفك ومادتك لتصل إلى أسئلة كل درس بالإجابات.</p>\n${novBox}${byGrade}`;
+  const termG = TERM_PAGES.map(u => (u.match(/term-exams-(g\d)\.html/) || [])[1]).filter(Boolean);
+  const termBox = termG.length ? `<h2>امتحانات الترم الأول 2027: المواصفات والنماذج</h2>\n` + termG.map(g => `<h3>${esc(GRADES[g])}</h3>\n<ul class="grid"><li><a href="/lessons/term-exams-${g}.html">كل المواد – ${esc(GRADES[g])}</a></li>${TERM_PAGES.filter(u => new RegExp('term-exam-\\w+-' + g + '\\.html').test(u)).map(u => `<li><a href="${u}">امتحان ${esc(subjAr(u.match(/term-exam-(\w+)-/)[1]))} – ${esc(GRADES[g])}</a></li>`).join('')}</ul>\n`).join('') : '';
+  const novBox = novLinked.length ? `<h2>امتحانات شهر نوفمبر 2026 بالإجابات</h2>\n<ul class="grid">${novLinked.map(g => `<li><a href="/lessons/november-${g}.html">امتحانات نوفمبر ${esc(GRADES[g])}</a></li>`).join('')}</ul>\n` : '';
+  const body = `${crumbs(bc)}\n<h1>أسئلة وألعاب لكل دروس المنهج المصري</h1>\n<p class="lead">متفوّق موقع للتعلم باللعب. اختر صفك ومادتك لتصل إلى أسئلة كل درس بالإجابات.</p>\n${termBox}${byGrade}\n${novBox}`;
   const schema = [{ '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: 'متفوّق · Motafawek', inLanguage: 'ar', publisher: { '@id': SITE + '/#org' } }, ORG, breadcrumbSchema(bc),
     { '@type': 'CollectionPage', '@id': SITE + url, url: SITE + url, name: title, description: desc, inLanguage: 'ar-EG', isPartOf: { '@id': SITE + '/#site' } }];
   fs.writeFileSync(path.join(out, 'index.html'), shell({ title, desc, url, body, schema }));
@@ -780,6 +787,7 @@ for (const k of hubKeys) {
 }
 
 /* sitemap.xml */
+for (const [f] of KEEP) if (!pages.some(p => p.url === '/lessons/' + f)) pages.push({ url: '/lessons/' + f, priority: '0.5' });
 const urls = [{ url: '/', priority: '1.0', freq: 'weekly' }, ...pages.map(p => ({ ...p, freq: 'monthly' })), { url: '/contact.html', priority: '0.3', freq: 'yearly' }, { url: '/guide.html', priority: '0.3', freq: 'yearly' }];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${SITE}${u.url}</loc><lastmod>${TODAY}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') + '\n</urlset>\n');
@@ -812,17 +820,17 @@ fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), `# متفوّق · Motafawek:
 /* home page: crawlable links to every grade/subject hub (between the SEO_LINKS markers in index.html) */
 {
   const f = path.join(ROOT, 'index.html'), h = fs.readFileSync(f, 'utf8');
+  const termG = TERM_PAGES.map(u => (u.match(/term-exams-(g\d)\.html/) || [])[1]).filter(Boolean);
   const block = `<!--SEO_LINKS-->
-${novGrades.length ? `    <h3>امتحانات شهر نوفمبر 2026 بالإجابات</h3>
+${termG.length ? `    <h3>امتحانات الترم الأول 2027: المواصفات والنماذج</h3>
     <ul>
-      <li><a href="/lessons/november.html">امتحانات شهر نوفمبر لكل الصفوف</a></li>
-${novGrades.map(g => `      <li><a href="/lessons/november-${g}.html">امتحانات شهر نوفمبر ${esc(GRADES[g])}</a></li>`).join('\n')}
+${termG.map(g => `      <li><a href="/lessons/term-exams-${g}.html">مواصفات امتحانات ${esc(GRADES[g])} الترم الأول لكل المواد</a></li>`).join('\n')}
     </ul>
 ` : ''}    <h3>أسئلة بالإجابات على كل درس</h3>
     <ul>
       <li><a href="/lessons/">كل الدروس والأسئلة التدريبية بالإجابات</a></li>
 ${hubKeys.map(k => `      <li><a href="/lessons/${k}.html">${esc(subjAr(hubs[k].s))} ${esc(GRADES[hubs[k].g])}</a></li>`).join('\n')}
-    </ul>
+${fs.existsSync(path.join(out, 'november.html')) ? `      <li><a href="/lessons/november.html">امتحانات شهر نوفمبر لكل الصفوف</a></li>\n` : ''}    </ul>
     <!--/SEO_LINKS-->`;
   const re = /<!--SEO_LINKS-->[\s\S]*?<!--\/SEO_LINKS-->/;
   if (re.test(h)) fs.writeFileSync(f, h.replace(re, () => block));
