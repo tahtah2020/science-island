@@ -794,7 +794,7 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       <div class="acts"><button class="btn primary" type="button" data-k="go">${T('Bye 👋', 'باي 👋')}</button><button class="btn" type="button" data-k="stay">${T('I’ll play a bit more', G('هكمّل شوية', 'هكمّل شوية'))}</button></div>`);
     o.querySelector('[data-k="stay"]').onclick = () => { sfx.tick(); o.remove(); };
     o.querySelector('[data-k="go"]').onclick = e => {
-      e.currentTarget.disabled = true; voice('bye');
+      e.currentTarget.disabled = true; voice('bye'); news.bye();
       setTimeout(() => { location.href = home || HOME; }, isMuted() ? 200 : 3500);   // let Reesho finish saying goodbye (about 3 s)
     };
   }
@@ -2071,12 +2071,12 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
       @media (prefers-reduced-motion:reduce){#si-nav{animation:none}}
       .si-navO{position:fixed;inset:0;z-index:200;background:rgba(20,40,60,.55);display:flex;align-items:flex-end;justify-content:center}
       .si-navO[hidden]{display:none}
-      .si-navP{background:#fffaf0;width:min(520px,100%);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;font-family:Cairo,Nunito,sans-serif}
+      .si-navP{background:#fffaf0;width:min(520px,100%);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;font-family:Cairo,Nunito,sans-serif;max-height:100%;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
       .si-navP h2{margin:0 0 4px;font-size:20px;font-weight:900;color:#1f3d57;text-align:center}
       .si-navP a,.si-navP button{display:flex;align-items:center;gap:12px;text-decoration:none;color:#1f3d57;background:#fff;border:3px solid #cfe3ee;border-radius:16px;padding:12px 14px;font:800 18px Cairo,Nunito,sans-serif;text-align:start;cursor:pointer}
       .si-navP a .i{font-size:26px;flex:none}.si-navP a small{display:block;font-size:13px;font-weight:700;color:#3a5c75}
       .si-navP a.here{border-color:#2e9e6b;background:#e3f6ea}
-      .si-navP button.x{justify-content:center;background:#eef3f7;border-color:#eef3f7}
+      .si-navP button.x{justify-content:center;position:sticky;bottom:0;z-index:1;background:#eef3f7;border-color:#eef3f7}
       .si-navP a.fbrow{border-color:#c9dcfb;background:#f3f7ff}.si-navP a.fbrow .i{display:flex}.si-navP a.fbrow .i svg{width:26px;height:26px}
       .si-navP a.tgrow{border-color:#bfe3f5;background:#f2faff}.si-navP a.tgrow .i{color:#229ed9;display:flex}.si-navP a.tgrow .i svg{width:26px;height:26px}
       .si-tgfoot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px auto 14px;padding:0 16px}
@@ -2099,12 +2099,14 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     o.innerHTML = `<div class="si-navP"><h2>${T('Where to?', G('تحب تروح فين؟', 'تحبي تروحي فين؟'))}</h2>${items.map(([h, i, t, sub]) =>
       `<a href="${h}"${h === page ? ' class="here" aria-current="page"' : ''}><span class="i" aria-hidden="true">${i}</span><span>${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></a>`).join('')}
       ${install.standalone() ? '' : `<button type="button" data-addhome><span style="font-size:26px;flex:none" aria-hidden="true">📲</span><span>${T('Add to Home Screen', 'إضافة إلى الشاشة الرئيسية')}</span></button>`}
+      ${window.NEWS_SIGNUP && !trackingOff() ? `<button type="button" data-news><span style="font-size:26px;flex:none" aria-hidden="true">📣</span><span>${T('Sign up for our news', 'سجّل ليصلك الجديد')}<small style="display:block;font-size:13px;font-weight:700;color:#3a5c75">${T('For parents: WhatsApp and email', 'لأولياء الأمور: على واتساب والبريد')}</small></span></button>` : ''}
       <a class="tgrow" href="${TG_URL}" target="_blank" rel="noopener" data-tg="menu"><span class="i" aria-hidden="true">${TG_ICON}</span><span>${T('Motafawek channel on Telegram', 'قناة متفوّق على تليجرام')}<small>${T('For parents: news of new units and games', 'لأولياء الأمور: أخبار الوحدات والألعاب الجديدة')}</small></span></a>
       <a class="fbrow" href="${FB_URL}" target="_blank" rel="noopener" data-fb="menu"><span class="i" aria-hidden="true">${FB_ICON}</span><span>${T('Motafawek on Facebook', 'صفحة متفوّق على فيسبوك')}<small>${T('Tips, new games and news for parents', 'نصايح وألعاب جديدة وأخبار لأولياء الأمور')}</small></span></a>
       <button type="button" class="x">${T('Close', 'إغلاق')} ✕</button></div>`;
     const close = () => { o.hidden = true; btn.focus(); };
     btn.onclick = () => { o.hidden = false; const f = o.querySelector('a'); if (f) f.focus(); };
     const ah = o.querySelector('[data-addhome]'); if (ah) ah.onclick = () => { close(); install.go('menu'); };
+    const nw = o.querySelector('[data-news]'); if (nw) nw.onclick = () => { close(); news.open('menu'); };
     o.addEventListener('click', e => { if (e.target === o || e.target.closest('.x')) close(); });
     o.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     document.body.append(o);
@@ -2442,7 +2444,149 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
     }
     return { can, box, wire, standalone, go, promo };
   })();
-  window.SI = { HOME, CHAPTERS_PAGE, install, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
+  /* ---------- «جديد متفوّق»: the sign-up window shown when the visitor is about to leave (owner, 1 Jan 2027) ----------
+     Student's name, grade, parent's WhatsApp, e-mail (optional) → news of the mid-year holiday and the second term.
+     Switch: window.NEWS_SIGNUP in chapters.js (its own switch, AUTO_POPUPS does not touch it). Look at it any time: index.html?news=1
+     A page can never stop a tab from closing, so "about to leave" means: computer = the mouse goes out through the top of the page;
+     phone and computer = coming back to the tab after NEWS_AWAY seconds away, or the 👋 button (the window then opens on the home page).
+     The Back button is never touched. Browse pages only: never a quiz, a game, an exam, or the search pages in lessons/.
+     Once per tab session, after NEWS_MIN seconds on the site; 7 days of rest after «not now», no more after 3 of them or after signing up.
+     Saved in the private `messages` collection (only the owner reads it; no rules change): the first line of the text is NEWS_TAG,
+     and reviews.html shows these rows in their own tab. No contact detail goes to GA, Telegram or this device's storage. */
+  const news = (() => {
+    const KEY = 'si.news', TAG = '📣 اشتراك جديد متفوّق', MIN = 40, AWAY = 15, REST = 7, MAX = 3;
+    const PAGES = /^(index|chapters|map|champions|adventures|guide)$/;
+    const GR = { g1: ['Primary 1', 'الأول الابتدائي'], g2: ['Primary 2', 'الثاني الابتدائي'], g3: ['Primary 3', 'الثالث الابتدائي'], g4: ['Primary 4', 'الرابع الابتدائي'], g5: ['Primary 5', 'الخامس الابتدائي'],
+      g6: ['Primary 6', 'السادس الابتدائي'], p1: ['Prep 1', 'الأول الإعدادي'], p2: ['Prep 2', 'الثاني الإعدادي'], p3: ['Prep 3', 'الثالث الإعدادي'] };
+    const CSS = `
+.nw-p{max-width:460px;outline:none}
+.nw-p .rt-head{align-items:center}
+.nw-p[dir=rtl],.nw-p[dir=rtl] .rt-head,.nw-p[dir=rtl] .rt-lab{text-align:right}
+.nw-p .rt-head img{height:84px}
+.nw-p .rt-bub{font-size:16px;line-height:1.5}
+.nw-p .rt-lab{margin:10px 2px 4px}
+.nw-p .rt-lab small{font-weight:700;color:#5d7a8f}
+.nw-p .rt-in{font-size:16px;padding:9px 12px;min-height:46px}
+.nw-p .rt-in[aria-invalid=true]{border-color:#c2412d}
+.nw-two{display:grid;grid-template-columns:1fr 1.25fr;gap:0 10px}
+.nw-ok{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;font-size:14.5px;font-weight:800;line-height:1.5;text-align:start;cursor:pointer}
+.nw-ok input{width:24px;height:24px;flex:none;margin:0;accent-color:#23799f}
+.nw-small{margin:8px 2px 0;font-size:13px;font-weight:700;color:#5d7a8f;line-height:1.5;text-align:start}
+.nw-err{margin:8px 2px 0;min-height:1.4em;font-size:14.5px;font-weight:900;color:#b42318;text-align:start}
+.nw-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:520px){.nw-p .rt-head img{height:62px}.nw-p .rt-bub{font-size:14.5px}}
+@media (max-height:520px) and (orientation:landscape){.nw-p .rt-head img{height:48px}.nw-p .rt-lab{display:block}}`;
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const save = o => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(load(), o))); } catch (e) {} };
+    const ses = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; };
+    const page = () => (location.pathname.split('/').pop() || 'index.html').toLowerCase().replace(/\.html$/, '');
+    /* Arabic digits → 0-9; Egyptian (01…) and Saudi (05…) mobiles get their country code; anything else needs + or 00 */
+    function phone(v) {
+      let s = String(v || '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0).replace(/[\s().\-\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+      if (/^01[0125]\d{8}$/.test(s)) return '+2' + s;
+      if (/^05\d{8}$/.test(s)) return '+966' + s.slice(1);
+      s = s.replace(/^00/, '+'); if (/^201[0125]\d{8}$/.test(s)) s = '+' + s;
+      if (/^\+20/.test(s)) return /^\+201[0125]\d{8}$/.test(s) ? s : '';
+      return /^\+[1-9]\d{7,14}$/.test(s) ? s : '';
+    }
+    const mail = v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
+    const inside = () => /(^|\/)lessons\//.test(location.pathname) || !PAGES.test(page());
+    function due() {
+      if (!window.NEWS_SIGNUP || inside() || trackingOff()) return false;
+      const s = load(); if (s.done || (s.no || 0) >= MAX || (s.at && dayDiff(s.at, today()) < REST)) return false;
+      if (ses('si.news.shown')) return false;
+      return Date.now() - (+ses('si.news.t0') || Date.now()) >= MIN * 1000;
+    }
+    const busy = () => {   // another window is open, or someone is typing
+      const a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+      return [...document.querySelectorAll('.overlay,.rt-ov,.veil,[role=dialog]')].some(x => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden');
+    };
+    function maybe(from) { if (due() && !busy() && document.visibilityState === 'visible') open(from); }
+
+    let up = false;
+    function open(from) {
+      if (up) return; up = true;
+      ses('si.news.shown', '1'); ga('news_shown', { from });
+      [['rt-css', RATE_CSS], ['nw-css', CSS]].forEach(([id, css]) => { if (!document.getElementById(id)) { const st = document.createElement('style'); st.id = id; st.textContent = css; document.head.appendChild(st); } });
+      const p = player() || {}, kid = p.guest || p.name === 'Admin' ? {} : p, back = document.activeElement, ov = document.createElement('div'); ov.className = 'rt-ov';
+      ov.innerHTML = `<form class="rt-p nw-p" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="nw-bub" novalidate dir="${isAr() ? 'rtl' : 'ltr'}">
+        <div class="rt-head"><img src="assets/parrot_wave.png" alt=""><div class="rt-bub" id="nw-bub">${from === 'menu' ? T('<b>For Mum or Dad:</b> sign up, and we will send you what is new on Motafawek in the mid-year holiday and the second term.',
+          '<b>لولي الأمر:</b> سجّل ليصلكم جديد منصة متفوّق في إجازة نصف العام والترم الثاني.') : T('<b>Before you go!</b> Ask Mum or Dad to sign up, and we will send you what is new on Motafawek in the mid-year holiday and the second term.',
+          '<b>لحظة قبل أن تذهب!</b> اطلب من بابا أو ماما التسجيل، ليصلكم جديد منصة متفوّق في إجازة نصف العام والترم الثاني.')}</div></div>
+        <div class="nw-two">
+          <div><label class="rt-lab" for="nw-name">${T('Student’s name', 'اسم الطالب')}</label><input class="rt-in" id="nw-name" maxlength="40" autocomplete="off" dir="auto" value="${esc(kid.name || '')}"></div>
+          <div><label class="rt-lab" for="nw-grade">${T('Grade', 'الصف')}</label><select class="rt-in" id="nw-grade"><option value="">${T('Choose', 'اختر الصف')}</option>${Object.keys(GR).map(g => `<option value="${g}"${g === kid.grade ? ' selected' : ''}>${T(GR[g][0], GR[g][1])}</option>`).join('')}</select></div>
+        </div>
+        <label class="rt-lab" for="nw-wa">${T('Parent’s WhatsApp number', 'رقم واتساب ولي الأمر')}</label><input class="rt-in" id="nw-wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" dir="ltr" placeholder="01xxxxxxxxx">
+        <label class="rt-lab" for="nw-mail">${T('Parent’s email <small>(optional)</small>', 'البريد الإلكتروني لولي الأمر <small>(اختياري)</small>')}</label><input class="rt-in" id="nw-mail" type="email" inputmode="email" autocomplete="email" maxlength="100" dir="ltr" placeholder="name@example.com">
+        <div class="nw-trap" aria-hidden="true"><label>Website <input id="nw-web" tabindex="-1" autocomplete="off"></label></div>
+        <label class="nw-ok"><input type="checkbox" id="nw-ok"><span>${T('I am the parent, and I agree to receive Motafawek news on WhatsApp and email.', 'أنا ولي الأمر، وأوافق على استقبال أخبار متفوّق على واتساب والبريد الإلكتروني.')}</span></label>
+        <p class="nw-small">${T('Used only for Motafawek news, and never shown to visitors. To stop or delete your details, <a href="contact.html">write to us</a>.', 'نستخدم البيانات لأخبار متفوّق فقط، ولا تظهر لأي زائر. لإيقاف الرسائل أو حذف بياناتك <a href="contact.html">راسلنا</a>.')}</p>
+        <p class="nw-err" id="nw-err" role="alert"></p>
+        <div class="rt-acts"><button class="rt-btn" type="submit" id="nw-go">${T('Sign up', 'سجّل الآن')}</button><button class="rt-skip" type="button" id="nw-no">${T('Not now', 'ليس الآن')}</button></div></form>`;
+      document.body.appendChild(ov);
+      const $ = s => ov.querySelector(s), err = $('#nw-err'); let sent = false, sending = false;
+      const close = () => {
+        document.removeEventListener('keydown', key, true); ov.remove(); up = false;
+        if (!sent && from !== 'menu' && from !== 'preview') { save({ at: today(), no: (load().no || 0) + 1 }); ga('news_later', { from }); }
+        try { if (back && back.focus && document.contains(back)) back.focus({ preventScroll: true }); } catch (e) {}
+      };
+      function key(e) {
+        if (e.key === 'Escape') { e.preventDefault(); if (!sending) close(); return; }
+        if (e.key !== 'Tab') return;
+        const f = [...ov.querySelectorAll('input:not([tabindex="-1"]),select,button,a')].filter(x => x.getClientRects().length), a = f[0], z = f[f.length - 1];
+        if (!ov.contains(document.activeElement)) { e.preventDefault(); a.focus(); }
+        else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+      document.addEventListener('keydown', key, true);
+      $('#nw-no').onclick = () => { sfx.tick(); close(); };
+      ov.addEventListener('input', e => { err.textContent = ''; e.target.removeAttribute('aria-invalid'); });
+      const bad = (id, t) => { err.textContent = t; $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); err.scrollIntoView({ block: 'nearest' }); };
+      $('form').addEventListener('submit', async e => {
+        e.preventDefault(); if (sending || $('#nw-web').value) return;
+        const name = $('#nw-name').value.replace(/\s+/g, ' ').trim().slice(0, 40), g = $('#nw-grade').value, wa = phone($('#nw-wa').value), em = $('#nw-mail').value.trim();
+        if (name.length < 2) return bad('#nw-name', T('Please write the student’s name.', 'اكتب اسم الطالب من فضلك.'));
+        if (!GR[g]) return bad('#nw-grade', T('Please choose the grade.', 'اختر الصف من فضلك.'));
+        if (!wa) return bad('#nw-wa', T('Check the WhatsApp number. Outside Egypt, start with + and the country code.', 'راجع رقم الواتساب. خارج مصر ابدأ بعلامة + ثم رمز الدولة.'));
+        if (em && !mail(em)) return bad('#nw-mail', T('Check the email, or leave it empty.', 'راجع البريد الإلكتروني، أو اتركه فارغًا.'));
+        if (!$('#nw-ok').checked) return bad('#nw-ok', T('A parent needs to tick the box first.', 'يلزم أن يضع ولي الأمر علامة الموافقة أولًا.'));
+        sending = true; const b = $('#nw-go'), word = b.textContent; b.disabled = $('#nw-no').disabled = true; b.textContent = T('Sending…', 'جارٍ الإرسال…');
+        try {
+          const db = await LB.ready(); if (!db) throw new Error('offline');
+          const fs = LB._fs;
+          await Promise.race([
+            fs.addDoc(fs.collection(db, 'messages'), { name, role: 'parent', contact: wa, text: `${TAG}\nالصف: ${g}\nالبريد: ${em}\nموافقة ولي الأمر: نعم`, at: fs.serverTimestamp() }),
+            new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 12000))]);
+          sent = true; sending = false; save({ done: today() }); ga('news_signup', { from }); ownerPing('news_signup', { name, grade: g });
+          $('form').innerHTML = `<div class="rt-done"><img src="assets/parrot_thumbs.png" alt=""><h2 id="nw-bub" tabindex="-1">${T('Thank you!', 'تم التسجيل، شكرًا!')}</h2>
+            <p>${T('Motafawek news will reach you in the holiday and the second term.', 'سيصلكم جديد متفوّق في الإجازة والترم الثاني.')}</p><button class="rt-btn" type="button" id="nw-end">${T('OK', 'تمام')}</button></div>`;
+          $('#nw-end').onclick = () => { sfx.tick(); close(); }; $('#nw-end').focus();
+        } catch (e2) {
+          console.warn(e2); sending = false; b.disabled = $('#nw-no').disabled = false; b.textContent = word;
+          err.textContent = T('It was not sent. Check the internet and try again.', 'تعذّر التسجيل. تأكد من الإنترنت ثم حاول مرة أخرى.');
+        }
+      });
+      $('form').focus({ preventScroll: true });   // no keyboard jumping up on phones
+    }
+
+    function init() {
+      if (/[?&]news=1\b/.test(location.search) && !inside()) { open('preview'); return; }
+      if (!window.NEWS_SIGNUP) return;
+      if (!ses('si.news.t0')) ses('si.news.t0', String(Date.now()));
+      if (inside()) return;
+      document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) maybe('mouse'); });
+      let left = 0;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') { left = Date.now(); return; }
+        if (left && Date.now() - left >= AWAY * 1000) setTimeout(() => maybe('return'), 600);
+      });
+      if (ses('si.news.bye') === '1') { ses('si.news.bye', '0'); setTimeout(() => maybe('bye'), 900); }
+    }
+    return { open, init, phone, TAG, GR, bye: () => ses('si.news.bye', '1') };
+  })();
+  window.SI = { HOME, CHAPTERS_PAGE, install, news, store, players, player, addPlayer, guestFor, saveGuest, isGuest, guestGate, GUEST_NAME, usePlayer, requirePlayer, prof, updateProf,
     subjects, subjectById, chSubject, subjectId, subject, setSubject, subjectName, contentAr, qFile,
     grade, gradeName, chGrade, isUnits, chWord, chWords, chLabel, questName, chapters, allChapters, chapterById, chapterId, chapter, setChapter, requireChapter, chProf, updateChProf, chapterStars, chReady, applyTheme, loadQuestions, loadIdeas, exams, examById, examParts, examScope, checkName, renamePlayer, nameChip, nameDialog, LEVELS, levelInfo, xp, addXP, bankXP, repeatRate, GEM_XP, gems, wardrobe, buyItem, wearItem, today, dailyState, completeDaily,
     weekKey, weekEndsIn, weekXP, raceXP, raceToday, pointsToday, scoreLines, RACE_DAY, RACE_MAX, RACE_TIERS, raceOfDay, countBoss, badges, isMuted, setMuted, sfx, voice, speak, LB, sync, rate, tg, esc, shareSite, NAME: 'Reesho', isAr, T, chTitle, applyLang, isOwner, setOwner, ga,
@@ -2454,4 +2598,5 @@ html[dir=rtl] .timer span{right:auto;left:8px}`;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', navMenu); else navMenu();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guestGate); else guestGate();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install.promo); else install.promo();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', news.init); else news.init();
 })();

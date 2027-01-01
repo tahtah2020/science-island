@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=20270101t185755">
+<link rel="stylesheet" href="common.css?v=20270101t200539">
 <style>
 /* Owner's page: ratings and messages. Only the owner's Google account can read them
    (the Firestore rules decide that, not this page). */
@@ -123,6 +123,7 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
         <div class="tabs" role="tablist">
           <button class="tab" type="button" role="tab" id="tabR" aria-selected="true" aria-controls="viewR">التقييمات <b id="nR">0</b></button>
           <button class="tab" type="button" role="tab" id="tabM" aria-selected="false" aria-controls="viewM">الرسائل <b id="nM">0</b></button>
+          <button class="tab" type="button" role="tab" id="tabS" aria-selected="false" aria-controls="viewS">المشتركون <b id="nS">0</b></button>
         </div>
 
         <section id="viewR" role="tabpanel" aria-labelledby="tabR" class="wrap">
@@ -134,14 +135,24 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
         <section id="viewM" role="tabpanel" aria-labelledby="tabM" class="wrap" hidden>
           <ul class="list" id="listM" aria-live="polite"></ul>
         </section>
+
+        <!-- sign-ups from the «جديد متفوّق» window (SI.news in common.js, 1 Jan 2027) -->
+        <section id="viewS" role="tabpanel" aria-labelledby="tabS" class="wrap" hidden>
+          <div class="filters" id="subTools">
+            <button class="chip" type="button" id="subCopy">نسخ أرقام الواتساب</button>
+            <button class="chip" type="button" id="subMail">نسخ الإيميلات</button>
+            <button class="chip" type="button" id="subCsv">تنزيل ملف الجدول</button>
+          </div>
+          <ul class="list" id="listS" aria-live="polite"></ul>
+        </section>
       </div>
     </div>
   </main>
 </div>
 <noscript>Please turn on JavaScript.</noscript>
-<script src="firebase-config.js?v=20270101t185755"></script>
-<script src="chapters.js?v=20270101t185755"></script>
-<script src="common.js?v=20270101t185755"></script>
+<script src="firebase-config.js?v=20270101t200539"></script>
+<script src="chapters.js?v=20270101t200539"></script>
+<script src="common.js?v=20270101t200539"></script>
 <script>
 (async () => {
   'use strict';
@@ -187,7 +198,7 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
   const out = () => A.signOut(auth);
   $('#out').onclick = out; $('#out2').onclick = out;
 
-  let reviews = [], messages = [], filter = 'all';
+  let reviews = [], messages = [], subs = [], filter = 'all';
   const FILTERS = [['all', 'الكل'], ['low', 'السلبية'], ['text', 'فيها كلام'], ['shown', 'المعروضة في الرئيسية']];
   const match = r => filter === 'low' ? r.rating <= 2 : filter === 'text' ? !!r.text : filter === 'shown' ? !!r.shown : true;
 
@@ -204,7 +215,7 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
         const c = reviews.filter(r => r.rating === v).length, pc = n ? Math.round(c / n * 100) : 0;
         return `<li title="${esc(FACES[v].ar)}: ${c} تقييم (${pc}%)"><span class="nm">${FACES[v].face} ${esc(FACES[v].ar)}</span><span class="tr"><i style="width:${c / max * 100}%"></i></span><span class="ct">${c}</span></li>`;
       }).join('')}</ul>`;
-    $('#nR').textContent = n; $('#nM').textContent = messages.length;
+    $('#nR').textContent = n; $('#nM').textContent = messages.length; $('#nS').textContent = subs.length;
   }
   function paintFilters() {
     $('#filters').innerHTML = FILTERS.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filter}">${t}</button>`).join('');
@@ -254,7 +265,39 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
       </li>`;
     }).join('');
   }
-  const paintAll = () => { paintSummary(); paintFilters(); paintReviews(); paintMessages(); };
+  /* a sign-up is a message whose text starts with SI.news.TAG; anyone can write to `messages`, so every field is checked again here */
+  const readSub = m => {
+    const f = k => ((new RegExp('^' + k + ': (.*)$', 'm').exec(m.text || '') || [])[1] || '').trim(), mail = f('البريد');
+    return { id: m.id, at: m.at, name: m.name || '', grade: GRADE_AR[f('الصف')] || '', wa: SI.news.phone(m.contact), mail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) ? mail : '' };
+  };
+  const uniq = k => [...new Set(subs.map(x => x[k]).filter(Boolean))];
+  function paintSubs() {
+    $('#subTools').hidden = !subs.length;
+    $('#listS').innerHTML = subs.length ? subs.map(x => `<li class="card rv" data-id="${esc(x.id)}">
+        <div class="face" aria-hidden="true">📣</div>
+        <div class="body">
+        <div class="who"><b dir="auto">${esc(x.name || '—')}</b></div>
+        <div class="tags">${x.grade ? `<span class="tag grade">${esc(x.grade)}</span>` : ''}${x.at ? `<span class="tag">${esc(when(x.at))}</span>` : ''}</div>
+        ${x.wa ? `<div class="contactLine"><a href="https://wa.me/${x.wa.slice(1)}" target="_blank" rel="noopener">${esc(x.wa)}</a></div>` : ''}
+        ${x.mail ? `<div class="contactLine"><a href="mailto:${esc(x.mail)}">${esc(x.mail)}</a></div>` : ''}
+        <div class="acts"><button class="act del" type="button" data-act="delsub">حذف</button></div>
+        </div>
+      </li>`).join('') : '<li class="card empty">لم يسجّل أحد بعد.</li>';
+  }
+  const copyList = (b, k) => async () => {
+    const t = b.textContent, l = uniq(k); let ok = l.length > 0;
+    if (ok) try { await navigator.clipboard.writeText(l.join('\n')); } catch (e) { ok = false; }
+    b.textContent = ok ? `تم نسخ ${l.length}` : l.length ? 'تعذّر النسخ' : 'لا يوجد'; setTimeout(() => { b.textContent = t; }, 2000);
+  };
+  $('#subCopy').onclick = copyList($('#subCopy'), 'wa'); $('#subMail').onclick = copyList($('#subMail'), 'mail');
+  $('#subCsv').onclick = () => {
+    const q = v => '"' + String(v).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""') + '"';   // a name that starts like a formula stays text in Excel
+    const day = t => { try { return t.toDate().toLocaleDateString('en-CA'); } catch (e) { return ''; } };
+    const csv = '\ufeff' + [['الاسم', 'الصف', 'واتساب', 'البريد', 'التاريخ'], ...subs.map(x => [x.name, x.grade, x.wa, x.mail, day(x.at)])].map(l => l.map(q).join(',')).join('\r\n');
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.href = u; a.download = `motafawek-subscribers_${SI.today()}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  };
+  const paintAll = () => { paintSummary(); paintFilters(); paintReviews(); paintMessages(); paintSubs(); };
 
   /* "Show on the home page" copies the chosen answer into the public `showcase` collection
      (first name, rating and the line only); the answer itself stays private in `feedback`. */
@@ -285,24 +328,27 @@ body{font-family:"Cairo","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans
   async function onAct(e) {
     const b = e.target.closest('.act'); if (!b) return;
     const li = b.closest('[data-id]'), id = li.dataset.id, act = b.dataset.act;
-    if ((act === 'del' || act === 'delmsg') && !armed(b)) return;
+    if ((act === 'del' || act === 'delmsg' || act === 'delsub') && !armed(b)) return;
     b.disabled = true;
     try {
       if (act === 'show') await toggleShown(reviews.find(r => r.id === id));
       else if (act === 'del') await removeReview(reviews.find(r => r.id === id));
       else if (act === 'delmsg') { await fs.deleteDoc(fs.doc(db, 'messages', id)); messages = messages.filter(m => m.id !== id); }
+      else if (act === 'delsub') { await fs.deleteDoc(fs.doc(db, 'messages', id)); subs = subs.filter(m => m.id !== id); }
       paintAll();
     } catch (err) { console.warn(err); b.disabled = false; b.textContent = 'تعذّر التنفيذ، حاول مرة أخرى'; }
   }
-  $('#listR').addEventListener('click', onAct); $('#listM').addEventListener('click', onAct);
+  $('#listR').addEventListener('click', onAct); $('#listM').addEventListener('click', onAct); $('#listS').addEventListener('click', onAct);
 
-  const tab = t => { const r = t === 'R'; $('#tabR').setAttribute('aria-selected', r); $('#tabM').setAttribute('aria-selected', !r); $('#viewR').hidden = !r; $('#viewM').hidden = r; };
-  $('#tabR').onclick = () => tab('R'); $('#tabM').onclick = () => tab('M');
+  const TABS = ['R', 'M', 'S'];
+  const tab = t => TABS.forEach(k => { $('#tab' + k).setAttribute('aria-selected', k === t); $('#view' + k).hidden = k !== t; });
+  TABS.forEach(k => { $('#tab' + k).onclick = () => tab(k); });
 
   async function load() {
     const rows = async (name, n) => (await fs.getDocs(fs.query(fs.collection(db, name), fs.orderBy('at', 'desc'), fs.limit(n)))).docs.map(d => Object.assign({ id: d.id }, d.data()));
     reviews = await rows('feedback', 500);
-    messages = await rows('messages', 200);
+    const all = await rows('messages', 2000), isSub = m => String(m.text || '').startsWith(SI.news.TAG);
+    messages = all.filter(m => !isSub(m)); subs = all.filter(isSub).map(readSub);
     paintAll(); show('panel');
   }
   A.onAuthStateChanged(auth, async u => {

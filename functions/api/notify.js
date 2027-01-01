@@ -6,6 +6,7 @@
    27 Nov 2026: also {kind, name, grade, info} when the parent service or a certificate is used (owner wants an alert each time);
    the throttle is per visitor AND kind. */
 const KINDS = {
+  news_signup: (n, g) => `📣 تسجيل جديد في أخبار متفوّق: ${n}${g}\nhttps://motafawek.com/reviews.html`,
   parent_share: (n, g, i) => `🟢 ${n} أرسل تقريره لولي الأمر على واتساب${g}${i ? '\n' + i : ''}`,
   parent_view: (n, g) => `👨‍👩‍👧 ولي أمر ${n} فتح صفحة المتابعة${g}`,
   parent_send_kid: (n, g) => `🔁 ولي أمر ${n} أرسل له رابط مراجعة أخطائه${g}`,
