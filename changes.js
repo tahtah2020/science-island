@@ -3,6 +3,10 @@
    Preview links: quiz.html#preview=ID.n&lang=ar|en  ·  game stages: arm.html#stage2 / #stage3, seasons.html#stage2 / #stage3
    A link can name its chapter (ch: 'ch2'); without it ch1 is used. */
 window.CHANGES = [
+  { date: '2027-01-02', title: 'تصحيح امتحان الترم: رياضيات الخامس لغات',
+    items: [
+      { text: 'سبعة إصلاحات بعد المراجعة على المواصفات والكتاب: سؤال الإجابتين، زمن الورقة ودرجتها، «Answer all the questions»، درجة كل خطوة في نموذج الإجابة، ثلاثة أسئلة تدريب، العملة LE كالكتاب، وحذف «بعد الصفر»' }
+    ] },
   { date: '2027-01-01', title: 'تصحيح نصوص تقرير ولي الأمر',
     items: [
       { text: 'رسالة القفل والدليل يذكران المشاهدة المجانية لمدة ٢٤ ساعة', links: [{ label: 'الدليل', href: 'guide.html' }] },
